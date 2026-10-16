@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "dragons_hoard:block/hybrid_solar_side",
+    "down": "dragons_hoard:block/hybrid_solar_bottom",
+    "up": "dragons_hoard:block/hybrid_solar_top",
+    "north": "dragons_hoard:block/hybrid_solar_side",
+    "east": "dragons_hoard:block/hybrid_solar_side",
+    "south": "dragons_hoard:block/hybrid_solar_side",
+    "west": "dragons_hoard:block/hybrid_solar_side"
+  }
+}

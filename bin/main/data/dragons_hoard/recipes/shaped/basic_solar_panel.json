@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PAP",
+    "ASA",
+    "III"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "A": {
+      "item": "ae2:quartz_glass"
+    },
+    "S": {
+      "item": "ae2:logic_processor"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "dragons_hoard:basic_solar_panel"
+  }
+}

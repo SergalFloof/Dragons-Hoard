@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="dragons_hoard"
+version="${mod_version}"
+displayName="Dragons Hoard"
+authors="A Kobold"
+description= "Items and objects that a dragons has gathered togather that he loves and enjoys."
+
+[[dependencies.dragons_hoard]]
+modId="forge"
+mandatory=true
+versionRange="[47.1.47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.dragons_hoard]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.dragons_hoard]]
+modId="ae2"
+mandatory=true
+versionRange="[15.4.10,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.dragons_hoard]]
+modId="guideme"
+mandatory=true
+versionRange="[20.1.7,20.2.0)"
+ordering="AFTER"
+side="BOTH"

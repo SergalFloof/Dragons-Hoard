@@ -1,0 +1,9 @@
+
+["Mod options"]
+	creepers_drop_discs_when_shot_by_skeletons = true
+	enable_discs_crafting = true
+	enable_discs_dropping_by_mobs = true
+	enable_discs_generation_in_dungeons = true
+	update_discs_when_launching_Minecraft = true
+	disc_name_is_song_name = false
+

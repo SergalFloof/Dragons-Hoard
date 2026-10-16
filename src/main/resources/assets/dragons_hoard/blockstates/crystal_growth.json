@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "working=false": {
+      "model": "dragons_hoard:block/crystal_growth"
+    },
+    "working=true": {
+      "model": "dragons_hoard:block/crystal_growth"
+    }
+  }
+}

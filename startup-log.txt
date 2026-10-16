@@ -1,0 +1,789 @@
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :writeClientLegacyClasspath UP-TO-DATE
+> Task :prepareClientRun UP-TO-DATE
+
+> Task :runClient
+2026-10-14 13:06:13,218 main WARN Advanced terminal features are not available in this environment
+[13:06:13] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /Users/marras/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.forgeVersion, 47.1.47, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[13:06:13] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.10+10.0.10+main.22f00f84 starting: java version 17.0.20.1 by Eclipse Adoptium; OS Mac OS X arch x86_64 version 14.8.9
+[13:06:13] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.4
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.3
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.2
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.1
+[13:06:13] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.1 got version 4.1
+[13:06:13] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/Users/marras/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23181!/ Service=ModLauncher Env=CLIENT
+[13:06:13] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: AMD Radeon Pro 5500 XT OpenGL Engine GL version 4.1 ATI-5.5.20, ATI Technologies Inc.
+[13:06:13] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.1.47/62b2f9c443dd74c21edf523fd3abfbac16bddacb/fmlcore-1.20.1-47.1.47.jar is missing mods.toml file
+[13:06:13] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.1.47/57b4103e32ac0f74b33e704bfe2b9df1c6200edf/javafmllanguage-1.20.1-47.1.47.jar is missing mods.toml file
+[13:06:13] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.1.47/5f3513af8ed4fcab2417c15251cf201d688533a6/lowcodelanguage-1.20.1-47.1.47.jar is missing mods.toml file
+[13:06:13] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.1.47/ebc707d73d74451493fb5b5252dc6cf6b1bf1795/mclanguage-1.20.1-47.1.47.jar is missing mods.toml file
+[13:06:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[13:06:15] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /Users/marras/.gradle/caches/neoformruntime/assets, --assetIndex, 5]
+[13:06:15] [main/INFO] [mixin/]: Remapping refMap ae2.mixins.refmap.json using /Users/marras/Documents/Minecraft/working-on/DragonHord/build/moddev/artifacts/intermediateToNamed.srg
+[13:06:16] [main/DEBUG] [io.ne.ut.in.lo.InternalLoggerFactory/]: Using SLF4J as the default logging framework
+[13:06:16] [main/DEBUG] [io.ne.ut.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
+[13:06:16] [main/DEBUG] [io.ne.ut.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
+[13:06:16] [main/DEBUG] [os.ut.FileUtil/]: No oshi.properties file found from ClassLoader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef
+[13:06:16] [main/DEBUG] [os.ut.FileUtil/]: No oshi.architecture.properties file found from ClassLoader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef
+[13:06:17] [main/DEBUG] [mixin/]: Mixing EarlyStartupMixin from ae2.mixins.json into net.minecraft.server.Bootstrap
+[13:06:17] [main/DEBUG] [mixin/]: ae2.mixins.json:EarlyStartupMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:17] [pool-4-thread-1/DEBUG] [mixin/]: Mixing ItemEntityMixin from ae2.mixins.json into net.minecraft.world.entity.item.ItemEntity
+[13:06:17] [pool-4-thread-1/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:17] [pool-4-thread-1/DEBUG] [mixin/]: Renaming synthetic method lambda$handleEntityTransform$0(Lnet/minecraft/world/level/material/FluidState;Lappeng/recipes/transform/TransformCircumstance;)Z to md75b2df$lambda$handleEntityTransform$0$0 in ae2.mixins.json:ItemEntityMixin
+[13:06:17] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/EntityType
+[13:06:17] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/EntityType
+[13:06:17] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/block/LiquidBlock
+[13:06:17] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/block/StairBlock
+[13:06:17] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/block/FlowerPotBlock
+[13:06:17] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/item/ItemStack
+[13:06:17] [pool-4-thread-1/DEBUG] [mixin/]: Mixing AnvilMenuMixin from ae2.mixins.json into net.minecraft.world.inventory.AnvilMenu
+[13:06:17] [pool-4-thread-1/DEBUG] [mixin/]: ae2.mixins.json:AnvilMenuMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:18] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/animal/frog/Tadpole
+[13:06:18] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/item/BucketItem
+[13:06:18] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/monster/Spider
+[13:06:18] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/monster/Zombie
+[13:06:18] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 84 milliseconds
+[13:06:18] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/monster/ZombieVillager
+[13:06:18] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/monster/Evoker$EvokerSummonSpellGoal
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/animal/horse/SkeletonTrapGoal
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/monster/Strider
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/npc/Villager
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/effect/MobEffectInstance
+[13:06:19] [pool-4-thread-1/DEBUG] [mixin/]: Mixing UnbreakingMixin from ae2.mixins.json into net.minecraft.world.item.enchantment.DigDurabilityEnchantment
+[13:06:19] [pool-4-thread-1/DEBUG] [mixin/]: ae2.mixins.json:UnbreakingMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/Structure
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/structures/OceanRuinPieces$OceanRuinPiece
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/structures/SwampHutPiece
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$OceanMonumentPiece
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$WoodlandMansionPiece
+[13:06:19] [pool-4-thread-1/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/biome/Biome
+[13:06:19] [pool-4-thread-1/WARN] [AE2:C/]: Unable to find class com.simibubi.create.foundation.ponder.PonderWorld. Integration with PonderJS disabled.
+[13:06:20] [Render thread/DEBUG] [mixin/]: Mixing WrappedGenericStackTooltipModIdMixin from ae2.mixins.json into net.minecraft.client.gui.screens.Screen
+[13:06:20] [Render thread/DEBUG] [mixin/]: ae2.mixins.json:WrappedGenericStackTooltipModIdMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:20] [Render thread/DEBUG] [mixin/]: Mixing AbstractContainerScreenMixin from ae2.mixins.json into net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+[13:06:20] [Render thread/DEBUG] [mixin/]: ae2.mixins.json:AbstractContainerScreenMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:20] [Render thread/DEBUG] [mixin/]: Mixing ResizableSlotHighlightMixin from ae2.mixins.json into net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+[13:06:20] [Render thread/DEBUG] [mixin/]: ae2.mixins.json:ResizableSlotHighlightMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:20] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/Users/marras/Documents/Minecraft/working-on/DragonHord/build/moddev/artifacts/forge-1.20.1-47.1.47.jar%23186!/assets/.mcassetsroot' uses unexpected schema
+[13:06:20] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/Users/marras/Documents/Minecraft/working-on/DragonHord/build/moddev/artifacts/forge-1.20.1-47.1.47.jar%23186!/data/.mcassetsroot' uses unexpected schema
+[13:06:20] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[13:06:20] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[13:06:20] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[13:06:20] [Render thread/DEBUG] [ne.mi.co.ForgeI18n/CORE]: Loading I18N data entries: 6430
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ModWorkManager/LOADING]: Using 16 threads for parallel mod-loading
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLJavaModLanguageProvider/LOADING]: Loading FMLModContainer from classloader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef - got cpw.mods.cl.ModuleClassLoader@f1a45f8
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for net.minecraftforge.common.ForgeMod
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLJavaModLanguageProvider/LOADING]: Loading FMLModContainer from classloader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef - got cpw.mods.cl.ModuleClassLoader@f1a45f8
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for guideme.internal.GuideME
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.lo.Lo.LowCodeModTarget/LOADING]: Loading LowCodeModContainer from classloader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef - got cpw.mods.cl.ModuleClassLoader@f1a45f8
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.lo.LowCodeModContainer/LOADING]: Creating LowCodeModContainer for cmd
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLJavaModLanguageProvider/LOADING]: Loading FMLModContainer from classloader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef - got cpw.mods.cl.ModuleClassLoader@f1a45f8
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for mezz.jei.forge.JustEnoughItems
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLJavaModLanguageProvider/LOADING]: Loading FMLModContainer from classloader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef - got cpw.mods.cl.ModuleClassLoader@f1a45f8
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for appeng.core.AppEngBootstrap
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLJavaModLanguageProvider/LOADING]: Loading FMLModContainer from classloader cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef - got cpw.mods.cl.ModuleClassLoader@f1a45f8
+[13:06:20] [Render thread/DEBUG] [ne.mi.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for dragonshoard.DragonsHoard
+DRAGONS HOARD MAIN CLASS LOADED
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.fo.ForgeVersion/CORE]: Forge Version package package net.minecraftforge.versions.forge, Forge, version 47.1 from cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.fo.ForgeVersion/CORE]: Found Forge version 47.1.47
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.fo.ForgeVersion/CORE]: Found Forge spec 47.1
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.fo.ForgeVersion/CORE]: Found Forge group net.minecraftforge
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Config file jei-server.toml for jei tracking
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.mc.MCPVersion/CORE]: MCP Version package package net.minecraftforge.versions.mcp, Minecraft, version 1.20.1 from cpw.mods.modlauncher.TransformingClassLoader@2ceca2ef
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.mc.MCPVersion/CORE]: Found MC version information 1.20.1
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.ve.mc.MCPVersion/CORE]: Found MCP version information 20230612.114412
+[13:06:20] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.1.47, for MC 1.20.1 with MCP 20230612.114412
+[13:06:20] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.1.47 Initialized
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Config file Custom Music Discs.toml for dragons_hoard tracking
+[13:06:20] [modloading-worker-0/DEBUG] [dr.da.DiscManager/]: Found custom disc definition 'Protogen Party'.
+[13:06:20] [modloading-worker-0/INFO] [dr.da.DiscManager/]: Loaded 1 custom disc definitions.
+[13:06:20] [modloading-worker-0/DEBUG] [mixin/]: Mixing spatial.MinecraftServerMixin from ae2.mixins.json into net.minecraft.server.MinecraftServer
+[13:06:20] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:spatial.MinecraftServerMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.pl.Services/]: Loaded mezz.jei.forge.platform.PlatformHelper@6c69290f for service interface mezz.jei.common.platform.IPlatformHelper
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for dragons_hoard
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing dragonshoard.client.ClientSetup to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing dragonshoard.client.Client to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing dragonshoard.client.AdvSolarClient to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing dragonshoard.datagen.DHDataGenerators to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [mixin/]: Mixing TextureAtlasMixin from ae2.mixins.json into net.minecraft.client.renderer.texture.TextureAtlas
+[13:06:20] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:TextureAtlasMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: -Dio.netty.noUnsafe: false
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: Java version: 17
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe.theUnsafe: available
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe.copyMemory: available
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe.storeFence: available
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.Buffer.address: available
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: direct buffer constructor: unavailable
+java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+	at io.netty.util.internal.ReflectionUtil.trySetAccessible(ReflectionUtil.java:31) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.internal.PlatformDependent0$5.run(PlatformDependent0.java:288) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:318) ~[?:?] {}
+	at io.netty.util.internal.PlatformDependent0.<clinit>(PlatformDependent0.java:282) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.internal.PlatformDependent.isAndroid(PlatformDependent.java:333) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.internal.PlatformDependent.<clinit>(PlatformDependent.java:88) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.ConstantPool.<init>(ConstantPool.java:34) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.AttributeKey$1.<init>(AttributeKey.java:27) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.AttributeKey.<clinit>(AttributeKey.java:27) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at net.minecraftforge.network.NetworkConstants.<clinit>(NetworkConstants.java:34) ~[forge-1.20.1-47.1.47.jar%23185%23192!/:?] {re:classloading}
+	at net.minecraftforge.common.ForgeMod.<init>(ForgeMod.java:429) ~[forge-1.20.1-47.1.47.jar%23185%23192!/:?] {re:classloading}
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:?] {}
+	at java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500) ~[?:?] {}
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:481) ~[?:?] {}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.constructMod(FMLModContainer.java:68) ~[javafmllanguage-1.20.1-47.1.47.jar%23188!/:?] {}
+	at net.minecraftforge.fml.ModContainer.lambda$buildTransitionHandler$10(ModContainer.java:123) ~[fmlcore-1.20.1-47.1.47.jar%23187!/:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncRun.exec(CompletableFuture.java:1796) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.Bits.unaligned: available, true
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable
+java.lang.IllegalAccessException: class io.netty.util.internal.PlatformDependent0$7 (in module io.netty.common) cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to module io.netty.common
+	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+	at java.lang.reflect.AccessibleObject.checkAccess(AccessibleObject.java:674) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:561) ~[?:?] {}
+	at io.netty.util.internal.PlatformDependent0$7.run(PlatformDependent0.java:410) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:318) ~[?:?] {}
+	at io.netty.util.internal.PlatformDependent0.<clinit>(PlatformDependent0.java:401) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.internal.PlatformDependent.isAndroid(PlatformDependent.java:333) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.internal.PlatformDependent.<clinit>(PlatformDependent.java:88) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.ConstantPool.<init>(ConstantPool.java:34) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.AttributeKey$1.<init>(AttributeKey.java:27) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at io.netty.util.AttributeKey.<clinit>(AttributeKey.java:27) ~[netty-common-4.1.82.Final.jar%23121!/:4.1.82.Final] {}
+	at net.minecraftforge.network.NetworkConstants.<clinit>(NetworkConstants.java:34) ~[forge-1.20.1-47.1.47.jar%23185%23192!/:?] {re:classloading}
+	at net.minecraftforge.common.ForgeMod.<init>(ForgeMod.java:429) ~[forge-1.20.1-47.1.47.jar%23185%23192!/:?] {re:classloading}
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:?] {}
+	at java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500) ~[?:?] {}
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:481) ~[?:?] {}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.constructMod(FMLModContainer.java:68) ~[javafmllanguage-1.20.1-47.1.47.jar%23188!/:?] {}
+	at net.minecraftforge.fml.ModContainer.lambda$buildTransitionHandler$10(ModContainer.java:123) ~[fmlcore-1.20.1-47.1.47.jar%23187!/:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncRun.exec(CompletableFuture.java:1796) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.DirectByteBuffer.<init>(long, int): unavailable
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: sun.misc.Unsafe: available
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: maxDirectMemory: 2147483648 bytes (maybe)
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.tmpdir: /var/folders/0z/p2bqft6d4z1d74bcdtr1d58h0000gn/T (java.io.tmpdir)
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: Platform: MacOS
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.maxDirectMemory: -1 bytes
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.uninitializedArrayAllocationThreshold: -1
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.CleanerJava9/]: java.nio.ByteBuffer.cleaner(): available
+[13:06:20] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.noPreferDirect: false
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Loading config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-debug.ini
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Saving config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-debug.ini
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Loading config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-mod-id-format.ini
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Saving config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-mod-id-format.ini
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Loading config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-colors.ini
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Saving config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-colors.ini
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.co.ForgeMod/FORGEMOD]: Loading Network data for FML net version: FML3
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Loading config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-client.ini
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.co.co.fi.ConfigSerializer/]: Saving config file: /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/jei/jei-client.ini
+[13:06:20] [modloading-worker-0/INFO] [me.je.li.lo.PluginCaller/]: Sending ConfigManager...
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:minecraft...
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:gui...
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Config file forge-client.toml for forge tracking
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:debug...
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Config file forge-server.toml for forge tracking
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:forge_gui...
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ModLoadingContext/]: Attempted to register an empty config for type COMMON on mod forge
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: ae2:core...
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: dragons_hoard:jei_plugin...
+[13:06:20] [modloading-worker-0/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending ConfigManager: jei:internal...
+[13:06:20] [modloading-worker-0/INFO] [me.je.li.lo.PluginCaller/]: Sending ConfigManager took 4.676 ms
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for jei
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for forge
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.minecraftforge.client.ClientForgeMod to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.minecraftforge.client.ForgeHooksClient$ClientEvents to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.minecraftforge.client.model.data.ModelDataManager to FORGE
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.minecraftforge.common.ForgeSpawnEggItem$ColorRegisterHandler to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.minecraftforge.common.ForgeSpawnEggItem$CommonHandler to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for ae2
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Auto-subscribing appeng.datagen.AE2DataGenerators to MOD
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Config file guideme.toml for guideme tracking
+[13:06:20] [modloading-worker-0/DEBUG] [ne.mi.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for guideme
+[13:06:21] [Render thread/DEBUG] [ne.mi.co.ca.CapabilityManager/CAPABILITIES]: Attempting to automatically register: Lappeng/api/networking/IInWorldGridNodeHost;
+[13:06:21] [Render thread/DEBUG] [ne.mi.co.ca.CapabilityManager/CAPABILITIES]: Attempting to automatically register: Lnet/minecraftforge/energy/IEnergyStorage;
+[13:06:21] [Render thread/DEBUG] [ne.mi.co.ca.CapabilityManager/CAPABILITIES]: Attempting to automatically register: Lnet/minecraftforge/fluids/capability/IFluidHandler;
+[13:06:21] [Render thread/DEBUG] [ne.mi.co.ca.CapabilityManager/CAPABILITIES]: Attempting to automatically register: Lnet/minecraftforge/fluids/capability/IFluidHandlerItem;
+[13:06:21] [Render thread/DEBUG] [ne.mi.co.ca.CapabilityManager/CAPABILITIES]: Attempting to automatically register: Lnet/minecraftforge/items/IItemHandler;
+[13:06:21] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:forge for mod file /
+[13:06:21] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:guideme for mod file /Users/marras/.gradle/caches/8.8/transforms/5d9f3bd4b9f8da19994623406996d366/transformed/guideme-20.1.7.jar
+[13:06:21] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:cmd for mod file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/mods/CMD Files.jar
+[13:06:21] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:jei for mod file /Users/marras/.gradle/caches/8.8/transforms/3cda35a5c38cba06af0e66d5ececc168/transformed/jei-1.20.1-forge-15.0.0.12.jar
+[13:06:21] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:ae2 for mod file /Users/marras/.gradle/caches/8.8/transforms/b24325e226cb55a293b679341b8042aa/transformed/appliedenergistics2-forge-15.4.10.jar
+[13:06:21] [Render thread/DEBUG] [ne.mi.cl.lo.ClientModLoader/CORE]: Generating PackInfo named mod:dragons_hoard for mod file /Users/marras/Documents/Minecraft/working-on/DragonHord/build/classes/java/main
+[13:06:21] [Render thread/DEBUG] [mixin/]: Mixing ModelBakeryMixin from ae2.mixins.json into net.minecraft.client.resources.model.ModelBakery
+[13:06:21] [Render thread/DEBUG] [mixin/]: ae2.mixins.json:ModelBakeryMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:21] [Render thread/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[13:06:22] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type CLIENT
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/forge-client.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/forge-client.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/forge-client.toml for changes
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Loaded forge config file forge-client.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/guideme.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/guideme.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/guideme.toml for changes
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type COMMON
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/Custom Music Discs.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/Custom Music Discs.toml
+[13:06:22] [modloading-worker-0/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/config/Custom Music Discs.toml for changes
+[13:06:22] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[13:06:22] [Worker-Main-5/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[13:06:22] [Render thread/DEBUG] [ne.mi.fm.DeferredWorkQueue/LOADING]: Dispatching synchronous work for work queue COMMON_SETUP: 2 jobs
+[13:06:22] [Render thread/DEBUG] [ne.mi.fm.DeferredWorkQueue/LOADING]: Synchronous work queue completed in 12.70 ms
+[13:06:22] [Render thread/DEBUG] [ne.mi.fm.DeferredWorkQueue/LOADING]: Dispatching synchronous work for work queue SIDED_SETUP: 5 jobs
+[13:06:22] [Worker-Main-12/DEBUG] [mixin/]: Mixing VariantDeserializerMixin from ae2.mixins.json into net.minecraft.client.renderer.block.model.Variant$Deserializer
+[13:06:22] [Worker-Main-12/DEBUG] [mixin/]: ae2.mixins.json:VariantDeserializerMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:22] [Forge Version Check/DEBUG] [ne.mi.fm.VersionChecker/]: [forge] Received version check data:
+{
+  "homepage": "https://files.minecraftforge.net/net/minecraftforge/forge/",
+  "promos": {
+    "1.1-latest": "1.3.4.29",
+    "1.2.3-latest": "1.4.1.64",
+    "1.2.4-latest": "2.0.0.68",
+    "1.2.5-latest": "3.4.9.171",
+    "1.3.2-latest": "4.3.5.318",
+    "1.4.0-latest": "5.0.0.326",
+    "1.4.1-latest": "6.0.0.329",
+    "1.4.2-latest": "6.0.1.355",
+    "1.4.3-latest": "6.2.1.358",
+    "1.4.4-latest": "6.3.0.378",
+    "1.4.5-latest": "6.4.2.448",
+    "1.4.6-latest": "6.5.0.489",
+    "1.4.7-latest": "6.6.2.534",
+    "1.5-latest": "7.7.0.598",
+    "1.5.1-latest": "7.7.2.682",
+    "1.5.2-latest": "7.8.1.738",
+    "1.5.2-recommended": "7.8.1.738",
+    "1.6.1-latest": "8.9.0.775",
+    "1.6.2-latest": "9.10.1.871",
+    "1.6.2-recommended": "9.10.1.871",
+    "1.6.3-latest": "9.11.0.878",
+    "1.6.4-latest": "9.11.1.1345",
+    "1.6.4-recommended": "9.11.1.1345",
+    "1.7.2-latest": "10.12.2.1161",
+    "1.7.2-recommended": "10.12.2.1161",
+    "1.7.10-latest": "10.13.4.1614",
+    "1.7.10-recommended": "10.13.4.1614",
+    "1.8-latest": "11.14.4.1577",
+    "1.8-recommended": "11.14.4.1563",
+    "1.8.8-latest": "11.15.0.1655",
+    "1.8.9-latest": "11.15.1.2318",
+    "1.8.9-recommended": "11.15.1.2318",
+    "1.9-latest": "12.16.1.1938",
+    "1.9-recommended": "12.16.1.1887",
+    "1.9.4-latest": "12.17.0.2317",
+    "1.9.4-recommended": "12.17.0.2317",
+    "1.10-latest": "12.18.0.2000",
+    "1.10.2-latest": "12.18.3.2511",
+    "1.10.2-recommended": "12.18.3.2511",
+    "1.11-latest": "13.19.1.2199",
+    "1.11-recommended": "13.19.1.2189",
+    "1.11.2-latest": "13.20.1.2588",
+    "1.11.2-recommended": "13.20.1.2588",
+    "1.12-latest": "14.21.1.2443",
+    "1.12-recommended": "14.21.1.2387",
+    "1.12.1-latest": "14.22.1.2485",
+    "1.12.1-recommended": "14.22.1.2478",
+    "1.12.2-latest": "14.23.5.2864",
+    "1.12.2-recommended": "14.23.5.2859",
+    "1.13.2-latest": "25.0.223",
+    "1.14.2-latest": "26.0.63",
+    "1.14.3-latest": "27.0.60",
+    "1.14.4-latest": "28.2.30",
+    "1.14.4-recommended": "28.2.26",
+    "1.15-latest": "29.0.4",
+    "1.15.1-latest": "30.0.51",
+    "1.15.2-latest": "31.2.62",
+    "1.15.2-recommended": "31.2.57",
+    "1.16.1-latest": "32.0.108",
+    "1.16.2-latest": "33.0.61",
+    "1.16.3-latest": "34.1.42",
+    "1.16.3-recommended": "34.1.0",
+    "1.16.4-latest": "35.1.37",
+    "1.16.4-recommended": "35.1.4",
+    "1.16.5-latest": "36.2.42",
+    "1.16.5-recommended": "36.2.34",
+    "1.17.1-latest": "37.1.1",
+    "1.17.1-recommended": "37.1.1",
+    "1.18-latest": "38.0.17",
+    "1.18.1-latest": "39.1.2",
+    "1.18.1-recommended": "39.1.0",
+    "1.18.2-recommended": "40.3.0",
+    "1.18.2-latest": "40.3.12",
+    "1.19-latest": "41.1.0",
+    "1.19-recommended": "41.1.0",
+    "1.19.1-latest": "42.0.9",
+    "1.19.2-recommended": "43.5.0",
+    "1.19.2-latest": "43.5.2",
+    "1.19.3-latest": "44.1.23",
+    "1.19.3-recommended": "44.1.0",
+    "1.19.4-recommended": "45.4.0",
+    "1.19.4-latest": "45.4.5",
+    "1.20-latest": "46.0.14",
+    "1.20.1-recommended": "47.4.10",
+    "1.20.1-latest": "47.4.28",
+    "1.20.2-latest": "48.1.0",
+    "1.20.2-recommended": "48.1.0",
+    "1.20.3-latest": "49.0.2",
+    "1.20.4-latest": "49.2.12",
+    "1.20.4-recommended": "49.2.0",
+    "1.20.6-latest": "50.2.13",
+    "1.20.6-recommended": "50.2.0",
+    "1.21-latest": "51.0.33",
+    "1.21.1-latest": "52.1.19",
+    "1.21.1-recommended": "52.1.0",
+    "1.21.3-latest": "53.1.15",
+    "1.21.3-recommended": "53.1.0",
+    "1.21.4-latest": "54.1.21",
+    "1.21.4-recommended": "54.1.14",
+    "1.21.5-latest": "55.1.17",
+    "1.21.5-recommended": "55.1.0",
+    "1.21.6-latest": "56.0.9",
+    "1.21.7-latest": "57.0.3",
+    "1.21.8-latest": "58.1.25",
+    "1.21.8-recommended": "58.1.0",
+    "1.21.9-latest": "59.0.5",
+    "1.21.10-latest": "60.1.17",
+    "1.21.10-recommended": "60.1.0",
+    "1.21.11-latest": "61.2.3",
+    "1.21.11-recommended": "61.2.0",
+    "26.1-latest": "62.0.9",
+    "26.1.1-latest": "63.0.2",
+    "26.1.2-latest": "64.1.4",
+    "26.1.2-recommended": "64.1.0",
+    "26.2-latest": "65.1.4",
+    "26.2-recommended": "65.1.0",
+    "26.3-latest": "66.0.11"
+  }
+}
+[13:06:22] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.1.47 Target: 47.4.10
+[CustomDisk] Generated /Users/marras/Documents/Minecraft/working-on/DragonHord/run/mods/CMD Files.jar with 1 audio file(s).
+[13:06:22] [Render thread/DEBUG] [ne.mi.fm.DeferredWorkQueue/LOADING]: Synchronous work queue completed in 354.4 ms
+[13:06:23] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file Custom Music Discs.toml changed, sending notifies
+[13:06:23] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-client.toml changed, sending notifies
+[13:06:23] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[13:06:23] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file guideme.toml changed, sending notifies
+[DragonsHoard] Creative tab registered: true
+[13:06:24] [Render thread/DEBUG] [ne.mi.co.ForgeI18n/CORE]: Loading I18N data entries: 7660
+[13:06:24] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:06:24] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:06:24] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device CoreAudio Default
+[13:06:24] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:06:25] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:06:25] [Render thread/INFO] [gu.in.GuideReloadListener/]: Data driven guides: []
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 guideme:textures/atlas/gui.png-atlas
+[13:06:25] [Render thread/DEBUG] [gu.re.GuiAssets/]: Resetting 8 GUI sprites.
+[13:06:25] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 jei:textures/atlas/gui.png-atlas
+[13:06:25] [Realms Notification Availability checker #1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[13:06:36] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+dragons_hoard (version 0.0.6 -> 0.1.1)
+Things may not work well.
+[13:06:36] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:forge for mod file /
+[13:06:36] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:guideme for mod file /Users/marras/.gradle/caches/8.8/transforms/5d9f3bd4b9f8da19994623406996d366/transformed/guideme-20.1.7.jar
+[13:06:36] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:cmd for mod file /Users/marras/Documents/Minecraft/working-on/DragonHord/run/mods/CMD Files.jar
+[13:06:36] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:jei for mod file /Users/marras/.gradle/caches/8.8/transforms/3cda35a5c38cba06af0e66d5ececc168/transformed/jei-1.20.1-forge-15.0.0.12.jar
+[13:06:36] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:ae2 for mod file /Users/marras/.gradle/caches/8.8/transforms/b24325e226cb55a293b679341b8042aa/transformed/appliedenergistics2-forge-15.4.10.jar
+[13:06:36] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:dragons_hoard for mod file /Users/marras/Documents/Minecraft/working-on/DragonHord/build/classes/java/main
+[13:06:37] [Render thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/server/commands/SummonCommand
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.TestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.AutoCraftingTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.InscriberTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.P2PTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ItemP2PTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.MemoryCardTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.PatternProviderLockModePlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.PatternProviderPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SpatialTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.QnbTestPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.GuidebookPlot for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SubnetPlots for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ChannelTests for plots
+[13:06:37] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.AnnihilationPlaneTests for plots
+[13:06:37] [Worker-Main-4/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/raid/Raid
+[13:06:37] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 13 recipes
+[13:06:37] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1679 advancements
+[13:06:37] [Render thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save New World
+[13:06:37] [Render thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete New World
+[13:06:38] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[13:06:38] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type SERVER
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for ./saves/New World/serverconfig/jei-server.toml
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file ./saves/New World/serverconfig/jei-server.toml
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file ./saves/New World/serverconfig/jei-server.toml for changes
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for ./saves/New World/serverconfig/forge-server.toml
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file ./saves/New World/serverconfig/forge-server.toml
+[13:06:38] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file ./saves/New World/serverconfig/forge-server.toml for changes
+[13:06:38] [Server thread/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Loaded forge config file forge-server.toml
+[13:06:38] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PhantomSpawner
+[13:06:38] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PatrolSpawner
+[13:06:38] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/npc/CatSpawner
+[13:06:38] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/ai/village/VillageSiege
+[13:06:38] [Server thread/DEBUG] [mixin/]: Mixing chunkloading.ChunkMapMixin from ae2.mixins.json into net.minecraft.server.level.ChunkMap
+[13:06:38] [Server thread/DEBUG] [mixin/]: ae2.mixins.json:chunkloading.ChunkMapMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:38] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:06:39] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file jei-server.toml changed, sending notifies
+[13:06:39] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[13:06:39] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 55%
+[13:06:40] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[13:06:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 2646 ms
+[13:06:40] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[13:06:40] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[13:06:40] [Server thread/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@28ac1c94
+[13:06:40] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/NaturalSpawner
+[13:06:41] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 12, from 10
+[13:06:41] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[13:06:41] [Server thread/DEBUG] [mixin/]: Mixing EnchantmentHelperMixin from ae2.mixins.json into net.minecraft.world.item.enchantment.EnchantmentHelper
+[13:06:41] [Server thread/DEBUG] [mixin/]: ae2.mixins.json:EnchantmentHelperMixin: Class version 61 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[13:06:41] [Render thread/DEBUG] [io.ne.ch.MultithreadEventLoopGroup/]: -Dio.netty.eventLoopThreads: 32
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[13:06:41] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.noKeySetOptimization: false
+[13:06:41] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.selectorAutoRebuildThreshold: 512
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.in.PlatformDependent/]: org.jctools-core.MpscChunkedArrayQueue: available
+[13:06:41] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.processId: 37401 (auto-detected)
+[13:06:41] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv4Stack: false
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv6Addresses: false
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.NetUtilInitializations/]: Loopback interface: lo0 (lo0, 0:0:0:0:0:0:0:1%lo0)
+[13:06:41] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: Failed to get SOMAXCONN from sysctl and file /proc/sys/net/core/somaxconn. Default: 128
+[13:06:41] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.machineId: 3c:7d:0a:ff:fe:1e:0c:f9 (auto-detected)
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 32
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 32
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[13:06:41] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[13:06:41] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[13:06:41] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[13:06:41] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[13:06:41] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[13:06:41] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModData' to 'fml:handshake' sequence 0
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 0
+[13:06:41] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModList' to 'fml:handshake' sequence 1
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Logging into server with mod list [minecraft, forge, guideme, cmd, jei, ae2, dragons_hoard]
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'guideme:channel' : Version test of '1' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'dragons_hoard:main' : Version test of '1' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'jei:channel' : Version test of '1.0.0' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'ae2:main' : Version test of '1' from server : ACCEPTED
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from server
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 1
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted server connection
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 1 of type net.minecraftforge.network.HandshakeMessages$C2SModListReply
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client connection with modlist [minecraft, forge, guideme, cmd, jei, ae2, dragons_hoard]
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'guideme:channel' : Version test of '1' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'dragons_hoard:main' : Version test of '1' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'jei:channel' : Version test of '1.0.0' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'ae2:main' : Version test of '1' from client : ACCEPTED
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from client
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted client connection mod list
+[13:06:41] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config jei-server.toml' to 'fml:handshake' sequence 2
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 2
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 2 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[13:06:41] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config forge-server.toml' to 'fml:handshake' sequence 3
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 3
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[13:06:41] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 3
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 3
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 3 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[13:06:41] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[13:06:41] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Handshake complete!
+[13:06:41] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[13:06:41] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:a964c99f] logged in with entity id 88 at (11.807372352860645, -60.0, 0.03880532884735552)
+[13:06:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[13:06:41] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn
+[13:06:41] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver transitioning state from DISABLED to ENABLED
+[13:06:41] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: ae2:charger/ae2:charger/meteorite_compass
+[13:06:41] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: ae2:charger/ae2:charger/guide
+[13:06:41] [Render thread/WARN] [minecraft/ClientRecipeBook]: Unknown recipe category: ae2:charger/ae2:charger/charged_certus_quartz_crystal
+[13:06:41] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.RecipesUpdatedEvent
+[13:06:41] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.event.TagsUpdatedEvent
+[13:06:41] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver transitioning state from ENABLED to JEI_STARTED
+[13:06:41] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: ae2:core...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering item subtypes: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering item subtypes took 1.276 ms
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: ae2:core...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering fluid subtypes: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering fluid subtypes took 618.7 μs
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 43.11 milliseconds
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: ae2:core...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering ingredients: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering ingredients took 43.74 ms
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: ae2:core...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering categories: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering categories took 14.22 ms
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: ae2:core...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering vanilla category extensions: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering vanilla category extensions took 1.330 ms
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: ae2:core...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipe catalysts: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipe catalysts took 1.017 ms
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:debug...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:forge_gui...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: ae2:core...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.re.AdvancedRegistration/]: Added recipe manager plugin: class appeng.integration.modules.jei.FacadeRegistryPlugin
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: dragons_hoard:jei_plugin...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering advanced plugins: jei:internal...
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering advanced plugins took 813.2 μs
+[13:06:41] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry...
+[13:06:41] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building recipe registry took 5.487 ms
+[13:06:41] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes...
+[13:06:41] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft...
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:crafting
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:crafting
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:stonecutting
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:furnace
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:smoking
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:blasting
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:campfire
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:fuel
+[13:06:41] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:anvil
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:smithing
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:compostable
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: minecraft:brewing
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 155.7 milliseconds
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:debug...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:forge_gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: ae2:core...
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:inscriber
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:charger
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:condenser
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:entropy
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:item_transformation
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:attunement
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: jei:information
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: jei:information
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: jei:information
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: jei:information
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: jei:information
+[13:06:42] [Render thread/DEBUG] [me.je.li.re.RecipeManagerInternal/]: Adding recipes: ae2:certus_growth
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: ae2:core took 19.20 milliseconds
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: dragons_hoard:jei_plugin...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: jei:internal...
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes took 175.7 ms
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:minecraft...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:debug...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:forge_gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: ae2:core...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: dragons_hoard:jei_plugin...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes transfer handlers: jei:internal...
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering recipes transfer handlers took 2.576 ms
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime...
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:minecraft...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:debug...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:forge_gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: ae2:core...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: dragons_hoard:jei_plugin...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering gui handlers: jei:internal...
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering gui handlers took 4.466 ms
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:minecraft...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:debug...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:forge_gui...
+[13:06:42] [Render thread/INFO] [me.je.gu.st.JeiGuiStarter/]: Starting JEI GUI
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list...
+[13:06:42] [Render thread/DEBUG] [me.je.gu.in.IngredientListElementFactory/]: Registering ingredients: ItemStack
+[13:06:42] [Render thread/DEBUG] [me.je.gu.in.IngredientListElementFactory/]: Registering ingredients: FluidStack
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient list took 2.163 ms
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter...
+[13:06:42] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Adding 2158 ingredients
+[13:06:42] [Render thread/DEBUG] [io.ne.ut.in.ThreadLocalRandom/]: -Dio.netty.initialSeedUniquifier: 0xd91cd41c3f292b80
+[13:06:42] [Render thread/INFO] [me.je.gu.in.IngredientFilter/]: Added 2158 ingredients
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building ingredient filter took 163.9 ms
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:forge_gui took 218.8 milliseconds
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: ae2:core...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: dragons_hoard:jei_plugin...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering Runtime: jei:internal...
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Registering Runtime took 219.4 ms
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Building runtime took 228.7 ms
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:minecraft...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:debug...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:forge_gui...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: ae2:core...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: dragons_hoard:jei_plugin...
+[13:06:42] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime: jei:internal...
+[13:06:42] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime took 1.329 ms
+[13:06:42] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 499.3 ms
+[13:06:42] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 126 advancements
+[13:06:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Set the time to 1000]
+[13:06:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the time to 1000
+[13:07:32] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:07:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[13:07:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[13:07:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[13:07:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/ae2:spatial_storage
+[13:07:32] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save New World
+[13:07:32] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete New World
+[13:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Killed 103 entities]
+[13:08:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 103 entities
+[13:08:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Killed 170 entities]
+[13:08:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 170 entities
+[13:08:50] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 129 advancements
+[13:08:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Killed 228 entities]
+[13:08:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 228 entities
+[13:08:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Killed 185 entities]
+[13:08:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 185 entities
+[13:09:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Killed 165 entities]
+[13:09:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 165 entities
+[13:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Killed 297 entities]
+[13:09:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed 297 entities
+[13:09:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Set own game mode to Survival Mode]
+[13:09:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+[13:10:05] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:10:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[13:10:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[13:10:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[13:10:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/ae2:spatial_storage
+[13:10:05] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save New World
+[13:10:05] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete New World
+[13:10:08] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[13:10:08] [Render thread/INFO] [me.je.fo.st.StartEventObserver/]: JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[13:10:08] [Render thread/INFO] [me.je.li.st.JeiStarter/]: Stopping JEI
+[13:10:08] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable...
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:minecraft...
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:gui...
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:debug...
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:forge_gui...
+[13:10:08] [Render thread/INFO] [me.je.fo.pl.fo.ForgeGuiPlugin/]: Stopping JEI GUI
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: ae2:core...
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: dragons_hoard:jei_plugin...
+[13:10:08] [Render thread/DEBUG] [me.je.li.lo.PluginCallerTimerRunnable/]: Sending Runtime Unavailable: jei:internal...
+[13:10:08] [Render thread/INFO] [me.je.li.lo.PluginCaller/]: Sending Runtime Unavailable took 6.023 ms
+[13:10:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[13:10:08] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/ae2:spatial_storage
+[13:10:09] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save New World
+[13:10:09] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete New World
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (New World): All chunks are saved
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:10:09] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+[13:10:10] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+
+BUILD SUCCESSFUL in 4m
+7 actionable tasks: 1 executed, 6 up-to-date

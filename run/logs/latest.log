@@ -1,0 +1,193 @@
+[14Oct2026 13:06:13.321] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /Users/marras/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.forgeVersion, 47.1.47, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[14Oct2026 13:06:13.324] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.10+10.0.10+main.22f00f84 starting: java version 17.0.20.1 by Eclipse Adoptium; OS Mac OS X arch x86_64 version 14.8.9
+[14Oct2026 13:06:13.419] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[14Oct2026 13:06:13.543] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[14Oct2026 13:06:13.591] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[14Oct2026 13:06:13.599] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.4
+[14Oct2026 13:06:13.608] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.3
+[14Oct2026 13:06:13.624] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.2
+[14Oct2026 13:06:13.640] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.1
+[14Oct2026 13:06:13.662] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.1 got version 4.1
+[14Oct2026 13:06:13.756] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/Users/marras/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23181!/ Service=ModLauncher Env=CLIENT
+[14Oct2026 13:06:13.760] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: AMD Radeon Pro 5500 XT OpenGL Engine GL version 4.1 ATI-5.5.20, ATI Technologies Inc.
+[14Oct2026 13:06:13.969] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.1.47/62b2f9c443dd74c21edf523fd3abfbac16bddacb/fmlcore-1.20.1-47.1.47.jar is missing mods.toml file
+[14Oct2026 13:06:13.970] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.1.47/57b4103e32ac0f74b33e704bfe2b9df1c6200edf/javafmllanguage-1.20.1-47.1.47.jar is missing mods.toml file
+[14Oct2026 13:06:13.971] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.1.47/5f3513af8ed4fcab2417c15251cf201d688533a6/lowcodelanguage-1.20.1-47.1.47.jar is missing mods.toml file
+[14Oct2026 13:06:13.972] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /Users/marras/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.1.47/ebc707d73d74451493fb5b5252dc6cf6b1bf1795/mclanguage-1.20.1-47.1.47.jar is missing mods.toml file
+[14Oct2026 13:06:14.044] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[14Oct2026 13:06:15.271] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /Users/marras/.gradle/caches/neoformruntime/assets, --assetIndex, 5]
+[14Oct2026 13:06:15.582] [main/INFO] [mixin/]: Remapping refMap ae2.mixins.refmap.json using /Users/marras/Documents/Minecraft/working-on/DragonHord/build/moddev/artifacts/intermediateToNamed.srg
+[14Oct2026 13:06:18.910] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 84 milliseconds
+[14Oct2026 13:06:19.863] [pool-4-thread-1/WARN] [AE2:C/]: Unable to find class com.simibubi.create.foundation.ponder.PonderWorld. Integration with PonderJS disabled.
+[14Oct2026 13:06:20.278] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/Users/marras/Documents/Minecraft/working-on/DragonHord/build/moddev/artifacts/forge-1.20.1-47.1.47.jar%23186!/assets/.mcassetsroot' uses unexpected schema
+[14Oct2026 13:06:20.279] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/Users/marras/Documents/Minecraft/working-on/DragonHord/build/moddev/artifacts/forge-1.20.1-47.1.47.jar%23186!/data/.mcassetsroot' uses unexpected schema
+[14Oct2026 13:06:20.290] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14Oct2026 13:06:20.294] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[14Oct2026 13:06:20.349] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[14Oct2026 13:06:20.754] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.1.47, for MC 1.20.1 with MCP 20230612.114412
+[14Oct2026 13:06:20.755] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.1.47 Initialized
+[14Oct2026 13:06:20.759] [modloading-worker-0/INFO] [dragonshoard.datagen.DiscManager/]: Loaded 1 custom disc definitions.
+[14Oct2026 13:06:20.862] [modloading-worker-0/INFO] [mezz.jei.library.load.PluginCaller/]: Sending ConfigManager...
+[14Oct2026 13:06:20.868] [modloading-worker-0/INFO] [mezz.jei.library.load.PluginCaller/]: Sending ConfigManager took 4.676 ms
+[14Oct2026 13:06:21.761] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[14Oct2026 13:06:22.060] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[14Oct2026 13:06:22.117] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[14Oct2026 13:06:22.119] [Worker-Main-5/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[14Oct2026 13:06:22.400] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.1.47 Target: 47.4.10
+[14Oct2026 13:06:24.888] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[14Oct2026 13:06:24.888] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[14Oct2026 13:06:24.979] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device CoreAudio Default
+[14Oct2026 13:06:24.980] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[14Oct2026 13:06:25.053] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[14Oct2026 13:06:25.063] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[14Oct2026 13:06:25.063] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[14Oct2026 13:06:25.065] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[14Oct2026 13:06:25.065] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[14Oct2026 13:06:25.069] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[14Oct2026 13:06:25.070] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[14Oct2026 13:06:25.071] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[14Oct2026 13:06:25.075] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[14Oct2026 13:06:25.220] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[14Oct2026 13:06:25.338] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[14Oct2026 13:06:25.339] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[14Oct2026 13:06:25.340] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[14Oct2026 13:06:25.341] [Render thread/INFO] [guideme.internal.GuideReloadListener/]: Data driven guides: []
+[14Oct2026 13:06:25.345] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 guideme:textures/atlas/gui.png-atlas
+[14Oct2026 13:06:25.345] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 jei:textures/atlas/gui.png-atlas
+[14Oct2026 13:06:25.507] [Realms Notification Availability checker #1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[14Oct2026 13:06:36.404] [Render thread/WARN] [net.minecraftforge.common.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+dragons_hoard (version 0.0.6 -> 0.1.1)
+Things may not work well.
+[14Oct2026 13:06:37.335] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.TestPlots for plots
+[14Oct2026 13:06:37.338] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.AutoCraftingTestPlots for plots
+[14Oct2026 13:06:37.338] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.InscriberTestPlots for plots
+[14Oct2026 13:06:37.342] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.P2PTestPlots for plots
+[14Oct2026 13:06:37.343] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ItemP2PTestPlots for plots
+[14Oct2026 13:06:37.343] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.MemoryCardTestPlots for plots
+[14Oct2026 13:06:37.343] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.PatternProviderLockModePlots for plots
+[14Oct2026 13:06:37.343] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.PatternProviderPlots for plots
+[14Oct2026 13:06:37.343] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SpatialTestPlots for plots
+[14Oct2026 13:06:37.344] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.QnbTestPlots for plots
+[14Oct2026 13:06:37.344] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.GuidebookPlot for plots
+[14Oct2026 13:06:37.344] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SubnetPlots for plots
+[14Oct2026 13:06:37.344] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ChannelTests for plots
+[14Oct2026 13:06:37.344] [Render thread/INFO] [AE2:C/]: Scanning class appeng.server.testplots.AnnihilationPlaneTests for plots
+[14Oct2026 13:06:37.584] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 13 recipes
+[14Oct2026 13:06:37.635] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1679 advancements
+[14Oct2026 13:06:38.025] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[14Oct2026 13:06:38.025] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[14Oct2026 13:06:38.229] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[14Oct2026 13:06:40.269] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[14Oct2026 13:06:40.269] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[14Oct2026 13:06:40.269] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[14Oct2026 13:06:40.269] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[14Oct2026 13:06:40.269] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[14Oct2026 13:06:40.745] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 55%
+[14Oct2026 13:06:40.884] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[14Oct2026 13:06:40.886] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 2646 ms
+[14Oct2026 13:06:41.076] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[14Oct2026 13:06:41.078] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[14Oct2026 13:06:41.138] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[14Oct2026 13:06:41.517] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[14Oct2026 13:06:41.567] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:a964c99f] logged in with entity id 88 at (11.807372352860645, -60.0, 0.03880532884735552)
+[14Oct2026 13:06:41.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[14Oct2026 13:06:41.676] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn
+[14Oct2026 13:06:41.676] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver transitioning state from DISABLED to ENABLED
+[14Oct2026 13:06:41.682] [Render thread/WARN] [net.minecraft.client.ClientRecipeBook/]: Unknown recipe category: ae2:charger/ae2:charger/meteorite_compass
+[14Oct2026 13:06:41.689] [Render thread/WARN] [net.minecraft.client.ClientRecipeBook/]: Unknown recipe category: ae2:charger/ae2:charger/guide
+[14Oct2026 13:06:41.689] [Render thread/WARN] [net.minecraft.client.ClientRecipeBook/]: Unknown recipe category: ae2:charger/ae2:charger/charged_certus_quartz_crystal
+[14Oct2026 13:06:41.810] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.RecipesUpdatedEvent
+[14Oct2026 13:06:41.817] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.event.TagsUpdatedEvent
+[14Oct2026 13:06:41.817] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver transitioning state from ENABLED to JEI_STARTED
+[14Oct2026 13:06:41.818] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Starting JEI...
+[14Oct2026 13:06:41.822] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering item subtypes...
+[14Oct2026 13:06:41.823] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering item subtypes took 1.276 ms
+[14Oct2026 13:06:41.823] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering fluid subtypes...
+[14Oct2026 13:06:41.824] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering fluid subtypes took 618.7 μs
+[14Oct2026 13:06:41.825] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering ingredients...
+[14Oct2026 13:06:41.868] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 43.11 milliseconds
+[14Oct2026 13:06:41.869] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering ingredients took 43.74 ms
+[14Oct2026 13:06:41.874] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering categories...
+[14Oct2026 13:06:41.888] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering categories took 14.22 ms
+[14Oct2026 13:06:41.889] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering vanilla category extensions...
+[14Oct2026 13:06:41.890] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering vanilla category extensions took 1.330 ms
+[14Oct2026 13:06:41.891] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipe catalysts...
+[14Oct2026 13:06:41.892] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipe catalysts took 1.017 ms
+[14Oct2026 13:06:41.893] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering advanced plugins...
+[14Oct2026 13:06:41.894] [Render thread/INFO] [mezz.jei.library.load.registration.AdvancedRegistration/]: Added recipe manager plugin: class appeng.integration.modules.jei.FacadeRegistryPlugin
+[14Oct2026 13:06:41.894] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering advanced plugins took 813.2 μs
+[14Oct2026 13:06:41.894] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building recipe registry...
+[14Oct2026 13:06:41.900] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building recipe registry took 5.487 ms
+[14Oct2026 13:06:41.901] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes...
+[14Oct2026 13:06:42.057] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 155.7 milliseconds
+[14Oct2026 13:06:42.076] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering recipes: ae2:core took 19.20 milliseconds
+[14Oct2026 13:06:42.077] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes took 175.7 ms
+[14Oct2026 13:06:42.078] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes transfer handlers...
+[14Oct2026 13:06:42.081] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes transfer handlers took 2.576 ms
+[14Oct2026 13:06:42.086] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building runtime...
+[14Oct2026 13:06:42.089] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering gui handlers...
+[14Oct2026 13:06:42.094] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering gui handlers took 4.466 ms
+[14Oct2026 13:06:42.095] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering Runtime...
+[14Oct2026 13:06:42.097] [Render thread/INFO] [mezz.jei.gui.startup.JeiGuiStarter/]: Starting JEI GUI
+[14Oct2026 13:06:42.097] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building ingredient list...
+[14Oct2026 13:06:42.099] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building ingredient list took 2.163 ms
+[14Oct2026 13:06:42.099] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building ingredient filter...
+[14Oct2026 13:06:42.113] [Render thread/INFO] [mezz.jei.gui.ingredients.IngredientFilter/]: Adding 2158 ingredients
+[14Oct2026 13:06:42.262] [Render thread/INFO] [mezz.jei.gui.ingredients.IngredientFilter/]: Added 2158 ingredients
+[14Oct2026 13:06:42.263] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building ingredient filter took 163.9 ms
+[14Oct2026 13:06:42.314] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering Runtime: jei:forge_gui took 218.8 milliseconds
+[14Oct2026 13:06:42.315] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering Runtime took 219.4 ms
+[14Oct2026 13:06:42.315] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Building runtime took 228.7 ms
+[14Oct2026 13:06:42.315] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime...
+[14Oct2026 13:06:42.317] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime took 1.329 ms
+[14Oct2026 13:06:42.317] [Render thread/INFO] [mezz.jei.core.util.LoggedTimer/]: Starting JEI took 499.3 ms
+[14Oct2026 13:06:42.713] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 126 advancements
+[14Oct2026 13:06:53.364] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 1000]
+[14Oct2026 13:06:53.373] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 1000
+[14Oct2026 13:07:32.734] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[14Oct2026 13:07:32.745] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[14Oct2026 13:07:32.753] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[14Oct2026 13:07:32.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[14Oct2026 13:07:32.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/ae2:spatial_storage
+[14Oct2026 13:08:44.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 103 entities]
+[14Oct2026 13:08:44.847] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 103 entities
+[14Oct2026 13:08:50.130] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 170 entities]
+[14Oct2026 13:08:50.134] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 170 entities
+[14Oct2026 13:08:50.636] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 129 advancements
+[14Oct2026 13:08:53.547] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 228 entities]
+[14Oct2026 13:08:53.554] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 228 entities
+[14Oct2026 13:08:58.541] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 185 entities]
+[14Oct2026 13:08:58.543] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 185 entities
+[14Oct2026 13:09:01.601] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 165 entities]
+[14Oct2026 13:09:01.605] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 165 entities
+[14Oct2026 13:09:09.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Killed 297 entities]
+[14Oct2026 13:09:09.334] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed 297 entities
+[14Oct2026 13:09:56.858] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set own game mode to Survival Mode]
+[14Oct2026 13:09:56.859] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set own game mode to Survival Mode
+[14Oct2026 13:10:05.478] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[14Oct2026 13:10:05.489] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[14Oct2026 13:10:05.496] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[14Oct2026 13:10:05.497] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[14Oct2026 13:10:05.497] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/ae2:spatial_storage
+[14Oct2026 13:10:08.342] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[14Oct2026 13:10:08.342] [Render thread/INFO] [mezz.jei.forge.startup.StartEventObserver/]: JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[14Oct2026 13:10:08.342] [Render thread/INFO] [mezz.jei.library.startup.JeiStarter/]: Stopping JEI
+[14Oct2026 13:10:08.343] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime Unavailable...
+[14Oct2026 13:10:08.344] [Render thread/INFO] [mezz.jei.forge.plugins.forge.ForgeGuiPlugin/]: Stopping JEI GUI
+[14Oct2026 13:10:08.349] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime Unavailable took 6.023 ms
+[14Oct2026 13:10:08.383] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[14Oct2026 13:10:08.384] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[14Oct2026 13:10:08.389] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[14Oct2026 13:10:08.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[14Oct2026 13:10:08.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[14Oct2026 13:10:08.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[14Oct2026 13:10:08.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[14Oct2026 13:10:09.173] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[14Oct2026 13:10:09.173] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[14Oct2026 13:10:09.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/ae2:spatial_storage
+[14Oct2026 13:10:09.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (New World): All chunks are saved
+[14Oct2026 13:10:09.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14Oct2026 13:10:09.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14Oct2026 13:10:09.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[14Oct2026 13:10:09.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[14Oct2026 13:10:10.618] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
