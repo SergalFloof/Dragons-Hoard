@@ -2,7 +2,6 @@
 
   "block.dragons_hoard.advanced_inscriber": "Advanced Inscriber",
   "block.dragons_hoard.crystal_growth": "Crystal Growth Chamber",
-  "itemGroup.dragons_hoard.item_group": "Dragons Hoard",
   "gui.dragons_hoard.advanced_inscriber": "Advanced Inscriber",
   "gui.dragons_hoard.crystal_growth": "Crystal Growth Chamber",
   "block.dragons_hoard.basic_solar_panel": "Basic Solar Panel",
@@ -30,6 +29,8 @@
   "dragons_hoard.tooltip.output": "Max Output: %s AE/t",
   "dragons_hoard.tooltip.capacity": "Capacity: %s AE",
   "dragons_hoard.tooltip.power_tier": "Tier: %s",
-  "itemGroup.dragons_hoard": "Advanced Solar Panels"
-  "itemGroup.customdisk.custom_discs": "Custom Discs",
+  
+  "itemGroup.dragons_hoard.item_group": "AE2 Items",
+  "itemGroup.dragons_hoard": "Advanced Solar Panels",
+  "itemGroup.dragons_hoard.cmd": "Custom Discs"
 }

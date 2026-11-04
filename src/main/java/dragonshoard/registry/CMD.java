@@ -4,12 +4,11 @@ package dragonshoard.registry;
 import java.io.IOException;
 import java.util.List;
 
-import dragonshoard.cmd.FMLPlayerEventHandler;
-import dragonshoard.cmd.ModNetwork;
+import dragonshoard.cmd.cmd.FMLPlayerEventHandler;
+import dragonshoard.cmd.cmd.ModNetwork;
+import dragonshoard.cmd.datagen.DiscManager;
+import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
 import dragonshoard.config.CMDConfig;
-import dragonshoard.datagen.DiscManager;
-import dragonshoard.datagen.DiscManager.DiscDefinition;
-
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;

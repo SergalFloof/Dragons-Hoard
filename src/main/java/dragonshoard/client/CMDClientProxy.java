@@ -17,7 +17,7 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.cmd.ItemCustomRecord;
+import dragonshoard.cmd.cmd.ItemCustomRecord;
 import dragonshoard.config.CMDConfig;
 import dragonshoard.registry.ModItems;
 import net.minecraft.world.item.Item;

@@ -1,8 +1,7 @@
 package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.client.render.effects.CrystalGrowthLightningFX;
-
+import dragonshoard.ae2.render.effects.CrystalGrowthLightningFX;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 

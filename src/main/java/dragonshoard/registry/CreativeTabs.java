@@ -4,7 +4,7 @@ package dragonshoard.registry;
 import java.util.List;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.datagen.DiscManager.DiscDefinition;
+import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.ModItems;
 
 import net.minecraft.core.registries.Registries;

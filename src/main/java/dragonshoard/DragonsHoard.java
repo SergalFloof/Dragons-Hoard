@@ -1,6 +1,6 @@
 package dragonshoard;
 
-import dragonshoard.item.AETItems;
+import dragonshoard.ae2.item.AETItems;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
