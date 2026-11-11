@@ -1,10 +1,7 @@
 
 package dragonshoard.registry;
 
-import java.util.List;
-
 import dragonshoard.DragonsHoard;
-import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.ModItems;
 
 import net.minecraft.core.registries.Registries;
@@ -23,28 +20,6 @@ public class CreativeTabs {
             DeferredRegister.create(
                     Registries.CREATIVE_MODE_TAB,
                     DragonsHoard.MOD_ID
-            );
-
-    public static final RegistryObject<CreativeModeTab> ITEM_GROUP =
-            CREATIVE_TABS.register(
-                    "item_group",
-                    () -> CreativeModeTab.builder()
-                            .title(Component.translatable(
-                                    "itemGroup.dragons_hoard.item_group"
-                            ))
-                            .icon(() -> new ItemStack(
-                                    AE2.ADVANCED_INSCRIBER_ITEM.get()
-                            ))
-                            .displayItems((parameters, output) -> {
-                                output.accept(AE2.ADVANCED_INSCRIBER_ITEM.get());
-                                output.accept(AE2.CRYSTAL_GROWTH_ITEM.get());
-                                output.accept(AE2.ITEM_BASIC_SOLAR_PANEL.get());
-                                output.accept(AE2.ITEM_ADVANCED_SOLAR_PANEL.get());
-                                output.accept(AE2.ITEM_HYBRID_SOLAR_PANEL.get());
-                                output.accept(AE2.ITEM_ULTIMATE_SOLAR_PANEL.get());
-                                output.accept(AE2.ITEM_QUANTUM_SOLAR_PANEL.get());
-                            })
-                            .build()
             );
 
     public static final RegistryObject<CreativeModeTab> CUSTOM_DISCS =

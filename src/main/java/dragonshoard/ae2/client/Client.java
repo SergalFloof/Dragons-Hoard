@@ -2,7 +2,6 @@ package dragonshoard.ae2.client;
 
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.StyleManager;
-import dragonshoard.DragonsHoard;
 import dragonshoard.ae2.gui.advancedInscriber.AdvancedInscriberRootPanel;
 import dragonshoard.ae2.gui.crystalGrowth.CrystalGrowthRootPanel;
 import dragonshoard.ae2.render.AdvancedInscriberTESR;
@@ -13,23 +12,12 @@ import dragonshoard.registry.AE2;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
-
-@Mod.EventBusSubscriber(
-        modid = DragonsHoard.MOD_ID,
-        bus = Mod.EventBusSubscriber.Bus.MOD,
-        value = Dist.CLIENT
-)
 public class Client {
-
-    @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
+public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
         	
         	ItemBlockRenderTypes.setRenderLayer(

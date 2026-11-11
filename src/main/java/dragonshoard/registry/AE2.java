@@ -38,6 +38,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -252,8 +254,13 @@ public class AE2 {
 		MENUS.register(modEventBus);
 		RECIPE_TYPES.register(modEventBus);
 		RECIPE_SERIALIZERS.register(modEventBus);
+		AE2CreativeTabs.register(modEventBus);
 
 		modEventBus.addListener(AE2::commonSetup);
+		DistExecutor.safeRunWhenOn(
+				Dist.CLIENT,
+				() -> () -> AE2Client.register(modEventBus)
+		);
 	}
 
 	private static void commonSetup(final FMLCommonSetupEvent event) {

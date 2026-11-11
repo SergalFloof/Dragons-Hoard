@@ -25,14 +25,14 @@ side="BOTH"
 
 [[dependencies.dragons_hoard]]
 modId="ae2"
-mandatory=true
+mandatory=false
 versionRange="[15.4.10,)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.dragons_hoard]]
 modId="guideme"
-mandatory=true
+mandatory=false
 versionRange="[20.1.7,20.2.0)"
 ordering="AFTER"
 side="BOTH"

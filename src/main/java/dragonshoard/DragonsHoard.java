@@ -1,6 +1,5 @@
 package dragonshoard;
 
-import dragonshoard.ae2.item.AETItems;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
@@ -8,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 //import dragonshoard.registry.Particles;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -38,15 +38,17 @@ public class DragonsHoard {
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
 
-        AE2.register(modEventBus);
-        //Particles.register(modEventBus);
-        
+        if (ModList.get().isLoaded("ae2")) {
+            AE2.register(modEventBus);
+            modEventBus.addListener(this::checkCreativeTab);
+            System.out.println("[DragonsHoard] Applied Energistics 2 detected. AE2 content enabled.");
+        } else {
+            System.out.println("[DragonsHoard] Applied Energistics 2 not found. Skipping AE2 content.");
+        }
+
+        // Standalone registrations do not require Applied Energistics 2.
         CMD.register();
-
         CreativeTabs.register(modEventBus);
-        modEventBus.addListener(this::checkCreativeTab);
-
-        AETItems.init();
     }
     
  
