@@ -1,10 +1,10 @@
-package forestry.api.gui.events;
+package dragonshoard.forestry.api.gui.events;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.gui.IGuiElement;
-import forestry.api.gui.IWindowElement;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.IWindowElement;
 
 @SideOnly(Side.CLIENT)
 public class GuiEvent extends GuiElementEvent {

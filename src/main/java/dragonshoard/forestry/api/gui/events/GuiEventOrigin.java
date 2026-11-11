@@ -1,4 +1,4 @@
-package forestry.api.gui.events;
+package dragonshoard.forestry.api.gui.events;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -6,8 +6,8 @@ import java.util.Collection;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.gui.IElementGroup;
-import forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.IElementGroup;
+import dragonshoard.forestry.api.gui.IGuiElement;
 
 @SideOnly(Side.CLIENT)
 public enum GuiEventOrigin {

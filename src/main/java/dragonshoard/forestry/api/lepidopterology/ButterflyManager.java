@@ -1,4 +1,4 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import javax.annotation.Nullable;
 

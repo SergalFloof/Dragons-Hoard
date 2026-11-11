@@ -1,4 +1,4 @@
-package forestry.api.gui.style;
+package dragonshoard.forestry.api.gui.style;
 
 public interface ITextStyle {
 
