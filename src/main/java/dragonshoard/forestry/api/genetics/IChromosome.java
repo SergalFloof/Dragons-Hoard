@@ -1,6 +1,6 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 /**
  * Implementations other than Forestry's default one are not supported!

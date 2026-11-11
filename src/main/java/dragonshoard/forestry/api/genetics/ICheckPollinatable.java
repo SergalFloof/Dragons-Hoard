@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 /**
  * Used to check for pollination traits without altering the world by changing

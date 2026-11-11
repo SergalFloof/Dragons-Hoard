@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 /*
  * Interface to be implemented by the enums representing the various chromosomes

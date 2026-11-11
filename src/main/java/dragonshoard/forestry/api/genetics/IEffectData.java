@@ -1,7 +1,7 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 /**
  * Container to hold some temporary data for bee, tree and butterfly effects.

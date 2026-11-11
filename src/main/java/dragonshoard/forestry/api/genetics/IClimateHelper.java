@@ -1,9 +1,9 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import java.util.Collection;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 
 public interface IClimateHelper {
 	/**

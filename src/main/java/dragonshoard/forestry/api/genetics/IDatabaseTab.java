@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import javax.annotation.Nullable;
 
@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.gui.IDatabaseElement;
+import dragonshoard.forestry.api.gui.IDatabaseElement;
 
 /**
  * A tab of the database screen that shows some information about a {@link IIndividual}.

@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -6,7 +6,7 @@ import java.util.Collections;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 
-import forestry.api.apiculture.IBeekeepingMode;
+import dragonshoard.forestry.api.apiculture.IBeekeepingMode;
 
 /**
  * Keeps track of who bred, discovered, and researched which species in a world.
