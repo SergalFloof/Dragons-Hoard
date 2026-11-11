@@ -275,7 +275,7 @@ public class TileCarpenter extends TilePowered
         );
 
         net.minecraft.world.Container inventory =
-                new forestry.core.inventory.wrappers.InventoryMapper(
+                new dragonshoard.forestry.core.inventory.wrappers.InventoryMapper(
                         this,
                         InventoryCarpenter.SLOT_INVENTORY_1,
                         InventoryCarpenter.SLOT_INVENTORY_COUNT

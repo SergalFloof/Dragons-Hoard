@@ -312,7 +312,7 @@ public class TileHive extends BlockEntity
 
         ResourceKey<DamageType> damageTypeKey = ResourceKey.create(
                 Registries.DAMAGE_TYPE,
-                new ResourceLocation(forestry.core.config.Constants.MOD_ID, "bee_hive")
+                new ResourceLocation(dragonshoard.forestry.core.config.Constants.MOD_ID, "bee_hive")
         );
 
         Holder<DamageType> damageType = entity.level()

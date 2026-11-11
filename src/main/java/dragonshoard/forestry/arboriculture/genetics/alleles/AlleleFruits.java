@@ -20,11 +20,11 @@ import dragonshoard.forestry.arboriculture.FruitProviderPod.EnumPodType;
 import dragonshoard.forestry.arboriculture.FruitProviderRipening;
 import dragonshoard.forestry.core.items.ItemFruit.EnumFruit;
 
-import static forestry.api.arboriculture.EnumFruitFamily.JUNGLE;
-import static forestry.api.arboriculture.EnumFruitFamily.NONE;
-import static forestry.api.arboriculture.EnumFruitFamily.NUX;
-import static forestry.api.arboriculture.EnumFruitFamily.POMES;
-import static forestry.api.arboriculture.EnumFruitFamily.PRUNES;
+import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.JUNGLE;
+import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NONE;
+import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NUX;
+import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.POMES;
+import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.PRUNES;
 
 public class AlleleFruits {
 

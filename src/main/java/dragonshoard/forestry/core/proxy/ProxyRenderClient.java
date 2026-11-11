@@ -272,7 +272,7 @@ public class ProxyRenderClient extends ProxyRender {
                 ItemRegistration.COCOON_GE.get(),
                 new ResourceLocation(Constants.MOD_ID, "cocoon"),
                 (stack, level, entity, seed) ->
-                        forestry.lepidopterology.items.ItemButterflyGE.getAge(stack) / 3.0F
+                dragonshoard.forestry.lepidopterology.items.ItemButterflyGE.getAge(stack) / 3.0F
         );
 
         // Tree germlings are deferred-registered too. Register their inventory

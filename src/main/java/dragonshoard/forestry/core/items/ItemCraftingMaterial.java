@@ -32,7 +32,7 @@ public class ItemCraftingMaterial extends ItemForestry implements IItemModelRegi
 
     public static ItemStack createStack(String material, int amount) {
         ItemStack stack = new ItemStack(
-                forestry.registration.ItemRegistration.CRAFTING_MATERIAL.get(),
+        		dragonshoard.forestry.registration.ItemRegistration.CRAFTING_MATERIAL.get(),
                 amount
         );
 

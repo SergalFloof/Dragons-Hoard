@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.GuiForestryTitled;
 import dragonshoard.forestry.core.render.EnumTankLevel;
 
-public class GuiBeeHousing<C extends forestry.core.gui.ContainerForestry & IContainerBeeHousing>
+public class GuiBeeHousing<C extends dragonshoard.forestry.core.gui.ContainerForestry & IContainerBeeHousing>
         extends GuiForestryTitled<C> {
 
     private final IGuiBeeHousingDelegate delegate;

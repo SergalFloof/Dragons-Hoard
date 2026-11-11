@@ -43,15 +43,15 @@ public class BlockFarm extends BlockStructure {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return switch (state.getValue(META)) {
-            case PLAIN, BAND -> new forestry.farming.tiles.TileFarmPlain(
+            case PLAIN, BAND -> new dragonshoard.forestry.farming.tiles.TileFarmPlain(
                     BlockEntityRegistration.FARM_PLAIN.get(), pos, state);
-            case GEARBOX -> new forestry.farming.tiles.TileFarmGearbox(
+            case GEARBOX -> new dragonshoard.forestry.farming.tiles.TileFarmGearbox(
                     BlockEntityRegistration.FARM_GEARBOX.get(), pos, state);
-            case HATCH -> new forestry.farming.tiles.TileFarmHatch(
+            case HATCH -> new dragonshoard.forestry.farming.tiles.TileFarmHatch(
                     BlockEntityRegistration.FARM_HATCH.get(), pos, state);
-            case VALVE -> new forestry.farming.tiles.TileFarmValve(
+            case VALVE -> new dragonshoard.forestry.farming.tiles.TileFarmValve(
                     BlockEntityRegistration.FARM_VALVE.get(), pos, state);
-            case CONTROL -> new forestry.farming.tiles.TileFarmControl(
+            case CONTROL -> new dragonshoard.forestry.farming.tiles.TileFarmControl(
                     BlockEntityRegistration.FARM_CONTROL.get(), pos, state);
         };
     }

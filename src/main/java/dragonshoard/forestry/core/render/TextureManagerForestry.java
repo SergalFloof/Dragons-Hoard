@@ -140,7 +140,7 @@ public class TextureManagerForestry implements ITextureManager {
     public void registerSprites() {
         // Leaf textures are selected dynamically by species and graphics mode,
         // so they are not referenced by ordinary block model JSON files.
-        forestry.arboriculture.models.TextureLeaves.registerSprites();
+    	dragonshoard.forestry.arboriculture.models.TextureLeaves.registerSprites();
 
         for (ISpriteRegister spriteRegister : spriteRegisters) {
             spriteRegister.registerSprites(this);

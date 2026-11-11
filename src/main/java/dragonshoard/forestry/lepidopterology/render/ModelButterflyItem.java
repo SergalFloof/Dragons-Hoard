@@ -161,7 +161,7 @@ public final class ModelButterflyItem {
             float scale = 1.0F / 16.0F;
 
             return new SizedButterflyBakedModel(
-                    new forestry.core.models.TRSRBakedModel(
+                    new dragonshoard.forestry.core.models.TRSRBakedModel(
                             bakedModel,
                             -0.03125F,
                             0.25F - size * 0.37F,

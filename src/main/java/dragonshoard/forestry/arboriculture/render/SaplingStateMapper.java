@@ -27,7 +27,7 @@ public class SaplingStateMapper extends ForestryStateMapper {
                         .setValue(BlockSapling.TREE, tree);
 
                 ModelResourceLocation modelLocation = tree.getGermlingModel(
-                        forestry.api.arboriculture.EnumGermlingType.SAPLING
+                		dragonshoard.forestry.api.arboriculture.EnumGermlingType.SAPLING
                 );
 
                 if (modelLocation != null) {

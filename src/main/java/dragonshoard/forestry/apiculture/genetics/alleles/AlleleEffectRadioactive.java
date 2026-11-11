@@ -124,7 +124,7 @@ public class AlleleEffectRadioactive extends AlleleEffectThrottled {
                 continue;
             }
 
-            if (TileUtil.getTile(level, pos, forestry.api.apiculture.IBeeHousing.class) != null) {
+            if (TileUtil.getTile(level, pos, dragonshoard.forestry.api.apiculture.IBeeHousing.class) != null) {
                 continue;
             }
 

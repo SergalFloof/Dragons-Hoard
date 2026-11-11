@@ -127,10 +127,10 @@ public class ItemArmorApiarist extends ArmorItem implements IItemModelRegister {
     ) {
         return new ICapabilityProvider() {
 
-            private final LazyOptional<forestry.api.apiculture.IArmorApiarist>
+            private final LazyOptional<dragonshoard.forestry.api.apiculture.IArmorApiarist>
                     apiarist = LazyOptional.of(() -> ArmorApiarist.INSTANCE);
 
-            private final LazyOptional<forestry.api.core.IArmorNaturalist>
+            private final LazyOptional<dragonshoard.forestry.api.core.IArmorNaturalist>
                     naturalist = LazyOptional.empty();
 
             @Override

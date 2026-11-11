@@ -95,9 +95,9 @@ public class RenderNaturalistChest
 
             BlockState state = chest.getBlockState();
 
-            if (state.hasProperty(forestry.core.blocks.BlockBase.FACING)) {
+            if (state.hasProperty(dragonshoard.forestry.core.blocks.BlockBase.FACING)) {
                 facing = state.getValue(
-                        forestry.core.blocks.BlockBase.FACING);
+                		dragonshoard.forestry.core.blocks.BlockBase.FACING);
             }
         }
 

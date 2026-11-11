@@ -170,7 +170,7 @@ public class ItemSmoker extends ItemForestry {
     ) {
         return new ICapabilityProvider() {
 
-            private final LazyOptional<forestry.api.apiculture.IArmorApiarist>
+            private final LazyOptional<dragonshoard.forestry.api.apiculture.IArmorApiarist>
                     apiarist = LazyOptional.of(() -> ArmorApiarist.INSTANCE);
 
             @Override

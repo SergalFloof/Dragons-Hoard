@@ -38,7 +38,7 @@ public abstract class HiveDecorator {
             int chunkX,
             int chunkZ) {
 
-        List<Hive> hives = forestry.apiculture.ModuleApiculture
+        List<Hive> hives = dragonshoard.forestry.apiculture.ModuleApiculture
                 .getHiveRegistry()
                 .getHives();
 

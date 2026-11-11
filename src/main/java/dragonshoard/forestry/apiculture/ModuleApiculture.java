@@ -4,14 +4,12 @@ import com.google.common.base.Preconditions;
 import com.mojang.brigadier.CommandDispatcher;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -37,7 +35,6 @@ import dragonshoard.forestry.api.genetics.IFlowerAcceptableRule;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 
-import dragonshoard.forestry.apiculture.capabilities.ArmorApiarist;
 import dragonshoard.forestry.apiculture.commands.CommandBee;
 import dragonshoard.forestry.apiculture.flowers.FlowerRegistry;
 import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
@@ -59,8 +56,6 @@ import dragonshoard.forestry.apiculture.worldgen.HiveDescription;
 import dragonshoard.forestry.apiculture.worldgen.HiveGenHelper;
 import dragonshoard.forestry.apiculture.worldgen.HiveRegistry;
 
-import dragonshoard.forestry.core.ModuleCore;
-import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.core.config.Constants;
@@ -626,7 +621,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 continue;
             }
 
-            forestry.core.utils.Log.debug(
+            dragonshoard.forestry.core.utils.Log.debug(
                     "Blacklisting bee species identified by " + entry
             );
 

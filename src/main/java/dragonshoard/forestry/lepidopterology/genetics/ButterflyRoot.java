@@ -471,7 +471,7 @@ public class ButterflyRoot extends SpeciesRoot implements IButterflyRoot {
                         filename
                 );
         } else {
-            tracker = forestry.core.genetics.BreedingTracker.getClientTracker(
+            tracker = dragonshoard.forestry.core.genetics.BreedingTracker.getClientTracker(
                     filename,
                     () -> new LepidopteristTracker(filename)
             );

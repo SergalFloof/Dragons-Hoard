@@ -60,7 +60,7 @@ public class BlockCocoon extends Block implements EntityBlock, IItemModelRegiste
         this.tileType = tileType;
 
         registerDefaultState(defaultBlockState()
-                .setValue(COCOON, forestry.lepidopterology.genetics.alleles.ButterflyAlleles.cocoonDefault)
+                .setValue(COCOON, dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles.cocoonDefault)
                 .setValue(AlleleButterflyCocoon.AGE, 0));
     }
 

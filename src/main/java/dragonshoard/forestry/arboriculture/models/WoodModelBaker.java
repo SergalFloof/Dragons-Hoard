@@ -88,7 +88,7 @@ public final class WoodModelBaker {
         ModelResourceLocation defaultLocation =
                 definition.getDefaultModelLocation(stack);
 
-        forestry.core.models.ModelManager.getInstance().registerItemModel(
+        dragonshoard.forestry.core.models.ModelManager.getInstance().registerItemModel(
                 item,
                 0,
                 defaultLocation.getNamespace(),

@@ -36,7 +36,7 @@ public class ItemCircuitBoard extends ItemForestry implements IColoredItem {
      */
     public static ItemStack createStack(EnumCircuitBoardType type, int amount) {
         ItemStack stack = new ItemStack(
-                forestry.registration.ItemRegistration.CIRCUIT_BOARDS.get(),
+        		dragonshoard.forestry.registration.ItemRegistration.CIRCUIT_BOARDS.get(),
                 amount
         );
 

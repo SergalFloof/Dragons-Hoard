@@ -139,7 +139,7 @@ public class ModelFarmBlock
             BlockFarm blockFarm,
             ModelData extraData,
             Key key,
-            forestry.core.models.baker.ModelBaker baker,
+            dragonshoard.forestry.core.models.baker.ModelBaker baker,
             boolean inventory) {
 
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);

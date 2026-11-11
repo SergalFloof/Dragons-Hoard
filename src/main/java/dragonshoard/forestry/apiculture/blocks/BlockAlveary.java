@@ -272,7 +272,7 @@ public abstract class BlockAlveary extends BlockStructure
         TileUtil.actOnTile(
                 level,
                 pos,
-                forestry.apiculture.multiblock.TileAlveary.class,
+                dragonshoard.forestry.apiculture.multiblock.TileAlveary.class,
                 tileAlveary -> {
                     IAlvearyControllerInternal alveary =
                             tileAlveary.getMultiblockLogic().getController();
@@ -328,7 +328,7 @@ public abstract class BlockAlveary extends BlockStructure
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-            forestry.core.utils.Log.error(
+            dragonshoard.forestry.core.utils.Log.error(
                     "Could not write Alveary controller diagnostics to " + logFile);
         }
     }
@@ -366,7 +366,7 @@ public abstract class BlockAlveary extends BlockStructure
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-            forestry.core.utils.Log.error(
+            dragonshoard.forestry.core.utils.Log.error(
                     "Could not write Alveary neighbor diagnostics to " + logFile);
         }
     }

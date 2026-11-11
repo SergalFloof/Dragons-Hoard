@@ -40,7 +40,6 @@ import dragonshoard.forestry.core.render.ColourProperties;
 import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.cultivation.ModuleCultivation;
 import dragonshoard.forestry.food.ModuleFood;
-import dragonshoard.forestry.greenhouse.ModuleGreenhouse;
 import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
@@ -178,7 +177,7 @@ public class Forestry {
 		// Initialize module APIs. Core creates the allele registry here.
 		ModuleManager.getInternalHandler().runSetup();
 
-		if (forestry.api.genetics.AlleleManager.alleleRegistry == null) {
+		if (dragonshoard.forestry.api.genetics.AlleleManager.alleleRegistry == null) {
 			throw new IllegalStateException(
 					"ModuleCore setup did not initialize AlleleManager.alleleRegistry."
 					);
@@ -241,10 +240,9 @@ private void commonSetup(FMLCommonSetupEvent event) {
         ModuleFluids.initializeRegistries();
         ModuleFood.initializeRegistries();
         ModuleCultivation.initializeRegistries();
-        ModuleGreenhouse.initializeRegistries();
         ModuleWorktable.initializeRegistries();
 
-        forestry.arboriculture.WoodAccess.getInstance()
+        dragonshoard.forestry.arboriculture.WoodAccess.getInstance()
                 .registerForestryBlocks();
 
         // Initialize the active game mode before module pre-initialization.
@@ -353,7 +351,7 @@ private void commonSetup(FMLCommonSetupEvent event) {
 						MenuRegistry.BIOGAS_ENGINE.get(),
 						(menu, inventory, title) -> new GuiEngineBiogas(menu, inventory, title)
 				);
-				MenuScreens.<forestry.core.gui.ContainerAnalyzer, GuiAnalyzer>register(
+				MenuScreens.<dragonshoard.forestry.core.gui.ContainerAnalyzer, GuiAnalyzer>register(
 						MenuRegistry.ANALYZER.get(),
 						(menu, inventory, title) -> new GuiAnalyzer(menu, inventory, title)
 				);

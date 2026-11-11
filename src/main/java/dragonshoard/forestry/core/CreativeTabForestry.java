@@ -390,23 +390,23 @@ public final class CreativeTabForestry {
                 }
 
                 Item registeredItem = item.get();
-                if (registeredItem instanceof forestry.cultivation.items.ItemBlockPlanter planterItem) {
+                if (registeredItem instanceof dragonshoard.forestry.cultivation.items.ItemBlockPlanter planterItem) {
                     output.accept(planterItem.getBlock().get(false));
                     output.accept(planterItem.getBlock().get(true));
-                } else if (registeredItem instanceof forestry.core.items.ItemCraftingMaterial) {
-                    for (String material : forestry.core.items.ItemCraftingMaterial.getDefinitions()) {
+                } else if (registeredItem instanceof dragonshoard.forestry.core.items.ItemCraftingMaterial) {
+                    for (String material : dragonshoard.forestry.core.items.ItemCraftingMaterial.getDefinitions()) {
                         output.accept(
-                                forestry.core.items.ItemCraftingMaterial.createStack(material, 1)
+                        		dragonshoard.forestry.core.items.ItemCraftingMaterial.createStack(material, 1)
                         );
                     }
-                } else if (registeredItem instanceof forestry.core.circuits.ItemCircuitBoard) {
-                    for (forestry.core.circuits.EnumCircuitBoardType type
-                            : forestry.core.circuits.EnumCircuitBoardType.values()) {
-                        output.accept(forestry.core.circuits.ItemCircuitBoard.createStack(type, 1));
+                } else if (registeredItem instanceof dragonshoard.forestry.core.circuits.ItemCircuitBoard) {
+                    for (dragonshoard.forestry.core.circuits.EnumCircuitBoardType type
+                            : dragonshoard.forestry.core.circuits.EnumCircuitBoardType.values()) {
+                        output.accept(dragonshoard.forestry.core.circuits.ItemCircuitBoard.createStack(type, 1));
                     }
-                } else if (registeredItem instanceof forestry.core.items.ItemFruit) {
-                    for (forestry.core.items.ItemFruit.EnumFruit fruit
-                            : forestry.core.items.ItemFruit.EnumFruit.VALUES) {
+                } else if (registeredItem instanceof dragonshoard.forestry.core.items.ItemFruit) {
+                    for (dragonshoard.forestry.core.items.ItemFruit.EnumFruit fruit
+                            : dragonshoard.forestry.core.items.ItemFruit.EnumFruit.VALUES) {
                         output.accept(fruit.getStack());
                     }
                 } else if (registeredItem instanceof ItemOverlay overlayItem) {
