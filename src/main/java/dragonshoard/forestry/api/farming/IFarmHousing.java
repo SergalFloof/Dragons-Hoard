@@ -1,4 +1,4 @@
-package forestry.api.farming;
+package dragonshoard.forestry.api.farming;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.core.IErrorLogicSource;
+import dragonshoard.forestry.api.core.IErrorLogicSource;
 
 public interface IFarmHousing extends IErrorLogicSource, IExtentCache {
 

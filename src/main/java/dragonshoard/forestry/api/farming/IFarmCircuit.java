@@ -1,6 +1,6 @@
-package forestry.api.farming;
+package dragonshoard.forestry.api.farming;
 
-import forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuit;
 
 public interface IFarmCircuit extends ICircuit {
 

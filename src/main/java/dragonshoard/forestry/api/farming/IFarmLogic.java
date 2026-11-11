@@ -1,4 +1,4 @@
-package forestry.api.farming;
+package dragonshoard.forestry.api.farming;
 
 import java.util.Collection;
 
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.ForestryAPI;
 
 /**
  * The IFarmLogic is used by farm blocks and multiblock farms to cultivate
