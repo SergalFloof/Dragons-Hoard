@@ -1,8 +1,8 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import javax.annotation.Nullable;
 
-import forestry.api.genetics.IAlleleProperty;
+import dragonshoard.forestry.api.genetics.IAlleleProperty;
 
 /**
  * Simple allele encapsulating an {@link IFruitProvider}.

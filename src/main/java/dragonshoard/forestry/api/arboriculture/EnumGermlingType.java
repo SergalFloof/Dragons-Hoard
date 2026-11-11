@@ -1,6 +1,6 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
-import forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.api.genetics.ISpeciesType;
 
 public enum EnumGermlingType implements ISpeciesType {
 	SAPLING("sapling"), POLLEN("pollen");

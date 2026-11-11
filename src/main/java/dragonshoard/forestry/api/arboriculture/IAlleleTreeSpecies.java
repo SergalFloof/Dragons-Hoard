@@ -1,14 +1,14 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import java.util.Collection;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.Item;
 
-import forestry.api.core.IModelManager;
-import forestry.api.genetics.IAlleleProperty;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.genetics.IAlleleProperty;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 public interface IAlleleTreeSpecies extends IAlleleSpecies, IAlleleProperty<IAlleleTreeSpecies> {
 

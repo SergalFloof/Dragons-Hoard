@@ -1,7 +1,7 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
-import forestry.api.genetics.IAlleleSpeciesBuilder;
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.genetics.IAlleleSpeciesBuilder;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 public interface IAlleleTreeSpeciesBuilder extends IAlleleSpeciesBuilder {
 

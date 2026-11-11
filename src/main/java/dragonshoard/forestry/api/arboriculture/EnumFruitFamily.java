@@ -1,9 +1,9 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraft.client.resources.language.I18n;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 public enum EnumFruitFamily implements IFruitFamily {
 	PRUNES("prunes", "Prunus domestica"),
