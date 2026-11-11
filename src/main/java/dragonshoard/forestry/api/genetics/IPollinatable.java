@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 /**
  * Can be implemented by tile entities, if they wish to be pollinatable.

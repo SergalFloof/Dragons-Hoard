@@ -1,11 +1,11 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 
 /**
  * Set custom mutation requirements.

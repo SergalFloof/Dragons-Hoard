@@ -1,8 +1,8 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import java.util.List;
 
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 /**
  * An actual individual with genetic information.

@@ -1,6 +1,6 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 /**
  * Holds the {@link IChromosome}s which comprise the traits of a given individual.

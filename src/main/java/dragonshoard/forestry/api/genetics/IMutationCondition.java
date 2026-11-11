@@ -1,9 +1,9 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import forestry.api.climate.IClimateProvider;
+import dragonshoard.forestry.api.climate.IClimateProvider;
 
 public interface IMutationCondition {
 
