@@ -1,5 +1,6 @@
 package dragonshoard;
 
+import dragonshoard.forestry.Forestry;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
@@ -42,6 +43,9 @@ public class DragonsHoard {
         // Standalone registrations do not require Applied Energistics 2.
         CMD.register();
         CreativeTabs.register(modEventBus);
+
+        // Initialize Forestry as part of Dragons Hoard.
+        new Forestry(modEventBus);
     }
     
  

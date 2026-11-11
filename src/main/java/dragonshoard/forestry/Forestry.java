@@ -1,4 +1,4 @@
-package forestry;
+package dragonshoard.forestry;
 
 import com.google.common.base.Preconditions;
 
@@ -10,12 +10,10 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 
@@ -36,7 +34,6 @@ import forestry.core.config.GameMode;
 import forestry.core.errors.EnumErrorCode;
 import forestry.core.errors.ErrorStateRegistry;
 import forestry.core.multiblock.MultiblockEventHandler;
-import forestry.core.worldgen.WorldgenTestHandler;
 import forestry.core.network.PacketHandler;
 import forestry.core.proxy.Proxies;
 import forestry.core.render.ColourProperties;
@@ -103,7 +100,6 @@ import forestry.storage.gui.ContainerBackpack;
 import forestry.storage.gui.GuiBackpack;
 import forestry.storage.gui.GuiBackpackT2;
 
-@Mod(Constants.MOD_ID)
 public class Forestry {
 
 	public static Forestry instance;
@@ -114,8 +110,7 @@ public class Forestry {
 	@Nullable
 	private static PacketHandler packetHandler;
 
-	public Forestry() {
-		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+	public Forestry(IEventBus modEventBus) {
 		instance = this;
 
 		// Initialize the Forestry API.
@@ -217,7 +212,6 @@ public class Forestry {
 		// Register common event handlers.
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
-		MinecraftForge.EVENT_BUS.register(new WorldgenTestHandler());
 
 		Proxies.common.registerEventHandlers();
 
