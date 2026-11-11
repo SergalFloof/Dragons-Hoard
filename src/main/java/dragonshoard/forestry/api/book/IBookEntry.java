@@ -1,4 +1,4 @@
-package forestry.api.book;
+package dragonshoard.forestry.api.book;
 
 import javax.annotation.Nullable;
 

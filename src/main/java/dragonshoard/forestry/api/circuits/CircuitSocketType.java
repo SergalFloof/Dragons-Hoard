@@ -1,4 +1,4 @@
-package forestry.api.circuits;
+package dragonshoard.forestry.api.circuits;
 
 public enum CircuitSocketType implements ICircuitSocketType {
 	NONE("none"),
