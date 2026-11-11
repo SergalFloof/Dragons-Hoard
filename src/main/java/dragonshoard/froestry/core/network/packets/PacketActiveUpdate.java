@@ -1,0 +1,69 @@
+
+package forestry.core.network.packets;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.core.BlockPos;
+
+import forestry.api.multiblock.IMultiblockComponent;
+import forestry.core.network.ForestryPacket;
+import forestry.core.network.IForestryPacketClient;
+import forestry.core.network.IForestryPacketHandlerClient;
+import forestry.core.network.PacketBufferForestry;
+import forestry.core.network.PacketIdClient;
+import forestry.core.tiles.IActivatable;
+import forestry.core.tiles.TileUtil;
+
+public class PacketActiveUpdate extends ForestryPacket implements IForestryPacketClient {
+    private final BlockPos pos;
+    private final boolean active;
+
+    public PacketActiveUpdate(IActivatable tile) {
+        this.pos = tile.getCoordinates();
+        this.active = tile.isActive();
+    }
+
+    @Override
+    public PacketIdClient getPacketId() {
+        return PacketIdClient.TILE_FORESTRY_ACTIVE;
+    }
+
+    @Override
+    protected void writeData(PacketBufferForestry data) {
+        data.writeBlockPos(pos);
+        data.writeBoolean(active);
+    }
+
+    public static class Handler implements IForestryPacketHandlerClient {
+
+        @Override
+        public void onPacketData(PacketBufferForestry data, Player player) {
+            BlockPos pos = data.readBlockPos();
+            boolean active = data.readBoolean();
+
+            ClientLevel level = Minecraft.getInstance().level;
+
+            if (level == null) {
+                return;
+            }
+
+            BlockEntity tile = TileUtil.getTile(level, pos);
+
+            if (tile instanceof IActivatable activatable) {
+                activatable.setActive(active);
+            }
+
+            if (tile instanceof IMultiblockComponent component) {
+                if (component.getMultiblockLogic().isConnected()) {
+                    Object controller = component.getMultiblockLogic().getController();
+
+                    if (controller instanceof IActivatable activatable) {
+                        activatable.setActive(active);
+                    }
+                }
+            }
+        }
+    }
+}

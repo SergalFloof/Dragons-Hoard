@@ -27,24 +27,17 @@ public class DragonsHoard {
         boolean registered = BuiltInRegistries.CREATIVE_MODE_TAB
                 .getOptional(id("item_group"))
                 .isPresent();
-
-        System.out.println(
-                "[DragonsHoard] Creative tab registered: " + registered
-        );
     }
 
     public DragonsHoard() {
-    	System.out.println("DRAGONS HOARD MAIN CLASS LOADED");
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
 
         if (ModList.get().isLoaded("ae2")) {
             AE2.register(modEventBus);
             modEventBus.addListener(this::checkCreativeTab);
-            System.out.println("[DragonsHoard] Applied Energistics 2 detected. AE2 content enabled.");
-        } else {
-            System.out.println("[DragonsHoard] Applied Energistics 2 not found. Skipping AE2 content.");
-        }
+
+        } 
 
         // Standalone registrations do not require Applied Energistics 2.
         CMD.register();

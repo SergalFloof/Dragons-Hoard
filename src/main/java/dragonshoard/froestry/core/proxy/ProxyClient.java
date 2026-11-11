@@ -1,0 +1,69 @@
+
+package forestry.core.proxy;
+
+import java.io.File;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.common.MinecraftForge;
+
+import forestry.core.ClimateHandlerClient;
+import forestry.core.TickHandlerCoreClient;
+import forestry.core.models.ModelManager;
+import forestry.core.multiblock.MultiblockClientTickHandler;
+import forestry.core.multiblock.MultiblockEventHandlerClient;
+import forestry.core.render.TextureManagerForestry;
+import forestry.core.worldgen.WorldGenerator;
+
+@SuppressWarnings("unused")
+@OnlyIn(Dist.CLIENT)
+public class ProxyClient extends ProxyCommon {
+
+	@Override
+	public void registerTickHandlers() {
+	    super.registerTickHandlers();
+
+	    MinecraftForge.EVENT_BUS.register(new TickHandlerCoreClient());
+	    MinecraftForge.EVENT_BUS.register(new MultiblockClientTickHandler());
+	}
+
+    @Override
+    public void registerEventHandlers() {
+        MinecraftForge.EVENT_BUS.register(new MultiblockEventHandlerClient());
+        MinecraftForge.EVENT_BUS.register(new ClimateHandlerClient());
+    }
+
+    @Override
+    public void registerBlock(Block block) {
+        ModelManager.getInstance().registerBlockClient(block);
+        TextureManagerForestry.getInstance().registerBlock(block);
+    }
+
+    @Override
+    public void registerItem(Item item) {
+        ModelManager.getInstance().registerItemClient(item);
+        TextureManagerForestry.getInstance().registerItem(item);
+    }
+
+    @Override
+    public File getForestryRoot() {
+        return Minecraft.getInstance().gameDirectory;
+    }
+
+    @Override
+    public double getBlockReachDistance(Player player) {
+        Minecraft minecraft = Minecraft.getInstance();
+
+        if (player instanceof LocalPlayer && minecraft.gameMode != null) {
+            return minecraft.gameMode.getPickRange();
+        }
+
+        return 4.0D;
+    }
+}

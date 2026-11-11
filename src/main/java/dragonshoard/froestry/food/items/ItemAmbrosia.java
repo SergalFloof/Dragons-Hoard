@@ -1,0 +1,36 @@
+package forestry.food.items;
+
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import forestry.core.config.Constants;
+import forestry.core.items.ItemForestryFood;
+
+public class ItemAmbrosia extends ItemForestryFood {
+
+    public ItemAmbrosia() {
+        super(
+                new FoodProperties.Builder()
+                        .nutrition(Constants.FOOD_AMBROSIA_HEAL)
+                        .saturationMod(0.6F)
+                        .alwaysEat()
+                        .effect(
+                                () -> new MobEffectInstance(
+                                        MobEffects.REGENERATION,
+                                        40,
+                                        0
+                                ),
+                                1.0F
+                        )
+                        .build()
+        );
+    }
+
+    @Override
+    public boolean isFoil(ItemStack itemStack) {
+        return true;
+    }
+}

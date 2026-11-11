@@ -1,0 +1,52 @@
+
+package forestry.apiculture.flowers;
+
+import java.util.Collection;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import forestry.api.genetics.IFlowerGrowthHelper;
+import forestry.api.genetics.IFlowerGrowthRule;
+
+public class GrowthRuleMycelium implements IFlowerGrowthRule {
+
+    @Override
+    @Deprecated
+    public boolean growFlower(
+            IFlowerGrowthHelper helper,
+            String flowerType,
+            Level level,
+            BlockPos pos
+    ) {
+        return isValidSpot(level, pos)
+                && helper.plantRandomFlower(flowerType, level, pos);
+    }
+
+    @Override
+    public boolean growFlower(
+            IFlowerGrowthHelper helper,
+            String flowerType,
+            Level level,
+            BlockPos pos,
+            Collection<BlockState> potentialFlowers
+    ) {
+        return isValidSpot(level, pos)
+                && helper.plantRandomFlower(
+                        flowerType,
+                        level,
+                        pos,
+                        potentialFlowers
+                );
+    }
+
+    private boolean isValidSpot(Level level, BlockPos pos) {
+        if (!level.isLoaded(pos) || !level.isEmptyBlock(pos)) {
+            return false;
+        }
+
+        return level.getBlockState(pos.below()).is(Blocks.MYCELIUM);
+    }
+}

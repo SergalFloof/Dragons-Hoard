@@ -1,0 +1,571 @@
+
+package forestry.core;
+
+import java.util.List;
+import java.util.Set;
+import java.util.function.Predicate;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
+
+import forestry.api.core.Tabs;
+import forestry.core.config.Constants;
+import forestry.modules.ForestryModuleUids;
+import forestry.modules.ModuleHelper;
+import forestry.registration.BlockRegistration;
+import forestry.registration.ItemRegistration;
+import forestry.apiculture.items.ItemBeeGE;
+import forestry.lepidopterology.items.ItemButterflyGE;
+import forestry.apiculture.items.ItemHoneyComb;
+import forestry.apiculture.items.EnumHoneyComb;
+import forestry.core.items.ItemOverlay;
+import forestry.core.items.ItemBlockForestry;
+import forestry.arboriculture.items.ItemGermlingGE;
+import forestry.arboriculture.items.ItemBlockLeaves;
+import forestry.arboriculture.blocks.BlockDefaultLeaves;
+import forestry.apiculture.blocks.BlockBeeHives;
+import forestry.apiculture.blocks.BlockHoneyComb;
+import forestry.api.apiculture.hives.IHiveRegistry.HiveType;
+import forestry.core.config.Config;
+import forestry.core.ModuleFluids;
+import forestry.core.fluids.Fluids;
+import forestry.core.items.EnumContainerType;
+import forestry.farming.blocks.EnumFarmBlockType;
+import forestry.farming.items.ItemBlockFarm;
+import forestry.farming.models.EnumFarmBlockTexture;
+
+public final class CreativeTabForestry {
+
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(
+                    Registries.CREATIVE_MODE_TAB,
+                    Constants.MOD_ID
+            );
+
+    private static final boolean AGRICULTURE_ENABLED =
+            ModuleHelper.isEnabled(ForestryModuleUids.FARMING);
+
+    private static final boolean APICULTURE_ENABLED =
+            ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE);
+
+    private static final boolean ARBORICULTURE_ENABLED =
+            ModuleHelper.isEnabled(ForestryModuleUids.ARBORICULTURE);
+
+    private static final boolean LEPIDOPTEROLOGY_ENABLED =
+            ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY);
+
+    public static final CreativeModeTab tabForestry =
+            createTab(
+                    "forestry",
+                    () -> new ItemStack(ItemRegistration.WRENCH.get()),
+                    CreativeTabForestry::belongsInForestry
+            );
+
+    private static final CreativeModeTab agricultureTab =
+            AGRICULTURE_ENABLED
+                    ? createTab(
+                            "agriculture",
+                            CreativeTabForestry::farmTabIcon,
+                            CreativeTabForestry::belongsInAgriculture
+                    )
+                    : null;
+
+    private static final CreativeModeTab apicultureTab =
+            APICULTURE_ENABLED
+                    ? createTab(
+                            "apiculture",
+                            () -> new ItemStack(ItemRegistration.BEE_DRONE_GE.get()),
+                            CreativeTabForestry::belongsInApiculture
+                    )
+                    : null;
+
+    private static final CreativeModeTab arboricultureTab =
+            ARBORICULTURE_ENABLED
+                    ? createTab(
+                            "arboriculture",
+                            () -> new ItemStack(ItemRegistration.SAPLING.get()),
+                            CreativeTabForestry::belongsInArboriculture
+                    )
+                    : null;
+
+    private static final CreativeModeTab lepidopterologyTab =
+            LEPIDOPTEROLOGY_ENABLED
+                    ? createTab(
+                            "lepidopterology",
+                            () -> new ItemStack(ItemRegistration.BUTTERFLY_GE.get()),
+                            CreativeTabForestry::belongsInLepidopterology
+                    )
+                    : null;
+
+    private CreativeTabForestry() {
+    }
+
+    private static CreativeModeTab createTab(
+            String name,
+            java.util.function.Supplier<ItemStack> icon,
+            Predicate<String> itemFilter
+    ) {
+        CreativeModeTab.Builder builder = CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup." + name))
+                .icon(icon);
+
+        if (name.equals("lepidopterology")) {
+            builder.withTabsBefore(
+                    new ResourceLocation(Constants.MOD_ID, "arboriculture")
+            );
+        }
+
+        return builder
+                .displayItems((parameters, output) -> {
+                    // Keep the four basic arboriculture blocks at the front
+                    // of the Tree tab, matching the original Forestry order.
+                    Set<String> arboricultureOpeningItems = Set.of(
+                            "charcoal",
+                            "wood_pile",
+                            "wood_pile_decorative",
+                            "loam"
+                    );
+
+                    Set<String> lepidopterologyOpeningItems = Set.of(
+                            "lepidopterist_bag",
+                            "butterfly_ge",
+                            "serum_ge",
+                            "caterpillar_ge",
+                            "cocoon_ge",
+                            "butterfly_chest"
+                    );
+
+                    if (name.equals("forestry")) {
+                        addItemsInOrder(output, List.of(
+                                "fertilizer_bio", "fertilizer_compound", "apatite",
+                                "ingot_copper", "ingot_tin", "ingot_bronze",
+                                "wrench", "pipette", "sturdy_machine", "hardened_machine",
+                                "impregnated_casing", "flexible_casing",
+                                "crafting_material", "naturalist_helmet",
+                                "peat", "ash", "bituminous_peat",
+                                "gear_bronze", "gear_copper", "gear_tin",
+                                "chipsets", "soldering_iron", "thermionic_tubes",
+                                "carton", "oak_stick", "wood_pulp", "broken_bronze_pickaxe",
+                                "broken_bronze_shovel", "bronze_pickaxe", "bronze_shovel",
+                                "kit_shovel", "kit_pickaxe", "mouldy_wheat", "decaying_wheat", 
+                                "mulch", "iodine_capsule", "phosphor", "refractory_wax", 
+                                "fruits", "analyzer", "escritoire", "bog_earth", "humus", 
+                                "resources_apatite", "resources_copper", "resources_tin", 
+                                "resource_storage_apatite", "resource_storage_copper", 
+                                "resource_storage_tin", "resource_storage_bronze", "ash_brick", 
+                                "ash_stairs"
+                        ));
+                        addFluidContainersInOrder(output);
+                        addItemsInOrder(output, List.of(
+                                "bottler", 
+                                "carpenter", "centrifuge", "fermenter", "moistener", "squeezer", 
+                                "still", "rainmaker", "fabricator", "raintank", "arboretum", 
+                                "farm_crops", "farm_mushroom", "farm_gourd", "farm_nether", 
+                                "farm_ender", "peat_bog", "miner_bag", "miner_bag_t2", 
+                                "digger_bag", "digger_bag_t2", "forester_bag", "forester_bag_t2", 
+                                "hunter_bag", "hunter_bag_t2", "adventurer_bag", "adventurer_bag_t2", "builder_bag", "builder_bag_t2", 
+                                "genetic_filter", "honeyed_slice", "ambrosia", "honey_pot", 
+                                "habitat_former", "habitat_screen", "crate","engine_peat", 
+                                "engine_biogas", "engine_clockwork", "database" 
+                        ));
+                    } else if (name.equals("arboriculture")) {
+                        addItemsInOrder(output, List.of(
+                                "charcoal",
+                                "wood_pile",
+                                "wood_pile_decorative",
+                                "loam"
+                        ));
+                    } else if (name.equals("lepidopterology")) {
+                        addItemsInOrder(output, List.of(
+                                "lepidopterist_bag",
+                                "butterfly_ge",
+                                "serum_ge",
+                                "caterpillar_ge",
+                                "cocoon_ge",
+                                "butterfly_chest"
+                        ));
+                    }
+
+                    for (RegistryObject<Item> item :
+                            ItemRegistration.ITEMS.getEntries()) {
+
+                        Item registeredItem = item.get();
+
+                        String itemName = item.getId().getPath();
+                        if ((name.equals("forestry") && forestryOpeningItems().contains(itemName))
+                                || (name.equals("arboriculture")
+                                    && arboricultureOpeningItems.contains(itemName))
+                                || (name.equals("lepidopterology")
+                                    && lepidopterologyOpeningItems.contains(itemName))) {
+                            continue;
+                        }
+
+                        if (itemFilter.test(itemName)) {
+                            if (registeredItem instanceof ItemBlockFarm) {
+                                // The original farm block is one item with metadata
+                                // for its five selectable parts and NBT for its material.
+                                for (EnumFarmBlockType type : EnumFarmBlockType.values()) {
+                                    if (type == EnumFarmBlockType.BAND) {
+                                        continue;
+                                    }
+
+                                    for (EnumFarmBlockTexture texture : EnumFarmBlockTexture.values()) {
+                                        ItemStack stack = new ItemStack(registeredItem);
+                                        stack.setDamageValue(type.ordinal());
+                                        texture.saveToCompound(stack.getOrCreateTag());
+                                        output.accept(stack);
+                                    }
+                                }
+                            } else if (registeredItem instanceof ItemGermlingGE germlingItem) {
+                                net.minecraft.core.NonNullList<ItemStack> germlingStacks =
+                                        net.minecraft.core.NonNullList.create();
+                                germlingItem.addCreativeItems(germlingStacks, true);
+                                germlingStacks.forEach(output::accept);
+                            } else if (registeredItem instanceof ItemBlockLeaves leavesItem
+                                    && leavesItem.getBlock() instanceof BlockDefaultLeaves leavesBlock) {
+                                int variantCount =
+                                        leavesBlock.getVariant().getAllowedValues().size();
+                                for (int variant = 0; variant < variantCount; variant++) {
+                                    ItemStack stack = new ItemStack(registeredItem);
+                                    stack.setDamageValue(variant);
+                                    output.accept(stack);
+                                }
+                            } else if (registeredItem instanceof ItemButterflyGE butterflyItem) {
+                                List<ItemStack> butterflyStacks = new java.util.ArrayList<>();
+                                net.minecraft.core.NonNullList<ItemStack> creativeStacks =
+                                        net.minecraft.core.NonNullList.create();
+                                butterflyItem.addCreativeItems(creativeStacks, true);
+                                butterflyStacks.addAll(creativeStacks);
+
+                                if (itemName.equals("cocoon_ge")) {
+                                    butterflyStacks.sort(
+                                            java.util.Comparator.comparingInt(
+                                                    ItemButterflyGE::getAge
+                                            ).reversed()
+                                    );
+                                }
+
+                                butterflyStacks.forEach(output::accept);
+                            } else if (registeredItem instanceof ItemBeeGE beeItem) {
+                                List<ItemStack> beeStacks = new java.util.ArrayList<>();
+                                beeItem.addCreativeItems(beeStacks, true);
+                                beeStacks.forEach(output::accept);
+                            } else if (registeredItem instanceof ItemOverlay overlayItem) {
+                                List<ItemStack> overlayStacks = new java.util.ArrayList<>();
+                                overlayItem.addCreativeItems(overlayStacks, true);
+                                overlayStacks.forEach(output::accept);
+                            } else if (registeredItem instanceof ItemHoneyComb honeyCombItem) {
+                                for (EnumHoneyComb comb : EnumHoneyComb.VALUES) {
+                                    if (!comb.isSecret() || Config.isDebug) {
+                                        output.accept(honeyCombItem.get(comb, 1));
+                                    }
+                                }
+                            } else if (registeredItem instanceof ItemBlockForestry<?> blockItem
+                                    && blockItem.getBlock() instanceof BlockBeeHives) {
+                                for (HiveType hive : HiveType.VALUES) {
+                                    ItemStack stack = new ItemStack(blockItem);
+                                    stack.setDamageValue(hive.ordinal());
+                                    CompoundTag stateTag = new CompoundTag();
+                                    stateTag.putString("hive", hive.getSerializedName());
+                                    stack.getOrCreateTag().put("BlockStateTag", stateTag);
+                                    output.accept(stack);
+                                }
+                            } else if (registeredItem instanceof ItemBlockForestry<?> blockItem
+                                    && blockItem.getBlock() instanceof BlockHoneyComb combBlock) {
+                                for (EnumHoneyComb comb : EnumHoneyComb.VALUES) {
+                                    if (comb.ordinal() >= combBlock.minMeta
+                                            && comb.ordinal() < combBlock.minMeta + 16
+                                            && (!comb.isSecret() || Config.isDebug)) {
+                                        output.accept(combBlock.get(comb));
+                                    }
+                                }
+                            } else {
+                                output.accept(registeredItem);
+                            }
+                        }
+                    }
+                })
+                .build();
+    }
+
+
+    private static ItemStack farmTabIcon() {
+        ItemStack stack = new ItemStack(BlockRegistration.FARM.get());
+        stack.setDamageValue(EnumFarmBlockType.PLAIN.ordinal());
+        EnumFarmBlockTexture.BRICK_STONE.saveToCompound(stack.getOrCreateTag());
+        return stack;
+    }
+
+    private static void addFluidContainersInOrder(CreativeModeTab.Output output) {
+        addFluidContainer(output, EnumContainerType.CAN, ItemRegistration.CAN.get());
+        addFluidContainer(output, EnumContainerType.CAPSULE, ItemRegistration.CAPSULE.get());
+        addFluidContainer(output, EnumContainerType.REFRACTORY, ItemRegistration.REFRACTORY.get());
+    }
+
+    private static void addFluidContainer(
+            CreativeModeTab.Output output,
+            EnumContainerType type,
+            Item item
+    ) {
+        output.accept(item);
+
+        for (Fluids fluid : Fluids.values()) {
+            ItemStack filledContainer = ModuleFluids.getItems().getContainer(type, fluid);
+            if (!filledContainer.isEmpty()) {
+                output.accept(filledContainer);
+            }
+        }
+
+        // Vanilla water and lava are not part of Forestry's Fluids enum,
+        // but their filled containers are valid creative-tab variants too.
+        addVanillaFluidContainer(
+                output,
+                type,
+                net.minecraft.world.level.material.Fluids.WATER
+        );
+        addVanillaFluidContainer(
+                output,
+                type,
+                net.minecraft.world.level.material.Fluids.LAVA
+        );
+    }
+
+    private static Set<String> forestryOpeningItems() {
+        return Set.of(
+                "fertilizer_bio", "fertilizer_compound", "apatite",
+                "ingot_copper", "ingot_tin", "ingot_bronze",
+                "wrench", "pipette", "sturdy_machine", "hardened_machine",
+                "impregnated_casing", "flexible_casing", "crafting_material",
+                "naturalist_helmet", "peat", "ash", "bituminous_peat",
+                "gear_bronze", "gear_copper", "gear_tin", "chipsets",
+                "soldering_iron", "thermionic_tubes", "carton", "oak_stick",
+                "wood_pulp", "broken_bronze_pickaxe", "broken_bronze_shovel",
+                "bronze_pickaxe", "bronze_shovel", "kit_shovel", "kit_pickaxe",
+                "mouldy_wheat", "decaying_wheat", "mulch", "iodine_capsule",
+                "phosphor", "refractory_wax", "fruits", "analyzer", "escritoire",
+                "bog_earth", "humus", "resources_apatite", "resources_copper",
+                "resources_tin", "resource_storage_apatite", "resource_storage_copper",
+                "resource_storage_tin", "resource_storage_bronze", "ash_brick",
+                "ash_stairs", "can", "capsule", "refractory", "bottler",
+                "carpenter", "centrifuge", "fermenter", "moistener", "squeezer",
+                "still", "rainmaker", "fabricator", "raintank", "arboretum",
+                "farm_crops", "farm_mushroom", "farm_gourd", "farm_nether",
+                "farm_ender", "peat_bog", "miner_bag", "miner_bag_t2",
+                "digger_bag", "digger_bag_t2", "forester_bag", "forester_bag_t2",
+                "hunter_bag", "hunter_bag_t2", "adventurer_bag",
+                "adventurer_bag_t2", "builder_bag", "builder_bag_t2",
+                "genetic_filter", "honeyed_slice", "ambrosia", "honey_pot",
+                "habitat_former", "habitat_screen", "crate", "engine_peat",
+                "engine_biogas", "engine_clockwork", "database"
+        );
+    }
+
+    private static void addVanillaFluidContainer(
+            CreativeModeTab.Output output,
+            EnumContainerType type,
+            net.minecraft.world.level.material.Fluid fluid
+    ) {
+        ItemStack filledContainer =
+                ModuleFluids.getItems().getContainer(type, fluid);
+        if (!filledContainer.isEmpty()) {
+            output.accept(filledContainer);
+        }
+    }
+
+    private static void addItemsInOrder(
+            CreativeModeTab.Output output,
+            List<String> itemNames) {
+        for (String itemName : itemNames) {
+            for (RegistryObject<Item> item : ItemRegistration.ITEMS.getEntries()) {
+                if (!item.getId().getPath().equals(itemName)) {
+                    continue;
+                }
+
+                Item registeredItem = item.get();
+                if (registeredItem instanceof forestry.cultivation.items.ItemBlockPlanter planterItem) {
+                    output.accept(planterItem.getBlock().get(false));
+                    output.accept(planterItem.getBlock().get(true));
+                } else if (registeredItem instanceof forestry.core.items.ItemCraftingMaterial) {
+                    for (String material : forestry.core.items.ItemCraftingMaterial.getDefinitions()) {
+                        output.accept(
+                                forestry.core.items.ItemCraftingMaterial.createStack(material, 1)
+                        );
+                    }
+                } else if (registeredItem instanceof forestry.core.circuits.ItemCircuitBoard) {
+                    for (forestry.core.circuits.EnumCircuitBoardType type
+                            : forestry.core.circuits.EnumCircuitBoardType.values()) {
+                        output.accept(forestry.core.circuits.ItemCircuitBoard.createStack(type, 1));
+                    }
+                } else if (registeredItem instanceof forestry.core.items.ItemFruit) {
+                    for (forestry.core.items.ItemFruit.EnumFruit fruit
+                            : forestry.core.items.ItemFruit.EnumFruit.VALUES) {
+                        output.accept(fruit.getStack());
+                    }
+                } else if (registeredItem instanceof ItemOverlay overlayItem) {
+                    List<ItemStack> variants = new java.util.ArrayList<>();
+                    overlayItem.addCreativeItems(variants, true);
+                    variants.forEach(output::accept);
+                } else if (registeredItem instanceof ItemButterflyGE butterflyItem) {
+                    net.minecraft.core.NonNullList<ItemStack> butterflyStacks =
+                            net.minecraft.core.NonNullList.create();
+                    butterflyItem.addCreativeItems(butterflyStacks, true);
+
+                    if (itemName.equals("cocoon_ge")) {
+                        butterflyStacks.sort(
+                                java.util.Comparator.comparingInt(
+                                        ItemButterflyGE::getAge
+                                ).reversed()
+                        );
+                    }
+
+                    butterflyStacks.forEach(output::accept);
+                } else {
+                    output.accept(registeredItem);
+                }
+                break;
+            }
+        }
+    }
+
+    private static boolean belongsInForestry(String name) {
+        return !isRemovedGreenhouseItem(name)
+                && !isExcludedFromForestry(name)
+                && !(belongsInAgriculture(name) && AGRICULTURE_ENABLED)
+                && !(belongsInApiculture(name) && APICULTURE_ENABLED)
+                && !(belongsInArboriculture(name) && ARBORICULTURE_ENABLED)
+                && !(belongsInLepidopterology(name)
+                        && LEPIDOPTEROLOGY_ENABLED);
+    }
+
+    private static boolean isRemovedGreenhouseItem(String name) {
+        return Set.of(
+                "greenhouse",
+                "climatiser",
+                "greenhouse_window",
+                "greenhouse_window_up"
+        ).contains(name);
+    }
+
+    private static boolean isExcludedFromForestry(String name) {
+        return name.equals("research_note")
+                || name.equals("cart_beehouse")
+                || name.equals("sapling")
+                || name.equals("sapling_ge")
+                || name.equals("leaves")
+                || name.startsWith("leaves_default_")
+                || name.startsWith("leaves_default_fruit_")
+                || name.startsWith("leaves_decorative_")
+                || name.startsWith("ash_block_")
+                || name.equals("cocoon")
+                || name.equals("cocoon_solid")
+                || name.equals("mushroom");
+    }
+
+    private static boolean belongsInAgriculture(String name) {
+        // The Agriculture tab follows the original Forestry layout:
+        // it contains only the selectable farm structure block.
+        return name.equals("ffarm");
+    }
+
+    private static boolean belongsInApiculture(String name) {
+        return name.startsWith("bee_")
+                || name.startsWith("beehive")
+                || name.startsWith("alveary_")
+                || name.startsWith("apiarist_")
+                || name.equals("apiary")
+                || name.equals("bee_house")
+                || name.equals("bee_chest")
+                || name.equals("candle")
+                || name.equals("stump")
+                || name.equals("habitat_locator")
+                || name.equals("imprinter")
+                || name.startsWith("frame_")
+                || name.equals("honey_drop")
+                || name.equals("honeydew")
+                || name.equals("royal_jelly")
+                || name.equals("wax_cast")
+                || name.equals("propolis")
+                || name.equals("pollen")
+                || name.equals("beeswax")
+                || name.equals("scoop")
+                || name.equals("smoker")
+                || name.equals("portable_alyzer");
+    }
+
+    private static boolean belongsInArboriculture(String name) {
+        return name.equals("charcoal")
+                || name.equals("wood_pile")
+                || name.equals("wood_pile_decorative")
+                || name.equals("loam")
+        		
+        		|| name.equals("sapling")
+                || name.equals("pollen_fertile")
+                || name.equals("grafter")
+                || name.equals("grafter_proven")
+                || name.equals("tree_chest")
+                
+                || (name.startsWith("leaves_default_")
+                        && !name.startsWith("leaves_default_fruit_"))
+                || name.endsWith("_log")
+                || name.endsWith("_fireproof_log")
+                || name.endsWith("_vanilla_fireproof_log")
+                || name.endsWith("_planks")
+                || name.endsWith("_fireproof_planks")
+                || name.endsWith("_vanilla_fireproof_planks")
+                || name.endsWith("_slab")
+                || name.endsWith("_fireproof_slab")
+                || name.endsWith("_vanilla_fireproof_slab")
+                || name.endsWith("_fence")
+                || name.endsWith("_fireproof_fence")
+                || name.endsWith("_vanilla_fireproof_fence")
+                || name.startsWith("fence_gates_")
+                || name.startsWith("stairs_")
+                || name.startsWith("doors_");
+    }
+
+    private static boolean belongsInLepidopterology(String name) {
+        return name.equals("butterfly_chest")
+                || name.equals("butterfly_ge")
+                || name.equals("serum_ge")
+                || name.equals("caterpillar_ge")
+                || name.equals("cocoon_ge")
+                || name.equals("lepidopterist_bag");
+    }
+
+    public static void register(IEventBus modEventBus) {
+        TABS.register("forestry", () -> tabForestry);
+
+        if (agricultureTab != null) {
+            TABS.register("agriculture", () -> agricultureTab);
+        }
+        
+        if (lepidopterologyTab != null) {
+            TABS.register("lepidopterology", () -> lepidopterologyTab);
+        }
+
+        if (apicultureTab != null) {
+            TABS.register("apiculture", () -> apicultureTab);
+        }
+
+        
+
+        if (arboricultureTab != null) {
+            TABS.register("arboriculture", () -> arboricultureTab);
+        }
+
+        TABS.register(modEventBus);
+
+        Tabs.tabAgriculture = agricultureTab;
+        Tabs.tabApiculture = apicultureTab;
+        Tabs.tabArboriculture = arboricultureTab;
+        Tabs.tabLepidopterology = lepidopterologyTab;
+    }
+}

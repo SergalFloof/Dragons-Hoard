@@ -1,0 +1,852 @@
+package forestry.apiculture;
+
+import com.google.common.base.Preconditions;
+import com.mojang.brigadier.CommandDispatcher;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.fluids.FluidStack;
+
+import forestry.api.apiculture.BeeManager;
+import forestry.api.apiculture.FlowerManager;
+import forestry.api.apiculture.IArmorApiarist;
+import forestry.api.apiculture.hives.HiveManager;
+import forestry.api.apiculture.hives.IHiveRegistry.HiveType;
+import forestry.api.genetics.AlleleManager;
+import forestry.api.genetics.IClassification;
+import forestry.api.genetics.IClassification.EnumClassLevel;
+import forestry.api.genetics.IFlowerAcceptableRule;
+import forestry.api.modules.ForestryModule;
+import forestry.api.recipes.RecipeManagers;
+
+import forestry.apiculture.capabilities.ArmorApiarist;
+import forestry.apiculture.commands.CommandBee;
+import forestry.apiculture.flowers.FlowerRegistry;
+import forestry.apiculture.genetics.BeeBranchDefinition;
+import forestry.apiculture.genetics.BeeDefinition;
+import forestry.apiculture.genetics.BeeFactory;
+import forestry.apiculture.genetics.BeeMutationFactory;
+import forestry.apiculture.genetics.BeeRoot;
+import forestry.apiculture.genetics.BeekeepingMode;
+import forestry.apiculture.genetics.HiveDrop;
+import forestry.apiculture.genetics.JubilanceFactory;
+import forestry.apiculture.genetics.alleles.AlleleEffects;
+import forestry.apiculture.items.EnumHoneyComb;
+import forestry.apiculture.items.EnumPollenCluster;
+import forestry.apiculture.items.EnumPropolis;
+import forestry.apiculture.items.ItemHoneyComb;
+import forestry.apiculture.network.PacketRegistryApiculture;
+import forestry.apiculture.trigger.ApicultureTriggers;
+import forestry.apiculture.worldgen.HiveDescription;
+import forestry.apiculture.worldgen.HiveGenHelper;
+import forestry.apiculture.worldgen.HiveRegistry;
+
+import forestry.core.ModuleCore;
+import forestry.core.config.Config;
+import forestry.core.fluids.Fluids;
+import forestry.core.utils.OreDictUtil;
+import forestry.core.config.Constants;
+import forestry.core.network.IPacketRegistry;
+import forestry.core.ISaveEventHandler;
+import forestry.modules.BlankForestryModule;
+import forestry.modules.ForestryModuleUids;
+import forestry.modules.ModuleHelper;
+import forestry.core.items.ItemCraftingMaterial;
+import forestry.registration.BlockRegistration;
+import forestry.registration.ItemRegistration;
+
+@ForestryModule(
+        containerID = Constants.MOD_ID,
+        moduleID = ForestryModuleUids.APICULTURE,
+        name = "Apiculture",
+        author = "SirSengir",
+        url = Constants.URL,
+        unlocalizedDescription = "for.module.apiculture.description",
+        lootTable = "apiculture"
+)
+public class ModuleApiculture extends BlankForestryModule {
+
+    private static float secondPrincessChance = 0.0F;
+
+    private static ItemRegistration items;
+    private static BlockRegistration  blocks;
+    private static HiveRegistry hiveRegistry;
+
+    public static String beekeepingMode = "NORMAL";
+
+    public static int ticksPerBeeWorkCycle = 550;
+
+    public static boolean hivesDamageOnPeaceful = false;
+    public static boolean hivesDamageUnderwater = true;
+    public static boolean hivesDamageOnlyPlayers = false;
+    public static boolean hiveDamageOnAttack = true;
+    public static boolean hiveDamagePierceArmor = true;
+    public static boolean doSelfPollination = true;
+
+    public static int maxFlowersSpawnedPerHive = 20;
+
+    public static ItemRegistration getItems() {
+        return Preconditions.checkNotNull(items);
+    }
+
+    public static BlockRegistration getBlocks() {
+        return Preconditions.checkNotNull(blocks);
+    }
+
+    public static HiveRegistry getHiveRegistry() {
+        return Preconditions.checkNotNull(hiveRegistry);
+    }
+
+    /*
+     * API setup
+     */
+
+    @Override
+    public void setupAPI() {
+        hiveRegistry = new HiveRegistry();
+
+        HiveManager.hiveRegistry = hiveRegistry;
+        HiveManager.genHelper = new HiveGenHelper();
+
+        FlowerManager.flowerRegistry = new FlowerRegistry();
+
+        BeeManager.commonVillageBees = new ArrayList<>();
+        BeeManager.uncommonVillageBees = new ArrayList<>();
+
+        BeeManager.beeFactory = new BeeFactory();
+        BeeManager.beeMutationFactory = new BeeMutationFactory();
+        BeeManager.jubilanceFactory = new JubilanceFactory();
+        BeeManager.armorApiaristHelper = new ArmorApiaristHelper();
+
+        BeeManager.beeRoot = new BeeRoot();
+
+        AlleleManager.alleleRegistry.registerSpeciesRoot(
+                BeeManager.beeRoot
+        );
+
+        BeeManager.beeRoot.registerBeekeepingMode(BeekeepingMode.easy);
+        BeeManager.beeRoot.registerBeekeepingMode(BeekeepingMode.normal);
+        BeeManager.beeRoot.registerBeekeepingMode(BeekeepingMode.hard);
+        BeeManager.beeRoot.registerBeekeepingMode(BeekeepingMode.hardcore);
+        BeeManager.beeRoot.registerBeekeepingMode(BeekeepingMode.insane);
+    }
+
+    /*
+     * Capability registration
+     */
+
+    @Mod.EventBusSubscriber(
+            modid = Constants.MOD_ID,
+            bus = Mod.EventBusSubscriber.Bus.MOD
+    )
+    public static class CapabilityRegistration {
+
+        @SubscribeEvent
+        public static void registerCapabilities(
+                RegisterCapabilitiesEvent event
+        ) {
+            event.register(IArmorApiarist.class);
+        }
+    }
+
+    /*
+     * Items and blocks
+     */
+
+    @Override
+    public void registerItemsAndBlocks() {
+       
+    }
+
+    /*
+     * Pre-initialization
+     */
+
+    @Override
+    public void preInit() {
+        BeeDefinition.preInit();
+
+        MinecraftForge.EVENT_BUS.register(this);
+
+        
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.SORTING)) {
+            ApicultureFilterRuleType.init();
+            ApicultureFilterRule.init();
+        }
+    }
+
+    @Override
+    public void registerTriggers() {
+        ApicultureTriggers.initialize();
+    }
+
+    /*
+     * Initialization
+     */
+
+    @Override
+    public void doInit() {
+        initFlowerRegistry();
+
+        /*
+         * Bee genetics
+         */
+        createAlleles();
+        BeeDefinition.initBees();
+
+        /*
+         * Hive definitions and drops
+         */
+        createHives();
+        registerBeehiveDrops();
+
+        /*
+         * Bee-related registrations
+         */
+        BeeManager.inducers.put(
+                new ItemStack(ItemRegistration.ROYAL_JELLY.get()),
+                10
+        );
+
+        BeeManager.commonVillageBees.add(
+                BeeDefinition.FOREST.getGenome()
+        );
+        BeeManager.commonVillageBees.add(
+                BeeDefinition.MEADOWS.getGenome()
+        );
+        BeeManager.commonVillageBees.add(
+                BeeDefinition.MODEST.getGenome()
+        );
+        BeeManager.commonVillageBees.add(
+                BeeDefinition.MARSHY.getGenome()
+        );
+        BeeManager.commonVillageBees.add(
+                BeeDefinition.WINTRY.getGenome()
+        );
+        BeeManager.commonVillageBees.add(
+                BeeDefinition.TROPICAL.getGenome()
+        );
+
+        BeeManager.uncommonVillageBees.add(
+                BeeDefinition.FOREST.getRainResist().getGenome()
+        );
+        BeeManager.uncommonVillageBees.add(
+                BeeDefinition.COMMON.getGenome()
+        );
+        BeeManager.uncommonVillageBees.add(
+                BeeDefinition.VALIANT.getGenome()
+        );
+
+        BlockRegistration.APIARY.get().init();
+        BlockRegistration.BEE_HOUSE.get().init();
+        BlockRegistration.BEE_CHEST.get().init();
+    }
+
+    @Override
+    public void postInit() {
+        // Loot tables are now supplied through datapack JSON.
+    }
+
+    /*
+     * Flower registry
+     */
+
+    private void initFlowerRegistry() {
+        FlowerRegistry flowerRegistry =
+                (FlowerRegistry) FlowerManager.flowerRegistry;
+
+        flowerRegistry.registerAcceptableFlowerRule(
+                new EndFlowerAcceptableRule(),
+                FlowerManager.FlowerTypeEnd
+        );
+
+        // End flowers
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.DRAGON_EGG,
+                FlowerManager.FlowerTypeEnd
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.CHORUS_PLANT,
+                FlowerManager.FlowerTypeEnd
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.CHORUS_FLOWER,
+                FlowerManager.FlowerTypeEnd
+        );
+
+        // Jungle flowers
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.VINE,
+                FlowerManager.FlowerTypeJungle
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.TALL_GRASS,
+                FlowerManager.FlowerTypeJungle
+        );
+
+        // Other acceptable plants
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.WHEAT,
+                FlowerManager.FlowerTypeWheat
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.PUMPKIN_STEM,
+                FlowerManager.FlowerTypeGourd
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.MELON_STEM,
+                FlowerManager.FlowerTypeGourd
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.NETHER_WART,
+                FlowerManager.FlowerTypeNether
+        );
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.CACTUS,
+                FlowerManager.FlowerTypeCacti
+        );
+
+        // Plantable flowers
+        registerPlantableFlower(
+                Blocks.DANDELION.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.POPPY.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.BLUE_ORCHID.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.ALLIUM.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.AZURE_BLUET.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.RED_TULIP.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.ORANGE_TULIP.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.WHITE_TULIP.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.PINK_TULIP.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.OXEYE_DAISY.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.CORNFLOWER.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.LILY_OF_THE_VALLEY.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        registerPlantableFlower(
+                Blocks.WITHER_ROSE.defaultBlockState(),
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        // Mushrooms
+        flowerRegistry.registerPlantableFlower(
+                Blocks.BROWN_MUSHROOM.defaultBlockState(),
+                1.0D,
+                FlowerManager.FlowerTypeMushrooms
+        );
+
+        flowerRegistry.registerPlantableFlower(
+                Blocks.RED_MUSHROOM.defaultBlockState(),
+                1.0D,
+                FlowerManager.FlowerTypeMushrooms
+        );
+
+        // Cactus
+        flowerRegistry.registerPlantableFlower(
+                Blocks.CACTUS.defaultBlockState(),
+                1.0D,
+                FlowerManager.FlowerTypeCacti
+        );
+
+        // Flower pot contents are handled by their corresponding
+        // potted block states in modern Minecraft.
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.POTTED_POPPY,
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.POTTED_DANDELION,
+                FlowerManager.FlowerTypeVanilla,
+                FlowerManager.FlowerTypeSnow
+        );
+
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.POTTED_RED_MUSHROOM,
+                FlowerManager.FlowerTypeMushrooms
+        );
+
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.POTTED_BROWN_MUSHROOM,
+                FlowerManager.FlowerTypeMushrooms
+        );
+
+        flowerRegistry.registerAcceptableFlower(
+                Blocks.POTTED_CACTUS,
+                FlowerManager.FlowerTypeCacti
+        );
+    }
+
+    private static void registerPlantableFlower(
+            BlockState state,
+            String... flowerTypes
+    ) {
+        FlowerManager.flowerRegistry.registerPlantableFlower(
+                state,
+                1.0D,
+                flowerTypes
+        );
+    }
+
+    /*
+     * Hive drops
+     */
+
+    private static void registerBeehiveDrops() {
+        HiveRegistry registry = getHiveRegistry();
+        ItemHoneyComb honeyCombItem = ItemRegistration.BEE_COMBS.get();
+
+        ItemStack honeyComb =
+                honeyCombItem.get(EnumHoneyComb.HONEY, 1);
+
+        registry.addDrops(
+                HiveType.FOREST.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.FOREST, honeyComb)
+                        .setIgnobleShare(0.7),
+                new HiveDrop(
+                        0.08,
+                        BeeDefinition.FOREST.getRainResist(),
+                        honeyComb
+                ),
+                new HiveDrop(0.03, BeeDefinition.VALIANT, honeyComb)
+        );
+
+        registry.addDrops(
+                HiveType.MEADOWS.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.MEADOWS, honeyComb)
+                        .setIgnobleShare(0.7),
+                new HiveDrop(0.03, BeeDefinition.VALIANT, honeyComb)
+        );
+
+        ItemStack parchedComb =
+                honeyCombItem.get(EnumHoneyComb.PARCHED, 1);
+
+        registry.addDrops(
+                HiveType.DESERT.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.MODEST, parchedComb)
+                        .setIgnobleShare(0.7),
+                new HiveDrop(0.03, BeeDefinition.VALIANT, parchedComb)
+        );
+
+        ItemStack silkyComb =
+                honeyCombItem.get(EnumHoneyComb.SILKY, 1);
+
+        registry.addDrops(
+                HiveType.JUNGLE.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.TROPICAL, silkyComb)
+                        .setIgnobleShare(0.7),
+                new HiveDrop(0.03, BeeDefinition.VALIANT, silkyComb)
+        );
+
+        ItemStack mysteriousComb =
+                honeyCombItem.get(EnumHoneyComb.MYSTERIOUS, 1);
+
+        registry.addDrops(
+                HiveType.END.getHiveUid(),
+                new HiveDrop(0.90, BeeDefinition.ENDED, mysteriousComb)
+        );
+
+        ItemStack frozenComb =
+                honeyCombItem.get(EnumHoneyComb.FROZEN, 1);
+
+        registry.addDrops(
+                HiveType.SNOW.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.WINTRY, frozenComb)
+                        .setIgnobleShare(0.5),
+                new HiveDrop(0.03, BeeDefinition.VALIANT, frozenComb)
+        );
+
+        ItemStack mossyComb =
+                honeyCombItem.get(EnumHoneyComb.MOSSY, 1);
+
+        registry.addDrops(
+                HiveType.SWAMP.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.MARSHY, mossyComb)
+                        .setIgnobleShare(0.4),
+                new HiveDrop(0.03, BeeDefinition.VALIANT, mossyComb)
+        );
+    }
+
+    /*
+     * Hive definitions
+     */
+
+    private static void createHives() {
+        HiveRegistry registry = getHiveRegistry();
+
+        registry.registerHive(
+                HiveType.FOREST.getHiveUid(),
+                HiveDescription.FOREST
+        );
+        registry.registerHive(
+                HiveType.MEADOWS.getHiveUid(),
+                HiveDescription.MEADOWS
+        );
+        registry.registerHive(
+                HiveType.DESERT.getHiveUid(),
+                HiveDescription.DESERT
+        );
+        registry.registerHive(
+                HiveType.JUNGLE.getHiveUid(),
+                HiveDescription.JUNGLE
+        );
+        registry.registerHive(
+                HiveType.END.getHiveUid(),
+                HiveDescription.END
+        );
+        registry.registerHive(
+                HiveType.SNOW.getHiveUid(),
+                HiveDescription.SNOW
+        );
+        registry.registerHive(
+                HiveType.SWAMP.getHiveUid(),
+                HiveDescription.SWAMP
+        );
+    }
+
+    /*
+     * Bee classifications and alleles
+     */
+
+    private static void createAlleles() {
+        IClassification hymnoptera =
+                AlleleManager.alleleRegistry
+                        .createAndRegisterClassification(
+                                EnumClassLevel.ORDER,
+                                "hymnoptera",
+                                "Hymnoptera"
+                        );
+
+        AlleleManager.alleleRegistry
+                .getClassification("class.insecta")
+                .addMemberGroup(hymnoptera);
+
+        IClassification apidae =
+                AlleleManager.alleleRegistry
+                        .createAndRegisterClassification(
+                                EnumClassLevel.FAMILY,
+                                "apidae",
+                                "Apidae"
+                        );
+
+        hymnoptera.addMemberGroup(apidae);
+
+        for (BeeBranchDefinition beeBranch
+                : BeeBranchDefinition.values()) {
+            apidae.addMemberGroup(beeBranch.getBranch());
+        }
+
+        AlleleEffects.registerAlleles();
+    }
+
+    public static double getSecondPrincessChance() {
+        return secondPrincessChance;
+    }
+
+    private static void parseBeeBlacklist(String[] entries) {
+        for (String entry : entries) {
+            if (entry == null || entry.isBlank()) {
+                continue;
+            }
+
+            forestry.core.utils.Log.debug(
+                    "Blacklisting bee species identified by " + entry
+            );
+
+            AlleleManager.alleleRegistry.blacklistAllele(entry);
+        }
+    }
+
+    /*
+     * Machine recipes
+     */
+
+    @Override
+    public void registerRecipes() {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)) {
+            ItemStack beeswax = new ItemStack(ItemRegistration.BEESWAX.get());
+
+            RecipeManagers.carpenterManager.addRecipe(
+                    50,
+                    Fluids.FOR_HONEY.getFluid(500),
+                    ItemStack.EMPTY,
+                    ItemCraftingMaterial.createStack("scented_paneling", 1),
+                    " J ",
+                    "###",
+                    "WPW",
+                    '#', OreDictUtil.PLANK_WOOD,
+                    'J', new ItemStack(ItemRegistration.ROYAL_JELLY.get()),
+                    'W', beeswax,
+                    'P', ItemRegistration.POLLEN.get().get(
+                            EnumPollenCluster.NORMAL,
+                            1
+                    )
+            );
+
+            RecipeManagers.carpenterManager.addRecipe(
+                    30,
+                    new FluidStack(
+                            net.minecraft.world.level.material.Fluids.WATER,
+                            600
+                    ),
+                    ItemStack.EMPTY,
+                    BlockRegistration.CANDLE.get().getUnlitCandle(24),
+                    " X ",
+                    "###",
+                    "###",
+                    '#', beeswax,
+                    'X', Items.STRING
+            );
+
+            RecipeManagers.carpenterManager.addRecipe(
+                    10,
+                    new FluidStack(
+                            net.minecraft.world.level.material.Fluids.WATER,
+                            200
+                    ),
+                    ItemStack.EMPTY,
+                    BlockRegistration.CANDLE.get().getUnlitCandle(6),
+                    "#X#",
+                    '#', beeswax,
+                    'X', ItemCraftingMaterial.createStack("silk_wisp", 1)
+            );
+        }
+
+        ItemHoneyComb combs = ItemRegistration.BEE_COMBS.get();
+        ItemStack beeswax = new ItemStack(ItemRegistration.BEESWAX.get());
+        ItemStack refractoryWax = new ItemStack(ItemRegistration.REFRACTORY_WAX.get());
+        ItemStack honeyDrop = createOverlayStack(ItemRegistration.HONEY_DROP.get(), 0);
+        ItemStack honeydew = new ItemStack(ItemRegistration.HONEYDEW.get());
+        ItemStack propolis = createOverlayStack(ItemRegistration.PROPOLIS.get(), EnumPropolis.NORMAL.ordinal());
+        ItemStack silkyPropolis = createOverlayStack(ItemRegistration.PROPOLIS.get(), EnumPropolis.SILKY.ordinal());
+        ItemStack pulsatingPropolis = createOverlayStack(ItemRegistration.PROPOLIS.get(), EnumPropolis.PULSATING.ordinal());
+        ItemStack crystallinePollen = createOverlayStack(ItemRegistration.POLLEN.get(), EnumPollenCluster.CRYSTALLINE.ordinal());
+        ItemStack silkWisp = ItemCraftingMaterial.createStack("silk_wisp", 1);
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.HONEY, 1),
+                Map.of(beeswax, 1.0F, honeyDrop, 0.9F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.COCOA, 1),
+                Map.of(beeswax, 1.0F, new ItemStack(Items.COCOA_BEANS), 0.5F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.SIMMERING, 1),
+                Map.of(refractoryWax, 1.0F, new ItemStack(ItemRegistration.PHOSPHOR.get(), 2), 0.7F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.STRINGY, 1),
+                Map.of(propolis, 1.0F, honeyDrop, 0.4F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.DRIPPING, 1),
+                Map.of(honeydew, 1.0F, honeyDrop, 0.4F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.FROZEN, 1),
+                Map.of(beeswax, 0.8F, honeyDrop, 0.7F,
+                        new ItemStack(Items.SNOWBALL), 0.4F,
+                        crystallinePollen, 0.2F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.SILKY, 1),
+                Map.of(honeyDrop, 1.0F, silkyPropolis, 0.8F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.PARCHED, 1),
+                Map.of(beeswax, 1.0F, honeyDrop, 0.9F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.MYSTERIOUS, 1),
+                Map.of(pulsatingPropolis, 1.0F, honeyDrop, 0.4F));
+
+        // Irradiated combs intentionally produce no items.
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.IRRADIATED, 1),
+                Map.of());
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.POWDERY, 1),
+                Map.of(honeyDrop, 0.2F, beeswax, 0.2F,
+                        new ItemStack(Items.GUNPOWDER), 0.9F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.WHEATEN, 1),
+                Map.of(honeyDrop, 0.2F, beeswax, 0.2F,
+                        new ItemStack(Items.WHEAT), 0.8F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.MOSSY, 1),
+                Map.of(beeswax, 1.0F, honeyDrop, 0.9F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.MELLOW, 1),
+                Map.of(honeydew, 0.6F, beeswax, 0.2F,
+                        new ItemStack(Items.QUARTZ), 0.3F));
+
+        // Additional comb variants introduced in this port.
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.REDDENED, 1),
+                Map.of(beeswax, 0.5F, honeyDrop, 0.5F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.DARKENED, 1),
+                Map.of(beeswax, 0.5F, honeyDrop, 0.5F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.OMEGA, 1),
+                Map.of(honeyDrop, 1.0F, silkWisp, 0.5F));
+
+        RecipeManagers.centrifugeManager.addRecipe(5,
+                silkyPropolis,
+                Map.of(silkWisp, 0.6F, propolis, 0.1F));
+    }
+
+    private static ItemStack createOverlayStack(
+            net.minecraft.world.item.Item item,
+            int overlayIndex
+    ) {
+        ItemStack stack = new ItemStack(item);
+        stack.getOrCreateTag().putInt("ForestryOverlay", overlayIndex);
+        return stack;
+    }
+
+    /*
+     * World-save handling
+     */
+
+    @Override
+    public ISaveEventHandler getSaveEventHandler() {
+        return new SaveEventHandlerApiculture();
+    }
+
+    /*
+     * Packet registration
+     */
+
+    @Override
+    public IPacketRegistry getPacketRegistry() {
+        return new PacketRegistryApiculture();
+    }
+
+    /*
+     * Loot pool names
+     */
+
+    @Override
+    public void addLootPoolNames(Set<String> lootPoolNames) {
+        lootPoolNames.add("forestry_apiculture_items");
+        lootPoolNames.add("forestry_apiculture_bees");
+    }
+
+    /*
+     * End flower rule
+     */
+
+    private static class EndFlowerAcceptableRule
+            implements IFlowerAcceptableRule {
+
+        @Override
+        public boolean isAcceptableFlower(
+                BlockState blockState,
+                Level level,
+                BlockPos pos,
+                String flowerType
+        ) {
+            return level.getBiome(pos).is(BiomeTags.IS_END);
+        }
+    }
+    
+    @Override
+    public void registerCommands(
+            CommandDispatcher<CommandSourceStack> dispatcher
+    ) {
+        dispatcher.register(
+                Commands.literal(Constants.MOD_ID)
+                        .then(CommandBee.register())
+        );
+
+        dispatcher.register(
+                Commands.literal(Constants.MOD_ID)
+                        .then(CommandBee.registerAlias())
+        );
+    }
+}

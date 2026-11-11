@@ -1,0 +1,39 @@
+
+package forestry.arboriculture.genetics;
+
+import forestry.api.arboriculture.ITree;
+import forestry.api.genetics.ICheckPollinatable;
+import forestry.api.genetics.IIndividual;
+import forestry.apiculture.ModuleApiculture;
+
+public class CheckPollinatableTree implements ICheckPollinatable {
+
+    private final ITree tree;
+
+    public CheckPollinatableTree(ITree tree) {
+        this.tree = tree;
+    }
+
+    @Override
+    public String getPlantType() {
+        return tree.getGenome().getPrimary().getPlantType();
+    }
+
+    @Override
+    public ITree getPollen() {
+        return tree;
+    }
+
+    @Override
+    public boolean canMateWith(IIndividual pollen) {
+        return pollen instanceof ITree
+                && tree.getMate() == null
+                && (ModuleApiculture.doSelfPollination
+                    || !tree.isGeneticEqual(pollen));
+    }
+
+    @Override
+    public boolean isPollinated() {
+        return tree.getMate() != null;
+    }
+}

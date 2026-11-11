@@ -1,0 +1,150 @@
+
+package forestry.core.render;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fml.common.Mod;
+
+import forestry.api.core.ForestryAPI;
+import forestry.api.core.ISpriteRegister;
+import forestry.api.core.ITextureManager;
+import forestry.core.config.Constants;
+
+@OnlyIn(Dist.CLIENT)
+@Mod.EventBusSubscriber(
+        modid = Constants.MOD_ID,
+        bus = Mod.EventBusSubscriber.Bus.MOD,
+        value = Dist.CLIENT
+)
+public class TextureManagerForestry implements ITextureManager {
+
+    /**
+     * Minecraft's block atlas is used for Forestry's GUI sprites.
+     */
+	public static final ResourceLocation LOCATION_FORESTRY_TEXTURE =
+	        new ResourceLocation(Constants.MOD_ID, "gui");
+
+    private static final TextureManagerForestry INSTANCE =
+            new TextureManagerForestry();
+
+    private final List<ISpriteRegister> spriteRegisters = new ArrayList<>();
+
+    static {
+        ForestryAPI.textureManager = INSTANCE;
+    }
+
+    public static TextureManagerForestry getInstance() {
+        return INSTANCE;
+    }
+
+    private TextureManagerForestry() {
+    }
+
+    private static String[] getDefaultIconNames() {
+        return new String[] {
+                "habitats/desert", "habitats/end", "habitats/forest",
+                "habitats/hills", "habitats/jungle", "habitats/mushroom",
+                "habitats/nether", "habitats/ocean", "habitats/plains",
+                "habitats/snow", "habitats/swamp", "habitats/taiga",
+                "misc/access.shared", "misc/energy", "misc/hint",
+                "analyzer/anything", "analyzer/bee", "analyzer/cave",
+                "analyzer/closed", "analyzer/drone", "analyzer/flyer",
+                "analyzer/item", "analyzer/nocturnal", "analyzer/princess",
+                "analyzer/pure_breed", "analyzer/pure_cave",
+                "analyzer/pure_flyer", "analyzer/pure_nocturnal",
+                "analyzer/queen", "analyzer/tree", "analyzer/sapling",
+                "analyzer/pollen", "analyzer/flutter", "analyzer/butterfly",
+                "analyzer/serum", "analyzer/caterpillar", "analyzer/cocoon",
+                "errors/errored", "errors/unknown",
+                "slots/blocked", "slots/blocked_2", "slots/liquid",
+                "slots/container", "slots/locked", "slots/cocoon", "slots/bee",
+                "mail/carrier.player", "mail/carrier.trader"
+        };
+    }
+
+    /**
+     * Resolve the registered GUI sprites after the block atlas has stitched.
+     */
+    public static void initDefaultSprites() {
+        for (String identifier : getDefaultIconNames()) {
+            INSTANCE.registerGuiSprite(getForestryGuiLocation(identifier));
+        }
+    }
+
+    private static ResourceLocation getForestryGuiLocation(String identifier) {
+        return new ResourceLocation(Constants.MOD_ID, "gui/" + identifier);
+    }
+
+    /**
+     * Register a sprite location with the block atlas.
+     *
+     * Sprite registration must occur before the atlas is stitched.
+     */
+    public static TextureAtlasSprite registerSprite(ResourceLocation location) {
+        return Minecraft.getInstance()
+                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                .apply(location);
+    }
+
+    @Override
+    public TextureAtlasSprite getDefault(String identifier) {
+        ResourceLocation location = getForestryGuiLocation(identifier);
+        return Minecraft.getInstance()
+                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                .apply(location);
+    }
+
+    @Override
+    public ResourceLocation getGuiTextureMap() {
+        return LOCATION_FORESTRY_TEXTURE;
+    }
+
+    public void bindGuiTextureMap() {
+        TextureManager textureManager =
+                Minecraft.getInstance().getTextureManager();
+
+        textureManager.bindForSetup(LOCATION_FORESTRY_TEXTURE);
+    }
+
+    @Override
+    public TextureAtlasSprite registerGuiSprite(ResourceLocation location) {
+
+        return Minecraft.getInstance()
+                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                .apply(location);
+    }
+
+    public void registerBlock(Block block) {
+        if (block instanceof ISpriteRegister spriteRegister) {
+            spriteRegisters.add(spriteRegister);
+        }
+    }
+
+    public void registerItem(Item item) {
+        if (item instanceof ISpriteRegister spriteRegister) {
+            spriteRegisters.add(spriteRegister);
+        }
+    }
+
+    public void registerSprites() {
+        // Leaf textures are selected dynamically by species and graphics mode,
+        // so they are not referenced by ordinary block model JSON files.
+        forestry.arboriculture.models.TextureLeaves.registerSprites();
+
+        for (ISpriteRegister spriteRegister : spriteRegisters) {
+            spriteRegister.registerSprites(this);
+        }
+    }
+
+}

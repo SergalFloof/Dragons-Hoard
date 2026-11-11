@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "type=plain": { "model": "forestry:block/greenhouse/plain" },
+    "type=border": { "model": "forestry:block/greenhouse/plain" },
+    "type=border_center": { "model": "forestry:block/greenhouse/plain" },
+    "type=gearbox": { "model": "forestry:block/greenhouse/gearbox" },
+    "type=control": { "model": "forestry:block/greenhouse/control" },
+    "type=screen": { "model": "forestry:block/greenhouse/screen" }
+  }
+}

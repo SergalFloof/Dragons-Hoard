@@ -1,0 +1,109 @@
+package forestry.apiculture.tiles;
+
+import java.util.Collections;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+import forestry.api.apiculture.DefaultBeeListener;
+import forestry.api.apiculture.IBeeHousingInventory;
+import forestry.api.apiculture.IBeeListener;
+import forestry.api.apiculture.IBeeModifier;
+import forestry.apiculture.BeehouseBeeModifier;
+import forestry.apiculture.InventoryBeeHousing;
+import forestry.apiculture.gui.ContainerBeeHousing;
+import forestry.apiculture.gui.GuiBeeHousing;
+import forestry.registration.MenuRegistry;
+
+public class TileBeeHouse extends TileBeeHousingBase {
+
+    private static final IBeeModifier BEE_MODIFIER =
+            new BeehouseBeeModifier();
+
+    private final IBeeListener beeListener;
+    private final InventoryBeeHousing beeInventory;
+
+    public TileBeeHouse(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state, "bee.house");
+
+        this.beeListener = new DefaultBeeListener();
+
+        this.beeInventory = new InventoryBeeHousing(12);
+        this.beeInventory.disableAutomation();
+
+        setInternalInventory(this.beeInventory);
+    }
+
+    @Override
+    public IBeeHousingInventory getBeeInventory() {
+        return this.beeInventory;
+    }
+
+    @Override
+    public Iterable<IBeeModifier> getBeeModifiers() {
+        return Collections.singleton(BEE_MODIFIER);
+    }
+
+    @Override
+    public Iterable<IBeeListener> getBeeListeners() {
+        return Collections.singleton(this.beeListener);
+    }
+
+    @Override
+    @Nullable
+    public AbstractContainerScreen<?> getGui(Player player, int data) {
+        Inventory playerInventory = player.getInventory();
+
+        ContainerBeeHousing container = new ContainerBeeHousing(
+                null,
+                -1,
+                playerInventory,
+                this,
+                false
+        );
+
+        return new GuiBeeHousing<>(
+                this,
+                container,
+                playerInventory,
+                Component.translatable(getUnlocalizedTitle()),
+                GuiBeeHousing.Icon.BEE_HOUSE
+        );
+    }
+
+    @Override
+    @Nullable
+    public AbstractContainerMenu getContainer(Player player, int containerId, int data) {
+        return new ContainerBeeHousing(
+                MenuRegistry.BEE_HOUSE.get(),
+                containerId,
+                player.getInventory(),
+                this,
+                false
+        );
+    }
+
+    @Override
+    @Nullable
+    public AbstractContainerMenu getContainer(Player player, int data) {
+        return new ContainerBeeHousing(
+                null,
+                -1,
+                player.getInventory(),
+                this,
+                false
+        );
+    }
+}

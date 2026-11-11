@@ -1,0 +1,121 @@
+
+package forestry.core.gui;
+
+import com.google.common.collect.ImmutableSet;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import forestry.registration.MenuRegistry;
+
+import forestry.api.core.IErrorLogicSource;
+import forestry.api.core.IErrorState;
+import forestry.core.network.packets.PacketErrorUpdate;
+import forestry.core.network.packets.PacketGuiEnergy;
+import forestry.core.network.packets.PacketGuiUpdate;
+import forestry.core.tiles.IPowerHandler;
+import forestry.core.tiles.TilePowered;
+import forestry.core.tiles.TileUtil;
+import forestry.energy.EnergyManager;
+
+// TODO: Add needsGuiUpdate() so only one GUI update packet is sent.
+public abstract class ContainerTile<T extends BlockEntity> extends ContainerForestry {
+
+    protected final T tile;
+
+    public T getTile() {
+        return tile;
+    }
+
+    @Nullable
+    private ImmutableSet<IErrorState> previousErrorStates;
+
+    private int previousEnergyManagerData;
+    private int previousWorkCounter;
+    private int previousTicksPerWorkCycle;
+
+
+    protected ContainerTile(@Nullable MenuType<?> menuType, int containerId, T tile) {
+        super(menuType != null ? menuType : MenuRegistry.getFactoryMenuType(tile), containerId);
+        this.tile = tile;
+    }
+
+    protected ContainerTile(
+            @Nullable MenuType<?> menuType,
+            int containerId,
+            T tile,
+            Inventory playerInventory,
+            int xInv,
+            int yInv) {
+        this(menuType, containerId, tile);
+        addPlayerInventory(playerInventory, xInv, yInv);
+    }
+    @Override
+    protected final boolean canAccess(Player player) {
+        return true;
+    }
+
+    @Override
+    public final boolean stillValid(Player player) {
+        return TileUtil.isUsableByPlayer(player, tile);
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+
+        if (tile instanceof IErrorLogicSource errorLogicSource) {
+            ImmutableSet<IErrorState> errorStates =
+                    errorLogicSource.getErrorLogic().getErrorStates();
+
+            if (previousErrorStates == null
+                    || !errorStates.equals(previousErrorStates)) {
+                sendPacketToListeners(new PacketErrorUpdate(tile, errorLogicSource));
+            }
+
+            previousErrorStates = errorStates;
+        }
+
+        if (tile instanceof IPowerHandler powerHandler) {
+            EnergyManager energyManager = powerHandler.getEnergyManager();
+            int energyStored = energyManager.getEnergyStored();
+
+            if (energyStored != previousEnergyManagerData) {
+                sendPacketToListeners(
+                        new PacketGuiEnergy(containerId, energyStored)
+                );
+                previousEnergyManagerData = energyStored;
+            }
+        }
+
+        if (tile instanceof TilePowered tilePowered) {
+            boolean guiNeedsUpdate = false;
+
+            int workCounter = tilePowered.getWorkCounter();
+            if (workCounter != previousWorkCounter) {
+                guiNeedsUpdate = true;
+                previousWorkCounter = workCounter;
+            }
+
+            int ticksPerWorkCycle = tilePowered.getTicksPerWorkCycle();
+            if (ticksPerWorkCycle != previousTicksPerWorkCycle) {
+                guiNeedsUpdate = true;
+                previousTicksPerWorkCycle = ticksPerWorkCycle;
+            }
+
+            if (guiNeedsUpdate) {
+                sendPacketToListeners(new PacketGuiUpdate(tilePowered));
+            }
+        }
+    }
+
+    public void onGuiEnergy(int energyStored) {
+        if (tile instanceof IPowerHandler powerHandler) {
+            powerHandler.getEnergyManager().setEnergyStored(energyStored);
+        }
+    }
+}

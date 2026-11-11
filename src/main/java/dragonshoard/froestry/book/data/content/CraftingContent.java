@@ -1,0 +1,71 @@
+
+package forestry.book.data.content;
+
+import javax.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import forestry.api.book.BookContent;
+import forestry.api.gui.IElementGroup;
+import forestry.api.gui.IGuiElement;
+import forestry.api.gui.IGuiElementFactory;
+import forestry.book.data.CraftingData;
+import forestry.book.gui.elements.CraftingElement;
+
+/**
+ * Book content that displays one or more crafting recipes.
+ */
+@OnlyIn(Dist.CLIENT)
+public class CraftingContent extends BookContent<CraftingData> {
+
+    @Override
+    public Class<CraftingData> getDataClass() {
+        return CraftingData.class;
+    }
+
+    @Override
+    public boolean addElements(
+            IElementGroup page,
+            IGuiElementFactory factory,
+            @Nullable BookContent previous,
+            @Nullable IGuiElement previousElement,
+            int pageHeight
+    ) {
+        if (data == null || data.locations == null || data.locations.length == 0) {
+            return false;
+        }
+
+        Minecraft minecraft = Minecraft.getInstance();
+
+        if (minecraft.level == null) {
+            return false;
+        }
+
+        RecipeManager recipeManager = minecraft.level.getRecipeManager();
+        List<Recipe<?>> recipes = new ArrayList<>();
+
+        for (ResourceLocation location : data.locations) {
+        	recipeManager.byKey(location).ifPresent(recipes::add);
+        }
+
+        if (recipes.isEmpty()) {
+            return false;
+        }
+
+        page.add(new CraftingElement(
+                0,
+                0,
+                recipes.toArray(new Recipe<?>[0])
+        ));
+
+        return true;
+    }
+}

@@ -1,0 +1,58 @@
+
+package forestry.core.network.packets;
+
+import java.io.IOException;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+import forestry.api.circuits.ChipsetManager;
+import forestry.api.circuits.ICircuitLayout;
+import forestry.core.circuits.ContainerSolderingIron;
+import forestry.core.network.ForestryPacket;
+import forestry.core.network.IForestryPacketClient;
+import forestry.core.network.IForestryPacketHandlerClient;
+import forestry.core.network.PacketBufferForestry;
+import forestry.core.network.PacketIdClient;
+
+public class PacketGuiLayoutSelect extends ForestryPacket implements IForestryPacketClient {
+
+    private final String layoutUid;
+
+    public PacketGuiLayoutSelect(String layoutUid) {
+        this.layoutUid = layoutUid;
+    }
+
+    @Override
+    public PacketIdClient getPacketId() {
+        return PacketIdClient.GUI_LAYOUT_SELECT;
+    }
+
+    @Override
+    protected void writeData(PacketBufferForestry data) {
+        data.writeUtf(layoutUid);
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static class Handler implements IForestryPacketHandlerClient {
+
+        @Override
+        public void onPacketData(PacketBufferForestry data, Player player) throws IOException {
+            String layoutUid = data.readUtf(1024);
+            AbstractContainerMenu menu = player.containerMenu;
+
+            if (!(menu instanceof ContainerSolderingIron solderingIron)) {
+                return;
+            }
+
+            ICircuitLayout layout = ChipsetManager.circuitRegistry.getLayout(layoutUid);
+
+            if (layout != null) {
+                solderingIron.setLayout(layout);
+            }
+        }
+    }
+}

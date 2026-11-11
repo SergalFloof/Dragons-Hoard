@@ -1,0 +1,117 @@
+
+package forestry.apiculture.items;
+
+import java.util.List;
+
+import javax.annotation.Nullable;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+import forestry.api.apiculture.DefaultBeeModifier;
+import forestry.api.apiculture.IBee;
+import forestry.api.apiculture.IBeeGenome;
+import forestry.api.apiculture.IBeeHousing;
+import forestry.api.apiculture.IBeeModifier;
+import forestry.api.apiculture.IHiveFrame;
+import forestry.core.items.ItemForestry;
+
+public class ItemHiveFrame extends ItemForestry implements IHiveFrame {
+
+    private final HiveFrameBeeModifier beeModifier;
+
+    public ItemHiveFrame(int maxDamage, float geneticDecay) {
+        super(new Properties()
+                .stacksTo(1)
+                .durability(maxDamage));
+
+        this.beeModifier = new HiveFrameBeeModifier(geneticDecay);
+    }
+
+    @Override
+    public ItemStack frameUsed(
+            IBeeHousing housing,
+            ItemStack frame,
+            IBee queen,
+            int wear
+    ) {
+        int damage = frame.getDamageValue() + wear;
+
+        if (damage >= frame.getMaxDamage()) {
+            return ItemStack.EMPTY;
+        }
+
+        frame.setDamageValue(damage);
+        return frame;
+    }
+
+    @Override
+    public IBeeModifier getBeeModifier(ItemStack frame) {
+        return beeModifier;
+    }
+
+    @Override
+    public IBeeModifier getBeeModifier() {
+        return beeModifier;
+    }
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
+
+        beeModifier.addInformation(tooltip);
+
+        if (!stack.isDamaged()) {
+            tooltip.add(Component.translatable(
+                    "item.forestry.durability",
+                    stack.getMaxDamage()
+            ));
+        }
+    }
+
+    private static class HiveFrameBeeModifier extends DefaultBeeModifier {
+
+        private static final float PRODUCTION = 2.0F;
+
+        private final float geneticDecay;
+
+        public HiveFrameBeeModifier(float geneticDecay) {
+            this.geneticDecay = geneticDecay;
+        }
+
+        @Override
+        public float getProductionModifier(
+                IBeeGenome genome,
+                float currentModifier
+        ) {
+            return currentModifier < 10.0F ? PRODUCTION : 1.0F;
+        }
+
+        @Override
+        public float getGeneticDecay(
+                IBeeGenome genome,
+                float currentModifier
+        ) {
+            return geneticDecay;
+        }
+
+        public void addInformation(List<Component> tooltip) {
+            tooltip.add(Component.translatable(
+                    "item.forestry.bee.modifier.production",
+                    PRODUCTION
+            ));
+
+            tooltip.add(Component.translatable(
+                    "item.forestry.bee.modifier.genetic.decay",
+                    geneticDecay
+            ));
+        }
+    }
+}

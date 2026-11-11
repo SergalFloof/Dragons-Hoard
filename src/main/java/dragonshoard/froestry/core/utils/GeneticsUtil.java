@@ -1,0 +1,288 @@
+package forestry.core.utils;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import javax.annotation.Nullable;
+
+import com.mojang.authlib.GameProfile;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+import forestry.api.arboriculture.ArboricultureCapabilities;
+import forestry.api.arboriculture.EnumGermlingType;
+import forestry.api.arboriculture.ITree;
+import forestry.api.arboriculture.TreeManager;
+import forestry.api.core.IArmorNaturalist;
+import forestry.api.genetics.AlleleManager;
+import forestry.api.genetics.IAlleleSpecies;
+import forestry.api.genetics.ICheckPollinatable;
+import forestry.api.genetics.IChromosomeType;
+import forestry.api.genetics.IIndividual;
+import forestry.api.genetics.IMutation;
+import forestry.api.genetics.IPollinatable;
+import forestry.api.genetics.ISpeciesRoot;
+import forestry.api.genetics.ISpeciesRootPollinatable;
+import forestry.api.lepidopterology.IButterfly;
+import forestry.api.lepidopterology.IButterflyNursery;
+import forestry.core.genetics.ItemGE;
+import forestry.core.tiles.TileUtil;
+
+public class GeneticsUtil {
+
+    public static boolean hasNaturalistEye(Player player) {
+        ItemStack armorItemStack = player.getItemBySlot(EquipmentSlot.HEAD);
+
+        if (armorItemStack.isEmpty()) {
+            return false;
+        }
+
+        Item armorItem = armorItemStack.getItem();
+        IArmorNaturalist armorNaturalist = null;
+
+        if (armorItem instanceof IArmorNaturalist naturalistArmor) {
+            // Legacy armor implementation.
+            armorNaturalist = naturalistArmor;
+        } else if (armorItemStack.getCapability(
+                ArboricultureCapabilities.ARMOR_NATURALIST
+        ).isPresent()) {
+            armorNaturalist = armorItemStack.getCapability(
+                    ArboricultureCapabilities.ARMOR_NATURALIST
+            ).orElse(null);
+        }
+
+        return armorNaturalist != null
+                && armorNaturalist.canSeePollination(
+                        player, armorItemStack, true
+                );
+    }
+
+    public static boolean canNurse(IButterfly butterfly, Level level, BlockPos pos) {
+        IButterflyNursery nursery =
+                TileUtil.getTile(level, pos, IButterflyNursery.class);
+
+        return nursery != null && nursery.canNurse(butterfly);
+    }
+
+    /**
+     * Returns an ICheckPollinatable that can be checked but not mated.
+     * Used to check for pollination traits without altering the world by
+     * changing vanilla leaves to Forestry ones.
+     */
+    @Nullable
+    public static ICheckPollinatable getCheckPollinatable(
+            Level level, BlockPos pos
+    ) {
+        IPollinatable pollinatable =
+                TileUtil.getTile(level, pos, IPollinatable.class);
+
+        if (pollinatable != null) {
+            return pollinatable;
+        }
+
+        IIndividual pollen = getPollen(level, pos);
+
+        if (pollen != null) {
+            ISpeciesRoot root = pollen.getGenome().getSpeciesRoot();
+
+            if (root instanceof ISpeciesRootPollinatable pollinatableRoot) {
+                return pollinatableRoot.createPollinatable(pollen);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Returns an IPollinatable that can be mated.
+     * This may convert vanilla leaves to Forestry leaves.
+     */
+    @Nullable
+    public static IPollinatable getOrCreatePollinatable(
+            @Nullable GameProfile owner,
+            Level level,
+            BlockPos pos,
+            boolean convertVanilla
+    ) {
+        IPollinatable pollinatable =
+                TileUtil.getTile(level, pos, IPollinatable.class);
+
+        if (pollinatable == null && convertVanilla) {
+            IIndividual pollen = getPollen(level, pos);
+
+            if (pollen != null) {
+                ISpeciesRoot root = pollen.getGenome().getSpeciesRoot();
+
+                if (root instanceof ISpeciesRootPollinatable pollinatableRoot) {
+                    pollinatable = pollinatableRoot.tryConvertToPollinatable(
+                            owner, level, pos, pollen
+                    );
+                }
+            }
+        }
+
+        return pollinatable;
+    }
+
+    @Nullable
+    public static IButterflyNursery getOrCreateNursery(
+            @Nullable GameProfile gameProfile,
+            Level level,
+            BlockPos pos,
+            boolean convertVanilla
+    ) {
+        IButterflyNursery nursery = getNursery(level, pos);
+
+        if (nursery == null && convertVanilla) {
+            IIndividual pollen = getPollen(level, pos);
+
+            if (pollen instanceof ITree tree) {
+                if (tree.setLeaves(level, gameProfile, pos)) {
+                    nursery = getNursery(level, pos);
+                }
+            }
+        }
+
+        return nursery;
+    }
+
+    public static boolean canCreateNursery(Level level, BlockPos pos) {
+        IIndividual pollen = getPollen(level, pos);
+        return pollen instanceof ITree;
+    }
+
+    @Nullable
+    public static IButterflyNursery getNursery(Level level, BlockPos pos) {
+        return TileUtil.getTile(level, pos, IButterflyNursery.class);
+    }
+
+    /**
+     * Gets pollen from a location without affecting the pollen source.
+     */
+    @Nullable
+    public static IIndividual getPollen(Level level, BlockPos pos) {
+        if (!level.hasChunkAt(pos)) {
+            return null;
+        }
+
+        ICheckPollinatable checkPollinatable =
+                TileUtil.getTile(level, pos, ICheckPollinatable.class);
+
+        if (checkPollinatable != null) {
+            return checkPollinatable.getPollen();
+        }
+
+        BlockState blockState = level.getBlockState(pos);
+
+        for (ISpeciesRoot root :
+                AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
+            IIndividual individual = root.translateMember(blockState);
+
+            if (individual != null) {
+                return individual;
+            }
+        }
+
+        return null;
+    }
+
+    @Nullable
+    public static IIndividual getGeneticEquivalent(ItemStack itemStack) {
+        Item item = itemStack.getItem();
+
+        if (item instanceof ItemGE itemGE) {
+            return itemGE.getIndividual(itemStack);
+        }
+
+        for (ISpeciesRoot root :
+                AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
+            IIndividual individual = root.translateMember(itemStack);
+
+            if (individual != null) {
+                return individual;
+            }
+        }
+
+        return null;
+    }
+
+    public static ItemStack convertToGeneticEquivalent(ItemStack foreign) {
+        if (AlleleManager.alleleRegistry.getSpeciesRoot(foreign) == null) {
+            IIndividual individual = getGeneticEquivalent(foreign);
+
+            if (individual != null) {
+                ItemStack equivalent = TreeManager.treeRoot.getMemberStack(
+                        individual,
+                        EnumGermlingType.SAPLING
+                );
+
+                equivalent.setCount(foreign.getCount());
+                return equivalent;
+            }
+        }
+
+        return foreign;
+    }
+
+    public static int getResearchComplexity(
+            IAlleleSpecies species,
+            IChromosomeType speciesChromosome
+    ) {
+        return 1 + getGeneticAdvancement(
+                species, new HashSet<>(), speciesChromosome
+        );
+    }
+
+    private static int getGeneticAdvancement(
+            IAlleleSpecies species,
+            Set<IAlleleSpecies> exclude,
+            IChromosomeType speciesChromosome
+    ) {
+        int highest = 0;
+        exclude.add(species);
+
+        for (IMutation mutation :
+                species.getRoot().getPaths(species, speciesChromosome)) {
+            highest = getHighestAdvancement(
+                    mutation.getAllele0(),
+                    highest,
+                    exclude,
+                    speciesChromosome
+            );
+
+            highest = getHighestAdvancement(
+                    mutation.getAllele1(),
+                    highest,
+                    exclude,
+                    speciesChromosome
+            );
+        }
+
+        return 1 + highest;
+    }
+
+    private static int getHighestAdvancement(
+            IAlleleSpecies mutationSpecies,
+            int highest,
+            Set<IAlleleSpecies> exclude,
+            IChromosomeType speciesChromosome
+    ) {
+        if (exclude.contains(mutationSpecies)
+                || AlleleManager.alleleRegistry.isBlacklisted(
+                        mutationSpecies.getUID())) {
+            return highest;
+        }
+
+        int otherAdvance = getGeneticAdvancement(
+                mutationSpecies, exclude, speciesChromosome
+        );
+
+        return otherAdvance > highest ? otherAdvance : highest;
+    }
+}

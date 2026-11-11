@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "forestry:block/wood/planks.giganteum",
+    "bottom": "forestry:block/wood/planks.giganteum",
+    "top": "forestry:block/wood/planks.giganteum",
+    "side": "forestry:block/wood/planks.giganteum"
+  }
+}

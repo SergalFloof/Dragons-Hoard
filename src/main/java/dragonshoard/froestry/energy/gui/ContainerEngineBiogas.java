@@ -1,0 +1,69 @@
+
+package forestry.energy.gui;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Inventory;
+
+import forestry.core.gui.ContainerLiquidTanks;
+import forestry.core.gui.slots.SlotLiquidIn;
+import forestry.core.network.packets.PacketGuiUpdate;
+import forestry.energy.inventory.InventoryEngineBiogas;
+import forestry.energy.tiles.TileEngineBiogas;
+import forestry.registration.MenuRegistry;
+
+public class ContainerEngineBiogas
+        extends ContainerLiquidTanks<TileEngineBiogas> {
+
+    public ContainerEngineBiogas(
+            int containerId,
+            Inventory playerInventory,
+            TileEngineBiogas engine) {
+
+        super(
+                MenuRegistry.BIOGAS_ENGINE.get(),
+                containerId,
+                engine,
+                playerInventory,
+                8,
+                84
+        );
+
+        addSlot(new SlotLiquidIn(
+                engine,
+                InventoryEngineBiogas.SLOT_CAN,
+                143,
+                40
+        ));
+    }
+
+    public ContainerEngineBiogas(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf data
+    ) {
+        this(containerId, playerInventory, getEngine(playerInventory, data));
+    }
+
+    public TileEngineBiogas getEngine() {
+        return tile;
+    }
+
+    private static TileEngineBiogas getEngine(
+            Inventory playerInventory,
+            FriendlyByteBuf data
+    ) {
+        BlockPos pos = data.readBlockPos();
+        if (playerInventory.player.level().getBlockEntity(pos)
+                instanceof TileEngineBiogas engine) {
+            return engine;
+        }
+        throw new IllegalStateException("No biogas engine block entity found at " + pos);
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        sendPacketToListeners(new PacketGuiUpdate(tile));
+    }
+}

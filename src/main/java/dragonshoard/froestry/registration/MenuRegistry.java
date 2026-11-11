@@ -1,0 +1,332 @@
+package forestry.registration;
+
+import net.minecraft.world.InteractionHand;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.network.IContainerFactory;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import forestry.core.config.Constants;
+import forestry.core.circuits.ContainerSolderingIron;
+import forestry.core.gui.ContainerAlyzer;
+import forestry.core.gui.ContainerEscritoire;
+import forestry.core.gui.ContainerAnalyzer;
+import forestry.core.inventory.ItemInventoryAlyzer;
+import forestry.core.inventory.ItemInventorySolderingIron;
+import forestry.farming.gui.ContainerFarm;
+import forestry.apiculture.gui.ContainerAlveary;
+import forestry.apiculture.gui.ContainerBeeHousing;
+import forestry.energy.gui.ContainerEnginePeat;
+import forestry.energy.gui.ContainerEngineBiogas;
+import forestry.sorting.gui.ContainerGeneticFilter;
+import forestry.storage.gui.ContainerNaturalistBackpack;
+import forestry.storage.gui.ContainerBackpack;
+import forestry.storage.gui.ContainerBackpack.Size;
+import forestry.storage.items.ItemBackpack;
+import forestry.api.storage.EnumBackpackType;
+import forestry.worktable.gui.ContainerWorktable;
+import forestry.factory.gui.ContainerBottler;
+import forestry.factory.gui.ContainerCarpenter;
+import forestry.factory.gui.ContainerCentrifuge;
+import forestry.factory.gui.ContainerFabricator;
+import forestry.factory.gui.ContainerFermenter;
+import forestry.factory.gui.ContainerMoistener;
+import forestry.factory.gui.ContainerRaintank;
+import forestry.factory.gui.ContainerSqueezer;
+import forestry.factory.gui.ContainerStill;
+import forestry.factory.tiles.TileBottler;
+import forestry.factory.tiles.TileCarpenter;
+import forestry.factory.tiles.TileCentrifuge;
+import forestry.factory.tiles.TileFabricator;
+import forestry.factory.tiles.TileFermenter;
+import forestry.factory.tiles.TileMoistener;
+import forestry.factory.tiles.TileRaintank;
+import forestry.factory.tiles.TileSqueezer;
+import forestry.factory.tiles.TileStill;
+import forestry.core.tiles.TileEscritoire;
+import forestry.core.tiles.TileNaturalistChest;
+import forestry.core.utils.FactoryDiagnostics;
+import forestry.core.gui.ContainerNaturalistInventory;
+import forestry.worktable.tiles.TileWorktable;
+
+public final class MenuRegistry {
+
+    private static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(
+                    ForgeRegistries.MENU_TYPES,
+                    Constants.MOD_ID
+            );
+
+    public static final RegistryObject<MenuType<ContainerAlveary>> ALVEARY =
+            register("alveary", ContainerAlveary::new);
+
+    public static final RegistryObject<MenuType<ContainerBeeHousing>> APIARY =
+            register("apiary", MenuRegistry::createApiary);
+
+    public static final RegistryObject<MenuType<ContainerBeeHousing>> BEE_HOUSE =
+            register("bee_house", MenuRegistry::createBeeHouse);
+
+    public static final RegistryObject<MenuType<ContainerFarm>> FARM =
+            register("farm", ContainerFarm::new);
+
+    public static final RegistryObject<MenuType<ContainerEnginePeat>> PEAT_ENGINE =
+            register("peat_engine", ContainerEnginePeat::new);
+
+    public static final RegistryObject<MenuType<ContainerEngineBiogas>> BIOGAS_ENGINE =
+            register("biogas_engine", ContainerEngineBiogas::new);
+
+    public static final RegistryObject<MenuType<ContainerAnalyzer>> ANALYZER =
+            register("analyzer", ContainerAnalyzer::new);
+
+    public static final RegistryObject<MenuType<ContainerAlyzer>> PORTABLE_ANALYZER =
+            register("portable_analyzer", MenuRegistry::createPortableAnalyzer);
+
+    public static final RegistryObject<MenuType<ContainerSolderingIron>> SOLDERING_IRON =
+            register("soldering_iron", MenuRegistry::createSolderingIron);
+
+    private static ContainerBeeHousing createApiary(
+            int containerId,
+            net.minecraft.world.entity.player.Inventory playerInventory,
+            net.minecraft.network.FriendlyByteBuf buffer
+    ) {
+        return new ContainerBeeHousing(
+                APIARY.get(),
+                containerId,
+                playerInventory,
+                buffer,
+                true
+        );
+    }
+
+    private static ContainerBeeHousing createBeeHouse(
+            int containerId,
+            net.minecraft.world.entity.player.Inventory playerInventory,
+            net.minecraft.network.FriendlyByteBuf buffer
+    ) {
+        return new ContainerBeeHousing(
+                BEE_HOUSE.get(),
+                containerId,
+                playerInventory,
+                buffer,
+                false
+        );
+    }
+
+    private static ContainerAlyzer createPortableAnalyzer(
+            int containerId,
+            net.minecraft.world.entity.player.Inventory playerInventory,
+            net.minecraft.network.FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        buffer.readVarInt();
+
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        return new ContainerAlyzer(
+                PORTABLE_ANALYZER.get(),
+                containerId,
+                new ItemInventoryAlyzer(player, heldItem),
+                player
+        );
+    }
+
+    private static ContainerSolderingIron createSolderingIron(
+            int containerId,
+            net.minecraft.world.entity.player.Inventory playerInventory,
+            net.minecraft.network.FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        buffer.readVarInt();
+
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        return new ContainerSolderingIron(
+                SOLDERING_IRON.get(),
+                containerId,
+                player,
+                new ItemInventorySolderingIron(player, heldItem)
+        );
+    }
+
+    public static final RegistryObject<MenuType<ContainerGeneticFilter>> GENETIC_FILTER =
+            register("genetic_filter", ContainerGeneticFilter::new);
+
+    public static final RegistryObject<MenuType<ContainerBackpack>> BACKPACK =
+            register("backpack", MenuRegistry::createBackpack);
+
+    public static final RegistryObject<MenuType<ContainerNaturalistBackpack>> NATURALIST_BACKPACK =
+            register("naturalist_backpack", ContainerNaturalistBackpack::new);
+
+    public static final RegistryObject<MenuType<ContainerNaturalistInventory>> NATURALIST_CHEST =
+            register("naturalist_chest", MenuRegistry::createNaturalistChest);
+
+    private static ContainerBackpack createBackpack(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        int data = buffer.readVarInt();
+
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        if (!(heldItem.getItem() instanceof ItemBackpack backpack)
+                || data < 0
+                || data >= EnumBackpackType.values().length) {
+            throw new IllegalStateException(
+                    "Backpack menu opened without a valid backpack."
+            );
+        }
+
+        Size size = switch (EnumBackpackType.values()[data]) {
+            case NORMAL -> Size.DEFAULT;
+            case WOVEN -> Size.T2;
+            case NATURALIST -> throw new IllegalStateException(
+                    "Naturalist backpacks use their own menu."
+            );
+        };
+
+        return new ContainerBackpack(
+                containerId,
+                player,
+                size,
+                heldItem
+        );
+    }
+
+    private static ContainerNaturalistInventory createNaturalistChest(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        BlockPos pos = buffer.readBlockPos();
+        int page = buffer.readVarInt();
+        BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileNaturalistChest chest)) {
+            FactoryDiagnostics.log(
+                    "Naturalist chest menu factory failed: side="
+                            + (playerInventory.player.level().isClientSide ? "client" : "server")
+                            + ", pos=" + pos
+                            + ", blockEntity=" + (blockEntity == null
+                                    ? "null"
+                                    : blockEntity.getClass().getName())
+            );
+            throw new IllegalStateException(
+                    "Expected a Forestry naturalist chest at " + pos
+            );
+        }
+
+        FactoryDiagnostics.log(
+                "Naturalist chest menu factory: side="
+                        + (playerInventory.player.level().isClientSide ? "client" : "server")
+                        + ", pos=" + pos
+                        + ", tile=" + chest.getClass().getName()
+                        + ", speciesRoot=" + (chest.getSpeciesRoot() == null
+                                ? "null"
+                                : chest.getSpeciesRoot().getClass().getName())
+                        + ", page=" + page
+        );
+
+        ContainerNaturalistInventory menu = new ContainerNaturalistInventory(
+                NATURALIST_CHEST.get(),
+                containerId,
+                playerInventory,
+                playerInventory.player,
+                chest,
+                page
+        );
+        FactoryDiagnostics.log(
+                "Naturalist chest menu created: side="
+                        + (playerInventory.player.level().isClientSide ? "client" : "server")
+                        + ", containerId=" + containerId
+                        + ", slots=" + menu.slots.size()
+        );
+        return menu;
+    }
+
+    public static final RegistryObject<MenuType<ContainerEscritoire>> ESCRITOIRE =
+            register("escritoire", MenuRegistry::createEscritoire);
+
+    public static final RegistryObject<MenuType<ContainerWorktable>> WORKTABLE =
+            register("worktable", MenuRegistry::createWorktable);
+
+    public static final RegistryObject<MenuType<ContainerBottler>> BOTTLER = register("bottler", MenuRegistry::createBottler);
+    public static final RegistryObject<MenuType<ContainerCarpenter>> CARPENTER = register("carpenter", MenuRegistry::createCarpenter);
+    public static final RegistryObject<MenuType<ContainerCentrifuge>> CENTRIFUGE = register("centrifuge", MenuRegistry::createCentrifuge);
+    public static final RegistryObject<MenuType<ContainerFabricator>> FABRICATOR = register("fabricator", MenuRegistry::createFabricator);
+    public static final RegistryObject<MenuType<ContainerFermenter>> FERMENTER = register("fermenter", MenuRegistry::createFermenter);
+    public static final RegistryObject<MenuType<ContainerMoistener>> MOISTENER = register("moistener", MenuRegistry::createMoistener);
+    public static final RegistryObject<MenuType<ContainerRaintank>> RAINTANK = register("raintank", MenuRegistry::createRaintank);
+    public static final RegistryObject<MenuType<ContainerSqueezer>> SQUEEZER = register("squeezer", MenuRegistry::createSqueezer);
+    public static final RegistryObject<MenuType<ContainerStill>> STILL = register("still", MenuRegistry::createStill);
+
+    private static <T extends BlockEntity> T getTile(Inventory inv, FriendlyByteBuf buf, Class<T> type) {
+        BlockPos pos = buf.readBlockPos();
+        buf.readVarInt();
+        BlockEntity tile = inv.player.level().getBlockEntity(pos);
+        if (!type.isInstance(tile)) {
+            throw new IllegalStateException("Expected " + type.getSimpleName() + " at " + pos + " when opening Forestry machine menu");
+        }
+        return type.cast(tile);
+    }
+
+    private static ContainerBottler createBottler(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerBottler(id, inv, getTile(inv, buf, TileBottler.class)); }
+    private static ContainerCarpenter createCarpenter(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerCarpenter(id, inv, getTile(inv, buf, TileCarpenter.class)); }
+    private static ContainerCentrifuge createCentrifuge(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerCentrifuge(id, inv, getTile(inv, buf, TileCentrifuge.class)); }
+    private static ContainerFabricator createFabricator(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerFabricator(id, inv, getTile(inv, buf, TileFabricator.class)); }
+    private static ContainerFermenter createFermenter(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerFermenter(id, inv, getTile(inv, buf, TileFermenter.class)); }
+    private static ContainerMoistener createMoistener(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerMoistener(id, inv, getTile(inv, buf, TileMoistener.class)); }
+    private static ContainerRaintank createRaintank(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerRaintank(id, inv, getTile(inv, buf, TileRaintank.class)); }
+    private static ContainerSqueezer createSqueezer(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerSqueezer(id, inv, getTile(inv, buf, TileSqueezer.class)); }
+    private static ContainerStill createStill(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerStill(id, inv, getTile(inv, buf, TileStill.class)); }
+    private static ContainerEscritoire createEscritoire(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerEscritoire(id, inv.player, getTile(inv, buf, TileEscritoire.class)); }
+    private static ContainerWorktable createWorktable(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerWorktable(WORKTABLE.get(), id, inv.player, getTile(inv, buf, TileWorktable.class)); }
+
+    public static MenuType<?> getFactoryMenuType(BlockEntity tile) {
+        if (tile instanceof TileBottler) return BOTTLER.get();
+        if (tile instanceof TileCarpenter) return CARPENTER.get();
+        if (tile instanceof TileCentrifuge) return CENTRIFUGE.get();
+        if (tile instanceof TileFabricator) return FABRICATOR.get();
+        if (tile instanceof TileFermenter) return FERMENTER.get();
+        if (tile instanceof TileMoistener) return MOISTENER.get();
+        if (tile instanceof TileRaintank) return RAINTANK.get();
+        if (tile instanceof TileSqueezer) return SQUEEZER.get();
+        if (tile instanceof TileStill) return STILL.get();
+        if (tile instanceof TileEscritoire) return ESCRITOIRE.get();
+        if (tile instanceof TileWorktable) return WORKTABLE.get();
+        return null;
+    }
+
+    private MenuRegistry() {
+    }
+
+    public static <T extends AbstractContainerMenu>
+    RegistryObject<MenuType<T>> register(
+            String name,
+            IContainerFactory<T> factory
+    ) {
+        return MENUS.register(
+                name,
+                () -> IForgeMenuType.create(factory)
+        );
+    }
+
+    public static void register(IEventBus modEventBus) {
+        MENUS.register(modEventBus);
+    }
+}

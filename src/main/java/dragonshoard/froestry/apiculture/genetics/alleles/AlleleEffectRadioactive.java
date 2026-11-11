@@ -1,0 +1,141 @@
+
+package forestry.apiculture.genetics.alleles;
+
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+import forestry.api.apiculture.BeeManager;
+import forestry.api.apiculture.IBeeGenome;
+import forestry.api.apiculture.IBeeHousing;
+import forestry.api.genetics.IEffectData;
+import forestry.apiculture.blocks.BlockAlveary;
+import forestry.core.tiles.TileUtil;
+import forestry.core.utils.BlockUtil;
+import forestry.core.utils.DamageSourceForestry;
+import forestry.core.utils.VectUtil;
+
+public class AlleleEffectRadioactive extends AlleleEffectThrottled {
+
+    private static final ResourceKey<DamageType> DAMAGE_TYPE =
+            ResourceKey.create(
+                    Registries.DAMAGE_TYPE,
+                    new ResourceLocation("forestry", "bee.radioactive")
+            );
+
+    public AlleleEffectRadioactive() {
+        super("radioactive", true, 40, false, true);
+    }
+
+    @Override
+    public IEffectData doEffectThrottled(
+            IBeeGenome genome,
+            IEffectData storedData,
+            IBeeHousing housing
+    ) {
+        harmEntities(genome, housing);
+
+        return destroyEnvironment(genome, storedData, housing);
+    }
+
+    private void harmEntities(
+            IBeeGenome genome,
+            IBeeHousing housing
+    ) {
+        Level level = housing.getWorldObj();
+
+        var damageType = level.registryAccess()
+                .registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(DAMAGE_TYPE);
+
+        DamageSourceForestry damageSource =
+                new DamageSourceForestry(damageType);
+
+        List<LivingEntity> entities = getEntitiesInRange(
+                genome,
+                housing,
+                LivingEntity.class
+        );
+
+        for (LivingEntity entity : entities) {
+            int damage = 8;
+
+            // Apiarist armor reduces radioactive damage by two per piece.
+            int armorCount = BeeManager.armorApiaristHelper.wearsItems(
+                    entity,
+                    getUID(),
+                    true
+            );
+
+            damage -= armorCount * 2;
+
+            if (damage <= 0) {
+                continue;
+            }
+
+            entity.hurt(damageSource, damage);
+        }
+    }
+
+    private static IEffectData destroyEnvironment(
+            IBeeGenome genome,
+            IEffectData storedData,
+            IBeeHousing housing
+    ) {
+        Level level = housing.getWorldObj();
+        Vec3i area = VectUtil.scale(genome.getTerritory(), 2);
+        Vec3i offset = VectUtil.scale(area, -0.5F);
+        BlockPos housingPos = housing.getCoordinates();
+
+        for (int i = 0; i < 20; i++) {
+            BlockPos randomPos = VectUtil.getRandomPositionInArea(
+                    level.getRandom(),
+                    area
+            );
+
+            BlockPos pos = randomPos.offset(housingPos).offset(offset);
+
+            if (pos.getY() <= 1 || pos.getY() >= level.getMaxBuildHeight()) {
+                continue;
+            }
+
+            // Do not destroy the housing itself or blocks beneath it.
+            if (pos.getX() == housingPos.getX()
+                    && pos.getZ() == housingPos.getZ()
+                    && pos.getY() <= housingPos.getY()) {
+                continue;
+            }
+
+            if (!level.hasChunkAt(pos) || level.isEmptyBlock(pos)) {
+                continue;
+            }
+
+            BlockState blockState = level.getBlockState(pos);
+
+            if (blockState.getBlock() instanceof BlockAlveary) {
+                continue;
+            }
+
+            if (TileUtil.getTile(level, pos, forestry.api.apiculture.IBeeHousing.class) != null) {
+                continue;
+            }
+
+            if (blockState.getDestroySpeed(level, pos) < 0.0F) {
+                continue;
+            }
+
+            BlockUtil.setBlockToAirWithSound(level, pos, blockState);
+            break;
+        }
+
+        return storedData;
+    }
+}

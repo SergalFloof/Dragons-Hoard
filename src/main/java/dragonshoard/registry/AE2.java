@@ -18,6 +18,7 @@ import dragonshoard.advancesolar.item.ItemSolarPanel;
 import dragonshoard.advancesolar.util.SolarPanelType;
 import dragonshoard.ae2.block.BlockAdvancedInscriber;
 import dragonshoard.ae2.block.BlockCrystalGrowth;
+import dragonshoard.ae2.client.AE2Client;
 import dragonshoard.ae2.entity.BEAdvancedInscriber;
 import dragonshoard.ae2.entity.BECrystalGrowth;
 import dragonshoard.ae2.recipe.CrystalGrowthRecipe;

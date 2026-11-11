@@ -1,0 +1,141 @@
+
+package forestry.arboriculture.worldgen;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+
+import forestry.api.world.ITreeGenData;
+import forestry.core.worldgen.WorldGenHelper;
+
+/**
+ * This is a dummy and needs to be replaced with something proper.
+ */
+public class WorldGenJungle extends WorldGenTreeVanilla {
+
+    public WorldGenJungle(ITreeGenData tree) {
+        super(tree);
+    }
+
+    @Override
+    public Set<BlockPos> generateTrunk(Level level, RandomSource random, TreeBlockTypeLog wood, BlockPos startPos) {
+        int height = this.height;
+        float vinesChance = 0.0f;
+
+        if (girth >= 2) {
+            height *= 1.5f;
+            vinesChance = 0.8f;
+        }
+
+        WorldGenHelper.generateTreeTrunk(
+            level,
+            random,
+            wood,
+            startPos,
+            height,
+            girth,
+            0,
+            vinesChance,
+            null,
+            0
+        );
+
+        Set<BlockPos> branchCoords = new HashSet<>();
+
+        if (height > 10) {
+            int branchSpawn = 6;
+
+            while (branchSpawn < height - 2) {
+                branchCoords.addAll(WorldGenHelper.generateBranches(
+                    level,
+                    random,
+                    wood,
+                    startPos.offset(0, branchSpawn, 0),
+                    girth,
+                    0.5f,
+                    0.0f,
+                    2,
+                    1,
+                    0.25f
+                ));
+
+                branchSpawn += random.nextInt(4);
+            }
+        }
+
+        return branchCoords;
+    }
+
+    @Override
+    protected void generateLeaves(
+        Level level,
+        RandomSource random,
+        TreeBlockTypeLeaf leaf,
+        List<BlockPos> branchEnds,
+        BlockPos startPos
+    ) {
+        int height = this.height;
+
+        if (girth >= 2) {
+            height *= 1.5f;
+        }
+
+        for (BlockPos branchEnd : branchEnds) {
+            WorldGenHelper.generateCylinderFromPos(
+                level,
+                leaf,
+                branchEnd,
+                girth,
+                1,
+                WorldGenHelper.EnumReplaceMode.AIR
+            );
+        }
+
+        int leafSpawn = height + 1;
+        float canopyRadiusMultiplier = height / 7.0f;
+
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+            level,
+            leaf,
+            startPos.offset(0, leafSpawn--, 0),
+            girth,
+            girth,
+            1,
+            WorldGenHelper.EnumReplaceMode.SOFT
+        );
+
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+            level,
+            leaf,
+            startPos.offset(0, leafSpawn--, 0),
+            girth,
+            0.5f * canopyRadiusMultiplier + girth,
+            1,
+            WorldGenHelper.EnumReplaceMode.SOFT
+        );
+
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+            level,
+            leaf,
+            startPos.offset(0, leafSpawn--, 0),
+            girth,
+            1.9f * canopyRadiusMultiplier + girth,
+            1,
+            WorldGenHelper.EnumReplaceMode.SOFT
+        );
+
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+            level,
+            leaf,
+            startPos.offset(0, leafSpawn, 0),
+            girth,
+            1.9f * canopyRadiusMultiplier + girth,
+            1,
+            WorldGenHelper.EnumReplaceMode.SOFT
+        );
+    }
+}

@@ -1,0 +1,27 @@
+package forestry.api.genetics;
+
+/**
+ * Holds a static reference to the {@link IAlleleRegistry}.
+ */
+public class AlleleManager {
+	/**
+	 * Main access point for all things related to genetics. See {@link IAlleleRegistry} for details.
+	 */
+	public static IAlleleRegistry alleleRegistry;
+
+	/**
+	 * Queryable instance of an {@link IClimateHelper} for easier implementation.
+	 */
+	public static IClimateHelper climateHelper;
+
+	/**
+	 * Creates Forestry alleles.
+	 */
+	public static IAlleleFactory alleleFactory;
+
+	/**
+	 * @since 5.8
+	 */
+	public static IFilterRegistry filterRegistry;
+
+}

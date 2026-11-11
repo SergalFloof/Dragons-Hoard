@@ -1,0 +1,51 @@
+
+package forestry.core.network.packets;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+
+import forestry.core.circuits.ItemCircuitBoard;
+import forestry.core.gui.IContainerSocketed;
+import forestry.core.network.ForestryPacket;
+import forestry.core.network.IForestryPacketHandlerServer;
+import forestry.core.network.IForestryPacketServer;
+import forestry.core.network.PacketBufferForestry;
+import forestry.core.network.PacketIdServer;
+
+public class PacketChipsetClick extends ForestryPacket implements IForestryPacketServer {
+
+    private final int slot;
+
+    public PacketChipsetClick(int slot) {
+        this.slot = slot;
+    }
+
+    @Override
+    protected void writeData(PacketBufferForestry data) {
+        data.writeVarInt(slot);
+    }
+
+    @Override
+    public PacketIdServer getPacketId() {
+        return PacketIdServer.CHIPSET_CLICK;
+    }
+
+    public static class Handler implements IForestryPacketHandlerServer {
+
+        @Override
+        public void onPacketData(PacketBufferForestry data, ServerPlayer player) {
+            int slot = data.readVarInt();
+
+            AbstractContainerMenu container = player.containerMenu;
+
+            if (container instanceof IContainerSocketed socketed) {
+                ItemStack carriedStack = container.getCarried();
+
+                if (carriedStack.getItem() instanceof ItemCircuitBoard) {
+                    socketed.handleChipsetClickServer(slot, player, carriedStack);
+                }
+            }
+        }
+    }
+}

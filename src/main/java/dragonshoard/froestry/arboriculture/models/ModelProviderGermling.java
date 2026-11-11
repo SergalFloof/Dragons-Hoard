@@ -1,0 +1,62 @@
+
+package forestry.arboriculture.models;
+
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.item.Item;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import forestry.api.arboriculture.EnumGermlingType;
+import forestry.api.arboriculture.IGermlingModelProvider;
+import forestry.api.arboriculture.ILeafSpriteProvider;
+import forestry.api.core.IModelManager;
+import forestry.core.utils.StringUtil;
+
+public class ModelProviderGermling implements IGermlingModelProvider {
+
+    private final String name;
+    private final ILeafSpriteProvider leafSpriteProvider;
+
+    @OnlyIn(Dist.CLIENT)
+    private ModelResourceLocation germlingModel;
+
+    @OnlyIn(Dist.CLIENT)
+    private ModelResourceLocation pollenModel;
+
+    public ModelProviderGermling(String uid, ILeafSpriteProvider leafSpriteProvider) {
+        String modelName = uid.substring("forestry.".length());
+
+        this.name = StringUtil.camelCaseToUnderscores(modelName);
+        this.leafSpriteProvider = leafSpriteProvider;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModels(Item item, IModelManager manager, EnumGermlingType type) {
+        if (type == EnumGermlingType.SAPLING) {
+            germlingModel = manager.getModelLocation("germlings/sapling." + name);
+        } else if (type == EnumGermlingType.POLLEN) {
+            pollenModel = manager.getModelLocation("pollen");
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public ModelResourceLocation getModel(EnumGermlingType type) {
+        if (type == EnumGermlingType.POLLEN) {
+            return pollenModel;
+        }
+
+        return germlingModel;
+    }
+
+    @Override
+    public int getSpriteColor(EnumGermlingType type, int renderPass) {
+        if (type == EnumGermlingType.POLLEN) {
+            return leafSpriteProvider.getColor(false);
+        }
+
+        return 0xFFFFFF;
+    }
+}

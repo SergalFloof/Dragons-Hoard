@@ -1,0 +1,44 @@
+package forestry.apiculture.blocks;
+
+import forestry.apiculture.tiles.TileApiary;
+import forestry.apiculture.tiles.TileBeeHouse;
+import forestry.core.blocks.IBlockType;
+import forestry.core.blocks.IMachineProperties;
+import forestry.core.blocks.MachineProperties;
+import forestry.core.tiles.TileForestry;
+import forestry.registration.BlockEntityRegistration;
+
+public enum BlockTypeApiculture implements IBlockType {
+
+    APIARY(TileApiary.class, "apiary", BlockEntityRegistration.APIARY),
+    BEE_HOUSE(TileBeeHouse.class, "bee_house", BlockEntityRegistration.BEE_HOUSE);
+
+    public static final BlockTypeApiculture[] VALUES = values();
+
+    private final IMachineProperties<?> machineProperties;
+
+    <T extends TileForestry> BlockTypeApiculture(
+            Class<T> tileClass,
+            String name,
+            java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<T>> blockEntityType
+    ) {
+        MachineProperties<T> properties = new MachineProperties<>(tileClass, name);
+        properties.setBlockEntityType(blockEntityType);
+        this.machineProperties = properties;
+    }
+
+    @Override
+    public IMachineProperties<?> getMachineProperties() {
+        return this.machineProperties;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return this.machineProperties.getSerializedName();
+    }
+
+    public String getName() {
+        return getSerializedName();
+    }
+
+}

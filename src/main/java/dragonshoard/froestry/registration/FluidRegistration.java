@@ -1,0 +1,286 @@
+
+package forestry.registration;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.fluids.ForgeFlowingFluid;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import forestry.api.core.ForestryAPI;
+import forestry.api.fuels.EngineBronzeFuel;
+import forestry.api.fuels.FuelManager;
+import forestry.core.config.Constants;
+import forestry.core.fluids.Fluids;
+import forestry.core.fluids.BlockForestryFluid;
+
+public final class FluidRegistration {
+
+    public static final String MOD_ID = "forestry";
+
+    public static final DeferredRegister<FluidType> FLUID_TYPES =
+            DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, MOD_ID);
+
+    public static final DeferredRegister<net.minecraft.world.level.material.Fluid> FLUIDS =
+            DeferredRegister.create(ForgeRegistries.FLUIDS, MOD_ID);
+
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
+
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+
+    private static final Map<String, FluidEntry> ENTRIES = new LinkedHashMap<>();
+
+    public static final FluidEntry BIO_ETHANOL = register(
+            "bio.ethanol", 255, 111, 0, 790, 1000, 295, 300, true);
+
+    public static final FluidEntry BIOMASS = register(
+            "biomass", 100, 132, 41, 400, 6560, 295, 100, true);
+
+    public static final FluidEntry GLASS = register(
+            "glass", 164, 164, 164, 2400, 10000, 1200, 0, true);
+
+    public static final FluidEntry FOR_HONEY = register(
+            "for.honey", 255, 196, 35, 1420, 75600, 295, 0, false);
+
+    public static final FluidEntry ICE = register(
+            "ice", 175, 242, 255, 520, 1000, 265, 0, false);
+
+    public static final FluidEntry JUICE = register(
+            "juice", 168, 201, 114, 1000, 1000, 295, 0, false);
+
+    public static final FluidEntry MILK = register(
+            "milk", 255, 255, 255, 1030, 3000, 295, 0, false);
+
+    public static final FluidEntry SEED_OIL = register(
+            "seed.oil", 255, 255, 168, 885, 5000, 295, 2, true);
+
+    public static final FluidEntry SHORT_MEAD = register(
+            "short.mead", 239, 154, 56, 1000, 1200, 295, 4, true);
+
+    private FluidRegistration() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        FLUID_TYPES.register(modEventBus);
+        FLUIDS.register(modEventBus);
+        BLOCKS.register(modEventBus);
+        ITEMS.register(modEventBus);
+    }
+
+    /**
+     * Registers the fluids used as fuel by the Bronze Engine.
+     *
+     * Must be called after FuelManager.bronzeEngineFuel has been initialized.
+     */
+    public static void registerEngineFuels() {
+        Fluid biomass = Fluids.BIOMASS.getFluid();
+        if (biomass != null) {
+            FuelManager.bronzeEngineFuel.put(
+                    biomass,
+                    new EngineBronzeFuel(
+                            biomass,
+                            Constants.ENGINE_FUEL_VALUE_BIOMASS,
+                            (int) (Constants.ENGINE_CYCLE_DURATION_BIOMASS
+                                    * ForestryAPI.activeMode.getFloatSetting("fuel.biomass.biogas")),
+                            1
+                    )
+            );
+        }
+
+        Fluid water = net.minecraft.world.level.material.Fluids.WATER;
+        FuelManager.bronzeEngineFuel.put(
+                water,
+                new EngineBronzeFuel(
+                        water,
+                        Constants.ENGINE_FUEL_VALUE_WATER,
+                        Constants.ENGINE_CYCLE_DURATION_WATER,
+                        3
+                )
+        );
+
+        Fluid milk = Fluids.MILK.getFluid();
+        if (milk != null) {
+            FuelManager.bronzeEngineFuel.put(
+                    milk,
+                    new EngineBronzeFuel(
+                            milk,
+                            Constants.ENGINE_FUEL_VALUE_MILK,
+                            Constants.ENGINE_CYCLE_DURATION_MILK,
+                            3
+                    )
+            );
+        }
+
+        Fluid seedOil = Fluids.SEED_OIL.getFluid();
+        if (seedOil != null) {
+            FuelManager.bronzeEngineFuel.put(
+                    seedOil,
+                    new EngineBronzeFuel(
+                            seedOil,
+                            Constants.ENGINE_FUEL_VALUE_SEED_OIL,
+                            Constants.ENGINE_CYCLE_DURATION_SEED_OIL,
+                            1
+                    )
+            );
+        }
+
+        Fluid honey = Fluids.FOR_HONEY.getFluid();
+        if (honey != null) {
+            FuelManager.bronzeEngineFuel.put(
+                    honey,
+                    new EngineBronzeFuel(
+                            honey,
+                            Constants.ENGINE_FUEL_VALUE_HONEY,
+                            Constants.ENGINE_CYCLE_DURATION_HONEY,
+                            1
+                    )
+            );
+        }
+
+        Fluid juice = Fluids.JUICE.getFluid();
+        if (juice != null) {
+            FuelManager.bronzeEngineFuel.put(
+                    juice,
+                    new EngineBronzeFuel(
+                            juice,
+                            Constants.ENGINE_FUEL_VALUE_JUICE,
+                            Constants.ENGINE_CYCLE_DURATION_JUICE,
+                            1
+                    )
+            );
+        }
+    }
+
+    private static FluidEntry register(
+            String name,
+            int red,
+            int green,
+            int blue,
+            int density,
+            int viscosity,
+            int temperature,
+            int flammability,
+            boolean flammable) {
+
+        FluidEntry entry = new FluidEntry(
+                name,
+                red,
+                green,
+                blue,
+                density,
+                viscosity,
+                temperature,
+                flammability,
+                flammable);
+
+        ENTRIES.put(name, entry);
+        return entry;
+    }
+
+    public static FluidEntry get(String name) {
+        return ENTRIES.get(name);
+    }
+
+    public static Map<String, FluidEntry> getEntries() {
+        return Map.copyOf(ENTRIES);
+    }
+
+    public static final class FluidEntry {
+
+        public final String name;
+        public final int red;
+        public final int green;
+        public final int blue;
+        public final int density;
+        public final int viscosity;
+        public final int temperature;
+        public final int flammability;
+        public final boolean flammable;
+
+        public final RegistryObject<FluidType> type;
+        public final RegistryObject<FlowingFluid> source;
+        public final RegistryObject<FlowingFluid> flowing;
+        public final RegistryObject<LiquidBlock> block;
+        public final RegistryObject<Item> bucket;
+
+        private FluidEntry(
+                String name,
+                int red,
+                int green,
+                int blue,
+                int density,
+                int viscosity,
+                int temperature,
+                int flammability,
+                boolean flammable) {
+
+            this.name = name;
+            this.red = red;
+            this.green = green;
+            this.blue = blue;
+            this.density = density;
+            this.viscosity = viscosity;
+            this.temperature = temperature;
+            this.flammability = flammability;
+            this.flammable = flammable;
+
+            this.type = FLUID_TYPES.register(name, () ->
+                    new FluidType(
+                            FluidType.Properties.create()
+                                    .density(this.density)
+                                    .viscosity(this.viscosity)
+                                    .temperature(this.temperature)));
+
+            this.source = FLUIDS.register(name, () ->
+                    new ForgeFlowingFluid.Source(createFluidProperties()));
+
+            this.flowing = FLUIDS.register(
+                    "flowing_" + name.replace('.', '_'),
+                    () -> new ForgeFlowingFluid.Flowing(createFluidProperties()));
+
+            this.block = BLOCKS.register(name.replace('.', '_'), () ->
+                    new BlockForestryFluid(
+                            this.source,
+                            BlockBehaviour.Properties.of()
+                                    .noCollission()
+                                    .strength(100.0F)
+                                    .replaceable(),
+                            this.flammable,
+                            this.flammability));
+
+            this.bucket = ITEMS.register(name.replace('.', '_') + "_bucket", () ->
+                    new BucketItem(
+                            this.source,
+                            new Item.Properties()
+                                    .craftRemainder(Items.BUCKET)
+                                    .stacksTo(1)));
+        }
+
+        private ForgeFlowingFluid.Properties createFluidProperties() {
+            return new ForgeFlowingFluid.Properties(
+                    this.type,
+                    this.source,
+                    this.flowing)
+                    .bucket(this.bucket)
+                    .block(this.block);
+        }
+
+        public int getColor() {
+            return (this.red << 16) | (this.green << 8) | this.blue;
+        }
+    }
+}

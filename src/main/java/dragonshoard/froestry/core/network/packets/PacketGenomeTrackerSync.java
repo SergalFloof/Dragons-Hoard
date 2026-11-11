@@ -1,0 +1,69 @@
+
+package forestry.core.network.packets;
+
+import java.io.IOException;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+import forestry.api.core.ForestryEvent;
+import forestry.api.genetics.AlleleManager;
+import forestry.api.genetics.IBreedingTracker;
+import forestry.api.genetics.ISpeciesRoot;
+import forestry.core.genetics.BreedingTracker;
+import forestry.core.network.ForestryPacket;
+import forestry.core.network.IForestryPacketClient;
+import forestry.core.network.IForestryPacketHandlerClient;
+import forestry.core.network.PacketBufferForestry;
+import forestry.core.network.PacketIdClient;
+
+public class PacketGenomeTrackerSync extends ForestryPacket implements IForestryPacketClient {
+
+    private final CompoundTag nbt;
+
+    public PacketGenomeTrackerSync(CompoundTag nbtTagCompound) {
+        this.nbt = nbtTagCompound;
+    }
+
+    @Override
+    public PacketIdClient getPacketId() {
+        return PacketIdClient.GENOME_TRACKER_UPDATE;
+    }
+
+    @Override
+    protected void writeData(PacketBufferForestry data) {
+        data.writeNbt(nbt);
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static class Handler implements IForestryPacketHandlerClient {
+
+        @Override
+        public void onPacketData(PacketBufferForestry data, Player player) throws IOException {
+            CompoundTag nbt = data.readNbt();
+
+            if (nbt != null) {
+                String type = nbt.getString(BreedingTracker.TYPE_KEY);
+
+                ISpeciesRoot root = AlleleManager.alleleRegistry.getSpeciesRoot(type);
+
+                if (root != null) {
+                    IBreedingTracker tracker = root.getBreedingTracker(
+                            player.level(),
+                            player.getGameProfile()
+                    );
+
+                    tracker.decodeFromNBT(nbt);
+
+                    MinecraftForge.EVENT_BUS.post(
+                            new ForestryEvent.SyncedBreedingTracker(tracker, player)
+                    );
+                }
+            }
+        }
+    }
+}

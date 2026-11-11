@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "forestry:block/wood/planks.wenge",
+    "bottom": "forestry:block/wood/planks.wenge",
+    "top": "forestry:block/wood/planks.wenge",
+    "side": "forestry:block/wood/planks.wenge"
+  }
+}

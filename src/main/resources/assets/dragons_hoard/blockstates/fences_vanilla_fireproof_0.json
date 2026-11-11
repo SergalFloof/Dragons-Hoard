@@ -1,0 +1,310 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_oak_post"
+      },
+      "when": {
+        "variant": "oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_oak_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "oak",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_oak_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "oak",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_oak_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "oak",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_oak_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "oak",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_spruce_post"
+      },
+      "when": {
+        "variant": "spruce"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_spruce_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "spruce",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_spruce_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "spruce",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_spruce_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "spruce",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_spruce_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "spruce",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_birch_post"
+      },
+      "when": {
+        "variant": "birch"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_birch_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "birch",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_birch_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "birch",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_birch_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "birch",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_birch_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "birch",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_jungle_post"
+      },
+      "when": {
+        "variant": "jungle"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_jungle_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "jungle",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_jungle_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "jungle",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_jungle_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "jungle",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_jungle_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "jungle",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_acacia_post"
+      },
+      "when": {
+        "variant": "acacia"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_acacia_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "acacia",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_acacia_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "acacia",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_acacia_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "acacia",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_acacia_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "acacia",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_dark_oak_post"
+      },
+      "when": {
+        "variant": "dark_oak"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_dark_oak_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "dark_oak",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_dark_oak_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "dark_oak",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_dark_oak_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "dark_oak",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/vanilla_dark_oak_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "dark_oak",
+        "west": "true"
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+
+package forestry.arboriculture;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.function.Supplier;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+
+import forestry.api.arboriculture.EnumTreeChromosome;
+import forestry.api.arboriculture.IAlleleFruit;
+import forestry.api.arboriculture.ITreeGenome;
+import forestry.api.arboriculture.TreeManager;
+import forestry.api.genetics.IFruitFamily;
+import forestry.core.utils.BlockUtil;
+
+public class FruitProviderPod extends FruitProviderNone {
+
+    public enum EnumPodType {
+        COCOA,
+        DATES,
+        PAPAYA;
+
+        public String getModelName() {
+            return toString().toLowerCase(Locale.ENGLISH);
+        }
+    }
+
+    private final EnumPodType type;
+    private final List<Supplier<ItemStack>> drops =
+            new ArrayList<>();
+
+    public FruitProviderPod(
+            String unlocalizedDescription,
+            IFruitFamily family,
+            EnumPodType type,
+            ItemStack... dropOnMature) {
+
+        super(unlocalizedDescription, family);
+
+        this.type = type;
+
+        for (ItemStack drop : dropOnMature) {
+            drops.add(drop::copy);
+        }
+    }
+
+    public FruitProviderPod(
+            String unlocalizedDescription,
+            IFruitFamily family,
+            EnumPodType type,
+            Supplier<ItemStack> dropOnMature) {
+
+        super(unlocalizedDescription, family);
+
+        this.type = type;
+        drops.add(dropOnMature);
+    }
+
+    @Override
+    public boolean requiresFruitBlocks() {
+        return true;
+    }
+
+    @Override
+    public NonNullList<ItemStack> getFruits(
+            @Nullable ITreeGenome genome,
+            Level level,
+            BlockPos pos,
+            int ripeningTime) {
+
+        if (drops.isEmpty() || ripeningTime < 2) {
+            return NonNullList.create();
+        }
+
+        NonNullList<ItemStack> products = NonNullList.create();
+
+        for (Supplier<ItemStack> supplier : drops) {
+            ItemStack stack = supplier.get();
+
+            if (!stack.isEmpty()) {
+                products.add(stack.copy());
+            }
+        }
+
+        return products;
+    }
+
+    @Override
+    public boolean trySpawnFruitBlock(
+            ITreeGenome genome,
+            Level level,
+            Random random,
+            BlockPos pos) {
+
+        if (random.nextFloat() > getFruitChance(genome, level, pos)) {
+            return false;
+        }
+
+        if (type == EnumPodType.COCOA) {
+            return BlockUtil.tryPlantCocoaPod(level, pos);
+        }
+
+        IAlleleFruit activeAllele =
+                (IAlleleFruit) genome.getActiveAllele(
+                        EnumTreeChromosome.FRUITS
+                );
+
+        return TreeManager.treeRoot.setFruitBlock(
+                level,
+                genome,
+                activeAllele,
+                genome.getYield(),
+                pos
+        );
+    }
+
+    @Nullable
+    @Override
+    public ResourceLocation getSprite(
+            ITreeGenome genome,
+            BlockGetter level,
+            BlockPos pos,
+            int ripeningTime) {
+        return null;
+    }
+
+    @Nullable
+    @Override
+    public ResourceLocation getDecorativeSprite() {
+        return null;
+    }
+
+    @Override
+    public Map<ItemStack, Float> getProducts() {
+        Map<ItemStack, Float> resolved = new HashMap<>();
+
+        for (Supplier<ItemStack> supplier : drops) {
+            ItemStack stack = supplier.get();
+
+            if (!stack.isEmpty()) {
+                resolved.put(stack, 1.0F);
+            }
+        }
+
+        return Collections.unmodifiableMap(resolved);
+    }
+
+    @Override
+    public void registerSprites() {
+        // Pod providers do not use leaf overlay sprites.
+    }
+
+    @Override
+    public String getModelName() {
+        return type.getModelName();
+    }
+}

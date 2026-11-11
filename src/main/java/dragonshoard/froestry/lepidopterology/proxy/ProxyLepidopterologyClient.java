@@ -1,0 +1,54 @@
+
+package forestry.lepidopterology.proxy;
+
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+
+import forestry.lepidopterology.render.ModelButterfly;
+import forestry.lepidopterology.render.ModelButterflyItem;
+import forestry.lepidopterology.render.RenderButterflyEntity;
+import forestry.registration.EntityRegistration;
+
+@SuppressWarnings("unused")
+public class ProxyLepidopterologyClient extends ProxyLepidopterology {
+
+    public static void registerRenderers(IEventBus modEventBus) {
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::registerLayerDefinitions
+        );
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::registerEntityRenderers
+        );
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::registerGeometryLoaders
+        );
+    }
+
+    private static void registerLayerDefinitions(
+            EntityRenderersEvent.RegisterLayerDefinitions event
+    ) {
+        event.registerLayerDefinition(
+                ModelButterfly.LAYER_LOCATION,
+                ModelButterfly::createBodyLayer
+        );
+    }
+
+    private static void registerEntityRenderers(
+            EntityRenderersEvent.RegisterRenderers event
+    ) {
+        event.registerEntityRenderer(
+                EntityRegistration.BUTTERFLY.get(),
+                RenderButterflyEntity::new
+        );
+    }
+
+    private static void registerGeometryLoaders(
+            ModelEvent.RegisterGeometryLoaders event
+    ) {
+        event.register(
+                "butterfly",
+                ModelButterflyItem.Loader.INSTANCE
+        );
+    }
+}

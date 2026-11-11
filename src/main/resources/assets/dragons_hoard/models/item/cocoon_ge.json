@@ -1,0 +1,17 @@
+{
+  "parent": "forestry:item/cocoon_early",
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:cocoon": 0.333333
+      },
+      "model": "forestry:item/cocoon_middle"
+    },
+    {
+      "predicate": {
+        "forestry:cocoon": 0.666666
+      },
+      "model": "forestry:item/cocoon_late"
+    }
+  ]
+}
