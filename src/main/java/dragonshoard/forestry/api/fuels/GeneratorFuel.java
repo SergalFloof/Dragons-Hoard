@@ -1,4 +1,4 @@
-package forestry.api.fuels;
+package dragonshoard.forestry.api.fuels;
 
 import net.minecraftforge.fluids.FluidStack;
 

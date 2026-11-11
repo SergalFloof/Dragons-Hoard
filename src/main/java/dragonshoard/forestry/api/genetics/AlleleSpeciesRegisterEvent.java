@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 /**
  * Called after Forestry has registered all his species alleles of a individual.
