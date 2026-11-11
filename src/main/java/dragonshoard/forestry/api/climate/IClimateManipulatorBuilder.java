@@ -1,4 +1,4 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 import java.util.function.BiFunction;
 import java.util.function.Consumer;

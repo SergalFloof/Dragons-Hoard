@@ -1,11 +1,11 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 import java.util.function.Function;
 
 import net.minecraft.world.level.biome.Biome;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 
 /**
  * A {@link IClimateState} is used to store and handle temperature and humidity.

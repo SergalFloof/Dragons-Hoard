@@ -1,8 +1,8 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 import net.minecraft.server.level.ServerPlayer;
 
-import forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.core.ILocatable;
 
 /**
  * A climate listener listens to the climate at a specific location. It automatically gets and caches the climate state

@@ -1,4 +1,4 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 import com.google.common.base.MoreObjects;
 
@@ -9,7 +9,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 @Immutable
 public class Position2D implements Comparable<Position2D>, INbtWritable {

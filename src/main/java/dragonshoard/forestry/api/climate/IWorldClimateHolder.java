@@ -1,4 +1,4 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
