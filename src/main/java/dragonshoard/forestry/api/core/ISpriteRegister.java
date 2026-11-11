@@ -1,4 +1,4 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

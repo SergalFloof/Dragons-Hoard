@@ -1,5 +1,5 @@
 
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
