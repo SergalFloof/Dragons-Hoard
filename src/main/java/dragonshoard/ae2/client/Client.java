@@ -2,28 +2,29 @@ package dragonshoard.ae2.client;
 
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.StyleManager;
+import dragonshoard.ae2.gui.advancedInscriber.AdvancedInscriberMenu;
 import dragonshoard.ae2.gui.advancedInscriber.AdvancedInscriberRootPanel;
+import dragonshoard.ae2.gui.crystalGrowth.CrystalGrowthMenu;
 import dragonshoard.ae2.gui.crystalGrowth.CrystalGrowthRootPanel;
 import dragonshoard.ae2.render.AdvancedInscriberTESR;
 import dragonshoard.ae2.render.CrystalGrowthRenderer;
-import dragonshoard.ae2.gui.advancedInscriber.AdvancedInscriberMenu;
-import dragonshoard.ae2.gui.crystalGrowth.CrystalGrowthMenu;
 import dragonshoard.registry.AE2;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+
 public class Client {
-public static void clientSetup(FMLClientSetupEvent event) {
+
+    public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-        	
-        	ItemBlockRenderTypes.setRenderLayer(
-        	        AE2.CRYSTAL_GROWTH.get(),
-        	        RenderType.translucent()
-        	);
+            ItemBlockRenderTypes.setRenderLayer(
+                    AE2.CRYSTAL_GROWTH.get(),
+                    RenderType.translucent()
+            );
 
             BlockEntityRenderers.register(
                     AE2.ADVANCED_INSCRIBER_BE.get(),
@@ -36,7 +37,7 @@ public static void clientSetup(FMLClientSetupEvent event) {
             );
 
             MenuScreens.register(
-            		AE2.ADVANCED_INSCRIBER_MENU.get(),
+                    AE2.ADVANCED_INSCRIBER_MENU.get(),
                     (AdvancedInscriberMenu menu, Inventory playerInv, Component title) -> {
                         ScreenStyle style;
 
