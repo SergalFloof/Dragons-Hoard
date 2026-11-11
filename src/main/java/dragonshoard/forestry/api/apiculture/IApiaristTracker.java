@@ -1,7 +1,7 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
-import forestry.api.genetics.IBreedingTracker;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 /**
  * Can be used to garner information on bee breeding. See {@link forestry.api.genetics.ISpeciesRoot} for retrieval functions.

@@ -1,16 +1,16 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import java.util.Locale;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleArea;
-import forestry.api.genetics.IAlleleBoolean;
-import forestry.api.genetics.IAlleleFloat;
-import forestry.api.genetics.IAlleleFlowers;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleTolerance;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleArea;
+import dragonshoard.forestry.api.genetics.IAlleleBoolean;
+import dragonshoard.forestry.api.genetics.IAlleleFloat;
+import dragonshoard.forestry.api.genetics.IAlleleFlowers;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 
 /**
  * Enum representing the order of chromosomes in a bee's genome and what they control.

@@ -1,4 +1,4 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 
-import forestry.api.core.IErrorState;
-import forestry.api.genetics.IEffectData;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.IIndividualLiving;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IIndividualLiving;
 
 /**
  * Other implementations than Forestry's default one are not supported.

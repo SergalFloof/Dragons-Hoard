@@ -1,10 +1,10 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.genetics.IAlleleEffect;
-import forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.api.genetics.IAlleleEffect;
+import dragonshoard.forestry.api.genetics.IEffectData;
 
 public interface IAlleleBeeEffect extends IAlleleEffect {
 

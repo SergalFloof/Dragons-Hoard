@@ -1,8 +1,8 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import java.util.Locale;
 
-import forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.api.genetics.ISpeciesType;
 
 public enum EnumBeeType implements ISpeciesType {
 	DRONE, PRINCESS, QUEEN, LARVAE;

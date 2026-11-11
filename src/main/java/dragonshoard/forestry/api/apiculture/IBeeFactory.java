@@ -1,6 +1,6 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
-import forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IClassification;
 
 public interface IBeeFactory {
 

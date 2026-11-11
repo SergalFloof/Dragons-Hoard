@@ -1,8 +1,8 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IAlleleSpeciesBuilder;
+import dragonshoard.forestry.api.genetics.IAlleleSpeciesBuilder;
 
 public interface IAlleleBeeSpeciesBuilder extends IAlleleSpeciesBuilder {
 
