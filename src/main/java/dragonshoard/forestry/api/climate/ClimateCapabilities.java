@@ -1,4 +1,4 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;

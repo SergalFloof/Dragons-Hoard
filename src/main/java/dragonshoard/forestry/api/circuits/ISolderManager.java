@@ -1,4 +1,4 @@
-package forestry.api.circuits;
+package dragonshoard.forestry.api.circuits;
 
 import net.minecraft.world.item.ItemStack;
 

@@ -1,6 +1,6 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
-import forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.core.ILocatable;
 
 /**
  * @since Forestry 5.8.1

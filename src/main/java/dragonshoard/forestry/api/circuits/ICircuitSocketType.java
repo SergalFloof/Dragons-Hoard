@@ -1,4 +1,4 @@
-package forestry.api.circuits;
+package dragonshoard.forestry.api.circuits;
 
 /**
  * Specifies where a circuit layout can be used. (i.e. farm, machine, engine, etc)

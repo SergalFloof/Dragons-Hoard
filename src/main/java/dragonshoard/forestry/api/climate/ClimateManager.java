@@ -1,4 +1,4 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
 public class ClimateManager {
 	public static IClimateRoot climateRoot;

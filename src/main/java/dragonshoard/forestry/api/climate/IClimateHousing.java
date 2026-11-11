@@ -1,9 +1,9 @@
-package forestry.api.climate;
+package dragonshoard.forestry.api.climate;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.core.IErrorLogicSource;
-import forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.IErrorLogicSource;
+import dragonshoard.forestry.api.core.ILocatable;
 
 public interface IClimateHousing extends IErrorLogicSource, ILocatable, IClimateProvider {
 
