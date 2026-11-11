@@ -1,8 +1,8 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import net.minecraft.client.gui.screens.Screen;
 
-import forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.IGuiElement;
 
 public interface IGeneticAnalyzer extends IGuiElement {
 

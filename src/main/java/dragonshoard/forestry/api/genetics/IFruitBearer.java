@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;

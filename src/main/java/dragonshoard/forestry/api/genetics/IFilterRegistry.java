@@ -1,9 +1,9 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
 
-import forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.core.ILocatable;
 
 /**
  * @since 5.8
