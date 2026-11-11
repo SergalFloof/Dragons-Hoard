@@ -1,4 +1,4 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraft.util.StringRepresentable;
 

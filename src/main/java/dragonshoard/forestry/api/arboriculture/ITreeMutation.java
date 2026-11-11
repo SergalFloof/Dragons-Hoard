@@ -1,10 +1,10 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
-import forestry.api.genetics.IMutation;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 
 public interface ITreeMutation extends IMutation {
 

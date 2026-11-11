@@ -1,6 +1,6 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAllele;
 
 public interface ITreeMutationFactory {
 	/**

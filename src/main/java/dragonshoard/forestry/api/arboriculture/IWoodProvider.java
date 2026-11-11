@@ -1,4 +1,4 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.Item;
@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.core.ITextureManager;
+import dragonshoard.forestry.api.core.ITextureManager;
 
 /**
  * @deprecated Used for a remove feature can be remove with the next breaking version "1.13".
