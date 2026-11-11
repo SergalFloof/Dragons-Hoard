@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 /**
  * Every instance of this enum represents a tab in the database.

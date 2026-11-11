@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;

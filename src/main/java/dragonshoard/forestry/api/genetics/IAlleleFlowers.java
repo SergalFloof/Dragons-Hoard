@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 
 public interface IAlleleFlowers extends IAllele {

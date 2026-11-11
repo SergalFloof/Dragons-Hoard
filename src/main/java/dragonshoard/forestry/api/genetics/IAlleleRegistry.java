@@ -1,4 +1,4 @@
-package forestry.api.genetics;
+package dragonshoard.forestry.api.genetics;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.genetics.IClassification.EnumClassLevel;
+import dragonshoard.forestry.api.genetics.IClassification.EnumClassLevel;
 
 /**
  * Manages {@link ISpeciesRoot}, {@link IAllele}s, {@link IFruitFamily}s, {@link IClassification}, the blacklist and allows creation of research notes.
