@@ -1,4 +1,4 @@
-package forestry.api.apiculture.hives;
+package dragonshoard.forestry.api.apiculture.hives;
 
 import javax.annotation.Nullable;
 

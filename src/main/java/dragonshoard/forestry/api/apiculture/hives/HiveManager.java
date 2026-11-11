@@ -1,4 +1,4 @@
-package dragonshoard.froestry.api.apiculture.hives;
+package dragonshoard.forestry.api.apiculture.hives;
 
 public class HiveManager {
 

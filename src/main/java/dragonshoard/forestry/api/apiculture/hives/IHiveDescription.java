@@ -1,5 +1,5 @@
 
-package dragonshoard.froestry.api.apiculture.hives;
+package dragonshoard.forestry.api.apiculture.hives;
 
 import java.util.Random;
 
