@@ -1,4 +1,4 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 /**
  * Provides all information that is needed to spawn a fruit leaves / pod block in the world.

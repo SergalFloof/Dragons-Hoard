@@ -1,9 +1,9 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.Item;
 
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IModelManager;
 
 /**
  * Provides icons for saplings, pollen, etc.

@@ -1,4 +1,4 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import javax.annotation.Nullable;
 import java.util.Random;
@@ -8,8 +8,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.world.ITreeGenData;
-import forestry.core.worldgen.WorldGenBase;
+import dragonshoard.forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
 /**
  * Implements the tree generation for a tree species.

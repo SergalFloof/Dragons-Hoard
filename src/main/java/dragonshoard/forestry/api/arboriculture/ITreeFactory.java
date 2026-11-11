@@ -1,9 +1,9 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import javax.annotation.Nullable;
 import java.awt.Color;
 
-import forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IClassification;
 
 public interface ITreeFactory {
 	/**

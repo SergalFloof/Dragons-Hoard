@@ -1,8 +1,8 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IGenome;
 
 public interface ITreeGenome extends IGenome {
 
