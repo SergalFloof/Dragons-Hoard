@@ -1,4 +1,4 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import net.minecraft.world.level.block.state.BlockState;
 

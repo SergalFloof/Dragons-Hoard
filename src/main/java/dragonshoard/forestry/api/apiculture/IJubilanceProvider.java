@@ -1,4 +1,4 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 public interface IJubilanceProvider {
 

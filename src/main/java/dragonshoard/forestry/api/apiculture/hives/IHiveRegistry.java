@@ -1,12 +1,12 @@
 
-package forestry.api.apiculture.hives;
+package dragonshoard.forestry.api.apiculture.hives;
 
 import java.util.List;
 import java.util.Locale;
 
 import net.minecraft.util.StringRepresentable;
 
-import forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.api.apiculture.IHiveDrop;
 
 public interface IHiveRegistry {
 

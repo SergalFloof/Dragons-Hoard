@@ -1,10 +1,10 @@
-package forestry.api.arboriculture;
+package dragonshoard.forestry.api.arboriculture;
 
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
 
-import forestry.api.core.IArmorNaturalist;
+import dragonshoard.forestry.api.core.IArmorNaturalist;
 
 public class ArboricultureCapabilities {
 	/**
