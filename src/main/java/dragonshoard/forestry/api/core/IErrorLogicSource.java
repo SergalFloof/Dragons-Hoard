@@ -1,4 +1,4 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 /**
  * An IErrorLogicSource uses an instance of IErrorLogic to deal with its errors.

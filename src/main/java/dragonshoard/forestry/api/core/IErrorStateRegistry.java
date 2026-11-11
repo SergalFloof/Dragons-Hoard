@@ -1,4 +1,4 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import javax.annotation.Nullable;
 import java.util.Set;

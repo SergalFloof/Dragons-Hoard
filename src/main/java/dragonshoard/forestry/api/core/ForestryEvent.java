@@ -1,4 +1,4 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import com.mojang.authlib.GameProfile;
 
@@ -6,10 +6,10 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.eventbus.api.Event;
 
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IBreedingTracker;
-import forestry.api.genetics.IMutation;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 
 public abstract class ForestryEvent extends Event {
 

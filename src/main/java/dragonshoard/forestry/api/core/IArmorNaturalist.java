@@ -1,9 +1,9 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.arboriculture.ArboricultureCapabilities;
+import dragonshoard.forestry.api.arboriculture.ArboricultureCapabilities;
 
 /**
  * Naturalist armor allows players to see pollinated tree leaves.

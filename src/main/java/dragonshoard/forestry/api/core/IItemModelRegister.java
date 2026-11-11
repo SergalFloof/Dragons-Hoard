@@ -1,4 +1,4 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import net.minecraft.world.item.Item;
 

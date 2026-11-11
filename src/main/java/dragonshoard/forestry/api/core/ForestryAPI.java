@@ -1,4 +1,4 @@
-package forestry.api.core;
+package dragonshoard.forestry.api.core;
 
 import java.util.Set;
 
@@ -7,12 +7,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.climate.IClimateManager;
-import forestry.api.farming.IFarmRegistry;
-import forestry.api.farming.IFarmable;
-import forestry.api.farming.ISimpleFarmLogic;
-import forestry.api.modules.IModuleContainer;
-import forestry.api.modules.IModuleManager;
+import dragonshoard.forestry.api.climate.IClimateManager;
+import dragonshoard.forestry.api.farming.IFarmRegistry;
+import dragonshoard.forestry.api.farming.IFarmable;
+import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
+import dragonshoard.forestry.api.modules.IModuleContainer;
+import dragonshoard.forestry.api.modules.IModuleManager;
 
 /**
  * Forestry's API is divided into several subcategories to make it easier to understand.
