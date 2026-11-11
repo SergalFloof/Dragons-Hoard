@@ -1,4 +1,4 @@
-package dragonshoard.util;
+package dragonshoard.cmd.util;
 
 public interface Constants {
 

@@ -1,4 +1,4 @@
-package dragonshoard.util;
+package dragonshoard.ae2.util;
 
 /**
  * Legacy storage manager for the old DISK storage system.

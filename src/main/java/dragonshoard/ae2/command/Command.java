@@ -1,4 +1,4 @@
-package dragonshoard.command;
+package dragonshoard.ae2.command;
 
 /*
  * The original command system was part of the legacy DISK storage system.

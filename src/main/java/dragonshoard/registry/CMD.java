@@ -53,6 +53,6 @@ public final class CMD {
                 new FMLPlayerEventHandler()
         );
         
-        dragonshoard.client.CMDClientProxy.register(modEventBus);
+        dragonshoard.cmd.client.CMDClientProxy.register(modEventBus);
     }
 }
