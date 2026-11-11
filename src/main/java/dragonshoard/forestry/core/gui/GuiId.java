@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 public class GuiId {
 	private final int id;

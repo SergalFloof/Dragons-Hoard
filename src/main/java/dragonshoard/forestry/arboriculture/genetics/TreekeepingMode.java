@@ -1,12 +1,12 @@
-package forestry.arboriculture.genetics;
+package dragonshoard.forestry.arboriculture.genetics;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import forestry.api.arboriculture.ITreeGenome;
-import forestry.api.arboriculture.ITreekeepingMode;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.arboriculture.ITreekeepingMode;
 
 public class TreekeepingMode implements ITreekeepingMode {
 

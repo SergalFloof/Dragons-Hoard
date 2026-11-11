@@ -1,16 +1,16 @@
 
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IChromosome;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosome;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 
 public class Chromosome implements IChromosome {
 

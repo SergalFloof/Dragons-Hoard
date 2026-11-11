@@ -1,5 +1,5 @@
 
-package forestry.apiculture.flowers;
+package dragonshoard.forestry.apiculture.flowers;
 
 import java.util.Collection;
 
@@ -8,8 +8,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.genetics.IFlowerGrowthHelper;
-import forestry.api.genetics.IFlowerGrowthRule;
+import dragonshoard.forestry.api.genetics.IFlowerGrowthHelper;
+import dragonshoard.forestry.api.genetics.IFlowerGrowthRule;
 
 public class GrowthRuleSnow implements IFlowerGrowthRule {
 

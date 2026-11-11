@@ -1,4 +1,4 @@
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,14 +12,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.arboriculture.EnumForestryWoodType;
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IWoodItemMeshDefinition;
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.arboriculture.WoodBlockKind;
-import forestry.core.config.Constants;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class WoodHelper {
 

@@ -1,5 +1,5 @@
 
-package forestry.climatology.blocks;
+package dragonshoard.forestry.climatology.blocks;
 
 import javax.annotation.Nullable;
 
@@ -13,12 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.EnumTemperature;
-import forestry.climatology.tiles.TileHabitatFormer;
-import forestry.core.blocks.BlockBase;
-import forestry.core.blocks.IColoredBlock;
-import forestry.core.render.ParticleRender;
-import forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.render.ParticleRender;
+import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class BlockHabitatFormer extends BlockBase<BlockTypeClimatology>
         implements IColoredBlock {

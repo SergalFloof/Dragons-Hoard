@@ -1,5 +1,5 @@
 
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,13 +11,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import forestry.api.circuits.CircuitSocketType;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitBoard;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.circuits.ICircuitLibrary;
-import forestry.api.circuits.ICircuitRegistry;
-import forestry.core.ModuleCore;
+import dragonshoard.forestry.api.circuits.CircuitSocketType;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitBoard;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.circuits.ICircuitLibrary;
+import dragonshoard.forestry.api.circuits.ICircuitRegistry;
+import dragonshoard.forestry.core.ModuleCore;
 
 public class CircuitRegistry implements ICircuitRegistry {
 

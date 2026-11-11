@@ -1,4 +1,4 @@
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -7,13 +7,13 @@ import net.minecraft.core.Direction;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.core.fluids.FluidHelper;
-import forestry.core.fluids.TankManager;
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.inventory.wrappers.InventoryMapper;
-import forestry.core.utils.InventoryUtil;
-import forestry.factory.recipes.SqueezerRecipeManager;
-import forestry.factory.tiles.TileSqueezer;
+import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.forestry.core.fluids.TankManager;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.factory.recipes.SqueezerRecipeManager;
+import dragonshoard.forestry.factory.tiles.TileSqueezer;
 
 public class InventorySqueezer extends InventoryAdapterTile<TileSqueezer> {
 	public static final short SLOT_RESOURCE_1 = 0;

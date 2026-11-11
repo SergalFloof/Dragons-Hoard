@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 
 import javax.annotation.Nullable;
 
-import forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.render.ColourProperties;
 
 public class TextLayoutHelper {
     private static final int LINE_HEIGHT = 12;

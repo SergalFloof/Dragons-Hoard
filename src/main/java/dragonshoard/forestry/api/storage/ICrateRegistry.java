@@ -1,4 +1,4 @@
-package forestry.api.storage;
+package dragonshoard.forestry.api.storage;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;

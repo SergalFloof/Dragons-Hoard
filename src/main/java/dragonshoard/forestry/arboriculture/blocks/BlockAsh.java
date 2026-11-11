@@ -1,10 +1,10 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import forestry.core.ModuleCore;
+import dragonshoard.forestry.core.ModuleCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;

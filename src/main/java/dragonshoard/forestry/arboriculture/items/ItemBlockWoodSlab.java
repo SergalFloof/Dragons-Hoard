@@ -1,9 +1,9 @@
 
-package forestry.arboriculture.items;
+package dragonshoard.forestry.arboriculture.items;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.arboriculture.blocks.BlockForestrySlab;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestrySlab;
 
 public class ItemBlockWoodSlab extends ItemBlockWood<BlockForestrySlab<?>> {
 

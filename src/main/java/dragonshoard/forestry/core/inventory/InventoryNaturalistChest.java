@@ -1,13 +1,13 @@
 
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 
 public class InventoryNaturalistChest extends InventoryAdapterTile<TileNaturalistChest> {
 

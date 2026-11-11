@@ -1,7 +1,7 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
-import forestry.arboriculture.ModuleCharcoal;
+import dragonshoard.forestry.arboriculture.ModuleCharcoal;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;

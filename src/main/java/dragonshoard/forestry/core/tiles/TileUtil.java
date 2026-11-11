@@ -1,4 +1,4 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
 import javax.annotation.Nullable;
 
@@ -16,7 +16,7 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-import forestry.core.utils.MigrationHelper;
+import dragonshoard.forestry.core.utils.MigrationHelper;
 
 public abstract class TileUtil {
 

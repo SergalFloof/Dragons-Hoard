@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import javax.annotation.Nullable;
 
@@ -8,15 +8,15 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 
-import forestry.api.genetics.IGeneticAnalyzer;
-import forestry.api.genetics.IGeneticAnalyzerProvider;
-import forestry.api.gui.IGuiElement;
-import forestry.core.gui.buttons.GuiToggleButton;
-import forestry.core.gui.elements.GeneticAnalyzer;
-import forestry.core.gui.elements.GuiElementFactory;
-import forestry.core.gui.slots.SlotAnalyzer;
-import forestry.core.inventory.watchers.ISlotChangeWatcher;
-import forestry.core.tiles.ITitled;
+import dragonshoard.forestry.api.genetics.IGeneticAnalyzer;
+import dragonshoard.forestry.api.genetics.IGeneticAnalyzerProvider;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.core.gui.buttons.GuiToggleButton;
+import dragonshoard.forestry.core.gui.elements.GeneticAnalyzer;
+import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
+import dragonshoard.forestry.core.gui.slots.SlotAnalyzer;
+import dragonshoard.forestry.core.inventory.watchers.ISlotChangeWatcher;
+import dragonshoard.forestry.core.tiles.ITitled;
 
 public abstract class GuiAnalyzerProvider<C extends AbstractContainerMenu>
         extends GuiForestryTitled<C>

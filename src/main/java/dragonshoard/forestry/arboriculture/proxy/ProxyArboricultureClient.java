@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.proxy;
+package dragonshoard.forestry.arboriculture.proxy;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,25 +18,25 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.arboriculture.IWoodItemMeshDefinition;
-import forestry.api.arboriculture.IWoodStateMapper;
+import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
+import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
 
-import forestry.arboriculture.IWoodTyped;
-import forestry.arboriculture.blocks.BlockDecorativeLeaves;
-import forestry.arboriculture.blocks.BlockDefaultLeaves;
-import forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
-import forestry.arboriculture.blocks.BlockArbSlab;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
+import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
+import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
+import dragonshoard.forestry.arboriculture.blocks.BlockArbSlab;
 
-import forestry.arboriculture.models.ModelDecorativeLeaves;
-import forestry.arboriculture.models.ModelDefaultLeaves;
-import forestry.arboriculture.models.ModelDefaultLeavesFruit;
-import forestry.arboriculture.models.ModelLeaves;
+import dragonshoard.forestry.arboriculture.models.ModelDecorativeLeaves;
+import dragonshoard.forestry.arboriculture.models.ModelDefaultLeaves;
+import dragonshoard.forestry.arboriculture.models.ModelDefaultLeavesFruit;
+import dragonshoard.forestry.arboriculture.models.ModelLeaves;
 
-import forestry.core.models.BlockModelEntry;
-import forestry.core.models.ModelManager;
-import forestry.core.models.WoodModelEntry;
+import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.models.WoodModelEntry;
 
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 @OnlyIn(Dist.CLIENT)
 public class ProxyArboricultureClient extends ProxyArboriculture {

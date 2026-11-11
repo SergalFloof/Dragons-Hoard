@@ -1,4 +1,4 @@
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import javax.annotation.Nullable;
 
@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 public class FakeInventoryAdapter implements IInventoryAdapter {
 

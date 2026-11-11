@@ -1,4 +1,4 @@
-package forestry.apiculture.commands;
+package dragonshoard.forestry.apiculture.commands;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,13 +17,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
 
 public final class CommandBeeGive {
 

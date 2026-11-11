@@ -1,9 +1,9 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.world.entity.Mob;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public interface IEntityButterfly {
 

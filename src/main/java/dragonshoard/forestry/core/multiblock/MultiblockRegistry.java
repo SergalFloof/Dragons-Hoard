@@ -1,4 +1,4 @@
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -8,8 +8,8 @@ import java.util.Set;
 
 import net.minecraft.world.level.Level;
 
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.core.utils.Log;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.core.utils.Log;
 
 /**
  * A static registry that directs incoming events to the objects managing

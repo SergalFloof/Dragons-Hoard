@@ -1,4 +1,4 @@
-package forestry.core.models.baker;
+package dragonshoard.forestry.core.models.baker;
 
 import javax.annotation.Nullable;
 
@@ -29,9 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.IModelBaker;
-import forestry.api.core.IModelBakerModel;
-import forestry.core.models.ModelManager;
+import dragonshoard.forestry.api.core.IModelBaker;
+import dragonshoard.forestry.api.core.IModelBakerModel;
+import dragonshoard.forestry.core.models.ModelManager;
 
 /**
  * A model baker to make custom block models with more than one texture layer.

@@ -1,4 +1,4 @@
-package forestry.core.capabilities;
+package dragonshoard.forestry.core.capabilities;
 
 import javax.annotation.Nullable;
 /*

@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.render;
+package dragonshoard.forestry.lepidopterology.render;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import forestry.lepidopterology.entities.EntityButterfly;
+import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
 public class RenderButterflyEntity extends MobRenderer<EntityButterfly, ModelButterfly> {
 

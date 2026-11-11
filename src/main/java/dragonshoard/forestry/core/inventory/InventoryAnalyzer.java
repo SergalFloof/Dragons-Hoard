@@ -1,4 +1,4 @@
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -6,13 +6,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.AlleleManager;
-import forestry.core.tiles.TileAnalyzer;
-import forestry.core.utils.GeneticsUtil;
-import forestry.core.utils.SlotUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.core.utils.GeneticsUtil;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 public class InventoryAnalyzer extends InventoryAdapterTile<TileAnalyzer> {
     public static final short SLOT_ANALYZE = 0;

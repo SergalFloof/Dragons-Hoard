@@ -1,32 +1,32 @@
-package forestry.core.network;
+package dragonshoard.forestry.core.network;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.climatology.network.packets.PacketSelectClimateTargeted;
-import forestry.core.network.packets.PacketActiveUpdate;
-import forestry.core.network.packets.PacketChipsetClick;
-import forestry.core.network.packets.PacketClimateListenerUpdate;
-import forestry.core.network.packets.PacketClimateListenerUpdateEntity;
-import forestry.core.network.packets.PacketClimateListenerUpdateEntityRequest;
-import forestry.core.network.packets.PacketClimateListenerUpdateRequest;
-import forestry.core.network.packets.PacketClimatePlayer;
-import forestry.core.network.packets.PacketClimateUpdate;
-import forestry.core.network.packets.PacketErrorUpdate;
-import forestry.core.network.packets.PacketErrorUpdateEntity;
-import forestry.core.network.packets.PacketFXSignal;
-import forestry.core.network.packets.PacketGenomeTrackerSync;
-import forestry.core.network.packets.PacketGuiEnergy;
-import forestry.core.network.packets.PacketGuiLayoutSelect;
-import forestry.core.network.packets.PacketGuiSelectRequest;
-import forestry.core.network.packets.PacketGuiUpdate;
-import forestry.core.network.packets.PacketGuiUpdateEntity;
-import forestry.core.network.packets.PacketItemStackDisplay;
-import forestry.core.network.packets.PacketPipetteClick;
-import forestry.core.network.packets.PacketSocketUpdate;
-import forestry.core.network.packets.PacketSolderingIronClick;
-import forestry.core.network.packets.PacketTankLevelUpdate;
-import forestry.core.network.packets.PacketTileStream;
+import dragonshoard.forestry.climatology.network.packets.PacketSelectClimateTargeted;
+import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
+import dragonshoard.forestry.core.network.packets.PacketChipsetClick;
+import dragonshoard.forestry.core.network.packets.PacketClimateListenerUpdate;
+import dragonshoard.forestry.core.network.packets.PacketClimateListenerUpdateEntity;
+import dragonshoard.forestry.core.network.packets.PacketClimateListenerUpdateEntityRequest;
+import dragonshoard.forestry.core.network.packets.PacketClimateListenerUpdateRequest;
+import dragonshoard.forestry.core.network.packets.PacketClimatePlayer;
+import dragonshoard.forestry.core.network.packets.PacketClimateUpdate;
+import dragonshoard.forestry.core.network.packets.PacketErrorUpdate;
+import dragonshoard.forestry.core.network.packets.PacketErrorUpdateEntity;
+import dragonshoard.forestry.core.network.packets.PacketFXSignal;
+import dragonshoard.forestry.core.network.packets.PacketGenomeTrackerSync;
+import dragonshoard.forestry.core.network.packets.PacketGuiEnergy;
+import dragonshoard.forestry.core.network.packets.PacketGuiLayoutSelect;
+import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
+import dragonshoard.forestry.core.network.packets.PacketGuiUpdate;
+import dragonshoard.forestry.core.network.packets.PacketGuiUpdateEntity;
+import dragonshoard.forestry.core.network.packets.PacketItemStackDisplay;
+import dragonshoard.forestry.core.network.packets.PacketPipetteClick;
+import dragonshoard.forestry.core.network.packets.PacketSocketUpdate;
+import dragonshoard.forestry.core.network.packets.PacketSolderingIronClick;
+import dragonshoard.forestry.core.network.packets.PacketTankLevelUpdate;
+import dragonshoard.forestry.core.network.packets.PacketTileStream;
 
 public class PacketRegistryCore implements IPacketRegistry {
 	@Override

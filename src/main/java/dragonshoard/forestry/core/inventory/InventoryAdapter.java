@@ -1,4 +1,4 @@
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import java.io.IOException;
 
@@ -15,8 +15,8 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.network.IStreamable;
-import forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.IStreamable;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
 
 /**
  * Inventory adapter.

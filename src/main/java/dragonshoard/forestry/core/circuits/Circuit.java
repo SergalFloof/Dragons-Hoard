@@ -1,10 +1,10 @@
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import java.util.List;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class Circuit implements ICircuit {
 	private final String uid;

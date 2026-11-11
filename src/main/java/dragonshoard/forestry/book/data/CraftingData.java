@@ -1,4 +1,4 @@
-package forestry.book.data;
+package dragonshoard.forestry.book.data;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;

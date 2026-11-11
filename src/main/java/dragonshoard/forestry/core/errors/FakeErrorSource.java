@@ -1,9 +1,9 @@
-package forestry.core.errors;
+package dragonshoard.forestry.core.errors;
 
 import com.google.common.collect.ImmutableSet;
 
-import forestry.api.core.IErrorSource;
-import forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.core.IErrorSource;
+import dragonshoard.forestry.api.core.IErrorState;
 
 public class FakeErrorSource implements IErrorSource {
 	public static final FakeErrorSource instance = new FakeErrorSource();

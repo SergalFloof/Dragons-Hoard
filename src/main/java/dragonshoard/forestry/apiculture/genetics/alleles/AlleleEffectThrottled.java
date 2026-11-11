@@ -1,9 +1,9 @@
-package forestry.apiculture.genetics.alleles;
+package dragonshoard.forestry.apiculture.genetics.alleles;
 
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.genetics.IEffectData;
-import forestry.core.genetics.EffectData;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.genetics.EffectData;
 
 public abstract class AlleleEffectThrottled extends AlleleEffect {
 

@@ -1,8 +1,8 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.recipes.IMoistenerRecipe;
+import dragonshoard.forestry.api.recipes.IMoistenerRecipe;
 
 public class MoistenerRecipe implements IMoistenerRecipe {
 

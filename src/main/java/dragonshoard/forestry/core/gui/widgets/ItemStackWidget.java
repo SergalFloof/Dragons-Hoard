@@ -1,4 +1,4 @@
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import net.minecraft.world.item.ItemStack;
 

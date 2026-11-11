@@ -1,5 +1,5 @@
 
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.StairBlock;
@@ -9,8 +9,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 
 public class BlockAshStairs extends StairBlock implements IItemModelRegister {
 

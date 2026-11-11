@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.crops;
+package dragonshoard.forestry.farming.logic.crops;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -14,8 +14,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.core.network.packets.PacketFXSignal;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.network.packets.PacketFXSignal;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class CropBasicAgriCraft extends Crop {
 

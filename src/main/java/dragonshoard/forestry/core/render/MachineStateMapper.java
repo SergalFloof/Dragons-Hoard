@@ -1,5 +1,5 @@
 
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import com.google.common.collect.Maps;
 
@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.blocks.BlockBase;
-import forestry.core.blocks.IBlockType;
-import forestry.core.blocks.IMachinePropertiesTesr;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.IBlockType;
+import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
 
 @OnlyIn(Dist.CLIENT)
 public class MachineStateMapper<

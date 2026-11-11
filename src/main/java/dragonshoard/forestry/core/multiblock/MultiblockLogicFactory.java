@@ -1,10 +1,10 @@
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
-import forestry.api.multiblock.IMultiblockLogicAlveary;
-import forestry.api.multiblock.IMultiblockLogicFactory;
-import forestry.api.multiblock.IMultiblockLogicFarm;
-import forestry.apiculture.multiblock.MultiblockLogicAlveary;
-import forestry.farming.multiblock.MultiblockLogicFarm;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogicAlveary;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogicFactory;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogicFarm;
+import dragonshoard.forestry.apiculture.multiblock.MultiblockLogicAlveary;
+import dragonshoard.forestry.farming.multiblock.MultiblockLogicFarm;
 
 public class MultiblockLogicFactory implements IMultiblockLogicFactory {
 

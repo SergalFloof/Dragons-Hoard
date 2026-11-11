@@ -1,6 +1,6 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
-import forestry.api.genetics.IAlleleFloat;
+import dragonshoard.forestry.api.genetics.IAlleleFloat;
 
 public class AlleleFloat extends AlleleCategorized implements IAlleleFloat {
 

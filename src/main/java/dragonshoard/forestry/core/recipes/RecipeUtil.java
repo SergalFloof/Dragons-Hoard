@@ -1,4 +1,4 @@
-package forestry.core.recipes;
+package dragonshoard.forestry.core.recipes;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -12,10 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
-import forestry.api.recipes.IDescriptiveRecipe;
-import forestry.core.utils.ItemStackUtil;
-import forestry.registration.LegacyRecipeRegistry;
-import forestry.worktable.inventory.InventoryCraftingForestry;
+import dragonshoard.forestry.api.recipes.IDescriptiveRecipe;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.registration.LegacyRecipeRegistry;
+import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 
 public abstract class RecipeUtil {
 

@@ -1,4 +1,4 @@
-package forestry.worktable.tiles;
+package dragonshoard.forestry.worktable.tiles;
 
 import javax.annotation.Nullable;
 

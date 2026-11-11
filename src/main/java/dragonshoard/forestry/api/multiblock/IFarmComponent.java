@@ -1,6 +1,6 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
-import forestry.api.farming.IFarmListener;
+import dragonshoard.forestry.api.farming.IFarmListener;
 
 /**
  * Needs to be implemented by TileEntities that want to be part of a farm.

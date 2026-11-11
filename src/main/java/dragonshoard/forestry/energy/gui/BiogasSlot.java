@@ -1,15 +1,15 @@
 
-package forestry.energy.gui;
+package dragonshoard.forestry.energy.gui;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.gui.widgets.ReservoirWidget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.widgets.ReservoirWidget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class BiogasSlot extends ReservoirWidget {

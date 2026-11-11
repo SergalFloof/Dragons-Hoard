@@ -1,9 +1,9 @@
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
 
 public class CircuitRecipe {
 

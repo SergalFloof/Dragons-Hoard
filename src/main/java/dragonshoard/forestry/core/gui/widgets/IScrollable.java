@@ -1,4 +1,4 @@
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 public interface IScrollable {
 

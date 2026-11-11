@@ -1,4 +1,4 @@
-package forestry.apiculture.tiles;
+package dragonshoard.forestry.apiculture.tiles;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

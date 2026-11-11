@@ -1,6 +1,6 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
-import forestry.api.apiculture.IBeeSpriteColourProvider;
+import dragonshoard.forestry.api.apiculture.IBeeSpriteColourProvider;
 
 public class DefaultBeeSpriteColourProvider implements IBeeSpriteColourProvider {
 	private final int primaryColour;

@@ -1,4 +1,4 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -20,8 +20,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
-import forestry.core.tiles.TileMill;
-import forestry.core.utils.FactoryDiagnostics;
+import dragonshoard.forestry.core.tiles.TileMill;
+import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 
 public class RenderMill implements BlockEntityRenderer<TileMill> {
 

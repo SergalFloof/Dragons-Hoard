@@ -1,5 +1,5 @@
 
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import javax.annotation.Nullable;
 
@@ -20,13 +20,13 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 
-import forestry.api.apiculture.ApicultureCapabilities;
-import forestry.api.arboriculture.ArboricultureCapabilities;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.apiculture.capabilities.ArmorApiarist;
-import forestry.core.config.Constants;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.apiculture.ApicultureCapabilities;
+import dragonshoard.forestry.api.arboriculture.ArboricultureCapabilities;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.apiculture.capabilities.ArmorApiarist;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemArmorApiarist extends ArmorItem implements IItemModelRegister {
 

@@ -1,4 +1,4 @@
-package forestry.core.models;
+package dragonshoard.forestry.core.models;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;

@@ -1,5 +1,5 @@
 
-package forestry.farming.blocks;
+package dragonshoard.forestry.farming.blocks;
 
 import java.util.List;
 import java.util.Locale;
@@ -35,8 +35,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import net.minecraft.world.level.block.BonemealableBlock;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 
 public class BlockMushroom extends BushBlock implements IItemModelRegister, BonemealableBlock {
 

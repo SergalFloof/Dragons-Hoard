@@ -1,4 +1,4 @@
-package forestry.apiculture.gui;
+package dragonshoard.forestry.apiculture.gui;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -12,10 +12,10 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.gui.widgets.Widget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.widgets.Widget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
 
 @OnlyIn(Dist.CLIENT)
 public class HabitatSlot extends Widget {

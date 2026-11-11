@@ -1,8 +1,8 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.items.ItemOverlay;
+import dragonshoard.forestry.core.items.ItemOverlay;
 
 public class ItemPollenCluster extends ItemOverlay {
 

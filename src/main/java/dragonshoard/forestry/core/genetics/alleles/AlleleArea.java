@@ -1,8 +1,8 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
 
 
-import forestry.api.genetics.IAlleleArea;
+import dragonshoard.forestry.api.genetics.IAlleleArea;
 import net.minecraft.core.Vec3i;
 
 public class AlleleArea extends AlleleCategorized implements IAlleleArea {

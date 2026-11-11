@@ -1,4 +1,4 @@
-package forestry.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -22,36 +22,36 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.function.Function;
 
-import forestry.core.blocks.IColoredBlock;
-import forestry.apiculture.blocks.BlockHoneyComb;
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.items.IColoredItem;
-import forestry.core.items.EnumContainerType;
-import forestry.core.items.FluidHandlerItemForestry;
-import forestry.registration.BlockRegistration;
-import forestry.registration.BlockEntityRegistration;
-import forestry.registration.ItemRegistration;
-import forestry.api.apiculture.hives.IHiveRegistry.HiveType;
-import forestry.api.arboriculture.IAlleleTreeSpecies;
-import forestry.api.arboriculture.TreeManager;
-import forestry.arboriculture.genetics.TreeDefinition;
-import forestry.arboriculture.genetics.TreeGenome;
-import forestry.core.config.Constants;
-import forestry.core.fluids.Fluids;
-import forestry.core.models.ModelManager;
-import forestry.core.render.RenderAnalyzer;
-import forestry.core.render.RenderEscritoire;
-import forestry.core.render.RenderMachine;
-import forestry.core.render.RenderMill;
-import forestry.core.render.RenderNaturalistChest;
-import forestry.core.render.TextureManagerForestry;
-import forestry.core.tiles.TileAnalyzer;
-import forestry.core.tiles.TileBase;
-import forestry.core.tiles.TileEscritoire;
-import forestry.core.tiles.TileForestry;
-import forestry.core.tiles.TileMill;
-import forestry.core.tiles.TileNaturalistChest;
-import forestry.core.utils.FactoryDiagnostics;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.EnumContainerType;
+import dragonshoard.forestry.core.items.FluidHandlerItemForestry;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
+import dragonshoard.forestry.arboriculture.genetics.TreeGenome;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.render.RenderAnalyzer;
+import dragonshoard.forestry.core.render.RenderEscritoire;
+import dragonshoard.forestry.core.render.RenderMachine;
+import dragonshoard.forestry.core.render.RenderMill;
+import dragonshoard.forestry.core.render.RenderNaturalistChest;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.core.tiles.TileBase;
+import dragonshoard.forestry.core.tiles.TileEscritoire;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileMill;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)

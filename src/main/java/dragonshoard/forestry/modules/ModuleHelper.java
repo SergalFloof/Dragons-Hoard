@@ -1,4 +1,4 @@
-package forestry.modules;
+package dragonshoard.forestry.modules;
 
 import javax.annotation.Nullable;
 import java.util.stream.Stream;
@@ -7,11 +7,11 @@ import java.util.stream.Stream;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import forestry.api.storage.BackpackManager;
-import forestry.api.storage.IBackpackInterface;
-import forestry.api.storage.ICrateRegistry;
-import forestry.api.storage.StorageManager;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.storage.BackpackManager;
+import dragonshoard.forestry.api.storage.IBackpackInterface;
+import dragonshoard.forestry.api.storage.ICrateRegistry;
+import dragonshoard.forestry.api.storage.StorageManager;
+import dragonshoard.forestry.core.config.Constants;
 
 public final class ModuleHelper {
 

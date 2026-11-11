@@ -1,11 +1,11 @@
 
-package forestry.cultivation.items;
+package dragonshoard.forestry.cultivation.items;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.items.ItemBlockForestry;
-import forestry.cultivation.blocks.BlockPlanter;
+import dragonshoard.forestry.core.items.ItemBlockForestry;
+import dragonshoard.forestry.cultivation.blocks.BlockPlanter;
 
 public class ItemBlockPlanter extends ItemBlockForestry<BlockPlanter> {
 

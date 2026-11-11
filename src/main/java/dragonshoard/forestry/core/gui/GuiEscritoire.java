@@ -1,5 +1,5 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -9,15 +9,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.ChatFormatting;
 
-import forestry.core.config.Constants;
-import forestry.core.gui.widgets.GameTokenWidget;
-import forestry.core.gui.widgets.ProbeButton;
-import forestry.core.gui.widgets.Widget;
-import forestry.core.render.ColourProperties;
-import forestry.core.tiles.EscritoireGame;
-import forestry.core.tiles.EscritoireTextSource;
-import forestry.core.tiles.TileEscritoire;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.widgets.GameTokenWidget;
+import dragonshoard.forestry.core.gui.widgets.ProbeButton;
+import dragonshoard.forestry.core.gui.widgets.Widget;
+import dragonshoard.forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.tiles.EscritoireGame;
+import dragonshoard.forestry.core.tiles.EscritoireTextSource;
+import dragonshoard.forestry.core.tiles.TileEscritoire;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiEscritoire extends GuiForestry<ContainerEscritoire> {
 

@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,10 +16,10 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.IToolPipette;
-import forestry.core.network.packets.PacketPipetteClick;
-import forestry.core.tiles.ILiquidTankTile;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.api.core.IToolPipette;
+import dragonshoard.forestry.core.network.packets.PacketPipetteClick;
+import dragonshoard.forestry.core.tiles.ILiquidTankTile;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class ContainerLiquidTanksHelper<T extends BlockEntity & ILiquidTankTile>
         implements IContainerLiquidTanks {

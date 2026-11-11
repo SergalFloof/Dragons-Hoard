@@ -1,5 +1,5 @@
 
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

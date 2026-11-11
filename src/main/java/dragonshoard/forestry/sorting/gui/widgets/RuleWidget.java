@@ -1,4 +1,4 @@
-package forestry.sorting.gui.widgets;
+package dragonshoard.forestry.sorting.gui.widgets;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -7,16 +7,16 @@ import java.util.Collection;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IFilterLogic;
-import forestry.api.genetics.IFilterRuleType;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.gui.widgets.Widget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.utils.SoundUtil;
-import forestry.core.utils.Translator;
-import forestry.sorting.gui.GuiGeneticFilter;
-import forestry.sorting.gui.ISelectableProvider;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IFilterLogic;
+import dragonshoard.forestry.api.genetics.IFilterRuleType;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.widgets.Widget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.utils.SoundUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.sorting.gui.GuiGeneticFilter;
+import dragonshoard.forestry.sorting.gui.ISelectableProvider;
 
 public class RuleWidget extends Widget implements ISelectableProvider<IFilterRuleType> {
     private static final ImmutableSet<IFilterRuleType> ENTRIES = createEntries();

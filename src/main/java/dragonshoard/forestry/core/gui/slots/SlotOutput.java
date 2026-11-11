@@ -1,5 +1,5 @@
 
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;

@@ -1,5 +1,5 @@
 
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import java.util.Objects;
 
@@ -14,7 +14,7 @@ import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

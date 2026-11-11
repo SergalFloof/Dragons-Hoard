@@ -1,9 +1,9 @@
-package forestry.arboriculture.genetics;
+package dragonshoard.forestry.arboriculture.genetics;
 
-import forestry.api.arboriculture.EnumForestryWoodType;
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IWoodProvider;
-import forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodProvider;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
 
 @Deprecated
 public class WoodProviderFactory {

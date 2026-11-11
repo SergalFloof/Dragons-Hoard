@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import javax.annotation.Nullable;
 
@@ -7,11 +7,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.circuits.ContainerSolderingIron;
-import forestry.core.circuits.GuiSolderingIron;
-import forestry.core.circuits.ISolderingIron;
-import forestry.core.inventory.ItemInventorySolderingIron;
-import forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
+import dragonshoard.forestry.core.circuits.GuiSolderingIron;
+import dragonshoard.forestry.core.circuits.ISolderingIron;
+import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ItemSolderingIron extends ItemWithGui implements ISolderingIron {
 

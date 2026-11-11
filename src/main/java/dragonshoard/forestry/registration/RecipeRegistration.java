@@ -1,7 +1,7 @@
 
-package forestry.registration;
+package dragonshoard.forestry.registration;
 
-import forestry.lepidopterology.recipes.MatingRecipe;
+import dragonshoard.forestry.lepidopterology.recipes.MatingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 

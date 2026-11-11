@@ -1,9 +1,9 @@
 
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import net.minecraft.world.Container;
 
-import forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
 
 /**
  * Useful for inventory sorting integrations.

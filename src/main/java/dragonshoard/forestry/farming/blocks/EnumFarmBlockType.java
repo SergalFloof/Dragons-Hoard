@@ -1,5 +1,5 @@
 
-package forestry.farming.blocks;
+package dragonshoard.forestry.farming.blocks;
 
 import java.util.Locale;
 

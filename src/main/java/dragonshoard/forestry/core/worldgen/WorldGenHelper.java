@@ -1,5 +1,5 @@
 
-package forestry.core.worldgen;
+package dragonshoard.forestry.core.worldgen;
 
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -15,10 +15,10 @@ import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.util.RandomSource;
 
-import forestry.api.world.ITreeGenData;
-import forestry.arboriculture.worldgen.ITreeBlockType;
-import forestry.arboriculture.worldgen.TreeBlockType;
-import forestry.core.utils.VectUtil;
+import dragonshoard.forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.arboriculture.worldgen.ITreeBlockType;
+import dragonshoard.forestry.arboriculture.worldgen.TreeBlockType;
+import dragonshoard.forestry.core.utils.VectUtil;
 
 public class WorldGenHelper {
 

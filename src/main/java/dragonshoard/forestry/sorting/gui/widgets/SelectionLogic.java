@@ -1,4 +1,4 @@
-package forestry.sorting.gui.widgets;
+package dragonshoard.forestry.sorting.gui.widgets;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -11,9 +11,9 @@ import java.util.regex.Pattern;
 
 import net.minecraft.client.gui.GuiGraphics;
 
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.gui.widgets.IScrollable;
-import forestry.sorting.gui.ISelectableProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.widgets.IScrollable;
+import dragonshoard.forestry.sorting.gui.ISelectableProvider;
 
 public class SelectionLogic<S> implements IScrollable {
     private static final int SELECTABLE_PER_ROW = 11;

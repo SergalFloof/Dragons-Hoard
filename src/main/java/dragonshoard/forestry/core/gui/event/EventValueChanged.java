@@ -1,9 +1,9 @@
-package forestry.core.gui.event;
+package dragonshoard.forestry.core.gui.event;
 
 import javax.annotation.Nullable;
 
-import forestry.api.gui.IGuiElement;
-import forestry.api.gui.events.GuiElementEvent;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.events.GuiElementEvent;
 
 public class EventValueChanged<V> extends GuiElementEvent {
 	@Nullable

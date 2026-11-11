@@ -1,5 +1,5 @@
 
-package forestry.apiculture.genetics.alleles;
+package dragonshoard.forestry.apiculture.genetics.alleles;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -16,11 +16,11 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.genetics.IEffectData;
-import forestry.core.render.ParticleRender;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.render.ParticleRender;
 
 public class AlleleEffectPotion extends AlleleEffectThrottled {
 

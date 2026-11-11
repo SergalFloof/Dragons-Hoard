@@ -1,4 +1,4 @@
-package forestry.book.gui.elements;
+package dragonshoard.forestry.book.gui.elements;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -8,10 +8,10 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.gui.GuiElementAlignment;
-import forestry.book.gui.GuiForesterBook;
-import forestry.core.gui.Drawable;
-import forestry.core.gui.elements.IngredientElement;
+import dragonshoard.forestry.api.gui.GuiElementAlignment;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.core.gui.Drawable;
+import dragonshoard.forestry.core.gui.elements.IngredientElement;
 
 @OnlyIn(Dist.CLIENT)
 public class CraftingElement extends SelectionElement<Recipe<?>> {

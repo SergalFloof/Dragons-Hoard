@@ -1,6 +1,6 @@
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
-import forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.api.world.ITreeGenData;
 
 public class WorldGenDarkOak extends WorldGenTreeVanilla {
 

@@ -1,5 +1,5 @@
 
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -19,17 +19,17 @@ import net.minecraft.world.level.Level;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IBreedingTracker;
-import forestry.api.genetics.IMutation;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.core.genetics.mutations.EnumMutateChance;
-import forestry.core.items.ItemForestry;
-import forestry.core.utils.NetworkUtil;
-import forestry.core.utils.PlayerUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.mutations.EnumMutateChance;
+import dragonshoard.forestry.core.items.ItemForestry;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.utils.PlayerUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemResearchNote extends ItemForestry {
 

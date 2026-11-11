@@ -1,12 +1,12 @@
-package forestry.apiculture.gui;
+package dragonshoard.forestry.apiculture.gui;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 
-import forestry.apiculture.inventory.ItemInventoryHabitatLocator;
-import forestry.core.gui.ContainerItemInventory;
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.gui.slots.SlotOutput;
+import dragonshoard.forestry.apiculture.inventory.ItemInventoryHabitatLocator;
+import dragonshoard.forestry.core.gui.ContainerItemInventory;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.gui.slots.SlotOutput;
 
 public class ContainerHabitatLocator extends ContainerItemInventory<ItemInventoryHabitatLocator> {
 

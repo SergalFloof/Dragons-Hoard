@@ -1,4 +1,4 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -16,9 +16,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
-import forestry.apiculture.render.ModelAnalyzer;
-import forestry.core.blocks.BlockBase;
-import forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.apiculture.render.ModelAnalyzer;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
 
 public class RenderAnalyzer implements BlockEntityRenderer<TileAnalyzer> {
 

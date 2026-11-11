@@ -1,5 +1,5 @@
 
-package forestry.book.gui;
+package dragonshoard.forestry.book.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -9,11 +9,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.IBookCategory;
-import forestry.api.book.IForesterBook;
-import forestry.book.gui.buttons.GuiButtonBookCategory;
-import forestry.core.config.Constants;
-import forestry.core.gui.Drawable;
+import dragonshoard.forestry.api.book.IBookCategory;
+import dragonshoard.forestry.api.book.IForesterBook;
+import dragonshoard.forestry.book.gui.buttons.GuiButtonBookCategory;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.Drawable;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiForestryBookCategories extends GuiForesterBook {

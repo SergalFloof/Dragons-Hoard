@@ -1,11 +1,11 @@
-package forestry.core.models;
+package dragonshoard.forestry.core.models;
 
 import com.google.common.base.Preconditions;
 
-import forestry.api.core.IModelBakerModel;
-import forestry.core.models.baker.ModelBaker;
-import forestry.core.models.baker.ModelBakerModel;
-import forestry.core.utils.ResourceUtil;
+import dragonshoard.forestry.api.core.IModelBakerModel;
+import dragonshoard.forestry.core.models.baker.ModelBaker;
+import dragonshoard.forestry.core.models.baker.ModelBakerModel;
+import dragonshoard.forestry.core.utils.ResourceUtil;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;

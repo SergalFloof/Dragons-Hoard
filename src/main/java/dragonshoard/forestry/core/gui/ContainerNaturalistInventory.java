@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -7,10 +7,10 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 
-import forestry.core.gui.slots.SlotFilteredInventory;
-import forestry.core.tiles.IFilterSlotDelegate;
-import forestry.core.tiles.TileNaturalistChest;
-import forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.gui.slots.SlotFilteredInventory;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ContainerNaturalistInventory
         extends ContainerTile<TileNaturalistChest>

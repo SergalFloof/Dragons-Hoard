@@ -1,11 +1,11 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import com.google.common.base.Preconditions;
 
-import forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
-import forestry.api.apiculture.IBeeFactory;
-import forestry.api.genetics.IClassification;
-import forestry.apiculture.genetics.alleles.AlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
+import dragonshoard.forestry.api.apiculture.IBeeFactory;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.apiculture.genetics.alleles.AlleleBeeSpecies;
 
 public class BeeFactory implements IBeeFactory {
 

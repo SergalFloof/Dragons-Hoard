@@ -1,4 +1,4 @@
-package forestry.modules;
+package dragonshoard.forestry.modules;
 
 public class ForestryModuleUids {
 	//Forestry

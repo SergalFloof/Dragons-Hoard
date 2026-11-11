@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.Collections;
 import java.util.List;
@@ -9,8 +9,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-import forestry.api.world.ITreeGenData;
-import forestry.core.worldgen.WorldGenHelper;
+import dragonshoard.forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 
 public class WorldGenGreenheart extends WorldGenTree {
 

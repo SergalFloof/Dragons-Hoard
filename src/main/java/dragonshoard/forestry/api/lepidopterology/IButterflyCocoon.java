@@ -1,6 +1,6 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.IHousing;
+import dragonshoard.forestry.api.genetics.IHousing;
 
 public interface IButterflyCocoon extends IHousing {
 

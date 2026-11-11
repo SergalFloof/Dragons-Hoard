@@ -1,4 +1,4 @@
-package forestry.core.recipes.jei;
+package dragonshoard.forestry.core.recipes.jei;
 /*
 import mezz.jei.api.recipe.IRecipeWrapper;
 

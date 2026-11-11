@@ -1,4 +1,4 @@
-package forestry.book;
+package dragonshoard.forestry.book;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -10,10 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.IBookCategory;
-import forestry.api.book.IBookEntry;
-import forestry.api.book.IBookEntryBuilder;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.book.IBookCategory;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.api.book.IBookEntryBuilder;
+import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class BookCategory implements IBookCategory {

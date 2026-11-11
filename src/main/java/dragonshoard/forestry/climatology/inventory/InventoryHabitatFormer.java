@@ -1,11 +1,11 @@
-package forestry.climatology.inventory;
+package dragonshoard.forestry.climatology.inventory;
 
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.climatology.tiles.TileHabitatFormer;
-import forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
 
 public class InventoryHabitatFormer extends InventoryAdapterTile<TileHabitatFormer> {
 

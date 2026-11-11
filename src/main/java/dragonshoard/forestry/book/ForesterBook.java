@@ -1,4 +1,4 @@
-package forestry.book;
+package dragonshoard.forestry.book;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -9,9 +9,9 @@ import java.util.Map;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.book.IBookCategory;
-import forestry.api.book.IBookEntry;
-import forestry.api.book.IForesterBook;
+import dragonshoard.forestry.api.book.IBookCategory;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.api.book.IForesterBook;
 
 @SideOnly(Side.CLIENT)
 public class ForesterBook implements IForesterBook {

@@ -1,4 +1,4 @@
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import com.google.common.collect.ForwardingList;
 
@@ -22,8 +22,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.network.IStreamable;
-import forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.IStreamable;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
 
 import io.netty.buffer.Unpooled;
 

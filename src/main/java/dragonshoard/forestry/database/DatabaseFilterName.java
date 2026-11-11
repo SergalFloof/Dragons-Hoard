@@ -1,4 +1,4 @@
-package forestry.database;
+package dragonshoard.forestry.database;
 
 import java.util.Locale;
 import java.util.regex.Pattern;

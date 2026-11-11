@@ -1,5 +1,5 @@
 
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import javax.annotation.Nullable;
 
@@ -8,9 +8,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.gui.tooltips.IToolTipProvider;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
 
 /**
  * Forestry slot implementation supporting phantom slots, custom stack limits,

@@ -1,4 +1,4 @@
-package forestry.cultivation.blocks;
+package dragonshoard.forestry.cultivation.blocks;
 
 /**
  * Legacy single-block cultivation registry retained for source compatibility.

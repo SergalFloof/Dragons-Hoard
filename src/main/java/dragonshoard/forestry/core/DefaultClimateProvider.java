@@ -1,13 +1,13 @@
 
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
-import forestry.api.climate.IClimateProvider;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.climate.IClimateProvider;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 
 public class DefaultClimateProvider implements IClimateProvider {
 

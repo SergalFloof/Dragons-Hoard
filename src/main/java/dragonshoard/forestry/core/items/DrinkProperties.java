@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 public class DrinkProperties {
 	private final int healAmount;

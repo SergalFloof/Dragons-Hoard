@@ -1,5 +1,5 @@
 
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import java.util.HashMap;
 import java.util.HashSet;

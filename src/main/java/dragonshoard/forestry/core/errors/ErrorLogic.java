@@ -1,4 +1,4 @@
-package forestry.core.errors;
+package dragonshoard.forestry.core.errors;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -7,9 +7,9 @@ import com.google.common.collect.ImmutableSet;
 
 import net.minecraft.network.FriendlyByteBuf;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.IErrorLogic;
-import forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.core.IErrorState;
 
 public class ErrorLogic implements IErrorLogic {
     private final Set<IErrorState> errorStates = new HashSet<>();

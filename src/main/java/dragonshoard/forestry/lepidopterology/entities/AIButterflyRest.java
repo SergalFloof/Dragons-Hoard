@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.entities;
+package dragonshoard.forestry.lepidopterology.entities;
 
 import java.util.EnumSet;
 

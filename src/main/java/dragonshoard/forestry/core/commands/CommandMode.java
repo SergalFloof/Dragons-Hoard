@@ -1,4 +1,4 @@
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import java.util.Arrays;
 import java.util.function.BiPredicate;

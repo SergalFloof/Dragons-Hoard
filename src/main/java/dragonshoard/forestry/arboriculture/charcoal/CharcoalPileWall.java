@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.charcoal;
+package dragonshoard.forestry.arboriculture.charcoal;
 
 import com.google.common.base.Preconditions;
 
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.arboriculture.ICharcoalPileWall;
+import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
 
 public class CharcoalPileWall implements ICharcoalPileWall {
 

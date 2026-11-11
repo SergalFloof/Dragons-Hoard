@@ -1,7 +1,7 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 
 public interface IClimatised {
 

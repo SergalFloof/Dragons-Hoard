@@ -1,8 +1,8 @@
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import java.util.Locale;
 
-import forestry.core.genetics.Branch;
+import dragonshoard.forestry.core.genetics.Branch;
 
 public class BranchButterflies extends Branch {
 	public BranchButterflies(String scientific) {

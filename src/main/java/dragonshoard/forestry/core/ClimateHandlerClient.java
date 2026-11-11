@@ -1,5 +1,5 @@
 
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -12,9 +12,9 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import net.minecraftforge.fml.LogicalSide;
 
-import forestry.api.climate.IClimateState;
-import forestry.core.climate.ClimateStateHelper;
-import forestry.core.render.ParticleRender;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.core.climate.ClimateStateHelper;
+import dragonshoard.forestry.core.render.ParticleRender;
 
 @OnlyIn(Dist.CLIENT)
 public class ClimateHandlerClient {

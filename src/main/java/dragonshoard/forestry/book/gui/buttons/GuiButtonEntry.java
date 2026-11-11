@@ -1,4 +1,4 @@
-package forestry.book.gui.buttons;
+package dragonshoard.forestry.book.gui.buttons;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -8,8 +8,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.book.IBookEntry;
-import forestry.core.gui.GuiUtil;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.core.gui.GuiUtil;
 
 public class GuiButtonEntry extends AbstractWidget {
     public final IBookEntry entry;

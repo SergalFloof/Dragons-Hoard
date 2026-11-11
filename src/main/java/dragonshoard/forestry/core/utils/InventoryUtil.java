@@ -1,5 +1,5 @@
 
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import javax.annotation.Nullable;
 
@@ -16,9 +16,9 @@ import net.minecraft.core.BlockPos;
 
 import net.minecraftforge.items.IItemHandler;
 
-import forestry.core.circuits.ISocketable;
-import forestry.core.inventory.ItemHandlerInventoryManipulator;
-import forestry.core.inventory.StandardStackFilters;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.inventory.ItemHandlerInventoryManipulator;
+import dragonshoard.forestry.core.inventory.StandardStackFilters;
 
 public abstract class InventoryUtil {
 

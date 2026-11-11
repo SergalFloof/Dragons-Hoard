@@ -1,13 +1,13 @@
-package forestry.worktable.blocks;
+package dragonshoard.forestry.worktable.blocks;
 
 import net.minecraft.util.StringRepresentable;
 
-import forestry.core.blocks.IBlockType;
-import forestry.core.blocks.IMachineProperties;
-import forestry.core.blocks.MachineProperties;
-import forestry.core.tiles.TileForestry;
-import forestry.worktable.tiles.TileWorktable;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.core.blocks.IBlockType;
+import dragonshoard.forestry.core.blocks.IMachineProperties;
+import dragonshoard.forestry.core.blocks.MachineProperties;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.worktable.tiles.TileWorktable;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeWorktable implements IBlockType {
 

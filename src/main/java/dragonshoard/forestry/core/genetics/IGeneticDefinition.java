@@ -1,8 +1,8 @@
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public interface IGeneticDefinition {
 

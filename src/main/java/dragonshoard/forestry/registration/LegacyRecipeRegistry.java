@@ -1,5 +1,5 @@
 
-package forestry.registration;
+package dragonshoard.forestry.registration;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -32,9 +32,9 @@ import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.core.config.Constants;
-import forestry.core.recipes.ShapedRecipeCustom;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.recipes.ShapedRecipeCustom;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

@@ -1,5 +1,5 @@
 
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -9,8 +9,8 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.factory.tiles.TileRaintank;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.factory.tiles.TileRaintank;
 
 public class InventoryRaintank extends InventoryAdapterTile<TileRaintank> {
 

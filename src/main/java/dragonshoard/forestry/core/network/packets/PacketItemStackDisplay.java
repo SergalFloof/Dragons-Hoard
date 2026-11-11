@@ -1,5 +1,5 @@
 
-package forestry.core.network.packets;
+package dragonshoard.forestry.core.network.packets;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -8,14 +8,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.network.ForestryPacket;
-import forestry.core.network.IForestryPacketClient;
-import forestry.core.network.IForestryPacketHandlerClient;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.network.PacketIdClient;
-import forestry.core.tiles.IItemStackDisplay;
-import forestry.core.tiles.TileForestry;
-import forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.network.ForestryPacket;
+import dragonshoard.forestry.core.network.IForestryPacketClient;
+import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.PacketIdClient;
+import dragonshoard.forestry.core.tiles.IItemStackDisplay;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketItemStackDisplay extends ForestryPacket
         implements IForestryPacketClient {

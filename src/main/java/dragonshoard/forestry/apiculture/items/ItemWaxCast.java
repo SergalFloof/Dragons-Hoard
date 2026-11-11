@@ -1,10 +1,10 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.items.ICraftingPlan;
-import forestry.core.items.ItemForestry;
+import dragonshoard.forestry.core.items.ICraftingPlan;
+import dragonshoard.forestry.core.items.ItemForestry;
 
 public class ItemWaxCast extends ItemForestry implements ICraftingPlan {
 

@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.Locale;
 
@@ -8,10 +8,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.chat.Component;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.core.utils.OreDictUtil;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemFruit extends ItemForestry implements IItemModelRegister {
 

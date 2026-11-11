@@ -1,5 +1,5 @@
 
-package forestry.core.network.packets;
+package dragonshoard.forestry.core.network.packets;
 
 import java.io.IOException;
 
@@ -8,8 +8,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.network.IForestryPacketHandlerClient;
-import forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
 
 @SideOnly(Side.CLIENT)
 public class PacketHandlerDummyClient extends PacketHandlerDummy implements IForestryPacketHandlerClient {

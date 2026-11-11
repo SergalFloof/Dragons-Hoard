@@ -1,5 +1,5 @@
 
-package forestry.storage.models;
+package dragonshoard.forestry.storage.models;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,8 +26,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.models.BlankModel;
-import forestry.core.models.TRSRBakedModel;
+import dragonshoard.forestry.core.models.BlankModel;
+import dragonshoard.forestry.core.models.TRSRBakedModel;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelCrateBaked extends BlankModel {

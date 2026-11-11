@@ -1,10 +1,10 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IMutation;
 import net.minecraft.world.level.Level;
 
 public interface IButterflyMutation extends IMutation {

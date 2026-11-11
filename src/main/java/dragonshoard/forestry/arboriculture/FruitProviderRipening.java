@@ -1,5 +1,5 @@
 
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import java.awt.Color;
 import java.util.Collections;
@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-import forestry.api.arboriculture.ITreeGenome;
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 public class FruitProviderRipening extends FruitProviderNone {
 

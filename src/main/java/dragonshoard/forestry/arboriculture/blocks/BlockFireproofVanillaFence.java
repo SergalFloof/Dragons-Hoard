@@ -1,10 +1,10 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 
 public abstract class BlockFireproofVanillaFence extends BlockForestryFence<EnumVanillaWoodType> {
 

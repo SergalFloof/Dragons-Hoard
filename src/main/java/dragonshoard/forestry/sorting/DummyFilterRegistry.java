@@ -1,13 +1,13 @@
-package forestry.sorting;
+package dragonshoard.forestry.sorting;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
 
-import forestry.api.core.ILocatable;
-import forestry.api.genetics.IFilterLogic;
-import forestry.api.genetics.IFilterRegistry;
-import forestry.api.genetics.IFilterRuleType;
+import dragonshoard.forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.genetics.IFilterLogic;
+import dragonshoard.forestry.api.genetics.IFilterRegistry;
+import dragonshoard.forestry.api.genetics.IFilterRuleType;
 
 public class DummyFilterRegistry implements IFilterRegistry {
 	@Override

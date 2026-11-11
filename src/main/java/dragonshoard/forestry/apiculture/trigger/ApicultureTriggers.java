@@ -1,6 +1,6 @@
-package forestry.apiculture.trigger;
+package dragonshoard.forestry.apiculture.trigger;
 
-import forestry.core.triggers.Trigger;
+import dragonshoard.forestry.core.triggers.Trigger;
 
 public class ApicultureTriggers {
 	public static Trigger noFrames;

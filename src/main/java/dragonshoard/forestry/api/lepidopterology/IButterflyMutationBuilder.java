@@ -1,6 +1,6 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.IMutationBuilder;
+import dragonshoard.forestry.api.genetics.IMutationBuilder;
 
 public interface IButterflyMutationBuilder extends IMutationBuilder {
 	@Override

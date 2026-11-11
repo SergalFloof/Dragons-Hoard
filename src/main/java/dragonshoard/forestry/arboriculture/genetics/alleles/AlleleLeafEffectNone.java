@@ -1,4 +1,4 @@
-package forestry.arboriculture.genetics.alleles;
+package dragonshoard.forestry.arboriculture.genetics.alleles;
 
 public class AlleleLeafEffectNone extends AlleleLeafEffect {
 	public AlleleLeafEffectNone() {

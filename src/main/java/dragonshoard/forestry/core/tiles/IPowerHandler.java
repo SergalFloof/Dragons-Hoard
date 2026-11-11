@@ -1,6 +1,6 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
-import forestry.energy.EnergyManager;
+import dragonshoard.forestry.energy.EnergyManager;
 
 public interface IPowerHandler {
 	EnergyManager getEnergyManager();

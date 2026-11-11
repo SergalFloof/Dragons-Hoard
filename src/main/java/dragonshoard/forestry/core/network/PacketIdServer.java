@@ -1,7 +1,7 @@
-package forestry.core.network;
+package dragonshoard.forestry.core.network;
 
 
-import forestry.core.network.packets.PacketHandlerDummyServer;
+import dragonshoard.forestry.core.network.packets.PacketHandlerDummyServer;
 
 /**
  * Packets sent to the server from the client

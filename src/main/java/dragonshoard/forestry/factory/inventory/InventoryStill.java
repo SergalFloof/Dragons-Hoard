@@ -1,14 +1,14 @@
 
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
-import forestry.core.fluids.FluidHelper;
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.factory.tiles.TileStill;
+import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.factory.tiles.TileStill;
 
 public class InventoryStill extends InventoryAdapterTile<TileStill> {
 

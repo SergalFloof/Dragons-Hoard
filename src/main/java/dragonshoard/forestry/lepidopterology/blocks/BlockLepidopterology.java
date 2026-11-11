@@ -1,10 +1,10 @@
 
-package forestry.lepidopterology.blocks;
+package dragonshoard.forestry.lepidopterology.blocks;
 
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
-import forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.BlockBase;
 
 public class BlockLepidopterology extends BlockBase<BlockTypeLepidopterologyTesr> {
 

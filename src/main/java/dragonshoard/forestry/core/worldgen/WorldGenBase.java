@@ -1,5 +1,5 @@
 
-package forestry.core.worldgen;
+package dragonshoard.forestry.core.worldgen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;

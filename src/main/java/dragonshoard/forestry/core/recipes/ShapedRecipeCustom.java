@@ -1,5 +1,5 @@
 
-package forestry.core.recipes;
+package dragonshoard.forestry.core.recipes;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -11,9 +11,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
-import forestry.api.recipes.IDescriptiveRecipe;
-import forestry.core.utils.ItemStackUtil;
-import forestry.worktable.inventory.InventoryCraftingForestry;
+import dragonshoard.forestry.api.recipes.IDescriptiveRecipe;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 
 public class ShapedRecipeCustom implements IDescriptiveRecipe {
 

@@ -1,4 +1,4 @@
-package forestry.core.errors;
+package dragonshoard.forestry.core.errors;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
@@ -6,10 +6,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.IErrorState;
-import forestry.core.config.Constants;
-import forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
 
 public enum EnumErrorCode implements IErrorState {
 

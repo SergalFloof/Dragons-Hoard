@@ -1,6 +1,6 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
 
 public interface ILepidopteristTracker extends IBreedingTracker {
 

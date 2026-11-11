@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.Collection;
 
@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
 
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.WoodBlockKind;
-import forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
 
 public abstract class BlockForestryFence<T extends Enum<T> & IWoodType>
         extends FenceBlock implements IWoodTyped {

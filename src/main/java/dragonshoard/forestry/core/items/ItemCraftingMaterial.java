@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.Locale;
 
@@ -7,8 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 
 public class ItemCraftingMaterial extends ItemForestry implements IItemModelRegister {
 

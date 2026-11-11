@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;

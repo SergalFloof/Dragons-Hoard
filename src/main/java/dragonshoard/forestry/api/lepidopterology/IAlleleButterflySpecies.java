@@ -1,4 +1,4 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import java.util.Map;
 import java.util.Set;
@@ -7,7 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 
-import forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 
 public interface IAlleleButterflySpecies extends IAlleleSpecies {
 

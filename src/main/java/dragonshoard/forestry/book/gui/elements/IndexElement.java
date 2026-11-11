@@ -1,4 +1,4 @@
-package forestry.book.gui.elements;
+package dragonshoard.forestry.book.gui.elements;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -6,15 +6,15 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.gui.GuiElementAlignment;
-import forestry.api.gui.events.GuiEvent;
-import forestry.api.gui.style.ITextStyle;
-import forestry.api.gui.style.TextStyleBuilder;
-import forestry.book.data.IndexEntry;
-import forestry.book.gui.GuiForesterBook;
-import forestry.book.gui.GuiForestryBookPages;
-import forestry.core.gui.elements.LabelElement;
-import forestry.core.gui.elements.layouts.VerticalLayout;
+import dragonshoard.forestry.api.gui.GuiElementAlignment;
+import dragonshoard.forestry.api.gui.events.GuiEvent;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.api.gui.style.TextStyleBuilder;
+import dragonshoard.forestry.book.data.IndexEntry;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.book.gui.GuiForestryBookPages;
+import dragonshoard.forestry.core.gui.elements.LabelElement;
+import dragonshoard.forestry.core.gui.elements.layouts.VerticalLayout;
 
 @OnlyIn(Dist.CLIENT)
 public class IndexElement extends VerticalLayout {

@@ -1,4 +1,4 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ListMultimap;
@@ -8,7 +8,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Random;
 
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class EscritoireTextSource {
 

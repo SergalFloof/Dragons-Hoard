@@ -1,4 +1,4 @@
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 

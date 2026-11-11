@@ -1,4 +1,4 @@
-package forestry.book;
+package dragonshoard.forestry.book;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -6,18 +6,18 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.DistExecutor;
 
-import forestry.api.modules.ForestryModule;
-import forestry.book.proxy.ProxyBook;
-import forestry.book.proxy.ProxyBookClient;
-import forestry.core.config.Constants;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.utils.OreDictUtil;
-import forestry.lepidopterology.ModuleLepidopterology;
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.modules.ModuleManager;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.book.proxy.ProxyBook;
+import dragonshoard.forestry.book.proxy.ProxyBookClient;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.modules.ModuleManager;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

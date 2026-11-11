@@ -1,5 +1,5 @@
 
-package forestry.energy;
+package dragonshoard.forestry.energy;
 
 import javax.annotation.Nullable;
 
@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.IEnergyStorage;
 
-import forestry.api.core.ForestryAPI;
-import forestry.core.tiles.TileEngine;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.core.tiles.TileEngine;
 
 public class EnergyHelper {
 

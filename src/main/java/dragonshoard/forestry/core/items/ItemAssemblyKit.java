@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;

@@ -1,5 +1,5 @@
 
-package forestry.storage.models;
+package dragonshoard.forestry.storage.models;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;

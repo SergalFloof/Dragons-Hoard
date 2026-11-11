@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.awt.Color;
 import java.util.Locale;

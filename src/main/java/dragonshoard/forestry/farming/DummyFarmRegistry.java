@@ -1,4 +1,4 @@
-package forestry.farming;
+package dragonshoard.forestry.farming;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -7,14 +7,14 @@ import java.util.function.BiFunction;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.farming.IFarmLogic;
-import forestry.api.farming.IFarmProperties;
-import forestry.api.farming.IFarmRegistry;
-import forestry.api.farming.IFarmable;
-import forestry.api.farming.IFarmableInfo;
-import forestry.api.farming.ISimpleFarmLogic;
-import forestry.farming.logic.FakeFarmProperties;
-import forestry.farming.logic.farmables.FarmableInfo;
+import dragonshoard.forestry.api.farming.IFarmLogic;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.IFarmRegistry;
+import dragonshoard.forestry.api.farming.IFarmable;
+import dragonshoard.forestry.api.farming.IFarmableInfo;
+import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
+import dragonshoard.forestry.farming.logic.FakeFarmProperties;
+import dragonshoard.forestry.farming.logic.farmables.FarmableInfo;
 
 public class DummyFarmRegistry implements IFarmRegistry {
 

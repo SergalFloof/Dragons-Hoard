@@ -1,5 +1,5 @@
 
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -1,4 +1,4 @@
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import com.google.common.base.Preconditions;
 
@@ -16,11 +16,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IWoodAccess;
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.WoodBlockKind;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodAccess;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraftforge.registries.RegistryObject;
 
 public class WoodAccess implements IWoodAccess {

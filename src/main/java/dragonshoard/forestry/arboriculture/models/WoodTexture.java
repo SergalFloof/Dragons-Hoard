@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.models;
+package dragonshoard.forestry.arboriculture.models;
 
 import com.google.common.collect.ImmutableMap;
 

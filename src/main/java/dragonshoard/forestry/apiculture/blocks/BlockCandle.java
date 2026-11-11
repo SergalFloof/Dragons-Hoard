@@ -1,5 +1,5 @@
 
-package forestry.apiculture.blocks;
+package dragonshoard.forestry.apiculture.blocks;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -45,10 +45,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.apiculture.tiles.TileCandle;
-import forestry.core.tiles.TileUtil;
-import forestry.registration.BlockEntityRegistration;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.apiculture.tiles.TileCandle;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public class BlockCandle extends BaseEntityBlock {
 

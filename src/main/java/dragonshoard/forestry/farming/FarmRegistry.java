@@ -1,6 +1,6 @@
 
 
-package forestry.farming;
+package dragonshoard.forestry.farming;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.ImmutableMap;
@@ -24,19 +24,19 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-import forestry.api.farming.IFarmLogic;
-import forestry.api.farming.IFarmProperties;
-import forestry.api.farming.IFarmRegistry;
-import forestry.api.farming.IFarmable;
-import forestry.api.farming.IFarmableInfo;
-import forestry.api.farming.ISimpleFarmLogic;
-import forestry.core.utils.ItemStackUtil;
-import forestry.core.utils.Log;
-import forestry.core.utils.Translator;
-import forestry.farming.logic.FakeFarmProperties;
-import forestry.farming.logic.FarmLogicSimple;
-import forestry.farming.logic.FarmProperties;
-import forestry.farming.logic.farmables.FarmableInfo;
+import dragonshoard.forestry.api.farming.IFarmLogic;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.IFarmRegistry;
+import dragonshoard.forestry.api.farming.IFarmable;
+import dragonshoard.forestry.api.farming.IFarmableInfo;
+import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.farming.logic.FakeFarmProperties;
+import dragonshoard.forestry.farming.logic.FarmLogicSimple;
+import dragonshoard.forestry.farming.logic.FarmProperties;
+import dragonshoard.forestry.farming.logic.farmables.FarmableInfo;
 
 public final class FarmRegistry implements IFarmRegistry {
 

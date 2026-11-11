@@ -1,4 +1,4 @@
-package forestry.factory;
+package dragonshoard.forestry.factory;
 
 import com.google.common.collect.Sets;
 

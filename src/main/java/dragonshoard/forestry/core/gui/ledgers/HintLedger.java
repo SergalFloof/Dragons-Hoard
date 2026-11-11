@@ -1,5 +1,5 @@
 
-package forestry.core.gui.ledgers;
+package dragonshoard.forestry.core.gui.ledgers;
 
 import java.util.List;
 import java.util.Random;
@@ -12,8 +12,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.render.TextureManagerForestry;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class HintLedger extends Ledger {

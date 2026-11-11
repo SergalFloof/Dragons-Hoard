@@ -1,4 +1,4 @@
-package forestry.core.fluids;
+package dragonshoard.forestry.core.fluids;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -16,8 +16,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class FilteredTank extends StandardTank {
 

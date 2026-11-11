@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import java.util.function.Function;
 
@@ -8,22 +8,22 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.DatabaseMode;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IDatabaseTab;
-import forestry.api.gui.GuiElementAlignment;
-import forestry.api.gui.IDatabaseElement;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.core.genetics.GenericRatings;
-import forestry.core.genetics.alleles.AlleleBoolean;
-import forestry.core.gui.elements.GuiElementFactory;
-import forestry.core.utils.StringUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.DatabaseMode;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IDatabaseTab;
+import dragonshoard.forestry.api.gui.GuiElementAlignment;
+import dragonshoard.forestry.api.gui.IDatabaseElement;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.core.genetics.GenericRatings;
+import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
+import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
+import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class ButterflyDatabaseTab implements IDatabaseTab<IButterfly> {

@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.items;
+package dragonshoard.forestry.arboriculture.items;
 
 import java.util.List;
 
@@ -14,8 +14,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.arboriculture.IToolGrafter;
-import forestry.core.items.ItemForestryTool;
+import dragonshoard.forestry.api.arboriculture.IToolGrafter;
+import dragonshoard.forestry.core.items.ItemForestryTool;
 
 public class ItemGrafter extends ItemForestryTool implements IToolGrafter {
 

@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.base.Preconditions;
 
@@ -7,7 +7,7 @@ import net.minecraft.core.NonNullList;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.ISqueezerRecipe;
+import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 
 public class SqueezerRecipe implements ISqueezerRecipe {
 

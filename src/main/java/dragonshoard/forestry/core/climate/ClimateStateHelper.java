@@ -1,12 +1,12 @@
 
-package forestry.core.climate;
+package dragonshoard.forestry.core.climate;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 
-import forestry.api.climate.ClimateType;
-import forestry.api.climate.IClimateState;
-import forestry.api.climate.IClimateStateHelper;
+import dragonshoard.forestry.api.climate.ClimateType;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.IClimateStateHelper;
 
 public final class ClimateStateHelper implements IClimateStateHelper {
 

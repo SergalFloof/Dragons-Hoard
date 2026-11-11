@@ -1,5 +1,5 @@
 
-package forestry.apiculture.genetics.alleles;
+package dragonshoard.forestry.apiculture.genetics.alleles;
 
 import java.util.List;
 
@@ -9,10 +9,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.monster.Monster;
 
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.genetics.IEffectData;
-import forestry.core.utils.DamageSourceForestry;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.utils.DamageSourceForestry;
 
 public class AlleleEffectHeroic extends AlleleEffectThrottled {
 

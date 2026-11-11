@@ -1,9 +1,9 @@
-package forestry.storage.gui;
+package dragonshoard.forestry.storage.gui;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 public class GuiBackpackT2 extends GuiBackpack {
 

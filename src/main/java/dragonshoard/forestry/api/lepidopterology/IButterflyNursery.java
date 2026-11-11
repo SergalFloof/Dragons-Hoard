@@ -1,12 +1,12 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.world.level.Level;
 
-import forestry.api.climate.IClimateProvider;
-import forestry.api.genetics.IHousing;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.climate.IClimateProvider;
+import dragonshoard.forestry.api.genetics.IHousing;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public interface IButterflyNursery extends IHousing, IClimateProvider {
 	@Nullable

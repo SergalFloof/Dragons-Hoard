@@ -1,5 +1,5 @@
 
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -10,13 +10,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.DefaultBeeModifier;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.apiculture.IBeekeepingMode;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeekeepingMode;
 
 public class BeekeepingMode implements IBeekeepingMode {
 

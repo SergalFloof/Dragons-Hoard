@@ -1,9 +1,9 @@
 
-package forestry.core.triggers;
+package dragonshoard.forestry.core.triggers;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class Trigger {
 

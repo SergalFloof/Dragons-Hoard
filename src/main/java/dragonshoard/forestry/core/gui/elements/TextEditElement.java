@@ -1,5 +1,5 @@
 
-package forestry.core.gui.elements;
+package dragonshoard.forestry.core.gui.elements;
 
 import java.util.function.Predicate;
 
@@ -11,12 +11,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.gui.IValueElement;
-import forestry.api.gui.IWindowElement;
-import forestry.api.gui.events.ElementEvent;
-import forestry.api.gui.events.GuiEvent;
-import forestry.api.gui.events.GuiEventDestination;
-import forestry.api.gui.events.TextEditEvent;
+import dragonshoard.forestry.api.gui.IValueElement;
+import dragonshoard.forestry.api.gui.IWindowElement;
+import dragonshoard.forestry.api.gui.events.ElementEvent;
+import dragonshoard.forestry.api.gui.events.GuiEvent;
+import dragonshoard.forestry.api.gui.events.GuiEventDestination;
+import dragonshoard.forestry.api.gui.events.TextEditEvent;
 
 @OnlyIn(Dist.CLIENT)
 public class TextEditElement extends GuiElement implements IValueElement<String> {

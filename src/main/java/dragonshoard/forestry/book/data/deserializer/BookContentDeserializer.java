@@ -1,4 +1,4 @@
-package forestry.book.data.deserializer;
+package dragonshoard.forestry.book.data.deserializer;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -10,9 +10,9 @@ import java.lang.reflect.Type;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.BookContent;
-import forestry.book.BookLoader;
-import forestry.book.data.content.TextContent;
+import dragonshoard.forestry.api.book.BookContent;
+import dragonshoard.forestry.book.BookLoader;
+import dragonshoard.forestry.book.data.content.TextContent;
 
 @OnlyIn(Dist.CLIENT)
 public class BookContentDeserializer implements JsonDeserializer<BookContent> {

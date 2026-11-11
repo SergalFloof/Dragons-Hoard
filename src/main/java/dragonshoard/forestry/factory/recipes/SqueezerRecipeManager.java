@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -10,11 +10,11 @@ import net.minecraft.core.NonNullList;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.ISqueezerManager;
-import forestry.api.recipes.ISqueezerRecipe;
-import forestry.core.fluids.FluidHelper;
-import forestry.core.utils.ItemStackUtil;
-import forestry.core.utils.datastructures.ItemStackMap;
+import dragonshoard.forestry.api.recipes.ISqueezerManager;
+import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
+import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.datastructures.ItemStackMap;
 
 public class SqueezerRecipeManager implements ISqueezerManager {
 

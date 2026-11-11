@@ -1,9 +1,9 @@
 
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public class BlockRegistryCore {
 

@@ -1,11 +1,11 @@
-package forestry.climatology.network;
+package dragonshoard.forestry.climatology.network;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.climatology.network.packets.PacketSelectClimateTargeted;
-import forestry.core.network.IPacketRegistry;
-import forestry.core.network.PacketIdServer;
+import dragonshoard.forestry.climatology.network.packets.PacketSelectClimateTargeted;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.network.PacketIdServer;
 
 public class PacketRegistryClimatology implements IPacketRegistry {
 	@Override

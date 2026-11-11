@@ -1,6 +1,6 @@
-package forestry.apiculture.gui;
+package dragonshoard.forestry.apiculture.gui;
 
-import forestry.core.gui.IContainerAnalyzerProvider;
+import dragonshoard.forestry.core.gui.IContainerAnalyzerProvider;
 
 public interface IContainerBeeHousing extends IContainerAnalyzerProvider {
 }

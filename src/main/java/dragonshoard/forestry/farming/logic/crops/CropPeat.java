@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.crops;
+package dragonshoard.forestry.farming.logic.crops;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -8,11 +8,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.ModuleCore;
-import forestry.core.blocks.BlockBogEarth;
-import forestry.core.config.Constants;
-import forestry.core.network.packets.PacketFXSignal;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.blocks.BlockBogEarth;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.network.packets.PacketFXSignal;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class CropPeat extends Crop {
 

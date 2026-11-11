@@ -1,10 +1,10 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import forestry.core.tiles.ITitled;
+import dragonshoard.forestry.core.tiles.ITitled;
 
 public abstract class GuiForestryTitled<C extends AbstractContainerMenu> extends GuiForestry<C> {
     private final String unlocalizedTitle;

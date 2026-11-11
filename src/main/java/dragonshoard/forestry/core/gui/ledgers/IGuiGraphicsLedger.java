@@ -1,5 +1,5 @@
 
-package forestry.core.gui.ledgers;
+package dragonshoard.forestry.core.gui.ledgers;
 
 import net.minecraft.client.gui.GuiGraphics;
 

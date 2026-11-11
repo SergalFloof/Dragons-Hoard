@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.genetics.alleles;
+package dragonshoard.forestry.arboriculture.genetics.alleles;
 
 import javax.annotation.Nullable;
 import java.awt.Color;
@@ -10,15 +10,15 @@ import java.util.List;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.arboriculture.IAlleleFruit;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.arboriculture.FruitProviderNone;
-import forestry.arboriculture.FruitProviderPod;
-import forestry.arboriculture.FruitProviderPod.EnumPodType;
-import forestry.arboriculture.FruitProviderRipening;
-import forestry.core.items.ItemFruit.EnumFruit;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.arboriculture.FruitProviderNone;
+import dragonshoard.forestry.arboriculture.FruitProviderPod;
+import dragonshoard.forestry.arboriculture.FruitProviderPod.EnumPodType;
+import dragonshoard.forestry.arboriculture.FruitProviderRipening;
+import dragonshoard.forestry.core.items.ItemFruit.EnumFruit;
 
 import static forestry.api.arboriculture.EnumFruitFamily.JUNGLE;
 import static forestry.api.arboriculture.EnumFruitFamily.NONE;

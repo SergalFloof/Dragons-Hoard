@@ -1,4 +1,4 @@
-package forestry.apiculture.flowers;
+package dragonshoard.forestry.apiculture.flowers;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;

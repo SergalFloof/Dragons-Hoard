@@ -1,5 +1,5 @@
 
-package forestry.apiculture.inventory;
+package dragonshoard.forestry.apiculture.inventory;
 
 import javax.annotation.Nullable;
 
@@ -8,8 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.apiculture.multiblock.TileAlvearyHygroregulator;
-import forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHygroregulator;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
 
 public class InventoryHygroregulator
         extends InventoryAdapterTile<TileAlvearyHygroregulator> {

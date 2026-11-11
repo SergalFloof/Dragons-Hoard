@@ -1,7 +1,7 @@
 
-package forestry.cultivation.tiles;
+package dragonshoard.forestry.cultivation.tiles;
 
-import forestry.farming.logic.ForestryFarmIdentifier;
+import dragonshoard.forestry.farming.logic.ForestryFarmIdentifier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;

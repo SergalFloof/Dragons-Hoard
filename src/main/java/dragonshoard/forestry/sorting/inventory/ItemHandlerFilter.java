@@ -1,5 +1,5 @@
 
-package forestry.sorting.inventory;
+package dragonshoard.forestry.sorting.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 
-import forestry.sorting.tiles.TileGeneticFilter;
+import dragonshoard.forestry.sorting.tiles.TileGeneticFilter;
 
 public class ItemHandlerFilter implements IItemHandler {
 

@@ -1,11 +1,11 @@
-package forestry.storage.inventory;
+package dragonshoard.forestry.storage.inventory;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.gui.GuiHandler;
-import forestry.core.gui.IPagedInventory;
-import forestry.storage.items.ItemBackpackNaturalist;
+import dragonshoard.forestry.core.gui.GuiHandler;
+import dragonshoard.forestry.core.gui.IPagedInventory;
+import dragonshoard.forestry.storage.items.ItemBackpackNaturalist;
 
 public class ItemInventoryBackpackPaged
         extends ItemInventoryBackpack

@@ -1,5 +1,5 @@
 
-package forestry.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import net.minecraftforge.fml.DistExecutor;
 

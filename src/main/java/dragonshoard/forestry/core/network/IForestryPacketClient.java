@@ -1,4 +1,4 @@
-package forestry.core.network;
+package dragonshoard.forestry.core.network;
 
 /**
  * A packet sent from the server to the client

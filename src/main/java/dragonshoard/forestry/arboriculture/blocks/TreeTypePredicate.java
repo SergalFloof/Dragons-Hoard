@@ -1,10 +1,10 @@
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import com.google.common.base.Predicate;
 
 import javax.annotation.Nullable;
 
-import forestry.arboriculture.genetics.TreeDefinition;
+import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 
 public class TreeTypePredicate implements Predicate<TreeDefinition> {
 	private final int minMeta;

@@ -1,4 +1,4 @@
-package forestry.sorting.gui;
+package dragonshoard.forestry.sorting.gui;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;

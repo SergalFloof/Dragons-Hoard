@@ -1,5 +1,5 @@
 
-package forestry.core.gui.elements;
+package dragonshoard.forestry.core.gui.elements;
 
 import com.google.common.base.MoreObjects;
 
@@ -17,13 +17,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.gui.GuiElementAlignment;
-import forestry.api.gui.IGuiElement;
-import forestry.api.gui.ITooltipSupplier;
-import forestry.api.gui.IWindowElement;
-import forestry.api.gui.events.ElementEvent;
-import forestry.api.gui.events.GuiElementEvent;
-import forestry.api.gui.events.GuiEventDestination;
+import dragonshoard.forestry.api.gui.GuiElementAlignment;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.ITooltipSupplier;
+import dragonshoard.forestry.api.gui.IWindowElement;
+import dragonshoard.forestry.api.gui.events.ElementEvent;
+import dragonshoard.forestry.api.gui.events.GuiElementEvent;
+import dragonshoard.forestry.api.gui.events.GuiEventDestination;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiElement implements IGuiElement {

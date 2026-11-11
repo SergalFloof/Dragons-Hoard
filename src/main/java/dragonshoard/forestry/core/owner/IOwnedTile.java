@@ -1,4 +1,4 @@
-package forestry.core.owner;
+package dragonshoard.forestry.core.owner;
 
 public interface IOwnedTile {
 	IOwnerHandler getOwnerHandler();

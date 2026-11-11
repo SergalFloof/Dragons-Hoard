@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.recipes;
+package dragonshoard.forestry.lepidopterology.recipes;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -10,11 +10,11 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.core.config.Constants;
-import forestry.registration.RecipeRegistration;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.registration.RecipeRegistration;
 
 public class MatingRecipe extends CustomRecipe {
 

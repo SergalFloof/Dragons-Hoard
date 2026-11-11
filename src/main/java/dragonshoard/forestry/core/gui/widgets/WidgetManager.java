@@ -1,5 +1,5 @@
 
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.GuiForestry;
+import dragonshoard.forestry.core.gui.GuiForestry;
 
 @OnlyIn(Dist.CLIENT)
 public class WidgetManager {

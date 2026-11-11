@@ -1,5 +1,5 @@
 
-package forestry.core.climate;
+package dragonshoard.forestry.core.climate;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -17,12 +17,12 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import forestry.api.climate.IClimateState;
-import forestry.api.climate.IClimateTransformer;
-import forestry.api.climate.IWorldClimateHolder;
-import forestry.api.climate.Position2D;
-import forestry.api.core.INbtWritable;
-import forestry.core.utils.NBTUtilForestry;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.IClimateTransformer;
+import dragonshoard.forestry.api.climate.IWorldClimateHolder;
+import dragonshoard.forestry.api.climate.Position2D;
+import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.core.utils.NBTUtilForestry;
 
 import it.unimi.dsi.fastutil.longs.Long2LongArrayMap;
 import it.unimi.dsi.fastutil.longs.Long2LongMap;

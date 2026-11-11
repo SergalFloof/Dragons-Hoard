@@ -1,23 +1,23 @@
 
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import forestry.api.arboriculture.ICharcoalManager;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.modules.ForestryModule;
-import forestry.arboriculture.charcoal.CharcoalManager;
-import forestry.core.ModuleCore;
-import forestry.core.config.Constants;
-import forestry.core.items.ItemRegistryCore;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.utils.OreDictUtil;
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.api.arboriculture.ICharcoalManager;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.arboriculture.charcoal.CharcoalManager;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

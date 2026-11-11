@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.List;
 
@@ -13,11 +13,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import forestry.core.inventory.ItemInventoryAlyzer;
-import forestry.core.utils.Translator;
-import forestry.core.gui.ContainerAlyzer;
-import forestry.core.gui.GuiAlyzer;
-import forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.ContainerAlyzer;
+import dragonshoard.forestry.core.gui.GuiAlyzer;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ItemAlyzer extends ItemWithGui {
 

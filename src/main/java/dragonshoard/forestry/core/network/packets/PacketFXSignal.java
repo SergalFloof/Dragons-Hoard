@@ -1,5 +1,5 @@
 
-package forestry.core.network.packets;
+package dragonshoard.forestry.core.network.packets;
 
 import java.io.IOException;
 
@@ -15,11 +15,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.network.ForestryPacket;
-import forestry.core.network.IForestryPacketClient;
-import forestry.core.network.IForestryPacketHandlerClient;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.network.PacketIdClient;
+import dragonshoard.forestry.core.network.ForestryPacket;
+import dragonshoard.forestry.core.network.IForestryPacketClient;
+import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.PacketIdClient;
 
 public class PacketFXSignal extends ForestryPacket implements IForestryPacketClient {
 

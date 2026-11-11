@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.function.Consumer;
 
@@ -8,7 +8,7 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 
-import forestry.core.render.MachineItemRenderer;
+import dragonshoard.forestry.core.render.MachineItemRenderer;
 
 /**
  * Block item for machines whose inventory appearance is rendered by a

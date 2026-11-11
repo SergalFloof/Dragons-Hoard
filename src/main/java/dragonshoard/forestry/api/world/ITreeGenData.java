@@ -1,4 +1,4 @@
-package forestry.api.world;
+package dragonshoard.forestry.api.world;
 
 import javax.annotation.Nullable;
 
@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 
 public interface ITreeGenData {
 

@@ -1,11 +1,11 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.inventory.ItemInventoryAlyzer;
-import forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ContainerAlyzer extends ContainerItemInventory<ItemInventoryAlyzer> {
 

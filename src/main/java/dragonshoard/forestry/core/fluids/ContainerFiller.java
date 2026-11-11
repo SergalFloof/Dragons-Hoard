@@ -1,12 +1,12 @@
 
-package forestry.core.fluids;
+package dragonshoard.forestry.core.fluids;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 /**
  * Helper to slowly fill containers from a machine's internal tank.

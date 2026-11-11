@@ -1,4 +1,4 @@
-package forestry.api.recipes;
+package dragonshoard.forestry.api.recipes;
 
 import javax.annotation.Nullable;
 

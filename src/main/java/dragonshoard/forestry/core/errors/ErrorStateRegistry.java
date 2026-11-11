@@ -1,4 +1,4 @@
-package forestry.core.errors;
+package dragonshoard.forestry.core.errors;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
@@ -11,9 +11,9 @@ import java.util.Set;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.core.IErrorLogic;
-import forestry.api.core.IErrorState;
-import forestry.api.core.IErrorStateRegistry;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.core.IErrorStateRegistry;
 
 
 public class ErrorStateRegistry implements IErrorStateRegistry {

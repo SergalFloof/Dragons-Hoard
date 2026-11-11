@@ -1,15 +1,15 @@
 
-package forestry.food;
+package dragonshoard.forestry.food;
 
 import com.google.common.base.Preconditions;
 
 import javax.annotation.Nullable;
 
-import forestry.api.modules.ForestryModule;
-import forestry.core.config.Constants;
-import forestry.food.items.ItemRegistryFood;
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.food.items.ItemRegistryFood;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

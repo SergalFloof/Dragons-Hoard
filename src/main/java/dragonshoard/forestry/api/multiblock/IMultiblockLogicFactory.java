@@ -1,4 +1,4 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
 /**
  * Creates new instances of IMultiblockLogic.

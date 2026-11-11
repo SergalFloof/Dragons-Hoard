@@ -1,5 +1,5 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import java.util.Collections;
 import java.util.List;
@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 
-import forestry.api.apiculture.IBeekeepingLogic;
+import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
 
 public class FakeBeekeepingLogic implements IBeekeepingLogic {
 

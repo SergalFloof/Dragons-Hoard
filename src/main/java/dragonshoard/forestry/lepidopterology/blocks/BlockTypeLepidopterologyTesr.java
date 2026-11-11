@@ -1,16 +1,16 @@
 
-package forestry.lepidopterology.blocks;
+package dragonshoard.forestry.lepidopterology.blocks;
 
 import net.minecraft.world.phys.AABB;
 
-import forestry.core.blocks.IBlockTypeTesr;
-import forestry.core.blocks.IMachinePropertiesTesr;
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.config.Constants;
-import forestry.core.proxy.Proxies;
-import forestry.core.tiles.TileNaturalistChest;
-import forestry.lepidopterology.tiles.TileLepidopteristChest;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.core.blocks.IBlockTypeTesr;
+import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.lepidopterology.tiles.TileLepidopteristChest;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeLepidopterologyTesr implements IBlockTypeTesr {
 

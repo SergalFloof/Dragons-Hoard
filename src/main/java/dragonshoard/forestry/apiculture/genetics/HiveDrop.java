@@ -1,4 +1,4 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import java.util.Collections;
 
@@ -7,8 +7,8 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IHiveDrop;
 
 public class HiveDrop implements IHiveDrop {
 

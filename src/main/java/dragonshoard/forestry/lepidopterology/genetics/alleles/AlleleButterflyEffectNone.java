@@ -1,4 +1,4 @@
-package forestry.lepidopterology.genetics.alleles;
+package dragonshoard.forestry.lepidopterology.genetics.alleles;
 
 public class AlleleButterflyEffectNone extends AlleleButterflyEffect {
 	public AlleleButterflyEffectNone() {

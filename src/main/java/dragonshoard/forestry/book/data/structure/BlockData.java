@@ -1,4 +1,4 @@
-package forestry.book.data.structure;
+package dragonshoard.forestry.book.data.structure;
 
 import com.google.gson.JsonObject;
 

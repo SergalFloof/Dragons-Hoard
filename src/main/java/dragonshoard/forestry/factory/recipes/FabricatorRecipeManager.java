@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -8,17 +8,17 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import net.minecraft.world.item.ItemStack;
-import forestry.worktable.inventory.InventoryCraftingForestry;
+import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 import net.minecraft.core.NonNullList;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.IFabricatorManager;
-import forestry.api.recipes.IFabricatorRecipe;
-import forestry.core.recipes.RecipePair;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.recipes.ShapedRecipeCustom;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.api.recipes.IFabricatorManager;
+import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
+import dragonshoard.forestry.core.recipes.RecipePair;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.recipes.ShapedRecipeCustom;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class FabricatorRecipeManager implements IFabricatorManager {
 

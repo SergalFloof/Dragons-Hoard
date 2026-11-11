@@ -1,5 +1,5 @@
 
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -7,10 +7,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.SlotUtil;
-import forestry.factory.recipes.CarpenterRecipeManager;
-import forestry.factory.tiles.TileCarpenter;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.factory.recipes.CarpenterRecipeManager;
+import dragonshoard.forestry.factory.tiles.TileCarpenter;
 
 public class InventoryCarpenter extends InventoryAdapterTile<TileCarpenter> {
 

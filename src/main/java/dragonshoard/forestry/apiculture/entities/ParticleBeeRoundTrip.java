@@ -1,5 +1,5 @@
 
-package forestry.apiculture.entities;
+package dragonshoard.forestry.apiculture.entities;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;

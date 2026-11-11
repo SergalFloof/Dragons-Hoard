@@ -1,5 +1,5 @@
 
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
@@ -29,8 +29,8 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.core.config.Config;
-import forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.fluids.Fluids;
 
 public class ItemFluidContainerForestry extends ItemForestry {
 

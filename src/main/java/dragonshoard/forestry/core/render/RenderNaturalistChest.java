@@ -1,4 +1,4 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -19,8 +19,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.config.Constants;
-import forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 
 public class RenderNaturalistChest
         implements BlockEntityRenderer<TileNaturalistChest> {

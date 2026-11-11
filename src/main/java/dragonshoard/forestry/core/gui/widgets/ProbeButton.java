@@ -1,14 +1,14 @@
 
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import net.minecraft.client.gui.GuiGraphics;
 
-import forestry.core.gui.GuiEscritoire;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.network.packets.PacketGuiSelectRequest;
-import forestry.core.utils.NetworkUtil;
-import forestry.core.utils.SoundUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.GuiEscritoire;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.utils.SoundUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class ProbeButton extends Widget {
 

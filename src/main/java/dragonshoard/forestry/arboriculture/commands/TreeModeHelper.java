@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.commands;
+package dragonshoard.forestry.arboriculture.commands;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -7,8 +7,8 @@ import java.util.List;
 
 import net.minecraft.world.level.Level;
 
-import forestry.api.arboriculture.ITreekeepingMode;
-import forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.arboriculture.ITreekeepingMode;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
 
 public class TreeModeHelper {
 

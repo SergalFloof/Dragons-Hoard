@@ -1,4 +1,4 @@
-package forestry.farming.proxy;
+package dragonshoard.forestry.farming.proxy;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -12,11 +12,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-import forestry.core.config.Constants;
-import forestry.core.models.BlockModelEntry;
-import forestry.core.models.ModelManager;
-import forestry.farming.models.ModelFarmBlock;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.farming.models.ModelFarmBlock;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)

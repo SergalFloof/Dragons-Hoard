@@ -1,15 +1,15 @@
-package forestry.apiculture.compat;
+package dragonshoard.forestry.apiculture.compat;
 
 import com.google.common.base.Preconditions;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
 //import forestry.apiculture.items.ItemRegistryApiculture;
-import forestry.core.genetics.Genome;
+import dragonshoard.forestry.core.genetics.Genome;
 //import forestry.core.utils.JeiUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 /*
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;

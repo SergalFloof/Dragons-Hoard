@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -7,9 +7,9 @@ import java.util.Set;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.recipes.IMoistenerManager;
-import forestry.api.recipes.IMoistenerRecipe;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.api.recipes.IMoistenerManager;
+import dragonshoard.forestry.api.recipes.IMoistenerRecipe;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class MoistenerRecipeManager implements IMoistenerManager {
 

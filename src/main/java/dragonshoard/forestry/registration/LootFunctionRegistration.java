@@ -1,5 +1,5 @@
 
-package forestry.registration;
+package dragonshoard.forestry.registration;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
@@ -7,8 +7,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-import forestry.core.config.Constants;
-import forestry.core.loot.SetSpeciesNBT;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.loot.SetSpeciesNBT;
 
 public final class LootFunctionRegistration {
 

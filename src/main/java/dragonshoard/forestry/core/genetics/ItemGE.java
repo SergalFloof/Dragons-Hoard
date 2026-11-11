@@ -1,4 +1,4 @@
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import java.util.List;
 
@@ -12,10 +12,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.Level;
 
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IIndividual;
-import forestry.core.items.ItemForestry;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.items.ItemForestry;
+import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class ItemGE extends ItemForestry {
 

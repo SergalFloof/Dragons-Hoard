@@ -1,11 +1,11 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import java.util.Map;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IAlleleProperty;
+import dragonshoard.forestry.api.genetics.IAlleleProperty;
 
 public interface IAlleleButterflyCocoon extends IAlleleProperty<IAlleleButterflyCocoon> {
 

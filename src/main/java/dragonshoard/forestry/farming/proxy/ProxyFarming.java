@@ -1,4 +1,4 @@
-package forestry.farming.proxy;
+package dragonshoard.forestry.farming.proxy;
 
 public class ProxyFarming {
 

@@ -1,5 +1,5 @@
 
-package forestry.core.inventory.wrappers;
+package dragonshoard.forestry.core.inventory.wrappers;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.WorldlyContainer;

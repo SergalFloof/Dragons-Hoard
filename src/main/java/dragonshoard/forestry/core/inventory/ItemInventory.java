@@ -1,4 +1,4 @@
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import com.google.common.base.Preconditions;
 
@@ -21,7 +21,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 
-import forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
 
 public abstract class ItemInventory implements Container, IFilterSlotDelegate, ICapabilityProvider {
     private static final String KEY_SLOTS = "Slots";

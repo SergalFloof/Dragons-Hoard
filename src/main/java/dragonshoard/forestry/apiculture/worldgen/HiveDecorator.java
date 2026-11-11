@@ -1,5 +1,5 @@
 
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import java.util.Collections;
 import java.util.List;
@@ -10,12 +10,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.core.config.Config;
-import forestry.core.config.Constants;
-import forestry.core.utils.Log;
-import forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.worldgen.WorldGenerator;
 
 public abstract class HiveDecorator {
 

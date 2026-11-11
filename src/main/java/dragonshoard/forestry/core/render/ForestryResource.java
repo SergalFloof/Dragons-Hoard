@@ -1,8 +1,8 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import net.minecraft.resources.ResourceLocation;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 public class ForestryResource extends ResourceLocation {
 

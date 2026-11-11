@@ -1,4 +1,4 @@
-package forestry.lepidopterology.proxy;
+package dragonshoard.forestry.lepidopterology.proxy;
 
 public class ProxyLepidopterology {
 

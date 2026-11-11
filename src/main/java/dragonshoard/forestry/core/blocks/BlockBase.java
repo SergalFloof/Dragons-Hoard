@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,18 +26,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import forestry.api.core.ITextureManager;
-import forestry.api.core.ISpriteRegister;
+import dragonshoard.forestry.api.core.ITextureManager;
+import dragonshoard.forestry.api.core.ISpriteRegister;
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.api.core.IModelManager;
-import forestry.api.core.IStateMapperRegister;
-import forestry.core.circuits.ISocketable;
-import forestry.core.tiles.TileBase;
-import forestry.core.tiles.TileForestry;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.FactoryDiagnostics;
-import forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IStateMapperRegister;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.tiles.TileBase;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.FactoryDiagnostics;
+import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
         extends BlockForestry

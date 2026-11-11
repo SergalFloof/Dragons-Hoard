@@ -1,7 +1,7 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
-import forestry.api.core.ILocatable;
-import forestry.core.fluids.ITankManager;
+import dragonshoard.forestry.api.core.ILocatable;
+import dragonshoard.forestry.core.fluids.ITankManager;
 
 public interface ILiquidTankTile extends ILocatable {
 	ITankManager getTankManager();

@@ -1,4 +1,4 @@
-package forestry.factory.recipes.jei.fabricator;
+package dragonshoard.forestry.factory.recipes.jei.fabricator;
 /*
 import java.util.Map.Entry;
 
@@ -10,9 +10,9 @@ import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.utils.NetworkUtil;
-import forestry.factory.gui.ContainerFabricator;
-import forestry.factory.network.packets.PacketRecipeTransferRequest;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.factory.gui.ContainerFabricator;
+import dragonshoard.forestry.factory.network.packets.PacketRecipeTransferRequest;
 
 import mezz.jei.api.gui.IGuiIngredient;
 import mezz.jei.api.gui.IRecipeLayout;

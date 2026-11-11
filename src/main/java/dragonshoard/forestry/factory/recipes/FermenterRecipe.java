@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.base.Preconditions;
 
@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.IFermenterRecipe;
+import dragonshoard.forestry.api.recipes.IFermenterRecipe;
 
 public class FermenterRecipe implements IFermenterRecipe {
 

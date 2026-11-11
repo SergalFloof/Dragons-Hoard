@@ -1,8 +1,8 @@
-package forestry.farming.logic;
+package dragonshoard.forestry.farming.logic;
 
 
 
-import forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.IFarmProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 

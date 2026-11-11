@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.crops;
+package dragonshoard.forestry.farming.logic.crops;
 
 import java.util.Iterator;
 
@@ -13,10 +13,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.config.Constants;
-import forestry.core.network.packets.PacketFXSignal;
-import forestry.core.utils.ItemStackUtil;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.network.packets.PacketFXSignal;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class CropDestroy extends Crop {
 

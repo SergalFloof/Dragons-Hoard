@@ -1,12 +1,12 @@
-package forestry.arboriculture.charcoal.jei;
+package dragonshoard.forestry.arboriculture.charcoal.jei;
 
 import com.google.common.collect.ImmutableList;
 /*
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
-import forestry.api.arboriculture.ICharcoalPileWall;
-import forestry.core.ModuleCore;
+import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
+import dragonshoard.forestry.core.ModuleCore;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;

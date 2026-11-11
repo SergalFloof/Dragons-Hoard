@@ -1,12 +1,12 @@
-package forestry.apiculture.blocks;
+package dragonshoard.forestry.apiculture.blocks;
 
-import forestry.apiculture.tiles.TileApiary;
-import forestry.apiculture.tiles.TileBeeHouse;
-import forestry.core.blocks.IBlockType;
-import forestry.core.blocks.IMachineProperties;
-import forestry.core.blocks.MachineProperties;
-import forestry.core.tiles.TileForestry;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.apiculture.tiles.TileApiary;
+import dragonshoard.forestry.apiculture.tiles.TileBeeHouse;
+import dragonshoard.forestry.core.blocks.IBlockType;
+import dragonshoard.forestry.core.blocks.IMachineProperties;
+import dragonshoard.forestry.core.blocks.MachineProperties;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeApiculture implements IBlockType {
 

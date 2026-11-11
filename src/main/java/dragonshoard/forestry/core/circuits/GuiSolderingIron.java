@@ -1,5 +1,5 @@
 
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import java.util.Locale;
 
@@ -10,16 +10,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.circuits.CircuitSocketType;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.circuits.ICircuitSocketType;
-import forestry.api.farming.FarmDirection;
-import forestry.core.config.Constants;
-import forestry.core.gui.GuiForestry;
-import forestry.core.gui.GuiUtil;
-import forestry.core.inventory.ItemInventorySolderingIron;
-import forestry.core.render.ColourProperties;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.circuits.CircuitSocketType;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.circuits.ICircuitSocketType;
+import dragonshoard.forestry.api.farming.FarmDirection;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.GuiForestry;
+import dragonshoard.forestry.core.gui.GuiUtil;
+import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
+import dragonshoard.forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiSolderingIron extends GuiForestry<ContainerSolderingIron> {
 

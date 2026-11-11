@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.base.Preconditions;
 
@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.IFabricatorSmeltingRecipe;
+import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
 
 public class FabricatorSmeltingRecipe implements IFabricatorSmeltingRecipe {
 

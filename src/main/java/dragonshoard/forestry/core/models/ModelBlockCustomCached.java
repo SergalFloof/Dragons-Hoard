@@ -1,5 +1,5 @@
 
-package forestry.core.models;
+package dragonshoard.forestry.core.models;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;

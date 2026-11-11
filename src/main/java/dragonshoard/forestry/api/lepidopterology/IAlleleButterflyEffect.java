@@ -1,7 +1,7 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.IAlleleEffect;
-import forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.api.genetics.IAlleleEffect;
+import dragonshoard.forestry.api.genetics.IEffectData;
 
 public interface IAlleleButterflyEffect extends IAlleleEffect {
 

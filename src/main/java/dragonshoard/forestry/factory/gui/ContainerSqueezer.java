@@ -1,15 +1,15 @@
 
-package forestry.factory.gui;
+package dragonshoard.forestry.factory.gui;
 
 import net.minecraft.world.entity.player.Inventory;
 
-import forestry.registration.MenuRegistry;
-import forestry.core.gui.ContainerLiquidTanksSocketed;
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.gui.slots.SlotLiquidIn;
-import forestry.core.gui.slots.SlotOutput;
-import forestry.factory.inventory.InventorySqueezer;
-import forestry.factory.tiles.TileSqueezer;
+import dragonshoard.forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.gui.ContainerLiquidTanksSocketed;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.gui.slots.SlotLiquidIn;
+import dragonshoard.forestry.core.gui.slots.SlotOutput;
+import dragonshoard.forestry.factory.inventory.InventorySqueezer;
+import dragonshoard.forestry.factory.tiles.TileSqueezer;
 
 public class ContainerSqueezer extends ContainerLiquidTanksSocketed<TileSqueezer> {
 

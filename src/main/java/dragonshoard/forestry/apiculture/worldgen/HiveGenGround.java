@@ -1,5 +1,5 @@
 
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import java.util.HashSet;
 import java.util.Set;

@@ -1,4 +1,4 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,11 +7,11 @@ import java.util.Random;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.core.config.Config;
-import forestry.core.items.IColoredItem;
-import forestry.core.items.ItemForestry;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.ItemForestry;
 
 public class ItemHoneyComb extends ItemForestry
         implements IColoredItem, IItemModelRegister {

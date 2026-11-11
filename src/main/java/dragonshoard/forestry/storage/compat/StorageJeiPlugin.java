@@ -1,9 +1,9 @@
-package forestry.storage.compat;
+package dragonshoard.forestry.storage.compat;
 
 //import forestry.core.utils.JeiUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.storage.ModuleBackpacks;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.storage.ModuleBackpacks;
 /*
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;

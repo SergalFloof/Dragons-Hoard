@@ -1,5 +1,5 @@
 
-package forestry.registration;
+package dragonshoard.forestry.registration;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -9,10 +9,10 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import forestry.apiculture.entities.EntityMinecartApiary;
-import forestry.apiculture.entities.EntityMinecartBeehouse;
-import forestry.core.config.Constants;
-import forestry.lepidopterology.entities.EntityButterfly;
+import dragonshoard.forestry.apiculture.entities.EntityMinecartApiary;
+import dragonshoard.forestry.apiculture.entities.EntityMinecartBeehouse;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
 public final class EntityRegistration {
 

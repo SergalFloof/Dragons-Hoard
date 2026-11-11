@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -11,7 +11,7 @@ import java.util.Optional;
 
 import net.minecraft.world.level.block.state.properties.Property;
 
-import forestry.arboriculture.genetics.TreeDefinition;
+import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 
 public class PropertyTreeTypeFruit extends Property<PropertyTreeTypeFruit.LeafVariant> {
 

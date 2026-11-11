@@ -1,5 +1,5 @@
 
-package forestry.core.climate;
+package dragonshoard.forestry.core.climate;
 
 import com.google.common.base.Preconditions;
 
@@ -12,10 +12,10 @@ import java.util.function.Consumer;
 
 import net.minecraft.util.Mth;
 
-import forestry.api.climate.ClimateType;
-import forestry.api.climate.IClimateManipulator;
-import forestry.api.climate.IClimateManipulatorBuilder;
-import forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.ClimateType;
+import dragonshoard.forestry.api.climate.IClimateManipulator;
+import dragonshoard.forestry.api.climate.IClimateManipulatorBuilder;
+import dragonshoard.forestry.api.climate.IClimateState;
 
 public class ClimateManipulator implements IClimateManipulator {
 

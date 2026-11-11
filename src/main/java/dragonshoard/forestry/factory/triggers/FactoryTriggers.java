@@ -1,6 +1,6 @@
-package forestry.factory.triggers;
+package dragonshoard.forestry.factory.triggers;
 
-import forestry.core.triggers.Trigger;
+import dragonshoard.forestry.core.triggers.Trigger;
 
 public class FactoryTriggers {
 	public static Trigger lowResource25;

@@ -1,4 +1,4 @@
-package forestry.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import java.io.File;
 
@@ -8,9 +8,9 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.common.MinecraftForge;
 
-import forestry.core.TickHandlerCoreServer;
-import forestry.core.multiblock.MultiblockServerTickHandler;
-import forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.core.TickHandlerCoreServer;
+import dragonshoard.forestry.core.multiblock.MultiblockServerTickHandler;
+import dragonshoard.forestry.core.worldgen.WorldGenerator;
 
 public class ProxyCommon {
 

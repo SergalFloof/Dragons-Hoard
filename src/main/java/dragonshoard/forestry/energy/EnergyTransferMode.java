@@ -1,4 +1,4 @@
-package forestry.energy;
+package dragonshoard.forestry.energy;
 
 public enum EnergyTransferMode {
 	EXTRACT, RECEIVE, BOTH, NONE;

@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.models;
+package dragonshoard.forestry.arboriculture.models;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.Item;
@@ -7,11 +7,11 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.arboriculture.EnumGermlingType;
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IGermlingModelProvider;
-import forestry.api.arboriculture.ILeafSpriteProvider;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IGermlingModelProvider;
+import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
+import dragonshoard.forestry.api.core.IModelManager;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelProviderGermlingVanilla implements IGermlingModelProvider {

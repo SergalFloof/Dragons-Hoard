@@ -1,5 +1,5 @@
 
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;

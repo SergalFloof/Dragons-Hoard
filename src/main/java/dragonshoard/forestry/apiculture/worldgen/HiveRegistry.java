@@ -1,4 +1,4 @@
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -6,9 +6,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import forestry.api.apiculture.IHiveDrop;
-import forestry.api.apiculture.hives.IHiveDescription;
-import forestry.api.apiculture.hives.IHiveRegistry;
+import dragonshoard.forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.api.apiculture.hives.IHiveDescription;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry;
 
 public class HiveRegistry implements IHiveRegistry {
 

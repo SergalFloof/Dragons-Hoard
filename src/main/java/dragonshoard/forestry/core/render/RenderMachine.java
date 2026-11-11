@@ -1,4 +1,4 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import java.awt.Color;
 import java.util.EnumMap;
@@ -25,11 +25,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.blocks.BlockBase;
-import forestry.core.fluids.Fluids;
-import forestry.core.tiles.IRenderableTile;
-import forestry.core.tiles.TileBase;
-import forestry.core.utils.FactoryDiagnostics;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.tiles.IRenderableTile;
+import dragonshoard.forestry.core.tiles.TileBase;
+import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 
 public class RenderMachine implements BlockEntityRenderer<TileBase> {
 

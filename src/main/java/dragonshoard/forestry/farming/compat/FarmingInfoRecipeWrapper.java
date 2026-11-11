@@ -1,4 +1,4 @@
-package forestry.farming.compat;
+package dragonshoard.forestry.farming.compat;
 
 import javax.annotation.Nullable;
 import java.awt.Color;
@@ -13,11 +13,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.item.ItemStack;
 
-import forestry.api.circuits.ICircuit;
-import forestry.api.farming.IFarmProperties;
-import forestry.api.farming.IFarmableInfo;
-import forestry.api.farming.ISoil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.IFarmableInfo;
+import dragonshoard.forestry.api.farming.ISoil;
+import dragonshoard.forestry.core.utils.Translator;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;

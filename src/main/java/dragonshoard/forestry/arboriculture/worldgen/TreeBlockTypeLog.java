@@ -1,10 +1,10 @@
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 
-import forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.api.world.ITreeGenData;
 
 public class TreeBlockTypeLog implements ITreeBlockType {
 

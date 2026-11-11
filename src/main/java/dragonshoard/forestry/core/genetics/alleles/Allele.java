@@ -1,7 +1,7 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
-import forestry.api.genetics.IAllele;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class Allele implements IAllele {
 	private final String modId;

@@ -1,5 +1,5 @@
 
-package forestry.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import java.io.File;
 
@@ -13,13 +13,13 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
 
-import forestry.core.ClimateHandlerClient;
-import forestry.core.TickHandlerCoreClient;
-import forestry.core.models.ModelManager;
-import forestry.core.multiblock.MultiblockClientTickHandler;
-import forestry.core.multiblock.MultiblockEventHandlerClient;
-import forestry.core.render.TextureManagerForestry;
-import forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.core.ClimateHandlerClient;
+import dragonshoard.forestry.core.TickHandlerCoreClient;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.multiblock.MultiblockClientTickHandler;
+import dragonshoard.forestry.core.multiblock.MultiblockEventHandlerClient;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.worldgen.WorldGenerator;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)

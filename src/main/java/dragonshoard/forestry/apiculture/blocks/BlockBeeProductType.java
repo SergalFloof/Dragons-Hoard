@@ -1,4 +1,4 @@
-package forestry.apiculture.blocks;
+package dragonshoard.forestry.apiculture.blocks;
 
 import java.util.Locale;
 

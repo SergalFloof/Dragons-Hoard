@@ -1,4 +1,4 @@
-package forestry.core.gui.tooltips;
+package dragonshoard.forestry.core.gui.tooltips;
 
 import javax.annotation.Nullable;
 

@@ -1,5 +1,5 @@
 
-package forestry.book;
+package dragonshoard.forestry.book;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -30,27 +30,27 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.util.JsonUtils;
 
-import forestry.api.book.BookContent;
-import forestry.api.book.IBookEntryBuilder;
-import forestry.api.book.IBookLoader;
-import forestry.api.book.IBookPageFactory;
-import forestry.api.book.IForesterBook;
-import forestry.book.data.EntryData;
-import forestry.book.data.content.CarpenterContent;
-import forestry.book.data.content.CraftingContent;
-import forestry.book.data.content.FabricatorContent;
-import forestry.book.data.content.ImageContent;
-import forestry.book.data.content.IndexContent;
-import forestry.book.data.content.MutationContent;
-import forestry.book.data.content.StructureContent;
-import forestry.book.data.content.TextContent;
-import forestry.book.data.deserializer.BookCategoryDeserializer;
-import forestry.book.data.deserializer.BookContentDeserializer;
-import forestry.book.pages.JsonPageFactory;
-import forestry.core.utils.JsonUtil;
-import forestry.core.utils.Log;
-import forestry.core.utils.ResourceUtil;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.api.book.BookContent;
+import dragonshoard.forestry.api.book.IBookEntryBuilder;
+import dragonshoard.forestry.api.book.IBookLoader;
+import dragonshoard.forestry.api.book.IBookPageFactory;
+import dragonshoard.forestry.api.book.IForesterBook;
+import dragonshoard.forestry.book.data.EntryData;
+import dragonshoard.forestry.book.data.content.CarpenterContent;
+import dragonshoard.forestry.book.data.content.CraftingContent;
+import dragonshoard.forestry.book.data.content.FabricatorContent;
+import dragonshoard.forestry.book.data.content.ImageContent;
+import dragonshoard.forestry.book.data.content.IndexContent;
+import dragonshoard.forestry.book.data.content.MutationContent;
+import dragonshoard.forestry.book.data.content.StructureContent;
+import dragonshoard.forestry.book.data.content.TextContent;
+import dragonshoard.forestry.book.data.deserializer.BookCategoryDeserializer;
+import dragonshoard.forestry.book.data.deserializer.BookContentDeserializer;
+import dragonshoard.forestry.book.pages.JsonPageFactory;
+import dragonshoard.forestry.core.utils.JsonUtil;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.ResourceUtil;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 /**
  * Loads and manages the Forestry guide book.

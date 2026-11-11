@@ -1,4 +1,4 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

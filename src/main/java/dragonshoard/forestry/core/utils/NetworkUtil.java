@@ -1,4 +1,4 @@
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import com.google.common.base.Preconditions;
 
@@ -11,10 +11,10 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.common.util.FakePlayer;
 
-import forestry.Forestry;
-import forestry.core.network.IForestryPacketClient;
-import forestry.core.network.IForestryPacketServer;
-import forestry.core.network.PacketHandler;
+import dragonshoard.forestry.Forestry;
+import dragonshoard.forestry.core.network.IForestryPacketClient;
+import dragonshoard.forestry.core.network.IForestryPacketServer;
+import dragonshoard.forestry.core.network.PacketHandler;
 
 public class NetworkUtil {
 

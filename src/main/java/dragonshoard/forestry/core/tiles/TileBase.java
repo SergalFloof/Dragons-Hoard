@@ -1,5 +1,5 @@
 
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
 import javax.annotation.Nonnull;
 
@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.blocks.BlockBase;
-import forestry.core.gui.GuiHandler;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.gui.GuiHandler;
 
 public abstract class TileBase extends TileForestry {
 

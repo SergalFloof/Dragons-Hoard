@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.farmables;
+package dragonshoard.forestry.farming.logic.farmables;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;

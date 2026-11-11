@@ -1,5 +1,5 @@
 
-package forestry.storage;
+package dragonshoard.forestry.storage;
 
 import java.awt.Color;
 import java.util.function.Predicate;
@@ -7,8 +7,8 @@ import java.util.function.Predicate;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.storage.BackpackManager;
-import forestry.api.storage.IBackpackDefinition;
+import dragonshoard.forestry.api.storage.BackpackManager;
+import dragonshoard.forestry.api.storage.IBackpackDefinition;
 
 public class BackpackDefinition implements IBackpackDefinition {
 

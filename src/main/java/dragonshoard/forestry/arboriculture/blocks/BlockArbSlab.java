@@ -1,10 +1,10 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import forestry.api.arboriculture.EnumForestryWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 
 public abstract class BlockArbSlab
         extends BlockForestrySlab<EnumForestryWoodType> {

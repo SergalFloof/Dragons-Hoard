@@ -1,4 +1,4 @@
-package forestry.worktable.compat;
+package dragonshoard.forestry.worktable.compat;
 
 import com.google.common.base.Preconditions;
 
@@ -8,10 +8,10 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 //import forestry.core.utils.JeiUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.worktable.ModuleWorktable;
-import forestry.worktable.blocks.BlockRegistryWorktable;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.worktable.ModuleWorktable;
+import dragonshoard.forestry.worktable.blocks.BlockRegistryWorktable;
 
 //import mezz.jei.api.IModPlugin;
 //import mezz.jei.api.IModRegistry;

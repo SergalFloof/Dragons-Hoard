@@ -1,5 +1,5 @@
 
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -14,8 +14,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.minecraftforge.items.IItemHandler;
 
-import forestry.core.tiles.AdjacentTileCache;
-import forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.tiles.AdjacentTileCache;
+import dragonshoard.forestry.core.tiles.TileUtil;
 
 
 public final class AdjacentInventoryCache implements AdjacentTileCache.ICacheListener {

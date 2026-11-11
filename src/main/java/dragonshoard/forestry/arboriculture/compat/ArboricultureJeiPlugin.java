@@ -1,11 +1,11 @@
-package forestry.arboriculture.compat;
+package dragonshoard.forestry.arboriculture.compat;
 
 import com.google.common.base.Preconditions;
 
-import forestry.arboriculture.ModuleArboriculture;
+import dragonshoard.forestry.arboriculture.ModuleArboriculture;
 //import forestry.core.utils.JeiUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 /*
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;

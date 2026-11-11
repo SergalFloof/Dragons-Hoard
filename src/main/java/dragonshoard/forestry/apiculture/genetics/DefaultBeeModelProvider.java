@@ -1,5 +1,5 @@
 
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import java.util.EnumMap;
 import java.util.Locale;
@@ -12,10 +12,10 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBeeModelProvider;
-import forestry.api.core.IModelManager;
-import forestry.apiculture.items.ItemBeeGE;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBeeModelProvider;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 
 @OnlyIn(Dist.CLIENT)
 public class DefaultBeeModelProvider implements IBeeModelProvider {

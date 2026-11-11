@@ -1,5 +1,5 @@
 
-package forestry.energy;
+package dragonshoard.forestry.energy;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -7,15 +7,15 @@ import net.minecraft.world.level.block.Blocks;
 
 import net.minecraftforge.fml.DistExecutor;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.modules.ForestryModule;
-import forestry.core.config.Constants;
-import forestry.core.recipes.RecipeUtil;
-import forestry.energy.proxy.ProxyEnergy;
-import forestry.energy.proxy.ProxyEnergyClient;
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.energy.proxy.ProxyEnergy;
+import dragonshoard.forestry.energy.proxy.ProxyEnergyClient;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

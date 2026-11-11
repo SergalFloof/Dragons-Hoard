@@ -1,10 +1,10 @@
-package forestry.factory.recipes.jei.fabricator;
+package dragonshoard.forestry.factory.recipes.jei.fabricator;
 /*
 import java.util.ArrayList;
 import java.util.List;
 
-import forestry.api.recipes.IFabricatorRecipe;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 
 public class FabricatorRecipeMaker {
 

@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.render;
+package dragonshoard.forestry.lepidopterology.render;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -17,8 +17,8 @@ import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import forestry.core.config.Constants;
-import forestry.lepidopterology.entities.EntityButterfly;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
 public class ModelButterfly extends EntityModel<EntityButterfly> {
 

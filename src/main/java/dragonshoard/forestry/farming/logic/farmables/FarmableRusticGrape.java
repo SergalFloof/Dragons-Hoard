@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.farmables;
+package dragonshoard.forestry.farming.logic.farmables;
 
 import com.google.common.base.Preconditions;
 
@@ -12,9 +12,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-import forestry.api.farming.ICrop;
-import forestry.api.farming.IFarmable;
-import forestry.farming.logic.crops.CropDestroy;
+import dragonshoard.forestry.api.farming.ICrop;
+import dragonshoard.forestry.api.farming.IFarmable;
+import dragonshoard.forestry.farming.logic.crops.CropDestroy;
 
 public class FarmableRusticGrape implements IFarmable {
 

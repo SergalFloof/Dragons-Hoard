@@ -1,4 +1,4 @@
-package forestry.apiculture.commands;
+package dragonshoard.forestry.apiculture.commands;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -6,8 +6,8 @@ import java.util.List;
 
 import net.minecraft.world.level.Level;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IBeekeepingMode;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IBeekeepingMode;
 
 public class BeeModeHelper {
 

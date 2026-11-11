@@ -1,7 +1,7 @@
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IClassification;
 
 public interface IBranchDefinition {
 	IAllele[] getTemplate();

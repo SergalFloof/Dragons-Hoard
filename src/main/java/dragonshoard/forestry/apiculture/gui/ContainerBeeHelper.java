@@ -1,14 +1,14 @@
 
-package forestry.apiculture.gui;
+package dragonshoard.forestry.apiculture.gui;
 
 import net.minecraft.world.Container;
 
-import forestry.apiculture.InventoryBeeHousing;
-import forestry.apiculture.inventory.InventoryApiary;
-import forestry.core.gui.ContainerForestry;
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.gui.slots.SlotOutput;
-import forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.apiculture.InventoryBeeHousing;
+import dragonshoard.forestry.apiculture.inventory.InventoryApiary;
+import dragonshoard.forestry.core.gui.ContainerForestry;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.gui.slots.SlotOutput;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
 
 public abstract class ContainerBeeHelper {
 

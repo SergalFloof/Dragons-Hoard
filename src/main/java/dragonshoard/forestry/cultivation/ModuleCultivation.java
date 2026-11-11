@@ -1,5 +1,5 @@
 
-package forestry.cultivation;
+package dragonshoard.forestry.cultivation;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -7,12 +7,12 @@ import java.util.Set;
 
 import net.minecraft.resources.ResourceLocation;
 
-import forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.ForestryModule;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

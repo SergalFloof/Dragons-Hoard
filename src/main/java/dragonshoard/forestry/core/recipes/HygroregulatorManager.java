@@ -1,4 +1,4 @@
-package forestry.core.recipes;
+package dragonshoard.forestry.core.recipes;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -8,8 +8,8 @@ import java.util.Set;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.IHygroregulatorManager;
-import forestry.api.recipes.IHygroregulatorRecipe;
+import dragonshoard.forestry.api.recipes.IHygroregulatorManager;
+import dragonshoard.forestry.api.recipes.IHygroregulatorRecipe;
 
 public class HygroregulatorManager implements IHygroregulatorManager {
 	private static final Set<IHygroregulatorRecipe> recipes = new HashSet<>();

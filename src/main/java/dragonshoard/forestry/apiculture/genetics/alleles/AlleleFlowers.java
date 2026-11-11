@@ -1,8 +1,8 @@
-package forestry.apiculture.genetics.alleles;
+package dragonshoard.forestry.apiculture.genetics.alleles;
 
-import forestry.api.genetics.IAlleleFlowers;
-import forestry.api.genetics.IFlowerProvider;
-import forestry.core.genetics.alleles.AlleleCategorized;
+import dragonshoard.forestry.api.genetics.IAlleleFlowers;
+import dragonshoard.forestry.api.genetics.IFlowerProvider;
+import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
 
 public class AlleleFlowers extends AlleleCategorized implements IAlleleFlowers {
 

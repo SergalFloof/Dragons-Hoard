@@ -1,4 +1,4 @@
-package forestry.book.data.structure;
+package dragonshoard.forestry.book.data.structure;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

@@ -1,5 +1,5 @@
 
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -7,8 +7,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import forestry.core.config.Config;
-import forestry.modules.ModuleManager;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.modules.ModuleManager;
 
 public class TickHandlerCoreServer {
 

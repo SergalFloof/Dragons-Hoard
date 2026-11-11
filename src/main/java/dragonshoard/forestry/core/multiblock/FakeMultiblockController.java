@@ -1,4 +1,4 @@
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -8,14 +8,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.core.IErrorLogic;
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.core.errors.FakeErrorLogic;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.owner.FakeOwnerHandler;
-import forestry.core.owner.IOwnerHandler;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.core.errors.FakeErrorLogic;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.owner.FakeOwnerHandler;
+import dragonshoard.forestry.core.owner.IOwnerHandler;
 
 public abstract class FakeMultiblockController
         implements IMultiblockControllerInternal {

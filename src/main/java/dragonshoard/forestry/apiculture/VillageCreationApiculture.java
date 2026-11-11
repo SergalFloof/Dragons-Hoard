@@ -1,5 +1,5 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -15,7 +15,7 @@ import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

@@ -1,6 +1,6 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
-import forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
 
 /**
  * The IAlvearyController provides access to all the IMultiblockController and IBeeHousing methods

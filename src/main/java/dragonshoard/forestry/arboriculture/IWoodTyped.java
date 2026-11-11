@@ -1,9 +1,9 @@
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import java.util.Collection;
 
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 
 public interface IWoodTyped {
 	WoodBlockKind getBlockKind();

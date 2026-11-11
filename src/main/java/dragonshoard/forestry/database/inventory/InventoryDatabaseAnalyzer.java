@@ -1,14 +1,14 @@
-package forestry.database.inventory;
+package dragonshoard.forestry.database.inventory;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.apiculture.ModuleApiculture;
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.database.tiles.TileDatabase;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.database.tiles.TileDatabase;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class InventoryDatabaseAnalyzer extends InventoryAdapterTile<TileDatabase> {
 	public static final int SLOT_ENERGY = 0;

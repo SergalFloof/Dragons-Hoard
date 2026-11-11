@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
 
 /**
  * Base class for Forestry items.

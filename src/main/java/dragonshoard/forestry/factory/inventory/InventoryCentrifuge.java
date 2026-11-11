@@ -1,13 +1,13 @@
 
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.SlotUtil;
-import forestry.factory.recipes.CentrifugeRecipeManager;
-import forestry.factory.tiles.TileCentrifuge;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.factory.recipes.CentrifugeRecipeManager;
+import dragonshoard.forestry.factory.tiles.TileCentrifuge;
 
 public class InventoryCentrifuge extends InventoryAdapterTile<TileCentrifuge> {
 

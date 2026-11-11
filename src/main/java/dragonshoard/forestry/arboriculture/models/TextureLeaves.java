@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.models;
+package dragonshoard.forestry.arboriculture.models;
 
 import java.util.EnumMap;
 import java.util.Locale;
@@ -7,9 +7,9 @@ import java.util.Map;
 
 import net.minecraft.resources.ResourceLocation;
 
-import forestry.api.arboriculture.EnumLeafType;
-import forestry.core.config.Constants;
-import forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.api.arboriculture.EnumLeafType;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
 
 public class TextureLeaves {
 

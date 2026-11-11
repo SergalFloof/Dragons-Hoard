@@ -1,9 +1,9 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 /**
  * Multiblock logic implements the basic logic for IMultiblockComponent block entities.

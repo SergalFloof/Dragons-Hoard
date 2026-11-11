@@ -1,8 +1,8 @@
-package forestry.sorting;
+package dragonshoard.forestry.sorting;
 
 import javax.annotation.Nullable;
 
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAllele;
 
 public class AlleleFilter {
 	@Nullable

@@ -1,5 +1,5 @@
 
-package forestry.core.blocks.properties;
+package dragonshoard.forestry.core.blocks.properties;
 
 import java.util.List;
 import java.util.Optional;
@@ -8,9 +8,9 @@ import com.google.common.base.MoreObjects;
 
 import net.minecraft.world.level.block.state.properties.Property;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleProperty;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleProperty;
 
 public abstract class PropertyAllele<A extends IAlleleProperty<A>> extends Property<A> {
 

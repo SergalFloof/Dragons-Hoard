@@ -1,4 +1,4 @@
-package forestry.core.utils.datastructures;
+package dragonshoard.forestry.core.utils.datastructures;
 
 import javax.annotation.Nullable;
 import java.util.Collection;

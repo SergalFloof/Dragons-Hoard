@@ -1,5 +1,5 @@
 
-package forestry.apiculture.blocks;
+package dragonshoard.forestry.apiculture.blocks;
 
 import java.util.function.Predicate;
 
@@ -19,10 +19,10 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.apiculture.items.EnumHoneyComb;
-import forestry.core.blocks.IBlockWithMeta;
-import forestry.core.blocks.IColoredBlock;
-import forestry.core.config.Config;
+import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
+import dragonshoard.forestry.core.blocks.IBlockWithMeta;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.config.Config;
 
 public abstract class BlockHoneyComb extends Block
         implements IBlockWithMeta, IColoredBlock {

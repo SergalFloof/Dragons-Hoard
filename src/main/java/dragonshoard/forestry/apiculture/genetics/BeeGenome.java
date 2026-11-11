@@ -1,5 +1,5 @@
 
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import java.util.concurrent.TimeUnit;
 
@@ -12,23 +12,23 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.apiculture.IAlleleBeeEffect;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IAlleleFloat;
-import forestry.api.genetics.IAlleleFlowers;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IChromosome;
-import forestry.api.genetics.IFlowerProvider;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.core.genetics.Genome;
-import forestry.core.genetics.alleles.AlleleArea;
-import forestry.core.genetics.alleles.AlleleBoolean;
-import forestry.core.genetics.alleles.AlleleTolerance;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IAlleleFloat;
+import dragonshoard.forestry.api.genetics.IAlleleFlowers;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IChromosome;
+import dragonshoard.forestry.api.genetics.IFlowerProvider;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.Genome;
+import dragonshoard.forestry.core.genetics.alleles.AlleleArea;
+import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
+import dragonshoard.forestry.core.genetics.alleles.AlleleTolerance;
 
 public class BeeGenome extends Genome implements IBeeGenome {
 

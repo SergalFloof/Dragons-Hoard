@@ -1,7 +1,7 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
 
 public interface IAlleleHelper {
 

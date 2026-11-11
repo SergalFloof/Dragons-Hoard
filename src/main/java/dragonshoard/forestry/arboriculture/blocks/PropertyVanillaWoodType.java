@@ -1,11 +1,11 @@
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import com.google.common.collect.Collections2;
 import com.google.common.collect.Lists;
 
 import java.util.Collection;
 
-import forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 
 public class PropertyVanillaWoodType extends PropertyWoodType<EnumVanillaWoodType> {
 

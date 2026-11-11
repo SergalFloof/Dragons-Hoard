@@ -1,4 +1,4 @@
-package forestry.core.recipes.jei;
+package dragonshoard.forestry.core.recipes.jei;
 
 import com.google.common.collect.ArrayListMultimap;
 
@@ -8,7 +8,7 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.Translator;
 
 import mezz.jei.api.gui.ITooltipCallback;
 

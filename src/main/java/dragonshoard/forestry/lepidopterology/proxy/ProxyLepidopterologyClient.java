@@ -1,14 +1,14 @@
 
-package forestry.lepidopterology.proxy;
+package dragonshoard.forestry.lepidopterology.proxy;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 
-import forestry.lepidopterology.render.ModelButterfly;
-import forestry.lepidopterology.render.ModelButterflyItem;
-import forestry.lepidopterology.render.RenderButterflyEntity;
-import forestry.registration.EntityRegistration;
+import dragonshoard.forestry.lepidopterology.render.ModelButterfly;
+import dragonshoard.forestry.lepidopterology.render.ModelButterflyItem;
+import dragonshoard.forestry.lepidopterology.render.RenderButterflyEntity;
+import dragonshoard.forestry.registration.EntityRegistration;
 
 @SuppressWarnings("unused")
 public class ProxyLepidopterologyClient extends ProxyLepidopterology {

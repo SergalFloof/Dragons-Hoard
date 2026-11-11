@@ -1,5 +1,5 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -13,7 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraftforge.registries.ForgeRegistries;
-import forestry.api.apiculture.hives.IHiveRegistry;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry;
 
 public class HiveConfig {
     private static final Map<IHiveRegistry.HiveType, HiveConfig> configs =

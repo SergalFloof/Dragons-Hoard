@@ -1,11 +1,11 @@
-package forestry.apiculture.inventory;
+package dragonshoard.forestry.apiculture.inventory;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.apiculture.multiblock.TileAlvearySwarmer;
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearySwarmer;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class InventorySwarmer extends InventoryAdapterTile<TileAlvearySwarmer> {
 	public InventorySwarmer(TileAlvearySwarmer alvearySwarmer) {

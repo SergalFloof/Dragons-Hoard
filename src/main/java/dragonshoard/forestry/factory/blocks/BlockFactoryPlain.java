@@ -1,6 +1,6 @@
-package forestry.factory.blocks;
+package dragonshoard.forestry.factory.blocks;
 
-import forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.BlockBase;
 
 public class BlockFactoryPlain extends BlockBase<BlockTypeFactoryPlain> {
 

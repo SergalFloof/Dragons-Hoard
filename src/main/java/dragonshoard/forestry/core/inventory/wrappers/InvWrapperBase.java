@@ -1,5 +1,5 @@
 
-package forestry.core.inventory.wrappers;
+package dragonshoard.forestry.core.inventory.wrappers;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

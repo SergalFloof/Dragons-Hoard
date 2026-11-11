@@ -1,8 +1,8 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import java.awt.Color;
 
-import forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IClassification;
 
 public interface IButterflyFactory {
 	/**

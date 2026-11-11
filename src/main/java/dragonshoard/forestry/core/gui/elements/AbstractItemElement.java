@@ -1,5 +1,5 @@
 
-package forestry.core.gui.elements;
+package dragonshoard.forestry.core.gui.elements;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class AbstractItemElement extends GuiElement {

@@ -1,16 +1,16 @@
 
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IIndividual;
-import forestry.core.tiles.EscritoireGame;
-import forestry.core.tiles.TileEscritoire;
-import forestry.core.utils.GeneticsUtil;
-import forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.tiles.EscritoireGame;
+import dragonshoard.forestry.core.tiles.TileEscritoire;
+import dragonshoard.forestry.core.utils.GeneticsUtil;
+import dragonshoard.forestry.core.utils.SlotUtil;
 
 public class InventoryEscritoire extends InventoryAdapterTile<TileEscritoire> {
 

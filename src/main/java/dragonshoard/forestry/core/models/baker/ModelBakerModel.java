@@ -1,5 +1,5 @@
 
-package forestry.core.models.baker;
+package dragonshoard.forestry.core.models.baker;
 
 import javax.annotation.Nullable;
 
@@ -20,7 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.core.IModelBakerModel;
+import dragonshoard.forestry.api.core.IModelBakerModel;
 
 public class ModelBakerModel implements IModelBakerModel {
 

@@ -1,12 +1,12 @@
 
-package forestry.farming.multiblock;
+package dragonshoard.forestry.farming.multiblock;
 
 import net.minecraft.nbt.CompoundTag;
 
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
-import forestry.core.network.IStreamable;
-import forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.core.network.IStreamable;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
 
 public class FarmFertilizerManager implements INbtWritable, INbtReadable, IStreamable {
 

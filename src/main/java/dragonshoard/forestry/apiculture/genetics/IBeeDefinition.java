@@ -1,11 +1,11 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.core.genetics.IGeneticDefinition;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.core.genetics.IGeneticDefinition;
 
 public interface IBeeDefinition extends IGeneticDefinition {
 	@Override

@@ -1,16 +1,16 @@
 
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.api.fuels.FuelManager;
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.SlotUtil;
-import forestry.factory.recipes.MoistenerRecipeManager;
-import forestry.factory.tiles.TileMoistener;
+import dragonshoard.forestry.api.fuels.FuelManager;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.factory.recipes.MoistenerRecipeManager;
+import dragonshoard.forestry.factory.tiles.TileMoistener;
 
 public class InventoryMoistener extends InventoryAdapterTile<TileMoistener> {
 

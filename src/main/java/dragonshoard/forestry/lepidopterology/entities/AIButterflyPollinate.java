@@ -1,10 +1,10 @@
 
-package forestry.lepidopterology.entities;
+package dragonshoard.forestry.lepidopterology.entities;
 
-import forestry.api.genetics.ICheckPollinatable;
-import forestry.api.genetics.IPollinatable;
-import forestry.core.utils.GeneticsUtil;
-import forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.api.genetics.ICheckPollinatable;
+import dragonshoard.forestry.api.genetics.IPollinatable;
+import dragonshoard.forestry.core.utils.GeneticsUtil;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 
 public class AIButterflyPollinate extends AIButterflyInteract {
 

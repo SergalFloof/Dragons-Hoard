@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.commands;
+package dragonshoard.forestry.arboriculture.commands;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 

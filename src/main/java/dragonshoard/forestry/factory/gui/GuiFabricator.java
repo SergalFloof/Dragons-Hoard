@@ -1,14 +1,14 @@
 
-package forestry.factory.gui;
+package dragonshoard.forestry.factory.gui;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-import forestry.core.config.Constants;
-import forestry.core.gui.GuiForestryTitled;
-import forestry.core.gui.widgets.ReservoirWidget;
-import forestry.factory.tiles.TileFabricator;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.GuiForestryTitled;
+import dragonshoard.forestry.core.gui.widgets.ReservoirWidget;
+import dragonshoard.forestry.factory.tiles.TileFabricator;
 
 public class GuiFabricator extends GuiForestryTitled<ContainerFabricator> {
 

@@ -1,5 +1,5 @@
 
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 
@@ -7,7 +7,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 public final class RootCommand {
 

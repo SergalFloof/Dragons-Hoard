@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.List;
 
@@ -16,11 +16,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.blocks.IBlockRotatable;
-import forestry.core.blocks.IBlockWithMeta;
-import forestry.core.tiles.TileForestry;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.core.blocks.IBlockRotatable;
+import dragonshoard.forestry.core.blocks.IBlockWithMeta;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
 
 public class ItemBlockForestry<B extends Block> extends BlockItem {
 

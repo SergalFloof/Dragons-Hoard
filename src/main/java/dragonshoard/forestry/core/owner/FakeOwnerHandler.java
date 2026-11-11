@@ -1,4 +1,4 @@
-package forestry.core.owner;
+package dragonshoard.forestry.core.owner;
 
 import javax.annotation.Nullable;
 

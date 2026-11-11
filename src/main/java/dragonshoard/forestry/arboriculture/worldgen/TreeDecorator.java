@@ -1,4 +1,4 @@
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,21 +18,21 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.tags.BlockTags;
 
 
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.arboriculture.blocks.BlockAbstractLeaves;
-import forestry.arboriculture.blocks.BlockForestryLog;
-import forestry.api.arboriculture.IAlleleTreeSpecies;
-import forestry.api.arboriculture.IGrowthProvider;
-import forestry.api.arboriculture.ITree;
-import forestry.api.arboriculture.ITreeGenome;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.arboriculture.TreeConfig;
-import forestry.core.utils.BlockUtil;
-import forestry.core.utils.Log;
-import forestry.core.worldgen.WorldGenBase;
-import forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryLog;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.IGrowthProvider;
+import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.arboriculture.TreeConfig;
+import dragonshoard.forestry.core.utils.BlockUtil;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.worldgen.WorldGenBase;
+import dragonshoard.forestry.core.worldgen.WorldGenerator;
 
 import javax.annotation.Nullable;
 

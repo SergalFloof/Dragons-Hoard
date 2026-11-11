@@ -1,5 +1,5 @@
 
-package forestry.core.entities;
+package dragonshoard.forestry.core.entities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -13,10 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.core.gui.GuiHandler;
-import forestry.core.gui.IGuiHandlerEntity;
-import forestry.core.tiles.ITitled;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.GuiHandler;
+import dragonshoard.forestry.core.gui.IGuiHandlerEntity;
+import dragonshoard.forestry.core.tiles.ITitled;
+import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class EntityMinecartForestry extends AbstractMinecart
 implements ITitled, IGuiHandlerEntity, MenuProvider {

@@ -1,15 +1,15 @@
 
-package forestry.core.genetics.analyzer;
+package dragonshoard.forestry.core.genetics.analyzer;
 
 import java.util.Locale;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IDatabaseTab;
-import forestry.api.genetics.IIndividual;
-import forestry.api.gui.IDatabaseElement;
-import forestry.core.ModuleCore;
+import dragonshoard.forestry.api.genetics.IDatabaseTab;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.gui.IDatabaseElement;
+import dragonshoard.forestry.core.ModuleCore;
 
 public enum AnalyzerTab implements IDatabaseTab<IIndividual> {
     ANALYZE {

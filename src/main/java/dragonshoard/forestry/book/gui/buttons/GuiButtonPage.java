@@ -1,4 +1,4 @@
-package forestry.book.gui.buttons;
+package dragonshoard.forestry.book.gui.buttons;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -7,9 +7,9 @@ import net.minecraft.network.chat.Component;
 
 import javax.annotation.Nullable;
 
-import forestry.book.gui.GuiForesterBook;
-import forestry.core.gui.tooltips.IToolTipProvider;
-import forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 
 public class GuiButtonPage extends AbstractWidget implements IToolTipProvider {
     public boolean left;

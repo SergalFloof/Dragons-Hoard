@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.blocks;
+package dragonshoard.forestry.lepidopterology.blocks;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;

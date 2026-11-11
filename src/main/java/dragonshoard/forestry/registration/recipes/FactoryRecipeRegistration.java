@@ -1,5 +1,5 @@
 
-package forestry.registration.recipes;
+package dragonshoard.forestry.registration.recipes;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
@@ -7,39 +7,39 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.core.ForestryAPI;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 
-import forestry.apiculture.items.EnumPollenCluster;
-import forestry.apiculture.items.EnumPropolis;
-import forestry.apiculture.items.ItemPollenCluster;
-import forestry.apiculture.items.ItemPropolis;
+import dragonshoard.forestry.apiculture.items.EnumPollenCluster;
+import dragonshoard.forestry.apiculture.items.EnumPropolis;
+import dragonshoard.forestry.apiculture.items.ItemPollenCluster;
+import dragonshoard.forestry.apiculture.items.ItemPropolis;
 
-import forestry.core.ModuleCore;
-import forestry.core.ModuleFluids;
-import forestry.core.blocks.BlockBogEarth;
-import forestry.core.blocks.BlockRegistryCore;
-import forestry.core.circuits.Circuits;
-import forestry.core.circuits.EnumCircuitBoardType;
-import forestry.core.circuits.ItemCircuitBoard;
-import forestry.core.config.Constants;
-import forestry.core.fluids.Fluids;
-import forestry.core.items.EnumElectronTube;
-import forestry.core.items.ItemElectronTube;
-import forestry.core.items.ItemRegistryCore;
-import forestry.core.items.ItemRegistryFluids;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.ModuleFluids;
+import dragonshoard.forestry.core.blocks.BlockBogEarth;
+import dragonshoard.forestry.core.blocks.BlockRegistryCore;
+import dragonshoard.forestry.core.circuits.Circuits;
+import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
+import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.items.EnumElectronTube;
+import dragonshoard.forestry.core.items.ItemElectronTube;
+import dragonshoard.forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.core.items.ItemRegistryFluids;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.utils.OreDictUtil;
 
-import forestry.factory.MachineUIDs;
-import forestry.factory.ModuleFactory;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.registration.BlockRegistration;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.factory.MachineUIDs;
+import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public final class FactoryRecipeRegistration {
 

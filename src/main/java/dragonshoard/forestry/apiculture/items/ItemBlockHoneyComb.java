@@ -1,13 +1,13 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.apiculture.blocks.BlockHoneyComb;
-import forestry.core.items.IColoredItem;
-import forestry.core.items.ItemBlockForestry;
+import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.ItemBlockForestry;
 
 public class ItemBlockHoneyComb extends ItemBlockForestry<BlockHoneyComb> implements IColoredItem {
 

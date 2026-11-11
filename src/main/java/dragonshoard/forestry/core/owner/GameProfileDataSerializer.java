@@ -1,5 +1,5 @@
 
-package forestry.core.owner;
+package dragonshoard.forestry.core.owner;
 
 import java.util.Optional;
 import java.util.UUID;

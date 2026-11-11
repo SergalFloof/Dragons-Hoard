@@ -1,5 +1,5 @@
 
-package forestry.factory.tiles;
+package dragonshoard.forestry.factory.tiles;
 
 import javax.annotation.Nullable;
 
@@ -21,24 +21,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.CircuitSocketType;
-import forestry.api.circuits.ICircuitBoard;
-import forestry.api.circuits.ICircuitSocketType;
-import forestry.api.core.IErrorLogic;
-import forestry.api.recipes.ICentrifugeRecipe;
-import forestry.core.circuits.ISocketable;
-import forestry.core.config.Constants;
-import forestry.core.errors.EnumErrorCode;
-import forestry.core.inventory.InventoryAdapter;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.tiles.IItemStackDisplay;
-import forestry.core.tiles.TilePowered;
-import forestry.core.utils.InventoryUtil;
-import forestry.factory.gui.ContainerCentrifuge;
-import forestry.factory.gui.GuiCentrifuge;
-import forestry.factory.inventory.InventoryCentrifuge;
-import forestry.factory.recipes.CentrifugeRecipeManager;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.CircuitSocketType;
+import dragonshoard.forestry.api.circuits.ICircuitBoard;
+import dragonshoard.forestry.api.circuits.ICircuitSocketType;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.recipes.ICentrifugeRecipe;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.errors.EnumErrorCode;
+import dragonshoard.forestry.core.inventory.InventoryAdapter;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.tiles.IItemStackDisplay;
+import dragonshoard.forestry.core.tiles.TilePowered;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.factory.gui.ContainerCentrifuge;
+import dragonshoard.forestry.factory.gui.GuiCentrifuge;
+import dragonshoard.forestry.factory.inventory.InventoryCentrifuge;
+import dragonshoard.forestry.factory.recipes.CentrifugeRecipeManager;
 
 public class TileCentrifuge extends TilePowered
         implements ISocketable, IItemStackDisplay {

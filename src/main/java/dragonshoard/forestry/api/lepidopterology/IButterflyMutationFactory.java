@@ -1,6 +1,6 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAllele;
 
 public interface IButterflyMutationFactory {
 	/**

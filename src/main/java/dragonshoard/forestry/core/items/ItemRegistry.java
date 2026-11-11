@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.Locale;
 
@@ -9,11 +9,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
-import forestry.core.proxy.Proxies;
-import forestry.core.utils.Log;
-import forestry.core.utils.MigrationHelper;
-import forestry.modules.InternalModuleHandler;
-import forestry.modules.ModuleManager;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.MigrationHelper;
+import dragonshoard.forestry.modules.InternalModuleHandler;
+import dragonshoard.forestry.modules.ModuleManager;
 
 public abstract class ItemRegistry {
 

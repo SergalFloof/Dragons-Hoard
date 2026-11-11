@@ -1,4 +1,4 @@
-package forestry.climatology.items;
+package dragonshoard.forestry.climatology.items;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -20,15 +20,15 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.climate.IClimateHousing;
-import forestry.api.climate.IClimateState;
-import forestry.api.climate.IClimateTransformer;
-import forestry.core.climate.ClimateRoot;
-import forestry.core.items.IColoredItem;
-import forestry.core.items.ItemForestry;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.StringUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.climate.IClimateHousing;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.IClimateTransformer;
+import dragonshoard.forestry.core.climate.ClimateRoot;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.ItemForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemHabitatScreen extends ItemForestry implements IColoredItem {
 

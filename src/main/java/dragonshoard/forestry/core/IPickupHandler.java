@@ -1,5 +1,5 @@
 
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;

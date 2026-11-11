@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.Container;

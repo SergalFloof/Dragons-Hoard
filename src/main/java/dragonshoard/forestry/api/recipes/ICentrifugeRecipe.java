@@ -1,4 +1,4 @@
-package forestry.api.recipes;
+package dragonshoard.forestry.api.recipes;
 
 import java.util.Map;
 import java.util.Random;

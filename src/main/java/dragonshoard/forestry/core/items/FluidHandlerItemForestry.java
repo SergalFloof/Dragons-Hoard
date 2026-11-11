@@ -1,5 +1,5 @@
 
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -7,7 +7,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 
-import forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Config;
 
 public class FluidHandlerItemForestry extends FluidHandlerItemStack.Consumable {
 

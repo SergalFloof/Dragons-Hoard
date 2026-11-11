@@ -1,5 +1,5 @@
 
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import java.util.List;
 
@@ -10,8 +10,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.gui.slots.SlotCrafter;
-import forestry.core.gui.slots.SlotForestry;
+import dragonshoard.forestry.core.gui.slots.SlotCrafter;
+import dragonshoard.forestry.core.gui.slots.SlotForestry;
 
 public abstract class SlotUtil {
 

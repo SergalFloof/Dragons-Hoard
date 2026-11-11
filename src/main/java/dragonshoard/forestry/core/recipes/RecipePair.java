@@ -1,12 +1,12 @@
 
-package forestry.core.recipes;
+package dragonshoard.forestry.core.recipes;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.core.NonNullList;
 
-import forestry.api.recipes.IForestryRecipe;
-import forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.api.recipes.IForestryRecipe;
+import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public class RecipePair<R extends IForestryRecipe> {
 

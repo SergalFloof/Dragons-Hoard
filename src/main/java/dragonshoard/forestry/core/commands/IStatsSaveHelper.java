@@ -1,4 +1,4 @@
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import java.util.Collection;
 
@@ -6,8 +6,8 @@ import net.minecraft.world.level.Level;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
 
 public interface IStatsSaveHelper {
 

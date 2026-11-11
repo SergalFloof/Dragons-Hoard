@@ -1,15 +1,15 @@
-package forestry.farming.compat;
+package dragonshoard.forestry.farming.compat;
 /*
 import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 
-import forestry.core.ModuleCore;
-import forestry.core.circuits.EnumCircuitBoardType;
-import forestry.farming.ModuleFarming;
-import forestry.farming.blocks.BlockRegistryFarming;
-import forestry.farming.models.EnumFarmBlockTexture;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
+import dragonshoard.forestry.farming.ModuleFarming;
+import dragonshoard.forestry.farming.blocks.BlockRegistryFarming;
+import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.IModPlugin;

@@ -1,7 +1,7 @@
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
-import forestry.api.apiculture.DefaultBeeListener;
-import forestry.apiculture.inventory.IApiaryInventory;
+import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
+import dragonshoard.forestry.apiculture.inventory.IApiaryInventory;
 
 public class ApiaryBeeListener extends DefaultBeeListener {
 	private final IApiary apiary;

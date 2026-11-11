@@ -1,8 +1,8 @@
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import javax.annotation.Nullable;
 
-import forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.ForestryAPI;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

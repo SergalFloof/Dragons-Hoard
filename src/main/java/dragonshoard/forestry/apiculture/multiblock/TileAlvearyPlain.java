@@ -1,10 +1,10 @@
-package forestry.apiculture.multiblock;
+package dragonshoard.forestry.apiculture.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import forestry.apiculture.blocks.BlockAlvearyType;
-import forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
+import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;

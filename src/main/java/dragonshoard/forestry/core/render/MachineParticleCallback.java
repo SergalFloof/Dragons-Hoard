@@ -1,5 +1,5 @@
 
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -12,10 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.blocks.BlockBase;
-import forestry.core.blocks.IBlockType;
-import forestry.core.blocks.IMachineProperties;
-import forestry.core.blocks.IMachinePropertiesTesr;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.IBlockType;
+import dragonshoard.forestry.core.blocks.IMachineProperties;
+import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
 
 public class MachineParticleCallback<
         P extends Enum<P> & IBlockType & StringRepresentable

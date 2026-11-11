@@ -1,5 +1,5 @@
 
-package forestry.core.gui.elements;
+package dragonshoard.forestry.core.gui.elements;
 
 import javax.annotation.Nullable;
 
@@ -24,8 +24,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-import forestry.core.gui.Drawable;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.Drawable;
+import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class TankElement extends GuiElement {

@@ -1,4 +1,4 @@
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import javax.annotation.Nullable;
 

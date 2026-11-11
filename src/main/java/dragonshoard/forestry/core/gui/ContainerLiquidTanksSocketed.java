@@ -1,5 +1,5 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -15,8 +15,8 @@ import net.minecraftforge.fluids.IFluidTank;
 
 import java.util.List;
 
-import forestry.core.circuits.ISocketable;
-import forestry.core.tiles.ILiquidTankTile;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 
 public abstract class ContainerLiquidTanksSocketed<
         T extends BlockEntity & ILiquidTankTile & ISocketable>

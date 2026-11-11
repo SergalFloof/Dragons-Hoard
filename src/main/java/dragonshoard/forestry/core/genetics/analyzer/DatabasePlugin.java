@@ -1,11 +1,11 @@
-package forestry.core.genetics.analyzer;
+package dragonshoard.forestry.core.genetics.analyzer;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.genetics.IDatabasePlugin;
-import forestry.api.genetics.IDatabaseTab;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IDatabasePlugin;
+import dragonshoard.forestry.api.genetics.IDatabaseTab;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 @SideOnly(Side.CLIENT)
 public abstract class DatabasePlugin<I extends IIndividual> implements IDatabasePlugin<I> {

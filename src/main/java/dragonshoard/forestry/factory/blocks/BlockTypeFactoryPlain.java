@@ -1,16 +1,16 @@
-package forestry.factory.blocks;
+package dragonshoard.forestry.factory.blocks;
 
 import java.util.function.Supplier;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import forestry.core.blocks.IBlockType;
-import forestry.core.blocks.IMachineProperties;
-import forestry.core.blocks.MachineProperties;
-import forestry.core.tiles.TileForestry;
-import forestry.factory.tiles.TileFabricator;
-import forestry.factory.tiles.TileRaintank;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.core.blocks.IBlockType;
+import dragonshoard.forestry.core.blocks.IMachineProperties;
+import dragonshoard.forestry.core.blocks.MachineProperties;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.factory.tiles.TileFabricator;
+import dragonshoard.forestry.factory.tiles.TileRaintank;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeFactoryPlain implements IBlockType {
 

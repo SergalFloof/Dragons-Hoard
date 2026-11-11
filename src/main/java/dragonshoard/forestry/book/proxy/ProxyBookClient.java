@@ -1,4 +1,4 @@
-package forestry.book.proxy;
+package dragonshoard.forestry.book.proxy;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -7,8 +7,8 @@ import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.BookManager;
-import forestry.book.BookLoader;
+import dragonshoard.forestry.api.book.BookManager;
+import dragonshoard.forestry.book.BookLoader;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)

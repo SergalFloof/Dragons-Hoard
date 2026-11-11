@@ -1,15 +1,15 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBeeHousingInventory;
-import forestry.core.inventory.InventoryAdapterRestricted;
-import forestry.core.utils.InventoryUtil;
-import forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
+import dragonshoard.forestry.core.inventory.InventoryAdapterRestricted;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.core.utils.SlotUtil;
 
 public class InventoryBeeHousing extends InventoryAdapterRestricted
         implements IBeeHousingInventory {

@@ -1,14 +1,14 @@
 
-package forestry.apiculture.genetics.alleles;
+package dragonshoard.forestry.apiculture.genetics.alleles;
 
 import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.world.effect.MobEffects;
 
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.apiculture.IAlleleBeeEffect;
-import forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
+import dragonshoard.forestry.api.genetics.AlleleManager;
 
 public class AlleleEffects {
 

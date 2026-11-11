@@ -1,5 +1,5 @@
 
-package forestry.apiculture.blocks;
+package dragonshoard.forestry.apiculture.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,9 +13,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-import forestry.apiculture.ModuleApiculture;
-import forestry.core.config.Constants;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public class BlockStump extends TorchBlock {
 

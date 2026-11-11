@@ -1,4 +1,4 @@
-package forestry.core.network;
+package dragonshoard.forestry.core.network;
 
 import java.io.IOException;
 
@@ -13,7 +13,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
-import forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.Log;
 
 public final class PacketHandler {
 

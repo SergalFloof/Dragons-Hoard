@@ -1,4 +1,4 @@
-package forestry.storage.proxy;
+package dragonshoard.forestry.storage.proxy;
 
 public class ProxyCrates {
 

@@ -1,5 +1,5 @@
 
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -15,10 +15,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import forestry.api.apiculture.IBee;
-import forestry.apiculture.network.packets.PacketHabitatBiomePointer;
-import forestry.apiculture.render.TextureHabitatLocator;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.apiculture.network.packets.PacketHabitatBiomePointer;
+import dragonshoard.forestry.apiculture.render.TextureHabitatLocator;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class HabitatLocatorLogic {
     private static final int MAX_CHECKS_PER_TICK = 100;

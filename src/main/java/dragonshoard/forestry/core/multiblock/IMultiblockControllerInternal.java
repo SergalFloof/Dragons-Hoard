@@ -1,4 +1,4 @@
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import java.util.Set;
 
@@ -8,14 +8,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.core.IErrorLogicSource;
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.api.multiblock.IMultiblockController;
-import forestry.core.network.IStreamableGui;
-import forestry.core.owner.IOwnedTile;
-import forestry.core.tiles.IClimatised;
+import dragonshoard.forestry.api.core.IErrorLogicSource;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.api.multiblock.IMultiblockController;
+import dragonshoard.forestry.core.network.IStreamableGui;
+import dragonshoard.forestry.core.owner.IOwnedTile;
+import dragonshoard.forestry.core.tiles.IClimatised;
 
 // Internal implementation of IMultiblockController.
 public interface IMultiblockControllerInternal extends

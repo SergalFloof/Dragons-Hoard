@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -11,8 +11,8 @@ import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 
-import forestry.core.fluids.Fluids;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemRegistryFluids extends ItemRegistry {
 

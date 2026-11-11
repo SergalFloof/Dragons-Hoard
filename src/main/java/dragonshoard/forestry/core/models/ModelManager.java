@@ -1,5 +1,5 @@
 
-package forestry.core.models;
+package dragonshoard.forestry.core.models;
 
 import com.google.common.base.Preconditions;
 
@@ -29,13 +29,13 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.api.core.IStateMapperRegister;
-import forestry.core.blocks.IColoredBlock;
-import forestry.core.config.Constants;
-import forestry.core.items.IColoredItem;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IStateMapperRegister;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.items.IColoredItem;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelManager implements IModelManager {

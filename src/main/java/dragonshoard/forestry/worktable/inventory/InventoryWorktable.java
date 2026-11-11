@@ -1,10 +1,10 @@
-package forestry.worktable.inventory;
+package dragonshoard.forestry.worktable.inventory;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.SlotUtil;
-import forestry.worktable.tiles.TileWorktable;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.worktable.tiles.TileWorktable;
 
 public class InventoryWorktable extends InventoryAdapterTile<TileWorktable> {
 	public final static short SLOT_INVENTORY_1 = 0;

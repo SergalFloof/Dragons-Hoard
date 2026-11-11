@@ -1,7 +1,7 @@
-package forestry.factory.circuits;
+package dragonshoard.forestry.factory.circuits;
 
-import forestry.core.circuits.Circuit;
-import forestry.core.circuits.ISpeedUpgradable;
+import dragonshoard.forestry.core.circuits.Circuit;
+import dragonshoard.forestry.core.circuits.ISpeedUpgradable;
 
 public class CircuitSpeedUpgrade extends Circuit {
 

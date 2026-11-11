@@ -1,11 +1,11 @@
 
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.Drawable;
+import dragonshoard.forestry.core.gui.Drawable;
 
 @OnlyIn(Dist.CLIENT)
 public class WidgetSlider extends Widget {

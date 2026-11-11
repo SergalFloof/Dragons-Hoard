@@ -1,23 +1,23 @@
-package forestry.factory.blocks;
+package dragonshoard.forestry.factory.blocks;
 
-import forestry.core.blocks.IBlockTypeTesr;
-import forestry.core.blocks.IMachinePropertiesTesr;
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.config.Constants;
-import forestry.core.proxy.Proxies;
-import forestry.core.tiles.TileBase;
-import forestry.core.tiles.TileMill;
+import dragonshoard.forestry.core.blocks.IBlockTypeTesr;
+import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.tiles.TileBase;
+import dragonshoard.forestry.core.tiles.TileMill;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import forestry.factory.tiles.TileBottler;
-import forestry.factory.tiles.TileCarpenter;
-import forestry.factory.tiles.TileCentrifuge;
-import forestry.factory.tiles.TileFermenter;
-import forestry.factory.tiles.TileMillRainmaker;
-import forestry.factory.tiles.TileMoistener;
-import forestry.factory.tiles.TileSqueezer;
-import forestry.factory.tiles.TileStill;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.factory.tiles.TileBottler;
+import dragonshoard.forestry.factory.tiles.TileCarpenter;
+import dragonshoard.forestry.factory.tiles.TileCentrifuge;
+import dragonshoard.forestry.factory.tiles.TileFermenter;
+import dragonshoard.forestry.factory.tiles.TileMillRainmaker;
+import dragonshoard.forestry.factory.tiles.TileMoistener;
+import dragonshoard.forestry.factory.tiles.TileSqueezer;
+import dragonshoard.forestry.factory.tiles.TileStill;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeFactoryTesr implements IBlockTypeTesr {
 	BOTTLER(TileBottler.class, "bottler", BlockEntityRegistration.BOTTLER),

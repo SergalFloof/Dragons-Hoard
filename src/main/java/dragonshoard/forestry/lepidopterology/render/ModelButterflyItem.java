@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.render;
+package dragonshoard.forestry.lepidopterology.render;
 
 import java.util.concurrent.TimeUnit;
 
@@ -40,10 +40,10 @@ import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
 import net.minecraftforge.client.model.geometry.IGeometryLoader;
 import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 
-import forestry.api.genetics.IAlleleFloat;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.core.genetics.Genome;
+import dragonshoard.forestry.api.genetics.IAlleleFloat;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.core.genetics.Genome;
 
 @OnlyIn(Dist.CLIENT)
 public final class ModelButterflyItem {

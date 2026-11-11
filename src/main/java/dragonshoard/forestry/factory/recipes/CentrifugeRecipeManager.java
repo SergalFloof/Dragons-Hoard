@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -8,9 +8,9 @@ import java.util.Set;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.recipes.ICentrifugeManager;
-import forestry.api.recipes.ICentrifugeRecipe;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.api.recipes.ICentrifugeManager;
+import dragonshoard.forestry.api.recipes.ICentrifugeRecipe;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class CentrifugeRecipeManager implements ICentrifugeManager {
 

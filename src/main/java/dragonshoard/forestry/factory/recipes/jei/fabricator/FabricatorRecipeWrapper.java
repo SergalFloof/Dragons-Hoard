@@ -1,4 +1,4 @@
-package forestry.factory.recipes.jei.fabricator;
+package dragonshoard.forestry.factory.recipes.jei.fabricator;
 /*
 import java.util.ArrayList;
 import java.util.Collections;
@@ -7,8 +7,8 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 
-import forestry.api.recipes.IFabricatorRecipe;
-import forestry.core.recipes.jei.ForestryRecipeWrapper;
+import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeWrapper;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;

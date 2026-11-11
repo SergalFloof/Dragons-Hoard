@@ -1,7 +1,7 @@
-package forestry.energy.proxy;
+package dragonshoard.forestry.energy.proxy;
 
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.tiles.TileEngine;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.tiles.TileEngine;
 
 public class ProxyEnergy {
     public <T extends TileEngine> void setRenderDefaultEngine(

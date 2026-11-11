@@ -1,5 +1,5 @@
 
-package forestry.factory.tiles;
+package dragonshoard.forestry.factory.tiles;
 
 import javax.annotation.Nullable;
 
@@ -19,28 +19,28 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-import forestry.api.core.IErrorLogic;
-import forestry.api.recipes.IFabricatorRecipe;
-import forestry.api.recipes.IFabricatorSmeltingRecipe;
-import forestry.core.errors.EnumErrorCode;
-import forestry.core.fluids.FilteredTank;
-import forestry.core.fluids.TankManager;
-import forestry.core.inventory.IInventoryAdapter;
-import forestry.core.inventory.InventoryAdapter;
-import forestry.core.inventory.InventoryGhostCrafting;
-import forestry.core.inventory.wrappers.InventoryMapper;
-import forestry.core.items.ICraftingPlan;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.recipes.RecipePair;
-import forestry.core.tiles.ILiquidTankTile;
-import forestry.core.tiles.TilePowered;
-import forestry.core.utils.InventoryUtil;
-import forestry.factory.gui.ContainerFabricator;
-import forestry.factory.gui.GuiFabricator;
-import forestry.factory.inventory.InventoryFabricator;
-import forestry.factory.recipes.FabricatorRecipeManager;
-import forestry.factory.recipes.FabricatorSmeltingRecipeManager;
-import forestry.worktable.inventory.InventoryCraftingForestry;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
+import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
+import dragonshoard.forestry.core.errors.EnumErrorCode;
+import dragonshoard.forestry.core.fluids.FilteredTank;
+import dragonshoard.forestry.core.fluids.TankManager;
+import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.core.inventory.InventoryAdapter;
+import dragonshoard.forestry.core.inventory.InventoryGhostCrafting;
+import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
+import dragonshoard.forestry.core.items.ICraftingPlan;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.recipes.RecipePair;
+import dragonshoard.forestry.core.tiles.ILiquidTankTile;
+import dragonshoard.forestry.core.tiles.TilePowered;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.factory.gui.ContainerFabricator;
+import dragonshoard.forestry.factory.gui.GuiFabricator;
+import dragonshoard.forestry.factory.inventory.InventoryFabricator;
+import dragonshoard.forestry.factory.recipes.FabricatorRecipeManager;
+import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
+import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 
 public class TileFabricator extends TilePowered implements ILiquidTankTile {
 

@@ -1,9 +1,9 @@
-package forestry.farming.logic;
+package dragonshoard.forestry.farming.logic;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.farming.IFarmProperties;
-import forestry.api.farming.ISimpleFarmLogic;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
 
 public class FarmLogicSimple extends FarmLogicCrops {
 

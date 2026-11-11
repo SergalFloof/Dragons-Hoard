@@ -1,16 +1,16 @@
 
-package forestry.lepidopterology;
+package dragonshoard.forestry.lepidopterology;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IFilterData;
-import forestry.api.genetics.IFilterRule;
-import forestry.api.genetics.IFilterRuleType;
-import forestry.api.genetics.IIndividual;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.sorting.DefaultFilterRuleType;
+import dragonshoard.forestry.api.genetics.IFilterData;
+import dragonshoard.forestry.api.genetics.IFilterRule;
+import dragonshoard.forestry.api.genetics.IFilterRuleType;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.sorting.DefaultFilterRuleType;
 
 public enum LepidopterologyFilterRule implements IFilterRule {
 

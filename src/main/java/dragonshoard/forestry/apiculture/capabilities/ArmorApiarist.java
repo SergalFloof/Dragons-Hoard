@@ -1,11 +1,11 @@
-package forestry.apiculture.capabilities;
+package dragonshoard.forestry.apiculture.capabilities;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.IArmorApiarist;
+import dragonshoard.forestry.api.apiculture.IArmorApiarist;
 
 public class ArmorApiarist implements IArmorApiarist {
 

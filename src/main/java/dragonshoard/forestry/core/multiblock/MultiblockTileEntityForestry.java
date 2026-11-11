@@ -1,4 +1,4 @@
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import javax.annotation.Nullable;
 
@@ -13,16 +13,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import forestry.api.core.ILocatable;
-import forestry.api.multiblock.IMultiblockLogic;
-import forestry.api.multiblock.MultiblockTileEntityBase;
-import forestry.core.config.Constants;
-import forestry.core.gui.GuiHandler;
-import forestry.core.gui.IGuiHandlerTile;
-import forestry.core.inventory.FakeInventoryAdapter;
-import forestry.core.inventory.IInventoryAdapter;
-import forestry.core.tiles.IFilterSlotDelegate;
-import forestry.core.utils.PlayerUtil;
+import dragonshoard.forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogic;
+import dragonshoard.forestry.api.multiblock.MultiblockTileEntityBase;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.GuiHandler;
+import dragonshoard.forestry.core.gui.IGuiHandlerTile;
+import dragonshoard.forestry.core.inventory.FakeInventoryAdapter;
+import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.core.utils.PlayerUtil;
 
 public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic>
         extends MultiblockTileEntityBase<T>

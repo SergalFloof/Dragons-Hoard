@@ -1,10 +1,10 @@
-package forestry.apiculture.trigger;
+package dragonshoard.forestry.apiculture.trigger;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.apiculture.inventory.InventoryApiary;
-import forestry.apiculture.tiles.TileApiary;
-import forestry.core.triggers.Trigger;
+import dragonshoard.forestry.apiculture.inventory.InventoryApiary;
+import dragonshoard.forestry.apiculture.tiles.TileApiary;
+import dragonshoard.forestry.core.triggers.Trigger;
 
 public class TriggerNoFrames extends Trigger {
 

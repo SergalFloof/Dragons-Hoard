@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.commands;
+package dragonshoard.forestry.arboriculture.commands;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -8,15 +8,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import forestry.api.arboriculture.IAlleleTreeSpecies;
-import forestry.api.arboriculture.ITree;
-import forestry.api.arboriculture.ITreeGenome;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.core.commands.SpeciesNotFoundException;
-import forestry.core.utils.BlockUtil;
-import forestry.core.worldgen.WorldGenBase;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.commands.SpeciesNotFoundException;
+import dragonshoard.forestry.core.utils.BlockUtil;
+import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
 public final class TreeGenHelper {
 

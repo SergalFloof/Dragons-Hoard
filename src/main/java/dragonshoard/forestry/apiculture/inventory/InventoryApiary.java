@@ -1,4 +1,4 @@
-package forestry.apiculture.inventory;
+package dragonshoard.forestry.apiculture.inventory;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -7,13 +7,13 @@ import java.util.Collection;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeekeepingMode;
-import forestry.api.apiculture.IHiveFrame;
-import forestry.apiculture.InventoryBeeHousing;
-import forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeekeepingMode;
+import dragonshoard.forestry.api.apiculture.IHiveFrame;
+import dragonshoard.forestry.apiculture.InventoryBeeHousing;
+import dragonshoard.forestry.core.utils.SlotUtil;
 
 public class InventoryApiary extends InventoryBeeHousing implements IApiaryInventory {
 

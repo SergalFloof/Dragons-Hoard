@@ -1,5 +1,5 @@
 
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import java.util.Set;
 
@@ -12,10 +12,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import forestry.api.modules.ForestryModule;
-import forestry.api.modules.IForestryModule;
-import forestry.core.config.Constants;
-import forestry.modules.ModuleManager;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.modules.ModuleManager;
 
 public final class CommandModules {
 

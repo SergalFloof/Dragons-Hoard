@@ -1,4 +1,4 @@
-package forestry.modules;
+package dragonshoard.forestry.modules;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
@@ -26,15 +26,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.modules.ForestryModule;
-import forestry.api.modules.IForestryModule;
-import forestry.api.modules.IModuleContainer;
-import forestry.api.modules.IModuleManager;
-import forestry.core.IPickupHandler;
-import forestry.core.IResupplyHandler;
-import forestry.core.ISaveEventHandler;
-import forestry.core.utils.Log;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.api.modules.IModuleContainer;
+import dragonshoard.forestry.api.modules.IModuleManager;
+import dragonshoard.forestry.core.IPickupHandler;
+import dragonshoard.forestry.core.IResupplyHandler;
+import dragonshoard.forestry.core.ISaveEventHandler;
+import dragonshoard.forestry.core.utils.Log;
 
 public class ModuleManager implements IModuleManager {
 

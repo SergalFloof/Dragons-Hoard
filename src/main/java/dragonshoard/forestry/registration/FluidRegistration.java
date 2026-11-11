@@ -1,5 +1,5 @@
 
-package forestry.registration;
+package dragonshoard.forestry.registration;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -19,12 +19,12 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.fuels.EngineBronzeFuel;
-import forestry.api.fuels.FuelManager;
-import forestry.core.config.Constants;
-import forestry.core.fluids.Fluids;
-import forestry.core.fluids.BlockForestryFluid;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.fuels.EngineBronzeFuel;
+import dragonshoard.forestry.api.fuels.FuelManager;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.fluids.BlockForestryFluid;
 
 public final class FluidRegistration {
 

@@ -1,4 +1,4 @@
-package forestry.apiculture.genetics.alleles;
+package dragonshoard.forestry.apiculture.genetics.alleles;
 
 import java.util.List;
 
@@ -10,17 +10,17 @@ import net.minecraft.core.Vec3i;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IAlleleBeeEffect;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.apiculture.IBeekeepingLogic;
-import forestry.api.genetics.IEffectData;
-import forestry.core.config.Constants;
-import forestry.core.genetics.alleles.AlleleCategorized;
-import forestry.core.render.ParticleRender;
-import forestry.core.utils.VectUtil;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
+import dragonshoard.forestry.core.render.ParticleRender;
+import dragonshoard.forestry.core.utils.VectUtil;
 
 public abstract class AlleleEffect extends AlleleCategorized implements IAlleleBeeEffect {
 

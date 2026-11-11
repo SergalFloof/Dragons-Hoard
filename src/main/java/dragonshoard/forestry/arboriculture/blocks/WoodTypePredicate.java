@@ -1,10 +1,10 @@
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import com.google.common.base.Predicate;
 
 import javax.annotation.Nullable;
 
-import forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
 
 public class WoodTypePredicate implements Predicate<IWoodType> {
 	private final int minWoodTypeMeta;

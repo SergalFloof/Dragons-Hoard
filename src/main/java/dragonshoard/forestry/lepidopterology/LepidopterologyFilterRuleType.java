@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology;
+package dragonshoard.forestry.lepidopterology;
 
 import java.util.Locale;
 
@@ -7,13 +7,13 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IFilterData;
-import forestry.api.genetics.IFilterRule;
-import forestry.api.genetics.IFilterRuleType;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IFilterData;
+import dragonshoard.forestry.api.genetics.IFilterRule;
+import dragonshoard.forestry.api.genetics.IFilterRuleType;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
 
 public enum LepidopterologyFilterRuleType implements IFilterRuleType {
 

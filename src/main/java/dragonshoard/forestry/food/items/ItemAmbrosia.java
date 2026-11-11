@@ -1,4 +1,4 @@
-package forestry.food.items;
+package dragonshoard.forestry.food.items;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -6,8 +6,8 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.config.Constants;
-import forestry.core.items.ItemForestryFood;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.items.ItemForestryFood;
 
 public class ItemAmbrosia extends ItemForestryFood {
 

@@ -1,7 +1,7 @@
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
-import forestry.core.utils.StringUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class GenericRatings {
 

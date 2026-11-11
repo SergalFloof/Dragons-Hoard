@@ -1,6 +1,6 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
-import forestry.core.genetics.Branch;
+import dragonshoard.forestry.core.genetics.Branch;
 
 public class BranchBees extends Branch {
 

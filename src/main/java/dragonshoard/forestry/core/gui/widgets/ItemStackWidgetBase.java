@@ -1,12 +1,12 @@
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
 
 public abstract class ItemStackWidgetBase extends Widget {
 

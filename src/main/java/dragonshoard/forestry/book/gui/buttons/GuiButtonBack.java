@@ -1,5 +1,5 @@
 
-package forestry.book.gui.buttons;
+package dragonshoard.forestry.book.gui.buttons;
 
 import javax.annotation.Nullable;
 
@@ -8,9 +8,9 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
-import forestry.book.gui.GuiForesterBook;
-import forestry.core.gui.tooltips.IToolTipProvider;
-import forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 
 public class GuiButtonBack extends AbstractWidget implements IToolTipProvider {
 

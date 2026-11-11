@@ -1,5 +1,5 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -9,15 +9,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuitBoard;
-import forestry.core.circuits.ISocketable;
-import forestry.core.circuits.ISolderingIron;
-import forestry.core.network.packets.PacketChipsetClick;
-import forestry.core.network.packets.PacketSocketUpdate;
-import forestry.core.network.packets.PacketSolderingIronClick;
-import forestry.core.utils.InventoryUtil;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuitBoard;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.circuits.ISolderingIron;
+import dragonshoard.forestry.core.network.packets.PacketChipsetClick;
+import dragonshoard.forestry.core.network.packets.PacketSocketUpdate;
+import dragonshoard.forestry.core.network.packets.PacketSolderingIronClick;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class ContainerSocketedHelper<T extends BlockEntity & ISocketable>
         implements IContainerSocketed {

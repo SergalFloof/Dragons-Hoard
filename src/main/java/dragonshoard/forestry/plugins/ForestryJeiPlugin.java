@@ -1,14 +1,14 @@
-package forestry.plugins;
+package dragonshoard.forestry.plugins;
 
 import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.ModuleCore;
-import forestry.core.blocks.BlockRegistryCore;
-import forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.blocks.BlockRegistryCore;
+import dragonshoard.forestry.core.items.ItemRegistryCore;
 //import forestry.core.utils.JeiUtil;
-import forestry.modules.ModuleManager;
+import dragonshoard.forestry.modules.ModuleManager;
 /*
 import mezz.jei.api.IJeiHelpers;
 import mezz.jei.api.IModPlugin;

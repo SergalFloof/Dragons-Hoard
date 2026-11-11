@@ -1,9 +1,9 @@
-package forestry.energy.compat;
+package dragonshoard.forestry.energy.compat;
 
 import net.minecraftforge.energy.IEnergyStorage;
 
-import forestry.energy.EnergyManager;
-import forestry.energy.EnergyTransferMode;
+import dragonshoard.forestry.energy.EnergyManager;
+import dragonshoard.forestry.energy.EnergyTransferMode;
 
 /**
  * Wraps an {@link EnergyManager} to provide restrictions on extraction of receiving of energy.

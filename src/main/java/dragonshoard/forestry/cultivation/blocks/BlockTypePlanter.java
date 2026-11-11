@@ -1,7 +1,7 @@
-package forestry.cultivation.blocks;
+package dragonshoard.forestry.cultivation.blocks;
 
-import forestry.core.blocks.IBlockTypeCustom;
-import forestry.core.blocks.IMachineProperties;
+import dragonshoard.forestry.core.blocks.IBlockTypeCustom;
+import dragonshoard.forestry.core.blocks.IMachineProperties;
 
 /**
  * Legacy single-block planter types are temporarily disabled.

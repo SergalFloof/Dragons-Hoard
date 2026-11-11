@@ -1,9 +1,9 @@
 
-package forestry.farming.triggers;
+package dragonshoard.forestry.farming.triggers;
 
 import java.util.List;
 
-import forestry.core.triggers.Trigger;
+import dragonshoard.forestry.core.triggers.Trigger;
 
 public class FarmingTriggers {
 

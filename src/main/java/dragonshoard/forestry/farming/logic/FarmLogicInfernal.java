@@ -1,5 +1,5 @@
 
-package forestry.farming.logic;
+package dragonshoard.forestry.farming.logic;
 
 import java.util.Collection;
 import java.util.Stack;
@@ -10,12 +10,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.farming.FarmDirection;
-import forestry.api.farming.ICrop;
-import forestry.api.farming.IFarmHousing;
-import forestry.api.farming.IFarmProperties;
-import forestry.api.farming.IFarmable;
-import forestry.core.utils.BlockUtil;
+import dragonshoard.forestry.api.farming.FarmDirection;
+import dragonshoard.forestry.api.farming.ICrop;
+import dragonshoard.forestry.api.farming.IFarmHousing;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.IFarmable;
+import dragonshoard.forestry.core.utils.BlockUtil;
 
 public class FarmLogicInfernal extends FarmLogicHomogeneous {
 

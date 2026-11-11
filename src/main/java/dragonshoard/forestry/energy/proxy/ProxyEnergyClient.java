@@ -1,4 +1,4 @@
-package forestry.energy.proxy;
+package dragonshoard.forestry.energy.proxy;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -6,12 +6,12 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.config.Constants;
-import forestry.core.tiles.TileEngine;
-import forestry.energy.blocks.BlockTypeEngine;
-import forestry.energy.render.RenderEngine;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.tiles.TileEngine;
+import dragonshoard.forestry.energy.blocks.BlockTypeEngine;
+import dragonshoard.forestry.energy.render.RenderEngine;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(

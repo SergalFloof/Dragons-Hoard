@@ -1,4 +1,4 @@
-package forestry.factory.recipes.jei.centrifuge;
+package dragonshoard.forestry.factory.recipes.jei.centrifuge;
 /*
 import java.util.Comparator;
 import java.util.List;
@@ -12,10 +12,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
-import forestry.core.recipes.jei.ForestryRecipeCategory;
-import forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import forestry.core.recipes.jei.ForestryTooltipCallback;
-import forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
+import dragonshoard.forestry.core.recipes.jei.ForestryTooltipCallback;
+import dragonshoard.forestry.core.render.ForestryResource;
 
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.gui.IDrawableAnimated;

@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -8,7 +8,7 @@ import java.util.Random;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
 
-import forestry.api.recipes.ICentrifugeRecipe;
+import dragonshoard.forestry.api.recipes.ICentrifugeRecipe;
 
 public class CentrifugeRecipe implements ICentrifugeRecipe {
 

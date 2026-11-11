@@ -1,4 +1,4 @@
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import java.util.List;
 
@@ -10,8 +10,8 @@ import net.minecraft.world.item.crafting.Recipe;
 
 import net.minecraftforge.common.ForgeHooks;
 
-import forestry.worktable.inventory.InventoryCraftingForestry;
-import forestry.worktable.tiles.ICrafterWorktable;
+import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
+import dragonshoard.forestry.worktable.tiles.ICrafterWorktable;
 
 public class SlotCrafter extends Slot {
     /**

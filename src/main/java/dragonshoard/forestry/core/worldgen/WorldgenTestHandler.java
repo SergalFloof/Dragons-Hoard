@@ -1,4 +1,4 @@
-package forestry.core.worldgen;
+package dragonshoard.forestry.core.worldgen;
 
 import java.util.Random;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -14,11 +14,11 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import forestry.apiculture.worldgen.HiveDecorator;
-import forestry.arboriculture.worldgen.TreeDecorator;
-import forestry.lepidopterology.worldgen.CocoonDecorator;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.apiculture.worldgen.HiveDecorator;
+import dragonshoard.forestry.arboriculture.worldgen.TreeDecorator;
+import dragonshoard.forestry.lepidopterology.worldgen.CocoonDecorator;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 /**
  * Runs Forestry's decorators once for each newly generated chunk.

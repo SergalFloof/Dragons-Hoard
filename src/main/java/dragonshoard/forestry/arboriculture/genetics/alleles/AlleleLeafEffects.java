@@ -1,8 +1,8 @@
-package forestry.arboriculture.genetics.alleles;
+package dragonshoard.forestry.arboriculture.genetics.alleles;
 
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.genetics.AlleleManager;
-import forestry.core.genetics.alleles.Allele;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.core.genetics.alleles.Allele;
 
 public class AlleleLeafEffects {
 	public static final Allele leavesNone = new AlleleLeafEffectNone();

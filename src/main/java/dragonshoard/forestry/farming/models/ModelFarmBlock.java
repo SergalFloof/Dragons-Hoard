@@ -1,5 +1,5 @@
 
-package forestry.farming.models;
+package dragonshoard.forestry.farming.models;
 
 import java.util.Objects;
 
@@ -16,11 +16,11 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelProperty;
 
-import forestry.core.models.DefaultTextureGetter;
-import forestry.core.models.ModelBlockCached;
-import forestry.farming.blocks.BlockFarm;
-import forestry.farming.blocks.EnumFarmBlockType;
-import forestry.farming.tiles.TileFarm;
+import dragonshoard.forestry.core.models.DefaultTextureGetter;
+import dragonshoard.forestry.core.models.ModelBlockCached;
+import dragonshoard.forestry.farming.blocks.BlockFarm;
+import dragonshoard.forestry.farming.blocks.EnumFarmBlockType;
+import dragonshoard.forestry.farming.tiles.TileFarm;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelFarmBlock

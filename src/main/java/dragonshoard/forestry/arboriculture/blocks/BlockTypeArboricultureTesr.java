@@ -1,16 +1,16 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import net.minecraft.world.phys.AABB;
 
-import forestry.arboriculture.tiles.TileArboristChest;
-import forestry.core.blocks.IBlockTypeTesr;
-import forestry.core.blocks.IMachinePropertiesTesr;
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.config.Constants;
-import forestry.core.proxy.Proxies;
-import forestry.core.tiles.TileNaturalistChest;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.arboriculture.tiles.TileArboristChest;
+import dragonshoard.forestry.core.blocks.IBlockTypeTesr;
+import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeArboricultureTesr implements IBlockTypeTesr {
 

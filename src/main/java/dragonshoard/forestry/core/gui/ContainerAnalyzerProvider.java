@@ -1,5 +1,5 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import javax.annotation.Nullable;
 
@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.core.gui.slots.SlotLockable;
+import dragonshoard.forestry.core.gui.slots.SlotLockable;
 
 public class ContainerAnalyzerProvider<T extends BlockEntity>
         extends ContainerTile<T>

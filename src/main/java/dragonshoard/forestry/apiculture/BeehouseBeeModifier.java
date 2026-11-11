@@ -1,9 +1,9 @@
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import javax.annotation.Nullable;
 
-import forestry.api.apiculture.DefaultBeeModifier;
-import forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
 
 public class BeehouseBeeModifier extends DefaultBeeModifier {
 	@Override

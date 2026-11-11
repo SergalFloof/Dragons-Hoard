@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import java.util.Locale;
 
@@ -10,12 +10,12 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.core.config.Constants;
-import forestry.core.proxy.Proxies;
-import forestry.core.utils.Log;
-import forestry.core.utils.MigrationHelper;
-import forestry.modules.InternalModuleHandler;
-import forestry.modules.ModuleManager;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.MigrationHelper;
+import dragonshoard.forestry.modules.InternalModuleHandler;
+import dragonshoard.forestry.modules.ModuleManager;
 
 public abstract class BlockRegistry {
 

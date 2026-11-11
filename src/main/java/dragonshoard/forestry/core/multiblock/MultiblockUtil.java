@@ -1,5 +1,5 @@
 
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,10 +12,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.chunk.LevelChunk;
 
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.api.multiblock.IMultiblockController;
-import forestry.api.multiblock.IMultiblockLogic;
-import forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.api.multiblock.IMultiblockController;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogic;
+import dragonshoard.forestry.core.tiles.TileUtil;
 
 public final class MultiblockUtil {
 

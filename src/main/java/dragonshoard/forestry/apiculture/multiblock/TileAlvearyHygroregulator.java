@@ -1,5 +1,5 @@
 
-package forestry.apiculture.multiblock;
+package dragonshoard.forestry.apiculture.multiblock;
 
 import javax.annotation.Nullable;
 
@@ -17,19 +17,19 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-import forestry.api.climate.IClimateControlled;
-import forestry.api.multiblock.IAlvearyComponent;
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.api.recipes.IHygroregulatorRecipe;
-import forestry.apiculture.blocks.BlockAlvearyType;
-import forestry.apiculture.inventory.InventoryHygroregulator;
-import forestry.core.config.Constants;
-import forestry.core.fluids.FilteredTank;
-import forestry.core.fluids.FluidHelper;
-import forestry.core.fluids.TankManager;
-import forestry.core.inventory.IInventoryAdapter;
-import forestry.core.recipes.HygroregulatorManager;
-import forestry.core.tiles.ILiquidTankTile;
+import dragonshoard.forestry.api.climate.IClimateControlled;
+import dragonshoard.forestry.api.multiblock.IAlvearyComponent;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.api.recipes.IHygroregulatorRecipe;
+import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
+import dragonshoard.forestry.apiculture.inventory.InventoryHygroregulator;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.FilteredTank;
+import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.forestry.core.fluids.TankManager;
+import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.core.recipes.HygroregulatorManager;
+import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 
 import net.minecraft.world.level.block.state.BlockState;
 

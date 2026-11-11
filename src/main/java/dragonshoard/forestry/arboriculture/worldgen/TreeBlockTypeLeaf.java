@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import javax.annotation.Nullable;
 
@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.api.world.ITreeGenData;
 
 public class TreeBlockTypeLeaf implements ITreeBlockType {
 

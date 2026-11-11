@@ -1,4 +1,4 @@
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,15 +10,15 @@ import net.minecraft.core.NonNullList;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.genetics.DatabaseMode;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.core.config.Config;
-import forestry.core.genetics.analyzer.DatabasePlugin;
-import forestry.core.genetics.analyzer.MutationsTab;
-import forestry.lepidopterology.ModuleLepidopterology;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.genetics.DatabaseMode;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.genetics.analyzer.DatabasePlugin;
+import dragonshoard.forestry.core.genetics.analyzer.MutationsTab;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 @SideOnly(Side.CLIENT)
 public class ButterflyPlugin extends DatabasePlugin<IButterfly> {

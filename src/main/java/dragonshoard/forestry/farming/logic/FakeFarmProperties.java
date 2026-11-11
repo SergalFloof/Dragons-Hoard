@@ -1,4 +1,4 @@
-package forestry.farming.logic;
+package dragonshoard.forestry.farming.logic;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -6,11 +6,11 @@ import java.util.Collections;
 
 
 
-import forestry.api.farming.IFarmLogic;
-import forestry.api.farming.IFarmProperties;
-import forestry.api.farming.IFarmable;
-import forestry.api.farming.IFarmableInfo;
-import forestry.api.farming.ISoil;
+import dragonshoard.forestry.api.farming.IFarmLogic;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.api.farming.IFarmable;
+import dragonshoard.forestry.api.farming.IFarmableInfo;
+import dragonshoard.forestry.api.farming.ISoil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 

@@ -1,5 +1,5 @@
 
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
 import javax.annotation.Nullable;
 
@@ -26,27 +26,27 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IIndividual;
-import forestry.core.config.Config;
-import forestry.core.config.Constants;
-import forestry.core.errors.EnumErrorCode;
-import forestry.core.fluids.FilteredTank;
-import forestry.core.fluids.FluidHelper;
-import forestry.core.fluids.Fluids;
-import forestry.core.fluids.TankManager;
-import forestry.core.gui.ContainerAnalyzer;
-import forestry.core.gui.GuiAnalyzer;
-import forestry.core.inventory.InventoryAnalyzer;
-import forestry.core.inventory.wrappers.InventoryMapper;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.network.packets.PacketItemStackDisplay;
-import forestry.core.utils.GeneticsUtil;
-import forestry.core.utils.InventoryUtil;
-import forestry.core.utils.NetworkUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.errors.EnumErrorCode;
+import dragonshoard.forestry.core.fluids.FilteredTank;
+import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.fluids.TankManager;
+import dragonshoard.forestry.core.gui.ContainerAnalyzer;
+import dragonshoard.forestry.core.gui.GuiAnalyzer;
+import dragonshoard.forestry.core.inventory.InventoryAnalyzer;
+import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.packets.PacketItemStackDisplay;
+import dragonshoard.forestry.core.utils.GeneticsUtil;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 public class TileAnalyzer extends TilePowered
 implements ILiquidTankTile, IItemStackDisplay, MenuProvider {

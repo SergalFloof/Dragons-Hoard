@@ -1,4 +1,4 @@
-package forestry.book.gui.elements;
+package dragonshoard.forestry.book.gui.elements;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,14 +19,14 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraft.world.level.material.Fluid;
 
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-import forestry.api.recipes.IFabricatorRecipe;
-import forestry.api.recipes.IFabricatorSmeltingRecipe;
-import forestry.core.config.Constants;
-import forestry.core.gui.Drawable;
-import forestry.core.gui.elements.IngredientElement;
-import forestry.core.gui.elements.TankElement;
-import forestry.factory.recipes.FabricatorRecipeManager;
-import forestry.factory.recipes.FabricatorSmeltingRecipeManager;
+import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
+import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.Drawable;
+import dragonshoard.forestry.core.gui.elements.IngredientElement;
+import dragonshoard.forestry.core.gui.elements.TankElement;
+import dragonshoard.forestry.factory.recipes.FabricatorRecipeManager;
+import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
 
 @OnlyIn(Dist.CLIENT)
 public class FabricatorElement extends SelectionElement<IFabricatorRecipe> {

@@ -1,5 +1,5 @@
 
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import java.util.IllegalFormatException;
 import java.util.Locale;

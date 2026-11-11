@@ -1,5 +1,5 @@
 
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import javax.annotation.Nullable;
 
@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileForestry;
 
 public class MachinePropertiesTesr<T extends TileForestry>
         extends MachineProperties<T>

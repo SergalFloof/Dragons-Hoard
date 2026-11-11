@@ -1,5 +1,5 @@
 
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import net.minecraft.client.Minecraft;
 

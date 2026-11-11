@@ -1,15 +1,15 @@
-package forestry.farming.gui;
+package dragonshoard.forestry.farming.gui;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.farming.FarmDirection;
-import forestry.api.farming.IFarmLogic;
-import forestry.core.config.Config;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.gui.widgets.Widget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.farming.multiblock.IFarmControllerInternal;
+import dragonshoard.forestry.api.farming.FarmDirection;
+import dragonshoard.forestry.api.farming.IFarmLogic;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.widgets.Widget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.farming.multiblock.IFarmControllerInternal;
 
 public class FarmLogicSlot extends Widget {
 

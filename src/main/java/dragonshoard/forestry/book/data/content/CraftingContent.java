@@ -1,5 +1,5 @@
 
-package forestry.book.data.content;
+package dragonshoard.forestry.book.data.content;
 
 import javax.annotation.Nullable;
 
@@ -13,12 +13,12 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.BookContent;
-import forestry.api.gui.IElementGroup;
-import forestry.api.gui.IGuiElement;
-import forestry.api.gui.IGuiElementFactory;
-import forestry.book.data.CraftingData;
-import forestry.book.gui.elements.CraftingElement;
+import dragonshoard.forestry.api.book.BookContent;
+import dragonshoard.forestry.api.gui.IElementGroup;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.IGuiElementFactory;
+import dragonshoard.forestry.book.data.CraftingData;
+import dragonshoard.forestry.book.gui.elements.CraftingElement;
 
 /**
  * Book content that displays one or more crafting recipes.

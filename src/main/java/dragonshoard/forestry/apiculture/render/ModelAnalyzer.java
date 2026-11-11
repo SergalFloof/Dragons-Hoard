@@ -1,5 +1,5 @@
 
-package forestry.apiculture.render;
+package dragonshoard.forestry.apiculture.render;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -18,7 +18,7 @@ import com.mojang.math.Axis;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.render.ForestryResource;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelAnalyzer {

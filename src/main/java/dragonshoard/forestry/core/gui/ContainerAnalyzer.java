@@ -1,18 +1,18 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.gui.slots.SlotLiquidIn;
-import forestry.core.gui.slots.SlotOutput;
-import forestry.core.gui.slots.SlotWorking;
-import forestry.core.inventory.InventoryAnalyzer;
-import forestry.core.tiles.TileAnalyzer;
-import forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.gui.slots.SlotLiquidIn;
+import dragonshoard.forestry.core.gui.slots.SlotOutput;
+import dragonshoard.forestry.core.gui.slots.SlotWorking;
+import dragonshoard.forestry.core.inventory.InventoryAnalyzer;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ContainerAnalyzer extends ContainerLiquidTanks<TileAnalyzer> {
 

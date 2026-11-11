@@ -1,4 +1,4 @@
-package forestry.core.config;
+package dragonshoard.forestry.core.config;
 
 import java.text.NumberFormat;
 import java.util.Locale;

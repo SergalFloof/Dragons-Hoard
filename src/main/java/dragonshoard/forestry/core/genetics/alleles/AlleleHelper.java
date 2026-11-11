@@ -1,4 +1,4 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -9,20 +9,20 @@ import java.util.Map;
 
 import net.minecraft.core.Vec3i;
 
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleBoolean;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleTolerance;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.apiculture.flowers.FlowerProvider;
-import forestry.core.config.Constants;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleBoolean;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.apiculture.flowers.FlowerProvider;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 public class AlleleHelper implements IAlleleHelper {
 

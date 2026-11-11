@@ -1,5 +1,5 @@
 
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import com.mojang.authlib.GameProfile;
 
@@ -21,13 +21,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.fml.loading.FMLPaths;
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.api.multiblock.IMultiblockController;
-import forestry.core.circuits.ISocketable;
-import forestry.core.multiblock.MultiblockTileEntityForestry;
-import forestry.core.multiblock.MultiblockUtil;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.api.multiblock.IMultiblockController;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.multiblock.MultiblockTileEntityForestry;
+import dragonshoard.forestry.core.multiblock.MultiblockUtil;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public abstract class BlockStructure extends BlockForestry {
 

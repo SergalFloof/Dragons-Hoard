@@ -1,4 +1,4 @@
-package forestry.farming.logic.farmables;
+package dragonshoard.forestry.farming.logic.farmables;
 
 //TODO GrowthCraft for 1.9
 public class FarmableBasicGrowthCraft {

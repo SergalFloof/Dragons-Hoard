@@ -1,5 +1,5 @@
 
-package forestry.apiculture.inventory;
+package dragonshoard.forestry.apiculture.inventory;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -11,16 +11,16 @@ import net.minecraft.world.level.biome.Biome;
 
 import java.util.Set;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IBee;
-import forestry.api.core.IErrorSource;
-import forestry.api.core.IErrorState;
-import forestry.apiculture.ModuleApiculture;
-import forestry.apiculture.items.HabitatLocatorLogic;
-import forestry.apiculture.items.ItemHabitatLocator;
-import forestry.core.errors.EnumErrorCode;
-import forestry.core.inventory.ItemInventory;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.core.IErrorSource;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.apiculture.items.HabitatLocatorLogic;
+import dragonshoard.forestry.apiculture.items.ItemHabitatLocator;
+import dragonshoard.forestry.core.errors.EnumErrorCode;
+import dragonshoard.forestry.core.inventory.ItemInventory;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemInventoryHabitatLocator extends ItemInventory implements IErrorSource {
 

@@ -1,11 +1,11 @@
-package forestry.arboriculture.charcoal.jei;
+package dragonshoard.forestry.arboriculture.charcoal.jei;
 
 import net.minecraft.client.Minecraft;
 //import net.minecraft.item.ItemStack;
 //import net.minecraft.util.ResourceLocation;
 
-import forestry.arboriculture.ModuleCharcoal;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.arboriculture.ModuleCharcoal;
+import dragonshoard.forestry.core.config.Constants;
 //import forestry.core.recipes.jei.ForestryRecipeCategory;
 //import forestry.core.recipes.jei.ForestryTooltipCallback;
 /*

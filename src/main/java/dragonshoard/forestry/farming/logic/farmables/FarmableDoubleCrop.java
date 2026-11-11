@@ -1,13 +1,13 @@
 
-package forestry.farming.logic.farmables;
+package dragonshoard.forestry.farming.logic.farmables;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.farming.ICrop;
-import forestry.farming.logic.crops.CropDestroyDouble;
+import dragonshoard.forestry.api.farming.ICrop;
+import dragonshoard.forestry.farming.logic.crops.CropDestroyDouble;
 
 public class FarmableDoubleCrop extends FarmableBase {
 

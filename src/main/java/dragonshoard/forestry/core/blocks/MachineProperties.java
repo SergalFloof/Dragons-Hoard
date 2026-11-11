@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import java.util.function.Supplier;
 
@@ -23,11 +23,11 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.IModelManager;
-import forestry.core.tiles.TileForestry;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.BlockUtil;
-import forestry.core.utils.MigrationHelper;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.BlockUtil;
+import dragonshoard.forestry.core.utils.MigrationHelper;
 
 public class MachineProperties<T extends TileForestry>
         implements IMachineProperties<T> {

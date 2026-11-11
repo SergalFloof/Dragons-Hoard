@@ -1,10 +1,10 @@
 
-package forestry.factory.triggers;
+package dragonshoard.forestry.factory.triggers;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.core.tiles.TilePowered;
-import forestry.core.triggers.Trigger;
+import dragonshoard.forestry.core.tiles.TilePowered;
+import dragonshoard.forestry.core.triggers.Trigger;
 
 public class TriggerLowResource extends Trigger {
 

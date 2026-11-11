@@ -1,4 +1,4 @@
-package forestry.apiculture.tiles;
+package dragonshoard.forestry.apiculture.tiles;
 
 import java.util.Collections;
 
@@ -13,15 +13,15 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.apiculture.DefaultBeeListener;
-import forestry.api.apiculture.IBeeHousingInventory;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.apiculture.BeehouseBeeModifier;
-import forestry.apiculture.InventoryBeeHousing;
-import forestry.apiculture.gui.ContainerBeeHousing;
-import forestry.apiculture.gui.GuiBeeHousing;
-import forestry.registration.MenuRegistry;
+import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.apiculture.BeehouseBeeModifier;
+import dragonshoard.forestry.apiculture.InventoryBeeHousing;
+import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
+import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class TileBeeHouse extends TileBeeHousingBase {
 

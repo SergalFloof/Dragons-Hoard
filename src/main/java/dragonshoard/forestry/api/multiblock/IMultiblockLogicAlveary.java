@@ -1,4 +1,4 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
 public interface IMultiblockLogicAlveary extends IMultiblockLogic {
 	/**

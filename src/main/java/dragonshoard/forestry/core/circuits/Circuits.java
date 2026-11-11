@@ -1,6 +1,6 @@
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
-import forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuit;
 
 @SuppressWarnings({"unused", "NullableProblems"})
 public class Circuits {

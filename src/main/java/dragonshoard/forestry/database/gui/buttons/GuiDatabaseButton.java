@@ -1,7 +1,7 @@
-package forestry.database.gui.buttons;
+package dragonshoard.forestry.database.gui.buttons;
 
-import forestry.core.gui.buttons.GuiBetterButton;
-import forestry.database.gui.GuiDatabase;
+import dragonshoard.forestry.core.gui.buttons.GuiBetterButton;
+import dragonshoard.forestry.database.gui.GuiDatabase;
 
 public class GuiDatabaseButton<V> extends GuiBetterButton {
 

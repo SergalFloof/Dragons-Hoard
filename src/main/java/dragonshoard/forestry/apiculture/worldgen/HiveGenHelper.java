@@ -1,9 +1,9 @@
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 
 
-import forestry.api.apiculture.hives.IHiveGen;
-import forestry.api.apiculture.hives.IHiveGenHelper;
+import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
+import dragonshoard.forestry.api.apiculture.hives.IHiveGenHelper;
 import net.minecraft.world.level.block.Block;
 
 public class HiveGenHelper implements IHiveGenHelper {

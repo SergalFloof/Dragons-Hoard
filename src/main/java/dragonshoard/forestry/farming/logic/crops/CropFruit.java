@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.crops;
+package dragonshoard.forestry.farming.logic.crops;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -7,10 +7,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.genetics.IFruitBearer;
-import forestry.core.network.packets.PacketFXSignal;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.api.genetics.IFruitBearer;
+import dragonshoard.forestry.core.network.packets.PacketFXSignal;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class CropFruit extends Crop {
 

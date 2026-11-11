@@ -1,30 +1,30 @@
 
-package forestry.climatology;
+package dragonshoard.forestry.climatology;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.modules.ForestryModule;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 
-import forestry.climatology.network.PacketRegistryClimatology;
-import forestry.core.ModuleCore;
-import forestry.core.circuits.EnumCircuitBoardType;
-import forestry.core.config.Constants;
-import forestry.core.items.EnumElectronTube;
-import forestry.core.items.ItemRegistryCore;
-import forestry.core.network.IPacketRegistry;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.climatology.network.PacketRegistryClimatology;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.items.EnumElectronTube;
+import dragonshoard.forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.utils.OreDictUtil;
 
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
-import forestry.registration.BlockRegistration;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

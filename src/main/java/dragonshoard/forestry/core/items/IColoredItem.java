@@ -1,5 +1,5 @@
 
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.item.ItemStack;
 

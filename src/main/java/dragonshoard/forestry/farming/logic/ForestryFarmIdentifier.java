@@ -1,4 +1,4 @@
-package forestry.farming.logic;
+package dragonshoard.forestry.farming.logic;
 
 public class ForestryFarmIdentifier {
 	public static final String CROPS = "farmCrops";

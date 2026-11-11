@@ -1,11 +1,11 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
 
 public abstract class BlockFireproofVanillaSlab
         extends BlockForestrySlab<EnumVanillaWoodType> {

@@ -1,5 +1,5 @@
 
-package forestry.storage;
+package dragonshoard.forestry.storage;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -10,8 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.storage.IBackpackFilterConfigurable;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.api.storage.IBackpackFilterConfigurable;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class BackpackFilter implements IBackpackFilterConfigurable {
 

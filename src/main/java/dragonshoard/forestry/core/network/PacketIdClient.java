@@ -1,4 +1,4 @@
-package forestry.core.network;
+package dragonshoard.forestry.core.network;
 
 
 import javax.annotation.Nullable;
@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.network.packets.PacketHandlerDummyClient;
+import dragonshoard.forestry.core.network.packets.PacketHandlerDummyClient;
 
 /**
  * Packets sent to the client from the server

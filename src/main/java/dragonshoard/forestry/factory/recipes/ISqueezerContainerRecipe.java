@@ -1,10 +1,10 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.recipes.ISqueezerRecipe;
+import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 
 public interface ISqueezerContainerRecipe {
 	ItemStack getEmptyContainer();

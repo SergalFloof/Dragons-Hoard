@@ -1,6 +1,6 @@
-package forestry.arboriculture.proxy;
+package dragonshoard.forestry.arboriculture.proxy;
 
-import forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
 import net.minecraft.world.level.block.Block;
 
 public class ProxyArboriculture {

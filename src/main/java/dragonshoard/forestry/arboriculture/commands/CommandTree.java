@@ -1,13 +1,13 @@
 
-package forestry.arboriculture.commands;
+package dragonshoard.forestry.arboriculture.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 
-import forestry.core.commands.CommandMode;
-import forestry.core.commands.CommandSaveStats;
+import dragonshoard.forestry.core.commands.CommandMode;
+import dragonshoard.forestry.core.commands.CommandSaveStats;
 
 public final class CommandTree {
 

@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,7 +10,7 @@ import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.tiles.ILiquidTankTile;
+import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 
 public abstract class ContainerLiquidTanks<T extends net.minecraft.world.level.block.entity.BlockEntity & ILiquidTankTile>
         extends ContainerTile<T> implements IContainerLiquidTanks {

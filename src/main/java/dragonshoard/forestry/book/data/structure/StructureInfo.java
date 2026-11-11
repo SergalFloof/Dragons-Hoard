@@ -1,4 +1,4 @@
-package forestry.book.data.structure;
+package dragonshoard.forestry.book.data.structure;
 
 import java.util.Map;
 import java.util.Optional;

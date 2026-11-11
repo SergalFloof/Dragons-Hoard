@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.models;
+package dragonshoard.forestry.arboriculture.models;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonArray;
@@ -23,11 +23,11 @@ import java.util.Map.Entry;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.WoodBlockKind;
-import forestry.arboriculture.models.WoodTexture.SimpleTexture;
-import forestry.arboriculture.models.WoodTexture.TextureMap;
-import forestry.core.utils.Log;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.arboriculture.models.WoodTexture.SimpleTexture;
+import dragonshoard.forestry.arboriculture.models.WoodTexture.TextureMap;
+import dragonshoard.forestry.core.utils.Log;
 
 @OnlyIn(Dist.CLIENT)
 public class WoodTextureManager {

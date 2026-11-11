@@ -1,12 +1,12 @@
-package forestry.worktable.inventory;
+package dragonshoard.forestry.worktable.inventory;
 
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 
-import forestry.core.gui.ContainerDummy;
+import dragonshoard.forestry.core.gui.ContainerDummy;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.worktable.gui.ContainerWorktable;
+import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 
 public class InventoryCraftingForestry extends TransientCraftingContainer {
 

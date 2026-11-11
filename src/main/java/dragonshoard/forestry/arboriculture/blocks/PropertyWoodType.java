@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -7,7 +7,7 @@ import java.util.Optional;
 
 import net.minecraft.world.level.block.state.properties.Property;
 
-import forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
 
 public abstract class PropertyWoodType<T extends Enum<T> & IWoodType> extends Property<T> {
 

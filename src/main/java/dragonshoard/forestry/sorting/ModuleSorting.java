@@ -1,20 +1,20 @@
 
-package forestry.sorting;
+package dragonshoard.forestry.sorting;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.modules.ForestryModule;
-import forestry.core.config.Constants;
-import forestry.core.network.IPacketRegistry;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.utils.OreDictUtil;
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.registration.BlockRegistration;
-import forestry.registration.ItemRegistration;
-import forestry.sorting.network.PacketRegistrySorting;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.sorting.network.PacketRegistrySorting;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

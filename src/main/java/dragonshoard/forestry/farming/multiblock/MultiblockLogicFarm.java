@@ -1,10 +1,10 @@
 
-package forestry.farming.multiblock;
+package dragonshoard.forestry.farming.multiblock;
 
 import net.minecraft.world.level.Level;
 
-import forestry.api.multiblock.IMultiblockLogicFarm;
-import forestry.core.multiblock.MultiblockLogic;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogicFarm;
+import dragonshoard.forestry.core.multiblock.MultiblockLogic;
 
 public class MultiblockLogicFarm extends MultiblockLogic<IFarmControllerInternal>
         implements IMultiblockLogicFarm {

@@ -1,5 +1,5 @@
 
-package forestry.storage;
+package dragonshoard.forestry.storage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,11 +11,11 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.common.MinecraftForge;
 
-import forestry.api.storage.BackpackResupplyEvent;
-import forestry.core.IResupplyHandler;
-import forestry.core.inventory.ItemInventory;
-import forestry.storage.inventory.ItemInventoryBackpack;
-import forestry.storage.items.ItemBackpack;
+import dragonshoard.forestry.api.storage.BackpackResupplyEvent;
+import dragonshoard.forestry.core.IResupplyHandler;
+import dragonshoard.forestry.core.inventory.ItemInventory;
+import dragonshoard.forestry.storage.inventory.ItemInventoryBackpack;
+import dragonshoard.forestry.storage.items.ItemBackpack;
 
 public class ResupplyHandler implements IResupplyHandler {
 

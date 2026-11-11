@@ -1,9 +1,9 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
-import forestry.core.config.Constants;
-import forestry.core.proxy.Proxies;
-import forestry.core.tiles.TileAnalyzer;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeCoreTesr implements IBlockTypeTesr {
 	ANALYZER(createAnalyzerProperties(TileAnalyzer.class, "analyzer", BlockEntityRegistration.ANALYZER));

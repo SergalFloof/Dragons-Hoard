@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.commands;
+package dragonshoard.forestry.arboriculture.commands;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -10,8 +10,8 @@ import net.minecraft.world.phys.Vec3;
 
 import net.minecraft.commands.CommandSourceStack;
 
-import forestry.core.commands.SpeciesNotFoundException;
-import forestry.core.worldgen.WorldGenBase;
+import dragonshoard.forestry.core.commands.SpeciesNotFoundException;
+import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
 public class TreeSpawner implements ITreeSpawner {
 

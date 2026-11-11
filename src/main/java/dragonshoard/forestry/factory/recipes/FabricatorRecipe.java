@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.base.Preconditions;
 
@@ -7,7 +7,7 @@ import net.minecraft.core.NonNullList;
 
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.IFabricatorRecipe;
+import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
 
 public class FabricatorRecipe implements IFabricatorRecipe {
 	private final ItemStack plan;

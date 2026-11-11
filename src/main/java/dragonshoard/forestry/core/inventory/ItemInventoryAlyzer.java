@@ -1,4 +1,4 @@
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -7,17 +7,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.core.IErrorSource;
-import forestry.api.core.IErrorState;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IBreedingTracker;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.core.errors.EnumErrorCode;
-import forestry.core.utils.GeneticsUtil;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.core.IErrorSource;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.errors.EnumErrorCode;
+import dragonshoard.forestry.core.utils.GeneticsUtil;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemInventoryAlyzer extends ItemInventory implements IErrorSource {
 

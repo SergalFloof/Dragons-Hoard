@@ -1,4 +1,4 @@
-package forestry.worktable.compat;
+package dragonshoard.forestry.worktable.compat;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -11,10 +11,10 @@ import java.util.Map;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.recipes.RecipeUtil;
-import forestry.worktable.gui.ContainerWorktable;
-import forestry.worktable.inventory.InventoryCraftingForestry;
-import forestry.worktable.recipes.MemorizedRecipe;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.worktable.gui.ContainerWorktable;
+import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
+import dragonshoard.forestry.worktable.recipes.MemorizedRecipe;
 
 /*
 import mezz.jei.api.gui.IGuiIngredient;

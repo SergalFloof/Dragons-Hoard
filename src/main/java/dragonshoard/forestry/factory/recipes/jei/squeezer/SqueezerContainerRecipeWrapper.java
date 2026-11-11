@@ -1,4 +1,4 @@
-package forestry.factory.recipes.jei.squeezer;
+package dragonshoard.forestry.factory.recipes.jei.squeezer;
 /*
 import java.util.Collections;
 
@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.factory.recipes.ISqueezerContainerRecipe;
+import dragonshoard.forestry.factory.recipes.ISqueezerContainerRecipe;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;

@@ -1,4 +1,4 @@
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,21 +14,21 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.biome.Biome;
 
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.hives.HiveManager;
-import forestry.api.apiculture.hives.IHiveDescription;
-import forestry.api.apiculture.hives.IHiveGen;
-import forestry.api.apiculture.hives.IHiveRegistry;
-import forestry.api.core.BiomeHelper;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.EnumTolerance;
-import forestry.apiculture.HiveConfig;
-import forestry.apiculture.ModuleApiculture;
-import forestry.apiculture.genetics.BeeDefinition;
-import forestry.core.config.Constants;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.hives.HiveManager;
+import dragonshoard.forestry.api.apiculture.hives.IHiveDescription;
+import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry;
+import dragonshoard.forestry.api.core.BiomeHelper;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.apiculture.HiveConfig;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public enum HiveDescription implements IHiveDescription {
 

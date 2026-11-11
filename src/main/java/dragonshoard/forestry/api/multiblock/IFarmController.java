@@ -1,6 +1,6 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
-import forestry.api.farming.IFarmHousing;
+import dragonshoard.forestry.api.farming.IFarmHousing;
 
 /**
  * The IFarmController provides access to all the IMultiblockController and IFarmHousing methods

@@ -1,5 +1,5 @@
 
-package forestry.book.gui;
+package dragonshoard.forestry.book.gui;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -12,14 +12,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.IBookCategory;
-import forestry.api.book.IBookEntry;
-import forestry.api.book.IForesterBook;
-import forestry.api.gui.IElementGroup;
-import forestry.api.gui.IGuiElement;
-import forestry.book.gui.buttons.GuiButtonBack;
-import forestry.book.gui.buttons.GuiButtonPage;
-import forestry.book.gui.buttons.GuiButtonSubEntry;
+import dragonshoard.forestry.api.book.IBookCategory;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.api.book.IForesterBook;
+import dragonshoard.forestry.api.gui.IElementGroup;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.book.gui.buttons.GuiButtonBack;
+import dragonshoard.forestry.book.gui.buttons.GuiButtonPage;
+import dragonshoard.forestry.book.gui.buttons.GuiButtonSubEntry;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiForestryBookPages extends GuiForesterBook {

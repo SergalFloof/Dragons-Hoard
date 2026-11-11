@@ -1,9 +1,9 @@
-package forestry.core.gui.elements.layouts;
+package dragonshoard.forestry.core.gui.elements.layouts;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.IGuiElement;
 
 @SideOnly(Side.CLIENT)
 public class VerticalLayout extends AbstractElementLayout {

@@ -1,9 +1,9 @@
-package forestry.worktable.blocks;
+package dragonshoard.forestry.worktable.blocks;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-import forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.BlockBase;
 
 public class BlockWorktable extends BlockBase<BlockTypeWorktable> {
 

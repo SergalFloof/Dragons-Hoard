@@ -1,4 +1,4 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,9 +18,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.apiculture.render.ModelAnalyzer;
-import forestry.core.models.ModelEscritoire;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.apiculture.render.ModelAnalyzer;
+import dragonshoard.forestry.core.models.ModelEscritoire;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 /**
  * Shared item renderer for Forestry machines that use custom block-entity

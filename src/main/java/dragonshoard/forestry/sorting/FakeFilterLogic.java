@@ -1,5 +1,5 @@
 
-package forestry.sorting;
+package dragonshoard.forestry.sorting;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -11,10 +11,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IFilterData;
-import forestry.api.genetics.IFilterLogic;
-import forestry.api.genetics.IFilterRuleType;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IFilterData;
+import dragonshoard.forestry.api.genetics.IFilterLogic;
+import dragonshoard.forestry.api.genetics.IFilterRuleType;
 
 public final class FakeFilterLogic implements IFilterLogic {
 

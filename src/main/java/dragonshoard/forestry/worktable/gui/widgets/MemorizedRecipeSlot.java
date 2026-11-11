@@ -1,16 +1,16 @@
 
-package forestry.worktable.gui.widgets;
+package dragonshoard.forestry.worktable.gui.widgets;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.gui.widgets.ItemStackWidgetBase;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.render.TextureManagerForestry;
-import forestry.core.utils.SoundUtil;
-import forestry.worktable.gui.ContainerWorktable;
-import forestry.worktable.recipes.RecipeMemory;
+import dragonshoard.forestry.core.gui.widgets.ItemStackWidgetBase;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.utils.SoundUtil;
+import dragonshoard.forestry.worktable.gui.ContainerWorktable;
+import dragonshoard.forestry.worktable.recipes.RecipeMemory;
 
 public class MemorizedRecipeSlot extends ItemStackWidgetBase {
     private static final TextureAtlasSprite lockIcon =

@@ -1,11 +1,11 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.core.IToolScoop;
-import forestry.apiculture.blocks.BlockBeeHives;
+import dragonshoard.forestry.api.core.IToolScoop;
+import dragonshoard.forestry.apiculture.blocks.BlockBeeHives;
 
 public class ItemScoop extends ItemForestryTool implements IToolScoop {
 

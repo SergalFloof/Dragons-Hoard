@@ -1,5 +1,5 @@
 
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import javax.annotation.Nullable;
 
@@ -8,7 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.Drawable;
+import dragonshoard.forestry.core.gui.Drawable;
 
 @OnlyIn(Dist.CLIENT)
 public class WidgetScrollBar extends Widget {

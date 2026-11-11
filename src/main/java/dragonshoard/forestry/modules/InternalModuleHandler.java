@@ -1,5 +1,5 @@
 
-package forestry.modules;
+package dragonshoard.forestry.modules;
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -7,13 +7,13 @@ import java.util.Set;
 
 import net.minecraftforge.api.distmarker.Dist;
 
-import forestry.api.modules.IForestryModule;
-import forestry.core.IPickupHandler;
-import forestry.core.IResupplyHandler;
-import forestry.core.ISaveEventHandler;
-import forestry.core.config.Constants;
-import forestry.core.network.IPacketRegistry;
-import forestry.core.utils.Log;
+import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.core.IPickupHandler;
+import dragonshoard.forestry.core.IResupplyHandler;
+import dragonshoard.forestry.core.ISaveEventHandler;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.utils.Log;
 
 public class InternalModuleHandler {
 

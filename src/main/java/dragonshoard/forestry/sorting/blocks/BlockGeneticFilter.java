@@ -1,5 +1,5 @@
 
-package forestry.sorting.blocks;
+package dragonshoard.forestry.sorting.blocks;
 
 import java.util.function.Supplier;
 
@@ -26,10 +26,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import forestry.api.core.IModelManager;
-import forestry.core.blocks.BlockForestry;
-import forestry.core.tiles.TileUtil;
-import forestry.sorting.tiles.TileGeneticFilter;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.blocks.BlockForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.sorting.tiles.TileGeneticFilter;
 
 public class BlockGeneticFilter extends BlockForestry {
 

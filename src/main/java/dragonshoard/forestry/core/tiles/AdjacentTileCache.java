@@ -1,4 +1,4 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;

@@ -1,11 +1,11 @@
-package forestry.book.data;
+package dragonshoard.forestry.book.data;
 
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.book.BookContent;
+import dragonshoard.forestry.api.book.BookContent;
 
 @SideOnly(Side.CLIENT)
 public class EntryData {

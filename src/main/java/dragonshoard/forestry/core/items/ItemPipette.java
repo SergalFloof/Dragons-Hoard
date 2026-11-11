@@ -1,5 +1,5 @@
 
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.List;
 
@@ -18,10 +18,10 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.api.core.IToolPipette;
-import forestry.core.fluids.PipetteContents;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IToolPipette;
+import dragonshoard.forestry.core.fluids.PipetteContents;
 
 public class ItemPipette extends ItemForestry implements IToolPipette, IItemModelRegister {
 

@@ -1,13 +1,13 @@
 
-package forestry.farming.triggers;
+package dragonshoard.forestry.farming.triggers;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.minecraftforge.fluids.IFluidTank;
 
-import forestry.core.fluids.ITankManager;
-import forestry.core.triggers.Trigger;
-import forestry.farming.tiles.TileFarmHatch;
+import dragonshoard.forestry.core.fluids.ITankManager;
+import dragonshoard.forestry.core.triggers.Trigger;
+import dragonshoard.forestry.farming.tiles.TileFarmHatch;
 
 public class TriggerLowLiquid extends Trigger {
 

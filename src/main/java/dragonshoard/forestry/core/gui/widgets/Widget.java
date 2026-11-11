@@ -1,4 +1,4 @@
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import javax.annotation.Nullable;
 
@@ -6,8 +6,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.gui.tooltips.IToolTipProvider;
-import forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 
 /**
  * Basic non-ItemStack slot

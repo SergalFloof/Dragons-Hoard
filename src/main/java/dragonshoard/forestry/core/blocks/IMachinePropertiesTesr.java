@@ -1,6 +1,6 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
-import forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileForestry;
 
 public interface IMachinePropertiesTesr<T extends TileForestry> extends IMachineProperties<T> {
 	String getParticleTextureLocation();

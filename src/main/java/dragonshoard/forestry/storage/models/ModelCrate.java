@@ -1,5 +1,5 @@
 
-package forestry.storage.models;
+package dragonshoard.forestry.storage.models;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +19,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
 import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 
-import forestry.core.config.Constants;
-import forestry.storage.items.ItemCrated;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.storage.items.ItemCrated;
 
 public class ModelCrate implements IUnbakedGeometry<ModelCrate> {
 

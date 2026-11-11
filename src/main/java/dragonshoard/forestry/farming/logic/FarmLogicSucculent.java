@@ -1,4 +1,4 @@
-package forestry.farming.logic;
+package dragonshoard.forestry.farming.logic;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -7,10 +7,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.farming.FarmDirection;
-import forestry.api.farming.IFarmHousing;
-import forestry.api.farming.IFarmProperties;
-import forestry.core.utils.BlockUtil;
+import dragonshoard.forestry.api.farming.FarmDirection;
+import dragonshoard.forestry.api.farming.IFarmHousing;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.core.utils.BlockUtil;
 
 public class FarmLogicSucculent extends FarmLogicHomogeneous {
 

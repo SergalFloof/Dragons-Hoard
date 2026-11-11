@@ -1,9 +1,9 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import java.awt.Color;
 import java.util.Locale;
 
-import forestry.core.items.ItemOverlay;
+import dragonshoard.forestry.core.items.ItemOverlay;
 
 public enum EnumPollenCluster implements ItemOverlay.IOverlayInfo {
 	NORMAL(new Color(0xa28a25), new Color(0xa28a25)),

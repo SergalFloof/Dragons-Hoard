@@ -1,10 +1,10 @@
 
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import forestry.api.circuits.ICircuitLibrary;
+import dragonshoard.forestry.api.circuits.ICircuitLibrary;
 
 public class CircuitLibrary extends SavedData implements ICircuitLibrary {
 

@@ -1,6 +1,6 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
-import forestry.core.render.TankRenderInfo;
+import dragonshoard.forestry.core.render.TankRenderInfo;
 
 public interface IRenderableTile {
 	TankRenderInfo getResourceTankInfo();

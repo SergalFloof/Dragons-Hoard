@@ -1,7 +1,7 @@
-package forestry.apiculture.tiles;
+package dragonshoard.forestry.apiculture.tiles;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;

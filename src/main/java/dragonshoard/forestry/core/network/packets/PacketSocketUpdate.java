@@ -1,5 +1,5 @@
 
-package forestry.core.network.packets;
+package dragonshoard.forestry.core.network.packets;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -11,13 +11,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.circuits.ISocketable;
-import forestry.core.network.ForestryPacket;
-import forestry.core.network.IForestryPacketClient;
-import forestry.core.network.IForestryPacketHandlerClient;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.network.PacketIdClient;
-import forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.circuits.ISocketable;
+import dragonshoard.forestry.core.network.ForestryPacket;
+import dragonshoard.forestry.core.network.IForestryPacketClient;
+import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.PacketIdClient;
+import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketSocketUpdate extends ForestryPacket
         implements IForestryPacketClient {

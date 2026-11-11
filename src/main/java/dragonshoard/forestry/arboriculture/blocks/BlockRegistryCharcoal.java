@@ -1,9 +1,9 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public final class BlockRegistryCharcoal {
 

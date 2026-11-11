@@ -1,9 +1,9 @@
 
-package forestry.food.items;
+package dragonshoard.forestry.food.items;
 
-import forestry.core.items.ItemForestryFood;
-import forestry.core.items.ItemRegistry;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.core.items.ItemForestryFood;
+import dragonshoard.forestry.core.items.ItemRegistry;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemRegistryFood extends ItemRegistry {
 

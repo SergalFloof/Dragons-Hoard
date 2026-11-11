@@ -1,9 +1,9 @@
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 public class Log {
 

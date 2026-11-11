@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
@@ -16,13 +16,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.core.circuits.SolderManager;
-import forestry.core.config.Config;
-import forestry.core.utils.ItemTooltipUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.core.circuits.SolderManager;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemElectronTube extends ItemOverlay {
 

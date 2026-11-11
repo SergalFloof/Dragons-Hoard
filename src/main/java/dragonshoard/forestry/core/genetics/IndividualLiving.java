@@ -1,13 +1,13 @@
 
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.IIndividualLiving;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IIndividualLiving;
 
 public abstract class IndividualLiving extends Individual implements IIndividualLiving {
 

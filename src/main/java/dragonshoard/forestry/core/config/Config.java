@@ -1,5 +1,5 @@
 
-package forestry.core.config;
+package dragonshoard.forestry.core.config;
 
 import com.google.common.collect.LinkedListMultimap;
 
@@ -21,14 +21,14 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import forestry.apiculture.HiveConfig;
-import forestry.api.apiculture.hives.IHiveRegistry.HiveType;
-import forestry.core.fluids.Fluids;
-import forestry.core.utils.Log;
-import forestry.factory.MachineUIDs;
-import forestry.factory.ModuleFactory;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.apiculture.HiveConfig;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.factory.MachineUIDs;
+import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

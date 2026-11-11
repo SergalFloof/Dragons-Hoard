@@ -1,5 +1,5 @@
 
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,10 +16,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.ISpriteRegister;
-import forestry.api.core.ITextureManager;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.ISpriteRegister;
+import dragonshoard.forestry.api.core.ITextureManager;
+import dragonshoard.forestry.core.config.Constants;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(

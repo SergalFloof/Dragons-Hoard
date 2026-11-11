@@ -1,4 +1,4 @@
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 public class CircuitId {
 	public static final int ELECTRIC_CHOKE_I = 1;

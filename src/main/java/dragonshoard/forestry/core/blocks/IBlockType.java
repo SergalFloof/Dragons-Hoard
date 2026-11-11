@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.util.StringRepresentable;
 

@@ -1,11 +1,11 @@
-package forestry.arboriculture.models;
+package dragonshoard.forestry.arboriculture.models;
 
 import java.awt.Color;
 
 import net.minecraft.resources.ResourceLocation;
 
-import forestry.api.arboriculture.EnumLeafType;
-import forestry.api.arboriculture.ILeafSpriteProvider;
+import dragonshoard.forestry.api.arboriculture.EnumLeafType;
+import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 
 public class SpriteProviderLeaves implements ILeafSpriteProvider {
 

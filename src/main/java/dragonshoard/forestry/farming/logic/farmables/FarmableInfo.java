@@ -1,4 +1,4 @@
-package forestry.farming.logic.farmables;
+package dragonshoard.forestry.farming.logic.farmables;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -6,7 +6,7 @@ import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.farming.IFarmableInfo;
+import dragonshoard.forestry.api.farming.IFarmableInfo;
 
 public class FarmableInfo implements IFarmableInfo {
 	private final List<ItemStack> germlings = new ArrayList<>();

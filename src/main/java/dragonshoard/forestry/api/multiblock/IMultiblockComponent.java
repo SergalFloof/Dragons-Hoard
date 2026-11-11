@@ -1,10 +1,10 @@
-package forestry.api.multiblock;
+package dragonshoard.forestry.api.multiblock;
 
 import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import net.minecraft.core.BlockPos;
 
 /**

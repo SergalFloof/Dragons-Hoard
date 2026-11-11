@@ -1,4 +1,4 @@
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

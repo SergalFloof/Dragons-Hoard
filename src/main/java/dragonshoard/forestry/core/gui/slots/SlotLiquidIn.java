@@ -1,10 +1,10 @@
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.InventoryMenu;
 
-import forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
 
 public class SlotLiquidIn extends SlotFiltered {
 

@@ -1,5 +1,5 @@
 
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import com.google.common.base.Preconditions;
 
@@ -21,46 +21,46 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.core.ForestryAPI;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.modules.ForestryModule;
-import forestry.api.multiblock.MultiblockManager;
-import forestry.api.recipes.IHygroregulatorManager;
-import forestry.api.recipes.RecipeManagers;
-import forestry.api.storage.ICrateRegistry;
-import forestry.api.storage.StorageManager;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.multiblock.MultiblockManager;
+import dragonshoard.forestry.api.recipes.IHygroregulatorManager;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.api.storage.ICrateRegistry;
+import dragonshoard.forestry.api.storage.StorageManager;
 
-import forestry.core.blocks.BlockBogEarth;
-import forestry.core.blocks.BlockRegistryCore;
-import forestry.core.circuits.CircuitRegistry;
-import forestry.core.circuits.SolderManager;
-import forestry.core.commands.CommandModules;
-import forestry.core.commands.RootCommand;
-import forestry.core.config.Config;
-import forestry.core.config.Constants;
-import forestry.core.fluids.Fluids;
-import forestry.core.genetics.alleles.AlleleFactory;
-import forestry.core.genetics.alleles.AlleleRegistry;
-import forestry.core.items.EnumContainerType;
-import forestry.core.items.ItemRegistryCore;
-import forestry.core.items.ItemRegistryFluids;
-import forestry.core.loot.SetSpeciesNBT;
-import forestry.core.models.ModelManager;
-import forestry.core.multiblock.MultiblockLogicFactory;
-import forestry.core.network.IPacketRegistry;
-import forestry.core.network.PacketRegistryCore;
-import forestry.core.owner.GameProfileDataSerializer;
-import forestry.core.proxy.Proxies;
-import forestry.core.recipes.HygroregulatorManager;
-import forestry.core.recipes.RecipeUtil;
-import forestry.core.utils.ClimateUtil;
-import forestry.core.utils.ForestryModEnvWarningCallable;
-import forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.core.blocks.BlockBogEarth;
+import dragonshoard.forestry.core.blocks.BlockRegistryCore;
+import dragonshoard.forestry.core.circuits.CircuitRegistry;
+import dragonshoard.forestry.core.circuits.SolderManager;
+import dragonshoard.forestry.core.commands.CommandModules;
+import dragonshoard.forestry.core.commands.RootCommand;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.genetics.alleles.AlleleFactory;
+import dragonshoard.forestry.core.genetics.alleles.AlleleRegistry;
+import dragonshoard.forestry.core.items.EnumContainerType;
+import dragonshoard.forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.core.items.ItemRegistryFluids;
+import dragonshoard.forestry.core.loot.SetSpeciesNBT;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.multiblock.MultiblockLogicFactory;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.network.PacketRegistryCore;
+import dragonshoard.forestry.core.owner.GameProfileDataSerializer;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.recipes.HygroregulatorManager;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.utils.ClimateUtil;
+import dragonshoard.forestry.core.utils.ForestryModEnvWarningCallable;
+import dragonshoard.forestry.core.utils.OreDictUtil;
 
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

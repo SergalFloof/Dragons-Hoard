@@ -1,6 +1,6 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.IAlleleSpeciesBuilder;
+import dragonshoard.forestry.api.genetics.IAlleleSpeciesBuilder;
 
 public interface IAlleleButterflySpeciesBuilder extends IAlleleSpeciesBuilder {
 

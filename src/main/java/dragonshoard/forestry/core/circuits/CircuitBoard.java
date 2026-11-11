@@ -1,4 +1,4 @@
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -8,13 +8,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.CircuitSocketType;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitBoard;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.circuits.ICircuitSocketType;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.CircuitSocketType;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitBoard;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.circuits.ICircuitSocketType;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class CircuitBoard implements ICircuitBoard {
 

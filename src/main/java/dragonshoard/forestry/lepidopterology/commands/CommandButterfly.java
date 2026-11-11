@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.commands;
+package dragonshoard.forestry.lepidopterology.commands;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 
-import forestry.lepidopterology.entities.EntityButterfly;
+import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
 public class CommandButterfly {
 

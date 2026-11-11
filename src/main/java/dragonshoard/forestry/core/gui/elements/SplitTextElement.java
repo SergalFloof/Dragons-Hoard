@@ -1,5 +1,5 @@
 
-package forestry.core.gui.elements;
+package dragonshoard.forestry.core.gui.elements;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -16,10 +16,10 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.gui.GuiElementAlignment;
-import forestry.api.gui.ITextElement;
-import forestry.api.gui.style.ITextStyle;
-import forestry.core.utils.GuiElementUtil;
+import dragonshoard.forestry.api.gui.GuiElementAlignment;
+import dragonshoard.forestry.api.gui.ITextElement;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.core.utils.GuiElementUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class SplitTextElement extends GuiElement implements ITextElement {

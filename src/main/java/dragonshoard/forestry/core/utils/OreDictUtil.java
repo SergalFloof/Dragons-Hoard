@@ -1,4 +1,4 @@
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 public class OreDictUtil {
 	public static final String ORE_COPPER = "oreCopper";

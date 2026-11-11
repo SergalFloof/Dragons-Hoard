@@ -1,11 +1,11 @@
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import java.util.Locale;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.render.ColourProperties;
 
 public enum EnumCircuitBoardType {
 	BASIC(1),

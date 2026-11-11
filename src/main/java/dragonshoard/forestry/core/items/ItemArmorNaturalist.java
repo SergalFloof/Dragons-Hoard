@@ -1,5 +1,5 @@
 
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import java.util.List;
 
@@ -15,10 +15,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.core.config.Constants;
-import forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
 
 public class ItemArmorNaturalist extends ArmorItem implements IItemModelRegister {
 

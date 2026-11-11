@@ -1,11 +1,11 @@
 
-package forestry.sorting.inventory;
+package dragonshoard.forestry.sorting.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.sorting.tiles.TileGeneticFilter;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.sorting.tiles.TileGeneticFilter;
 
 public class InventoryFilter extends InventoryAdapterTile<TileGeneticFilter> {
 

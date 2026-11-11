@@ -1,7 +1,7 @@
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
-import forestry.api.apiculture.DefaultBeeModifier;
-import forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
 
 public class ApiaryBeeModifier extends DefaultBeeModifier {
 	@Override

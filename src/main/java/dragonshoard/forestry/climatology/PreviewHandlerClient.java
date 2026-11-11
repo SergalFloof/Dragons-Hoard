@@ -1,5 +1,5 @@
 
-package forestry.climatology;
+package dragonshoard.forestry.climatology;
 
 import javax.annotation.Nullable;
 import java.util.HashSet;
@@ -25,14 +25,14 @@ import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.api.climate.ClimateCapabilities;
-import forestry.api.climate.IClimateTransformer;
-import forestry.climatology.items.ItemHabitatScreen;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.TickHelper;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.climate.ClimateCapabilities;
+import dragonshoard.forestry.api.climate.IClimateTransformer;
+import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.forestry.registration.ItemRegistration;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

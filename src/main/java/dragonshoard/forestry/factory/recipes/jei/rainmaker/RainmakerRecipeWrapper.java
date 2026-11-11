@@ -1,4 +1,4 @@
-package forestry.factory.recipes.jei.rainmaker;
+package dragonshoard.forestry.factory.recipes.jei.rainmaker;
 /*
 import java.awt.Color;
 import java.util.Collections;
@@ -8,8 +8,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.fuels.RainSubstrate;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.fuels.RainSubstrate;
+import dragonshoard.forestry.core.utils.Translator;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;

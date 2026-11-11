@@ -1,4 +1,4 @@
-package forestry.book.pages;
+package dragonshoard.forestry.book.pages;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -7,13 +7,13 @@ import java.util.List;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.book.BookContent;
-import forestry.api.book.IBookEntry;
-import forestry.api.book.IBookPageFactory;
-import forestry.api.gui.IGuiElement;
-import forestry.book.gui.GuiForesterBook;
-import forestry.core.gui.elements.GuiElementFactory;
-import forestry.core.gui.elements.layouts.VerticalLayout;
+import dragonshoard.forestry.api.book.BookContent;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.api.book.IBookPageFactory;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
+import dragonshoard.forestry.core.gui.elements.layouts.VerticalLayout;
 
 @SideOnly(Side.CLIENT)
 public class JsonPageFactory implements IBookPageFactory {

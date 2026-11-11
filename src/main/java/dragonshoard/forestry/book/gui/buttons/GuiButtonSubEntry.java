@@ -1,4 +1,4 @@
-package forestry.book.gui.buttons;
+package dragonshoard.forestry.book.gui.buttons;
 
 import java.util.Collections;
 import java.util.List;
@@ -8,9 +8,9 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
-import forestry.api.book.IBookEntry;
-import forestry.book.gui.GuiForesterBook;
-import forestry.core.gui.GuiUtil;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.core.gui.GuiUtil;
 
 public class GuiButtonSubEntry extends AbstractWidget {
     public final IBookEntry selectedEntry;

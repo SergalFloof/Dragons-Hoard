@@ -1,4 +1,4 @@
-package forestry.core.worldgen;
+package dragonshoard.forestry.core.worldgen;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -15,10 +15,10 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import forestry.core.blocks.BlockRegistryCore;
-import forestry.core.config.Config;
-import forestry.core.config.Constants;
-import forestry.core.ModuleCore;
+import dragonshoard.forestry.core.blocks.BlockRegistryCore;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.ModuleCore;
 
 /**
  * Forestry ore world-generation definitions.

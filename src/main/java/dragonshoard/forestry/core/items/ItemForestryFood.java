@@ -1,12 +1,12 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 
 public class ItemForestryFood extends ItemForestry implements IItemModelRegister {
 

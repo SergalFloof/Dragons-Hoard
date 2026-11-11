@@ -1,8 +1,8 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IFlowerProvider;
-import forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IFlowerProvider;
+import dragonshoard.forestry.api.genetics.IGenome;
 
 public interface IButterflyGenome extends IGenome {
 

@@ -1,5 +1,5 @@
 
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -9,13 +9,13 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.LogicalSide;
 
-import forestry.api.climate.ClimateManager;
-import forestry.api.climate.IClimateState;
-import forestry.api.climate.IWorldClimateHolder;
-import forestry.core.climate.ClimateStateHelper;
-import forestry.core.network.packets.PacketClimatePlayer;
-import forestry.core.utils.NetworkUtil;
-import forestry.core.utils.TickHelper;
+import dragonshoard.forestry.api.climate.ClimateManager;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.IWorldClimateHolder;
+import dragonshoard.forestry.core.climate.ClimateStateHelper;
+import dragonshoard.forestry.core.network.packets.PacketClimatePlayer;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.utils.TickHelper;
 
 public class ClimateHandlerServer {
 

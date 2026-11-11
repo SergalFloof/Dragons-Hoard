@@ -1,5 +1,5 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,8 +8,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.gui.slots.SlotLocked;
-import forestry.core.inventory.ItemInventory;
+import dragonshoard.forestry.core.gui.slots.SlotLocked;
+import dragonshoard.forestry.core.inventory.ItemInventory;
 
 public abstract class ContainerItemInventory<I extends ItemInventory>
         extends ContainerForestry {

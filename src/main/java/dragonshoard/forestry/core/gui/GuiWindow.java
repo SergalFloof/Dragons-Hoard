@@ -1,15 +1,15 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import forestry.api.gui.IGuiElement;
-import forestry.api.gui.events.GuiEvent;
-import forestry.api.gui.events.GuiEventDestination;
-import forestry.core.gui.elements.Window;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.events.GuiEvent;
+import dragonshoard.forestry.api.gui.events.GuiEventDestination;
+import dragonshoard.forestry.core.gui.elements.Window;
 
 /**
  * Screen implementation of a GUI that contains {@link IGuiElement}s.

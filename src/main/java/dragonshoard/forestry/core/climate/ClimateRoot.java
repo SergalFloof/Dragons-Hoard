@@ -1,5 +1,5 @@
 
-package forestry.core.climate;
+package dragonshoard.forestry.core.climate;
 
 import javax.annotation.Nullable;
 
@@ -10,13 +10,13 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import forestry.api.climate.ClimateCapabilities;
-import forestry.api.climate.IClimateListener;
-import forestry.api.climate.IClimateManager;
-import forestry.api.climate.IClimateProvider;
-import forestry.api.climate.IClimateState;
-import forestry.api.climate.IWorldClimateHolder;
-import forestry.core.DefaultClimateProvider;
+import dragonshoard.forestry.api.climate.ClimateCapabilities;
+import dragonshoard.forestry.api.climate.IClimateListener;
+import dragonshoard.forestry.api.climate.IClimateManager;
+import dragonshoard.forestry.api.climate.IClimateProvider;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.IWorldClimateHolder;
+import dragonshoard.forestry.core.DefaultClimateProvider;
 
 public class ClimateRoot implements IClimateManager {
 

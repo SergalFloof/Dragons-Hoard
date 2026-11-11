@@ -1,5 +1,5 @@
 
-package forestry.core.models.baker;
+package dragonshoard.forestry.core.models.baker;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;

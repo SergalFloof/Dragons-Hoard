@@ -1,26 +1,26 @@
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import java.awt.Color;
 import java.util.Arrays;
 import java.util.Locale;
 
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IClassification;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.api.lepidopterology.IAlleleButterflySpeciesBuilder;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.api.lepidopterology.IButterflyGenome;
-import forestry.api.lepidopterology.IButterflyMutationBuilder;
-import forestry.core.config.Constants;
-import forestry.core.genetics.alleles.AlleleHelper;
-import forestry.core.genetics.alleles.EnumAllele;
-import forestry.core.utils.StringUtil;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpeciesBuilder;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
+import dragonshoard.forestry.api.lepidopterology.IButterflyMutationBuilder;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.core.utils.StringUtil;
 import net.minecraft.world.item.ItemStack;
 
 public enum ButterflyDefinition implements IButterflyDefinition {

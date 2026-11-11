@@ -1,4 +1,4 @@
-package forestry.core.advancements;
+package dragonshoard.forestry.core.advancements;
 
 import net.minecraft.advancements.CriteriaTriggers;
 

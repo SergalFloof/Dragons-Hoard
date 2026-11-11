@@ -1,5 +1,5 @@
 
-package forestry.core.entities;
+package dragonshoard.forestry.core.entities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,9 +15,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import forestry.core.inventory.IInventoryAdapter;
-import forestry.core.tiles.IFilterSlotDelegate;
-import forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
+import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public abstract class EntityMinecartContainerForestry
         extends EntityMinecartForestry

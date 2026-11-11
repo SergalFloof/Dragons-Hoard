@@ -1,10 +1,10 @@
-package forestry.climatology.blocks;
+package dragonshoard.forestry.climatology.blocks;
 
-import forestry.climatology.tiles.TileHabitatFormer;
-import forestry.core.blocks.IBlockTypeCustom;
-import forestry.core.blocks.IMachineProperties;
-import forestry.core.blocks.MachineProperties;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
+import dragonshoard.forestry.core.blocks.IBlockTypeCustom;
+import dragonshoard.forestry.core.blocks.IMachineProperties;
+import dragonshoard.forestry.core.blocks.MachineProperties;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeClimatology implements IBlockTypeCustom {
 

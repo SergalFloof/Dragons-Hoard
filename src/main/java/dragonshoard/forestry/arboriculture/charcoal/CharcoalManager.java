@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.charcoal;
+package dragonshoard.forestry.arboriculture.charcoal;
 
 import com.google.common.base.Preconditions;
 
@@ -9,10 +9,10 @@ import java.util.List;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.arboriculture.ICharcoalManager;
-import forestry.api.arboriculture.ICharcoalPileWall;
-import forestry.api.arboriculture.TreeManager;
-import forestry.core.config.Config;
+import dragonshoard.forestry.api.arboriculture.ICharcoalManager;
+import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.core.config.Config;
 
 public class CharcoalManager implements ICharcoalManager {
 

@@ -1,4 +1,4 @@
-package forestry.climatology.blocks;
+package dragonshoard.forestry.climatology.blocks;
 
 import java.util.Locale;
 

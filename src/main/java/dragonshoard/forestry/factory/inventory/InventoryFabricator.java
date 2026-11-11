@@ -1,14 +1,14 @@
 
-package forestry.factory.inventory;
+package dragonshoard.forestry.factory.inventory;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.Direction;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.SlotUtil;
-import forestry.factory.recipes.FabricatorRecipeManager;
-import forestry.factory.recipes.FabricatorSmeltingRecipeManager;
-import forestry.factory.tiles.TileFabricator;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.factory.recipes.FabricatorRecipeManager;
+import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
+import dragonshoard.forestry.factory.tiles.TileFabricator;
 
 public class InventoryFabricator extends InventoryAdapterTile<TileFabricator> {
 

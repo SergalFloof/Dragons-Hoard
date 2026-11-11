@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.blocks;
+package dragonshoard.forestry.arboriculture.blocks;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,11 +17,11 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IWoodStateMapper;
-import forestry.api.arboriculture.IWoodType;
-import forestry.arboriculture.IWoodTyped;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.core.config.Constants;
 
 public class WoodTypeStateMapper implements IWoodStateMapper {
 

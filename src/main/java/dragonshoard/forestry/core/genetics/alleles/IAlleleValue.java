@@ -1,4 +1,4 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
 public interface IAlleleValue<V> {
 	boolean isDominant();

@@ -1,10 +1,10 @@
 
-package forestry.database.blocks;
+package dragonshoard.forestry.database.blocks;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-import forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.blocks.BlockBase;
 
 public class BlockDatabase extends BlockBase<BlockTypeDatabase> {
 

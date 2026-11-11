@@ -1,5 +1,5 @@
 
-package forestry.cultivation.blocks;
+package dragonshoard.forestry.cultivation.blocks;
 
 import com.google.common.base.Preconditions;
 
@@ -7,9 +7,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
-import forestry.api.core.IModelManager;
-import forestry.core.blocks.MachineProperties;
-import forestry.cultivation.tiles.TilePlanter;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.blocks.MachineProperties;
+import dragonshoard.forestry.cultivation.tiles.TilePlanter;
 
 public class PlanterProperties<T extends TilePlanter> extends MachineProperties<T> {
 

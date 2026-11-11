@@ -1,4 +1,4 @@
-package forestry.book.data.structure;
+package dragonshoard.forestry.book.data.structure;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;

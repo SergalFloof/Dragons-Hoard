@@ -1,6 +1,6 @@
-package forestry.apiculture.multiblock;
+package dragonshoard.forestry.apiculture.multiblock;
 
-import forestry.core.multiblock.IMultiblockSizeLimits;
+import dragonshoard.forestry.core.multiblock.IMultiblockSizeLimits;
 
 class AlvearyMultiblockSizeLimits implements IMultiblockSizeLimits {
 

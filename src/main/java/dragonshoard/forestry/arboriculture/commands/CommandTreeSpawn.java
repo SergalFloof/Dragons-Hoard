@@ -1,4 +1,4 @@
-package forestry.arboriculture.commands;
+package dragonshoard.forestry.arboriculture.commands;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,8 +14,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.server.level.ServerPlayer;
 
-import forestry.api.arboriculture.IAlleleTreeSpecies;
-import forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.genetics.AlleleManager;
 
 public final class CommandTreeSpawn {
 

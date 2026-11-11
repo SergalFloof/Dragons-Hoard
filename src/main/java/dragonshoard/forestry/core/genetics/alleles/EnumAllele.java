@@ -1,12 +1,12 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
 import java.util.Locale;
 
 import net.minecraft.core.Vec3i;
 
-import forestry.api.apiculture.FlowerManager;
-import forestry.api.genetics.EnumTolerance;
-import forestry.apiculture.flowers.FlowerProvider;
+import dragonshoard.forestry.api.apiculture.FlowerManager;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.apiculture.flowers.FlowerProvider;
 
 public class EnumAllele {
 	public enum Fertility implements IAlleleValue<Integer> {

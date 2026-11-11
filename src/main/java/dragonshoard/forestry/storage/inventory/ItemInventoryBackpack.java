@@ -1,4 +1,4 @@
-package forestry.storage.inventory;
+package dragonshoard.forestry.storage.inventory;
 
 import com.google.common.base.Preconditions;
 
@@ -6,9 +6,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.storage.IBackpackDefinition;
-import forestry.core.inventory.ItemInventory;
-import forestry.storage.items.ItemBackpack;
+import dragonshoard.forestry.api.storage.IBackpackDefinition;
+import dragonshoard.forestry.core.inventory.ItemInventory;
+import dragonshoard.forestry.storage.items.ItemBackpack;
 
 public class ItemInventoryBackpack extends ItemInventory {
 

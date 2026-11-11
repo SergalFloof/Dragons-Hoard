@@ -1,7 +1,7 @@
 
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
-import forestry.arboriculture.blocks.BlockAbstractLeaves;
+import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;

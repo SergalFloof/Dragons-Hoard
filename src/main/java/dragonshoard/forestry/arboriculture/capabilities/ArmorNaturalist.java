@@ -1,10 +1,10 @@
 
-package forestry.arboriculture.capabilities;
+package dragonshoard.forestry.arboriculture.capabilities;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.core.IArmorNaturalist;
+import dragonshoard.forestry.api.core.IArmorNaturalist;
 
 public class ArmorNaturalist implements IArmorNaturalist {
     public static final ArmorNaturalist INSTANCE = new ArmorNaturalist();

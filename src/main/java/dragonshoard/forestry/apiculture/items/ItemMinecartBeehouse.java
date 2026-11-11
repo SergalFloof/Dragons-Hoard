@@ -1,4 +1,4 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import java.util.List;
 
@@ -23,12 +23,12 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.apiculture.entities.EntityMinecartApiary;
-import forestry.apiculture.entities.EntityMinecartBeeHousingBase;
-import forestry.apiculture.entities.EntityMinecartBeehouse;
-import forestry.registration.EntityRegistration;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.apiculture.entities.EntityMinecartApiary;
+import dragonshoard.forestry.apiculture.entities.EntityMinecartBeeHousingBase;
+import dragonshoard.forestry.apiculture.entities.EntityMinecartBeehouse;
+import dragonshoard.forestry.registration.EntityRegistration;
 
 public class ItemMinecartBeehouse extends Item implements IItemModelRegister {
 

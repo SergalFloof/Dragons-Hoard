@@ -1,12 +1,12 @@
-package forestry.energy.inventory;
+package dragonshoard.forestry.energy.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.fuels.FuelManager;
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.core.utils.SlotUtil;
-import forestry.energy.tiles.TileEnginePeat;
+import dragonshoard.forestry.api.fuels.FuelManager;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.core.utils.SlotUtil;
+import dragonshoard.forestry.energy.tiles.TileEnginePeat;
 
 public class InventoryEnginePeat extends InventoryAdapterTile<TileEnginePeat> {
 

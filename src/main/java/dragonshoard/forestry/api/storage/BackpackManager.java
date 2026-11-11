@@ -1,4 +1,4 @@
-package forestry.api.storage;
+package dragonshoard.forestry.api.storage;
 
 public class BackpackManager {
 	public static final String MINER_UID = "forestry.miner";

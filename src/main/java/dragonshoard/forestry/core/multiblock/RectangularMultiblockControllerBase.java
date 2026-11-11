@@ -1,13 +1,13 @@
 
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class RectangularMultiblockControllerBase extends MultiblockControllerForestry {
 

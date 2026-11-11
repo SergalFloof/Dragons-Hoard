@@ -1,6 +1,6 @@
-package forestry.farming.multiblock;
+package dragonshoard.forestry.farming.multiblock;
 
-import forestry.api.farming.IFarmInventory;
+import dragonshoard.forestry.api.farming.IFarmInventory;
 
 public interface IFarmInventoryInternal extends IFarmInventory {
 

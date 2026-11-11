@@ -1,4 +1,4 @@
-package forestry.sorting.gui;
+package dragonshoard.forestry.sorting.gui;
 
 import java.util.Collection;
 

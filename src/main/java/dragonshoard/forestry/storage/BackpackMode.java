@@ -1,4 +1,4 @@
-package forestry.storage;
+package dragonshoard.forestry.storage;
 
 import javax.annotation.Nullable;
 

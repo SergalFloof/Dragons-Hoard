@@ -1,13 +1,13 @@
 
-package forestry.core.genetics.analyzer;
+package dragonshoard.forestry.core.genetics.analyzer;
 
 import java.util.function.Supplier;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.IDatabaseTab;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IDatabaseTab;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public abstract class DatabaseTab<I extends IIndividual> implements IDatabaseTab<I> {
 

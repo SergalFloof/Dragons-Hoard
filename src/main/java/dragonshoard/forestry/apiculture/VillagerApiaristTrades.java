@@ -1,5 +1,5 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import javax.annotation.Nullable;
 
@@ -11,10 +11,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.util.RandomSource;
 
-import forestry.api.apiculture.EnumBeeType;
-import forestry.apiculture.genetics.BeeDefinition;
-import forestry.apiculture.items.ItemHoneyComb;
-import forestry.core.utils.VillagerTradeLists.PriceInfo;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
+import dragonshoard.forestry.core.utils.VillagerTradeLists.PriceInfo;
 
 public class VillagerApiaristTrades {
 

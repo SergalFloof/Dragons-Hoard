@@ -1,5 +1,5 @@
 
-package forestry.farming.logic.crops;
+package dragonshoard.forestry.farming.logic.crops;
 
 import javax.annotation.Nullable;
 
@@ -8,7 +8,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import forestry.api.farming.ICrop;
+import dragonshoard.forestry.api.farming.ICrop;
 
 public abstract class Crop implements ICrop {
 

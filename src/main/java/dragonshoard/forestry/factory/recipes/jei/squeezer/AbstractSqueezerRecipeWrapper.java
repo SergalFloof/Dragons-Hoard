@@ -1,6 +1,6 @@
-package forestry.factory.recipes.jei.squeezer;
+package dragonshoard.forestry.factory.recipes.jei.squeezer;
 /*
-import forestry.core.recipes.jei.ForestryRecipeWrapper;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeWrapper;
 
 public abstract class AbstractSqueezerRecipeWrapper<R> extends ForestryRecipeWrapper<R> {
 	public AbstractSqueezerRecipeWrapper(R recipe) {

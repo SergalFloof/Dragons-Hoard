@@ -1,4 +1,4 @@
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -11,10 +11,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.apiculture.IHiveDrop;
-import forestry.api.apiculture.hives.IHiveDescription;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.api.apiculture.hives.IHiveDescription;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 
 public final class Hive {
 

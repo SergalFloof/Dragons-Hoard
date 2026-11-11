@@ -1,4 +1,4 @@
-package forestry.api.storage;
+package dragonshoard.forestry.api.storage;
 
 import java.util.function.Predicate;
 
@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 
 /**
  * The Backpack Interface allows you to add items to Forestry backpacks

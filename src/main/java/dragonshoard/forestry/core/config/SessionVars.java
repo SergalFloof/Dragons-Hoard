@@ -1,4 +1,4 @@
-package forestry.core.config;
+package dragonshoard.forestry.core.config;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;

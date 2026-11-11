@@ -1,4 +1,4 @@
-package forestry.book.proxy;
+package dragonshoard.forestry.book.proxy;
 
 public class ProxyBook {
 	public void preInit() {

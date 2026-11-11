@@ -1,5 +1,5 @@
 
-package forestry.cultivation.blocks;
+package dragonshoard.forestry.cultivation.blocks;
 
 import java.util.List;
 
@@ -16,9 +16,9 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootParams;
 
-import forestry.core.blocks.BlockBase;
-import forestry.core.render.ParticleRender;
-import forestry.cultivation.tiles.TilePlanter;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.render.ParticleRender;
+import dragonshoard.forestry.cultivation.tiles.TilePlanter;
 
 public class BlockPlanter extends BlockBase<BlockTypePlanter> {
 

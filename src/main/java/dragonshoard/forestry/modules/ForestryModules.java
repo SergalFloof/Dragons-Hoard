@@ -1,5 +1,5 @@
 
-package forestry.modules;
+package dragonshoard.forestry.modules;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -9,10 +9,10 @@ import com.google.common.collect.ImmutableMap;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-import forestry.api.modules.ForestryModule;
-import forestry.api.modules.IForestryModule;
-import forestry.api.modules.IModuleContainer;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.api.modules.IModuleContainer;
+import dragonshoard.forestry.core.config.Constants;
 
 public class ForestryModules implements IModuleContainer {
 

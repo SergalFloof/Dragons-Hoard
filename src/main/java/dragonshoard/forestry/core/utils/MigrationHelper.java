@@ -1,4 +1,4 @@
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -20,7 +20,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.MissingMappingsEvent;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

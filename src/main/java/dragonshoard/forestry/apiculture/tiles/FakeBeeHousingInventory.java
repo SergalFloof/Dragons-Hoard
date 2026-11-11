@@ -1,8 +1,8 @@
-package forestry.apiculture.tiles;
+package dragonshoard.forestry.apiculture.tiles;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.IBeeHousingInventory;
+import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
 
 public class FakeBeeHousingInventory implements IBeeHousingInventory {
 	public static final FakeBeeHousingInventory instance = new FakeBeeHousingInventory();

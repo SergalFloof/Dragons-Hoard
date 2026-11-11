@@ -1,12 +1,12 @@
 
-package forestry.core.errors;
+package dragonshoard.forestry.core.errors;
 
 import com.google.common.collect.ImmutableSet;
 
 import net.minecraft.network.FriendlyByteBuf;
 
-import forestry.api.core.IErrorLogic;
-import forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.core.IErrorState;
 
 public class FakeErrorLogic implements IErrorLogic {
 

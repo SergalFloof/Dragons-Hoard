@@ -1,4 +1,4 @@
-package forestry.book;
+package dragonshoard.forestry.book;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -7,8 +7,8 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
 
-import forestry.core.config.Config;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class EventHandlerBook {
 

@@ -1,5 +1,5 @@
 
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import java.util.HashMap;
 import java.util.List;
@@ -12,26 +12,26 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IBee;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleTolerance;
-import forestry.api.genetics.IAlyzerPlugin;
-import forestry.apiculture.ModuleApiculture;
-import forestry.apiculture.items.ItemBeeGE;
-import forestry.core.config.Config;
-import forestry.core.genetics.alleles.AlleleBoolean;
-import forestry.core.gui.GuiAlyzer;
-import forestry.core.gui.TextLayoutHelper;
-import forestry.core.gui.widgets.ItemStackWidget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.utils.StringUtil;
-import forestry.core.utils.Translator;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.apiculture.items.ItemBeeGE;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
+import dragonshoard.forestry.core.gui.GuiAlyzer;
+import dragonshoard.forestry.core.gui.TextLayoutHelper;
+import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class BeeAlyzerPlugin implements IAlyzerPlugin {
 

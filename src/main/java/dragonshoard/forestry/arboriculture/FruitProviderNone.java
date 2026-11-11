@@ -1,5 +1,5 @@
 
-package forestry.arboriculture;
+package dragonshoard.forestry.arboriculture;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -14,11 +14,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-import forestry.api.arboriculture.IFruitProvider;
-import forestry.api.arboriculture.ITreeGenome;
-import forestry.api.genetics.IFruitFamily;
-import forestry.core.config.Constants;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.arboriculture.IFruitProvider;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class FruitProviderNone implements IFruitProvider {
 

@@ -1,12 +1,12 @@
 
-package forestry.energy.gui;
+package dragonshoard.forestry.energy.gui;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-import forestry.core.config.Constants;
-import forestry.energy.tiles.TileEnginePeat;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.energy.tiles.TileEnginePeat;
 
 public class GuiEnginePeat
         extends GuiEngine<ContainerEnginePeat, TileEnginePeat> {

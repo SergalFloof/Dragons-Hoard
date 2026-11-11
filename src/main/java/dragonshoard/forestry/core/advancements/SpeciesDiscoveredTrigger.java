@@ -1,4 +1,4 @@
-package forestry.core.advancements;
+package dragonshoard.forestry.core.advancements;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
@@ -12,9 +12,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.config.Constants;
 
 public class SpeciesDiscoveredTrigger extends SimpleCriterionTrigger<SpeciesDiscoveredTrigger.Instance> {
 

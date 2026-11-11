@@ -1,4 +1,4 @@
-package forestry.book.gui.elements;
+package dragonshoard.forestry.book.gui.elements;
 
 import javax.annotation.Nullable;
 import java.util.stream.IntStream;
@@ -17,12 +17,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.gui.events.GuiEvent;
-import forestry.book.data.structure.BlockData;
-import forestry.book.data.structure.StructureBlockAccess;
-import forestry.book.data.structure.StructureInfo;
-import forestry.book.gui.GuiForesterBook;
-import forestry.core.gui.elements.GuiElement;
+import dragonshoard.forestry.api.gui.events.GuiEvent;
+import dragonshoard.forestry.book.data.structure.BlockData;
+import dragonshoard.forestry.book.data.structure.StructureBlockAccess;
+import dragonshoard.forestry.book.data.structure.StructureInfo;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.core.gui.elements.GuiElement;
 
 @OnlyIn(Dist.CLIENT)
 public class MultiblockElement extends GuiElement {

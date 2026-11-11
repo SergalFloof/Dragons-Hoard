@@ -1,4 +1,4 @@
-package forestry.api.recipes;
+package dragonshoard.forestry.api.recipes;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;

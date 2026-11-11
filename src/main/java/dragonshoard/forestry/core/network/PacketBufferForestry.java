@@ -1,4 +1,4 @@
-package forestry.core.network;
+package dragonshoard.forestry.core.network;
 
 import javax.annotation.Nullable;
 import java.io.IOException;
@@ -14,9 +14,9 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.api.climate.IClimateState;
-import forestry.core.climate.AbsentClimateState;
-import forestry.core.climate.ClimateStateHelper;
+import dragonshoard.forestry.api.climate.IClimateState;
+import dragonshoard.forestry.core.climate.AbsentClimateState;
+import dragonshoard.forestry.core.climate.ClimateStateHelper;
 
 import io.netty.buffer.ByteBuf;
 

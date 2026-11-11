@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.models;
+package dragonshoard.forestry.arboriculture.models;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,14 +34,14 @@ import net.minecraftforge.client.event.ModelEvent;
 
 import javax.annotation.Nullable;
 
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IWoodItemMeshDefinition;
-import forestry.api.arboriculture.IWoodStateMapper;
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.WoodBlockKind;
-import forestry.arboriculture.IWoodTyped;
-import forestry.core.models.BlankModel;
-import forestry.core.models.WoodModelEntry;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
+import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.core.models.BlankModel;
+import dragonshoard.forestry.core.models.WoodModelEntry;
 
 @OnlyIn(Dist.CLIENT)
 public final class WoodModelBaker {

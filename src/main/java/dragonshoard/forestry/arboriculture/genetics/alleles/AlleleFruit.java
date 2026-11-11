@@ -1,11 +1,11 @@
-package forestry.arboriculture.genetics.alleles;
+package dragonshoard.forestry.arboriculture.genetics.alleles;
 
 import javax.annotation.Nullable;
 
-import forestry.api.arboriculture.IAlleleFruit;
-import forestry.api.arboriculture.IFruitProvider;
-import forestry.core.config.Constants;
-import forestry.core.genetics.alleles.AlleleCategorized;
+import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
+import dragonshoard.forestry.api.arboriculture.IFruitProvider;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
 
 public class AlleleFruit extends AlleleCategorized implements IAlleleFruit {
 	private final IFruitProvider provider;

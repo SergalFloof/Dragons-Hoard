@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.entities;
+package dragonshoard.forestry.lepidopterology.entities;
 
 import java.util.List;
 
@@ -7,9 +7,9 @@ import javax.annotation.Nullable;
 
 import net.minecraft.world.phys.AABB;
 
-import forestry.api.lepidopterology.IButterflyNursery;
-import forestry.core.utils.GeneticsUtil;
-import forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.api.lepidopterology.IButterflyNursery;
+import dragonshoard.forestry.core.utils.GeneticsUtil;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 
 public class AIButterflyMate extends AIButterflyInteract {
 

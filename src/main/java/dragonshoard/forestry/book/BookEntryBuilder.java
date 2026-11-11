@@ -1,4 +1,4 @@
-package forestry.book;
+package dragonshoard.forestry.book;
 
 import javax.annotation.Nullable;
 import java.util.LinkedList;
@@ -9,12 +9,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.book.BookContent;
-import forestry.api.book.IBookCategory;
-import forestry.api.book.IBookEntry;
-import forestry.api.book.IBookEntryBuilder;
-import forestry.api.book.IBookPageFactory;
-import forestry.book.pages.JsonPageFactory;
+import dragonshoard.forestry.api.book.BookContent;
+import dragonshoard.forestry.api.book.IBookCategory;
+import dragonshoard.forestry.api.book.IBookEntry;
+import dragonshoard.forestry.api.book.IBookEntryBuilder;
+import dragonshoard.forestry.api.book.IBookPageFactory;
+import dragonshoard.forestry.book.pages.JsonPageFactory;
 
 @SideOnly(Side.CLIENT)
 public class BookEntryBuilder implements IBookEntryBuilder {

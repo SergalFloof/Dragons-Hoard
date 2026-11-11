@@ -1,5 +1,5 @@
 
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;

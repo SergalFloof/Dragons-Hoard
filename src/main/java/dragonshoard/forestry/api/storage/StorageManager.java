@@ -1,4 +1,4 @@
-package forestry.api.storage;
+package dragonshoard.forestry.api.storage;
 
 public class StorageManager {
 

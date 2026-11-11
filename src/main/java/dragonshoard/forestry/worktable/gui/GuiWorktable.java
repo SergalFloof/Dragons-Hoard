@@ -1,15 +1,15 @@
-package forestry.worktable.gui;
+package dragonshoard.forestry.worktable.gui;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import forestry.core.config.Constants;
-import forestry.core.gui.GuiForestryTitled;
-import forestry.core.gui.buttons.GuiBetterButton;
-import forestry.core.gui.buttons.StandardButtonTextureSets;
-import forestry.worktable.gui.widgets.ClearWorktable;
-import forestry.worktable.gui.widgets.MemorizedRecipeSlot;
-import forestry.worktable.recipes.RecipeMemory;
-import forestry.worktable.tiles.TileWorktable;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.GuiForestryTitled;
+import dragonshoard.forestry.core.gui.buttons.GuiBetterButton;
+import dragonshoard.forestry.core.gui.buttons.StandardButtonTextureSets;
+import dragonshoard.forestry.worktable.gui.widgets.ClearWorktable;
+import dragonshoard.forestry.worktable.gui.widgets.MemorizedRecipeSlot;
+import dragonshoard.forestry.worktable.recipes.RecipeMemory;
+import dragonshoard.forestry.worktable.tiles.TileWorktable;
 
 public class GuiWorktable extends GuiForestryTitled<ContainerWorktable> {
     private static final int SPACING = 18;

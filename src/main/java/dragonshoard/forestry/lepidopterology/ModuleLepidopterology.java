@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology;
+package dragonshoard.forestry.lepidopterology;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,30 +17,30 @@ import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.AlleleSpeciesRegisterEvent;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.modules.ForestryModule;
 
-import forestry.core.config.Constants;
-import forestry.core.recipes.RecipeUtil;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.recipes.RecipeUtil;
 
-import forestry.lepidopterology.entities.EntityButterfly;
-import forestry.lepidopterology.genetics.ButterflyBranchDefinition;
-import forestry.lepidopterology.genetics.ButterflyDefinition;
-import forestry.lepidopterology.genetics.ButterflyFactory;
-import forestry.lepidopterology.genetics.ButterflyMutationFactory;
-import forestry.lepidopterology.genetics.ButterflyRoot;
-import forestry.lepidopterology.genetics.MothDefinition;
-import forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
-import forestry.modules.BlankForestryModule;
-import forestry.modules.ForestryModuleUids;
-import forestry.modules.ModuleHelper;
+import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyBranchDefinition;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyDefinition;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyFactory;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyMutationFactory;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyRoot;
+import dragonshoard.forestry.lepidopterology.genetics.MothDefinition;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
 
-import forestry.registration.BlockRegistration;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,

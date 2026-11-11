@@ -1,4 +1,4 @@
-package forestry.core.inventory.watchers;
+package dragonshoard.forestry.core.inventory.watchers;
 
 import net.minecraft.world.entity.player.Player;
 

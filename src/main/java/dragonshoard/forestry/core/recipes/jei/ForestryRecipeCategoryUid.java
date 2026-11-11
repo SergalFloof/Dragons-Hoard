@@ -1,6 +1,6 @@
-package forestry.core.recipes.jei;
+package dragonshoard.forestry.core.recipes.jei;
 
-import forestry.factory.MachineUIDs;
+import dragonshoard.forestry.factory.MachineUIDs;
 
 public class ForestryRecipeCategoryUid {
 

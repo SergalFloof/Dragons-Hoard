@@ -1,10 +1,10 @@
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 
 import net.minecraft.network.chat.Component;
 
-import forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 
 public final class TemplateNotFoundException {
 

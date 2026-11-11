@@ -1,4 +1,4 @@
-package forestry.api.modules;
+package dragonshoard.forestry.api.modules;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

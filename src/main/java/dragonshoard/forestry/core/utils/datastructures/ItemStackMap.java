@@ -1,4 +1,4 @@
-package forestry.core.utils.datastructures;
+package dragonshoard.forestry.core.utils.datastructures;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -7,7 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class ItemStackMap<T> extends StackMap<ItemStack, T> {
 

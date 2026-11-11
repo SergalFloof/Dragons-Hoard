@@ -1,14 +1,14 @@
-package forestry.book.gui.buttons;
+package dragonshoard.forestry.book.gui.buttons;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
-import forestry.api.book.IBookCategory;
-import forestry.core.gui.GuiUtil;
-import forestry.core.gui.tooltips.IToolTipProvider;
-import forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.api.book.IBookCategory;
+import dragonshoard.forestry.core.gui.GuiUtil;
+import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 
 public class GuiButtonBookCategory extends AbstractWidget implements IToolTipProvider {
     public final IBookCategory category;

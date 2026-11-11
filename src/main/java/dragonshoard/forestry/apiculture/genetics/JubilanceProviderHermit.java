@@ -1,14 +1,14 @@
 
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import java.util.List;
 
 import net.minecraft.world.entity.LivingEntity;
 
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.apiculture.genetics.alleles.AlleleEffect;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffect;
 
 /**
  * Hermits will not produce if there are any other living creatures nearby.

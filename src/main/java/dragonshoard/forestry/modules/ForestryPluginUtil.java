@@ -1,5 +1,5 @@
 
-package forestry.modules;
+package dragonshoard.forestry.modules;
 
 import java.lang.reflect.Constructor;
 import java.lang.annotation.ElementType;
@@ -18,9 +18,9 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.ModFileScanData;
 import org.objectweb.asm.Type;
 
-import forestry.api.modules.ForestryModule;
-import forestry.api.modules.IForestryModule;
-import forestry.core.utils.Log;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.core.utils.Log;
 
 public final class ForestryPluginUtil {
 

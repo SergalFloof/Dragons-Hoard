@@ -1,4 +1,4 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import java.util.List;
 
@@ -10,15 +10,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IBee;
-import forestry.apiculture.genetics.BeeDefinition;
-import forestry.core.config.Config;
-import forestry.core.genetics.ItemGE;
-import forestry.core.items.IColoredItem;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.genetics.ItemGE;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemBeeGE extends ItemGE implements IColoredItem {
 

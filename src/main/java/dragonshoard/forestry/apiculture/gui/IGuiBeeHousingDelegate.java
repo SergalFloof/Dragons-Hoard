@@ -1,9 +1,9 @@
-package forestry.apiculture.gui;
+package dragonshoard.forestry.apiculture.gui;
 
-import forestry.api.core.IErrorLogicSource;
-import forestry.core.owner.IOwnedTile;
-import forestry.core.tiles.IClimatised;
-import forestry.core.tiles.ITitled;
+import dragonshoard.forestry.api.core.IErrorLogicSource;
+import dragonshoard.forestry.core.owner.IOwnedTile;
+import dragonshoard.forestry.core.tiles.IClimatised;
+import dragonshoard.forestry.core.tiles.ITitled;
 
 public interface IGuiBeeHousingDelegate extends ITitled, IErrorLogicSource, IOwnedTile, IClimatised {
 	/**

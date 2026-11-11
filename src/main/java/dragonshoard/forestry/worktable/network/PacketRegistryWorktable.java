@@ -1,14 +1,14 @@
-package forestry.worktable.network;
+package dragonshoard.forestry.worktable.network;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.network.IPacketRegistry;
-import forestry.core.network.PacketIdClient;
-import forestry.core.network.PacketIdServer;
-import forestry.worktable.network.packets.PacketWorktableMemoryUpdate;
-import forestry.worktable.network.packets.PacketWorktableRecipeRequest;
-import forestry.worktable.network.packets.PacketWorktableRecipeUpdate;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.network.PacketIdClient;
+import dragonshoard.forestry.core.network.PacketIdServer;
+import dragonshoard.forestry.worktable.network.packets.PacketWorktableMemoryUpdate;
+import dragonshoard.forestry.worktable.network.packets.PacketWorktableRecipeRequest;
+import dragonshoard.forestry.worktable.network.packets.PacketWorktableRecipeUpdate;
 
 public class PacketRegistryWorktable implements IPacketRegistry {
 	@Override

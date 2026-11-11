@@ -1,5 +1,5 @@
 
-package forestry.apiculture.tiles;
+package dragonshoard.forestry.apiculture.tiles;
 
 import java.io.IOException;
 
@@ -22,22 +22,22 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeekeepingLogic;
-import forestry.api.climate.ClimateCapabilities;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.apiculture.gui.IGuiBeeHousingDelegate;
-import forestry.core.climate.ClimateListener;
-import forestry.core.network.IStreamableGui;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.owner.IOwnedTile;
-import forestry.core.owner.IOwnerHandler;
-import forestry.core.owner.OwnerHandler;
-import forestry.core.render.ParticleRender;
-import forestry.core.tiles.IClimatised;
-import forestry.core.tiles.TileBase;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
+import dragonshoard.forestry.api.climate.ClimateCapabilities;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.apiculture.gui.IGuiBeeHousingDelegate;
+import dragonshoard.forestry.core.climate.ClimateListener;
+import dragonshoard.forestry.core.network.IStreamableGui;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.owner.IOwnedTile;
+import dragonshoard.forestry.core.owner.IOwnerHandler;
+import dragonshoard.forestry.core.owner.OwnerHandler;
+import dragonshoard.forestry.core.render.ParticleRender;
+import dragonshoard.forestry.core.tiles.IClimatised;
+import dragonshoard.forestry.core.tiles.TileBase;
 
 public abstract class TileBeeHousingBase extends TileBase
         implements IBeeHousing, IOwnedTile, IClimatised,

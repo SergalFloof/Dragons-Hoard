@@ -1,13 +1,13 @@
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IClassification;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class Classification implements IClassification {
 

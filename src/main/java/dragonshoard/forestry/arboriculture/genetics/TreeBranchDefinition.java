@@ -1,4 +1,4 @@
-package forestry.arboriculture.genetics;
+package dragonshoard.forestry.arboriculture.genetics;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -6,17 +6,17 @@ import java.util.Locale;
 
 import org.apache.commons.lang3.text.WordUtils;
 
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleRegistry;
-import forestry.api.genetics.IClassification;
-import forestry.api.genetics.IClassification.EnumClassLevel;
-import forestry.arboriculture.genetics.alleles.AlleleFruits;
-import forestry.arboriculture.genetics.alleles.AlleleLeafEffects;
-import forestry.core.genetics.IBranchDefinition;
-import forestry.core.genetics.alleles.AlleleHelper;
-import forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleRegistry;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IClassification.EnumClassLevel;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleLeafEffects;
+import dragonshoard.forestry.core.genetics.IBranchDefinition;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 
 public enum TreeBranchDefinition implements IBranchDefinition {
 	ACACIA,

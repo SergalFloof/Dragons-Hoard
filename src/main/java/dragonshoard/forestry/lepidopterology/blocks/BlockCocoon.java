@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.blocks;
+package dragonshoard.forestry.lepidopterology.blocks;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -27,15 +27,15 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.core.tiles.TileUtil;
-import forestry.lepidopterology.genetics.alleles.AlleleButterflyCocoon;
-import forestry.lepidopterology.items.ItemButterflyGE;
-import forestry.lepidopterology.tiles.TileCocoon;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.AlleleButterflyCocoon;
+import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
+import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
 
 public class BlockCocoon extends Block implements EntityBlock, IItemModelRegister {
 

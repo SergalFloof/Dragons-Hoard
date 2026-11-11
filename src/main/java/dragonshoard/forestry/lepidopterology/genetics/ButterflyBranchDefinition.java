@@ -1,17 +1,17 @@
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleRegistry;
-import forestry.api.genetics.IClassification;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.core.genetics.IBranchDefinition;
-import forestry.core.genetics.alleles.AlleleHelper;
-import forestry.core.genetics.alleles.EnumAllele;
-import forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleRegistry;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.core.genetics.IBranchDefinition;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
 
 public enum ButterflyBranchDefinition implements IBranchDefinition {
 	Anthocharis,

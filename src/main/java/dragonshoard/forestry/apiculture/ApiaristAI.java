@@ -1,5 +1,5 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
@@ -8,10 +8,10 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 
-import forestry.api.apiculture.EnumBeeType;
-import forestry.apiculture.items.ItemBeeGE;
-import forestry.apiculture.tiles.TileBeeHouse;
-import forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.apiculture.items.ItemBeeGE;
+import dragonshoard.forestry.apiculture.tiles.TileBeeHouse;
+import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public class ApiaristAI extends MoveToBlockGoal {
 

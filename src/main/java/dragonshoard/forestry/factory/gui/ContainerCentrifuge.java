@@ -1,18 +1,18 @@
 
-package forestry.factory.gui;
+package dragonshoard.forestry.factory.gui;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.Slot;
 
-import forestry.registration.MenuRegistry;
-import forestry.core.gui.ContainerSocketed;
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.gui.slots.SlotLocked;
-import forestry.core.gui.slots.SlotOutput;
-import forestry.core.network.packets.PacketItemStackDisplay;
-import forestry.factory.tiles.TileCentrifuge;
+import dragonshoard.forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.gui.ContainerSocketed;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.gui.slots.SlotLocked;
+import dragonshoard.forestry.core.gui.slots.SlotOutput;
+import dragonshoard.forestry.core.network.packets.PacketItemStackDisplay;
+import dragonshoard.forestry.factory.tiles.TileCentrifuge;
 
 public class ContainerCentrifuge extends ContainerSocketed<TileCentrifuge> {
 

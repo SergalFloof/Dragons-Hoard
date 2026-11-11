@@ -1,5 +1,5 @@
 
-package forestry.core.entities;
+package dragonshoard.forestry.core.entities;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpriteSet;

@@ -1,7 +1,7 @@
 
-package forestry.core.capabilities;
+package dragonshoard.forestry.core.capabilities;
 
-import forestry.core.tiles.TilePowered;
+import dragonshoard.forestry.core.tiles.TilePowered;
 
 public class HasWorkWrapper {
 

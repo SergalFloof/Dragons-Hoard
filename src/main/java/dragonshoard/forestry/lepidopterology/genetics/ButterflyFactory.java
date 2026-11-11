@@ -1,11 +1,11 @@
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import java.awt.Color;
 
-import forestry.api.genetics.IClassification;
-import forestry.api.lepidopterology.IAlleleButterflySpeciesBuilder;
-import forestry.api.lepidopterology.IButterflyFactory;
-import forestry.lepidopterology.genetics.alleles.AlleleButterflySpecies;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpeciesBuilder;
+import dragonshoard.forestry.api.lepidopterology.IButterflyFactory;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.AlleleButterflySpecies;
 
 public class ButterflyFactory implements IButterflyFactory {
 	@Override

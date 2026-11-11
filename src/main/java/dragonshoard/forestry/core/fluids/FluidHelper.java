@@ -1,5 +1,5 @@
 
-package forestry.core.fluids;
+package dragonshoard.forestry.core.fluids;
 
 import javax.annotation.Nullable;
 
@@ -18,7 +18,7 @@ import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public final class FluidHelper {
 

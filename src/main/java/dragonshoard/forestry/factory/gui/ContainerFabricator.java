@@ -1,19 +1,19 @@
 
-package forestry.factory.gui;
+package dragonshoard.forestry.factory.gui;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 
-import forestry.registration.MenuRegistry;
-import forestry.core.gui.ContainerLiquidTanks;
-import forestry.core.gui.IContainerCrafting;
-import forestry.core.gui.slots.SlotCraftMatrix;
-import forestry.core.gui.slots.SlotFiltered;
-import forestry.core.gui.slots.SlotOutput;
-import forestry.core.inventory.InventoryGhostCrafting;
-import forestry.factory.inventory.InventoryFabricator;
-import forestry.factory.tiles.TileFabricator;
+import dragonshoard.forestry.registration.MenuRegistry;
+import dragonshoard.forestry.core.gui.ContainerLiquidTanks;
+import dragonshoard.forestry.core.gui.IContainerCrafting;
+import dragonshoard.forestry.core.gui.slots.SlotCraftMatrix;
+import dragonshoard.forestry.core.gui.slots.SlotFiltered;
+import dragonshoard.forestry.core.gui.slots.SlotOutput;
+import dragonshoard.forestry.core.inventory.InventoryGhostCrafting;
+import dragonshoard.forestry.factory.inventory.InventoryFabricator;
+import dragonshoard.forestry.factory.tiles.TileFabricator;
 
 public class ContainerFabricator extends ContainerLiquidTanks<TileFabricator>
         implements IContainerCrafting {

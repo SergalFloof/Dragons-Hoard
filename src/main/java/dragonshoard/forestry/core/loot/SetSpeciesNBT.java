@@ -1,5 +1,5 @@
 
-package forestry.core.loot;
+package dragonshoard.forestry.core.loot;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
@@ -14,13 +14,13 @@ import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunct
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.api.genetics.ISpeciesType;
-import forestry.core.config.Constants;
-import forestry.registration.LootFunctionRegistration;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.registration.LootFunctionRegistration;
 
 public class SetSpeciesNBT extends LootItemConditionalFunction {
 

@@ -1,5 +1,5 @@
 
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import javax.annotation.Nullable;
 
@@ -23,12 +23,12 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
 
-import forestry.api.apiculture.ApicultureCapabilities;
-import forestry.api.apiculture.IHiveTile;
-import forestry.apiculture.capabilities.ArmorApiarist;
-import forestry.core.items.ItemForestry;
-import forestry.core.render.ParticleRender;
-import forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.api.apiculture.ApicultureCapabilities;
+import dragonshoard.forestry.api.apiculture.IHiveTile;
+import dragonshoard.forestry.apiculture.capabilities.ArmorApiarist;
+import dragonshoard.forestry.core.items.ItemForestry;
+import dragonshoard.forestry.core.render.ParticleRender;
+import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class ItemSmoker extends ItemForestry {
 

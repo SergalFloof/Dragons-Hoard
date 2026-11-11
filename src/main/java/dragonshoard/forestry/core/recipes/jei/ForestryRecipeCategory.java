@@ -1,7 +1,7 @@
-package forestry.core.recipes.jei;
+package dragonshoard.forestry.core.recipes.jei;
 /*
-import forestry.core.config.Constants;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Translator;
 
 import mezz.jei.api.gui.IDrawable;
 import mezz.jei.api.recipe.IRecipeCategory;

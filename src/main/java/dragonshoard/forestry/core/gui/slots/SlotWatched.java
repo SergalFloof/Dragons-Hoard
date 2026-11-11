@@ -1,15 +1,15 @@
 
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.inventory.watchers.FakeSlotChangeWatcher;
-import forestry.core.inventory.watchers.FakeSlotPickupWatcher;
-import forestry.core.inventory.watchers.ISlotChangeWatcher;
-import forestry.core.inventory.watchers.ISlotPickupWatcher;
+import dragonshoard.forestry.core.inventory.watchers.FakeSlotChangeWatcher;
+import dragonshoard.forestry.core.inventory.watchers.FakeSlotPickupWatcher;
+import dragonshoard.forestry.core.inventory.watchers.ISlotChangeWatcher;
+import dragonshoard.forestry.core.inventory.watchers.ISlotPickupWatcher;
 
 /**
  * Slot with watcher callbacks.

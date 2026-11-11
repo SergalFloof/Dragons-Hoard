@@ -1,4 +1,4 @@
-package forestry.core.gui.buttons;
+package dragonshoard.forestry.core.gui.buttons;
 
 import javax.annotation.Nullable;
 
@@ -10,10 +10,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 
-import forestry.core.config.Constants;
-import forestry.core.gui.tooltips.IToolTipProvider;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.render.ForestryResource;
 
 public class GuiBetterButton extends AbstractWidget implements IToolTipProvider {
     public static final ResourceLocation TEXTURE =

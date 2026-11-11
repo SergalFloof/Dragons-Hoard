@@ -1,4 +1,4 @@
-package forestry.core;
+package dragonshoard.forestry.core;
 
 import net.minecraft.world.level.Level;
 

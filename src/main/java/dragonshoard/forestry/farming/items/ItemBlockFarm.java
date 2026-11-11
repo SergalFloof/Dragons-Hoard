@@ -1,5 +1,5 @@
 
-package forestry.farming.items;
+package dragonshoard.forestry.farming.items;
 
 import java.util.List;
 
@@ -17,10 +17,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-import forestry.core.utils.ItemTooltipUtil;
-import forestry.core.utils.Translator;
-import forestry.farming.blocks.BlockFarm;
-import forestry.farming.models.EnumFarmBlockTexture;
+import dragonshoard.forestry.core.utils.ItemTooltipUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.farming.blocks.BlockFarm;
+import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
 
 public class ItemBlockFarm extends BlockItem {
 

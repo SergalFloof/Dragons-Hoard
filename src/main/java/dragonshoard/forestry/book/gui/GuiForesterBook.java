@@ -1,5 +1,5 @@
 
-package forestry.book.gui;
+package dragonshoard.forestry.book.gui;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -15,12 +15,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.IForesterBook;
-import forestry.book.gui.buttons.GuiButtonBack;
-import forestry.book.gui.buttons.GuiButtonPage;
-import forestry.core.config.Constants;
-import forestry.core.gui.GuiWindow;
-import forestry.core.gui.IGuiSizable;
+import dragonshoard.forestry.api.book.IForesterBook;
+import dragonshoard.forestry.book.gui.buttons.GuiButtonBack;
+import dragonshoard.forestry.book.gui.buttons.GuiButtonPage;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.GuiWindow;
+import dragonshoard.forestry.core.gui.IGuiSizable;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class GuiForesterBook extends GuiWindow implements IGuiSizable {

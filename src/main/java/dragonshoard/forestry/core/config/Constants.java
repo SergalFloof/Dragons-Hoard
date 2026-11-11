@@ -1,9 +1,9 @@
-package forestry.core.config;
+package dragonshoard.forestry.core.config;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidType;
 
-import forestry.api.core.IForestryConstants;
+import dragonshoard.forestry.api.core.IForestryConstants;
 
 public class Constants implements IForestryConstants {
 	// System

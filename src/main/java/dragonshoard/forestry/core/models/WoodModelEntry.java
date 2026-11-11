@@ -1,8 +1,8 @@
-package forestry.core.models;
+package dragonshoard.forestry.core.models;
 
 
 
-import forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
 import net.minecraft.world.level.block.Block;
 
 /**

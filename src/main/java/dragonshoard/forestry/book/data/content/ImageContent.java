@@ -1,17 +1,17 @@
-package forestry.book.data.content;
+package dragonshoard.forestry.book.data.content;
 
 import javax.annotation.Nullable;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.book.BookContent;
-import forestry.api.gui.GuiElementAlignment;
-import forestry.api.gui.IElementGroup;
-import forestry.api.gui.IGuiElement;
-import forestry.api.gui.IGuiElementFactory;
-import forestry.core.gui.Drawable;
-import forestry.core.gui.elements.DrawableElement;
+import dragonshoard.forestry.api.book.BookContent;
+import dragonshoard.forestry.api.gui.GuiElementAlignment;
+import dragonshoard.forestry.api.gui.IElementGroup;
+import dragonshoard.forestry.api.gui.IGuiElement;
+import dragonshoard.forestry.api.gui.IGuiElementFactory;
+import dragonshoard.forestry.core.gui.Drawable;
+import dragonshoard.forestry.core.gui.elements.DrawableElement;
 
 /**
  * A book content that displays a image.

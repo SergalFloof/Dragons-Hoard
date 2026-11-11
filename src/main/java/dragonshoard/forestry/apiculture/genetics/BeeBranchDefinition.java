@@ -1,17 +1,17 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.Locale;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IClassification;
-import forestry.apiculture.genetics.alleles.AlleleEffects;
-import forestry.core.genetics.IBranchDefinition;
-import forestry.core.genetics.alleles.AlleleHelper;
-import forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
+import dragonshoard.forestry.core.genetics.IBranchDefinition;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 
 public enum BeeBranchDefinition implements IBranchDefinition {
 	HONEY("Apis"),

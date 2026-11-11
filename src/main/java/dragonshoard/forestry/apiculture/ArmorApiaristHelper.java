@@ -1,12 +1,12 @@
 
-package forestry.apiculture;
+package dragonshoard.forestry.apiculture;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.ApicultureCapabilities;
-import forestry.api.apiculture.IArmorApiarist;
-import forestry.api.apiculture.IArmorApiaristHelper;
+import dragonshoard.forestry.api.apiculture.ApicultureCapabilities;
+import dragonshoard.forestry.api.apiculture.IArmorApiarist;
+import dragonshoard.forestry.api.apiculture.IArmorApiaristHelper;
 
 public class ArmorApiaristHelper implements IArmorApiaristHelper {
 

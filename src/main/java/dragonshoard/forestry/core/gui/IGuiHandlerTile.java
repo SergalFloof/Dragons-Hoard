@@ -1,5 +1,5 @@
 
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import javax.annotation.Nullable;
 
@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.core.ILocatable;
 
 public interface IGuiHandlerTile extends IGuiHandlerForestry, ILocatable {
 

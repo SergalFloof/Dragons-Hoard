@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.blocks;
+package dragonshoard.forestry.lepidopterology.blocks;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -26,11 +26,11 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.lepidopterology.genetics.alleles.AlleleButterflyCocoon;
-import forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
-import forestry.lepidopterology.tiles.TileCocoon;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.AlleleButterflyCocoon;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
+import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
 
 public class BlockSolidCocoon extends Block implements EntityBlock, IItemModelRegister {
 

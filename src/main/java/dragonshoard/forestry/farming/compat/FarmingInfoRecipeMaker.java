@@ -1,14 +1,14 @@
-package forestry.farming.compat;
+package dragonshoard.forestry.farming.compat;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import forestry.api.circuits.ICircuit;
-import forestry.api.farming.IFarmCircuit;
-import forestry.api.farming.IFarmLogic;
-import forestry.api.farming.IFarmProperties;
-import forestry.core.circuits.CircuitRecipe;
-import forestry.core.circuits.SolderManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.farming.IFarmCircuit;
+import dragonshoard.forestry.api.farming.IFarmLogic;
+import dragonshoard.forestry.api.farming.IFarmProperties;
+import dragonshoard.forestry.core.circuits.CircuitRecipe;
+import dragonshoard.forestry.core.circuits.SolderManager;
 
 public class FarmingInfoRecipeMaker {
 /*

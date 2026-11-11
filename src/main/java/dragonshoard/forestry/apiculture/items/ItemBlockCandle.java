@@ -1,5 +1,5 @@
 
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -8,9 +8,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.apiculture.blocks.BlockCandle;
-import forestry.core.items.IColoredItem;
-import forestry.core.items.ItemBlockForestry;
+import dragonshoard.forestry.apiculture.blocks.BlockCandle;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.ItemBlockForestry;
 
 public class ItemBlockCandle extends ItemBlockForestry<BlockCandle>
         implements IColoredItem {

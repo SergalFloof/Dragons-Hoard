@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.genetics;
+package dragonshoard.forestry.arboriculture.genetics;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,27 +15,27 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.arboriculture.EnumFruitFamily;
-import forestry.api.arboriculture.EnumGermlingType;
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.arboriculture.IAlleleFruit;
-import forestry.api.arboriculture.IAlleleTreeSpecies;
-import forestry.api.arboriculture.ITree;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlyzerPlugin;
-import forestry.api.genetics.IFruitFamily;
-import forestry.arboriculture.genetics.alleles.AlleleFruits;
-import forestry.core.config.Config;
-import forestry.core.genetics.alleles.AlleleBoolean;
-import forestry.core.gui.GuiAlyzer;
-import forestry.core.gui.TextLayoutHelper;
-import forestry.core.gui.widgets.ItemStackWidget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.utils.StringUtil;
-import forestry.core.utils.Translator;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.arboriculture.EnumFruitFamily;
+import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
+import dragonshoard.forestry.core.gui.GuiAlyzer;
+import dragonshoard.forestry.core.gui.TextLayoutHelper;
+import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 @OnlyIn(Dist.CLIENT)
 public class TreeAlyzerPlugin implements IAlyzerPlugin {

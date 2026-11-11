@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.render;
+package dragonshoard.forestry.arboriculture.render;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.arboriculture.IAlleleFruit;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
+import dragonshoard.forestry.core.config.Constants;
 
 @OnlyIn(Dist.CLIENT)
 public class FruitPodStateMapper {

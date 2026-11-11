@@ -1,4 +1,4 @@
-package forestry.farming.compat;
+package dragonshoard.forestry.farming.compat;
 
 import java.util.List;
 /*
@@ -6,8 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
-import forestry.core.config.Constants;
-import forestry.core.recipes.jei.ForestryRecipeCategory;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.gui.IDrawable;

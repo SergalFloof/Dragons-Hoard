@@ -1,4 +1,4 @@
-package forestry.core.tiles;
+package dragonshoard.forestry.core.tiles;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
 
 public abstract class TileMill extends TileBase {
 

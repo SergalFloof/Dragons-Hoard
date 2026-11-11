@@ -1,4 +1,4 @@
-package forestry.energy.inventory;
+package dragonshoard.forestry.energy.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -6,8 +6,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
-import forestry.core.inventory.InventoryAdapterTile;
-import forestry.energy.tiles.TileEngineBiogas;
+import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
+import dragonshoard.forestry.energy.tiles.TileEngineBiogas;
 
 public class InventoryEngineBiogas extends InventoryAdapterTile<TileEngineBiogas> {
 

@@ -1,9 +1,9 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import java.awt.Color;
 import java.util.Locale;
 
-import forestry.core.items.ItemOverlay;
+import dragonshoard.forestry.core.items.ItemOverlay;
 
 public enum EnumHoneyDrop implements ItemOverlay.IOverlayInfo {
 	HONEY(new Color(0xecb42d), new Color(0xe8c814)),

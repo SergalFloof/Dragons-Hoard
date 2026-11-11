@@ -1,9 +1,9 @@
 
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import net.minecraft.nbt.CompoundTag;
 
-import forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.api.genetics.IEffectData;
 
 public class EffectData implements IEffectData {
 

@@ -1,4 +1,4 @@
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 public class ReservoirWidget extends TankWidget {
 	public ReservoirWidget(WidgetManager manager, int xPos, int yPos, int slot) {

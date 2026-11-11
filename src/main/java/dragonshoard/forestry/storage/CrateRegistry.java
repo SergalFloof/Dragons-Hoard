@@ -1,5 +1,5 @@
 
-package forestry.storage;
+package dragonshoard.forestry.storage;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.api.storage.ICrateRegistry;
+import dragonshoard.forestry.api.storage.ICrateRegistry;
 
 public class CrateRegistry implements ICrateRegistry {
 

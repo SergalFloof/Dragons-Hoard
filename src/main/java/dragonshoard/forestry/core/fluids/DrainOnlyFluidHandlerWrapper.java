@@ -1,5 +1,5 @@
 
-package forestry.core.fluids;
+package dragonshoard.forestry.core.fluids;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;

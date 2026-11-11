@@ -1,4 +1,4 @@
-package forestry.database;
+package dragonshoard.forestry.database;
 
 import net.minecraft.world.item.ItemStack;
 

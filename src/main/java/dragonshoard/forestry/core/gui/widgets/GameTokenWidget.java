@@ -1,5 +1,5 @@
 
-package forestry.core.gui.widgets;
+package dragonshoard.forestry.core.gui.widgets;
 
 import javax.annotation.Nullable;
 
@@ -12,14 +12,14 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.GuiUtil;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.network.packets.PacketGuiSelectRequest;
-import forestry.core.render.TextureManagerForestry;
-import forestry.core.tiles.EscritoireGame;
-import forestry.core.tiles.EscritoireGameToken;
-import forestry.core.utils.NetworkUtil;
-import forestry.core.utils.SoundUtil;
+import dragonshoard.forestry.core.gui.GuiUtil;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
+import dragonshoard.forestry.core.tiles.EscritoireGame;
+import dragonshoard.forestry.core.tiles.EscritoireGameToken;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.utils.SoundUtil;
 
 public class GameTokenWidget extends Widget {
     private static final ItemStack HIDDEN_TOKEN = new ItemStack(Items.BOOK);

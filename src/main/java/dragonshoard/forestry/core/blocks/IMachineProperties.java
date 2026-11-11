@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import javax.annotation.Nullable;
 
@@ -17,8 +17,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.IModelManager;
-import forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.tiles.TileForestry;
 
 public interface IMachineProperties<T extends TileForestry>
         extends StringRepresentable {

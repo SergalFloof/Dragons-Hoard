@@ -1,10 +1,10 @@
 
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import net.minecraft.nbt.CompoundTag;
 
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public abstract class Individual implements IIndividual {
 

@@ -1,19 +1,19 @@
-package forestry.energy.blocks;
+package dragonshoard.forestry.energy.blocks;
 
 import java.util.function.Supplier;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import forestry.core.blocks.IBlockTypeTesr;
-import forestry.core.blocks.IMachinePropertiesTesr;
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.config.Constants;
-import forestry.core.tiles.TileEngine;
-import forestry.energy.ModuleEnergy;
-import forestry.energy.tiles.TileEngineBiogas;
-import forestry.energy.tiles.TileEngineClockwork;
-import forestry.energy.tiles.TileEnginePeat;
-import forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.core.blocks.IBlockTypeTesr;
+import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.tiles.TileEngine;
+import dragonshoard.forestry.energy.ModuleEnergy;
+import dragonshoard.forestry.energy.tiles.TileEngineBiogas;
+import dragonshoard.forestry.energy.tiles.TileEngineClockwork;
+import dragonshoard.forestry.energy.tiles.TileEnginePeat;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public enum BlockTypeEngine implements IBlockTypeTesr {
     PEAT(createEngineProperties(

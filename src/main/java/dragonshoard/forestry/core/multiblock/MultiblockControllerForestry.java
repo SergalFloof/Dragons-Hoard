@@ -1,5 +1,5 @@
 
-package forestry.core.multiblock;
+package dragonshoard.forestry.core.multiblock;
 
 import com.google.common.collect.HashMultiset;
 import com.google.common.collect.Multiset;
@@ -14,16 +14,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.IErrorLogic;
-import forestry.api.core.IErrorLogicSource;
-import forestry.api.core.ILocatable;
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.core.inventory.FakeInventoryAdapter;
-import forestry.core.inventory.IInventoryAdapter;
-import forestry.core.owner.IOwnedTile;
-import forestry.core.owner.IOwnerHandler;
-import forestry.core.owner.OwnerHandler;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.api.core.IErrorLogicSource;
+import dragonshoard.forestry.api.core.ILocatable;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.core.inventory.FakeInventoryAdapter;
+import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.core.owner.IOwnedTile;
+import dragonshoard.forestry.core.owner.IOwnerHandler;
+import dragonshoard.forestry.core.owner.OwnerHandler;
 
 public abstract class MultiblockControllerForestry extends MultiblockControllerBase
         implements WorldlyContainer, IOwnedTile, IErrorLogicSource, ILocatable {

@@ -1,4 +1,4 @@
-package forestry.factory.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -10,9 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
-import forestry.api.recipes.IFabricatorSmeltingManager;
-import forestry.api.recipes.IFabricatorSmeltingRecipe;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.api.recipes.IFabricatorSmeltingManager;
+import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class FabricatorSmeltingRecipeManager implements IFabricatorSmeltingManager {
 	public static final Set<IFabricatorSmeltingRecipe> recipes = new HashSet<>();

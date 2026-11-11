@@ -1,4 +1,4 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import java.awt.Color;
 import java.util.Locale;

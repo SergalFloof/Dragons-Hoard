@@ -1,5 +1,5 @@
 
-package forestry.core.fluids;
+package dragonshoard.forestry.core.fluids;
 
 import java.awt.Color;
 import java.util.Collections;
@@ -19,9 +19,9 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.registration.FluidRegistration;
-import forestry.registration.FluidRegistration.FluidEntry;
-import forestry.core.items.DrinkProperties;
+import dragonshoard.forestry.registration.FluidRegistration;
+import dragonshoard.forestry.registration.FluidRegistration.FluidEntry;
+import dragonshoard.forestry.core.items.DrinkProperties;
 
 public enum Fluids {
 

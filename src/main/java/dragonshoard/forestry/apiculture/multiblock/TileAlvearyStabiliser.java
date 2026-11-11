@@ -1,4 +1,4 @@
-package forestry.apiculture.multiblock;
+package dragonshoard.forestry.apiculture.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -7,11 +7,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.apiculture.DefaultBeeModifier;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.multiblock.IAlvearyComponent;
-import forestry.apiculture.blocks.BlockAlvearyType;
+import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.multiblock.IAlvearyComponent;
+import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
 
 public class TileAlvearyStabiliser extends TileAlveary
         implements IAlvearyComponent.BeeModifier {

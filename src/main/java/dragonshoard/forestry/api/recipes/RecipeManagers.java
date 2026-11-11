@@ -1,4 +1,4 @@
-package forestry.api.recipes;
+package dragonshoard.forestry.api.recipes;
 
 /**
  * Contains all available recipe managers for Forestry machines and items.

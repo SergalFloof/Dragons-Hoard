@@ -1,5 +1,5 @@
 
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -19,10 +19,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
-import forestry.core.blocks.BlockBase;
-import forestry.core.config.Constants;
-import forestry.core.models.ModelEscritoire;
-import forestry.core.tiles.TileEscritoire;
+import dragonshoard.forestry.core.blocks.BlockBase;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.models.ModelEscritoire;
+import dragonshoard.forestry.core.tiles.TileEscritoire;
 
 public class RenderEscritoire implements BlockEntityRenderer<TileEscritoire> {
 

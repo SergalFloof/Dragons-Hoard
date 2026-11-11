@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.blocks;
+package dragonshoard.forestry.lepidopterology.blocks;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,10 +9,10 @@ import java.util.Optional;
 
 import net.minecraft.world.level.block.state.properties.Property;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.lepidopterology.IAlleleButterflyCocoon;
-import forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflyCocoon;
+import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
 
 public class PropertyCocoon extends Property<IAlleleButterflyCocoon> {
 

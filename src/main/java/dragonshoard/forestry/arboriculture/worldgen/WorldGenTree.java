@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.worldgen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -10,10 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-import forestry.api.arboriculture.ITreeModifier;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.world.ITreeGenData;
-import forestry.core.worldgen.WorldGenHelper;
+import dragonshoard.forestry.api.arboriculture.ITreeModifier;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 
 public abstract class WorldGenTree extends WorldGenArboriculture {
 

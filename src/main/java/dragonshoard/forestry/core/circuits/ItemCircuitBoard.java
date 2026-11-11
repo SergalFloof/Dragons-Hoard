@@ -1,5 +1,5 @@
 
-package forestry.core.circuits;
+package dragonshoard.forestry.core.circuits;
 
 import java.util.List;
 import java.util.Locale;
@@ -14,14 +14,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitBoard;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.core.IModelManager;
-import forestry.core.ModuleCore;
-import forestry.core.items.IColoredItem;
-import forestry.core.items.ItemForestry;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitBoard;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.ItemForestry;
 
 public class ItemCircuitBoard extends ItemForestry implements IColoredItem {
 

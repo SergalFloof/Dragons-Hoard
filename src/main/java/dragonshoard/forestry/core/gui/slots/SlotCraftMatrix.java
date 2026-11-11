@@ -1,9 +1,9 @@
 
-package forestry.core.gui.slots;
+package dragonshoard.forestry.core.gui.slots;
 
 import net.minecraft.world.Container;
 
-import forestry.core.gui.IContainerCrafting;
+import dragonshoard.forestry.core.gui.IContainerCrafting;
 
 public class SlotCraftMatrix extends SlotForestry {
 

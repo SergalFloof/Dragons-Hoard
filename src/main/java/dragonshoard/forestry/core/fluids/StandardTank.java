@@ -1,4 +1,4 @@
-package forestry.core.fluids;
+package dragonshoard.forestry.core.fluids;
 
 import javax.annotation.Nullable;
 
@@ -8,10 +8,10 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.network.IStreamable;
-import forestry.core.network.PacketBufferForestry;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.network.IStreamable;
+import dragonshoard.forestry.core.network.PacketBufferForestry;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class StandardTank extends FluidTank implements IStreamable {
     private static final int DEFAULT_COLOR = 0xFFFFFF;

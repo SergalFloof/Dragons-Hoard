@@ -1,5 +1,5 @@
 
-package forestry.cultivation.gui.widgets;
+package dragonshoard.forestry.cultivation.gui.widgets;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
@@ -8,13 +8,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.farming.FarmDirection;
-import forestry.core.gui.tooltips.ToolTip;
-import forestry.core.gui.widgets.ItemStackWidget;
-import forestry.core.gui.widgets.WidgetManager;
-import forestry.core.render.ColourProperties;
-import forestry.core.utils.Translator;
-import forestry.cultivation.inventory.InventoryPlanter;
+import dragonshoard.forestry.api.farming.FarmDirection;
+import dragonshoard.forestry.core.gui.tooltips.ToolTip;
+import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
+import dragonshoard.forestry.core.gui.widgets.WidgetManager;
+import dragonshoard.forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.cultivation.inventory.InventoryPlanter;
 
 public class GhostItemStackWidget extends ItemStackWidget {
 

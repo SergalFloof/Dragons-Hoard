@@ -1,4 +1,4 @@
-package forestry.api.storage;
+package dragonshoard.forestry.api.storage;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

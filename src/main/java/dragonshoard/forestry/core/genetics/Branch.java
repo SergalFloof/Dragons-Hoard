@@ -1,4 +1,4 @@
-package forestry.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 public class Branch extends Classification {
 

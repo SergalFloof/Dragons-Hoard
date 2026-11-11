@@ -1,9 +1,9 @@
 
-package forestry.core.utils;
+package dragonshoard.forestry.core.utils;
 
 import net.minecraft.ChatFormatting;
 
-import forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
 
 public class GuiElementUtil {
 

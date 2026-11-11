@@ -1,8 +1,8 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
 import org.apache.commons.lang3.text.WordUtils;
 
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.Translator;
 
 /**
  * Alleles that have a category with several values inherit from this class.

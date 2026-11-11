@@ -1,9 +1,9 @@
-package forestry.factory.recipes.jei.squeezer;
+package dragonshoard.forestry.factory.recipes.jei.squeezer;
 /*
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 
-import forestry.api.recipes.ISqueezerRecipe;
+import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.ingredients.VanillaTypes;

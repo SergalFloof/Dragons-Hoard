@@ -1,4 +1,4 @@
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 

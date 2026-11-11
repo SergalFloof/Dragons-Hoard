@@ -1,11 +1,11 @@
 
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.core.circuits.ItemCircuitBoard;
-import forestry.core.genetics.ItemResearchNote;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
+import dragonshoard.forestry.core.genetics.ItemResearchNote;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemRegistryCore extends ItemRegistry {
 

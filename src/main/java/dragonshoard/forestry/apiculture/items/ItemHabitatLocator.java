@@ -1,4 +1,4 @@
-package forestry.apiculture.items;
+package dragonshoard.forestry.apiculture.items;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -15,15 +15,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.AlleleManager;
-import forestry.apiculture.gui.ContainerHabitatLocator;
-import forestry.apiculture.gui.GuiHabitatLocator;
-import forestry.apiculture.inventory.ItemInventoryHabitatLocator;
-import forestry.core.gui.IGuiHandlerItem;
-import forestry.core.items.ItemWithGui;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.apiculture.gui.ContainerHabitatLocator;
+import dragonshoard.forestry.apiculture.gui.GuiHabitatLocator;
+import dragonshoard.forestry.apiculture.inventory.ItemInventoryHabitatLocator;
+import dragonshoard.forestry.core.gui.IGuiHandlerItem;
+import dragonshoard.forestry.core.items.ItemWithGui;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemHabitatLocator extends ItemWithGui {
 

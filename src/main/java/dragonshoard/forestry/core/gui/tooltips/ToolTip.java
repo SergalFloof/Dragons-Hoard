@@ -1,5 +1,5 @@
 
-package forestry.core.gui.tooltips;
+package dragonshoard.forestry.core.gui.tooltips;
 
 import java.util.ArrayList;
 import java.util.Collections;

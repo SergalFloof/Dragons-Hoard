@@ -1,5 +1,5 @@
 
-package forestry.core.inventory;
+package dragonshoard.forestry.core.inventory;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -7,18 +7,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.core.IErrorSource;
-import forestry.api.core.IErrorState;
-import forestry.core.circuits.CircuitRecipe;
-import forestry.core.circuits.CircuitRegistry;
-import forestry.core.circuits.EnumCircuitBoardType;
-import forestry.core.circuits.ItemCircuitBoard;
-import forestry.core.circuits.SolderManager;
-import forestry.core.errors.EnumErrorCode;
-import forestry.core.utils.datastructures.RevolvingList;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.core.IErrorSource;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.core.circuits.CircuitRecipe;
+import dragonshoard.forestry.core.circuits.CircuitRegistry;
+import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
+import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
+import dragonshoard.forestry.core.circuits.SolderManager;
+import dragonshoard.forestry.core.errors.EnumErrorCode;
+import dragonshoard.forestry.core.utils.datastructures.RevolvingList;
 
 public class ItemInventorySolderingIron extends ItemInventory implements IErrorSource {
 

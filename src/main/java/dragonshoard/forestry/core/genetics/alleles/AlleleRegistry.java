@@ -1,4 +1,4 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
 import com.google.common.collect.HashMultimap;
 
@@ -15,20 +15,20 @@ import net.minecraft.world.item.ItemStack;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleHandler;
-import forestry.api.genetics.IAlleleRegistry;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.IClassification;
-import forestry.api.genetics.IClassification.EnumClassLevel;
-import forestry.api.genetics.IFruitFamily;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.IMutation;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.core.ModuleCore;
-import forestry.core.genetics.Classification;
-import forestry.core.genetics.ItemResearchNote.EnumNoteType;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleHandler;
+import dragonshoard.forestry.api.genetics.IAlleleRegistry;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IClassification.EnumClassLevel;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.genetics.Classification;
+import dragonshoard.forestry.core.genetics.ItemResearchNote.EnumNoteType;
 
 public class AlleleRegistry implements IAlleleRegistry {
 

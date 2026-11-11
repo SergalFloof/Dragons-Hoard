@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.worldgen;
+package dragonshoard.forestry.lepidopterology.worldgen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,13 +15,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.core.tiles.TileUtil;
-import forestry.core.worldgen.WorldGenerator;
-import forestry.lepidopterology.ModuleLepidopterology;
-import forestry.lepidopterology.tiles.TileCocoon;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public abstract class CocoonDecorator {
 

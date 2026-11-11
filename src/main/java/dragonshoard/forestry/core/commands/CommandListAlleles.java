@@ -1,5 +1,5 @@
 
-package forestry.core.commands;
+package dragonshoard.forestry.core.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 
@@ -14,19 +14,19 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.IIndividual;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 
-import forestry.apiculture.genetics.BeeGenome;
-import forestry.arboriculture.genetics.TreeGenome;
-import forestry.lepidopterology.genetics.ButterflyGenome;
+import dragonshoard.forestry.apiculture.genetics.BeeGenome;
+import dragonshoard.forestry.arboriculture.genetics.TreeGenome;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyGenome;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,

@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology;
+package dragonshoard.forestry.lepidopterology;
 
 import java.util.List;
 import java.util.Random;
@@ -8,11 +8,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-import forestry.api.arboriculture.ILeafTickHandler;
-import forestry.api.arboriculture.ITree;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.lepidopterology.entities.EntityButterfly;
+import dragonshoard.forestry.api.arboriculture.ILeafTickHandler;
+import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
 public class ButterflySpawner implements ILeafTickHandler {
 

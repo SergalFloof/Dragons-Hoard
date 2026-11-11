@@ -1,4 +1,4 @@
-package forestry.core.gui.buttons;
+package dragonshoard.forestry.core.gui.buttons;
 
 import net.minecraft.resources.ResourceLocation;
 

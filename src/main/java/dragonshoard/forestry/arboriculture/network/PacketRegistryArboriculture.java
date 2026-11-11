@@ -1,10 +1,10 @@
-package forestry.arboriculture.network;
+package dragonshoard.forestry.arboriculture.network;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.core.network.IPacketRegistry;
-import forestry.core.network.PacketIdClient;
+import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.network.PacketIdClient;
 
 public class PacketRegistryArboriculture implements IPacketRegistry {
 	@Override

@@ -1,4 +1,4 @@
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

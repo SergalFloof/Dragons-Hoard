@@ -1,4 +1,4 @@
-package forestry.book.items;
+package dragonshoard.forestry.book.items;
 
 import javax.annotation.Nullable;
 
@@ -10,11 +10,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.book.IForesterBook;
-import forestry.book.BookLoader;
-import forestry.book.gui.GuiForesterBook;
-import forestry.book.gui.GuiForestryBookCategories;
-import forestry.core.items.ItemWithGui;
+import dragonshoard.forestry.api.book.IForesterBook;
+import dragonshoard.forestry.book.BookLoader;
+import dragonshoard.forestry.book.gui.GuiForesterBook;
+import dragonshoard.forestry.book.gui.GuiForestryBookCategories;
+import dragonshoard.forestry.core.items.ItemWithGui;
 
 public class ItemForesterBook extends ItemWithGui {
 

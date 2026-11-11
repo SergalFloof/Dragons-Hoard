@@ -1,10 +1,10 @@
-package forestry.lepidopterology.genetics.alleles;
+package dragonshoard.forestry.lepidopterology.genetics.alleles;
 
-import forestry.api.genetics.IEffectData;
-import forestry.api.lepidopterology.IAlleleButterflyEffect;
-import forestry.api.lepidopterology.IEntityButterfly;
-import forestry.core.config.Constants;
-import forestry.core.genetics.alleles.AlleleCategorized;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflyEffect;
+import dragonshoard.forestry.api.lepidopterology.IEntityButterfly;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
 
 public class AlleleButterflyEffect extends AlleleCategorized implements IAlleleButterflyEffect {
 

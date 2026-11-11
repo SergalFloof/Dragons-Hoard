@@ -1,4 +1,4 @@
-package forestry.apiculture.gui;
+package dragonshoard.forestry.apiculture.gui;
 
 import com.google.common.collect.LinkedListMultimap;
 
@@ -18,11 +18,11 @@ import net.minecraft.world.level.biome.Biome;
 
 import net.minecraftforge.registries.ForgeRegistries;
 
-import forestry.apiculture.inventory.ItemInventoryHabitatLocator;
-import forestry.core.config.Constants;
-import forestry.core.gui.GuiForestry;
-import forestry.core.render.ColourProperties;
-import forestry.core.utils.Translator;
+import dragonshoard.forestry.apiculture.inventory.ItemInventoryHabitatLocator;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.GuiForestry;
+import dragonshoard.forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiHabitatLocator extends GuiForestry<ContainerHabitatLocator> {
 

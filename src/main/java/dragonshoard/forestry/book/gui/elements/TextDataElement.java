@@ -1,4 +1,4 @@
-package forestry.book.gui.elements;
+package dragonshoard.forestry.book.gui.elements;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,8 +14,8 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.book.data.TextData;
-import forestry.core.gui.elements.GuiElement;
+import dragonshoard.forestry.book.data.TextData;
+import dragonshoard.forestry.core.gui.elements.GuiElement;
 
 @OnlyIn(Dist.CLIENT)
 public class TextDataElement extends GuiElement {

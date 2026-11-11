@@ -1,10 +1,10 @@
-package forestry.core.climate;
+package dragonshoard.forestry.core.climate;
 
 import com.google.common.base.MoreObjects;
 
 import java.util.function.Function;
 
-import forestry.api.climate.IClimateState;
+import dragonshoard.forestry.api.climate.IClimateState;
 
 class ImmutableClimateState implements IClimateState {
 

@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import java.util.List;
 
@@ -26,10 +26,10 @@ import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.core.ModuleCore;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.core.config.Constants;
 
 /**
  * Bog earth, which becomes peat when sufficiently moistened.

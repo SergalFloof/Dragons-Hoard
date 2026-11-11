@@ -1,7 +1,7 @@
-package forestry.core.genetics.alleles;
+package dragonshoard.forestry.core.genetics.alleles;
 
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
 
 public class AlleleTolerance extends AlleleCategorized implements IAlleleTolerance {
 

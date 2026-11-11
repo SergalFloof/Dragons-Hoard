@@ -1,13 +1,13 @@
-package forestry.apiculture.tiles;
+package dragonshoard.forestry.apiculture.tiles;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeHousingInventory;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
 
 class HiveBeeHousingInventory implements IBeeHousingInventory {
 	@Nullable

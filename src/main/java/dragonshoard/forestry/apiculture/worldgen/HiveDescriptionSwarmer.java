@@ -1,4 +1,4 @@
-package forestry.apiculture.worldgen;
+package dragonshoard.forestry.apiculture.worldgen;
 
 import java.util.Arrays;
 import java.util.List;
@@ -12,15 +12,15 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import forestry.api.apiculture.hives.IHiveDescription;
-import forestry.api.apiculture.hives.IHiveGen;
-import forestry.api.apiculture.hives.IHiveRegistry;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.apiculture.ModuleApiculture;
-import forestry.apiculture.tiles.TileHive;
-import forestry.core.tiles.TileUtil;
-import forestry.registration.BlockRegistration;
+import dragonshoard.forestry.api.apiculture.hives.IHiveDescription;
+import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
+import dragonshoard.forestry.apiculture.tiles.TileHive;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public class HiveDescriptionSwarmer implements IHiveDescription {
 

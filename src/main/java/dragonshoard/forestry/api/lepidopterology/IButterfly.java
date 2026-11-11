@@ -1,4 +1,4 @@
-package forestry.api.lepidopterology;
+package dragonshoard.forestry.api.lepidopterology;
 
 import javax.annotation.Nullable;
 import java.util.Set;
@@ -6,8 +6,8 @@ import java.util.Set;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import forestry.api.core.IErrorState;
-import forestry.api.genetics.IIndividualLiving;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.api.genetics.IIndividualLiving;
 
 public interface IButterfly extends IIndividualLiving {
 

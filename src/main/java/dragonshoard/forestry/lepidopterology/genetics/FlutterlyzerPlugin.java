@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.genetics;
+package dragonshoard.forestry.lepidopterology.genetics;
 
 import java.util.HashMap;
 import java.util.List;
@@ -12,25 +12,25 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAlleleFlowers;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleTolerance;
-import forestry.api.genetics.IAlyzerPlugin;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.core.config.Config;
-import forestry.core.genetics.GenericRatings;
-import forestry.core.genetics.alleles.AlleleBoolean;
-import forestry.core.gui.GuiAlyzer;
-import forestry.core.gui.TextLayoutHelper;
-import forestry.core.gui.widgets.ItemStackWidget;
-import forestry.core.utils.StringUtil;
-import forestry.core.utils.Translator;
-import forestry.lepidopterology.ModuleLepidopterology;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAlleleFlowers;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.genetics.GenericRatings;
+import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
+import dragonshoard.forestry.core.gui.GuiAlyzer;
+import dragonshoard.forestry.core.gui.TextLayoutHelper;
+import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
+import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 @OnlyIn(Dist.CLIENT)
 public class FlutterlyzerPlugin implements IAlyzerPlugin {

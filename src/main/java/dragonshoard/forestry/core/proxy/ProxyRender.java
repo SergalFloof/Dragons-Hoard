@@ -1,15 +1,15 @@
 
-package forestry.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import net.minecraft.world.level.block.Block;
 
-import forestry.core.blocks.MachinePropertiesTesr;
-import forestry.core.fluids.Fluids;
-import forestry.core.tiles.TileAnalyzer;
-import forestry.core.tiles.TileBase;
-import forestry.core.tiles.TileEscritoire;
-import forestry.core.tiles.TileMill;
-import forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.core.tiles.TileBase;
+import dragonshoard.forestry.core.tiles.TileEscritoire;
+import dragonshoard.forestry.core.tiles.TileMill;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 
 /**
  * Common-side rendering proxy.

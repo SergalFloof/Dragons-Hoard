@@ -1,4 +1,4 @@
-package forestry.core.render;
+package dragonshoard.forestry.core.render;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,7 +13,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 
-import forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.Log;
 
 @OnlyIn(Dist.CLIENT)
 public class ColourProperties implements PreparableReloadListener {

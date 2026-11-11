@@ -1,5 +1,5 @@
 
-package forestry.lepidopterology.entities;
+package dragonshoard.forestry.lepidopterology.entities;
 
 import javax.annotation.Nullable;
 
@@ -37,24 +37,24 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 
-import forestry.api.arboriculture.EnumGermlingType;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.core.IToolScoop;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumFlutterType;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
-import forestry.api.lepidopterology.IButterfly;
-import forestry.api.lepidopterology.IButterflyGenome;
-import forestry.api.lepidopterology.IButterflyRoot;
-import forestry.api.lepidopterology.IEntityButterfly;
-import forestry.api.lepidopterology.ILepidopteristTracker;
-import forestry.core.utils.ItemStackUtil;
-import forestry.lepidopterology.ModuleLepidopterology;
-import forestry.lepidopterology.genetics.Butterfly;
+import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.core.IToolScoop;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
+import dragonshoard.forestry.api.lepidopterology.IButterflyRoot;
+import dragonshoard.forestry.api.lepidopterology.IEntityButterfly;
+import dragonshoard.forestry.api.lepidopterology.ILepidopteristTracker;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
+import dragonshoard.forestry.lepidopterology.genetics.Butterfly;
 
 public class EntityButterfly extends PathfinderMob implements IEntityButterfly {
 

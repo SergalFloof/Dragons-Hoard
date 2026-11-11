@@ -1,4 +1,4 @@
-package forestry.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -10,9 +10,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
-import forestry.api.core.IErrorLogicSource;
-import forestry.api.core.IErrorState;
-import forestry.core.network.packets.PacketErrorUpdateEntity;
+import dragonshoard.forestry.api.core.IErrorLogicSource;
+import dragonshoard.forestry.api.core.IErrorState;
+import dragonshoard.forestry.core.network.packets.PacketErrorUpdateEntity;
 
 public class ContainerEntity<T extends Entity> extends ContainerForestry {
     protected final T entity;

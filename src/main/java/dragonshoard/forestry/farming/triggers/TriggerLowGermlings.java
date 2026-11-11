@@ -1,12 +1,12 @@
 
-package forestry.farming.triggers;
+package dragonshoard.forestry.farming.triggers;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import forestry.core.triggers.Trigger;
-import forestry.core.utils.InventoryUtil;
-import forestry.farming.tiles.TileFarmHatch;
+import dragonshoard.forestry.core.triggers.Trigger;
+import dragonshoard.forestry.core.utils.InventoryUtil;
+import dragonshoard.forestry.farming.tiles.TileFarmHatch;
 
 public class TriggerLowGermlings extends Trigger {
 

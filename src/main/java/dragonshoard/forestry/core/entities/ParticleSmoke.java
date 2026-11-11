@@ -1,5 +1,5 @@
 
-package forestry.core.entities;
+package dragonshoard.forestry.core.entities;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 

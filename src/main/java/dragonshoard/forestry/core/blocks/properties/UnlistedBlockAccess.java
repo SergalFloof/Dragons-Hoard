@@ -1,5 +1,5 @@
 
-package forestry.core.blocks.properties;
+package dragonshoard.forestry.core.blocks.properties;
 
 import net.minecraft.world.level.BlockAndTintGetter;
 

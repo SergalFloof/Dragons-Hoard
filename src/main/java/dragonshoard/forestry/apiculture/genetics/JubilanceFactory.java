@@ -1,9 +1,9 @@
-package forestry.apiculture.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 
 
-import forestry.api.apiculture.IJubilanceFactory;
-import forestry.api.apiculture.IJubilanceProvider;
+import dragonshoard.forestry.api.apiculture.IJubilanceFactory;
+import dragonshoard.forestry.api.apiculture.IJubilanceProvider;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class JubilanceFactory implements IJubilanceFactory {

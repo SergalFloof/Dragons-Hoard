@@ -1,6 +1,6 @@
-package forestry.farming.multiblock;
+package dragonshoard.forestry.farming.multiblock;
 
-import forestry.core.multiblock.IMultiblockSizeLimits;
+import dragonshoard.forestry.core.multiblock.IMultiblockSizeLimits;
 
 class FarmMultiblockSizeLimits implements IMultiblockSizeLimits {
 	public static final FarmMultiblockSizeLimits instance = new FarmMultiblockSizeLimits();

@@ -1,4 +1,4 @@
-package forestry.core.blocks;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,12 +14,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.mojang.authlib.GameProfile;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.core.owner.IOwnedTile;
-import forestry.core.owner.IOwnerHandler;
-import forestry.core.tiles.TileForestry;
-import forestry.core.tiles.TileUtil;
-import forestry.core.utils.Log;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.core.owner.IOwnedTile;
+import dragonshoard.forestry.core.owner.IOwnerHandler;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.Log;
 
 public abstract class BlockForestry extends BaseEntityBlock
         implements IItemModelRegister {

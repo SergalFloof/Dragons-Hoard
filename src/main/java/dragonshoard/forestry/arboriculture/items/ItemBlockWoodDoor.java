@@ -1,5 +1,5 @@
 
-package forestry.arboriculture.items;
+package dragonshoard.forestry.arboriculture.items;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.sounds.SoundSource;
 
-import forestry.arboriculture.blocks.BlockArbDoor;
+import dragonshoard.forestry.arboriculture.blocks.BlockArbDoor;
 
 public class ItemBlockWoodDoor extends ItemBlockWood<BlockArbDoor> {
 

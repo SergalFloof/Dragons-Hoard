@@ -1,4 +1,4 @@
-package forestry.core.items;
+package dragonshoard.forestry.core.items;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,8 +19,8 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import forestry.core.utils.ItemStackUtil;
-import forestry.registration.ItemRegistration;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemForestryTool extends ItemForestry {
 
