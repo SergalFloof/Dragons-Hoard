@@ -1,4 +1,4 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
 /**
  * The alignment of the {@link IGuiElement} defines the position of the element relative to the position of its parent.

@@ -1,4 +1,4 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

@@ -1,8 +1,8 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
-import forestry.api.gui.style.ITextStyle;
-import forestry.api.gui.style.ImmutableTextStyle;
-import forestry.api.gui.style.TextStyleBuilder;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.api.gui.style.ImmutableTextStyle;
+import dragonshoard.forestry.api.gui.style.TextStyleBuilder;
 
 public class GuiConstants {
 	public static final ITextStyle DEFAULT_STYLE = new ImmutableTextStyle();

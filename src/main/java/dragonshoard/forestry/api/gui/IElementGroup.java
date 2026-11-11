@@ -1,4 +1,4 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
 
 @SideOnly(Side.CLIENT)
 public interface IElementGroup extends IGuiElement {

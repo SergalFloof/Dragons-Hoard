@@ -1,4 +1,4 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
 import java.util.Collection;
 

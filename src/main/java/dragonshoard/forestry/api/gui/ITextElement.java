@@ -1,9 +1,9 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
 import java.util.Collection;
 import java.util.Map;
 
-import forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
 
 /**
  * A element that displays or contains one ore more lines of text.

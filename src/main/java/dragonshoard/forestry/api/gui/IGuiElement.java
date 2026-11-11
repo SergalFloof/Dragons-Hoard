@@ -1,4 +1,4 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
 import java.util.Collection;
 import java.util.List;
@@ -6,10 +6,10 @@ import java.util.function.Consumer;
 
 import javax.annotation.Nullable;
 
-import forestry.api.gui.events.GuiElementEvent;
-import forestry.api.gui.events.GuiEventDestination;
-import forestry.api.gui.events.GuiEventHandler;
-import forestry.api.gui.events.GuiEventOrigin;
+import dragonshoard.forestry.api.gui.events.GuiElementEvent;
+import dragonshoard.forestry.api.gui.events.GuiEventDestination;
+import dragonshoard.forestry.api.gui.events.GuiEventHandler;
+import dragonshoard.forestry.api.gui.events.GuiEventOrigin;
 
 /**
  * A <em>gui element</em> is an object having a graphical representation that can be displayed on the screen and that

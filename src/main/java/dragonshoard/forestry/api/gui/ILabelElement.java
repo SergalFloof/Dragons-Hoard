@@ -1,6 +1,6 @@
-package forestry.api.gui;
+package dragonshoard.forestry.api.gui;
 
-import forestry.api.gui.style.ITextStyle;
+import dragonshoard.forestry.api.gui.style.ITextStyle;
 
 /**
  * A label element that displays and contains one single line of text
