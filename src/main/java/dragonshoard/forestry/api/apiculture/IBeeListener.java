@@ -1,6 +1,6 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public interface IBeeListener {
 

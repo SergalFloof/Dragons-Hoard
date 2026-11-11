@@ -1,6 +1,6 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
-import forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.IMutation;
 
 public interface IBeeMutation extends IMutation {
 

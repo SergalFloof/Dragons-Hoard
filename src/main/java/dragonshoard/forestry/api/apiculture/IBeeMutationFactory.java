@@ -1,6 +1,6 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAllele;
 
 public interface IBeeMutationFactory {
 	/**

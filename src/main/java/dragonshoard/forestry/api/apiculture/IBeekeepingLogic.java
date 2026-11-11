@@ -1,4 +1,4 @@
-package forestry.api.apiculture;
+package dragonshoard.forestry.api.apiculture;
 
 import java.io.IOException;
 import java.util.List;
@@ -9,8 +9,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
 
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 
 /**
  * Stores beekeeping logic for bee housings.
