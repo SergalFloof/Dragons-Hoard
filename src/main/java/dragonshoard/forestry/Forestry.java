@@ -52,6 +52,7 @@ import dragonshoard.forestry.registration.FluidRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LootFunctionRegistration;
 import dragonshoard.forestry.registration.MenuRegistry;
+import dragonshoard.forestry.registration.VillagerRegistration;
 import dragonshoard.forestry.farming.gui.GuiFarm;
 import dragonshoard.forestry.factory.gui.ContainerBottler;
 import dragonshoard.forestry.factory.gui.GuiBottler;
@@ -185,6 +186,7 @@ public class Forestry {
 
 		// Only register blocks after module APIs are initialized.
 		BlockRegistration.register(modEventBus);
+		VillagerRegistration.register(modEventBus);
 		EntityRegistration.register(modEventBus);
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
