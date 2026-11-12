@@ -2,7 +2,6 @@ package dragonshoard.forestry.registration;
 
 import com.google.common.collect.ImmutableSet;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -11,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -19,13 +19,13 @@ public final class VillagerRegistration {
 
     private static final DeferredRegister<PoiType> POI_TYPES =
             DeferredRegister.create(
-                    Registries.POINT_OF_INTEREST_TYPE,
+                    ForgeRegistries.POI_TYPES,
                     Constants.MOD_ID
             );
 
     private static final DeferredRegister<VillagerProfession> PROFESSIONS =
             DeferredRegister.create(
-                    Registries.VILLAGER_PROFESSION,
+                    ForgeRegistries.VILLAGER_PROFESSIONS,
                     Constants.MOD_ID
             );
 
