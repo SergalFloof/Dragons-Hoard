@@ -70,6 +70,7 @@ dependencies {
 
 legacyForge {
     version = "${minecraft_version}-${forge_version}"
+    validateAccessTransformers = true
 
     mods {
         ae2things {

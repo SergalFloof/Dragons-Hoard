@@ -213,6 +213,7 @@ public class Forestry {
 		// Register common event handlers.
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
+		MinecraftForge.EVENT_BUS.register(new dragonshoard.forestry.apiculture.VillageCreationApiculture());
 
 		Proxies.common.registerEventHandlers();
 
