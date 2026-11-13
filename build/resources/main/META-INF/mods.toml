@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="dragons_hoard"
-version="0.1.1"
+version="0.2.0"
 displayName="Dragons Hoard"
 authors="A Kobold"
 description= "Items and objects that a dragons has gathered togather that he loves and enjoys."
@@ -25,14 +25,14 @@ side="BOTH"
 
 [[dependencies.dragons_hoard]]
 modId="ae2"
-mandatory=true
+mandatory=false
 versionRange="[15.4.10,)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.dragons_hoard]]
 modId="guideme"
-mandatory=true
+mandatory=false
 versionRange="[20.1.7,20.2.0)"
 ordering="AFTER"
 side="BOTH"

@@ -1,0 +1,132 @@
+
+[gamemode]
+
+	[gamemode.energy]
+
+		[gamemode.energy.demand]
+			#Range: 0.0 ~ 10.0
+			modifier = 1.0
+
+		[gamemode.energy.engine]
+			clockwork = true
+
+	[gamemode.farms]
+
+		[gamemode.farms.fertilizer]
+			#Range: 0 ~ 2000
+			modifier = 4
+
+	[gamemode.fuel]
+
+		[gamemode.fuel.ethanol]
+			#Range: 0.0 ~ 10.0
+			generator = 1.0
+			#Range: 0.0 ~ 10.0
+			combustion = 1.0
+
+		[gamemode.fuel.fuel]
+
+			[gamemode.fuel.fuel.biomass]
+				#Range: 0.0 ~ 10.0
+				generator = 1.0
+				#Range: 0.0 ~ 10.0
+				biogas = 1.0
+
+			[gamemode.fuel.fuel.recipe]
+
+				[gamemode.fuel.fuel.recipe.output]
+
+					[gamemode.fuel.fuel.recipe.output.fertilizer]
+						#Range: 0 ~ 2000
+						apatite = 8
+						#Range: 0 ~ 2000
+						ash = 16
+
+					[gamemode.fuel.fuel.recipe.output.recipe]
+
+						[gamemode.fuel.fuel.recipe.output.recipe.output]
+
+							[gamemode.fuel.fuel.recipe.output.recipe.output.compost]
+								#Range: 0 ~ 2000
+								wheat = 4
+								#Range: 0 ~ 2000
+								ash = 1
+
+							[gamemode.fuel.fuel.recipe.output.recipe.output.recipe]
+
+								[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output]
+
+									[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.humus]
+										#Range: 0 ~ 2000
+										fertilizer = 8
+										#Range: 0 ~ 2000
+										compost = 8
+
+									[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe]
+
+										[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output]
+
+											[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.bogearth]
+												#Range: 0 ~ 2000
+												bucket = 6
+												#Range: 0 ~ 2000
+												can = 8
+
+											[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe]
+
+												[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.output]
+													#Range: 0 ~ 2000
+													can = 12
+													#Range: 0 ~ 2000
+													capsule = 4
+													#Range: 0 ~ 2000
+													refractory = 4
+
+												[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter]
+
+													[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.cycles]
+														#Range: 0 ~ 2000
+														fertilizer = 200
+														#Range: 0 ~ 2000
+														compost = 250
+														#Range: 0 ~ 2000
+														mulch = 250
+
+													[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter]
+
+														[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.value]
+															#Range: 0 ~ 2000
+															fertilizer = 56
+															#Range: 0 ~ 2000
+															compost = 48
+															#Range: 0 ~ 2000
+															mulch = 48
+
+														[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.fermenter]
+
+															[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.fermenter.yield]
+																#Range: 0 ~ 2000
+																sapling = 250
+																#Range: 0 ~ 2000
+																cactus = 50
+																#Range: 0 ~ 2000
+																wheat = 50
+																#Range: 0 ~ 2000
+																cane = 50
+																#Range: 0 ~ 2000
+																mushroom = 50
+
+															[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.fermenter.squeezer]
+
+																[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.fermenter.squeezer.liquid]
+																	#Range: 0 ~ 2000
+																	seed = 10
+																	#Range: 0 ~ 2000
+																	apple = 200
+
+																[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.fermenter.squeezer.squeezer]
+
+																	[gamemode.fuel.fuel.recipe.output.recipe.output.recipe.output.recipe.output.recipe.fermenter.fermenter.fermenter.squeezer.squeezer.mulch]
+																		#Range: 0 ~ 2000
+																		apple = 20
+
