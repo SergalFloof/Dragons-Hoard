@@ -86,6 +86,14 @@ public final class ForestryResourcePack {
             }
         }
 
+        // Alternate empty container models are selected directly by
+        // ItemModelShaper and are not reachable from the registered item IDs.
+        // Include them explicitly so the namespace bridge exposes the models
+        // and their bottle textures to the client.
+        addModel(resources, "forestry:item/liquids/can_empty");
+        addModel(resources, "forestry:item/liquids/capsule_empty");
+        addModel(resources, "forestry:item/liquids/refractory_empty");
+
         // The merged language file contains both Dragons Hoard and Forestry
         // translation keys. Language loading safely ignores keys it does not use.
         addIfPresent(resources, "lang/en_us.json");
