@@ -161,9 +161,25 @@ public class ItemBeeGE extends ItemGE implements IColoredItem {
 
         IAlleleBeeSpecies species = getSpecies(itemStack);
 
-        return species == null
-                ? 0xffffff
-                : species.getSpriteColour(tintIndex);
+        if (species == null) {
+            return 0xffffff;
+        }
+
+        /*
+         * The generated bee item models have three layers:
+         *   0 = outline (untinted)
+         *   1 = primary body colour
+         *   2 = secondary body colour
+         *
+         * Bee species colour providers use the legacy two-pass indices
+         * 0 = primary and 1 = secondary, so translate the model tint
+         * indices instead of passing them through directly.
+         */
+        return switch (tintIndex) {
+            case 1 -> species.getSpriteColour(0);
+            case 2 -> species.getSpriteColour(1);
+            default -> 0xffffff;
+        };
     }
 
     public EnumBeeType getType() {
