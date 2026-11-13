@@ -15,8 +15,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.client.event.TextureStitchEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ISpriteRegister;
@@ -46,36 +44,6 @@ public class TextureManagerForestry implements ITextureManager {
         ForestryAPI.textureManager = INSTANCE;
     }
 
-
-    /**
-     * Dynamic Forestry models choose leaf and butterfly textures at runtime.
-     * Merely looking up a sprite with TextureAtlas.apply() does not register
-     * it for stitching, so add every bridged Forestry PNG to the block atlas
-     * before the atlas is built.
-     */
-    @SubscribeEvent
-    public static void onTextureStitch(TextureStitchEvent.Pre event) {
-        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-            return;
-        }
-
-        Minecraft.getInstance().getResourceManager()
-                .listResources("textures", location ->
-                        "forestry".equals(location.getNamespace())
-                                && location.getPath().endsWith(".png"))
-                .keySet()
-                .forEach(location -> {
-                    String path = location.getPath();
-                    String spritePath = path.substring(
-                            "textures/".length(),
-                            path.length() - ".png".length()
-                    );
-                    event.addSprite(new ResourceLocation(
-                            location.getNamespace(),
-                            spritePath
-                    ));
-                });
-    }
 
     public static TextureManagerForestry getInstance() {
         return INSTANCE;
