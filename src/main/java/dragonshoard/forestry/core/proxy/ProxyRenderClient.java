@@ -570,54 +570,6 @@ public class ProxyRenderClient extends ProxyRender {
         }, item);
     }
 
-    private static void registerBeeItemColor(
-            RegisterColorHandlersEvent.Item event,
-            Item item) {
-        if (item instanceof IColoredItem coloredItem) {
-            event.register(coloredItem::getColorFromItemstack, item);
-        }
-    }
-
-    private static void registerHoneyCombBlockColor(
-            RegisterColorHandlersEvent.Block event,
-            BlockHoneyComb block) {
-        event.register(
-                (state, level, pos, tintIndex) ->
-                        block.colorMultiplier(state, level, pos, tintIndex),
-                block
-        );
-    }
-
-    private static void registerHoneyCombItemColor(
-            RegisterColorHandlersEvent.Item event,
-            BlockHoneyComb block) {
-        event.register(
-                block::getColorFromItemstack,
-                block.asItem()
-        );
-    }
-
-    private static void registerLeafBlockColor(
-            RegisterColorHandlersEvent.Block event,
-            Block block) {
-        if (block instanceof IColoredBlock coloredBlock) {
-            event.register(
-                    (state, level, pos, tintIndex) ->
-                            coloredBlock.colorMultiplier(
-                                    state, level, pos, tintIndex),
-                    block
-            );
-        }
-    }
-
-    private static void registerLeafItemColor(
-            RegisterColorHandlersEvent.Item event,
-            Block block) {
-        if (block.asItem() instanceof IColoredItem coloredItem) {
-            event.register(coloredItem::getColorFromItemstack, block.asItem());
-        }
-    }
-
     @Override
     public void registerFluidStateMapper(Block block, Fluids fluid) {
         /*
