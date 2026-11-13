@@ -48,6 +48,12 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class AE2 {
 
+	private static IEventBus clientEventBus;
+
+	private static void registerClient() {
+		AE2Client.register(clientEventBus);
+	}
+
 	public static final DeferredRegister<Block> BLOCKS =
 			DeferredRegister.create(
 					ForgeRegistries.BLOCKS,
@@ -258,9 +264,10 @@ public class AE2 {
 		AE2CreativeTabs.register(modEventBus);
 
 		modEventBus.addListener(AE2::commonSetup);
+		clientEventBus = modEventBus;
 		DistExecutor.safeRunWhenOn(
 				Dist.CLIENT,
-				() -> () -> AE2Client.register(modEventBus)
+				() -> AE2::registerClient
 		);
 	}
 
