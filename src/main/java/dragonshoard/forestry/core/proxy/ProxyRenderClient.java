@@ -368,6 +368,14 @@ public class ProxyRenderClient extends ProxyRender {
     }
 
     @SubscribeEvent
+    public static void onBakeModels(ModelEvent.ModifyBakingResult event) {
+        // Forestry's dynamic leaves and multifarm models are registered as
+        // custom baked models. Their blockstates have already been resolved
+        // when this event fires, so replace the baked entries here.
+        ModelManager.getInstance().onBakeModels(event);
+    }
+
+    @SubscribeEvent
     public static void registerNaturalistChestLayer(
             EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(
