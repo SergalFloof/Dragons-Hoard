@@ -81,7 +81,7 @@ public class TileBeeHouse extends TileBeeHousingBase {
                     && !level.getEntitiesOfClass(
                             Villager.class,
                             new AABB(worldPosition).inflate(16.0D),
-                            villager -> villager.getVillagerData().getProfession().value()
+                            villager -> villager.getVillagerData().getProfession()
                                     == VillagerRegistration.APIARIST.get()
                     ).isEmpty()) {
 
@@ -135,12 +135,15 @@ public class TileBeeHouse extends TileBeeHousingBase {
                         continue;
                     }
 
-                    ResourceLocation lootTable = chest.getLootTable();
-                    if (Constants.VILLAGE_NATURALIST_LOOT_KEY.equals(lootTable)) {
+                    CompoundTag chestData = chest.saveWithoutMetadata();
+                    String lootTable = chestData.getString("LootTable");
+
+                    if (Constants.VILLAGE_NATURALIST_LOOT_KEY.toString().equals(lootTable)) {
                         return;
                     }
 
-                    if (lootTable == null) {
+                    if (!chestData.contains("LootTable")) {
+
                         double distance = chestPos.distSqr(worldPosition);
                         if (distance < nearestChestDistance) {
                             nearestChestDistance = distance;
@@ -153,7 +156,7 @@ public class TileBeeHouse extends TileBeeHousingBase {
 
         if (nearestChestPos != null
                 && level.getBlockEntity(nearestChestPos) instanceof ChestBlockEntity chest
-                && chest.getLootTable() == null) {
+                && !chest.saveWithoutMetadata().contains("LootTable")) {
             chest.setLootTable(
                     Constants.VILLAGE_NATURALIST_LOOT_KEY,
                     level.random.nextLong()
