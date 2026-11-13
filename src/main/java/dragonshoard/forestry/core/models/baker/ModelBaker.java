@@ -225,25 +225,29 @@ public final class ModelBaker implements IModelBaker {
             new Vector3f(4.0F, 4.0F, 0.0F),
             new Vector3f(12.0F, 12.0F, 0.0F),
             new FarmOverlayFace(Direction.NORTH, new float[]{6, 10, 8, 12}, true, textures),
-            colorIndex
+            colorIndex,
+            0.02F
         );
         addFarmOverlayFace(
             new Vector3f(4.0F, 4.0F, 16.0F),
             new Vector3f(12.0F, 12.0F, 16.0F),
             new FarmOverlayFace(Direction.SOUTH, new float[]{10, 10, 12, 12}, true, textures),
-            colorIndex
+            colorIndex,
+            0.02F
         );
         addFarmOverlayFace(
             new Vector3f(0.0F, 4.0F, 4.0F),
             new Vector3f(0.0F, 12.0F, 12.0F),
             new FarmOverlayFace(Direction.WEST, new float[]{12, 10, 14, 12}, true, textures),
-            colorIndex
+            colorIndex,
+            0.02F
         );
         addFarmOverlayFace(
             new Vector3f(16.0F, 4.0F, 4.0F),
             new Vector3f(16.0F, 12.0F, 12.0F),
             new FarmOverlayFace(Direction.EAST, new float[]{8, 10, 10, 12}, true, textures),
-            colorIndex
+            colorIndex,
+            0.02F
         );
     }
 
@@ -262,6 +266,47 @@ public final class ModelBaker implements IModelBaker {
             Vector3f to,
             FarmOverlayFace elementFace,
             int colorIndex) {
+        addFarmOverlayFace(from, to, elementFace, colorIndex, 0.01F);
+    }
+
+    private void addFarmOverlayFace(
+            Vector3f from,
+            Vector3f to,
+            FarmOverlayFace elementFace,
+            int colorIndex,
+            float offset) {
+        // The farm material is rendered as a full cube beneath this frame.
+        // Move each overlay face a tiny amount outward to prevent z-fighting.
+        Vector3f faceFrom = new Vector3f(from);
+        Vector3f faceTo = new Vector3f(to);
+
+        switch (elementFace.direction) {
+            case DOWN -> {
+                faceFrom.y -= offset;
+                faceTo.y -= offset;
+            }
+            case UP -> {
+                faceFrom.y += offset;
+                faceTo.y += offset;
+            }
+            case NORTH -> {
+                faceFrom.z -= offset;
+                faceTo.z -= offset;
+            }
+            case SOUTH -> {
+                faceFrom.z += offset;
+                faceTo.z += offset;
+            }
+            case WEST -> {
+                faceFrom.x -= offset;
+                faceTo.x -= offset;
+            }
+            case EAST -> {
+                faceFrom.x += offset;
+                faceTo.x += offset;
+            }
+        }
+
         BlockFaceUV uvFace = new BlockFaceUV(elementFace.uv, 0);
         BlockElementFace face = new BlockElementFace(
             elementFace.cullFace ? elementFace.direction : null,
@@ -271,8 +316,8 @@ public final class ModelBaker implements IModelBaker {
         );
 
         BakedQuad quad = FACE_BAKERY.bakeQuad(
-            from,
-            to,
+            faceFrom,
+            faceTo,
             face,
             elementFace.textures[elementFace.direction.ordinal()],
             elementFace.direction,
