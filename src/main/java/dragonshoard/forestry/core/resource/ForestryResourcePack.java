@@ -3,20 +3,12 @@ package dragonshoard.forestry.core.resource;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.JarURLConnection;
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Collections;
-import java.util.Enumeration;
 import java.util.LinkedHashSet;
 import java.util.Set;
-import java.util.jar.JarEntry;
-import java.util.jar.JarFile;
-import java.util.stream.Stream;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -117,43 +109,31 @@ public final class ForestryResourcePack {
     }
 
     private static void addAllTextures(Set<String> resources) {
-        String textureRoot = SOURCE_ROOT + "textures";
+        /*
+         * ClassLoader.getResources(directory) is not reliable for directories
+         * inside an IDE classpath or a packaged mod. Resolve the resource root
+         * through Forge's mod file abstraction instead, which supports both
+         * exploded development resources and the packaged mod.
+         */
+        Path textureRoot = ModList.get()
+                .getModFileById(dragonshoard.DragonsHoard.MOD_ID)
+                .getFile()
+                .findResource("assets", "dragons_hoard", "textures");
 
-        try {
-            Enumeration<URL> locations = ForestryResourcePack.class
-                    .getClassLoader()
-                    .getResources(textureRoot);
+        if (textureRoot == null || !Files.exists(textureRoot)) {
+            throw new IllegalStateException(
+                    "Unable to locate Dragons Hoard textures for the Forestry resource bridge"
+            );
+        }
 
-            while (locations.hasMoreElements()) {
-                URL location = locations.nextElement();
-
-                if ("file".equals(location.getProtocol())) {
-                    Path root = Paths.get(location.toURI());
-
-                    try (Stream<Path> files = Files.walk(root)) {
-                        files.filter(Files::isRegularFile).forEach(file -> {
-                            String relative = root.relativize(file)
-                                    .toString()
-                                    .replace('\\', '/');
-                            resources.add("textures/" + relative);
-                        });
-                    }
-                } else if ("jar".equals(location.getProtocol())) {
-                    JarURLConnection connection =
-                            (JarURLConnection) location.openConnection();
-                    JarFile jar = connection.getJarFile();
-                    String prefix = textureRoot + "/";
-
-                    Enumeration<JarEntry> entries = jar.entries();
-                    while (entries.hasMoreElements()) {
-                        String name = entries.nextElement().getName();
-                        if (name.startsWith(prefix) && !name.endsWith("/")) {
-                            resources.add(name.substring(SOURCE_ROOT.length()));
-                        }
-                    }
-                }
-            }
-        } catch (IOException | URISyntaxException exception) {
+        try (var files = Files.walk(textureRoot)) {
+            files.filter(Files::isRegularFile).forEach(file -> {
+                String relative = textureRoot.relativize(file)
+                        .toString()
+                        .replace('\\', '/');
+                resources.add("textures/" + relative);
+            });
+        } catch (IOException exception) {
             throw new IllegalStateException(
                     "Unable to enumerate Forestry textures for the resource bridge",
                     exception
