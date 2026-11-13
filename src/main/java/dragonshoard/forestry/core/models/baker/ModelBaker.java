@@ -219,7 +219,7 @@ public final class ModelBaker implements IModelBaker {
         for (FarmOverlayFace elementFace : elementFaces) {
             BlockFaceUV uvFace = new BlockFaceUV(elementFace.uv, 0);
             BlockElementFace face = new BlockElementFace(
-                elementFace.direction,
+                elementFace.cullFace ? elementFace.direction : null,
                 colorIndex,
                 "",
                 uvFace
