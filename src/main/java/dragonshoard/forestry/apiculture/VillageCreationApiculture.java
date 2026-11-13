@@ -21,7 +21,7 @@ import dragonshoard.forestry.core.config.Constants;
 
 public final class VillageCreationApiculture {
 
-    private static final int HOUSE_WEIGHT = 2;
+    private static final int HOUSE_WEIGHT = 1000;
 
     private final Set<StructureTemplatePool> modifiedPools =
             Collections.newSetFromMap(new WeakHashMap<>());
