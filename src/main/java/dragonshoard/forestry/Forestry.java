@@ -217,6 +217,10 @@ public class Forestry {
 
 		Proxies.common.registerEventHandlers();
 
+		// Expose Forestry's registered assets from assets/dragons_hoard under
+		// the forestry namespace without moving or duplicating resource files.
+		modEventBus.addListener(dragonshoard.forestry.core.resource.ForestryResourcePack::addPackFinders);
+
 		// Lifecycle events.
 		modEventBus.addListener(this::commonSetup);
 		modEventBus.addListener(this::clientSetup);
