@@ -92,7 +92,7 @@ public final class ForestryResourcePack {
         for (RegistryObject<?> item : ItemRegistration.ITEMS.getEntries()) {
             ResourceLocation id = item.getId();
             if ("forestry".equals(id.getNamespace())) {
-                addModel(resources, "item/" + id.getPath());
+                addModel(resources, "forestry:item/" + id.getPath());
             }
         }
 
@@ -162,7 +162,9 @@ public final class ForestryResourcePack {
                 addModel(resources, value.getAsString());
             } else if ("textures".equals(key) && value.isJsonObject()) {
                 for (var texture : value.getAsJsonObject().entrySet()) {
-                    addTexture(resources, texture.getValue().getAsString());
+                    if (texture.getValue().isJsonPrimitive()) {
+                        addTexture(resources, texture.getValue().getAsString());
+                    }
                 }
             } else {
                 collectModelDependencies(resources, value);
