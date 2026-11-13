@@ -226,7 +226,7 @@ public final class ModelBaker implements IModelBaker {
             new Vector3f(12.0F, 12.0F, 0.0F),
             new FarmOverlayFace(Direction.NORTH, new float[]{6, 10, 8, 12}, true, textures),
             colorIndex,
-            0.02F
+            0.04F
         );
         addFarmOverlayFace(
             new Vector3f(4.0F, 4.0F, 16.0F),
@@ -266,7 +266,7 @@ public final class ModelBaker implements IModelBaker {
             Vector3f to,
             FarmOverlayFace elementFace,
             int colorIndex) {
-        addFarmOverlayFace(from, to, elementFace, colorIndex, 0.01F);
+        addFarmOverlayFace(from, to, elementFace, colorIndex, 0.02F);
     }
 
     private void addFarmOverlayFace(
