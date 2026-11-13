@@ -156,6 +156,112 @@ public final class ModelBaker implements IModelBaker {
         );
     }
 
+
+    /**
+     * Adds Forestry's farm-frame overlay using the original farm_parent
+     * element geometry. These are intentionally not full-cube faces: the
+     * frame leaves the selected farm material visible between its rails.
+     *
+     * Faces marked as cull faces are stored directionally. Interior faces
+     * remain general quads, matching the culling rules in farm_parent.json.
+     */
+    public void addFarmOverlay(TextureAtlasSprite[] textures, int colorIndex) {
+        addFarmOverlayElement(
+            new Vector3f(0.0F, 0.0F, 0.0F),
+            new Vector3f(16.0F, 4.0F, 16.0F),
+            colorIndex,
+            new FarmOverlayFace(Direction.DOWN, new float[]{4, 4, 8, 8}, true, textures),
+            new FarmOverlayFace(Direction.UP, new float[]{0, 4, 4, 8}, false, textures),
+            new FarmOverlayFace(Direction.NORTH, new float[]{8, 4, 12, 5}, true, textures),
+            new FarmOverlayFace(Direction.SOUTH, new float[]{8, 6, 12, 7}, true, textures),
+            new FarmOverlayFace(Direction.WEST, new float[]{8, 7, 12, 8}, true, textures),
+            new FarmOverlayFace(Direction.EAST, new float[]{8, 5, 12, 6}, true, textures)
+        );
+
+        addFarmOverlayElement(
+            new Vector3f(0.0F, 12.0F, 0.0F),
+            new Vector3f(16.0F, 16.0F, 16.0F),
+            colorIndex,
+            new FarmOverlayFace(Direction.DOWN, new float[]{4, 0, 8, 4}, false, textures),
+            new FarmOverlayFace(Direction.UP, new float[]{0, 0, 4, 4}, true, textures),
+            new FarmOverlayFace(Direction.NORTH, new float[]{8, 0, 12, 1}, true, textures),
+            new FarmOverlayFace(Direction.SOUTH, new float[]{8, 2, 12, 3}, true, textures),
+            new FarmOverlayFace(Direction.WEST, new float[]{8, 3, 12, 4}, true, textures),
+            new FarmOverlayFace(Direction.EAST, new float[]{8, 1, 12, 2}, true, textures)
+        );
+
+        addFarmOverlayElement(
+            new Vector3f(2.0F, 4.0F, 2.0F),
+            new Vector3f(14.0F, 12.0F, 14.0F),
+            colorIndex,
+            new FarmOverlayFace(Direction.NORTH, new float[]{0, 13.5F, 3, 15.5F}, false, textures),
+            new FarmOverlayFace(Direction.SOUTH, new float[]{6, 13.5F, 9, 15.5F}, false, textures),
+            new FarmOverlayFace(Direction.WEST, new float[]{9, 13.5F, 12, 15.5F}, false, textures),
+            new FarmOverlayFace(Direction.EAST, new float[]{3, 13.5F, 6, 15.5F}, false, textures)
+        );
+
+        addFarmOverlayElement(
+            new Vector3f(4.0F, 4.0F, 4.0F),
+            new Vector3f(12.0F, 12.0F, 12.0F),
+            colorIndex,
+            new FarmOverlayFace(Direction.NORTH, new float[]{6, 10, 8, 12}, false, textures),
+            new FarmOverlayFace(Direction.SOUTH, new float[]{10, 10, 12, 12}, false, textures),
+            new FarmOverlayFace(Direction.WEST, new float[]{12, 10, 14, 12}, false, textures),
+            new FarmOverlayFace(Direction.EAST, new float[]{8, 10, 10, 12}, false, textures)
+        );
+    }
+
+    private void addFarmOverlayElement(
+            Vector3f from,
+            Vector3f to,
+            int colorIndex,
+            FarmOverlayFace... elementFaces) {
+        for (FarmOverlayFace elementFace : elementFaces) {
+            BlockFaceUV uvFace = new BlockFaceUV(elementFace.uv, 0);
+            BlockElementFace face = new BlockElementFace(
+                elementFace.direction,
+                colorIndex,
+                "",
+                uvFace
+            );
+
+            BakedQuad quad = FACE_BAKERY.bakeQuad(
+                from,
+                to,
+                face,
+                elementFace.textures[elementFace.direction.ordinal()],
+                elementFace.direction,
+                BlockModelRotation.X0_Y0,
+                null,
+                true,
+                MODEL_LOCATION
+            );
+
+            currentModel.addQuad(
+                elementFace.cullFace ? elementFace.direction : null,
+                quad
+            );
+        }
+    }
+
+    private static final class FarmOverlayFace {
+        private final Direction direction;
+        private final float[] uv;
+        private final boolean cullFace;
+        private final TextureAtlasSprite[] textures;
+
+        private FarmOverlayFace(
+                Direction direction,
+                float[] uv,
+                boolean cullFace,
+                TextureAtlasSprite[] textures) {
+            this.direction = direction;
+            this.uv = uv;
+            this.cullFace = cullFace;
+            this.textures = textures;
+        }
+    }
+
     @Override
     public void addBakedModel(
         @Nullable BlockState state,
