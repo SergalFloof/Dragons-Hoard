@@ -46,8 +46,11 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
     private static void registerGeometryLoaders(
             ModelEvent.RegisterGeometryLoaders event
     ) {
+        // The mod's actual namespace is dragons_hoard, but the model
+        // JSON references forestry:butterfly. Register the loader under
+        // that explicit namespace so the geometry lookup matches.
         event.register(
-                "butterfly",
+                "forestry:butterfly",
                 ModelButterflyItem.Loader.INSTANCE
         );
     }
