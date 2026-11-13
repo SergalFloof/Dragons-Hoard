@@ -134,7 +134,7 @@ public final class ForestryResourcePack {
                         files.filter(Files::isRegularFile).forEach(file -> {
                             String relative = root.relativize(file)
                                     .toString()
-                                    .replace('\\\\', '/');
+                                    .replace('\\', '/');
                             resources.add("textures/" + relative);
                         });
                     }
