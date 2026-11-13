@@ -2,6 +2,10 @@ package dragonshoard.forestry.apiculture.tiles;
 
 import java.util.Collections;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.phys.AABB;
+
 import javax.annotation.Nullable;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -14,14 +18,17 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.apiculture.BeehouseBeeModifier;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.apiculture.InventoryBeeHousing;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
 import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
 import dragonshoard.forestry.registration.MenuRegistry;
+import dragonshoard.forestry.registration.VillagerRegistration;
 
 public class TileBeeHouse extends TileBeeHousingBase {
 
@@ -30,6 +37,9 @@ public class TileBeeHouse extends TileBeeHousingBase {
 
     private final IBeeListener beeListener;
     private final InventoryBeeHousing beeInventory;
+
+    private boolean villageStockChecked;
+    private int villageStockCheckTicks;
 
     public TileBeeHouse(
             BlockEntityType<?> type,
@@ -44,6 +54,60 @@ public class TileBeeHouse extends TileBeeHousingBase {
         this.beeInventory.disableAutomation();
 
         setInternalInventory(this.beeInventory);
+    }
+
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.putBoolean("ApiaristVillageStockChecked", villageStockChecked);
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        villageStockChecked = tag.getBoolean("ApiaristVillageStockChecked");
+    }
+
+    @Override
+    protected void updateServerSide() {
+        if (!villageStockChecked && ++villageStockCheckTicks >= 20) {
+            villageStockChecked = true;
+
+            if (level != null
+                    && !level.getEntitiesOfClass(
+                            Villager.class,
+                            new AABB(worldPosition).inflate(16.0D),
+                            villager -> villager.getVillagerData().getProfession()
+                                    == VillagerRegistration.APIARIST.get()
+                    ).isEmpty()
+                    && beeInventory.getQueen().isEmpty()
+                    && beeInventory.getDrone().isEmpty()) {
+
+                BeeDefinition[] villageBees = {
+                        BeeDefinition.FOREST,
+                        BeeDefinition.MEADOWS,
+                        BeeDefinition.MODEST,
+                        BeeDefinition.WINTRY,
+                        BeeDefinition.TROPICAL,
+                        BeeDefinition.MARSHY
+                };
+
+                BeeDefinition selectedBee = villageBees[
+                        level.random.nextInt(villageBees.length)
+                ];
+
+                beeInventory.setQueen(
+                        selectedBee.getMemberStack(EnumBeeType.PRINCESS)
+                );
+                beeInventory.setDrone(
+                        selectedBee.getMemberStack(EnumBeeType.DRONE)
+                );
+                setChanged();
+            }
+        }
+
+        super.updateServerSide();
     }
 
     @Override
