@@ -188,7 +188,9 @@ public final class ForestryResourcePack {
     }
 
     private static JsonElement readJson(Set<String> resources, String path) {
-        if (!addIfPresent(resources, path)) {
+        // A model may reference another model that eventually points back to it.
+        // Marking a file before parsing it prevents dependency cycles.
+        if (resources.contains(path) || !addIfPresent(resources, path)) {
             return null;
         }
 
@@ -268,11 +270,6 @@ public final class ForestryResourcePack {
             String directoryPrefix = path.isEmpty() ? "" : path + "/";
             for (String resourcePath : resourcePaths) {
                 if (!resourcePath.startsWith(directoryPrefix)) {
-                    continue;
-                }
-
-                String fileName = resourcePath.substring(directoryPrefix.length());
-                if (fileName.indexOf('/') >= 0) {
                     continue;
                 }
 
