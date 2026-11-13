@@ -50,18 +50,8 @@ public final class ForestryResourcePack {
         }
 
         event.addRepositorySource(consumer -> {
-            Pack.ResourcesSupplier resources = new Pack.ResourcesSupplier() {
-                @Override
-                public net.minecraft.server.packs.PackResources openPrimary(String packId) {
-                    return new BridgeResources(packId, collectResources());
-                }
-
-                @Override
-                public net.minecraft.server.packs.PackResources openFull(
-                        String packId, Pack.Info info) {
-                    return new BridgeResources(packId, collectResources());
-                }
-            };
+            Pack.ResourcesSupplier resources = packId ->
+                    new BridgeResources(packId, collectResources());
 
             Pack pack = Pack.readMetaAndCreate(
                     PACK_ID,
