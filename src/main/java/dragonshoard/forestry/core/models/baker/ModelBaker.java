@@ -190,24 +190,60 @@ public final class ModelBaker implements IModelBaker {
             new FarmOverlayFace(Direction.EAST, new float[]{8, 1, 12, 2}, true, textures)
         );
 
-        addFarmOverlayElement(
-            new Vector3f(2.0F, 4.0F, 2.0F),
-            new Vector3f(14.0F, 12.0F, 14.0F),
-            colorIndex,
-            new FarmOverlayFace(Direction.NORTH, new float[]{0, 13.5F, 3, 15.5F}, false, textures),
-            new FarmOverlayFace(Direction.SOUTH, new float[]{6, 13.5F, 9, 15.5F}, false, textures),
-            new FarmOverlayFace(Direction.WEST, new float[]{9, 13.5F, 12, 15.5F}, false, textures),
-            new FarmOverlayFace(Direction.EAST, new float[]{3, 13.5F, 6, 15.5F}, false, textures)
+        // The base material is a full cube. The original farm_parent model's
+        // terrarium and showcase faces sit inside that cube (at 2..14 and
+        // 4..12), so they are hidden by the base material. Keep their original
+        // UV regions, but place the overlay faces on the corresponding outer
+        // block planes. Store them directionally so they are emitted once for
+        // the matching face instead of being repeated as general quads.
+        addFarmOverlayFace(
+            new Vector3f(2.0F, 4.0F, 0.0F),
+            new Vector3f(14.0F, 12.0F, 0.0F),
+            new FarmOverlayFace(Direction.NORTH, new float[]{0, 13.5F, 3, 15.5F}, true, textures),
+            colorIndex
+        );
+        addFarmOverlayFace(
+            new Vector3f(2.0F, 4.0F, 16.0F),
+            new Vector3f(14.0F, 12.0F, 16.0F),
+            new FarmOverlayFace(Direction.SOUTH, new float[]{6, 13.5F, 9, 15.5F}, true, textures),
+            colorIndex
+        );
+        addFarmOverlayFace(
+            new Vector3f(0.0F, 4.0F, 2.0F),
+            new Vector3f(0.0F, 12.0F, 14.0F),
+            new FarmOverlayFace(Direction.WEST, new float[]{9, 13.5F, 12, 15.5F}, true, textures),
+            colorIndex
+        );
+        addFarmOverlayFace(
+            new Vector3f(16.0F, 4.0F, 2.0F),
+            new Vector3f(16.0F, 12.0F, 14.0F),
+            new FarmOverlayFace(Direction.EAST, new float[]{3, 13.5F, 6, 15.5F}, true, textures),
+            colorIndex
         );
 
-        addFarmOverlayElement(
-            new Vector3f(4.0F, 4.0F, 4.0F),
-            new Vector3f(12.0F, 12.0F, 12.0F),
-            colorIndex,
-            new FarmOverlayFace(Direction.NORTH, new float[]{6, 10, 8, 12}, false, textures),
-            new FarmOverlayFace(Direction.SOUTH, new float[]{10, 10, 12, 12}, false, textures),
-            new FarmOverlayFace(Direction.WEST, new float[]{12, 10, 14, 12}, false, textures),
-            new FarmOverlayFace(Direction.EAST, new float[]{8, 10, 10, 12}, false, textures)
+        addFarmOverlayFace(
+            new Vector3f(4.0F, 4.0F, 0.0F),
+            new Vector3f(12.0F, 12.0F, 0.0F),
+            new FarmOverlayFace(Direction.NORTH, new float[]{6, 10, 8, 12}, true, textures),
+            colorIndex
+        );
+        addFarmOverlayFace(
+            new Vector3f(4.0F, 4.0F, 16.0F),
+            new Vector3f(12.0F, 12.0F, 16.0F),
+            new FarmOverlayFace(Direction.SOUTH, new float[]{10, 10, 12, 12}, true, textures),
+            colorIndex
+        );
+        addFarmOverlayFace(
+            new Vector3f(0.0F, 4.0F, 4.0F),
+            new Vector3f(0.0F, 12.0F, 12.0F),
+            new FarmOverlayFace(Direction.WEST, new float[]{12, 10, 14, 12}, true, textures),
+            colorIndex
+        );
+        addFarmOverlayFace(
+            new Vector3f(16.0F, 4.0F, 4.0F),
+            new Vector3f(16.0F, 12.0F, 12.0F),
+            new FarmOverlayFace(Direction.EAST, new float[]{8, 10, 10, 12}, true, textures),
+            colorIndex
         );
     }
 
@@ -217,31 +253,39 @@ public final class ModelBaker implements IModelBaker {
             int colorIndex,
             FarmOverlayFace... elementFaces) {
         for (FarmOverlayFace elementFace : elementFaces) {
-            BlockFaceUV uvFace = new BlockFaceUV(elementFace.uv, 0);
-            BlockElementFace face = new BlockElementFace(
-                elementFace.cullFace ? elementFace.direction : null,
-                colorIndex,
-                "",
-                uvFace
-            );
-
-            BakedQuad quad = FACE_BAKERY.bakeQuad(
-                from,
-                to,
-                face,
-                elementFace.textures[elementFace.direction.ordinal()],
-                elementFace.direction,
-                BlockModelRotation.X0_Y0,
-                null,
-                true,
-                MODEL_LOCATION
-            );
-
-            currentModel.addQuad(
-                elementFace.cullFace ? elementFace.direction : null,
-                quad
-            );
+            addFarmOverlayFace(from, to, elementFace, colorIndex);
         }
+    }
+
+    private void addFarmOverlayFace(
+            Vector3f from,
+            Vector3f to,
+            FarmOverlayFace elementFace,
+            int colorIndex) {
+        BlockFaceUV uvFace = new BlockFaceUV(elementFace.uv, 0);
+        BlockElementFace face = new BlockElementFace(
+            elementFace.cullFace ? elementFace.direction : null,
+            colorIndex,
+            "",
+            uvFace
+        );
+
+        BakedQuad quad = FACE_BAKERY.bakeQuad(
+            from,
+            to,
+            face,
+            elementFace.textures[elementFace.direction.ordinal()],
+            elementFace.direction,
+            BlockModelRotation.X0_Y0,
+            null,
+            true,
+            MODEL_LOCATION
+        );
+
+        currentModel.addQuad(
+            elementFace.cullFace ? elementFace.direction : null,
+            quad
+        );
     }
 
     private static final class FarmOverlayFace {
