@@ -75,15 +75,17 @@ public class TileBeeHouse extends TileBeeHousingBase {
     @Override
     protected void updateServerSide() {
         if (!villageStockChecked && ++villageStockCheckTicks >= 20) {
-            villageStockChecked = true;
+            villageStockCheckTicks = 0;
 
             if (level != null
                     && !level.getEntitiesOfClass(
                             Villager.class,
                             new AABB(worldPosition).inflate(16.0D),
-                            villager -> villager.getVillagerData().getProfession()
+                            villager -> villager.getVillagerData().getProfession().value()
                                     == VillagerRegistration.APIARIST.get()
                     ).isEmpty()) {
+
+                villageStockChecked = true;
 
                 if (beeInventory.getQueen().isEmpty()
                         && beeInventory.getDrone().isEmpty()) {
