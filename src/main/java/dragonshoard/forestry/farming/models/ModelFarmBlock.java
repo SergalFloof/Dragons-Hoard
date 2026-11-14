@@ -144,15 +144,14 @@ public class ModelFarmBlock
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
-        // Diagnostic: render only the base material without FaceBakery
-        // shading to determine whether side-face darkness is a lighting issue.
-        // Restore addBlockModel(null, textures, -1) after the test.
-        baker.addBlockModelGeneral(textures, -1);
+        // Render the selected material as the solid base cube. Keep the
+        // base faces unshaded while the farm frame supplies the visible
+        // structure and its original transparent UV layout.
+        baker.addBlockModelUnshaded(textures, -1);
 
-        // The overlay textures already contain the complete transparent
-        // frame artwork. Render them as a second full-cube texture layer,
-        // matching Forestry's original farm model implementation.
-        baker.addBlockModelLayer(overlays, 0, 0.1F);
+        // The frame is not a full cube. Use the farm's original element
+        // geometry so the material remains visible through the open sections.
+        baker.addFarmOverlay(overlays, -1);
 
         // Use the base texture for the particle effect.
         baker.setParticleSprite(textures[0]);
