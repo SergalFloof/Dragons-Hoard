@@ -108,10 +108,15 @@ public enum EnumErrorCode implements IErrorState {
 	}
 
 	@SideOnly(Side.CLIENT)
+	public ResourceLocation getSpriteLocation() {
+		return new ResourceLocation(Constants.MOD_ID, "gui/errors/" + iconName);
+	}
+
+	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerSprite() {
-		ResourceLocation location = new ResourceLocation(Constants.MOD_ID, "gui/errors/" + iconName);
-		texture = TextureManagerForestry.getInstance().registerGuiSprite(location);
+		texture = TextureManagerForestry.getInstance()
+				.registerGuiSprite(getSpriteLocation());
 	}
 
 	@SideOnly(Side.CLIENT)
