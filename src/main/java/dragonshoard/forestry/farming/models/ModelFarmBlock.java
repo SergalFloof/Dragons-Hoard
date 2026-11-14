@@ -146,7 +146,7 @@ public class ModelFarmBlock
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
         // Base farm block texture.
-        baker.addBlockModel(null, textures, 0);
+        baker.addBlockModel(null, textures, -1);
 
         // The overlay textures already contain the complete transparent
         // frame artwork. Render them as a second full-cube texture layer,
