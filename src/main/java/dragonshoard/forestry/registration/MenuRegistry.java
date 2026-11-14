@@ -22,6 +22,8 @@ import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
 import dragonshoard.forestry.core.gui.ContainerAlyzer;
 import dragonshoard.forestry.core.gui.ContainerEscritoire;
 import dragonshoard.forestry.core.gui.ContainerAnalyzer;
+import dragonshoard.forestry.database.gui.ContainerDatabase;
+import dragonshoard.forestry.database.tiles.TileDatabase;
 import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
 import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
@@ -89,11 +91,34 @@ public final class MenuRegistry {
     public static final RegistryObject<MenuType<ContainerAnalyzer>> ANALYZER =
             register("analyzer", ContainerAnalyzer::new);
 
+    public static final RegistryObject<MenuType<ContainerDatabase>> DATABASE =
+            register("database", MenuRegistry::createDatabase);
+
     public static final RegistryObject<MenuType<ContainerAlyzer>> PORTABLE_ANALYZER =
             register("portable_analyzer", MenuRegistry::createPortableAnalyzer);
 
     public static final RegistryObject<MenuType<ContainerSolderingIron>> SOLDERING_IRON =
             register("soldering_iron", MenuRegistry::createSolderingIron);
+
+    private static ContainerDatabase createDatabase(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        BlockPos pos = buffer.readBlockPos();
+        buffer.readVarInt();
+
+        BlockEntity blockEntity =
+                playerInventory.player.level().getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileDatabase tile)) {
+            throw new IllegalStateException(
+                    "Expected a Forestry database at " + pos
+            );
+        }
+
+        return new ContainerDatabase(containerId, playerInventory, tile);
+    }
 
     private static ContainerBeeHousing createApiary(
             int containerId,
