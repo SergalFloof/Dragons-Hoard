@@ -1,4 +1,3 @@
-
 package dragonshoard.forestry.farming.models;
 
 import java.util.Objects;
