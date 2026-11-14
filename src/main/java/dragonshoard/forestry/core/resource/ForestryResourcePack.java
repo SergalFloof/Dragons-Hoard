@@ -103,6 +103,10 @@ public final class ForestryResourcePack {
         // texture to the resource manager so the block atlas can stitch them.
         addAllTextures(resources);
 
+        // Expose the Forestry atlas source definition through the bridge so
+        // its GUI textures are included in Minecraft's block atlas.
+        addIfPresent(resources, "atlases/blocks.json");
+
         // The merged language file contains both Dragons Hoard and Forestry
         // translation keys. Language loading safely ignores keys it does not use.
         addIfPresent(resources, "lang/en_us.json");
