@@ -145,12 +145,11 @@ public class ModelFarmBlock
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
-        // Build both layers from the original farm_parent element geometry.
-        // The material forms the solid structure; the transparent overlay is
-        // moved outward slightly to prevent z-fighting without filling the
-        // open sections with a second full cube.
-        baker.addFarmModel(textures, -1, 0.0F);
-        baker.addFarmModel(overlays, 0, 0.02F);
+        // Base farm block texture.
+        baker.addBlockModel(null, textures, -1);
+
+        // Farm structure overlay.
+        baker.addBlockModel(null, overlays, 0);
 
         // Use the base texture for the particle effect.
         baker.setParticleSprite(textures[0]);
