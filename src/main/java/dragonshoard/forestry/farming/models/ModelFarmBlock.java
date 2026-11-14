@@ -1,3 +1,4 @@
+
 package dragonshoard.forestry.farming.models;
 
 import java.util.Objects;
@@ -144,14 +145,11 @@ public class ModelFarmBlock
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
-        // Render the selected material as the solid base cube. Keep the
-        // base faces unshaded while the farm frame supplies the visible
-        // structure and its original transparent UV layout.
-        baker.addBlockModelUnshaded(textures, -1);
+        // Base farm block texture.
+        baker.addBlockModel(null, textures, 0);
 
-        // The frame is not a full cube. Use the farm's original element
-        // geometry so the material remains visible through the open sections.
-        baker.addFarmOverlay(overlays, -1);
+        // Farm structure overlay.
+        baker.addBlockModel(null, overlays, 0);
 
         // Use the base texture for the particle effect.
         baker.setParticleSprite(textures[0]);
