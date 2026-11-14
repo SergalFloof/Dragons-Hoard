@@ -145,11 +145,10 @@ public class ModelFarmBlock
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
-        // Farm multiblock components are full cubes. The material is the
-        // solid base layer; the transparent component texture sits just
-        // outside it to prevent z-fighting.
-        baker.addBlockModel(null, textures, -1);
-        baker.addBlockModel(null, overlays, 0, 0.02F);
+        // Match Forestry's original farm multiblock rendering: draw the
+        // material cube first, then the transparent component overlay.
+        baker.addBlockModel(null, textures, 0);
+        baker.addBlockModel(null, overlays, 0);
 
         // Use the base texture for the particle effect.
         baker.setParticleSprite(textures[0]);
