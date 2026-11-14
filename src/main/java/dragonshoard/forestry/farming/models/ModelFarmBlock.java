@@ -145,11 +145,11 @@ public class ModelFarmBlock
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
-        // Base farm block texture.
+        // Farm multiblock components are full cubes. The material is the
+        // solid base layer; the transparent component texture sits just
+        // outside it to prevent z-fighting.
         baker.addBlockModel(null, textures, -1);
-
-        // Farm structure overlay.
-        baker.addBlockModel(null, overlays, 0);
+        baker.addBlockModel(null, overlays, 0, 0.02F);
 
         // Use the base texture for the particle effect.
         baker.setParticleSprite(textures[0]);
@@ -195,7 +195,7 @@ public class ModelFarmBlock
             case SANDSTONE_SMOOTH -> {
                 top = texture("sandstone_top");
                 bottom = texture("sandstone_bottom");
-                side = texture("sandstone");
+                side = texture("smooth_sandstone");
             }
             case SANDSTONE_CHISELED -> {
                 top = texture("sandstone_top");
