@@ -140,6 +140,22 @@ public final class ModelBaker implements IModelBaker {
         }
     }
 
+    /**
+     * Adds the farm's base material faces without FaceBakery shading.
+     * This is a temporary diagnostic path; normal model faces and overlay
+     * layers retain their existing shading behavior.
+     */
+    public void addBlockModelUnshaded(
+        TextureAtlasSprite[] textures,
+        int colorIndex
+    ) {
+        setColorIndex(colorIndex);
+
+        for (Direction facing : Direction.values()) {
+            addFace(facing, textures[facing.ordinal()], 0.0F, false);
+        }
+    }
+
     @Override
     public void addBlockModel(
         @Nullable BlockPos pos,
@@ -384,7 +400,7 @@ public final class ModelBaker implements IModelBaker {
 
     @Override
     public void addFace(Direction facing, TextureAtlasSprite sprite) {
-        addFace(facing, sprite, 0.0F);
+        addFace(facing, sprite, 0.0F, true);
     }
 
     private void addFace(
@@ -392,12 +408,21 @@ public final class ModelBaker implements IModelBaker {
         TextureAtlasSprite sprite,
         float offset
     ) {
+        addFace(facing, sprite, offset, true);
+    }
+
+    private void addFace(
+        Direction facing,
+        TextureAtlasSprite sprite,
+        float offset,
+        boolean shade
+    ) {
         TextureAtlasSprite missingSprite = Minecraft.getInstance()
             .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
             .apply(MissingTextureAtlasSprite.getLocation());
 
         if (sprite != missingSprite) {
-            faces.add(new ModelBakerFace(facing, colorIndex, sprite, offset));
+            faces.add(new ModelBakerFace(facing, colorIndex, sprite, offset, shade));
         }
     }
 
@@ -466,7 +491,7 @@ public final class ModelBaker implements IModelBaker {
                 facing,
                 modelRotation,
                 null,
-                true,
+                face.shade,
                 MODEL_LOCATION
             );
 
