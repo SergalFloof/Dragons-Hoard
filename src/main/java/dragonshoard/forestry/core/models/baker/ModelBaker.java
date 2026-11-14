@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.joml.Vector3f;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
@@ -208,8 +209,8 @@ public final class ModelBaker implements IModelBaker {
             );
 
             BakedQuad quad = FACE_BAKERY.bakeQuad(
-                faceFrom,
-                faceTo,
+                POS_FROM,
+                POS_TO,
                 partFace,
                 face.sprite,
                 facing,
