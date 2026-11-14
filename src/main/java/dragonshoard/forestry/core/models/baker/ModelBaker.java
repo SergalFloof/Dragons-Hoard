@@ -367,14 +367,37 @@ public final class ModelBaker implements IModelBaker {
         this.bakedModelsPost.add(Pair.of(state, model));
     }
 
+    /**
+     * Adds a full-cube texture layer slightly outside the base cube so
+     * transparent overlay pixels do not z-fight with the base texture.
+     */
+    public void addBlockModelLayer(
+        TextureAtlasSprite[] textures,
+        int colorIndex,
+        float offset
+    ) {
+        setColorIndex(colorIndex);
+        for (Direction facing : Direction.values()) {
+            addFace(facing, textures[facing.ordinal()], offset);
+        }
+    }
+
     @Override
     public void addFace(Direction facing, TextureAtlasSprite sprite) {
+        addFace(facing, sprite, 0.0F);
+    }
+
+    private void addFace(
+        Direction facing,
+        TextureAtlasSprite sprite,
+        float offset
+    ) {
         TextureAtlasSprite missingSprite = Minecraft.getInstance()
             .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
             .apply(MissingTextureAtlasSprite.getLocation());
 
         if (sprite != missingSprite) {
-            faces.add(new ModelBakerFace(facing, colorIndex, sprite));
+            faces.add(new ModelBakerFace(facing, colorIndex, sprite, offset));
         }
     }
 
@@ -405,9 +428,39 @@ public final class ModelBaker implements IModelBaker {
                 uvFace
             );
 
+            Vector3f faceFrom = new Vector3f(POS_FROM);
+            Vector3f faceTo = new Vector3f(POS_TO);
+
+            switch (facing) {
+                case DOWN -> {
+                    faceFrom.y -= face.offset;
+                    faceTo.y -= face.offset;
+                }
+                case UP -> {
+                    faceFrom.y += face.offset;
+                    faceTo.y += face.offset;
+                }
+                case NORTH -> {
+                    faceFrom.z -= face.offset;
+                    faceTo.z -= face.offset;
+                }
+                case SOUTH -> {
+                    faceFrom.z += face.offset;
+                    faceTo.z += face.offset;
+                }
+                case WEST -> {
+                    faceFrom.x -= face.offset;
+                    faceTo.x -= face.offset;
+                }
+                case EAST -> {
+                    faceFrom.x += face.offset;
+                    faceTo.x += face.offset;
+                }
+            }
+
             BakedQuad quad = FACE_BAKERY.bakeQuad(
-                POS_FROM,
-                POS_TO,
+                faceFrom,
+                faceTo,
                 partFace,
                 face.sprite,
                 facing,
