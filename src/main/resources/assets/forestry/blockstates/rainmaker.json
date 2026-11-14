@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forestry:block/rainmaker"
+    },
+    "facing=east": {
+      "model": "forestry:block/rainmaker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forestry:block/rainmaker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forestry:block/rainmaker",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "forestry:block/rainmaker",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "forestry:block/rainmaker",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "type=hygro": { "model": "forestry:block/greenhouse/hygro" },
+    "type=heater": { "model": "forestry:block/greenhouse/heater" },
+    "type=fan": { "model": "forestry:block/greenhouse/fan" },
+    "type=humidifier": { "model": "forestry:block/greenhouse/humidifier" },
+    "type=dehumidifier": { "model": "forestry:block/greenhouse/dehumidifier" }
+  }
+}

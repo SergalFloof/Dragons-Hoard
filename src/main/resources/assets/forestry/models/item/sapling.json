@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:item/oak_sapling",
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:tree": 0.028571
+      },
+      "model": "minecraft:item/oak_sapling"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.057142
+      },
+      "model": "minecraft:item/dark_oak_sapling"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.085714
+      },
+      "model": "minecraft:item/birch_sapling"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.114285
+      },
+      "model": "forestry:item/germlings/sapling.tree_lime"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.142857
+      },
+      "model": "forestry:item/germlings/sapling.tree_walnut"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.171428
+      },
+      "model": "forestry:item/germlings/sapling.tree_chestnut"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.2
+      },
+      "model": "forestry:item/germlings/sapling.tree_cherry"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.228571
+      },
+      "model": "forestry:item/germlings/sapling.tree_lemon"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.257142
+      },
+      "model": "forestry:item/germlings/sapling.tree_plum"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.285714
+      },
+      "model": "forestry:item/germlings/sapling.tree_maple"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.314285
+      },
+      "model": "minecraft:item/spruce_sapling"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.342857
+      },
+      "model": "forestry:item/germlings/sapling.tree_larch"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.371428
+      },
+      "model": "forestry:item/germlings/sapling.tree_pine"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.4
+      },
+      "model": "forestry:item/germlings/sapling.tree_sequoia"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.428571
+      },
+      "model": "forestry:item/germlings/sapling.tree_gigant"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.457142
+      },
+      "model": "minecraft:item/jungle_sapling"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.485714
+      },
+      "model": "forestry:item/germlings/sapling.tree_teak"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.514285
+      },
+      "model": "forestry:item/germlings/sapling.tree_ipe"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.542857
+      },
+      "model": "forestry:item/germlings/sapling.tree_kapok"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.571428
+      },
+      "model": "forestry:item/germlings/sapling.tree_ebony"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.6
+      },
+      "model": "forestry:item/germlings/sapling.tree_zebrawood"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.628571
+      },
+      "model": "forestry:item/germlings/sapling.tree_mahogony"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.657142
+      },
+      "model": "minecraft:item/acacia_sapling"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.685714
+      },
+      "model": "forestry:item/germlings/sapling.tree_acacia"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.714285
+      },
+      "model": "forestry:item/germlings/sapling.tree_padauk"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.742857
+      },
+      "model": "forestry:item/germlings/sapling.tree_balsa"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.771428
+      },
+      "model": "forestry:item/germlings/sapling.tree_cocobolo"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.8
+      },
+      "model": "forestry:item/germlings/sapling.tree_wenge"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.828571
+      },
+      "model": "forestry:item/germlings/sapling.tree_baobab"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.857142
+      },
+      "model": "forestry:item/germlings/sapling.tree_mahoe"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.885714
+      },
+      "model": "forestry:item/germlings/sapling.tree_willow"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.914285
+      },
+      "model": "forestry:item/germlings/sapling.tree_sipiri"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.942857
+      },
+      "model": "forestry:item/germlings/sapling.tree_papaya"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 0.971428
+      },
+      "model": "forestry:item/germlings/sapling.tree_date"
+    },
+    {
+      "predicate": {
+        "forestry:tree": 1
+      },
+      "model": "forestry:item/germlings/sapling.tree_poplar"
+    }
+  ]
+}

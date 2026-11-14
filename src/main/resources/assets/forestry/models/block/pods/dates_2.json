@@ -1,0 +1,7 @@
+{
+  "parent": "block/cocoa_age2_s",
+  "textures": {
+    "particle": "forestry:block/pods/dates.2",
+    "cocoa": "forestry:block/pods/dates.2"
+  }
+}
