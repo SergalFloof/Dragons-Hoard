@@ -151,7 +151,7 @@ public class ModelFarmBlock
         // The overlay textures already contain the complete transparent
         // frame artwork. Render them as a second full-cube texture layer,
         // matching Forestry's original farm model implementation.
-        baker.addBlockModelLayer(overlays, 0, 0.01F);
+        baker.addBlockModelLayer(overlays, 0, 0.1F);
 
         // Use the base texture for the particle effect.
         baker.setParticleSprite(textures[0]);
