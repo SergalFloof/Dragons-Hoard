@@ -34,5 +34,14 @@ public class TileDatabase extends TileBase {
 	public AbstractContainerMenu getContainer(Player player, int data) {
 		return new ContainerDatabase(this, player.getInventory());
 	}
+
+	@Override
+	public AbstractContainerMenu getContainer(
+			Player player,
+			int containerId,
+			int data
+	) {
+		return new ContainerDatabase(containerId, player.getInventory(), this);
+	}
 }
 
