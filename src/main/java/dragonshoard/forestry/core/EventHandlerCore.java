@@ -130,10 +130,21 @@ public class EventHandlerCore {
      */
 
     @Mod.EventBusSubscriber(
-            modid = Constants.MOD_ID,
+            modid = dragonshoard.DragonsHoard.MOD_ID,
             bus = Mod.EventBusSubscriber.Bus.MOD,
             value = Dist.CLIENT)
     public static class ClientEvents {
+
+        @SubscribeEvent
+        @OnlyIn(Dist.CLIENT)
+        public static void handleTextureStitchPre(
+                net.minecraftforge.client.event.TextureStitchEvent.Pre event) {
+            if (!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
+                return;
+            }
+
+            TextureManagerForestry.registerAtlasSprites(event);
+        }
 
         @SubscribeEvent
         @OnlyIn(Dist.CLIENT)
