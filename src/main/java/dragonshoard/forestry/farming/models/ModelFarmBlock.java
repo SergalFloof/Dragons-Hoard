@@ -146,7 +146,7 @@ public class ModelFarmBlock
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
         // Base farm block texture.
-        baker.addBlockModel(null, textures, 0);
+        baker.addBlockModel(null, textures, -1);
 
         // Farm structure overlay.
         baker.addBlockModel(null, overlays, 0);
