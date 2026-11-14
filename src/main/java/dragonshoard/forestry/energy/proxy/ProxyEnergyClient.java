@@ -15,7 +15,7 @@ import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
-        modid = Constants.MOD_ID,
+        modid = dragonshoard.DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )
