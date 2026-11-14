@@ -9,6 +9,11 @@
       "type": "directory",
       "source": "block/leaves",
       "prefix": "block/leaves/"
+    },
+    {
+      "type": "directory",
+      "source": "block/farm",
+      "prefix": "block/farm/"
     }
   ]
 }
