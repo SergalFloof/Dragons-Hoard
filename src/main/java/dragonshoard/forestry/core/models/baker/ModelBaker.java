@@ -52,9 +52,6 @@ public final class ModelBaker implements IModelBaker {
 
     private final List<ModelBakerFace> faces = new ArrayList<>();
 
-    // Custom farm-model element quads retain their individual geometry and UVs.
-    private final List<FarmModelQuad> farmQuads = new ArrayList<>();
-
     private final List<Pair<BlockState, BakedModel>> bakedModels =
         new ArrayList<>();
 
@@ -157,171 +154,6 @@ public final class ModelBaker implements IModelBaker {
         );
     }
 
-
-    /**
-     * Adds the original Forestry farm model geometry with a texture set.
-     *
-     * The farm model is made from two horizontal slabs and two sets of
-     * vertical frame faces. It is not a cube. Keeping the original element
-     * coordinates and UV rectangles is important because the farm textures
-     * are laid out specifically for these faces.
-     *
-     * @param textures one sprite for each Direction
-     * @param colorIndex tint index, or -1 for no tint
-     * @param offset distance to move each face outward, in model pixels
-     */
-    public void addFarmModel(
-            TextureAtlasSprite[] textures,
-            int colorIndex,
-            float offset) {
-        addFarmElement(
-            new Vector3f(0.0F, 0.0F, 0.0F),
-            new Vector3f(16.0F, 4.0F, 16.0F),
-            textures,
-            colorIndex,
-            offset,
-            new FarmModelFace(Direction.DOWN, new float[]{4, 4, 8, 8}, true),
-            new FarmModelFace(Direction.UP, new float[]{0, 4, 4, 8}, false),
-            new FarmModelFace(Direction.NORTH, new float[]{8, 4, 12, 5}, true),
-            new FarmModelFace(Direction.SOUTH, new float[]{8, 6, 12, 7}, true),
-            new FarmModelFace(Direction.WEST, new float[]{8, 7, 12, 8}, true),
-            new FarmModelFace(Direction.EAST, new float[]{8, 5, 12, 6}, true)
-        );
-
-        addFarmElement(
-            new Vector3f(0.0F, 12.0F, 0.0F),
-            new Vector3f(16.0F, 16.0F, 16.0F),
-            textures,
-            colorIndex,
-            offset,
-            new FarmModelFace(Direction.DOWN, new float[]{4, 0, 8, 4}, false),
-            new FarmModelFace(Direction.UP, new float[]{0, 0, 4, 4}, true),
-            new FarmModelFace(Direction.NORTH, new float[]{8, 0, 12, 1}, true),
-            new FarmModelFace(Direction.SOUTH, new float[]{8, 2, 12, 3}, true),
-            new FarmModelFace(Direction.WEST, new float[]{8, 3, 12, 4}, true),
-            new FarmModelFace(Direction.EAST, new float[]{8, 1, 12, 2}, true)
-        );
-
-        addFarmElement(
-            new Vector3f(2.0F, 4.0F, 2.0F),
-            new Vector3f(14.0F, 12.0F, 14.0F),
-            textures,
-            colorIndex,
-            offset,
-            new FarmModelFace(Direction.NORTH, new float[]{0, 13.5F, 3, 15.5F}, false),
-            new FarmModelFace(Direction.SOUTH, new float[]{6, 13.5F, 9, 15.5F}, false),
-            new FarmModelFace(Direction.WEST, new float[]{9, 13.5F, 12, 15.5F}, false),
-            new FarmModelFace(Direction.EAST, new float[]{3, 13.5F, 6, 15.5F}, false)
-        );
-
-        addFarmElement(
-            new Vector3f(4.0F, 4.0F, 4.0F),
-            new Vector3f(12.0F, 12.0F, 12.0F),
-            textures,
-            colorIndex,
-            offset,
-            new FarmModelFace(Direction.NORTH, new float[]{6, 10, 8, 12}, false),
-            new FarmModelFace(Direction.SOUTH, new float[]{10, 10, 12, 12}, false),
-            new FarmModelFace(Direction.WEST, new float[]{12, 10, 14, 12}, false),
-            new FarmModelFace(Direction.EAST, new float[]{8, 10, 10, 12}, false)
-        );
-    }
-
-    private void addFarmElement(
-            Vector3f from,
-            Vector3f to,
-            TextureAtlasSprite[] textures,
-            int colorIndex,
-            float offset,
-            FarmModelFace... elementFaces) {
-        for (FarmModelFace elementFace : elementFaces) {
-            Vector3f faceFrom = new Vector3f(from);
-            Vector3f faceTo = new Vector3f(to);
-
-            switch (elementFace.direction) {
-                case DOWN -> {
-                    faceFrom.y -= offset;
-                    faceTo.y -= offset;
-                }
-                case UP -> {
-                    faceFrom.y += offset;
-                    faceTo.y += offset;
-                }
-                case NORTH -> {
-                    faceFrom.z -= offset;
-                    faceTo.z -= offset;
-                }
-                case SOUTH -> {
-                    faceFrom.z += offset;
-                    faceTo.z += offset;
-                }
-                case WEST -> {
-                    faceFrom.x -= offset;
-                    faceTo.x -= offset;
-                }
-                case EAST -> {
-                    faceFrom.x += offset;
-                    faceTo.x += offset;
-                }
-            }
-
-            BlockElementFace face = new BlockElementFace(
-                elementFace.cullFace ? elementFace.direction : null,
-                colorIndex,
-                "",
-                new BlockFaceUV(elementFace.uv, 0)
-            );
-
-            BakedQuad quad = FACE_BAKERY.bakeQuad(
-                faceFrom,
-                faceTo,
-                face,
-                textures[elementFace.direction.ordinal()],
-                elementFace.direction,
-                BlockModelRotation.X0_Y0,
-                null,
-                true,
-                MODEL_LOCATION
-            );
-
-            farmQuads.add(new FarmModelQuad(
-                elementFace.direction,
-                elementFace.cullFace,
-                quad
-            ));
-        }
-    }
-
-    private static final class FarmModelFace {
-        private final Direction direction;
-        private final float[] uv;
-        private final boolean cullFace;
-
-        private FarmModelFace(
-                Direction direction,
-                float[] uv,
-                boolean cullFace) {
-            this.direction = direction;
-            this.uv = uv;
-            this.cullFace = cullFace;
-        }
-    }
-
-    private static final class FarmModelQuad {
-        private final Direction direction;
-        private final boolean cullFace;
-        private final BakedQuad quad;
-
-        private FarmModelQuad(
-                Direction direction,
-                boolean cullFace,
-                BakedQuad quad) {
-            this.direction = direction;
-            this.cullFace = cullFace;
-            this.quad = quad;
-        }
-    }
-
     @Override
     public void addBakedModel(
         @Nullable BlockState state,
@@ -393,16 +225,6 @@ public final class ModelBaker implements IModelBaker {
             // requests only side == null. Storing these faces as directional
             // quads can leave the inventory model with no usable cube geometry.
             currentModel.addQuad(flip ? null : facing, quad);
-        }
-
-        // Farm element quads follow their insertion order: base material first,
-        // then the slightly offset transparent frame overlay. Item models need
-        // every face in the general-quad list because they are queried with side == null.
-        for (FarmModelQuad farmQuad : farmQuads) {
-            currentModel.addQuad(
-                flip || !farmQuad.cullFace ? null : farmQuad.direction,
-                farmQuad.quad
-            );
         }
 
         // Add post-models after the generated faces.
