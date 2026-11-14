@@ -16,10 +16,16 @@ public class ModelBakerFace {
 	public final Direction face;
 	public final TextureAtlasSprite sprite;
 	public final int colorIndex;
+	public final float offset;
 
 	public ModelBakerFace(Direction face, int colorIndex, TextureAtlasSprite sprite) {
+		this(face, colorIndex, sprite, 0.0F);
+	}
+
+	public ModelBakerFace(Direction face, int colorIndex, TextureAtlasSprite sprite, float offset) {
 		this.colorIndex = colorIndex;
 		this.face = face;
 		this.sprite = sprite;
+		this.offset = offset;
 	}
 }
