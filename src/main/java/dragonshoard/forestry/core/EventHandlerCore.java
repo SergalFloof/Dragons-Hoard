@@ -137,17 +137,6 @@ public class EventHandlerCore {
 
         @SubscribeEvent
         @OnlyIn(Dist.CLIENT)
-        public static void handleTextureStitchPre(
-                net.minecraftforge.client.event.TextureStitchEvent.Pre event) {
-            if (!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
-                return;
-            }
-
-            TextureManagerForestry.registerAtlasSprites(event);
-        }
-
-        @SubscribeEvent
-        @OnlyIn(Dist.CLIENT)
         public static void handleTextureRemap(Post event) {
             if (!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
                 return;
