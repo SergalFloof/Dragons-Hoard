@@ -106,22 +106,6 @@ public final class ModelBaker implements IModelBaker {
         TextureAtlasSprite[] textures,
         int colorIndex
     ) {
-        addBlockModel(pos, textures, colorIndex, 0.0F);
-    }
-
-    /**
-     * Adds a full-cube texture layer, optionally moving each face outward.
-     * The offset is used by transparent overlays so they do not z-fight
-     * with the solid material layer beneath them.
-     *
-     * @param offset outward distance in model pixels
-     */
-    public void addBlockModel(
-        @Nullable BlockPos pos,
-        TextureAtlasSprite[] textures,
-        int colorIndex,
-        float offset
-    ) {
         setColorIndex(colorIndex);
 
         if (pos != null) {
@@ -140,7 +124,7 @@ public final class ModelBaker implements IModelBaker {
                         facing,
                         neighborPos
                     )) {
-                        addFace(facing, textures[facing.ordinal()], offset);
+                        addFace(facing, textures[facing.ordinal()]);
                     }
                 }
 
@@ -150,7 +134,7 @@ public final class ModelBaker implements IModelBaker {
 
         // No position or no client world: add all faces.
         for (Direction facing : Direction.values()) {
-            addFace(facing, textures[facing.ordinal()], offset);
+            addFace(facing, textures[facing.ordinal()]);
         }
     }
 
@@ -188,25 +172,12 @@ public final class ModelBaker implements IModelBaker {
 
     @Override
     public void addFace(Direction facing, TextureAtlasSprite sprite) {
-        addFace(facing, sprite, 0.0F);
-    }
-
-    private void addFace(
-        Direction facing,
-        TextureAtlasSprite sprite,
-        float offset
-    ) {
         TextureAtlasSprite missingSprite = Minecraft.getInstance()
             .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
             .apply(MissingTextureAtlasSprite.getLocation());
 
         if (sprite != missingSprite) {
-            faces.add(new ModelBakerFace(
-                facing,
-                colorIndex,
-                sprite,
-                offset
-            ));
+            faces.add(new ModelBakerFace(facing, colorIndex, sprite));
         }
     }
 
@@ -236,38 +207,6 @@ public final class ModelBaker implements IModelBaker {
                 "",
                 uvFace
             );
-
-            Vector3f faceFrom = new Vector3f(POS_FROM);
-            Vector3f faceTo = new Vector3f(POS_TO);
-
-            // Offset only the plane belonging to this face. The remaining
-            // coordinates stay at the block bounds, preserving a full cube.
-            switch (facing) {
-                case DOWN -> {
-                    faceFrom.y -= face.offset;
-                    faceTo.y -= face.offset;
-                }
-                case UP -> {
-                    faceFrom.y += face.offset;
-                    faceTo.y += face.offset;
-                }
-                case NORTH -> {
-                    faceFrom.z -= face.offset;
-                    faceTo.z -= face.offset;
-                }
-                case SOUTH -> {
-                    faceFrom.z += face.offset;
-                    faceTo.z += face.offset;
-                }
-                case WEST -> {
-                    faceFrom.x -= face.offset;
-                    faceTo.x -= face.offset;
-                }
-                case EAST -> {
-                    faceFrom.x += face.offset;
-                    faceTo.x += face.offset;
-                }
-            }
 
             BakedQuad quad = FACE_BAKERY.bakeQuad(
                 faceFrom,
