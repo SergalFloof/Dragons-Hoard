@@ -14,14 +14,12 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.errors.EnumErrorCode;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
@@ -74,19 +72,6 @@ public class TextureManagerForestry implements ITextureManager {
                 "slots/container", "slots/locked", "slots/cocoon", "slots/bee",
                 "mail/carrier.player", "mail/carrier.trader"
         };
-    }
-
-    /**
-     * Add Forestry GUI sprites before the block atlas is stitched.
-     */
-    public static void registerAtlasSprites(TextureStitchEvent.Pre event) {
-        for (String identifier : getDefaultIconNames()) {
-            event.addSprite(getForestryGuiLocation(identifier));
-        }
-
-        for (EnumErrorCode errorCode : EnumErrorCode.values()) {
-            event.addSprite(errorCode.getSpriteLocation());
-        }
     }
 
     /**
