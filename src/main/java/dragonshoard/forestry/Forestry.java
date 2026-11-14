@@ -77,6 +77,8 @@ import dragonshoard.forestry.apiculture.gui.GuiAlveary;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
 import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
 import dragonshoard.forestry.core.gui.GuiAnalyzer;
+import dragonshoard.forestry.database.gui.ContainerDatabase;
+import dragonshoard.forestry.database.gui.GuiDatabase;
 import dragonshoard.forestry.core.gui.GuiAlyzer;
 import dragonshoard.forestry.core.circuits.GuiSolderingIron;
 import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
@@ -361,6 +363,10 @@ private void commonSetup(FMLCommonSetupEvent event) {
 				MenuScreens.<dragonshoard.forestry.core.gui.ContainerAnalyzer, GuiAnalyzer>register(
 						MenuRegistry.ANALYZER.get(),
 						(menu, inventory, title) -> new GuiAnalyzer(menu, inventory, title)
+				);
+				MenuScreens.<ContainerDatabase, GuiDatabase>register(
+						MenuRegistry.DATABASE.get(),
+						GuiDatabase::new
 				);
 				MenuScreens.<ContainerAlyzer, GuiAlyzer>register(
 						MenuRegistry.PORTABLE_ANALYZER.get(),
