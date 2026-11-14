@@ -141,6 +141,30 @@ public final class ModelBaker implements IModelBaker {
     }
 
     /**
+     * Adds full-cube faces as general quads rather than direction-bucketed
+     * quads. Diagnostic only: this bypasses directional face lookup/culling.
+     */
+    public void addBlockModelGeneral(
+        TextureAtlasSprite[] textures,
+        int colorIndex
+    ) {
+        setColorIndex(colorIndex);
+
+        for (Direction facing : Direction.values()) {
+            TextureAtlasSprite sprite = textures[facing.ordinal()];
+            TextureAtlasSprite missingSprite = Minecraft.getInstance()
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(MissingTextureAtlasSprite.getLocation());
+
+            if (sprite != missingSprite) {
+                faces.add(new ModelBakerFace(
+                    facing, colorIndex, sprite, 0.0F, false, true
+                ));
+            }
+        }
+    }
+
+    /**
      * Adds the farm's base material faces without FaceBakery shading.
      * This is a temporary diagnostic path; normal model faces and overlay
      * layers retain their existing shading behavior.
@@ -499,7 +523,10 @@ public final class ModelBaker implements IModelBaker {
             // expose every cube face as a general quad because item rendering
             // requests only side == null. Storing these faces as directional
             // quads can leave the inventory model with no usable cube geometry.
-            currentModel.addQuad(flip ? null : facing, quad);
+            currentModel.addQuad(
+                flip || face.general ? null : facing,
+                quad
+            );
         }
 
         // Add post-models after the generated faces.
