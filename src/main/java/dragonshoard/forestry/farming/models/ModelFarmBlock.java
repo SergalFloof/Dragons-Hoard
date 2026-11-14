@@ -147,7 +147,7 @@ public class ModelFarmBlock
         // Diagnostic: render only the base material without FaceBakery
         // shading to determine whether side-face darkness is a lighting issue.
         // Restore addBlockModel(null, textures, -1) after the test.
-        baker.addBlockModelUnshaded(textures, -1);
+        baker.addBlockModelGeneral(textures, -1);
 
         // The overlay textures already contain the complete transparent
         // frame artwork. Render them as a second full-cube texture layer,
