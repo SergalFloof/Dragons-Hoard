@@ -77,7 +77,7 @@ public class TextureManagerForestry implements ITextureManager {
     }
 
     /**
-     * Resolve the registered GUI sprites after the block atlas has stitched.
+     * Add Forestry GUI sprites before the block atlas is stitched.
      */
     public static void registerAtlasSprites(TextureStitchEvent.Pre event) {
         for (String identifier : getDefaultIconNames()) {
@@ -89,6 +89,9 @@ public class TextureManagerForestry implements ITextureManager {
         }
     }
 
+    /**
+     * Resolve the default GUI sprites after the block atlas has stitched.
+     */
     public static void initDefaultSprites() {
         for (String identifier : getDefaultIconNames()) {
             INSTANCE.registerGuiSprite(getForestryGuiLocation(identifier));
