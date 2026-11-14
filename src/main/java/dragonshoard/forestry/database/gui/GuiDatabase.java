@@ -68,21 +68,33 @@ public class GuiDatabase extends GuiAnalyzerProvider<ContainerDatabase>
     /* Constructor */
 
     public GuiDatabase(TileDatabase tile, Inventory playerInventory) {
-        super(
-                Constants.TEXTURE_PATH_GUI + "/database_inventory.png",
+        this(
                 new ContainerDatabase(tile, playerInventory),
                 playerInventory,
-                Component.empty(),
-                tile,
+                Component.empty()
+        );
+    }
+
+    public GuiDatabase(
+            ContainerDatabase menu,
+            Inventory playerInventory,
+            Component title
+    ) {
+        super(
+                Constants.TEXTURE_PATH_GUI + "/database_inventory.png",
+                menu,
+                playerInventory,
+                title,
+                menu.getTile(),
                 7,
                 140,
                 20,
                 true,
-                tile.getInternalInventory().getContainerSize(),
+                menu.getTile().getInternalInventory().getContainerSize(),
                 0
         );
 
-        this.tile = tile;
+        this.tile = menu.getTile();
 
         imageWidth = 218;
         imageHeight = 202;
