@@ -8,8 +8,6 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 import org.joml.Vector3f;
 
-import dragonshoard.forestry.api.core.IModelBaker;
-import dragonshoard.forestry.api.core.IModelBakerModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
@@ -30,6 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+
+import dragonshoard.forestry.api.core.IModelBaker;
+import dragonshoard.forestry.api.core.IModelBakerModel;
 
 /**
  * A model baker to make custom block models with more than one texture layer.
@@ -216,7 +217,7 @@ public final class ModelBaker implements IModelBaker {
                 facing,
                 modelRotation,
                 null,
-                face.shade,
+                true,
                 MODEL_LOCATION
             );
 

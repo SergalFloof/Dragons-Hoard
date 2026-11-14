@@ -18,6 +18,7 @@ import net.minecraftforge.client.model.data.ModelProperty;
 
 import dragonshoard.forestry.core.models.DefaultTextureGetter;
 import dragonshoard.forestry.core.models.ModelBlockCached;
+import dragonshoard.forestry.core.models.baker.ModelBaker;
 import dragonshoard.forestry.farming.blocks.BlockFarm;
 import dragonshoard.forestry.farming.blocks.EnumFarmBlockType;
 import dragonshoard.forestry.farming.tiles.TileFarm;
@@ -139,15 +140,16 @@ public class ModelFarmBlock
             BlockFarm blockFarm,
             ModelData extraData,
             Key key,
-            dragonshoard.forestry.core.models.baker.ModelBaker baker,
+            ModelBaker baker,
             boolean inventory) {
 
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);
         TextureAtlasSprite[] overlays = getOverlaySprites(key.type);
 
-        // Match Forestry's original farm multiblock rendering: draw the
-        // material cube first, then the transparent component overlay.
+        // Base farm block texture.
         baker.addBlockModel(null, textures, 0);
+
+        // Farm structure overlay.
         baker.addBlockModel(null, overlays, 0);
 
         // Use the base texture for the particle effect.
@@ -194,7 +196,7 @@ public class ModelFarmBlock
             case SANDSTONE_SMOOTH -> {
                 top = texture("sandstone_top");
                 bottom = texture("sandstone_bottom");
-                side = texture("smooth_sandstone");
+                side = texture("sandstone");
             }
             case SANDSTONE_CHISELED -> {
                 top = texture("sandstone_top");
