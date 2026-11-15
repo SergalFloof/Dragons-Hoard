@@ -3,6 +3,8 @@
 package dragonshoard.forestry.farming.tiles;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -91,6 +93,31 @@ public abstract class TileFarm
 
     public EnumFarmBlockType getFarmBlockType() {
         return getBlockState().getValue(BlockFarm.META);
+    }
+
+    /**
+     * Include the selected farm material in the block entity data sent to
+     * clients when the chunk is loaded.
+     */
+    @Override
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    /**
+     * Send the selected farm material when the placed farm block is updated.
+     */
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(
+            Connection connection,
+            ClientboundBlockEntityDataPacket packet) {
+        super.onDataPacket(connection, packet);
+        requestModelDataUpdate();
     }
 
     @Override
