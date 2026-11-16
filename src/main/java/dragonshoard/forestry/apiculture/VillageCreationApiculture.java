@@ -21,10 +21,10 @@ import dragonshoard.forestry.core.config.Constants;
 
 public final class VillageCreationApiculture {
 
-    private static final int HOUSE_WEIGHT = 1000;
+    private static final int HOUSE_WEIGHT = 1;
 
-    // Temporary Plains test: strongly favor the Apiarist House while keeping
-    // vanilla houses available as a fallback if the custom template cannot place.
+    // Temporary Plains test: add one low-weight Apiarist House entry while
+    // preserving the vanilla pool so failed placements cannot suppress houses.
     private static final boolean TEST_PLAINS_APIARIST_HOUSE = true;
 
     private final Set<StructureTemplatePool> modifiedPools =
