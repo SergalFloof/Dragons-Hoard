@@ -18,6 +18,7 @@ import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Log;
 
 public final class VillageCreationApiculture {
 
@@ -32,12 +33,20 @@ public final class VillageCreationApiculture {
 
     @SubscribeEvent
     public void onTagsUpdated(TagsUpdatedEvent event) {
+        Log.info("[Apiarist Village] TagsUpdatedEvent fired. Cause: {}",
+                event.getUpdateCause());
+
         if (event.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
             return;
         }
 
+        Log.info("[Apiarist Village] Handling server data load; looking up template pool registry.");
+
         Registry<StructureTemplatePool> pools =
                 event.getRegistryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
+
+        Log.info("[Apiarist Village] Template pool registry contains Plains houses pool: {}",
+                pools.containsKey(new ResourceLocation("minecraft", "village/plains/houses")));
 
         addHouse(pools, "plains", TEST_PLAINS_APIARIST_HOUSE ? HOUSE_WEIGHT : 0);
         addHouse(pools, "desert", 0);
@@ -61,7 +70,13 @@ public final class VillageCreationApiculture {
         );
 
         StructureTemplatePool pool = pools.get(poolId);
-        if (pool == null || !modifiedPools.add(pool)) {
+        if (pool == null) {
+            Log.error("[Apiarist Village] Could not find village pool: {}", poolId);
+            return;
+        }
+
+        if (!modifiedPools.add(pool)) {
+            Log.info("[Apiarist Village] Pool {} was already modified; skipping duplicate injection.", poolId);
             return;
         }
 
@@ -78,11 +93,25 @@ public final class VillageCreationApiculture {
             pool.rawTemplates = new ArrayList<>(pool.rawTemplates);
         }
 
+        int rawEntriesBefore = pool.rawTemplates.size();
+        int expandedEntriesBefore = pool.templates.size();
+
         // Keep the vanilla entries intact. A failed custom jigsaw placement
         // must never leave a village with an empty houses pool.
         pool.rawTemplates.add(Pair.of(house, weight));
         for (int i = 0; i < weight; i++) {
             pool.templates.add(house);
         }
+
+        Log.info(
+                "[Apiarist Village] Added {} to {} with weight {}. Raw entries: {} -> {}; expanded entries: {} -> {}.",
+                structureId,
+                poolId,
+                weight,
+                rawEntriesBefore,
+                pool.rawTemplates.size(),
+                expandedEntriesBefore,
+                pool.templates.size()
+        );
     }
 }
