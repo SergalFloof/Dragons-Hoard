@@ -19,7 +19,7 @@ import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.StructureManager;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
@@ -299,7 +299,7 @@ public final class VillageCreationApiculture {
                 }
             }
 
-            Log.warn(
+            Log.warning(
                     "[Apiarist Village] Could not find a clear floor position for the house Apiarist near {}.",
                     centre
             );
