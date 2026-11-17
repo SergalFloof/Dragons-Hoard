@@ -22,7 +22,7 @@ import dragonshoard.forestry.core.utils.Log;
 
 public final class VillageCreationApiculture {
 
-    private static final int HOUSE_WEIGHT = 1;
+    private static final int HOUSE_WEIGHT = 20;
 
     // Temporary Plains test: add one low-weight Apiarist House entry while
     // preserving the vanilla pool so failed placements cannot suppress houses.
