@@ -8,7 +8,7 @@ import dragonshoard.forestry.api.recipes.IVariableFermentable;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.ingredients.IIngredientManager;
+import mezz.jei.api.runtime.IIngredientManager;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;

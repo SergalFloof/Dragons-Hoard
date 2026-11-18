@@ -8,7 +8,7 @@ import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.factory.recipes.ISqueezerContainerRecipe;
 import dragonshoard.forestry.factory.recipes.SqueezerRecipeManager;
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.ingredients.IIngredientManager;
+import mezz.jei.api.runtime.IIngredientManager;
 import net.minecraft.world.item.ItemStack;
 
 public final class SqueezerRecipeMaker {
