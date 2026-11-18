@@ -1,76 +1,101 @@
 package dragonshoard.forestry.arboriculture.charcoal.jei;
 
-import net.minecraft.client.Minecraft;
-//import net.minecraft.item.ItemStack;
-//import net.minecraft.util.ResourceLocation;
-
+import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
 import dragonshoard.forestry.arboriculture.ModuleCharcoal;
+import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.config.Constants;
-//import forestry.core.recipes.jei.ForestryRecipeCategory;
-//import forestry.core.recipes.jei.ForestryTooltipCallback;
-/*
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IDrawableAnimated.StartDirection;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
-public class CharcoalPileWallCategory extends ForestryRecipeCategory<CharcoalPileWallWrapper> {
+public class CharcoalPileWallCategory
+        extends ForestryRecipeCategory<ICharcoalPileWall> {
 
-	private final IDrawableStatic slot;
-	private final IDrawableStatic arrow;
-	private final IDrawableAnimated arrowAnimated;
-	private final IDrawableStatic flame;
-	private final IDrawableAnimated flameAnimated;
+    private final IDrawable flame;
+    private final IDrawable arrow;
+    private final IDrawable slot;
 
-	public CharcoalPileWallCategory(IGuiHelper helper) {
-		super(helper.createBlankDrawable(120, 38), "for.jei.charcoal.pile.name");
-		ResourceLocation resourceLocation = new ResourceLocation(Constants.MOD_ID, "textures/gui/jei/recipes.png");
-		arrow = helper.createDrawable(resourceLocation, 0, 14, 22, 16);
-		IDrawableStatic arrowAnimated = helper.createDrawable(resourceLocation, 22, 14, 22, 16);
-		this.arrowAnimated = helper.createAnimatedDrawable(arrowAnimated, 160, StartDirection.LEFT, false);
-		flame = helper.createDrawable(resourceLocation, 0, 0, 14, 14);
-		IDrawableStatic flameAnimated = helper.createDrawable(resourceLocation, 14, 0, 14, 14);
-		this.flameAnimated = helper.createAnimatedDrawable(flameAnimated, 260, StartDirection.TOP, true);
-		this.slot = helper.getSlotDrawable();
-	}
+    public CharcoalPileWallCategory(IGuiHelper helper) {
+        super(
+                helper.createBlankDrawable(120, 38),
+                "for.jei.charcoal.pile.name"
+        );
 
-	@Override
-	public String getUid() {
-		return CharcoalJeiPlugin.RECIPE_UID;
-	}
+        ResourceLocation texture = new ResourceLocation(
+                Constants.MOD_ID,
+                "textures/gui/jei/recipes.png"
+        );
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		flame.draw(minecraft, 52, 0);
-		flameAnimated.draw(minecraft, 52, 0);
-		arrow.draw(minecraft, 50, 16);
-		arrowAnimated.draw(minecraft, 50, 16);
-		slot.draw(minecraft, 0, 16);
-		slot.draw(minecraft, 20, 16);
-		slot.draw(minecraft, 84, 16);
-		slot.draw(minecraft, 104, 16);
-	}
+        flame = helper.createDrawable(texture, 0, 0, 14, 14);
+        arrow = helper.createDrawable(texture, 0, 14, 22, 16);
+        slot = helper.getSlotDrawable();
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, CharcoalPileWallWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup itemStackGroup = recipeLayout.getItemStacks();
-		itemStackGroup.init(0, true, 0, 16);
-		itemStackGroup.init(1, true, 20, 16);
-		itemStackGroup.init(2, false, 84, 16);
-		itemStackGroup.init(3, false, 104, 16);
+    @Override
+    public mezz.jei.api.recipe.RecipeType<ICharcoalPileWall> getRecipeType() {
+        return CharcoalJeiPlugin.RECIPE_TYPE;
+    }
 
-		itemStackGroup.set(0, ingredients.getInputs(VanillaTypes.ITEM).get(0));
-		itemStackGroup.set(1, new ItemStack(ModuleCharcoal.getBlocks().woodPile));
-		itemStackGroup.set(2, ingredients.getOutputs(VanillaTypes.ITEM).get(0));
-		itemStackGroup.set(3, ingredients.getOutputs(VanillaTypes.ITEM).get(1));
+    @Override
+    public IDrawable getIcon() {
+        return mezz.jei.api.helpers.IJeiHelpers.class == null
+                ? null
+                : null;
+    }
 
-		ForestryTooltipCallback tooltip = new ForestryTooltipCallback();
-		tooltip.addFortuneTooltip(2);
-		tooltip.addFortuneTooltip(3);
-		itemStackGroup.addTooltipCallback(tooltip);
-	}
-}*/
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            ICharcoalPileWall recipe,
+            IFocusGroup focuses) {
+        builder.addInputSlot(0, 16)
+                .addItemStacks(recipe.getDisplayItems());
+
+        builder.addInputSlot(20, 16)
+                .addItemStack(new ItemStack(ModuleCharcoal.getBlocks().woodPile));
+
+        builder.addOutputSlot(84, 16)
+                .addItemStack(new ItemStack(
+                        Items.CHARCOAL,
+                        9 + recipe.getCharcoalAmount()
+                ))
+                .addRichTooltipCallback((slotView, tooltip) ->
+                        tooltip.add(Component.translatable("for.jei.fortune")
+                                .withStyle(ChatFormatting.GRAY)));
+
+        int ashAmount = (9 + recipe.getCharcoalAmount()) / 4;
+        if (ashAmount > 0) {
+            builder.addOutputSlot(104, 16)
+                    .addItemStack(new ItemStack(
+                            ModuleCore.getItems().ash,
+                            ashAmount
+                    ))
+                    .addRichTooltipCallback((slotView, tooltip) ->
+                            tooltip.add(Component.translatable("for.jei.fortune")
+                                    .withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
+    @Override
+    public void draw(
+            ICharcoalPileWall recipe,
+            mezz.jei.api.gui.ingredient.IRecipeSlotsView recipeSlotsView,
+            net.minecraft.client.gui.GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY) {
+        flame.draw(guiGraphics, 52, 0);
+        arrow.draw(guiGraphics, 50, 16);
+        slot.draw(guiGraphics, 0, 16);
+        slot.draw(guiGraphics, 20, 16);
+        slot.draw(guiGraphics, 84, 16);
+        slot.draw(guiGraphics, 104, 16);
+    }
+}
