@@ -11,6 +11,11 @@ import dragonshoard.forestry.factory.MachineUIDs;
 import dragonshoard.forestry.factory.gui.GuiStill;
 import dragonshoard.forestry.factory.gui.GuiCentrifuge;
 import dragonshoard.forestry.factory.gui.GuiMoistener;
+import dragonshoard.forestry.factory.gui.GuiCarpenter;
+import dragonshoard.forestry.factory.recipes.jei.carpenter.CarpenterRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.carpenter.CarpenterRecipeMaker;
+import dragonshoard.forestry.factory.recipes.jei.fabricator.FabricatorRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.fabricator.FabricatorRecipeMaker;
 import dragonshoard.forestry.factory.recipes.jei.moistener.MoistenerRecipeCategory;
 import dragonshoard.forestry.factory.recipes.jei.moistener.MoistenerRecipeMaker;
 import dragonshoard.forestry.factory.recipes.jei.centrifuge.CentrifugeRecipeCategory;
@@ -22,6 +27,7 @@ import dragonshoard.forestry.factory.recipes.jei.rainmaker.RainmakerRecipeMaker;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.genetics.Genome;
+import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
@@ -91,6 +97,11 @@ public class JEI implements IModPlugin {
             );
         }
 
+        registration.registerSubtypeInterpreter(
+                ItemRegistration.CRAFTING_MATERIAL.get(),
+                (stack, context) -> ItemCraftingMaterial.getMaterialName(stack)
+        );
+
         if (ModuleHelper.isEnabled(ForestryModuleUids.FARMING)) {
             registration.registerSubtypeInterpreter(
                     dragonshoard.forestry.registration.BlockRegistration.FARM.get().asItem(),
@@ -126,6 +137,20 @@ public class JEI implements IModPlugin {
                     new FarmingInfoRecipeCategory(
                             registration.getJeiHelpers().getGuiHelper()
                     )
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CARPENTER)) {
+            registration.addRecipeCategories(
+                    new CarpenterRecipeCategory(registration.getJeiHelpers().getGuiHelper())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FABRICATOR)) {
+            registration.addRecipeCategories(
+                    new FabricatorRecipeCategory(registration.getJeiHelpers().getGuiHelper())
             );
         }
 
@@ -188,6 +213,22 @@ public class JEI implements IModPlugin {
         }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CARPENTER)) {
+            registration.addRecipes(
+                    CarpenterRecipeCategory.RECIPE_TYPE,
+                    CarpenterRecipeMaker.getCarpenterRecipes()
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FABRICATOR)) {
+            registration.addRecipes(
+                    FabricatorRecipeCategory.RECIPE_TYPE,
+                    FabricatorRecipeMaker.getFabricatorRecipes()
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
             registration.addRecipes(
                     StillRecipeCategory.RECIPE_TYPE,
@@ -222,6 +263,15 @@ public class JEI implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CARPENTER)) {
+            registration.addRecipeClickArea(
+                    GuiCarpenter.class,
+                    98, 48, 21, 26,
+                    CarpenterRecipeCategory.RECIPE_TYPE
+            );
+        }
+
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
             registration.addRecipeClickArea(
@@ -361,6 +411,22 @@ public class JEI implements IModPlugin {
                             EnumCircuitBoardType.INTRICATE
                     ),
                     FarmingInfoRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CARPENTER)) {
+            registration.addRecipeCatalyst(
+                    BlockRegistration.CARPENTER.get(),
+                    CarpenterRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FABRICATOR)) {
+            registration.addRecipeCatalyst(
+                    BlockRegistration.FABRICATOR.get(),
+                    FabricatorRecipeCategory.RECIPE_TYPE
             );
         }
 
