@@ -32,6 +32,7 @@ import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyGenome;
+import dragonshoard.forestry.arboriculture.genetics.TreeGenome;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -117,6 +118,13 @@ public class JEI implements IModPlugin {
                         (stack, context) -> ((ItemOverlay) stack.getItem()).getSubtypeUid(stack)
                 );
             }
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.ARBORICULTURE)) {
+            registration.registerSubtypeInterpreter(
+                    ItemRegistration.SAPLING.get(),
+                    (stack, context) -> TreeGenome.getSpecies(stack).getUID()
+            );
         }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
