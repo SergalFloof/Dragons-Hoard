@@ -41,7 +41,7 @@ public class ItemBlockFarm extends BlockItem {
         return state.setValue(
                 BlockFarm.META,
                 BlockFarm.getTypeFromIndex(
-                        context.getItemInHand().getDamageValue()
+                        getLegacyBlockType(context.getItemInHand())
                 )
         );
     }
@@ -86,7 +86,17 @@ public class ItemBlockFarm extends BlockItem {
         return Component.translatable(
                 getBlock().getDescriptionId()
                         + "."
-                        + stack.getDamageValue()
+                        + getLegacyBlockType(stack)
         );
+    }
+
+    /**
+     * Farm block variants use the legacy Damage tag on a non-damageable
+     * BlockItem. ItemStack#getDamageValue() therefore returns zero.
+     */
+    private static int getLegacyBlockType(ItemStack stack) {
+        return stack.hasTag()
+                ? stack.getTag().getInt("Damage")
+                : 0;
     }
 }
