@@ -52,7 +52,7 @@ public class CentrifugeRecipeCategory
                         ),
                         11, 18, 154, 54
                 ),
-                "tile.for.centrifuge.name"
+                "block.forestry.centrifuge"
         );
 
         IDrawableStatic arrowFrame = guiHelper.createDrawable(
