@@ -47,6 +47,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -368,6 +369,10 @@ public class JEI implements IModPlugin {
         addDescription(registration, blocks.bogEarth);
         addDescription(registration, blocks.humus);
 
+        if (ModuleHelper.isEnabled(ForestryModuleUids.WORKTABLE)) {
+            addDescription(registration, BlockRegistration.WORKTABLE.get());
+        }
+
         if (ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)) {
             addDescription(registration, ItemRegistration.FRAME_IMPREGNATED.get(), "frames");
             addDescription(registration, ItemRegistration.FRAME_PROVEN.get(), "frames");
@@ -505,6 +510,18 @@ public class JEI implements IModPlugin {
             registration.addRecipeCatalyst(
                     BlockRegistration.MOISTENER.get(),
                     MoistenerRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.RAINTANK)) {
+            addDescription(registration, BlockRegistration.RAINTANK.get());
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.WORKTABLE)) {
+            registration.addRecipeCatalyst(
+                    BlockRegistration.WORKTABLE.get(),
+                    RecipeTypes.CRAFTING
             );
         }
 
