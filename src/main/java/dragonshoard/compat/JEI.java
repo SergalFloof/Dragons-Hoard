@@ -31,6 +31,7 @@ import dragonshoard.forestry.core.genetics.Genome;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.core.items.ItemOverlay;
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyGenome;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -109,10 +110,22 @@ public class JEI implements IModPlugin {
                 ItemRegistration.CIRCUIT_BOARDS.get(),
                 (stack, context) -> ItemCircuitBoard.getBoardType(stack).name()
         );
-        registration.registerSubtypeInterpreter(
-                ItemRegistration.THERMIONIC_TUBES.get(),
-                (stack, context) -> ((ItemOverlay) stack.getItem()).getSubtypeUid(stack)
-        );
+        for (var item : ItemRegistration.ITEMS.getEntries()) {
+            if (item.get() instanceof ItemOverlay) {
+                registration.registerSubtypeInterpreter(
+                        item.get(),
+                        (stack, context) -> ((ItemOverlay) stack.getItem()).getSubtypeUid(stack)
+                );
+            }
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
+            IIngredientSubtypeInterpreter<ItemStack> butterflySubtypeInterpreter =
+                    (stack, context) -> ButterflyGenome.getSpecies(stack).getUID();
+            registration.registerSubtypeInterpreter(ItemRegistration.BUTTERFLY_GE.get(), butterflySubtypeInterpreter);
+            registration.registerSubtypeInterpreter(ItemRegistration.CATERPILLAR_GE.get(), butterflySubtypeInterpreter);
+            registration.registerSubtypeInterpreter(ItemRegistration.COCOON_GE.get(), butterflySubtypeInterpreter);
+        }
         registration.registerSubtypeInterpreter(
                 ItemRegistration.FRUITS.get(),
                 (stack, context) -> ItemFruit.getFruit(stack).getSerializedName()
