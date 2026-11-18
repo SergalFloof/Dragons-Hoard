@@ -1,103 +1,85 @@
 package dragonshoard.forestry.farming.compat;
 
-import javax.annotation.Nullable;
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-/*
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.item.ItemStack;
 
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.world.item.ItemStack;
 
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
-import mezz.jei.api.recipe.IRecipeWrapper;
+public class FarmingInfoRecipeWrapper {
 
-public class FarmingInfoRecipeWrapper implements IRecipeWrapper {
-	private final ItemStack tube;
-	private final IFarmProperties properties;
-	private final ICircuit circuit;
+    private final ItemStack tube;
+    private final IFarmProperties properties;
+    private final ICircuit circuit;
+    private final List<List<ItemStack>> soilGroups;
+    private final List<List<ItemStack>> germlingGroups;
+    private final List<List<ItemStack>> productGroups;
 
-	public FarmingInfoRecipeWrapper(ItemStack tube, IFarmProperties properties, ICircuit circuit) {
-		this.tube = tube;
-		this.properties = properties;
-		this.circuit = circuit;
-	}
+    public FarmingInfoRecipeWrapper(
+            ItemStack tube,
+            IFarmProperties properties,
+            ICircuit circuit) {
+        this.tube = tube;
+        this.properties = properties;
+        this.circuit = circuit;
 
-	@Override
-	public void drawInfo(Minecraft minecraft, int recipeWidth, int recipeHeight, int mouseX, int mouseY) {
-		FontRenderer fontRenderer = minecraft.fontRenderer;
-		String circuitName = Translator.translateToLocal(circuit.getUnlocalizedName());
-		fontRenderer.drawString(circuitName, (recipeWidth - fontRenderer.getStringWidth(circuitName)) / 2, 3, Color.darkGray.getRGB());
-		String soilName = Translator.translateToLocal("for.jei.farming.soil");
-		fontRenderer.drawString(soilName, 18 - (fontRenderer.getStringWidth(soilName)) / 2, 45, Color.darkGray.getRGB());
-		String germlingsName = Translator.translateToLocal("for.jei.farming.germlings");
-		fontRenderer.drawString(germlingsName, (recipeWidth - fontRenderer.getStringWidth(germlingsName)) / 2, 45, Color.darkGray.getRGB());
-		String productsName = Translator.translateToLocal("for.jei.farming.products");
-		fontRenderer.drawString(productsName, 126 - (fontRenderer.getStringWidth(productsName)) / 2, 45, Color.darkGray.getRGB());
-	}
+        List<ItemStack> soils = new ArrayList<>();
+        for (ISoil soil : properties.getSoils()) {
+            soils.add(soil.getResource());
+        }
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		List<List<ItemStack>> inputStacks = new ArrayList<>(9);
-		List<List<ItemStack>> outputStacks = new ArrayList<>(4);
-		inputStacks.add(Collections.singletonList(tube));
-		List<ISoil> soils = new ArrayList<>(properties.getSoils());
-		splitItems(inputStacks, 1, soils, ISoil::getResource);
-		Collection<IFarmableInfo> farmableInfo = properties.getFarmableInfo();
-		List<ItemStack> germlings = farmableInfo.stream()
-			.map(IFarmableInfo::getGermlings)
-			.flatMap(Collection::stream)
-			.collect(Collectors.toList());
-		splitItems(inputStacks, 5, germlings, item -> item);
-		List<ItemStack> productions = farmableInfo.stream()
-			.map(IFarmableInfo::getProducts)
-			.flatMap(Collection::stream)
-			.collect(Collectors.toList());
-		splitItems(outputStacks, 0, productions, item -> item);
-		ingredients.setInputLists(VanillaTypes.ITEM, inputStacks);
-		ingredients.setOutputLists(VanillaTypes.ITEM, outputStacks);
-	}
+        Collection<IFarmableInfo> farmableInfo = properties.getFarmableInfo();
 
-	private static <T> void splitItems(List<List<ItemStack>> items, int startIndex, List<T> values, Function<T, ItemStack> itemFunction) {
-		int count = values.size();
-		if (count == 0 || count % 4 != 0) {
-			count += (4 - count % 4);
-		}
-		for (int i = 0; i < count; i++) {
-			int index = startIndex + i % 4;
-			ItemStack stack;
-			if (values.size() > i) {
-				stack = itemFunction.apply(values.get(i));
-			} else {
-				stack = null;
-			}
-			addItemToList(items, index, stack);
-		}
-	}
+        List<ItemStack> germlings = new ArrayList<>();
+        for (IFarmableInfo info : farmableInfo) {
+            germlings.addAll(info.getGermlings());
+        }
 
-	private static void addItemToList(List<List<ItemStack>> items, int index, @Nullable ItemStack stack) {
-		List<ItemStack> itemList;
-		if (items.size() > index) {
-			itemList = items.get(index);
-			if (itemList == null) {
-				itemList = new ArrayList<>();
-				items.set(index, itemList);
-			}
-		} else {
-			itemList = new ArrayList<>();
-			items.add(itemList);
-		}
-		itemList.add(stack);
-	}
-}*/
+        List<ItemStack> products = new ArrayList<>();
+        for (IFarmableInfo info : farmableInfo) {
+            products.addAll(info.getProducts());
+        }
+
+        soilGroups = splitIntoFourGroups(soils);
+        germlingGroups = splitIntoFourGroups(germlings);
+        productGroups = splitIntoFourGroups(products);
+    }
+
+    private static List<List<ItemStack>> splitIntoFourGroups(
+            List<ItemStack> stacks) {
+        List<List<ItemStack>> groups = new ArrayList<>(4);
+        for (int i = 0; i < 4; i++) {
+            groups.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < stacks.size(); i++) {
+            groups.get(i % 4).add(stacks.get(i));
+        }
+
+        return groups;
+    }
+
+    public ItemStack getTube() {
+        return tube;
+    }
+
+    public ICircuit getCircuit() {
+        return circuit;
+    }
+
+    public List<List<ItemStack>> getSoilGroups() {
+        return soilGroups;
+    }
+
+    public List<List<ItemStack>> getGermlingGroups() {
+        return germlingGroups;
+    }
+
+    public List<List<ItemStack>> getProductGroups() {
+        return productGroups;
+    }
+}
