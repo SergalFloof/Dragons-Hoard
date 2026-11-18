@@ -390,7 +390,7 @@ public abstract class ItemStackUtil {
             case "gemQuartz" -> "forge:gems/quartz";
             case "ingotGold" -> "forge:ingots/gold";
             case "ingotIron" -> "forge:ingots/iron";
-            case "blockCactus" -> "forge:storage_blocks/cactus";
+            case "blockCactus" -> "forge:cactus";
 
             // Wood, stone, glass and vanilla material groups.
             case "blockWool" -> "forge:wool";
