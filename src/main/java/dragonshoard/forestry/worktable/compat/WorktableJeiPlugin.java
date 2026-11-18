@@ -4,8 +4,6 @@ import com.google.common.base.Preconditions;
 
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 //import forestry.core.utils.JeiUtil;
 import dragonshoard.forestry.modules.ForestryModuleUids;
