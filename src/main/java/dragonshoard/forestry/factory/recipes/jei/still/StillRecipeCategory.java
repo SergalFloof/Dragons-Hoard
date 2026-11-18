@@ -1,56 +1,105 @@
 package dragonshoard.forestry.factory.recipes.jei.still;
-/*
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.ResourceLocation;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import dragonshoard.forestry.core.render.ForestryResource;
+import dragonshoard.forestry.factory.ModuleFactory;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
+public class StillRecipeCategory extends ForestryRecipeCategory<StillRecipeWrapper> {
 
-public class StillRecipeCategory extends ForestryRecipeCategory {
-	private static final int inputTank = 0;
-	private static final int outputTank = 1;
+    public static final RecipeType<StillRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "forestry",
+                    "still",
+                    StillRecipeWrapper.class
+            );
 
-	private static final ResourceLocation guiTexture = new ForestryResource("textures/gui/still.png");
+    private final IDrawable tankOverlay;
+    private final IDrawableAnimated progressBar;
+    private final IDrawable icon;
 
-	private final IDrawable tankOverlay;
-	private final IDrawableAnimated progressBar;
+    public StillRecipeCategory(IGuiHelper guiHelper) {
+        super(
+                guiHelper.createDrawable(
+                        new ResourceLocation(
+                                Constants.MOD_ID,
+                                "textures/gui/still.png"
+                        ),
+                        34, 14, 108, 60
+                ),
+                "tile.for.still.name"
+        );
 
-	public StillRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createDrawable(guiTexture, 34, 14, 108, 60), "tile.for.still.name");
-		this.tankOverlay = guiHelper.createDrawable(guiTexture, 176, 0, 16, 58);
+        ResourceLocation texture = new ResourceLocation(
+                Constants.MOD_ID,
+                "textures/gui/still.png"
+        );
 
-		IDrawableStatic progressBarDrawable0 = guiHelper.createDrawable(guiTexture, 176, 74, 4, 18);
-		this.progressBar = guiHelper.createAnimatedDrawable(progressBarDrawable0, 20, IDrawableAnimated.StartDirection.BOTTOM, false);
-	}
+        tankOverlay = guiHelper.createDrawable(texture, 176, 0, 16, 58);
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.STILL;
-	}
+        IDrawableStatic progressBarDrawable =
+                guiHelper.createDrawable(texture, 176, 74, 4, 18);
+        progressBar = guiHelper.createAnimatedDrawable(
+                progressBarDrawable,
+                20,
+                IDrawableAnimated.StartDirection.BOTTOM,
+                false
+        );
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		progressBar.draw(minecraft, 50, 3);
-	}
+        icon = guiHelper.createDrawableItemStack(
+                new ItemStack(ModuleFactory.getBlocks().still)
+        );
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, IRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiFluidStackGroup guiFluidStacks = recipeLayout.getFluidStacks();
+    @Override
+    public RecipeType<StillRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-		guiFluidStacks.init(inputTank, true, 1, 1, 16, 58, 10000, false, tankOverlay);
-		guiFluidStacks.init(outputTank, false, 91, 1, 16, 58, 10000, false, tankOverlay);
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
 
-		guiFluidStacks.set(ingredients);
-	}
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            StillRecipeWrapper recipe,
+            IFocusGroup focuses) {
+        builder.addInputSlot(1, 1)
+                .setFluidRenderer(10000, false, 16, 58)
+                .addIngredient(
+                        VanillaTypes.FLUID_STACK,
+                        recipe.getRecipe().getInput()
+                );
 
-}*/
+        builder.addOutputSlot(91, 1)
+                .setFluidRenderer(10000, false, 16, 58)
+                .addIngredient(
+                        VanillaTypes.FLUID_STACK,
+                        recipe.getRecipe().getOutput()
+                );
+    }
+
+    @Override
+    public void draw(
+            StillRecipeWrapper recipe,
+            mezz.jei.api.gui.ingredient.IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY) {
+        tankOverlay.draw(guiGraphics, 1, 1);
+        tankOverlay.draw(guiGraphics, 91, 1);
+        progressBar.draw(guiGraphics, 50, 3);
+    }
+}
