@@ -16,6 +16,11 @@ public final class MoistenerRecipeMaker {
     public static List<MoistenerRecipeWrapper> getMoistenerRecipes() {
         List<MoistenerRecipeWrapper> recipes = new ArrayList<>();
 
+        if (RecipeManagers.moistenerManager == null
+                || FuelManager.moistenerResource == null) {
+            return recipes;
+        }
+
         for (IMoistenerRecipe recipe : RecipeManagers.moistenerManager.recipes()) {
             for (MoistenerFuel fuel : FuelManager.moistenerResource.values()) {
                 recipes.add(new MoistenerRecipeWrapper(recipe, fuel));
