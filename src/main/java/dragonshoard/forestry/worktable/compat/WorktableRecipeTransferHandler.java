@@ -8,8 +8,6 @@ import java.util.Map;
 //import net.minecraft.item.ItemStack;
 //import net.minecraft.item.crafting.IRecipe;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 import dragonshoard.forestry.core.recipes.RecipeUtil;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
