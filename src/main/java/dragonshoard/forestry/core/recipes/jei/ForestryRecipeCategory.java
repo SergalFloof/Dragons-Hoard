@@ -1,33 +1,39 @@
 package dragonshoard.forestry.core.recipes.jei;
-/*
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.recipe.IRecipeCategory;
-import mezz.jei.api.recipe.IRecipeWrapper;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.network.chat.Component;
 
-public abstract class ForestryRecipeCategory<T extends IRecipeWrapper> implements IRecipeCategory<T> {
-	private final IDrawable background;
-	private final String localizedName;
+/**
+ * Shared presentation for Forestry's JEI recipe categories.
+ *
+ * JEI 15 uses recipe types and recipe-layout builders instead of the
+ * legacy recipe-wrapper and ingredient-group APIs.
+ */
+public abstract class ForestryRecipeCategory<T> implements IRecipeCategory<T> {
 
-	public ForestryRecipeCategory(IDrawable background, String unlocalizedName) {
-		this.background = background;
-		this.localizedName = Translator.translateToLocal(unlocalizedName);
-	}
+    private final IDrawable background;
+    private final Component title;
 
-	@Override
-	public String getTitle() {
-		return localizedName;
-	}
+    protected ForestryRecipeCategory(
+            IDrawable background,
+            String translationKey) {
+        this.background = background;
+        this.title = Component.translatable(translationKey);
+    }
 
-	@Override
-	public String getModName() {
-		return Constants.MOD_NAME;
-	}
+    @Override
+    public Component getTitle() {
+        return title;
+    }
 
-	@Override
-	public IDrawable getBackground() {
-		return background;
-	}
-}*/
+    @Override
+    public IDrawable getBackground() {
+        return background;
+    }
+
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
+}
