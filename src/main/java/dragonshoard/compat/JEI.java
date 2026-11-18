@@ -358,24 +358,24 @@ public class JEI implements IModPlugin {
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.BOTTLER)) {
             registration.addRecipeClickArea(
-                    GuiBottler.class, 46, 35, 22, 16, BottlerRecipeCategory.RECIPE_TYPE
+                    GuiBottler.class, 45, 33, 26, 22, BottlerRecipeCategory.RECIPE_TYPE
             );
             registration.addRecipeClickArea(
-                    GuiBottler.class, 108, 35, 22, 16, BottlerRecipeCategory.RECIPE_TYPE
+                    GuiBottler.class, 107, 33, 26, 22, BottlerRecipeCategory.RECIPE_TYPE
             );
         }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.FERMENTER)) {
             registration.addRecipeClickArea(
-                    GuiFermenter.class, 72, 31, 8, 20, FermenterRecipeCategory.RECIPE_TYPE
+                    GuiFermenter.class, 72, 40, 32, 18, FermenterRecipeCategory.RECIPE_TYPE
             );
         }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.SQUEEZER)) {
             registration.addRecipeClickArea(
-                    GuiSqueezer.class, 75, 41, 43, 18, SqueezerRecipeCategory.RECIPE_TYPE
+                    GuiSqueezer.class, 76, 41, 43, 16, SqueezerRecipeCategory.RECIPE_TYPE
             );
         }
 
