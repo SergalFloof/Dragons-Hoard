@@ -2,6 +2,7 @@ package dragonshoard.forestry.factory.recipes.jei.fermenter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collection;
 
 import dragonshoard.forestry.api.recipes.IFermenterRecipe;
 import dragonshoard.forestry.api.recipes.IVariableFermentable;
@@ -25,7 +26,7 @@ public final class FermenterRecipeMaker {
             return recipes;
         }
 
-        List<ItemStack> knownItems = ingredientManager.getAllIngredients(VanillaTypes.ITEM_STACK);
+        Collection<ItemStack> knownItems = ingredientManager.getAllIngredients(VanillaTypes.ITEM_STACK);
         for (IFermenterRecipe recipe : RecipeManagers.fermenterManager.recipes()) {
             ItemStack resource = recipe.getResource();
             if (!resource.isEmpty()) {
@@ -57,7 +58,7 @@ public final class FermenterRecipeMaker {
     private static void addVariableVariants(
             IFermenterRecipe recipe,
             ItemStack resource,
-            List<ItemStack> knownItems,
+            Collection<ItemStack> knownItems,
             List<FermenterRecipeWrapper> recipes) {
         boolean foundVariant = false;
         for (ItemStack candidate : knownItems) {
