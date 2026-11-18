@@ -1,15 +1,20 @@
 package dragonshoard.forestry.core.recipes.jei;
-/*
-import mezz.jei.api.recipe.IRecipeWrapper;
 
-public abstract class ForestryRecipeWrapper<R> implements IRecipeWrapper {
-	private final R recipe;
+/**
+ * Base data holder for Forestry's custom JEI recipe displays.
+ *
+ * JEI 15 no longer uses IRecipeWrapper. Recipe ingredients are exposed by
+ * each IRecipeCategory through its IRecipeLayoutBuilder implementation.
+ */
+public abstract class ForestryRecipeWrapper<R> {
 
-	public ForestryRecipeWrapper(R recipe) {
-		this.recipe = recipe;
-	}
+    private final R recipe;
 
-	public R getRecipe() {
-		return recipe;
-	}
-}*/
+    protected ForestryRecipeWrapper(R recipe) {
+        this.recipe = recipe;
+    }
+
+    public R getRecipe() {
+        return recipe;
+    }
+}
