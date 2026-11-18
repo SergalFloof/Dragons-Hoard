@@ -50,10 +50,12 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
         }
 
         List<ItemStack> smeltingInputs = new ArrayList<>();
-        for (var smelting : FabricatorSmeltingRecipeManager.recipes) {
-            FluidStack product = smelting.getProduct();
-            if (product != null && product.getFluid() == recipe.getLiquid().getFluid()) {
-                smeltingInputs.add(smelting.getResource());
+        if (liquid != null && !liquid.isEmpty()) {
+            for (var smelting : FabricatorSmeltingRecipeManager.recipes) {
+                FluidStack product = smelting.getProduct();
+                if (product != null && product.getFluid() == liquid.getFluid()) {
+                    smeltingInputs.add(smelting.getResource());
+                }
             }
         }
         if (!smeltingInputs.isEmpty()) {
