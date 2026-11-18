@@ -513,9 +513,9 @@ public class ModuleFarming extends BlankForestryModule {
                     "C#C",
                     "STS",
                     '#', block.getBase(),
-                    'S', "forestry:wooden_slabs",
+                    'S', OreDictUtil.SLAB_WOOD,
                     'T', coreItems.tubes.get(EnumElectronTube.TIN, 1),
-                    'C', "ingotCopper"
+                    'C', OreDictUtil.INGOT_COPPER
             );
 
             RecipeUtil.addRecipe(
