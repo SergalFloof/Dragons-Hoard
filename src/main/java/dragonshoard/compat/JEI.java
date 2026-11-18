@@ -369,6 +369,11 @@ public class JEI implements IModPlugin {
         addDescription(registration, blocks.bogEarth);
         addDescription(registration, blocks.humus);
 
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.RAINTANK)) {
+            addDescription(registration, BlockRegistration.RAINTANK.get());
+        }
+
         if (ModuleHelper.isEnabled(ForestryModuleUids.WORKTABLE)) {
             addDescription(registration, BlockRegistration.WORKTABLE.get());
         }
@@ -513,10 +518,6 @@ public class JEI implements IModPlugin {
             );
         }
 
-        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
-                && ModuleFactory.machineEnabled(MachineUIDs.RAINTANK)) {
-            addDescription(registration, BlockRegistration.RAINTANK.get());
-        }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.WORKTABLE)) {
             registration.addRecipeCatalyst(
