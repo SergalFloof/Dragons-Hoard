@@ -117,6 +117,12 @@ public class ShapedRecipeCustom implements IDescriptiveRecipe {
                 if (!stack.isEmpty()) {
                     stacks.add(stack.copy());
                 }
+            } else if (ingredient instanceof ItemStack[] ingredientStacks) {
+                for (ItemStack stack : ingredientStacks) {
+                    if (stack != null && !stack.isEmpty()) {
+                        stacks.add(stack.copy());
+                    }
+                }
             } else if (ingredient instanceof Item item) {
                 stacks.add(new ItemStack(item));
             } else if (ingredient instanceof Block block) {
