@@ -13,6 +13,9 @@ import dragonshoard.forestry.core.genetics.Genome;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
+import dragonshoard.forestry.farming.compat.FarmingInfoRecipeCategory;
+import dragonshoard.forestry.farming.compat.FarmingInfoRecipeMaker;
+import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.ItemRegistration;
@@ -95,6 +98,14 @@ public class JEI implements IModPlugin {
                     )
             );
         }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FARMING)) {
+            registration.addRecipeCategories(
+                    new FarmingInfoRecipeCategory(
+                            registration.getJeiHelpers().getGuiHelper()
+                    )
+            );
+        }
     }
 
     @Override
@@ -109,6 +120,13 @@ public class JEI implements IModPlugin {
                         new ArrayList<>(charcoalManager.getWalls())
                 );
             }
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FARMING)) {
+            registration.addRecipes(
+                    FarmingInfoRecipeCategory.RECIPE_TYPE,
+                    FarmingInfoRecipeMaker.getRecipes()
+            );
         }
     }
 
@@ -209,6 +227,15 @@ public class JEI implements IModPlugin {
             registration.addRecipeCatalyst(
                     ModuleCharcoal.getBlocks().woodPile,
                     CharcoalJeiPlugin.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FARMING)) {
+            registration.addRecipeCatalyst(
+                    ModuleCore.getItems().circuitboards.get(
+                            EnumCircuitBoardType.INTRICATE
+                    ),
+                    FarmingInfoRecipeCategory.RECIPE_TYPE
             );
         }
 
