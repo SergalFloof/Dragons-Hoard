@@ -37,7 +37,7 @@ public class StillRecipeCategory extends ForestryRecipeCategory<StillRecipeWrapp
                         ),
                         34, 14, 108, 60
                 ),
-                "tile.for.still.name"
+                "block.forestry.still"
         );
 
         ResourceLocation texture = new ResourceLocation(
