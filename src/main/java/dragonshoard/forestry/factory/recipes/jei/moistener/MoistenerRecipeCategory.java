@@ -41,7 +41,7 @@ public class MoistenerRecipeCategory
                         ),
                         15, 15, 145, 60
                 ),
-                "tile.for.moistener.name"
+                "block.forestry.moistener"
         );
 
         ResourceLocation texture = new ResourceLocation(
