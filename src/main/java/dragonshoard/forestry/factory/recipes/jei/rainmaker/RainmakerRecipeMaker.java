@@ -1,21 +1,23 @@
 package dragonshoard.forestry.factory.recipes.jei.rainmaker;
-/*
+
 import java.util.ArrayList;
 import java.util.List;
 
 import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.api.fuels.RainSubstrate;
 
-public class RainmakerRecipeMaker {
+public final class RainmakerRecipeMaker {
 
-	private RainmakerRecipeMaker() {
-	}
+    private RainmakerRecipeMaker() {
+    }
 
-	public static List<RainmakerRecipeWrapper> getRecipes() {
-		List<RainmakerRecipeWrapper> recipes = new ArrayList<>();
-		for (RainSubstrate substrate : FuelManager.rainSubstrate.values()) {
-			recipes.add(new RainmakerRecipeWrapper(substrate));
-		}
-		return recipes;
-	}
-}*/
+    public static List<RainmakerRecipeWrapper> getRecipes() {
+        List<RainmakerRecipeWrapper> recipes = new ArrayList<>();
+
+        for (RainSubstrate substrate : FuelManager.rainSubstrate.values()) {
+            recipes.add(new RainmakerRecipeWrapper(substrate));
+        }
+
+        return recipes;
+    }
+}
