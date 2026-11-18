@@ -98,7 +98,15 @@ public class JEI implements IModPlugin {
                     (stack, context) -> {
                         EnumFarmBlockTexture texture =
                                 EnumFarmBlockTexture.getFromCompound(stack.getTag());
-                        return stack.getDamageValue() + "." + texture.getUid();
+
+                        // Farm blocks are not damageable items, so
+                        // ItemStack#getDamageValue() always reports zero.
+                        // Read the legacy metadata stored in the raw tag.
+                        int farmBlockType = stack.hasTag()
+                                ? stack.getTag().getInt("Damage")
+                                : 0;
+
+                        return farmBlockType + "." + texture.getUid();
                     }
             );
         }
