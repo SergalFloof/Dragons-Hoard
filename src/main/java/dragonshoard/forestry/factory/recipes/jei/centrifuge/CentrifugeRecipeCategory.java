@@ -9,6 +9,7 @@ import java.util.Map;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -70,7 +71,7 @@ public class CentrifugeRecipeCategory
         );
 
         icon = guiHelper.createDrawableItemStack(
-                new ItemStack(ModuleFactory.getBlocks().centrifuge)
+                new ItemStack(BlockRegistration.CENTRIFUGE.get())
         );
     }
 

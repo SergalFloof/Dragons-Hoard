@@ -2,6 +2,7 @@ package dragonshoard.forestry.factory.recipes.jei.rainmaker;
 
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -29,7 +30,7 @@ public class RainmakerRecipeCategory
         super(guiHelper.createBlankDrawable(150, 30), "tile.for.rainmaker.name");
         slot = guiHelper.getSlotDrawable();
         icon = guiHelper.createDrawableItemStack(
-                new ItemStack(ModuleFactory.getBlocks().rainmaker)
+                new ItemStack(BlockRegistration.RAINMAKER.get())
         );
     }
 

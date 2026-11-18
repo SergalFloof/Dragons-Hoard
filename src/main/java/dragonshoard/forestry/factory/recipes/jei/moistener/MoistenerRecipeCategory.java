@@ -3,6 +3,7 @@ package dragonshoard.forestry.factory.recipes.jei.moistener;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -69,7 +70,7 @@ public class MoistenerRecipeCategory
 
         tankOverlay = guiHelper.createDrawable(texture, 176, 0, 16, 58);
         icon = guiHelper.createDrawableItemStack(
-                new ItemStack(ModuleFactory.getBlocks().moistener)
+                new ItemStack(BlockRegistration.MOISTENER.get())
         );
     }
 
