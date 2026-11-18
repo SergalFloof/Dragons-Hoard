@@ -4,7 +4,6 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.api.arboriculture.ICharcoalManager;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.arboriculture.ModuleCharcoal;
 import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalJeiPlugin;
 import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalPileWallCategory;
 import dragonshoard.forestry.factory.ModuleFactory;

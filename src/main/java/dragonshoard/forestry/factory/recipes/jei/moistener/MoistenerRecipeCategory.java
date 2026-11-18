@@ -3,8 +3,6 @@ package dragonshoard.forestry.factory.recipes.jei.moistener;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 import dragonshoard.forestry.registration.BlockRegistration;
-import dragonshoard.forestry.registration.BlockRegistration;
-import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;

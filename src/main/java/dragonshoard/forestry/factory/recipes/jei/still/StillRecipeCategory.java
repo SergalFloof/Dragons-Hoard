@@ -2,9 +2,8 @@ package dragonshoard.forestry.factory.recipes.jei.still;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.registration.BlockRegistration;
-import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableAnimated;
@@ -80,14 +79,14 @@ public class StillRecipeCategory extends ForestryRecipeCategory<StillRecipeWrapp
         builder.addInputSlot(1, 1)
                 .setFluidRenderer(10000, false, 16, 58)
                 .addIngredient(
-                        VanillaTypes.FLUID_STACK,
+                		ForgeTypes.FLUID_STACK,
                         recipe.getRecipe().getInput()
                 );
 
         builder.addOutputSlot(91, 1)
                 .setFluidRenderer(10000, false, 16, 58)
                 .addIngredient(
-                        VanillaTypes.FLUID_STACK,
+                		ForgeTypes.FLUID_STACK,
                         recipe.getRecipe().getOutput()
                 );
     }
