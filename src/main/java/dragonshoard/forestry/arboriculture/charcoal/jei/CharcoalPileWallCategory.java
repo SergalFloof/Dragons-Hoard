@@ -1,7 +1,7 @@
 package dragonshoard.forestry.arboriculture.charcoal.jei;
 
 import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
-import dragonshoard.forestry.arboriculture.ModuleCharcoal;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
@@ -62,7 +62,7 @@ public class CharcoalPileWallCategory
         slot = helper.getSlotDrawable();
         icon = helper.createDrawableIngredient(
                 VanillaTypes.ITEM_STACK,
-                new ItemStack(ModuleCharcoal.getBlocks().woodPile)
+                new ItemStack(BlockRegistration.WOOD_PILE.get())
         );
     }
 
@@ -85,7 +85,7 @@ public class CharcoalPileWallCategory
                 .addItemStacks(recipe.getDisplayItems());
 
         builder.addInputSlot(20, 16)
-                .addItemStack(new ItemStack(ModuleCharcoal.getBlocks().woodPile));
+                .addItemStack(new ItemStack(BlockRegistration.WOOD_PILE.get()));
 
         builder.addOutputSlot(84, 16)
                 .addItemStack(new ItemStack(
