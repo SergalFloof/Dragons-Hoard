@@ -45,8 +45,7 @@ public class FarmingInfoRecipeCategory
         icon = guiHelper.createDrawableItemStack(
                 dragonshoard.forestry.core.ModuleCore.getItems()
                         .circuitboards.get(
-                                dragonshoard.forestry.core.circuits.EnumCircuitBoardType.INTRICATE,
-                                1
+                                dragonshoard.forestry.core.circuits.EnumCircuitBoardType.INTRICATE
                         )
         );
     }
