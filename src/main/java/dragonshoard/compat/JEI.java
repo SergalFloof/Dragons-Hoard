@@ -2,6 +2,11 @@ package dragonshoard.compat;
 
 import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.core.ModuleCore;
+import dragonshoard.forestry.api.arboriculture.ICharcoalManager;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.arboriculture.ModuleCharcoal;
+import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalJeiPlugin;
+import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalPileWallCategory;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.genetics.Genome;
@@ -16,12 +21,15 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import java.util.ArrayList;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -79,8 +87,29 @@ public class JEI implements IModPlugin {
     }
 
     @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.CHARCOAL)) {
+            registration.addRecipeCategories(
+                    new CharcoalPileWallCategory(
+                            registration.getJeiHelpers().getGuiHelper()
+                    )
+            );
+        }
+    }
+
+    @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registerForestryDescriptions(registration);
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.CHARCOAL)) {
+            ICharcoalManager charcoalManager = TreeManager.charcoalManager;
+            if (charcoalManager != null) {
+                registration.addRecipes(
+                        CharcoalJeiPlugin.RECIPE_TYPE,
+                        new ArrayList<>(charcoalManager.getWalls())
+                );
+            }
+        }
     }
 
     private static void registerForestryDescriptions(
@@ -175,6 +204,13 @@ public class JEI implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(
             IRecipeCatalystRegistration registration) {
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.CHARCOAL)) {
+            registration.addRecipeCatalyst(
+                    ModuleCharcoal.getBlocks().woodPile,
+                    CharcoalJeiPlugin.RECIPE_TYPE
+            );
+        }
 
         // JEI can be installed without AE2, so avoid resolving AE2 classes
         // unless the mod is actually present.
