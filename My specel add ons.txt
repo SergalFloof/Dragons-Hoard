@@ -7,3 +7,5 @@ Apple Juice
 Hard Citer
 Lemon Juice
 Lemonade
+
+New versions of the forestry generators.
