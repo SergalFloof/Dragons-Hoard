@@ -14,6 +14,10 @@ public final class StillRecipeMaker {
     public static List<StillRecipeWrapper> getStillRecipes() {
         List<StillRecipeWrapper> recipes = new ArrayList<>();
 
+        if (RecipeManagers.stillManager == null) {
+            return recipes;
+        }
+
         for (IStillRecipe recipe : RecipeManagers.stillManager.recipes()) {
             recipes.add(new StillRecipeWrapper(recipe));
         }
