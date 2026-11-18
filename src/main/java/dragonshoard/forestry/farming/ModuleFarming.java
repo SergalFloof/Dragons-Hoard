@@ -500,23 +500,11 @@ public class ModuleFarming extends BlankForestryModule {
         ItemRegistryCore coreItems = ModuleCore.getItems();
 
         for (EnumFarmBlockTexture block : EnumFarmBlockTexture.values()) {
-            CompoundTag compound = new CompoundTag();
-            block.saveToCompound(compound);
-
-            ItemStack basic = createFarmStack(EnumFarmBlockType.PLAIN);
-            basic.setTag(compound.copy());
-
-            ItemStack gearbox = createFarmStack(EnumFarmBlockType.GEARBOX);
-            gearbox.setTag(compound.copy());
-
-            ItemStack hatch = createFarmStack(EnumFarmBlockType.HATCH);
-            hatch.setTag(compound.copy());
-
-            ItemStack valve = createFarmStack(EnumFarmBlockType.VALVE);
-            valve.setTag(compound.copy());
-
-            ItemStack control = createFarmStack(EnumFarmBlockType.CONTROL);
-            control.setTag(compound.copy());
+            ItemStack basic = createFarmStack(EnumFarmBlockType.PLAIN, block);
+            ItemStack gearbox = createFarmStack(EnumFarmBlockType.GEARBOX, block);
+            ItemStack hatch = createFarmStack(EnumFarmBlockType.HATCH, block);
+            ItemStack valve = createFarmStack(EnumFarmBlockType.VALVE, block);
+            ItemStack control = createFarmStack(EnumFarmBlockType.CONTROL, block);
 
             RecipeUtil.addRecipe(
                     "farm_basic_" + block.getUid(),
@@ -525,7 +513,7 @@ public class ModuleFarming extends BlankForestryModule {
                     "C#C",
                     "STS",
                     '#', block.getBase(),
-                    'S', "slabWood",
+                    'S', "forestry:wooden_slabs",
                     'T', coreItems.tubes.get(EnumElectronTube.TIN, 1),
                     'C', "ingotCopper"
             );
@@ -727,9 +715,14 @@ public class ModuleFarming extends BlankForestryModule {
         );
     }
 
-    private static ItemStack createFarmStack(EnumFarmBlockType type) {
+    private static ItemStack createFarmStack(
+            EnumFarmBlockType type,
+            EnumFarmBlockTexture texture) {
         ItemStack stack = new ItemStack(BlockRegistration.FARM.get());
-        stack.setDamageValue(type.ordinal());
+        CompoundTag tag = new CompoundTag();
+        texture.saveToCompound(tag);
+        tag.putInt("Damage", type.ordinal());
+        stack.setTag(tag);
         return stack;
     }
 
