@@ -14,6 +14,10 @@ public final class RainmakerRecipeMaker {
     public static List<RainmakerRecipeWrapper> getRecipes() {
         List<RainmakerRecipeWrapper> recipes = new ArrayList<>();
 
+        if (FuelManager.rainSubstrate == null) {
+            return recipes;
+        }
+
         for (RainSubstrate substrate : FuelManager.rainSubstrate.values()) {
             recipes.add(new RainmakerRecipeWrapper(substrate));
         }
