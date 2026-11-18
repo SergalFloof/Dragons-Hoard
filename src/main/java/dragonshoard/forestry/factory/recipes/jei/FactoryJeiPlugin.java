@@ -9,8 +9,6 @@ import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 import dragonshoard.forestry.core.gui.GuiForestry;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
