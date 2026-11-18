@@ -12,6 +12,7 @@ import dragonshoard.forestry.factory.gui.GuiStill;
 import dragonshoard.forestry.factory.gui.GuiCentrifuge;
 import dragonshoard.forestry.factory.gui.GuiMoistener;
 import dragonshoard.forestry.factory.gui.GuiCarpenter;
+import dragonshoard.forestry.factory.gui.GuiFabricator;
 import dragonshoard.forestry.factory.recipes.jei.carpenter.CarpenterRecipeCategory;
 import dragonshoard.forestry.factory.recipes.jei.carpenter.CarpenterRecipeMaker;
 import dragonshoard.forestry.factory.recipes.jei.fabricator.FabricatorRecipeCategory;
@@ -269,6 +270,15 @@ public class JEI implements IModPlugin {
                     GuiCarpenter.class,
                     98, 48, 21, 26,
                     CarpenterRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FABRICATOR)) {
+            registration.addRecipeClickArea(
+                    GuiFabricator.class,
+                    121, 53, 18, 18,
+                    FabricatorRecipeCategory.RECIPE_TYPE
             );
         }
 
