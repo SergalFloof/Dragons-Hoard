@@ -22,6 +22,7 @@ public class CharcoalPileWallCategory
     private final IDrawable flame;
     private final IDrawable arrow;
     private final IDrawable slot;
+    private final IDrawable icon;
 
     public CharcoalPileWallCategory(IGuiHelper helper) {
         super(
@@ -37,6 +38,10 @@ public class CharcoalPileWallCategory
         flame = helper.createDrawable(texture, 0, 0, 14, 14);
         arrow = helper.createDrawable(texture, 0, 14, 22, 16);
         slot = helper.getSlotDrawable();
+        icon = helper.createDrawableIngredient(
+                VanillaTypes.ITEM_STACK,
+                new ItemStack(ModuleCharcoal.getBlocks().woodPile)
+        );
     }
 
     @Override
@@ -46,9 +51,7 @@ public class CharcoalPileWallCategory
 
     @Override
     public IDrawable getIcon() {
-        return mezz.jei.api.helpers.IJeiHelpers.class == null
-                ? null
-                : null;
+        return icon;
     }
 
     @Override
