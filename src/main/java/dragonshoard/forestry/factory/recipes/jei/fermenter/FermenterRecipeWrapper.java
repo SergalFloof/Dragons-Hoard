@@ -42,7 +42,7 @@ public class FermenterRecipeWrapper extends ForestryRecipeWrapper<IFermenterReci
     public FluidStack getFluidOutput() {
         int amount = Math.round(getRecipe().getFermentationValue() * getRecipe().getModifier());
         if (fermentable.getItem() instanceof IVariableFermentable variable) {
-            amount = Math.round(amount * variable.getFermentationModifier(fermentable));
+            amount *= variable.getFermentationModifier(fermentable);
         }
         return new FluidStack(getRecipe().getOutput(), amount);
     }
