@@ -9,6 +9,15 @@ import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalPileWallCategory
 import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.factory.MachineUIDs;
 import dragonshoard.forestry.factory.gui.GuiStill;
+import dragonshoard.forestry.factory.gui.GuiBottler;
+import dragonshoard.forestry.factory.gui.GuiFermenter;
+import dragonshoard.forestry.factory.gui.GuiSqueezer;
+import dragonshoard.forestry.factory.recipes.jei.bottler.BottlerRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.bottler.BottlerRecipeMaker;
+import dragonshoard.forestry.factory.recipes.jei.fermenter.FermenterRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.fermenter.FermenterRecipeMaker;
+import dragonshoard.forestry.factory.recipes.jei.squeezer.SqueezerRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.squeezer.SqueezerRecipeMaker;
 import dragonshoard.forestry.factory.gui.GuiCentrifuge;
 import dragonshoard.forestry.factory.gui.GuiMoistener;
 import dragonshoard.forestry.factory.gui.GuiCarpenter;
@@ -193,6 +202,27 @@ public class JEI implements IModPlugin {
         }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.BOTTLER)) {
+            registration.addRecipeCategories(
+                    new BottlerRecipeCategory(registration.getJeiHelpers().getGuiHelper())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FERMENTER)) {
+            registration.addRecipeCategories(
+                    new FermenterRecipeCategory(registration.getJeiHelpers().getGuiHelper())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.SQUEEZER)) {
+            registration.addRecipeCategories(
+                    new SqueezerRecipeCategory(registration.getJeiHelpers().getGuiHelper())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
             registration.addRecipeCategories(
                     new StillRecipeCategory(
@@ -267,6 +297,30 @@ public class JEI implements IModPlugin {
         }
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.BOTTLER)) {
+            registration.addRecipes(
+                    BottlerRecipeCategory.RECIPE_TYPE,
+                    BottlerRecipeMaker.getBottlerRecipes(registration.getIngredientManager())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FERMENTER)) {
+            registration.addRecipes(
+                    FermenterRecipeCategory.RECIPE_TYPE,
+                    FermenterRecipeMaker.getFermenterRecipes(registration.getIngredientManager())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.SQUEEZER)) {
+            registration.addRecipes(
+                    SqueezerRecipeCategory.RECIPE_TYPE,
+                    SqueezerRecipeMaker.getSqueezerRecipes(registration.getIngredientManager())
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
             registration.addRecipes(
                     StillRecipeCategory.RECIPE_TYPE,
@@ -301,6 +355,30 @@ public class JEI implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.BOTTLER)) {
+            registration.addRecipeClickArea(
+                    GuiBottler.class, 46, 35, 22, 16, BottlerRecipeCategory.RECIPE_TYPE
+            );
+            registration.addRecipeClickArea(
+                    GuiBottler.class, 108, 35, 22, 16, BottlerRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FERMENTER)) {
+            registration.addRecipeClickArea(
+                    GuiFermenter.class, 72, 31, 8, 20, FermenterRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.SQUEEZER)) {
+            registration.addRecipeClickArea(
+                    GuiSqueezer.class, 75, 41, 43, 18, SqueezerRecipeCategory.RECIPE_TYPE
+            );
+        }
+
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.CARPENTER)) {
             registration.addRecipeClickArea(
@@ -467,6 +545,27 @@ public class JEI implements IModPlugin {
                             EnumCircuitBoardType.INTRICATE
                     ),
                     FarmingInfoRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.BOTTLER)) {
+            registration.addRecipeCatalyst(
+                    BlockRegistration.BOTTLER.get(), BottlerRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.FERMENTER)) {
+            registration.addRecipeCatalyst(
+                    BlockRegistration.FERMENTER.get(), FermenterRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.SQUEEZER)) {
+            registration.addRecipeCatalyst(
+                    BlockRegistration.SQUEEZER.get(), SqueezerRecipeCategory.RECIPE_TYPE
             );
         }
 
