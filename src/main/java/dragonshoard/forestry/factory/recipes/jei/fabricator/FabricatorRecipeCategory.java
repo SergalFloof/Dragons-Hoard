@@ -27,7 +27,7 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
     public FabricatorRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(
                 new ResourceLocation(Constants.MOD_ID, "textures/gui/fabricator.png"),
-                20, 16, 136, 54), "tile.for.fabricator.name");
+                20, 16, 136, 54), "block.forestry.fabricator");
         icon = guiHelper.createDrawableItemStack(new ItemStack(BlockRegistration.FABRICATOR.get()));
     }
 
