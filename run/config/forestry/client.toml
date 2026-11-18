@@ -1,0 +1,19 @@
+
+[gui]
+
+	[gui.tabs]
+		# [default: 8]
+		#Range: 1 ~ 50
+		speed = 8
+		# [default: true]
+		hints = true
+		# [default: true]
+		energy = true
+
+[performance]
+	# [default: true]
+	particleFX = true
+	# [default: 0.4]
+	#Range: 0.0 ~ 1.0
+	hiveLightLevel = 0.4
+

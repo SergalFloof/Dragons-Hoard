@@ -7,6 +7,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -33,11 +34,18 @@ public final class VillagerRegistration {
             POI_TYPES.register(
                     "apiarist",
                     () -> new PoiType(
-                            ImmutableSet.copyOf(
-                                    BlockRegistration.BEE_HOUSE.get()
-                                            .getStateDefinition()
-                                            .getPossibleStates()
-                            ),
+                            ImmutableSet.<BlockState>builder()
+                                    .addAll(
+                                            BlockRegistration.BEE_HOUSE.get()
+                                                    .getStateDefinition()
+                                                    .getPossibleStates()
+                                    )
+                                    .addAll(
+                                            BlockRegistration.BEE_COMBS_0.get()
+                                                    .getStateDefinition()
+                                                    .getPossibleStates()
+                                    )
+                                    .build(),
                             1,
                             1
                     )

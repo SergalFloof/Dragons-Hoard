@@ -1,0 +1,31 @@
+
+[butterfly]
+
+	[butterfly.entities]
+		#Range: 0 ~ 5000
+		maximum = 1000
+		#Range: 0 ~ 256
+		maxDistance = 64
+		#Range: > 0
+		maxLifespan = 168000
+		pollination = true
+
+		[butterfly.entities.spawn]
+			#Range: 0 ~ 500
+			limit = 100
+			leaves = true
+
+	[butterfly.cocoons]
+		generate = false
+		#Range: 0.0 ~ 10.0
+		amount = 1.0
+		#Range: 0.0 ~ 100.0
+		serum = 0.55
+
+		[butterfly.cocoons.second]
+			#Range: 0.0 ~ 100.0
+			serum = 0.0
+
+	[butterfly.alleles]
+		rarity = []
+

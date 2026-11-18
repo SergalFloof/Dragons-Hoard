@@ -1,0 +1,59 @@
+
+[fluids]
+
+	[fluids.enableFluid]
+		# [default: true]
+		biomass = true
+		# [default: true]
+		glass = true
+		# [default: true]
+		ice = true
+		# [default: true]
+		juice = true
+		# [default: true]
+		milk = true
+
+		[fluids.enableFluid.bio]
+			# [default: true]
+			ethanol = true
+
+		[fluids.enableFluid.for]
+			# [default: true]
+			honey = true
+
+		[fluids.enableFluid.seed]
+			# [default: true]
+			oil = true
+
+		[fluids.enableFluid.short]
+			# [default: true]
+			mead = true
+
+	[fluids.enableFluidBlock]
+		# [default: true]
+		biomass = true
+		# [default: true]
+		glass = true
+		# [default: true]
+		ice = true
+		# [default: true]
+		juice = true
+		# [default: true]
+		milk = true
+
+		[fluids.enableFluidBlock.bio]
+			# [default: true]
+			ethanol = true
+
+		[fluids.enableFluidBlock.for]
+			# [default: true]
+			honey = true
+
+		[fluids.enableFluidBlock.seed]
+			# [default: true]
+			oil = true
+
+		[fluids.enableFluidBlock.short]
+			# [default: true]
+			mead = true
+

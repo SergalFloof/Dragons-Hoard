@@ -1,0 +1,9 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "particle": "forestry:block/wood/planks.chestnut",
+    "bottom": "forestry:block/wood/planks.chestnut",
+    "top": "forestry:block/wood/planks.chestnut",
+    "side": "forestry:block/wood/planks.chestnut"
+  }
+}

@@ -227,16 +227,21 @@ public class ModelBakerModel implements IModelBakerModel {
 		}
 
 		if (side != null) {
+			// Directional queries must return only quads assigned to that face.
 			quads.addAll(faceQuads.get(side));
-		} else if (includeDirectionalQuadsInGeneral) {
-			// Item rendering requests general quads with a null side. Include
-			// every directional face so the custom model remains a solid 3D item.
-			for (Direction face : Direction.values()) {
-				quads.addAll(faceQuads.get(face));
+		} else {
+			// General quads are requested with side == null. Returning them
+			// during directional queries makes the renderer process the same
+			// faces repeatedly with unrelated face-lighting context.
+			if (includeDirectionalQuadsInGeneral) {
+				// Item rendering requests general quads with a null side. Include
+				// every directional face so the custom model remains a solid 3D item.
+				for (Direction face : Direction.values()) {
+					quads.addAll(faceQuads.get(face));
+				}
 			}
+			quads.addAll(generalQuads);
 		}
-
-		quads.addAll(generalQuads);
 
 		for (Pair<BlockState, BakedModel> model : modelsPost) {
 			List<BakedQuad> modelQuads =

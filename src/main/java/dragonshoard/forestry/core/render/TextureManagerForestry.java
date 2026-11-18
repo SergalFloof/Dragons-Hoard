@@ -23,7 +23,7 @@ import dragonshoard.forestry.core.config.Constants;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
-        modid = Constants.MOD_ID,
+        modid = dragonshoard.DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )
@@ -43,6 +43,7 @@ public class TextureManagerForestry implements ITextureManager {
     static {
         ForestryAPI.textureManager = INSTANCE;
     }
+
 
     public static TextureManagerForestry getInstance() {
         return INSTANCE;
@@ -74,7 +75,7 @@ public class TextureManagerForestry implements ITextureManager {
     }
 
     /**
-     * Resolve the registered GUI sprites after the block atlas has stitched.
+     * Resolve the default GUI sprites after the block atlas has stitched.
      */
     public static void initDefaultSprites() {
         for (String identifier : getDefaultIconNames()) {

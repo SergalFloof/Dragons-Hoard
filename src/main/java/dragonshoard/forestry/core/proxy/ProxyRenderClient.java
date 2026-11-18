@@ -56,7 +56,7 @@ import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
-        modid = Constants.MOD_ID,
+        modid = dragonshoard.DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )
@@ -368,6 +368,14 @@ public class ProxyRenderClient extends ProxyRender {
     }
 
     @SubscribeEvent
+    public static void onBakeModels(ModelEvent.ModifyBakingResult event) {
+        // Forestry's dynamic leaves and multifarm models are registered as
+        // custom baked models. Their blockstates have already been resolved
+        // when this event fires, so replace the baked entries here.
+        ModelManager.getInstance().onBakeModels(event);
+    }
+
+    @SubscribeEvent
     public static void registerNaturalistChestLayer(
             EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(
@@ -470,103 +478,70 @@ public class ProxyRenderClient extends ProxyRender {
 
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        ModelManager.getInstance().registerBlockColors(event);
-
         /*
-         * Forestry's current deferred block registration does not pass
-         * blocks through ProxyClient.registerBlock(), which is where the
-         * general ModelManager color list is populated. Register leaf colors
-         * directly so their grayscale masks receive the species tint.
+         * All Forestry blocks are deferred-registered. Register their color
+         * providers directly from the registry instead of relying on the
+         * legacy ProxyClient list, which is not populated by deferred
+         * registration.
          */
-        registerLeafBlockColor(event, BlockRegistration.LEAVES.get());
+        for (var blockEntry : BlockRegistration.BLOCKS.getEntries()) {
+            Block block = blockEntry.get();
 
-        BlockRegistration.LEAVES_DEFAULT.forEach(block ->
-                registerLeafBlockColor(event, block.get()));
-        BlockRegistration.LEAVES_DEFAULT_FRUIT.forEach(block ->
-                registerLeafBlockColor(event, block.get()));
-        BlockRegistration.LEAVES_DECORATIVE.forEach(block ->
-                registerLeafBlockColor(event, block.get()));
-
-        registerHoneyCombBlockColor(event, BlockRegistration.BEE_COMBS_0.get());
-        registerHoneyCombBlockColor(event, BlockRegistration.BEE_COMBS_1.get());
+            if (block instanceof IColoredBlock coloredBlock) {
+                event.register(
+                        (state, level, pos, tintIndex) ->
+                                coloredBlock.colorMultiplier(
+                                        state, level, pos, tintIndex),
+                        block
+                );
+            }
+        }
     }
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        ModelManager.getInstance().registerItemColors(event);
+        /*
+         * Register every deferred Forestry item that supplies its own tint.
+         * This covers bee genetics, honeycombs, tree germlings, overlay
+         * materials, circuit boards, tubes, and any future colored items
+         * without maintaining a second hand-written item list.
+         */
+        for (var itemEntry : ItemRegistration.ITEMS.getEntries()) {
+            Item item = itemEntry.get();
 
-        // Bee genetics items are deferred-registered and are not included
-        // in ModelManager's legacy item color list. Their layered textures
-        // use the species color provider implemented by ItemBeeGE.
-        registerBeeItemColor(event, ItemRegistration.BEE_QUEEN_GE.get());
-        registerBeeItemColor(event, ItemRegistration.BEE_DRONE_GE.get());
-        registerBeeItemColor(event, ItemRegistration.BEE_PRINCESS_GE.get());
-        registerBeeItemColor(event, ItemRegistration.BEE_LARVAE_GE.get());
+            if (item instanceof IColoredItem coloredItem) {
+                event.register(coloredItem::getColorFromItemstack, item);
+            }
+        }
 
-        // Butterfly genetics items are deferred-registered and use the
-        // species tint supplied by ItemButterflyGE.
-        registerBeeItemColor(event, ItemRegistration.BUTTERFLY_GE.get());
-        registerBeeItemColor(event, ItemRegistration.SERUM_GE.get());
-        registerBeeItemColor(event, ItemRegistration.CATERPILLAR_GE.get());
-        registerBeeItemColor(event, ItemRegistration.COCOON_GE.get());
+        /*
+         * Some colored block items provide their tint through the block
+         * implementation rather than IColoredItem. Handle those alongside
+         * the normal item registry entries.
+         */
+        for (var blockEntry : BlockRegistration.BLOCKS.getEntries()) {
+            Block block = blockEntry.get();
 
-        // Circuit boards and electron tubes are deferred-registered colored items.
-        // Their two generated model layers use the primary and secondary tint colors.
-        registerBeeItemColor(event, ItemRegistration.CIRCUIT_BOARDS.get());
-        registerBeeItemColor(event, ItemRegistration.THERMIONIC_TUBES.get());
+            if (block instanceof BlockHoneyComb honeyComb) {
+                event.register(
+                        honeyComb::getColorFromItemstack,
+                        block.asItem()
+                );
+            } else if (block.asItem() instanceof IColoredItem coloredItem) {
+                event.register(
+                        coloredItem::getColorFromItemstack,
+                        block.asItem()
+                );
+            }
+        }
 
-        // Fluid container contents use the tint index on their own model layer.
-        registerFluidContainerColor(event, ItemRegistration.CAN.get(), EnumContainerType.CAN);
-        registerFluidContainerColor(event, ItemRegistration.CAPSULE.get(), EnumContainerType.CAPSULE);
-        registerFluidContainerColor(event, ItemRegistration.REFRACTORY.get(), EnumContainerType.REFRACTORY);
-
-        // Honeycomb items are deferred-registered and are not in the legacy
-        // color list. Their two generated model layers use separate tint IDs.
-        event.register(
-                (stack, tintIndex) ->
-                        ItemRegistration.BEE_COMBS.get()
-                                .getColorFromItemstack(stack, tintIndex),
-                ItemRegistration.BEE_COMBS.get()
-        );
-
-        // Honeycomb block items use BlockStateTag to select their comb variant.
-        registerHoneyCombItemColor(event, BlockRegistration.BEE_COMBS_0.get());
-        registerHoneyCombItemColor(event, BlockRegistration.BEE_COMBS_1.get());
-
-        // Tree germling items are deferred-registered and need their own
-        // species-aware color handlers, just like the bee genetics items.
-        registerBeeItemColor(event, ItemRegistration.SAPLING.get());
-        registerBeeItemColor(event, ItemRegistration.POLLEN_FERTILE.get());
-
-        // Overlay items use NBT to select their color variant. These deferred
-        // registrations are not included in ModelManager's legacy color list.
-        event.register(
-                (stack, tintIndex) ->
-                        ItemRegistration.POLLEN.get()
-                                .getColorFromItemstack(stack, tintIndex),
-                ItemRegistration.POLLEN.get()
-        );
-        event.register(
-                (stack, tintIndex) ->
-                        ((IColoredItem) ItemRegistration.PROPOLIS.get())
-                                .getColorFromItemstack(stack, tintIndex),
-                ItemRegistration.PROPOLIS.get()
-        );
-        event.register(
-                (stack, tintIndex) ->
-                        ((IColoredItem) ItemRegistration.HONEY_DROP.get())
-                                .getColorFromItemstack(stack, tintIndex),
-                ItemRegistration.HONEY_DROP.get()
-        );
-
-        // Leaf item models use the same tinted quads as their world models.
-        registerLeafItemColor(event, BlockRegistration.LEAVES.get());
-        BlockRegistration.LEAVES_DEFAULT.forEach(block ->
-                registerLeafItemColor(event, block.get()));
-        BlockRegistration.LEAVES_DEFAULT_FRUIT.forEach(block ->
-                registerLeafItemColor(event, block.get()));
-        BlockRegistration.LEAVES_DECORATIVE.forEach(block ->
-                registerLeafItemColor(event, block.get()));
+        // Fluid container contents use their own model tint layer.
+        registerFluidContainerColor(
+                event, ItemRegistration.CAN.get(), EnumContainerType.CAN);
+        registerFluidContainerColor(
+                event, ItemRegistration.CAPSULE.get(), EnumContainerType.CAPSULE);
+        registerFluidContainerColor(
+                event, ItemRegistration.REFRACTORY.get(), EnumContainerType.REFRACTORY);
     }
 
     private static void registerFluidContainerColor(
@@ -601,54 +576,6 @@ public class ProxyRenderClient extends ProxyRender {
                 default -> 0xFFFFFF;
             };
         }, item);
-    }
-
-    private static void registerBeeItemColor(
-            RegisterColorHandlersEvent.Item event,
-            Item item) {
-        if (item instanceof IColoredItem coloredItem) {
-            event.register(coloredItem::getColorFromItemstack, item);
-        }
-    }
-
-    private static void registerHoneyCombBlockColor(
-            RegisterColorHandlersEvent.Block event,
-            BlockHoneyComb block) {
-        event.register(
-                (state, level, pos, tintIndex) ->
-                        block.colorMultiplier(state, level, pos, tintIndex),
-                block
-        );
-    }
-
-    private static void registerHoneyCombItemColor(
-            RegisterColorHandlersEvent.Item event,
-            BlockHoneyComb block) {
-        event.register(
-                block::getColorFromItemstack,
-                block.asItem()
-        );
-    }
-
-    private static void registerLeafBlockColor(
-            RegisterColorHandlersEvent.Block event,
-            Block block) {
-        if (block instanceof IColoredBlock coloredBlock) {
-            event.register(
-                    (state, level, pos, tintIndex) ->
-                            coloredBlock.colorMultiplier(
-                                    state, level, pos, tintIndex),
-                    block
-            );
-        }
-    }
-
-    private static void registerLeafItemColor(
-            RegisterColorHandlersEvent.Item event,
-            Block block) {
-        if (block.asItem() instanceof IColoredItem coloredItem) {
-            event.register(coloredItem::getColorFromItemstack, block.asItem());
-        }
     }
 
     @Override

@@ -10,11 +10,27 @@ import dragonshoard.forestry.core.gui.ContainerAnalyzerProvider;
 import dragonshoard.forestry.core.gui.ContainerForestry;
 import dragonshoard.forestry.core.gui.slots.SlotFilteredInventory;
 import dragonshoard.forestry.database.tiles.TileDatabase;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ContainerDatabase extends ContainerAnalyzerProvider<TileDatabase> {
 
     public ContainerDatabase(TileDatabase tileForestry, Inventory playerInventory) {
-        super(tileForestry, playerInventory, 29, 120);
+        this(-1, playerInventory, tileForestry);
+    }
+
+    public ContainerDatabase(
+            int containerId,
+            Inventory playerInventory,
+            TileDatabase tileForestry
+    ) {
+        super(
+                MenuRegistry.DATABASE.get(),
+                containerId,
+                tileForestry,
+                playerInventory,
+                29,
+                120
+        );
 
         addInventory(this, tileForestry);
     }

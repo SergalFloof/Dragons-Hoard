@@ -1,0 +1,14 @@
+{
+    "variants": {
+        "degrade=0": { "model": "forestry:block/soil/humus" },
+        "degrade=1": { "model": "forestry:block/soil/humus" },
+        "degrade=2": { "model": "forestry:block/soil/humus" },
+        "degrade=3": { "model": "forestry:block/soil/humus" },
+        "degrade=4": { "model": "forestry:block/soil/humus" },
+        "degrade=5": { "model": "forestry:block/soil/humus" },
+        "degrade=6": { "model": "forestry:block/soil/humus" },
+        "degrade=7": { "model": "forestry:block/soil/humus" },
+        "degrade=8": { "model": "forestry:block/soil/humus" },
+        "degrade=9": { "model": "forestry:block/soil/humus" }
+    }
+}
