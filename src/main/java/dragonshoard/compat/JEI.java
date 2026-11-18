@@ -29,6 +29,9 @@ import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.genetics.Genome;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
+import dragonshoard.forestry.core.items.ItemFruit;
+import dragonshoard.forestry.core.items.ItemOverlay;
+import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
@@ -101,6 +104,18 @@ public class JEI implements IModPlugin {
         registration.registerSubtypeInterpreter(
                 ItemRegistration.CRAFTING_MATERIAL.get(),
                 (stack, context) -> ItemCraftingMaterial.getMaterialName(stack)
+        );
+        registration.registerSubtypeInterpreter(
+                ItemRegistration.CIRCUIT_BOARDS.get(),
+                (stack, context) -> ItemCircuitBoard.getBoardType(stack).name()
+        );
+        registration.registerSubtypeInterpreter(
+                ItemRegistration.THERMIONIC_TUBES.get(),
+                (stack, context) -> ((ItemOverlay) stack.getItem()).getSubtypeUid(stack)
+        );
+        registration.registerSubtypeInterpreter(
+                ItemRegistration.FRUITS.get(),
+                (stack, context) -> ItemFruit.getFruit(stack).getSerializedName()
         );
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.FARMING)) {
