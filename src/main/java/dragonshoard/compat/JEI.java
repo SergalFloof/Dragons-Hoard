@@ -10,6 +10,9 @@ import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalPileWallCategory
 import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.factory.MachineUIDs;
 import dragonshoard.forestry.factory.gui.GuiStill;
+import dragonshoard.forestry.factory.gui.GuiCentrifuge;
+import dragonshoard.forestry.factory.recipes.jei.centrifuge.CentrifugeRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.centrifuge.CentrifugeRecipeMaker;
 import dragonshoard.forestry.factory.recipes.jei.still.StillRecipeCategory;
 import dragonshoard.forestry.factory.recipes.jei.still.StillRecipeMaker;
 import dragonshoard.forestry.factory.recipes.jei.rainmaker.RainmakerRecipeCategory;
@@ -132,6 +135,15 @@ public class JEI implements IModPlugin {
                     )
             );
         }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CENTRIFUGE)) {
+            registration.addRecipeCategories(
+                    new CentrifugeRecipeCategory(
+                            registration.getJeiHelpers().getGuiHelper()
+                    )
+            );
+        }
     }
 
     @Override
@@ -170,6 +182,14 @@ public class JEI implements IModPlugin {
                     RainmakerRecipeMaker.getRecipes()
             );
         }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CENTRIFUGE)) {
+            registration.addRecipes(
+                    CentrifugeRecipeCategory.RECIPE_TYPE,
+                    CentrifugeRecipeMaker.getCentrifugeRecipes()
+            );
+        }
     }
 
     @Override
@@ -180,6 +200,20 @@ public class JEI implements IModPlugin {
                     GuiStill.class,
                     73, 17, 33, 57,
                     StillRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CENTRIFUGE)) {
+            registration.addRecipeClickArea(
+                    GuiCentrifuge.class,
+                    38, 22, 38, 14,
+                    CentrifugeRecipeCategory.RECIPE_TYPE
+            );
+            registration.addRecipeClickArea(
+                    GuiCentrifuge.class,
+                    38, 54, 38, 14,
+                    CentrifugeRecipeCategory.RECIPE_TYPE
             );
         }
     }
@@ -306,6 +340,14 @@ public class JEI implements IModPlugin {
             registration.addRecipeCatalyst(
                     ModuleFactory.getBlocks().rainmaker,
                     RainmakerRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.CENTRIFUGE)) {
+            registration.addRecipeCatalyst(
+                    ModuleFactory.getBlocks().centrifuge,
+                    CentrifugeRecipeCategory.RECIPE_TYPE
             );
         }
 
