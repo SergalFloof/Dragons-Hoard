@@ -27,7 +27,7 @@ public class RainmakerRecipeCategory
     private final IDrawable icon;
 
     public RainmakerRecipeCategory(IGuiHelper guiHelper) {
-        super(guiHelper.createBlankDrawable(150, 30), "tile.for.rainmaker.name");
+        super(guiHelper.createBlankDrawable(150, 30), "block.forestry.rainmaker");
         slot = guiHelper.getSlotDrawable();
         icon = guiHelper.createDrawableItemStack(
                 new ItemStack(BlockRegistration.RAINMAKER.get())
