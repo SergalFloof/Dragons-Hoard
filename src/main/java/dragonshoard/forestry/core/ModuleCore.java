@@ -363,7 +363,7 @@ public class ModuleCore extends BlankForestryModule {
                 "#X#",
                 " # ",
                 '#', OreDictUtil.INGOT_BRONZE,
-                'X', OreDictUtil.GEAR_STONE
+                'X', Items.IRON_NUGGET
         );
 
         RecipeUtil.addRecipe(
@@ -373,7 +373,7 @@ public class ModuleCore extends BlankForestryModule {
                 "#X#",
                 " # ",
                 '#', OreDictUtil.INGOT_COPPER,
-                'X', OreDictUtil.GEAR_STONE
+                'X', Items.IRON_NUGGET
         );
 
         RecipeUtil.addRecipe(
@@ -383,7 +383,7 @@ public class ModuleCore extends BlankForestryModule {
                 "#X#",
                 " # ",
                 '#', OreDictUtil.INGOT_TIN,
-                'X', OreDictUtil.GEAR_STONE
+                'X', Items.IRON_NUGGET
         );
 
         // Survivalist tools
