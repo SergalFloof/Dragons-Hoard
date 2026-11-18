@@ -18,6 +18,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -41,14 +42,13 @@ public class JEI implements IModPlugin {
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
         if (ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)) {
-            var beeSubtypeInterpreter = (net.minecraft.world.item.ItemStack stack,
-                                         mezz.jei.api.ingredients.subtypes.UidContext context) -> {
+            IIngredientSubtypeInterpreter<net.minecraft.world.item.ItemStack> beeSubtypeInterpreter = (stack, context) -> {
                 IAlleleSpecies species = Genome.getSpeciesDirectly(
                         BeeManager.beeRoot,
                         stack
                 );
                 return species == null
-                        ? mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter.NONE
+                        ? IIngredientSubtypeInterpreter.NONE
                         : species.getUID();
             };
 
