@@ -107,6 +107,7 @@ public enum EnumErrorCode implements IErrorState {
 		return "for.errors." + name + ".help";
 	}
 
+
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerSprite() {

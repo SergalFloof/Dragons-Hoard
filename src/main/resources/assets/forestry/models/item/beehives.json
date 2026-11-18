@@ -1,0 +1,12 @@
+{
+  "parent": "forestry:block/beehives/forest",
+  "overrides": [
+    { "predicate": { "forestry:hive": 0.5 }, "model": "forestry:item/beehives/meadows" },
+    { "predicate": { "forestry:hive": 1.5 }, "model": "forestry:item/beehives/desert" },
+    { "predicate": { "forestry:hive": 2.5 }, "model": "forestry:item/beehives/jungle" },
+    { "predicate": { "forestry:hive": 3.5 }, "model": "forestry:item/beehives/end" },
+    { "predicate": { "forestry:hive": 4.5 }, "model": "forestry:item/beehives/snow" },
+    { "predicate": { "forestry:hive": 5.5 }, "model": "forestry:item/beehives/swamp" },
+    { "predicate": { "forestry:hive": 6.5 }, "model": "forestry:item/beehives/swarm" }
+  ]
+}

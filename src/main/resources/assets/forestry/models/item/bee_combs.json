@@ -1,0 +1,141 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "forestry:item/bee_combs.0",
+    "layer1": "forestry:item/bee_combs.1"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        -35
+      ],
+      "translation": [
+        0,
+        1.25,
+        -3.5
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -135,
+        25
+      ],
+      "translation": [
+        0,
+        4,
+        2
+      ],
+      "scale": [
+        1.7,
+        1.7,
+        1.7
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:comb": 1
+      },
+      "model": "forestry:item/beecombs/cocoa"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 2
+      },
+      "model": "forestry:item/beecombs/simmering"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 3
+      },
+      "model": "forestry:item/beecombs/stringy"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 4
+      },
+      "model": "forestry:item/beecombs/frozen"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 5
+      },
+      "model": "forestry:item/beecombs/dripping"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 6
+      },
+      "model": "forestry:item/beecombs/silky"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 7
+      },
+      "model": "forestry:item/beecombs/parched"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 8
+      },
+      "model": "forestry:item/beecombs/mysterious"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 9
+      },
+      "model": "forestry:item/beecombs/irradiated"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 10
+      },
+      "model": "forestry:item/beecombs/powdery"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 11
+      },
+      "model": "forestry:item/beecombs/reddened"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 12
+      },
+      "model": "forestry:item/beecombs/darkened"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 13
+      },
+      "model": "forestry:item/beecombs/omega"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 14
+      },
+      "model": "forestry:item/beecombs/wheaten"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 15
+      },
+      "model": "forestry:item/beecombs/mossy"
+    },
+    {
+      "predicate": {
+        "forestry:comb": 16
+      },
+      "model": "forestry:item/beecombs/mellow"
+    }
+  ]
+}

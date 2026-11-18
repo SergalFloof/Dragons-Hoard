@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
 import dragonshoard.forestry.core.config.Constants;
 
 @Mod.EventBusSubscriber(
-        modid = Constants.MOD_ID,
+        modid = "dragons_hoard",
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )

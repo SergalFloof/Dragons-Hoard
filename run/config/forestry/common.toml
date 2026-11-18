@@ -1,0 +1,178 @@
+
+[difficulty]
+
+	[difficulty.game]
+		# [default: EASY] [valid: [EASY, NORMAL, HARD, OP]]
+		mode = "EASY"
+
+[world]
+
+	[world.generate]
+		# [default: true]
+		villagers = true
+
+		[world.generate.retrogen]
+			# [default: false]
+			normal = false
+			# [default: false]
+			forced = false
+
+		[world.generate.beehives]
+			# [default: 1.0]
+			#Range: 0.0 ~ 10.0
+			amount = 1.0
+			# [default: false]
+			debug = false
+
+		[world.generate.ore]
+			# [default: true]
+			apatite = true
+			# [default: true]
+			copper = true
+			# [default: true]
+			tin = true
+			dimBlacklist = []
+			dimWhitelist = []
+
+[crafting]
+	# [default: true]
+	bronze = true
+
+	[crafting.stamps]
+		# [default: true]
+		enabled = true
+		# [default: [20n, 50n, 100n]] [valid: [1n, 2n, 5n, 10n, 20n, 50n, 100n]]
+		disabled = ["20n", "50n", "100n"]
+
+[genetics]
+
+	[genetics.pollinate]
+
+		[genetics.pollinate.vanilla]
+			# [default: true]
+			trees = true
+
+	[genetics.analyzerblock]
+
+		[genetics.analyzerblock.energy]
+			# [default: 20320]
+			#Range: 0 ~ 100000
+			use = 20320
+
+	[genetics.research]
+
+		[genetics.research.boost]
+			# [default: 1.5]
+			#Range: 1.0 ~ 1000.0
+			multiplier = 1.5
+
+			[genetics.research.boost.max]
+				# [default: 5.0]
+				#Range: 0.0 ~ 100.0
+				percent = 5.0
+
+	[genetics.performance]
+
+		[genetics.performance.backpacks]
+			# [default: true]
+			resupply = true
+
+	[genetics.tweaks]
+
+		[genetics.tweaks.humus]
+			# [default: 3]
+			#Range: 1 ~ 10
+			degradeDelimiter = 3
+
+		[genetics.tweaks.farms]
+			# [default: 2]
+			#Range: 1 ~ 3
+			size = 2
+			# [default: 1.0]
+			#Range: 0.1 ~ 5.0
+			fertilizer = 1.0
+			# [default: false]
+			square = false
+			# [default: true]
+			enderlily = true
+			# [default: true]
+			redorchid = true
+			# [default: true]
+			magicalcrops = true
+
+		[genetics.tweaks.cultivation]
+			# [default: 4]
+			#Range: 1 ~ 15
+			extend = 4
+			# [default: true]
+			ring = true
+			# [default: 4]
+			#Range: 1 ~ 8
+			ring_size = 4
+
+		[genetics.tweaks.capsule]
+			# [default: false]
+			capsulePickup = false
+			# [default: false]
+			capsuleReuseable = false
+
+		[genetics.tweaks.habitatformer]
+			# [default: 10]
+			#Range: 1 ~ 100
+			range = 10
+
+			[genetics.tweaks.habitatformer.area]
+				# [default: 0.5]
+				#Range: 0.0 ~ 5.0
+				resources = 0.5
+				# [default: 0.5]
+				#Range: 0.0 ~ 5.0
+				speed = 0.5
+
+		[genetics.tweaks.charcoal]
+
+			[genetics.tweaks.charcoal.amount]
+				# [default: 8]
+				#Range: 0 ~ 63
+				base = 8
+
+			[genetics.tweaks.charcoal.check]
+				# [default: 16]
+				#Range: 1 ~ 32
+				range = 16
+
+		[genetics.tweaks.book]
+			# [default: true]
+			spawn = true
+
+	[genetics.structures]
+		# [default: []] [valid: [alveary3x3, farm3x3, farm3x4, farm3x5, farm4x4, farm5x5]]
+		disabled = []
+
+	[genetics.debug]
+		# [default: false]
+		enabled = false
+
+	[genetics.power]
+
+		[genetics.power.types]
+			# [default: true]
+			rf = true
+			# [default: true]
+			mj = true
+			# [default: true]
+			tesla = true
+
+		[genetics.power.display]
+			# [default: RF]
+			#Allowed Values: RF, FE, MJ, TESLA
+			mode = "RF"
+
+	[genetics.machines]
+		# [default: [still, fabricator, centrifuge, bottler, fermenter, rainmaker, carpenter, moistener, raintank, squeezer]]
+		enabled = ["still", "fabricator", "centrifuge", "bottler", "fermenter", "rainmaker", "carpenter", "moistener", "raintank", "squeezer"]
+
+	[genetics.hives]
+		# [default: []]
+		blacklist = []
+

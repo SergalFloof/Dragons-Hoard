@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "particle": "forestry:block/wood/planks.ebony",
+    "bottom": "forestry:block/wood/planks.ebony",
+    "top": "forestry:block/wood/planks.ebony",
+    "side": "forestry:block/wood/planks.ebony"
+  }
+}

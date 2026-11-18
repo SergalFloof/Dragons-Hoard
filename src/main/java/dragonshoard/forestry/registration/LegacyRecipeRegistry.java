@@ -37,7 +37,7 @@ import dragonshoard.forestry.core.recipes.ShapedRecipeCustom;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 @Mod.EventBusSubscriber(
-        modid = Constants.MOD_ID,
+        modid = dragonshoard.DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class LegacyRecipeRegistry {
 

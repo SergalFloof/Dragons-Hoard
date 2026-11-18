@@ -4,6 +4,11 @@
       "type": "minecraft:directory",
       "source": "gui",
       "prefix": "gui/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/farm",
+      "prefix": "block/farm/"
     }
   ]
 }

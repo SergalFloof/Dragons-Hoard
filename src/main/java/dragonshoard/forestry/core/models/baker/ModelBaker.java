@@ -31,7 +31,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
-import dragonshoard.forestry.core.models.ModelManager;
 
 /**
  * A model baker to make custom block models with more than one texture layer.

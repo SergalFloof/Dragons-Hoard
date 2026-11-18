@@ -260,7 +260,7 @@ public class AE2 {
 		modEventBus.addListener(AE2::commonSetup);
 		DistExecutor.safeRunWhenOn(
 				Dist.CLIENT,
-				() -> () -> AE2Client.register(modEventBus)
+				() -> AE2Client::register
 		);
 	}
 

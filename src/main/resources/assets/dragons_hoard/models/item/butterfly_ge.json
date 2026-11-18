@@ -388,7 +388,7 @@
       ]
     }
   },
-  "loader": "forestry:butterfly",
+  "loader": "dragons_hoard:butterfly",
   "textures": {
     "butterfly": "forestry:item/caterpillar.body"
   }

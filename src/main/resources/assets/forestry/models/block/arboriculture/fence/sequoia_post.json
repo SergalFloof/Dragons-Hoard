@@ -1,0 +1,7 @@
+{
+  "parent": "forestry:block/arboriculture/fence_post",
+  "textures": {
+    "particle": "forestry:block/wood/planks.sequoia",
+    "texture": "forestry:block/wood/planks.sequoia"
+  }
+}

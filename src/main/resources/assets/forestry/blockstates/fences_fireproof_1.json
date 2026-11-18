@@ -1,0 +1,667 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/mahoe_post"
+      },
+      "when": {
+        "variant": "mahoe"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "mahoe",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "mahoe",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "mahoe",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "mahoe",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/poplar_post"
+      },
+      "when": {
+        "variant": "poplar"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "poplar",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "poplar",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "poplar",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "poplar",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/palm_post"
+      },
+      "when": {
+        "variant": "palm"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/palm_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "palm",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/palm_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "palm",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/palm_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "palm",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/palm_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "palm",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/papaya_post"
+      },
+      "when": {
+        "variant": "papaya"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "papaya",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "papaya",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "papaya",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "papaya",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/pine_post"
+      },
+      "when": {
+        "variant": "pine"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/pine_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "pine",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/pine_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "pine",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/pine_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "pine",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/pine_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "pine",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/plum_post"
+      },
+      "when": {
+        "variant": "plum"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/plum_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "plum",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/plum_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "plum",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/plum_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "plum",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/plum_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "plum",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/maple_post"
+      },
+      "when": {
+        "variant": "maple"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/maple_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "maple",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/maple_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "maple",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/maple_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "maple",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/maple_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "maple",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/citrus_post"
+      },
+      "when": {
+        "variant": "citrus"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "citrus",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "citrus",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "citrus",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "citrus",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/giganteum_post"
+      },
+      "when": {
+        "variant": "giganteum"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "giganteum",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "giganteum",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "giganteum",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "giganteum",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/ipe_post"
+      },
+      "when": {
+        "variant": "ipe"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "ipe",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "ipe",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "ipe",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "ipe",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/padauk_post"
+      },
+      "when": {
+        "variant": "padauk"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "padauk",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "padauk",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "padauk",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "padauk",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/cocobolo_post"
+      },
+      "when": {
+        "variant": "cocobolo"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "cocobolo",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "cocobolo",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "cocobolo",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "cocobolo",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/zebrawood_post"
+      },
+      "when": {
+        "variant": "zebrawood"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "uvlock": true
+      },
+      "when": {
+        "variant": "zebrawood",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "zebrawood",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "y": 180,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "zebrawood",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "y": 270,
+        "uvlock": true
+      },
+      "when": {
+        "variant": "zebrawood",
+        "west": "true"
+      }
+    }
+  ]
+}
