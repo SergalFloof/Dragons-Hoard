@@ -4,6 +4,9 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.registration.ItemRegistration;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
@@ -51,18 +54,67 @@ public class JEI implements IModPlugin {
         addDescription(registration, blocks.analyzer);
         addDescription(registration, blocks.bogEarth);
         addDescription(registration, blocks.humus);
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)) {
+            addDescription(registration, ItemRegistration.FRAME_IMPREGNATED.get(), "frames");
+            addDescription(registration, ItemRegistration.FRAME_PROVEN.get(), "frames");
+            addDescription(registration, ItemRegistration.FRAME_UNTREATED.get(), "frames");
+
+            addDescription(registration, ItemRegistration.APIARIST_BOOTS.get(), "apiarist.suit");
+            addDescription(registration, ItemRegistration.APIARIST_CHEST.get(), "apiarist.suit");
+            addDescription(registration, ItemRegistration.APIARIST_HELMET.get(), "apiarist.suit");
+            addDescription(registration, ItemRegistration.APIARIST_LEGS.get(), "apiarist.suit");
+
+            addDescription(registration, ItemRegistration.HABITAT_LOCATOR.get());
+            addDescription(registration, ItemRegistration.SCOOP.get());
+            addDescription(registration, ItemRegistration.IMPRINTER.get());
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.ARBORICULTURE)) {
+            addDescription(registration, ItemRegistration.GRAFTER.get());
+            addDescription(registration, ItemRegistration.GRAFTER_PROVEN.get());
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.BACKPACKS)) {
+            addDescription(registration, ItemRegistration.MINER_BACKPACK.get(), "miner_bag");
+            addDescription(registration, ItemRegistration.MINER_BACKPACK_T2.get(), "miner_bag");
+            addDescription(registration, ItemRegistration.DIGGER_BACKPACK.get(), "digger_bag");
+            addDescription(registration, ItemRegistration.DIGGER_BACKPACK_T2.get(), "digger_bag");
+            addDescription(registration, ItemRegistration.FORESTER_BACKPACK.get(), "forester_bag");
+            addDescription(registration, ItemRegistration.FORESTER_BACKPACK_T2.get(), "forester_bag");
+            addDescription(registration, ItemRegistration.HUNTER_BACKPACK.get(), "hunter_bag");
+            addDescription(registration, ItemRegistration.HUNTER_BACKPACK_T2.get(), "hunter_bag");
+            addDescription(registration, ItemRegistration.ADVENTURER_BACKPACK.get(), "adventurer_bag");
+            addDescription(registration, ItemRegistration.ADVENTURER_BACKPACK_T2.get(), "adventurer_bag");
+            addDescription(registration, ItemRegistration.BUILDER_BACKPACK.get(), "builder_bag");
+            addDescription(registration, ItemRegistration.BUILDER_BACKPACK_T2.get(), "builder_bag");
+
+            if (ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)
+                    && ItemRegistration.APIARIST_BACKPACK != null) {
+                addDescription(registration, ItemRegistration.APIARIST_BACKPACK.get());
+            }
+            if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)
+                    && ItemRegistration.LEPIDOPTERIST_BACKPACK != null) {
+                addDescription(registration, ItemRegistration.LEPIDOPTERIST_BACKPACK.get());
+            }
+        }
     }
 
     private static void addDescription(
             IRecipeRegistration registration,
             ItemLike itemLike) {
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(itemLike.asItem());
+        if (itemId != null) {
+            addDescription(registration, itemLike, itemId.getPath());
+        }
+    }
+
+    private static void addDescription(
+            IRecipeRegistration registration,
+            ItemLike itemLike,
+            String descriptionKey) {
         Item item = itemLike.asItem();
         if (item == Items.AIR) {
-            return;
-        }
-
-        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
-        if (itemId == null) {
             return;
         }
 
@@ -70,7 +122,7 @@ public class JEI implements IModPlugin {
                 item.getDefaultInstance(),
                 VanillaTypes.ITEM_STACK,
                 Component.translatable(
-                        "for.jei.description." + itemId.getPath()
+                        "for.jei.description." + descriptionKey
                 )
         );
     }
