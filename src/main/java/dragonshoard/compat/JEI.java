@@ -457,7 +457,7 @@ public class JEI implements IModPlugin {
         if (ModuleHelper.isEnabled(ForestryModuleUids.CHARCOAL)) {
             registration.addRecipeCatalyst(
                     BlockRegistration.WOOD_PILE.get(),
-                    CharcoalJeiPlugin.RECIPE_TYPE
+                    CharcoalJeiRecipeType.RECIPE_TYPE
             );
         }
 
