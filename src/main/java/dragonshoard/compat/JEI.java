@@ -4,6 +4,10 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
+import dragonshoard.forestry.core.genetics.Genome;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.ItemRegistration;
@@ -13,6 +17,7 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -31,6 +36,46 @@ public class JEI implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return ID;
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)) {
+            var beeSubtypeInterpreter = (net.minecraft.world.item.ItemStack stack,
+                                         mezz.jei.api.ingredients.subtypes.UidContext context) -> {
+                IAlleleSpecies species = Genome.getSpeciesDirectly(
+                        BeeManager.beeRoot,
+                        stack
+                );
+                return species == null
+                        ? mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter.NONE
+                        : species.getUID();
+            };
+
+            registration.registerSubtypeInterpreter(
+                    ItemRegistration.BEE_DRONE_GE.get(),
+                    beeSubtypeInterpreter
+            );
+            registration.registerSubtypeInterpreter(
+                    ItemRegistration.BEE_PRINCESS_GE.get(),
+                    beeSubtypeInterpreter
+            );
+            registration.registerSubtypeInterpreter(
+                    ItemRegistration.BEE_QUEEN_GE.get(),
+                    beeSubtypeInterpreter
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FARMING)) {
+            registration.registerSubtypeInterpreter(
+                    dragonshoard.forestry.registration.BlockRegistration.FARM.get().asItem(),
+                    (stack, context) -> {
+                        EnumFarmBlockTexture texture =
+                                EnumFarmBlockTexture.getFromCompound(stack.getTag());
+                        return stack.getDamageValue() + "." + texture.getUid();
+                    }
+            );
+        }
     }
 
     @Override
