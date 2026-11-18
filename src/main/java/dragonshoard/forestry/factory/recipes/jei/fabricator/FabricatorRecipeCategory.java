@@ -49,6 +49,7 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
             builder.addInputSlot(118, 0).addItemStack(recipe.getPlan());
         }
 
+        FluidStack liquid = recipe.getLiquid();
         List<ItemStack> smeltingInputs = new ArrayList<>();
         if (liquid != null && !liquid.isEmpty()) {
             for (var smelting : FabricatorSmeltingRecipeManager.recipes) {
@@ -77,7 +78,6 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
             }
         }
 
-        FluidStack liquid = recipe.getLiquid();
         if (liquid != null && !liquid.isEmpty()) {
             builder.addInputSlot(6, 32)
                     .setFluidRenderer(2000, false, 16, 16)
