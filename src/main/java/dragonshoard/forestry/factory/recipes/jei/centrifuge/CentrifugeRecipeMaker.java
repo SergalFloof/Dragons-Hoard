@@ -14,6 +14,10 @@ public final class CentrifugeRecipeMaker {
     public static List<CentrifugeRecipeWrapper> getCentrifugeRecipes() {
         List<CentrifugeRecipeWrapper> recipes = new ArrayList<>();
 
+        if (RecipeManagers.centrifugeManager == null) {
+            return recipes;
+        }
+
         for (ICentrifugeRecipe recipe : RecipeManagers.centrifugeManager.recipes()) {
             recipes.add(new CentrifugeRecipeWrapper(recipe));
         }
