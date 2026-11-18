@@ -7,6 +7,11 @@ import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.arboriculture.ModuleCharcoal;
 import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalJeiPlugin;
 import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalPileWallCategory;
+import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.factory.MachineUIDs;
+import dragonshoard.forestry.factory.gui.GuiStill;
+import dragonshoard.forestry.factory.recipes.jei.still.StillRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.still.StillRecipeMaker;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.genetics.Genome;
@@ -26,6 +31,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -106,6 +112,15 @@ public class JEI implements IModPlugin {
                     )
             );
         }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
+            registration.addRecipeCategories(
+                    new StillRecipeCategory(
+                            registration.getJeiHelpers().getGuiHelper()
+                    )
+            );
+        }
     }
 
     @Override
@@ -126,6 +141,26 @@ public class JEI implements IModPlugin {
             registration.addRecipes(
                     FarmingInfoRecipeCategory.RECIPE_TYPE,
                     FarmingInfoRecipeMaker.getRecipes()
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
+            registration.addRecipes(
+                    StillRecipeCategory.RECIPE_TYPE,
+                    StillRecipeMaker.getStillRecipes()
+            );
+        }
+    }
+
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
+            registration.addRecipeClickArea(
+                    GuiStill.class,
+                    73, 17, 33, 57,
+                    StillRecipeCategory.RECIPE_TYPE
             );
         }
     }
@@ -236,6 +271,14 @@ public class JEI implements IModPlugin {
                             EnumCircuitBoardType.INTRICATE
                     ),
                     FarmingInfoRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
+            registration.addRecipeCatalyst(
+                    ModuleFactory.getBlocks().still,
+                    StillRecipeCategory.RECIPE_TYPE
             );
         }
 
