@@ -68,7 +68,7 @@ public class CharcoalPileWallCategory
 
     @Override
     public mezz.jei.api.recipe.RecipeType<ICharcoalPileWall> getRecipeType() {
-        return CharcoalJeiPlugin.RECIPE_TYPE;
+        return CharcoalJeiRecipeType.RECIPE_TYPE;
     }
 
     @Override
