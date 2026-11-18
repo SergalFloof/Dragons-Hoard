@@ -4,7 +4,7 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.api.arboriculture.ICharcoalManager;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalJeiPlugin;
+import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalJeiRecipeType;
 import dragonshoard.forestry.arboriculture.charcoal.jei.CharcoalPileWallCategory;
 import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.factory.MachineUIDs;
@@ -237,7 +237,7 @@ public class JEI implements IModPlugin {
             ICharcoalManager charcoalManager = TreeManager.charcoalManager;
             if (charcoalManager != null) {
                 registration.addRecipes(
-                        CharcoalJeiPlugin.RECIPE_TYPE,
+                        CharcoalJeiRecipeType.RECIPE_TYPE,
                         new ArrayList<>(charcoalManager.getWalls())
                 );
             }
