@@ -499,31 +499,35 @@ public class ModuleFarming extends BlankForestryModule {
     public void registerRecipes() {
         ItemRegistryCore coreItems = ModuleCore.getItems();
 
-        ItemStack basic = createFarmStack(EnumFarmBlockType.PLAIN);
-        ItemStack gearbox = createFarmStack(EnumFarmBlockType.GEARBOX);
-        ItemStack hatch = createFarmStack(EnumFarmBlockType.HATCH);
-        ItemStack valve = createFarmStack(EnumFarmBlockType.VALVE);
-        ItemStack control = createFarmStack(EnumFarmBlockType.CONTROL);
-
         for (EnumFarmBlockTexture block : EnumFarmBlockTexture.values()) {
             CompoundTag compound = new CompoundTag();
             block.saveToCompound(compound);
 
+            ItemStack basic = createFarmStack(EnumFarmBlockType.PLAIN);
             basic.setTag(compound.copy());
+
+            ItemStack gearbox = createFarmStack(EnumFarmBlockType.GEARBOX);
             gearbox.setTag(compound.copy());
+
+            ItemStack hatch = createFarmStack(EnumFarmBlockType.HATCH);
             hatch.setTag(compound.copy());
+
+            ItemStack valve = createFarmStack(EnumFarmBlockType.VALVE);
             valve.setTag(compound.copy());
+
+            ItemStack control = createFarmStack(EnumFarmBlockType.CONTROL);
             control.setTag(compound.copy());
 
             RecipeUtil.addRecipe(
                     "farm_basic_" + block.getUid(),
                     basic,
-                    "I#I",
-                    "WCW",
+                    "   ",
+                    "C#C",
+                    "STS",
                     '#', block.getBase(),
-                    'W', "slabWood",
-                    'C', coreItems.tubes.get(EnumElectronTube.TIN, 1),
-                    'I', "ingotCopper"
+                    'S', "slabWood",
+                    'T', coreItems.tubes.get(EnumElectronTube.TIN, 1),
+                    'C', "ingotCopper"
             );
 
             RecipeUtil.addRecipe(
