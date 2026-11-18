@@ -31,7 +31,7 @@ import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 
 @Mod.EventBusSubscriber(
-        modid = Constants.MOD_ID,
+        modid = dragonshoard.DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD
 )
 public class Config {
