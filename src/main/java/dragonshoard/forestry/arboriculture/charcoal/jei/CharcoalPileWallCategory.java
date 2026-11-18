@@ -8,6 +8,8 @@ import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import net.minecraft.ChatFormatting;
@@ -21,6 +23,8 @@ public class CharcoalPileWallCategory
 
     private final IDrawable flame;
     private final IDrawable arrow;
+    private final IDrawableAnimated arrowAnimated;
+    private final IDrawable flameAnimated;
     private final IDrawable slot;
     private final IDrawable icon;
 
@@ -36,7 +40,25 @@ public class CharcoalPileWallCategory
         );
 
         flame = helper.createDrawable(texture, 0, 0, 14, 14);
+        IDrawableStatic flameFrame =
+                helper.createDrawable(texture, 14, 0, 14, 14);
+        flameAnimated = helper.createAnimatedDrawable(
+                flameFrame,
+                260,
+                IDrawableAnimated.StartDirection.TOP,
+                true
+        );
+
         arrow = helper.createDrawable(texture, 0, 14, 22, 16);
+        IDrawableStatic arrowFrame =
+                helper.createDrawable(texture, 22, 14, 22, 16);
+        arrowAnimated = helper.createAnimatedDrawable(
+                arrowFrame,
+                160,
+                IDrawableAnimated.StartDirection.LEFT,
+                false
+        );
+
         slot = helper.getSlotDrawable();
         icon = helper.createDrawableIngredient(
                 VanillaTypes.ITEM_STACK,
@@ -95,7 +117,9 @@ public class CharcoalPileWallCategory
             double mouseX,
             double mouseY) {
         flame.draw(guiGraphics, 52, 0);
+        flameAnimated.draw(guiGraphics, 52, 0);
         arrow.draw(guiGraphics, 50, 16);
+        arrowAnimated.draw(guiGraphics, 50, 16);
         slot.draw(guiGraphics, 0, 16);
         slot.draw(guiGraphics, 20, 16);
         slot.draw(guiGraphics, 84, 16);
