@@ -31,6 +31,7 @@ import dragonshoard.forestry.farming.compat.FarmingInfoRecipeMaker;
 import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -342,7 +343,7 @@ public class JEI implements IModPlugin {
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.CHARCOAL)) {
             registration.addRecipeCatalyst(
-                    ModuleCharcoal.getBlocks().woodPile,
+                    BlockRegistration.WOOD_PILE.get(),
                     CharcoalJeiPlugin.RECIPE_TYPE
             );
         }
@@ -359,7 +360,7 @@ public class JEI implements IModPlugin {
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.STILL)) {
             registration.addRecipeCatalyst(
-                    ModuleFactory.getBlocks().still,
+                    BlockRegistration.STILL.get(),
                     StillRecipeCategory.RECIPE_TYPE
             );
         }
@@ -367,7 +368,7 @@ public class JEI implements IModPlugin {
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.RAINMAKER)) {
             registration.addRecipeCatalyst(
-                    ModuleFactory.getBlocks().rainmaker,
+                    BlockRegistration.RAINMAKER.get(),
                     RainmakerRecipeCategory.RECIPE_TYPE
             );
         }
@@ -375,7 +376,7 @@ public class JEI implements IModPlugin {
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.CENTRIFUGE)) {
             registration.addRecipeCatalyst(
-                    ModuleFactory.getBlocks().centrifuge,
+                    BlockRegistration.CENTRIFUGE.get(),
                     CentrifugeRecipeCategory.RECIPE_TYPE
             );
         }
@@ -383,7 +384,7 @@ public class JEI implements IModPlugin {
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
                 && ModuleFactory.machineEnabled(MachineUIDs.MOISTENER)) {
             registration.addRecipeCatalyst(
-                    ModuleFactory.getBlocks().moistener,
+                    BlockRegistration.MOISTENER.get(),
                     MoistenerRecipeCategory.RECIPE_TYPE
             );
         }
