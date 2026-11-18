@@ -28,7 +28,7 @@ public class SqueezerRecipeCategory extends ForestryRecipeCategory<SqueezerRecip
     public SqueezerRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(
                 new ResourceLocation(Constants.MOD_ID, "textures/gui/squeezersocket.png"),
-                9, 16, 158, 62), "tile.for.squeezer.name");
+                9, 16, 158, 62), "block.forestry.squeezer");
         ResourceLocation texture = new ResourceLocation(
                 Constants.MOD_ID, "textures/gui/squeezersocket.png");
         IDrawableStatic arrowFrame = guiHelper.createDrawable(texture, 176, 60, 43, 18);
