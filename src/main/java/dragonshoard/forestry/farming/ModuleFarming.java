@@ -513,7 +513,19 @@ public class ModuleFarming extends BlankForestryModule {
                     "C#C",
                     "STS",
                     '#', block.getBase(),
-                    'S', "forestry:wooden_slabs",
+                    'S', new ItemStack[] {
+                            new ItemStack(Items.OAK_SLAB),
+                            new ItemStack(Items.SPRUCE_SLAB),
+                            new ItemStack(Items.BIRCH_SLAB),
+                            new ItemStack(Items.JUNGLE_SLAB),
+                            new ItemStack(Items.ACACIA_SLAB),
+                            new ItemStack(Items.DARK_OAK_SLAB),
+                            new ItemStack(Items.MANGROVE_SLAB),
+                            new ItemStack(Items.CHERRY_SLAB),
+                            new ItemStack(Items.BAMBOO_SLAB),
+                            new ItemStack(Items.CRIMSON_SLAB),
+                            new ItemStack(Items.WARPED_SLAB)
+                    },
                     'T', coreItems.tubes.get(EnumElectronTube.TIN, 1),
                     'C', "ingotCopper"
             );
