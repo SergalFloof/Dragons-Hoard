@@ -1,7 +1,12 @@
 package dragonshoard.forestry.factory.recipes.jei.carpenter;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -12,8 +17,12 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.Item;
 
 public class CarpenterRecipeCategory extends ForestryRecipeCategory<CarpenterRecipeWrapper> {
     public static final RecipeType<CarpenterRecipeWrapper> RECIPE_TYPE =
@@ -59,14 +68,41 @@ public class CarpenterRecipeCategory extends ForestryRecipeCategory<CarpenterRec
         builder.addOutputSlot(70, 34).addItemStack(grid.getOutput());
 
         var ingredients = grid.getRawIngredients();
+        var oreDicts = grid.getOreDicts();
         int width = grid.getWidth();
         int height = grid.getHeight();
+
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int index = x + y * width;
-                if (index < ingredients.size() && !ingredients.get(index).isEmpty()) {
+                if (index >= ingredients.size()) {
+                    continue;
+                }
+
+                List<ItemStack> acceptedStacks = new ArrayList<>(
+                        ingredients.get(index));
+
+                // Legacy Forestry recipes may specify an OreDictionary name
+                // instead of concrete stacks. Resolve its modern item tag so
+                // JEI can display every item accepted by that ingredient.
+                if (index < oreDicts.size()) {
+                    String oreName = oreDicts.get(index);
+                    if (oreName != null && !oreName.isEmpty()) {
+                        ResourceLocation tagId =
+                                ItemStackUtil.getLegacyOreTag(oreName);
+                        if (tagId != null) {
+                            TagKey<Item> tag =
+                                    TagKey.create(Registries.ITEM, tagId);
+                            Collections.addAll(
+                                    acceptedStacks,
+                                    Ingredient.of(tag).getItems());
+                        }
+                    }
+                }
+
+                if (!acceptedStacks.isEmpty()) {
                     builder.addInputSlot(x * 18, 3 + y * 18)
-                            .addItemStacks(ingredients.get(index));
+                            .addItemStacks(acceptedStacks);
                 }
             }
         }
