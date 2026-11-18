@@ -35,7 +35,7 @@ public class CarpenterRecipeCategory extends ForestryRecipeCategory<CarpenterRec
     public CarpenterRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(
                 new ResourceLocation(Constants.MOD_ID, "textures/gui/carpenter.png"),
-                9, 16, 158, 61), "tile.for.carpenter.name");
+                9, 16, 158, 61), "block.forestry.carpenter");
 
         ResourceLocation texture = new ResourceLocation(
                 Constants.MOD_ID, "textures/gui/carpenter.png");
