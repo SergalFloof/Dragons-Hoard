@@ -12,6 +12,8 @@ import dragonshoard.forestry.factory.MachineUIDs;
 import dragonshoard.forestry.factory.gui.GuiStill;
 import dragonshoard.forestry.factory.recipes.jei.still.StillRecipeCategory;
 import dragonshoard.forestry.factory.recipes.jei.still.StillRecipeMaker;
+import dragonshoard.forestry.factory.recipes.jei.rainmaker.RainmakerRecipeCategory;
+import dragonshoard.forestry.factory.recipes.jei.rainmaker.RainmakerRecipeMaker;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.genetics.Genome;
@@ -121,6 +123,15 @@ public class JEI implements IModPlugin {
                     )
             );
         }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.RAINMAKER)) {
+            registration.addRecipeCategories(
+                    new RainmakerRecipeCategory(
+                            registration.getJeiHelpers().getGuiHelper()
+                    )
+            );
+        }
     }
 
     @Override
@@ -149,6 +160,14 @@ public class JEI implements IModPlugin {
             registration.addRecipes(
                     StillRecipeCategory.RECIPE_TYPE,
                     StillRecipeMaker.getStillRecipes()
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.RAINMAKER)) {
+            registration.addRecipes(
+                    RainmakerRecipeCategory.RECIPE_TYPE,
+                    RainmakerRecipeMaker.getRecipes()
             );
         }
     }
@@ -279,6 +298,14 @@ public class JEI implements IModPlugin {
             registration.addRecipeCatalyst(
                     ModuleFactory.getBlocks().still,
                     StillRecipeCategory.RECIPE_TYPE
+            );
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)
+                && ModuleFactory.machineEnabled(MachineUIDs.RAINMAKER)) {
+            registration.addRecipeCatalyst(
+                    ModuleFactory.getBlocks().rainmaker,
+                    RainmakerRecipeCategory.RECIPE_TYPE
             );
         }
 
