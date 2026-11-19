@@ -52,17 +52,20 @@ import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.FluidRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -74,6 +77,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fluids.FluidStack;
 
 @JeiPlugin
 public class JEI implements IModPlugin {
@@ -84,6 +88,22 @@ public class JEI implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return ID;
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        List<FluidStack> forestryFluids = new ArrayList<>();
+        for (var entry : FluidRegistration.getEntries().values()) {
+            forestryFluids.add(new FluidStack(
+                    entry.source.get(),
+                    1000
+            ));
+        }
+
+        jeiRuntime.getIngredientManager().addIngredientsAtRuntime(
+                ForgeTypes.FLUID_STACK,
+                forestryFluids
+        );
     }
 
     @Override
