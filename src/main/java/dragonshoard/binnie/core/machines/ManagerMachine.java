@@ -1,12 +1,12 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.BinnieCore;
-import binnie.core.ManagerBase;
-import binnie.core.machines.inventory.ValidatorSprite;
-import binnie.core.machines.render.RenderTESRMachine;
-import binnie.core.proxy.IBinnieProxy;
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.ManagerBase;
+import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
+import dragonshoard.binnie.core.machines.render.RenderTESRMachine;
+import dragonshoard.binnie.core.proxy.IBinnieProxy;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
@@ -88,7 +88,7 @@ public class ManagerMachine extends ManagerBase {
 	@Override
 	public void postInit() {
 		// TODO fix rendering
-		Object rendererMachine = null; // BinnieCore.proxy.createObject("binnie.core.machines.RendererMachine");
+		Object rendererMachine = null; // BinnieCore.proxy.createObject("dragonshoard.binnie.core.machines.RendererMachine");
 		BinnieCore.getBinnieProxy().registerTileEntity(TileEntityMachine.class, new ResourceLocation("binniecore:tile.machine"));
 		BinnieCore.getBinnieProxy().registerTileEntity(TileEntityTESRMachine.class, new ResourceLocation("binniecore:tile.machine.tesr"), new IBinnieProxy.ClientSupplier<TileEntitySpecialRenderer<TileEntityTESRMachine>>() {
 			@SideOnly(Side.CLIENT)

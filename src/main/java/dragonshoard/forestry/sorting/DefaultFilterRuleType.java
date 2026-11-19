@@ -56,7 +56,7 @@ public enum DefaultFilterRuleType implements IFilterRuleType {
     }
 
     DefaultFilterRuleType(boolean isContainer) {
-        this.uid = "forestry.default." + name().toLowerCase(Locale.ENGLISH);
+        this.uid = "dragonshoard.forestry.default." + name().toLowerCase(Locale.ENGLISH);
         this.logic = new HashSet<>();
         this.isContainer = isContainer;
     }

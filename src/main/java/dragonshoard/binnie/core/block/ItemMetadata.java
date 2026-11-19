@@ -1,4 +1,4 @@
-package binnie.core.block;
+package dragonshoard.binnie.core.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;

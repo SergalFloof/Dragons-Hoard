@@ -1,4 +1,4 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
 public final class EmptyHelper {
 	private EmptyHelper() {

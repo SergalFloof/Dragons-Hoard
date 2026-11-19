@@ -1,6 +1,6 @@
-package binnie.genetics.machine.acclimatiser;
+package dragonshoard.binnie.genetics.machine.acclimatiser;
 
-import binnie.genetics.api.acclimatiser.IToleranceType;
+import dragonshoard.binnie.genetics.api.acclimatiser.IToleranceType;
 import net.minecraft.item.ItemStack;
 
 public enum ToleranceType implements IToleranceType {

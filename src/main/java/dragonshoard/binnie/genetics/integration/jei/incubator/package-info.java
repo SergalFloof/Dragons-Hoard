@@ -1,9 +1,9 @@
 @ParametersAreNonnullByDefault
 @FieldsAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-package binnie.genetics.integration.jei.incubator;
+package dragonshoard.binnie.genetics.integration.jei.incubator;
 
-import binnie.core.util.FieldsAreNonnullByDefault;
+import dragonshoard.binnie.core.util.FieldsAreNonnullByDefault;
 import mcp.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

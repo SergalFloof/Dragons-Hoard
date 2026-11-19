@@ -1,4 +1,4 @@
-package binnie.core.network;
+package dragonshoard.binnie.core.network;
 
 public interface IOrdinaled {
 	int ordinal();

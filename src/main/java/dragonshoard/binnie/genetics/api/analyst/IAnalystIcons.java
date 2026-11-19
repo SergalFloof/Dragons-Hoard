@@ -1,6 +1,6 @@
-package binnie.genetics.api.analyst;
+package dragonshoard.binnie.genetics.api.analyst;
 
-import binnie.core.api.gui.IBinnieSprite;
+import dragonshoard.binnie.core.api.gui.IBinnieSprite;
 
 public interface IAnalystIcons {
 	IBinnieSprite getIconNight();

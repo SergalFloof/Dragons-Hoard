@@ -70,7 +70,7 @@ public class ItemHiveFrame extends ItemForestry implements IHiveFrame {
 
         if (!stack.isDamaged()) {
             tooltip.add(Component.translatable(
-                    "item.forestry.durability",
+                    "item.dragonshoard.forestry.durability",
                     stack.getMaxDamage()
             ));
         }
@@ -104,12 +104,12 @@ public class ItemHiveFrame extends ItemForestry implements IHiveFrame {
 
         public void addInformation(List<Component> tooltip) {
             tooltip.add(Component.translatable(
-                    "item.forestry.bee.modifier.production",
+                    "item.dragonshoard.forestry.bee.modifier.production",
                     PRODUCTION
             ));
 
             tooltip.add(Component.translatable(
-                    "item.forestry.bee.modifier.genetic.decay",
+                    "item.dragonshoard.forestry.bee.modifier.genetic.decay",
                     geneticDecay
             ));
         }

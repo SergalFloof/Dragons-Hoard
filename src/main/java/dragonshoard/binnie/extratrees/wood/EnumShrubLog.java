@@ -1,6 +1,6 @@
-package binnie.extratrees.wood;
+package dragonshoard.binnie.extratrees.wood;
 
-import forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
 
 public enum EnumShrubLog implements IWoodType {
 	INSTANCE;

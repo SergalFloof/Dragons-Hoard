@@ -1,6 +1,6 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.util.IValidator;
+import dragonshoard.binnie.core.util.IValidator;
 
 public abstract class Validator<T> implements IValidator<T> {
 	public abstract String getTooltip();

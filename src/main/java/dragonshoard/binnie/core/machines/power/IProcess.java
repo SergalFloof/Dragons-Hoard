@@ -1,6 +1,6 @@
-package binnie.core.machines.power;
+package dragonshoard.binnie.core.machines.power;
 
-import binnie.core.machines.errors.IErrorStateSource;
+import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
 
 public interface IProcess extends IErrorStateSource {
 	float getEnergyPerTick();

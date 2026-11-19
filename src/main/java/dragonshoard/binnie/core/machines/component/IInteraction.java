@@ -1,4 +1,4 @@
-package binnie.core.machines.component;
+package dragonshoard.binnie.core.machines.component;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;

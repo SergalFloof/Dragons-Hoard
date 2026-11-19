@@ -1,11 +1,11 @@
-package binnie.botany.blocks.properties;
+package dragonshoard.binnie.botany.blocks.properties;
 
-import binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import binnie.botany.api.genetics.IFlowerType;
-import binnie.core.Constants;
+import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
+import dragonshoard.binnie.botany.api.genetics.IFlowerType;
+import dragonshoard.binnie.core.Constants;
 import com.google.common.base.Optional;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
 import net.minecraft.block.properties.PropertyHelper;
 import org.apache.commons.lang3.StringUtils;
 

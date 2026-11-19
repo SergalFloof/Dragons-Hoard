@@ -1,26 +1,26 @@
-package binnie.genetics.gui;
+package dragonshoard.binnie.genetics.gui;
 
-import binnie.core.Binnie;
-import binnie.core.BinnieCore;
-import binnie.core.resource.BinnieSprite;
-import binnie.genetics.api.analyst.IAnalystIcons;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.binnie.genetics.api.analyst.IAnalystIcons;
 
 public final class Icons implements IAnalystIcons {
-	private final BinnieSprite iconNight = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.night");
-	private final BinnieSprite iconDaytime = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.day");
-	private final BinnieSprite iconAllDay = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.allday");
-	private final BinnieSprite iconRain = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.rain");
-	private final BinnieSprite iconNoRain = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.norain");
-	private final BinnieSprite iconSky = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.sky");
-	private final BinnieSprite iconNoSky = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.nosky");
-	private final BinnieSprite iconFire = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.fire");
-	private final BinnieSprite iconNoFire = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.nofire");
-	private final BinnieSprite iconAdd = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.add");
-	private final BinnieSprite iconArrow = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow");
-	private final BinnieSprite iconAdd0 = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.0");
-	private final BinnieSprite iconArrow0 = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.0");
-	private final BinnieSprite iconAdd1 = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.1");
-	private final BinnieSprite iconArrow1 = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.1");
+	private final BinnieSprite iconNight = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.night");
+	private final BinnieSprite iconDaytime = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.day");
+	private final BinnieSprite iconAllDay = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.allday");
+	private final BinnieSprite iconRain = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.rain");
+	private final BinnieSprite iconNoRain = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.norain");
+	private final BinnieSprite iconSky = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.sky");
+	private final BinnieSprite iconNoSky = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.nosky");
+	private final BinnieSprite iconFire = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.fire");
+	private final BinnieSprite iconNoFire = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.nofire");
+	private final BinnieSprite iconAdd = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.add");
+	private final BinnieSprite iconArrow = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow");
+	private final BinnieSprite iconAdd0 = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.0");
+	private final BinnieSprite iconArrow0 = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.0");
+	private final BinnieSprite iconAdd1 = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.1");
+	private final BinnieSprite iconArrow1 = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.1");
 
 	@Override
 	public BinnieSprite getIconNight() {

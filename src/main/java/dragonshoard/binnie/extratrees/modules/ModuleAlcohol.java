@@ -1,36 +1,36 @@
-package binnie.extratrees.modules;
+package dragonshoard.binnie.extratrees.modules;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.liquid.DrinkManager;
-import binnie.core.liquid.FluidType;
-import binnie.core.liquid.IFluidDefinition;
-import binnie.core.modules.BlankModule;
-import binnie.core.modules.ExtraTreesModuleUIDs;
-import binnie.core.util.OreDictionaryUtil;
-import binnie.extratrees.ExtraTrees;
-import binnie.extratrees.alcohol.GlasswareType;
-import binnie.extratrees.alcohol.ICocktailIngredientProvider;
-import binnie.extratrees.alcohol.drink.DrinkLiquid;
-import binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
-import binnie.extratrees.api.recipes.IBreweryManager;
-import binnie.extratrees.api.recipes.IDistilleryManager;
-import binnie.extratrees.api.recipes.IFruitPressManager;
-import binnie.extratrees.items.ExtraTreeItems;
-import binnie.extratrees.items.Food;
-import binnie.extratrees.items.ItemDrink;
-import binnie.extratrees.liquid.Alcohol;
-import binnie.extratrees.liquid.Cocktail;
-import binnie.extratrees.liquid.Juice;
-import binnie.extratrees.liquid.Liqueur;
-import binnie.extratrees.liquid.Spirit;
-import binnie.extratrees.machines.distillery.DistilleryLogic;
-import forestry.api.core.ForestryAPI;
-import forestry.api.modules.ForestryModule;
-import forestry.api.recipes.ISqueezerRecipe;
-import forestry.api.recipes.RecipeManagers;
-import forestry.core.fluids.Fluids;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.liquid.DrinkManager;
+import dragonshoard.binnie.core.liquid.FluidType;
+import dragonshoard.binnie.core.liquid.IFluidDefinition;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.binnie.core.util.OreDictionaryUtil;
+import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
+import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredientProvider;
+import dragonshoard.binnie.extratrees.alcohol.drink.DrinkLiquid;
+import dragonshoard.binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
+import dragonshoard.binnie.extratrees.api.recipes.IBreweryManager;
+import dragonshoard.binnie.extratrees.api.recipes.IDistilleryManager;
+import dragonshoard.binnie.extratrees.api.recipes.IFruitPressManager;
+import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.binnie.extratrees.items.Food;
+import dragonshoard.binnie.extratrees.items.ItemDrink;
+import dragonshoard.binnie.extratrees.liquid.Alcohol;
+import dragonshoard.binnie.extratrees.liquid.Cocktail;
+import dragonshoard.binnie.extratrees.liquid.Juice;
+import dragonshoard.binnie.extratrees.liquid.Liqueur;
+import dragonshoard.binnie.extratrees.liquid.Spirit;
+import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.core.fluids.Fluids;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -75,8 +75,8 @@ public class ModuleAlcohol extends BlankModule {
 		IFruitPressManager fruitPressManager = ExtraTreesRecipeManager.fruitPressManager;
 
 		if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "apiculture")) {
-			ItemStack wax = Mods.Forestry.stack("beeswax");
-			ItemStack waxCast = Mods.Forestry.stackWildcard("wax_cast");
+			ItemStack wax = Mods.dragonshoard.forestry.stack("beeswax");
+			ItemStack waxCast = Mods.dragonshoard.forestry.stackWildcard("wax_cast");
 			for (GlasswareType glasswareType : GlasswareType.values()) {
 				ItemStack result = drink.getStack(glasswareType, null, 8);
 				Object[] recipe = glasswareType.getRecipePattern(wax.getItem());
@@ -113,7 +113,7 @@ public class ModuleAlcohol extends BlankModule {
 			for (Alcohol alcohol : Alcohol.values()) {
 				FluidType type = alcohol.getType();
 				for (String fermentLiquid : alcohol.getFermentationLiquid()) {
-					FluidStack fluid = Binnie.LIQUID.getFluidStack(fermentLiquid);
+					FluidStack fluid = dragonshoard.binnie.LIQUID.getFluidStack(fermentLiquid);
 					if (fluid != null) {
 						breweryManager.addRecipe(fluid, type.get());
 					}
@@ -178,7 +178,7 @@ public class ModuleAlcohol extends BlankModule {
 
 
 	private <L extends IFluidDefinition & ICocktailIngredientProvider> void registerLiquids(L[] liquids) {
-		Binnie.LIQUID.createLiquids(liquids);
+		dragonshoard.binnie.LIQUID.createLiquids(liquids);
 		Cocktail.registerIngredients(liquids);
 	}
 }

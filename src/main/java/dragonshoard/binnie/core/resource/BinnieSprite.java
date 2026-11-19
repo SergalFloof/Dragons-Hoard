@@ -1,8 +1,8 @@
-package binnie.core.resource;
+package dragonshoard.binnie.core.resource;
 
-import binnie.core.AbstractMod;
-import binnie.core.Binnie;
-import binnie.core.api.gui.IBinnieSprite;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.api.gui.IBinnieSprite;
 import com.google.common.base.Preconditions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -24,7 +24,7 @@ public class BinnieSprite extends BinnieResource implements IBinnieSprite {
 	public BinnieSprite(final String modid, final ResourceType type, final String path) {
 		super(modid, type, path);
 		this.sprite = null;
-		Binnie.RESOURCE.registerSprite(this);
+		dragonshoard.binnie.RESOURCE.registerSprite(this);
 	}
 
 	@SideOnly(Side.CLIENT)

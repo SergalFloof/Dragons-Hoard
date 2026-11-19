@@ -1,4 +1,4 @@
-package binnie.genetics.machine.craftgui;
+package dragonshoard.binnie.genetics.machine.craftgui;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

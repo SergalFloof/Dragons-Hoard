@@ -1,9 +1,9 @@
-package binnie.core.circuits;
+package dragonshoard.binnie.core.circuits;
 
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,7 @@ public class BinnieCircuit implements ICircuit {
 
 	public BinnieCircuit(final String uid, final int limit, final ICircuitLayout layout, final ItemStack itemStack) {
 		this.tooltips = new ArrayList<>();
-		this.uid = "for.binnie.circuit." + uid;
+		this.uid = "for.dragonshoard.binnie.circuit." + uid;
 		this.limit = limit;
 		ChipsetManager.circuitRegistry.registerCircuit(this);
 		if (!itemStack.isEmpty()) {

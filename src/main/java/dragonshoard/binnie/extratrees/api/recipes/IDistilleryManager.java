@@ -1,6 +1,6 @@
-package binnie.extratrees.api.recipes;
+package dragonshoard.binnie.extratrees.api.recipes;
 
-import binnie.core.api.ICraftingManager;
+import dragonshoard.binnie.core.api.ICraftingManager;
 import net.minecraftforge.fluids.FluidStack;
 
 import java.util.Collection;

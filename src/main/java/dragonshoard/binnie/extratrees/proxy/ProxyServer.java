@@ -1,4 +1,4 @@
-package binnie.extratrees.proxy;
+package dragonshoard.binnie.extratrees.proxy;
 
 import net.minecraft.block.Block;
 

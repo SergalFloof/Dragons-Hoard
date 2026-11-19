@@ -1,8 +1,8 @@
-package binnie.core.network;
+package dragonshoard.binnie.core.network;
 
-import binnie.core.AbstractMod;
-import binnie.core.Constants;
-import binnie.core.network.packet.MessageBinnie;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.network.packet.MessageBinnie;
 import com.google.common.base.Preconditions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayerMP;

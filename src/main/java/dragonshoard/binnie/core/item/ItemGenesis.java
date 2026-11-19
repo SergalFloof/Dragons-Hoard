@@ -1,9 +1,9 @@
-package binnie.core.item;
+package dragonshoard.binnie.core.item;
 
-import binnie.core.BinnieCore;
-import binnie.core.api.gui.IGuiItem;
-import binnie.core.gui.BinnieCoreGUI;
-import forestry.api.core.Tabs;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.api.gui.IGuiItem;
+import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.forestry.api.core.Tabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;

@@ -1,8 +1,8 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.AbstractMod;
-import binnie.core.Binnie;
-import binnie.core.BinnieCore;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.BinnieCore;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
@@ -25,7 +25,7 @@ public class MachineGroup {
 		this.mod = mod;
 		this.uid = uid;
 		createPackages(types);
-		Binnie.MACHINE.registerMachineGroup(this);
+		dragonshoard.binnie.MACHINE.registerMachineGroup(this);
 		this.block = new BlockMachine(this, blockName);
 		mod.getProxy().registerBlock(this.block);
 		Item i = mod.getProxy().registerItem(new ItemMachine(this.block));

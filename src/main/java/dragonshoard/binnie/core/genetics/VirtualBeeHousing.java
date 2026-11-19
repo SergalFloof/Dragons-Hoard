@@ -1,20 +1,22 @@
-package binnie.core.genetics;
+
+package dragonshoard.binnie.core.genetics;
 
 import com.mojang.authlib.GameProfile;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeeHousingInventory;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.apiculture.IBeekeepingLogic;
-import forestry.api.core.IErrorLogic;
-import forestry.apiculture.FakeBeekeepingLogic;
-import forestry.apiculture.InventoryBeeHousing;
-import forestry.core.errors.FakeErrorLogic;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Biomes;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
+import dragonshoard.forestry.api.core.IErrorLogic;
+import dragonshoard.forestry.apiculture.FakeBeekeepingLogic;
+import dragonshoard.forestry.apiculture.InventoryBeeHousing;
+import dragonshoard.forestry.core.errors.FakeErrorLogic;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -22,117 +24,126 @@ import java.util.Collections;
 import java.util.List;
 
 public class VirtualBeeHousing extends VirtualHousing implements IBeeHousing, IBeeModifier {
-	private final List<IBeeModifier> beeModifier = new ArrayList<>();
-	private final InventoryBeeHousing beeInventory;
 
-	public VirtualBeeHousing(final EntityPlayer player) {
-		super(player);
-		beeModifier.add(this);
-		beeInventory = new InventoryBeeHousing(12);
-	}
+    private final List<IBeeModifier> beeModifiers = new ArrayList<>();
+    private final InventoryBeeHousing beeInventory;
 
-	@Override
-	public float getTerritoryModifier(final IBeeGenome genome, final float currentModifier) {
-		return 1.0f;
-	}
+    public VirtualBeeHousing(final Player player) {
+        super(player);
+        beeModifiers.add(this);
+        beeInventory = new InventoryBeeHousing(12);
+    }
 
-	@Override
-	public float getMutationModifier(final IBeeGenome genome, final IBeeGenome mate, final float currentModifier) {
-		return 1.0f;
-	}
+    @Override
+    public float getTerritoryModifier(final IBeeGenome genome, final float currentModifier) {
+        return 1.0f;
+    }
 
-	@Override
-	public float getLifespanModifier(final IBeeGenome genome, @Nullable final IBeeGenome mate, final float currentModifier) {
-		return 1.0f;
-	}
+    @Override
+    public float getMutationModifier(
+            final IBeeGenome genome,
+            final IBeeGenome mate,
+            final float currentModifier
+    ) {
+        return 1.0f;
+    }
 
-	@Override
-	public float getProductionModifier(final IBeeGenome genome, final float currentModifier) {
-		return 1.0f;
-	}
+    @Override
+    public float getLifespanModifier(
+            final IBeeGenome genome,
+            @Nullable final IBeeGenome mate,
+            final float currentModifier
+    ) {
+        return 1.0f;
+    }
 
-	@Override
-	public boolean isSealed() {
-		return false;
-	}
+    @Override
+    public float getProductionModifier(final IBeeGenome genome, final float currentModifier) {
+        return 1.0f;
+    }
 
-	@Override
-	public boolean isSelfLighted() {
-		return false;
-	}
+    @Override
+    public boolean isSealed() {
+        return false;
+    }
 
-	@Override
-	public boolean isSunlightSimulated() {
-		return false;
-	}
+    @Override
+    public boolean isSelfLighted() {
+        return false;
+    }
 
-	@Override
-	public boolean isHellish() {
-		return this.getBiome() == Biomes.HELL;
-	}
+    @Override
+    public boolean isSunlightSimulated() {
+        return false;
+    }
 
-	@Override
-	public float getFloweringModifier(final IBeeGenome genome, final float currentModifier) {
-		return 1.0f;
-	}
+    @Override
+    public boolean isHellish() {
+    	return getWorld().getBiome(getCoordinates()).is(Biomes.NETHER_WASTES);
+    }
 
-	@Override
-	public float getGeneticDecay(final IBeeGenome genome, final float currentModifier) {
-		return 1.0f;
-	}
+    @Override
+    public float getFloweringModifier(final IBeeGenome genome, final float currentModifier) {
+        return 1.0f;
+    }
 
-	@Override
-	public IErrorLogic getErrorLogic() {
-		return FakeErrorLogic.instance;
-	}
+    @Override
+    public float getGeneticDecay(final IBeeGenome genome, final float currentModifier) {
+        return 1.0f;
+    }
 
-	@Override
-	public boolean canBlockSeeTheSky() {
-		return true;
-	}
+    @Override
+    public IErrorLogic getErrorLogic() {
+        return FakeErrorLogic.instance;
+    }
 
-	@Override
-	public boolean isRaining() {
-		return false;
-	}
+    @Override
+    public boolean canBlockSeeTheSky() {
+        return true;
+    }
 
-	@Override
-	public World getWorldObj() {
-		return getWorld();
-	}
+    @Override
+    public boolean isRaining() {
+        return false;
+    }
 
-	@Override
-	public Vec3d getBeeFXCoordinates() {
-		return new Vec3d(0, -100000, 0);
-	}
+    @Override
+    public Level getWorldObj() {
+        return getWorld();
+    }
 
-	@Override
-	public IBeeHousingInventory getBeeInventory() {
-		return beeInventory;
-	}
+    @Override
+    public Vec3 getBeeFXCoordinates() {
+        return new Vec3(0.0D, -100000.0D, 0.0D);
+    }
 
-	@Override
-	public Iterable<IBeeListener> getBeeListeners() {
-		return Collections.emptyList();
-	}
+    @Override
+    public IBeeHousingInventory getBeeInventory() {
+        return beeInventory;
+    }
 
-	@Override
-	public Iterable<IBeeModifier> getBeeModifiers() {
-		return beeModifier;
-	}
+    @Override
+    public Iterable<IBeeListener> getBeeListeners() {
+        return Collections.emptyList();
+    }
 
-	@Override
-	public IBeekeepingLogic getBeekeepingLogic() {
-		return FakeBeekeepingLogic.instance;
-	}
+    @Override
+    public Iterable<IBeeModifier> getBeeModifiers() {
+        return beeModifiers;
+    }
 
-	@Override
-	public int getBlockLightValue() {
-		return 0;
-	}
+    @Override
+    public IBeekeepingLogic getBeekeepingLogic() {
+        return FakeBeekeepingLogic.instance;
+    }
 
-	@Override
-	public GameProfile getOwner() {
-		return getOwnerName();
-	}
+    @Override
+    public int getBlockLightValue() {
+        return 0;
+    }
+
+    @Override
+    public GameProfile getOwner() {
+        return getOwnerName();
+    }
 }

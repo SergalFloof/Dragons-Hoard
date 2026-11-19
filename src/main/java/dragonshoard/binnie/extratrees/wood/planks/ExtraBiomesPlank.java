@@ -1,4 +1,4 @@
-package binnie.extratrees.wood.planks;
+package dragonshoard.binnie.extratrees.wood.planks;
 
 public enum ExtraBiomesPlank /*implements IPlankType*/ {
 	/*Redwood(10185538),

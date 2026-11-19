@@ -1,6 +1,6 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.IMutationBuilder;
+import dragonshoard.forestry.api.genetics.IMutationBuilder;
 
 public interface IFlowerMutationBuilder extends IMutationBuilder {
 }

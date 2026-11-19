@@ -1,6 +1,6 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.api.world.ITreeGenData;
 
 public class WorldGenBeech {
 	public static class CommonBeech extends BinnieWorldGenTree {

@@ -1,9 +1,9 @@
-package binnie.botany.models;
+package dragonshoard.binnie.botany.models;
 
-import binnie.botany.Botany;
-import binnie.botany.api.genetics.IFlowerType;
-import binnie.core.Binnie;
-import binnie.core.resource.BinnieSprite;
+import dragonshoard.binnie.botany.Botany;
+import dragonshoard.binnie.botany.api.genetics.IFlowerType;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.resource.BinnieSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -68,10 +68,10 @@ public class FlowerSpriteManager {
 			for (int section = 0; section < sections; ++section) {
 				String suf = (section == 0) ? "" : (String.valueOf(section + 1));
 				String pre = (sections == 1) ? "" : "double/";
-				stem[section] = Binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".0");
-				petal[section] = Binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".1");
-				variant[section] = Binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".2");
-				unflowered[section] = Binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".3");
+				stem[section] = dragonshoard.binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".0");
+				petal[section] = dragonshoard.binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".1");
+				variant[section] = dragonshoard.binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".2");
+				unflowered[section] = dragonshoard.binnie.RESOURCE.getBlockSprite(Botany.instance, "flowers/" + pre + type.toString().toLowerCase() + suf + ".3");
 			}
 		}
 

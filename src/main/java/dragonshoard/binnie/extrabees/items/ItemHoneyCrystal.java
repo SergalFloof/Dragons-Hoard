@@ -1,8 +1,8 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
-import binnie.core.Mods;
-import binnie.core.util.I18N;
-import forestry.api.core.Tabs;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.core.Tabs;
 import ic2.api.item.ElectricItem;
 import ic2.api.item.IElectricItem;
 import ic2.api.item.IItemHudInfo;

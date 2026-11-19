@@ -1,7 +1,7 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.Constants;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 

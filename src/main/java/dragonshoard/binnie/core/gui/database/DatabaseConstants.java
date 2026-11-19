@@ -1,4 +1,4 @@
-package binnie.core.gui.database;
+package dragonshoard.binnie.core.gui.database;
 
 public class DatabaseConstants {
 	private static final String TAB_PRE_FIX = ".tab";

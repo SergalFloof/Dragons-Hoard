@@ -1,17 +1,17 @@
-package binnie.extrabees.machines.frame;
+package dragonshoard.binnie.extrabees.machines.frame;
 
-import binnie.core.machines.Machine;
-import binnie.extrabees.machines.TileExtraBeeAlveary;
-import binnie.extrabees.utils.ComponentBeeModifier;
-import binnie.extrabees.utils.Utils;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.apiculture.IBeeRoot;
-import forestry.api.apiculture.IHiveFrame;
-import forestry.api.multiblock.IAlvearyController;
-import forestry.api.multiblock.IMultiblockLogicAlveary;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extrabees.machines.TileExtraBeeAlveary;
+import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
+import dragonshoard.binnie.extrabees.utils.Utils;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeRoot;
+import dragonshoard.forestry.api.apiculture.IHiveFrame;
+import dragonshoard.forestry.api.multiblock.IAlvearyController;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogicAlveary;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 

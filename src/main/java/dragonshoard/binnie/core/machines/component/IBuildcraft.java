@@ -1,6 +1,6 @@
-package binnie.core.machines.component;
+package dragonshoard.binnie.core.machines.component;
 
-import binnie.core.triggers.TriggerData;
+import dragonshoard.binnie.core.triggers.TriggerData;
 import buildcraft.api.statements.IActionExternal;
 import buildcraft.api.statements.IActionReceptor;
 

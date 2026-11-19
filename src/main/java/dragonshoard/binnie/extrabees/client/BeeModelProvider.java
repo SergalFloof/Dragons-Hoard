@@ -1,9 +1,9 @@
-package binnie.extrabees.client;
+package dragonshoard.binnie.extrabees.client;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBeeModelProvider;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBeeModelProvider;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;

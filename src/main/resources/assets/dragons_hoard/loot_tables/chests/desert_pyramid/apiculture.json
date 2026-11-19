@@ -11,7 +11,7 @@
           "functions": [
             {
               "function": "set_species_nbt",
-              "speciesUid": "forestry.speciesSteadfast"
+              "speciesUid": "dragonshoard.forestry.speciesSteadfast"
             }
           ],
           "weight": 1
@@ -23,7 +23,7 @@
           "functions": [
             {
               "function": "set_species_nbt",
-              "speciesUid": "forestry.speciesModest"
+              "speciesUid": "dragonshoard.forestry.speciesModest"
             },
             {
               "function": "set_count",

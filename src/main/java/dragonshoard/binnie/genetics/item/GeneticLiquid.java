@@ -1,9 +1,9 @@
-package binnie.genetics.item;
+package dragonshoard.binnie.genetics.item;
 
-import binnie.core.liquid.FluidContainerType;
-import binnie.core.liquid.FluidType;
-import binnie.core.liquid.IFluidDefinition;
-import binnie.genetics.Genetics;
+import dragonshoard.binnie.core.liquid.FluidContainerType;
+import dragonshoard.binnie.core.liquid.FluidType;
+import dragonshoard.binnie.core.liquid.IFluidDefinition;
+import dragonshoard.binnie.genetics.Genetics;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 

@@ -1,4 +1,4 @@
-package binnie.extratrees.integration.jei.fruitpress;
+package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
 
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;

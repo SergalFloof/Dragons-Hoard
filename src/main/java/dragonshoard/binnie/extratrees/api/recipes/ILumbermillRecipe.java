@@ -1,7 +1,7 @@
-package binnie.extratrees.api.recipes;
+package dragonshoard.binnie.extratrees.api.recipes;
 
-import binnie.core.api.IBinnieRecipe;
-import net.minecraft.item.ItemStack;
+import dragonshoard.binnie.core.api.IBinnieRecipe;
+import net.minecraft.world.item.ItemStack;
 
 public interface ILumbermillRecipe extends IBinnieRecipe {
 

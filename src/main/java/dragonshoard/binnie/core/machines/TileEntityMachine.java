@@ -1,13 +1,13 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.Binnie;
-import binnie.core.machines.base.TileEntityMachineBase;
-import binnie.core.machines.component.IInteraction;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.core.machines.inventory.IInventorySlots;
-import binnie.core.machines.inventory.InventorySlot;
-import binnie.core.network.INetworkedEntity;
-import binnie.core.network.packet.PacketPayload;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.machines.base.TileEntityMachineBase;
+import dragonshoard.binnie.core.machines.component.IInteraction;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
+import dragonshoard.binnie.core.machines.inventory.InventorySlot;
+import dragonshoard.binnie.core.network.INetworkedEntity;
+import dragonshoard.binnie.core.network.packet.PacketPayload;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
@@ -41,7 +41,7 @@ public class TileEntityMachine extends TileEntityMachineBase implements INetwork
 		if (!nbtTagCompound.hasKey("sync")) {
 			final String name = nbtTagCompound.getString("name");
 			final String group = nbtTagCompound.getString("group");
-			final MachinePackage pack = Binnie.MACHINE.getPackage(group, name);
+			final MachinePackage pack = dragonshoard.binnie.MACHINE.getPackage(group, name);
 			if (pack == null) {
 				this.invalidate();
 				return;

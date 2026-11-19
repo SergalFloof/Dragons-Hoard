@@ -1,4 +1,4 @@
-package binnie.genetics.machine.isolator;
+package dragonshoard.binnie.genetics.machine.isolator;
 
 public class Isolator {
 	public static final int SLOT_ENZYME = 0;

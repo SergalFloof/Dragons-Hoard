@@ -1,38 +1,72 @@
-package binnie.core.integration.jei;
+package dragonshoard.binnie.core.integration.jei;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.minecraft.GuiCraftGUI;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.minecraft.GuiCraftGUI;
+
 import mezz.jei.api.IModPlugin;
-import mezz.jei.api.IModRegistry;
-import mezz.jei.api.JEIPlugin;
-import mezz.jei.api.gui.IAdvancedGuiHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.builder.IClickableIngredientFactory;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+
+import mezz.jei.api.registration.IGuiHandlerRegistration;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.Rect2i;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
-@SideOnly(Side.CLIENT)
-@JEIPlugin
+@OnlyIn(Dist.CLIENT)
+@JeiPlugin
 public class CoreJeiPlugin implements IModPlugin {
-	@Override
-	public void register(IModRegistry registry) {
-		registry.addAdvancedGuiHandlers(new CoreGuiHandler());
-	}
 
-	private static class CoreGuiHandler implements IAdvancedGuiHandler<GuiCraftGUI> {
-		@Override
-		public Class<GuiCraftGUI> getGuiContainerClass() {
-			return GuiCraftGUI.class;
-		}
+    @Override
+    public ResourceLocation getPluginUid() {
+        return new ResourceLocation("dragonshoard", "core_jei_plugin");
+    }
 
-		@Nullable
-		@Override
-		public Object getIngredientUnderMouse(GuiCraftGUI guiContainer, int mouseX, int mouseY) {
-			IWidget widgetUnderMouse = guiContainer.getWidgetUnderMouse();
-			if (widgetUnderMouse != null) {
-				return widgetUnderMouse.getIngredient();
-			}
-			return null;
-		}
-	}
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(
+            GuiCraftGUI.class,
+            new CoreGuiHandler()
+        );
+    }
+
+    private static class CoreGuiHandler implements IGuiContainerHandler<GuiCraftGUI> {
+
+        @Override
+        public Optional<?> getClickableIngredientUnderMouse(
+            IClickableIngredientFactory factory,
+            GuiCraftGUI guiContainer,
+            double mouseX,
+            double mouseY
+        ) {
+            IWidget widget = guiContainer.getWidgetUnderMouse();
+
+            if (widget == null || !widget.isVisible() || !widget.isEnabled()) {
+                return Optional.empty();
+            }
+
+            Object ingredient = widget.getIngredient();
+
+            if (ingredient == null) {
+                return Optional.empty();
+            }
+
+            var position = widget.getAbsolutePosition();
+
+            Rect2i area = new Rect2i(
+                position.xPos(),
+                position.yPos(),
+                widget.getWidth(),
+                widget.getHeight()
+            );
+
+            return factory.createBuilder(ingredient).buildWithArea(area);
+        }
+    }
 }

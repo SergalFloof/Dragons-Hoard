@@ -1,8 +1,8 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.botany.modules.ModuleGardening;
-import binnie.core.item.IItemMiscProvider;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.botany.modules.ModuleGardening;
+import dragonshoard.binnie.core.item.IItemMiscProvider;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

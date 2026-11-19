@@ -1,7 +1,7 @@
-package binnie.extratrees.alcohol.drink;
+package dragonshoard.binnie.extratrees.alcohol.drink;
 
-import binnie.core.Binnie;
-import binnie.core.liquid.IDrinkLiquid;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.liquid.IDrinkLiquid;
 import net.minecraftforge.fluids.FluidStack;
 
 public class DrinkLiquid implements IDrinkLiquid {
@@ -51,6 +51,6 @@ public class DrinkLiquid implements IDrinkLiquid {
 
 	@Override
 	public FluidStack get(final int amount) {
-		return Binnie.LIQUID.getFluidStack(this.ident, amount);
+		return dragonshoard.binnie.LIQUID.getFluidStack(this.ident, amount);
 	}
 }

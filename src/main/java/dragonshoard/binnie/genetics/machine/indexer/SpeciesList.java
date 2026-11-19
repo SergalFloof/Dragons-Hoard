@@ -1,4 +1,4 @@
-package binnie.genetics.machine.indexer;
+package dragonshoard.binnie.genetics.machine.indexer;
 
 import net.minecraft.item.ItemStack;
 

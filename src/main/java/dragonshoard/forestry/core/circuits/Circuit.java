@@ -17,7 +17,7 @@ public abstract class Circuit implements ICircuit {
 
 	@Override
 	public String getUID() {
-		return "forestry." + this.uid;
+		return "dragonshoard.forestry." + this.uid;
 	}
 
 	@Override

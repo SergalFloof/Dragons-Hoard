@@ -1,8 +1,8 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.IIndividual;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 
@@ -31,7 +31,7 @@ public interface IFlower extends IIndividual {
 	 */
 	void removeMate();
 
-	IFlower getOffspring(World world, BlockPos pos);
+	IFlower getOffspring(Level level, BlockPos pos);
 
 	/**
 	 * @return The current age of the flower.

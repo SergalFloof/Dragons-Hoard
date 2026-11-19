@@ -1,4 +1,4 @@
-package binnie.core;
+package dragonshoard.binnie.core;
 
 public final class Constants {
 

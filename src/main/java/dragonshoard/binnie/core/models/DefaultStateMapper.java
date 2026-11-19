@@ -1,20 +1,18 @@
-package binnie.core.models;
+package dragonshoard.binnie.core.models;
 
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.renderer.block.statemap.StateMapperBase;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
 
-public class DefaultStateMapper extends StateMapperBase {
 
-	private final ResourceLocation resourceLocation;
+public class DefaultStateMapper {
+    private final ResourceLocation resourceLocation;
 
-	public DefaultStateMapper(ResourceLocation resourceLocation) {
-		this.resourceLocation = resourceLocation;
-	}
+    public DefaultStateMapper(ResourceLocation resourceLocation) {
+        this.resourceLocation = resourceLocation;
+    }
 
-	@Override
-	protected ModelResourceLocation getModelResourceLocation(IBlockState state) {
-		return new ModelResourceLocation(resourceLocation, "normal");
-	}
+    public ModelResourceLocation getModelResourceLocation(BlockState state) {
+        return new ModelResourceLocation(resourceLocation, "normal");
+    }
 }

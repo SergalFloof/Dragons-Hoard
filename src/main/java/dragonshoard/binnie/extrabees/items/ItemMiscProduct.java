@@ -1,8 +1,8 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
-import binnie.extrabees.ExtraBees;
-import binnie.extrabees.items.types.IEBItemMiscProvider;
-import forestry.api.core.IModelManager;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.binnie.extrabees.items.types.IEBItemMiscProvider;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;

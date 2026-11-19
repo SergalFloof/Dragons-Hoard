@@ -1,9 +1,9 @@
-package binnie.botany.ceramic.brick;
+package dragonshoard.binnie.botany.ceramic.brick;
 
-import binnie.botany.api.genetics.EnumFlowerColor;
-import binnie.botany.items.CeramicItems;
-import binnie.botany.modules.ModuleCeramic;
-import binnie.core.block.TileEntityMetadata;
+import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
+import dragonshoard.binnie.botany.items.CeramicItems;
+import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.core.block.TileEntityMetadata;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

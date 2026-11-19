@@ -64,7 +64,7 @@ public class CommandButterfly {
 
             source.sendSuccess(
                     () -> Component.translatable(
-                            "for.chat.command.forestry.butterfly.kill.response",
+                            "for.chat.command.dragonshoard.forestry.butterfly.kill.response",
                             totalKilled
                     ),
                     true

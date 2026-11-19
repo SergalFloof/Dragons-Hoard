@@ -4,7 +4,7 @@ import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IIndividual;
 
 /**
- * Can be used to garner information on bee breeding. See {@link forestry.api.genetics.ISpeciesRoot} for retrieval functions.
+ * Can be used to garner information on bee breeding. See {@link dragonshoard.forestry.api.genetics.ISpeciesRoot} for retrieval functions.
  */
 public interface IApiaristTracker extends IBreedingTracker {
 

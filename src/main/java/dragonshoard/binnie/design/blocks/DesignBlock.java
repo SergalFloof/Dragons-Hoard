@@ -1,12 +1,12 @@
-package binnie.design.blocks;
+package dragonshoard.binnie.design.blocks;
 
-import binnie.design.DesignHelper;
-import binnie.design.EnumDesign;
-import binnie.design.api.IDesign;
-import binnie.design.api.IDesignMaterial;
-import binnie.design.api.IDesignSystem;
-import binnie.design.api.ILayout;
-import binnie.design.api.IToolHammer;
+import dragonshoard.binnie.design.DesignHelper;
+import dragonshoard.binnie.design.EnumDesign;
+import dragonshoard.binnie.design.api.IDesign;
+import dragonshoard.binnie.design.api.IDesignMaterial;
+import dragonshoard.binnie.design.api.IDesignSystem;
+import dragonshoard.binnie.design.api.ILayout;
+import dragonshoard.binnie.design.api.IToolHammer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

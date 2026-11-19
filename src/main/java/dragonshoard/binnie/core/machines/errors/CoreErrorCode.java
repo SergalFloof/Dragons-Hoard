@@ -1,7 +1,7 @@
-package binnie.core.machines.errors;
+package dragonshoard.binnie.core.machines.errors;
 
-import binnie.core.Constants;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.util.I18N;
 
 import javax.annotation.Nullable;
 

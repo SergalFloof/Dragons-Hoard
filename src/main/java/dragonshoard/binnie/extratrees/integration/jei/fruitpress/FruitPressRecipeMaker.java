@@ -1,7 +1,7 @@
-package binnie.extratrees.integration.jei.fruitpress;
+package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
 
-import binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
-import binnie.extratrees.api.recipes.IFruitPressRecipe;
+import dragonshoard.binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
+import dragonshoard.binnie.extratrees.api.recipes.IFruitPressRecipe;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 

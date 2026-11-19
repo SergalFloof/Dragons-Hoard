@@ -1,6 +1,6 @@
-package binnie.core.machines.power;
+package dragonshoard.binnie.core.machines.power;
 
-import binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.IMachine;
 import net.minecraft.nbt.NBTTagCompound;
 
 public abstract class ComponentProcess extends ComponentProcessIndefinate implements IProcessTimed {

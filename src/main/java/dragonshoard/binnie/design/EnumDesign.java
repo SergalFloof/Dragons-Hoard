@@ -1,10 +1,10 @@
-package binnie.design;
+package dragonshoard.binnie.design;
 
-import binnie.core.Constants;
-import binnie.core.util.I18N;
-import binnie.design.api.IDesign;
-import binnie.design.api.IDesignCategory;
-import binnie.design.api.ILayout;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.design.api.IDesign;
+import dragonshoard.binnie.design.api.IDesignCategory;
+import dragonshoard.binnie.design.api.ILayout;
 import net.minecraft.util.ResourceLocation;
 
 import java.util.ArrayList;

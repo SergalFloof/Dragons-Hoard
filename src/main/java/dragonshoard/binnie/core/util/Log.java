@@ -1,6 +1,6 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
-import binnie.core.Constants;
+import dragonshoard.binnie.core.Constants;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 

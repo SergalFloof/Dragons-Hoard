@@ -1,40 +1,40 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.BinnieCore;
-import binnie.core.api.gui.Alignment;
-import binnie.core.api.gui.ITexture;
-import binnie.core.api.gui.events.EventHandlerOrigin;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.controls.ControlText;
-import binnie.core.gui.controls.ControlTextEdit;
-import binnie.core.gui.controls.button.ControlButton;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.controls.page.ControlPage;
-import binnie.core.gui.controls.page.ControlPages;
-import binnie.core.gui.controls.tab.ControlTabBar;
-import binnie.core.gui.events.EventMouse;
-import binnie.core.gui.events.EventTextEdit;
-import binnie.core.gui.events.EventValueChanged;
-import binnie.core.gui.geometry.CraftGUIUtil;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.minecraft.EnumColor;
-import binnie.core.gui.minecraft.IWindowAffectsShiftClick;
-import binnie.core.gui.minecraft.MinecraftGUI;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.minecraft.control.ControlItemDisplay;
-import binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import binnie.core.gui.minecraft.control.ControlSlide;
-import binnie.core.gui.minecraft.control.ControlSlotArray;
-import binnie.core.gui.minecraft.control.ControlTabIcon;
-import binnie.core.gui.renderer.RenderUtil;
-import binnie.core.gui.resource.textures.CraftGUITexture;
-import binnie.core.gui.window.Panel;
-import binnie.core.gui.window.WindowMachine;
-import binnie.core.machines.IMachine;
-import binnie.core.machines.Machine;
-import binnie.core.machines.MachinePackage;
-import binnie.core.machines.transfer.TransferRequest;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.binnie.core.api.gui.ITexture;
+import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.binnie.core.gui.controls.ControlTextEdit;
+import dragonshoard.binnie.core.gui.controls.button.ControlButton;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.controls.page.ControlPage;
+import dragonshoard.binnie.core.gui.controls.page.ControlPages;
+import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
+import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.binnie.core.gui.events.EventTextEdit;
+import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.minecraft.EnumColor;
+import dragonshoard.binnie.core.gui.minecraft.IWindowAffectsShiftClick;
+import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlSlide;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotArray;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlTabIcon;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
+import dragonshoard.binnie.core.gui.window.Panel;
+import dragonshoard.binnie.core.gui.window.WindowMachine;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachinePackage;
+import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
@@ -161,7 +161,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 		final int x2 = 4;
 		y2 += 12;
 		(this.tabName = new ControlTextEdit(parent, x2, y2, 104, 12)).addEventHandler(EventTextEdit.class, EventHandlerOrigin.SELF, this.tabName, event -> {
-			final binnie.core.machines.storage.CompartmentTab currentTab = WindowCompartment.this.getCurrentTab();
+			final dragonshoard.binnie.core.machines.storage.CompartmentTab currentTab = WindowCompartment.this.getCurrentTab();
 			currentTab.setName(event.getValue());
 			final NBTTagCompound nbt = new NBTTagCompound();
 			currentTab.writeToNBT(nbt);
@@ -175,7 +175,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 			if (WindowCompartment.this.getHeldItemStack().isEmpty()) {
 				return;
 			}
-			final binnie.core.machines.storage.CompartmentTab currentTab = WindowCompartment.this.getCurrentTab();
+			final dragonshoard.binnie.core.machines.storage.CompartmentTab currentTab = WindowCompartment.this.getCurrentTab();
 			final ItemStack stack = WindowCompartment.this.getHeldItemStack().copy();
 			stack.setCount(1);
 			currentTab.setIcon(stack);
@@ -193,7 +193,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 		for (int cc = 0; cc < 16; ++cc) {
 			final ControlColourSelector color = new ControlColourSelector(panelColour, 1 + cw * (cc % 8), 1 + cw * (cc / 8), cw, cw, EnumColor.values()[cc]);
 			color.addSelfEventHandler(EventMouse.Down.class, event -> {
-				final binnie.core.machines.storage.CompartmentTab currentTab = WindowCompartment.this.getCurrentTab();
+				final dragonshoard.binnie.core.machines.storage.CompartmentTab currentTab = WindowCompartment.this.getCurrentTab();
 				currentTab.setColor(color.getValue());
 				final NBTTagCompound nbt = new NBTTagCompound();
 				currentTab.writeToNBT(nbt);
@@ -222,7 +222,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
 	@SideOnly(Side.CLIENT)
 	public void updateTabs() {
-		binnie.core.machines.storage.CompartmentTab currentTab = this.getCurrentTab();
+		dragonshoard.binnie.core.machines.storage.CompartmentTab currentTab = this.getCurrentTab();
 		this.tabName.setValue(currentTab.getName());
 		this.tabIcon.setItemStack(currentTab.getIcon());
 		this.tabColour.setValue(currentTab.getColor());
@@ -277,7 +277,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
 		@Override
 		public ItemStack getItemStack() {
-			binnie.core.machines.storage.CompartmentTab tab = windowCompartment.getTab(this.value);
+			dragonshoard.binnie.core.machines.storage.CompartmentTab tab = windowCompartment.getTab(this.value);
 			return tab.getIcon();
 		}
 
@@ -309,7 +309,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 		@SideOnly(Side.CLIENT)
 		public void onRenderForeground(int guiWidth, int guiHeight) {
 			final ITexture iTexture = CraftGUI.RENDER.getTexture(CraftGUITexture.TAB_OUTLINE);
-			binnie.core.machines.storage.CompartmentTab tab = windowCompartment.getTab(windowCompartment.panels.get(this));
+			dragonshoard.binnie.core.machines.storage.CompartmentTab tab = windowCompartment.getTab(windowCompartment.panels.get(this));
 			RenderUtil.setColour(tab.getColor().getColor());
 			CraftGUI.RENDER.texture(iTexture, this.getArea().inset(3));
 		}

@@ -9,7 +9,7 @@ public final class SpeciesNotFoundException {
     public static final DynamicCommandExceptionType TYPE =
             new DynamicCommandExceptionType(name ->
                     Component.translatable(
-                            "for.chat.command.forestry.species.not_found",
+                            "for.chat.command.dragonshoard.forestry.species.not_found",
                             name
                     )
             );

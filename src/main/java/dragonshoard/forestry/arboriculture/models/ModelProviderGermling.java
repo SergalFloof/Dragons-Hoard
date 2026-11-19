@@ -25,7 +25,7 @@ public class ModelProviderGermling implements IGermlingModelProvider {
     private ModelResourceLocation pollenModel;
 
     public ModelProviderGermling(String uid, ILeafSpriteProvider leafSpriteProvider) {
-        String modelName = uid.substring("forestry.".length());
+        String modelName = uid.substring("dragonshoard.forestry.".length());
 
         this.name = StringUtil.camelCaseToUnderscores(modelName);
         this.leafSpriteProvider = leafSpriteProvider;

@@ -218,7 +218,7 @@ public class MultiblockWorldRegistry {
 
                 boolean alvearyController =
                         controller.getClass().getName().equals(
-                                "forestry.apiculture.multiblock.AlvearyController");
+                                "dragonshoard.forestry.apiculture.multiblock.AlvearyController");
                 if (alvearyController) {
                     logAlvearyRegistryEvent(
                             "processing_dirty controller=" + controller.hashCode()
@@ -429,7 +429,7 @@ public class MultiblockWorldRegistry {
         dirtyControllers.add(dirtyController);
         if (dirtyController != null
                 && dirtyController.getClass().getName().equals(
-                        "forestry.apiculture.multiblock.AlvearyController")) {
+                        "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
             logAlvearyRegistryEvent(
                     "queued_dirty controller=" + dirtyController.hashCode()
                             + " parts=" + dirtyController.getComponents().size()

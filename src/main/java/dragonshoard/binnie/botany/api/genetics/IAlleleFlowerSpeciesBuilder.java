@@ -1,8 +1,8 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import binnie.botany.api.gardening.EnumAcidity;
-import binnie.botany.api.gardening.EnumMoisture;
-import forestry.api.genetics.IAlleleSpeciesBuilder;
+import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
+import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
+import dragonshoard.forestry.api.genetics.IAlleleSpeciesBuilder;
 
 public interface IAlleleFlowerSpeciesBuilder extends IAlleleSpeciesBuilder {
 	@Override

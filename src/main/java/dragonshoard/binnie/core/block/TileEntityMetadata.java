@@ -1,4 +1,4 @@
-package binnie.core.block;
+package dragonshoard.binnie.core.block;
 
 import com.google.common.base.Preconditions;
 import net.minecraft.block.Block;

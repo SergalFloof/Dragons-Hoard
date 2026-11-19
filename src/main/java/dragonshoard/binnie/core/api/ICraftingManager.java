@@ -1,4 +1,4 @@
-package binnie.core.api;
+package dragonshoard.binnie.core.api;
 
 import java.util.Collection;
 

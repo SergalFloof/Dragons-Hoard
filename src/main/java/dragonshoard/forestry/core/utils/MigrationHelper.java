@@ -201,7 +201,7 @@ public class MigrationHelper {
                         + oldName.substring(1);
 
         tileRemappings.put(
-                "forestry." + uncapitalizedName,
+                "dragonshoard.forestry." + uncapitalizedName,
                 remappedName
         );
     }

@@ -1,8 +1,8 @@
-package binnie.core.gui.controls.page;
+package dragonshoard.binnie.core.gui.controls.page;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 
 public class ControlPage<T> extends Control implements IControlValue<T> {
 	private T value;

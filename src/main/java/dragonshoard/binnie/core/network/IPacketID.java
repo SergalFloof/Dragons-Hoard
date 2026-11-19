@@ -1,6 +1,6 @@
-package binnie.core.network;
+package dragonshoard.binnie.core.network;
 
-import binnie.core.network.packet.MessageBinnie;
+import dragonshoard.binnie.core.network.packet.MessageBinnie;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
 public interface IPacketID extends IOrdinaled {

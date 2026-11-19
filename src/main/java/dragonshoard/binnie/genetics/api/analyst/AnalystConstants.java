@@ -1,4 +1,4 @@
-package binnie.genetics.api.analyst;
+package dragonshoard.binnie.genetics.api.analyst;
 
 public class AnalystConstants {
 	public static final String KEY = "genetics.gui.analyst";

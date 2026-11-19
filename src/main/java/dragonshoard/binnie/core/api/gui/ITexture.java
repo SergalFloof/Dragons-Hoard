@@ -1,6 +1,7 @@
-package binnie.core.api.gui;
+package dragonshoard.binnie.core.api.gui;
 
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

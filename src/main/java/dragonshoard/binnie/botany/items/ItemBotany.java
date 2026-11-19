@@ -1,8 +1,8 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.botany.CreativeTabBotany;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.binnie.botany.CreativeTabBotany;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

@@ -1,20 +1,20 @@
-package binnie.extrabees.modules;
+package dragonshoard.binnie.extrabees.modules;
 
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.machines.MachineGroup;
-import binnie.core.modules.BlankModule;
-import binnie.core.util.RecipeUtil;
-import binnie.extrabees.ExtraBees;
-import binnie.extrabees.circuit.AlvearySimulatorCircuitType;
-import binnie.extrabees.circuit.BinnieCircuitLayout;
-import binnie.extrabees.circuit.BinnieCircuitSocketType;
-import binnie.extrabees.machines.ExtraBeeMachines;
-import binnie.extrabees.machines.TileExtraBeeAlveary;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.core.Tabs;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.binnie.extrabees.circuit.AlvearySimulatorCircuitType;
+import dragonshoard.binnie.extrabees.circuit.BinnieCircuitLayout;
+import dragonshoard.binnie.extrabees.circuit.BinnieCircuitSocketType;
+import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
+import dragonshoard.binnie.extrabees.machines.TileExtraBeeAlveary;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -41,9 +41,9 @@ public class ModuleAlveary extends BlankModule {
 	@Override
 	public void registerRecipes() {
 		RecipeUtil recipeUtil = new RecipeUtil(Constants.EXTRA_BEES_MOD_ID);
-		ItemStack alveary = Mods.Forestry.stack("alveary.plain");
-		Item thermionicTubes = Mods.Forestry.item("thermionic_tubes");
-		Item chipsets = Mods.Forestry.item("chipsets");
+		ItemStack alveary = Mods.dragonshoard.forestry.stack("alveary.plain");
+		Item thermionicTubes = Mods.dragonshoard.forestry.item("thermionic_tubes");
+		Item chipsets = Mods.dragonshoard.forestry.item("chipsets");
 
 		recipeUtil.addRecipe("alveary_mutator", ExtraBeeMachines.MUTATOR.get(1), "g g", " a ", "t t", 'g', Items.GOLD_INGOT, 'a', alveary, 't', new ItemStack(thermionicTubes, 1, 5));
 		recipeUtil.addRecipe("alveary_frame", ExtraBeeMachines.FRAME.get(1), "iii", "tat", " t ", 'i', Items.IRON_INGOT, 'a', alveary, 't', new ItemStack(thermionicTubes, 1, 4));

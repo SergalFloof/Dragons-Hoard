@@ -1,8 +1,8 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.machines.component.IRender;
-import binnie.core.util.I18N;
-import binnie.core.util.TileUtil;
+import dragonshoard.binnie.core.machines.component.IRender;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.core.util.TileUtil;
 import com.google.common.base.Preconditions;
 import net.minecraft.block.Block;
 import net.minecraft.block.ITileEntityProvider;

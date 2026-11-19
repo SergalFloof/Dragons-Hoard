@@ -1,12 +1,12 @@
-package binnie.extrabees.proxy;
+package dragonshoard.binnie.extrabees.proxy;
 
-import binnie.core.Constants;
-import binnie.extrabees.items.IItemModelProvider;
-import binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.extrabees.items.IItemModelProvider;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
-import forestry.core.models.BlankModel;
-import forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.models.BlankModel;
+import dragonshoard.forestry.core.models.ModelManager;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;

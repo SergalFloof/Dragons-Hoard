@@ -1,14 +1,14 @@
-package binnie.genetics.gui.analyst;
+package dragonshoard.binnie.genetics.gui.analyst;
 
-import binnie.core.api.genetics.IBreedingSystem;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.events.EventMouse;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.renderer.RenderUtil;
-import binnie.core.gui.resource.textures.CraftGUITexture;
+import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

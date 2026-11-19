@@ -1,11 +1,11 @@
-package binnie.core.gui.controls.scroll;
+package dragonshoard.binnie.core.gui.controls.scroll;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.events.EventMouse;
-import binnie.core.gui.events.EventWidget;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.binnie.core.gui.events.EventWidget;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.Point;
 
 import javax.annotation.Nullable;
 

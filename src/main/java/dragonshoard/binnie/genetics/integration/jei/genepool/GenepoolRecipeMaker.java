@@ -1,10 +1,10 @@
-package binnie.genetics.integration.jei.genepool;
+package dragonshoard.binnie.genetics.integration.jei.genepool;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.ISpeciesType;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 

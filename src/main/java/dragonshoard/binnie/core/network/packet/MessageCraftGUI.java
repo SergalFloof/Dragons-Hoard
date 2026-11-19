@@ -1,6 +1,6 @@
-package binnie.core.network.packet;
+package dragonshoard.binnie.core.network.packet;
 
-import binnie.core.network.BinnieCorePacketID;
+import dragonshoard.binnie.core.network.BinnieCorePacketID;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class MessageCraftGUI extends MessageNBT {

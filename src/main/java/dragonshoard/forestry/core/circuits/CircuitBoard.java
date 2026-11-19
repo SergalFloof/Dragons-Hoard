@@ -115,7 +115,7 @@ public class CircuitBoard implements ICircuitBoard {
             int socketCount = type.getSockets();
 
             String localizationKey =
-                    "item.forestry.circuitboard.tooltip."
+                    "item.dragonshoard.forestry.circuitboard.tooltip."
                     + (socketCount == 1 ? "singular" : "plural");
 
             String tooltip = Translator.translateToLocalFormatted(

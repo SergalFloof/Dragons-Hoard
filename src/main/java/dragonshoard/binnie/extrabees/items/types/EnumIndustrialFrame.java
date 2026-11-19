@@ -1,7 +1,7 @@
-package binnie.extrabees.items.types;
+package dragonshoard.binnie.extrabees.items.types;
 
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;

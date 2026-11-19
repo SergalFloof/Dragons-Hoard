@@ -1,8 +1,8 @@
-package binnie.design.gui;
+package dragonshoard.binnie.design.gui;
 
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.design.Design;
-import binnie.design.api.IDesignerType;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.design.Design;
+import dragonshoard.binnie.design.api.IDesignerType;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorDesignAdhesive extends SlotValidator {

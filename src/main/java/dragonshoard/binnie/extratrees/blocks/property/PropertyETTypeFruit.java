@@ -8,9 +8,9 @@
  * Various Contributors including, but not limited to:
  * SirSengir (original work), CovertJaguar, Player, Binnie, MysteriousAges
  ******************************************************************************/
-package binnie.extratrees.blocks.property;
+package dragonshoard.binnie.extratrees.blocks.property;
 
-import binnie.extratrees.genetics.ETTreeDefinition;
+import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import com.google.common.base.Optional;
 import com.google.common.base.Predicate;
 import com.google.common.collect.Collections2;

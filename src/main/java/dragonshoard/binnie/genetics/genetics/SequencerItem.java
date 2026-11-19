@@ -1,7 +1,7 @@
-package binnie.genetics.genetics;
+package dragonshoard.binnie.genetics.genetics;
 
-import binnie.core.api.genetics.IGene;
-import binnie.core.genetics.Gene;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.genetics.Gene;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.Constants;

@@ -1,4 +1,4 @@
-package binnie.extratrees.wood;
+package dragonshoard.binnie.extratrees.wood;
 
 import net.minecraft.item.ItemStack;
 

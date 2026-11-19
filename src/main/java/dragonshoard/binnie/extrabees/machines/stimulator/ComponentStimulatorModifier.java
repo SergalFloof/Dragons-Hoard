@@ -1,15 +1,15 @@
-package binnie.extrabees.machines.stimulator;
+package dragonshoard.binnie.extrabees.machines.stimulator;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.network.INetwork;
-import binnie.extrabees.circuit.StimulatorCircuit;
-import binnie.extrabees.utils.ComponentBeeModifier;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitBoard;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.network.INetwork;
+import dragonshoard.binnie.extrabees.circuit.StimulatorCircuit;
+import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitBoard;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;

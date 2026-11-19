@@ -1,16 +1,16 @@
-package binnie.core.models;
+package dragonshoard.binnie.core.models;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.api.core.ISpriteRegister;
-import forestry.api.core.IStateMapperRegister;
-import forestry.core.blocks.IColoredBlock;
-import forestry.core.items.IColoredItem;
-import forestry.core.models.BlockModelEntry;
-import forestry.core.utils.ModelUtil;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.ISpriteRegister;
+import dragonshoard.forestry.api.core.IStateMapperRegister;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.utils.ModelUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;

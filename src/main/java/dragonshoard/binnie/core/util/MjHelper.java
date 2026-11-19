@@ -1,6 +1,6 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
-import binnie.core.Constants;
+import dragonshoard.binnie.core.Constants;
 import buildcraft.api.mj.IMjConnector;
 import buildcraft.api.mj.IMjPassiveProvider;
 import buildcraft.api.mj.IMjReadable;

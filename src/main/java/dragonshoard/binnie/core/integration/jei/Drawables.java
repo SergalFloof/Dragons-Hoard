@@ -1,62 +1,88 @@
-package binnie.core.integration.jei;
 
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IDrawableStatic;
-import net.minecraft.util.ResourceLocation;
+package dragonshoard.binnie.core.integration.jei;
+
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+
+import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;
 
 public class Drawables {
-	public static final ResourceLocation guiTank = new ResourceLocation("binniecore:textures/gui/craftgui-slots.png");
-	public static final ResourceLocation guiArrow = new ResourceLocation("binniecore:textures/gui/craftgui-panels.png");
-	@Nullable
-	private static Drawables INSTANCE;
-	private final IGuiHelper guiHelper;
-	private final IDrawable tank;
-	private final IDrawable tankOverlay;
-	private final IDrawable arrow;
-	private final IDrawableStatic arrowWhite;
-	private final IDrawableAnimated arrowAnimated;
+    public static final ResourceLocation guiTank =
+        new ResourceLocation("binniecore", "textures/gui/craftgui-slots.png");
 
-	private Drawables(IGuiHelper guiHelper) {
-		this.guiHelper = guiHelper;
-		this.tank = guiHelper.createDrawable(guiTank, 8, 28, 18, 60, -1, -1, -1, -1);
-		this.tankOverlay = guiHelper.createDrawable(guiTank, 33, 29, 16, 58);
-		this.arrow = guiHelper.createDrawable(guiArrow, 191, 79, 14, 10);
-		this.arrowWhite = guiHelper.createDrawable(guiArrow, 207, 79, 14, 10);
-		this.arrowAnimated = createArrowAnimated(60);
-	}
+    public static final ResourceLocation guiArrow =
+        new ResourceLocation("binniecore", "textures/gui/craftgui-panels.png");
 
-	public static Drawables getDrawables(IGuiHelper guiHelper) {
-		if (INSTANCE == null) {
-			INSTANCE = new Drawables(guiHelper);
-		}
-		return INSTANCE;
-	}
+    @Nullable
+    private static Drawables INSTANCE;
 
-	public IDrawable getTank() {
-		return tank;
-	}
+    private final IGuiHelper guiHelper;
+    private final IDrawable tank;
+    private final IDrawable tankOverlay;
+    private final IDrawable arrow;
+    private final IDrawableStatic arrowWhite;
+    private final IDrawableAnimated arrowAnimated;
 
-	public IDrawable getTankOverlay() {
-		return tankOverlay;
-	}
+    private Drawables(IGuiHelper guiHelper) {
+        this.guiHelper = guiHelper;
 
-	public IDrawable getArrow() {
-		return arrow;
-	}
+        this.tank = guiHelper.createDrawable(
+        	    guiTank, 8, 28, 18, 60
+        	);
 
-	public IDrawableStatic getArrowWhite() {
-		return arrowWhite;
-	}
+        this.tankOverlay = guiHelper.createDrawable(
+            guiTank, 33, 29, 16, 58
+        );
 
-	public IDrawableAnimated createArrowAnimated(int ticksPerCycle) {
-		return guiHelper.createAnimatedDrawable(arrowWhite, ticksPerCycle, IDrawableAnimated.StartDirection.LEFT, false);
-	}
+        this.arrow = guiHelper.createDrawable(
+            guiArrow, 191, 79, 14, 10
+        );
 
-	public IDrawableAnimated getArrowAnimated() {
-		return arrowAnimated;
-	}
+        this.arrowWhite = guiHelper.createDrawable(
+            guiArrow, 207, 79, 14, 10
+        );
+
+        this.arrowAnimated = createArrowAnimated(60);
+    }
+
+    public static Drawables getDrawables(IGuiHelper guiHelper) {
+        if (INSTANCE == null) {
+            INSTANCE = new Drawables(guiHelper);
+        }
+
+        return INSTANCE;
+    }
+
+    public IDrawable getTank() {
+        return tank;
+    }
+
+    public IDrawable getTankOverlay() {
+        return tankOverlay;
+    }
+
+    public IDrawable getArrow() {
+        return arrow;
+    }
+
+    public IDrawableStatic getArrowWhite() {
+        return arrowWhite;
+    }
+
+    public IDrawableAnimated createArrowAnimated(int ticksPerCycle) {
+        return guiHelper.createAnimatedDrawable(
+            arrowWhite,
+            ticksPerCycle,
+            IDrawableAnimated.StartDirection.LEFT,
+            false
+        );
+    }
+
+    public IDrawableAnimated getArrowAnimated() {
+        return arrowAnimated;
+    }
 }

@@ -35,7 +35,7 @@ import dragonshoard.forestry.api.modules.IModuleManager;
 public class ForestryAPI {
 
 	/**
-	 * The main mod instance for Forestry.
+	 * The main mod instance for dragonshoard.forestry.
 	 */
 	public static Object instance;
 
@@ -49,13 +49,13 @@ public class ForestryAPI {
 	public static IModelManager modelManager;
 
 	/**
-	 * @deprecated Please use {@link forestry.api.climate.ClimateManager#climateRoot}.
+	 * @deprecated Please use {@link dragonshoard.forestry.api.climate.ClimateManager#climateRoot}.
 	 */
 	@Deprecated
 	public static IClimateManager climateManager;
 
 	/**
-	 * Instance of the module manager of forestry.
+	 * Instance of the module manager of dragonshoard.forestry.
 	 * This can be used to register {@link IModuleContainer}s in the constructor of your mod.
 	 */
 	public static IModuleManager moduleManager;
@@ -85,7 +85,7 @@ public class ForestryAPI {
 	/**
 	 * The currently enabled Forestry modules.
 	 * Can be used to check if certain features are available, for example:
-	 * ForestryAPI.enabledPlugins.contains("forestry.apiculture")
+	 * ForestryAPI.enabledPlugins.contains("dragonshoard.forestry.apiculture")
 	 *
 	 * @deprecated Use {@link #enabledModules}
 	 */

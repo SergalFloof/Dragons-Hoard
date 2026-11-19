@@ -1,10 +1,10 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.BinnieCore;
-import binnie.core.gui.BinnieCoreGUI;
-import binnie.core.machines.Machine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.component.IInteraction;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.component.IInteraction;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumFacing;

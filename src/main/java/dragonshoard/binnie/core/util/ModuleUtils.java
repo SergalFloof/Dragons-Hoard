@@ -1,6 +1,6 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
-import forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.ForestryAPI;
 
 public class ModuleUtils {
 	public static boolean isModuleActive(String... moduleIDs) {

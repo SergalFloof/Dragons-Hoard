@@ -1,10 +1,10 @@
-package binnie.extrabees.circuit;
+package dragonshoard.binnie.extrabees.circuit;
 
-import forestry.api.circuits.ICircuitSocketType;
+import dragonshoard.forestry.api.circuits.ICircuitSocketType;
 
 public enum BinnieCircuitSocketType implements ICircuitSocketType {
 
-	STIMULATOR("binnie.extrabees.stimulator");
+	STIMULATOR("dragonshoard.binnie.extrabees.stimulator");
 
 	private final String uid;
 

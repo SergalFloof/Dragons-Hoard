@@ -1,29 +1,29 @@
-package binnie.genetics.item;
+package dragonshoard.binnie.genetics.item;
 
-import binnie.core.ModId;
-import binnie.core.api.genetics.IGene;
-import binnie.core.api.genetics.IItemAnalysable;
-import binnie.core.genetics.Gene;
-import binnie.core.item.ItemCore;
-import binnie.core.util.I18N;
-import binnie.genetics.CreativeTabGenetics;
-import binnie.genetics.api.IItemChargeable;
-import binnie.genetics.genetics.GeneItem;
-import binnie.genetics.genetics.SequencerItem;
-import binnie.genetics.modules.ModuleCore;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.api.genetics.IItemAnalysable;
+import dragonshoard.binnie.core.genetics.Gene;
+import dragonshoard.binnie.core.item.ItemCore;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.CreativeTabGenetics;
+import dragonshoard.binnie.genetics.api.IItemChargeable;
+import dragonshoard.binnie.genetics.genetics.GeneItem;
+import dragonshoard.binnie.genetics.genetics.SequencerItem;
+import dragonshoard.binnie.genetics.modules.ModuleCore;
 import com.google.common.base.Preconditions;
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.arboriculture.EnumTreeChromosome;
-import forestry.api.arboriculture.IAlleleTreeSpecies;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.core.ForestryAPI;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.api.lepidopterology.ButterflyManager;
-import forestry.api.lepidopterology.EnumButterflyChromosome;
-import forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
@@ -91,15 +91,15 @@ public class ItemSequence extends ItemCore implements IItemAnalysable, IItemChar
 	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
 		if (this.isInCreativeTab(tab)) {
 			if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "apiculture")) {
-				final IAlleleBeeSpecies species = (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("forestry.speciesMeadows");
+				final IAlleleBeeSpecies species = (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.speciesMeadows");
 				Preconditions.checkNotNull(species);
 				items.add(create(new Gene(species, EnumBeeChromosome.SPECIES, BeeManager.beeRoot), false));
 			} else if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "arboriculture")) {
-				final IAlleleTreeSpecies species = (IAlleleTreeSpecies) AlleleManager.alleleRegistry.getAllele("forestry.treeOak");
+				final IAlleleTreeSpecies species = (IAlleleTreeSpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.treeOak");
 				Preconditions.checkNotNull(species);
 				items.add(create(new Gene(species, EnumTreeChromosome.SPECIES, TreeManager.treeRoot), false));
 			} else if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "lepidopterology")) {
-				final IAlleleButterflySpecies species = (IAlleleButterflySpecies) AlleleManager.alleleRegistry.getAllele("forestry.lepiAurora");
+				final IAlleleButterflySpecies species = (IAlleleButterflySpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.lepiAurora");
 				Preconditions.checkNotNull(species);
 				items.add(create(new Gene(species, EnumButterflyChromosome.SPECIES, ButterflyManager.butterflyRoot), false));
 			}

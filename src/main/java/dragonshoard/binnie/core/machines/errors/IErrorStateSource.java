@@ -1,4 +1,4 @@
-package binnie.core.machines.errors;
+package dragonshoard.binnie.core.machines.errors;
 
 import javax.annotation.Nullable;
 

@@ -1,20 +1,20 @@
-package binnie.core.genetics;
+package dragonshoard.binnie.core.genetics;
 
-import binnie.core.util.EmptyHelper;
-import binnie.core.util.I18N;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IAllele;
-import forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.binnie.core.util.EmptyHelper;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 import org.apache.commons.lang3.text.WordUtils;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-public class AlleleHelper extends forestry.core.genetics.alleles.AlleleHelper {
+public class AlleleHelper extends dragonshoard.forestry.core.genetics.alleles.AlleleHelper {
 	public static IAllele getAllele(EnumTemperature temperature) {
 		return getAllele(getUid(temperature));
 	}
@@ -68,14 +68,14 @@ public class AlleleHelper extends forestry.core.genetics.alleles.AlleleHelper {
 	}
 
 	public static IAllele getAllele(int number) {
-		return getAllele("forestry.i" + number + 'd');
+		return getAllele("dragonshoard.forestry.i" + number + 'd');
 	}
 
 	public static IAllele getAllele(boolean bool) {
 		if (bool) {
-			return getAllele("forestry.boolTrue");
+			return getAllele("dragonshoard.forestry.boolTrue");
 		}
-		return getAllele("forestry.boolFalse");
+		return getAllele("dragonshoard.forestry.boolFalse");
 	}
 
 	public static IAllele getAllele(String uid) {
@@ -203,14 +203,14 @@ public class AlleleHelper extends forestry.core.genetics.alleles.AlleleHelper {
 			valueName = WordUtils.capitalize(valueName.toLowerCase(Locale.ENGLISH));
 		}
 		valueName = PATTERN_REPLACEMENT.matcher(valueName).replaceAll(EmptyHelper.EMPTY_STRING);
-		return "forestry." + key + valueName;
+		return "dragonshoard.forestry." + key + valueName;
 	}
 
 	private static String toAlleleDisplay(@Nullable String key, String valueName) {
 		String name = PATTERN_REPLACEMENT.matcher(valueName.toLowerCase()).replaceAll(EmptyHelper.EMPTY_STRING);
 		if (key == null) {
-			return I18N.localise("forestry.allele." + name);
+			return I18N.localise("dragonshoard.forestry.allele." + name);
 		}
-		return I18N.localise("forestry.allele." + key + '.' + name);
+		return I18N.localise("dragonshoard.forestry.allele." + key + '.' + name);
 	}
 }

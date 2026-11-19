@@ -1,10 +1,10 @@
-package binnie.extrabees.machines.frame.window;
+package dragonshoard.binnie.extrabees.machines.frame.window;
 
-import binnie.core.Constants;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import binnie.core.gui.minecraft.control.ControlSlot;
-import binnie.core.machines.Machine;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
+import dragonshoard.binnie.core.machines.Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraftforge.fml.relauncher.Side;

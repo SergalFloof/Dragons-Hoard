@@ -1,10 +1,10 @@
-package binnie.extratrees.machines;
+package dragonshoard.binnie.extratrees.machines;
 
-import binnie.core.Constants;
-import binnie.core.machines.errors.CoreErrorCode;
-import binnie.core.machines.errors.EnumErrorType;
-import binnie.core.machines.errors.IErrorStateDefinition;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
+import dragonshoard.binnie.core.machines.errors.EnumErrorType;
+import dragonshoard.binnie.core.machines.errors.IErrorStateDefinition;
+import dragonshoard.binnie.core.util.I18N;
 
 import javax.annotation.Nullable;
 

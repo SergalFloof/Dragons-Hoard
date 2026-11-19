@@ -1,6 +1,6 @@
-package binnie.extratrees.integration.jei.brewery;
+package dragonshoard.binnie.extratrees.integration.jei.brewery;
 
-import binnie.extratrees.api.recipes.IBreweryRecipe;
+import dragonshoard.binnie.extratrees.api.recipes.IBreweryRecipe;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.item.ItemStack;

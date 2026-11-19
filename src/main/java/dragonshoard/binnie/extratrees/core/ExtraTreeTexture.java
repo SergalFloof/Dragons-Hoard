@@ -1,10 +1,10 @@
-package binnie.extratrees.core;
+package dragonshoard.binnie.extratrees.core;
 
-import binnie.core.Binnie;
-import binnie.core.resource.BinnieResource;
-import binnie.core.resource.IBinnieTexture;
-import binnie.core.resource.ResourceType;
-import binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.ResourceType;
+import dragonshoard.binnie.extratrees.ExtraTrees;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -29,7 +29,7 @@ public enum ExtraTreeTexture implements IBinnieTexture {
 	@SideOnly(Side.CLIENT)
 	public BinnieResource getTexture() {
 		if (resource == null) {
-			resource = Binnie.RESOURCE.getPNG(ExtraTrees.instance, this.type, this.texture);
+			resource = dragonshoard.binnie.RESOURCE.getPNG(ExtraTrees.instance, this.type, this.texture);
 		}
 		return resource;
 	}

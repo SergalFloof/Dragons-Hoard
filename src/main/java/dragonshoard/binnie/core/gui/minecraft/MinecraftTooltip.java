@@ -1,6 +1,6 @@
-package binnie.core.gui.minecraft;
+package dragonshoard.binnie.core.gui.minecraft;
 
-import binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
 import net.minecraft.util.text.TextFormatting;
 
 public class MinecraftTooltip extends Tooltip {

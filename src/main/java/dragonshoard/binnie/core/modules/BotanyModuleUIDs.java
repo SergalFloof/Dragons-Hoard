@@ -1,4 +1,4 @@
-package binnie.core.modules;
+package dragonshoard.binnie.core.modules;
 
 public class BotanyModuleUIDs {
 	public static final String CORE = "botany.core";

@@ -1,8 +1,8 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.util.IValidator;
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.binnie.core.util.IValidator;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 

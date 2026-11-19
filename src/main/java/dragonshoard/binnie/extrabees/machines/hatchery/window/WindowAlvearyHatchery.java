@@ -1,11 +1,11 @@
-package binnie.extrabees.machines.hatchery.window;
+package dragonshoard.binnie.extrabees.machines.hatchery.window;
 
-import binnie.core.Constants;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import binnie.core.gui.minecraft.control.ControlSlotArray;
-import binnie.core.machines.Machine;
-import binnie.extrabees.machines.hatchery.AlvearyHatchery;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotArray;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extrabees.machines.hatchery.AlvearyHatchery;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraftforge.fml.relauncher.Side;

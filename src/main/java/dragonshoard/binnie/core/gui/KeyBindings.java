@@ -1,4 +1,4 @@
-package binnie.core.gui;
+package dragonshoard.binnie.core.gui;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.settings.KeyBinding;

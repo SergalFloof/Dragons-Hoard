@@ -1,6 +1,6 @@
-package binnie.design.api;
+package dragonshoard.binnie.design.api;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public interface IDesignMaterial {
 	ItemStack getStack();

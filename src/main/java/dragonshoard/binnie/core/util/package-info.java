@@ -1,7 +1,7 @@
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 @FieldsAreNonnullByDefault
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
 import mcp.MethodsReturnNonnullByDefault;
 

@@ -1,9 +1,9 @@
-package binnie.genetics.integration.jei.sequencer;
+package dragonshoard.binnie.genetics.integration.jei.sequencer;
 
-import binnie.genetics.integration.jei.GeneticsJeiPlugin;
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.machine.sequencer.SequencerLogic;
-import binnie.genetics.modules.ModuleCore;
+import dragonshoard.binnie.genetics.integration.jei.GeneticsJeiPlugin;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.machine.sequencer.SequencerLogic;
+import dragonshoard.binnie.genetics.modules.ModuleCore;
 import mezz.jei.api.gui.IDrawable;
 import mezz.jei.api.gui.IDrawableAnimated;
 import mezz.jei.api.ingredients.IIngredients;

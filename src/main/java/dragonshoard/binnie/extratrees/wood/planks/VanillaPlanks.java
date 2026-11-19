@@ -1,10 +1,10 @@
-package binnie.extratrees.wood.planks;
+package dragonshoard.binnie.extratrees.wood.planks;
 
-import binnie.core.util.I18N;
-import forestry.api.arboriculture.EnumVanillaWoodType;
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.item.ItemStack;

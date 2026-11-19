@@ -1,9 +1,9 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.BinnieCore;
-import binnie.core.machines.IMachineType;
-import binnie.core.machines.MachinePackage;
-import binnie.core.machines.TileEntityMachine;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.machines.IMachineType;
+import dragonshoard.binnie.core.machines.MachinePackage;
+import dragonshoard.binnie.core.machines.TileEntityMachine;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

@@ -1,4 +1,4 @@
-package binnie.core.block;
+package dragonshoard.binnie.core.block;
 
 public class ItemMetadataRenderer //implements IItemRenderer
 {

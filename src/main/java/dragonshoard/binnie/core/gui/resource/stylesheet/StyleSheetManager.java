@@ -1,8 +1,8 @@
-package binnie.core.gui.resource.stylesheet;
+package dragonshoard.binnie.core.gui.resource.stylesheet;
 
-import binnie.core.Constants;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.resource.textures.Texture;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.util.ResourceLocation;

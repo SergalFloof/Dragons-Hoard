@@ -1,8 +1,8 @@
-package binnie.extratrees.genetics;
+package dragonshoard.binnie.extratrees.genetics;
 
-import forestry.api.arboriculture.EnumGermlingType;
-import forestry.api.arboriculture.IGermlingModelProvider;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
+import dragonshoard.forestry.api.arboriculture.IGermlingModelProvider;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;

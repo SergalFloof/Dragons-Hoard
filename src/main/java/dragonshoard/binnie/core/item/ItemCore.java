@@ -1,7 +1,7 @@
-package binnie.core.item;
+package dragonshoard.binnie.core.item;
 
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

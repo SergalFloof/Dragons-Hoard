@@ -1,9 +1,9 @@
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 @FieldsAreNonnullByDefault
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import binnie.core.util.FieldsAreNonnullByDefault;
+import dragonshoard.binnie.core.util.FieldsAreNonnullByDefault;
 import mcp.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

@@ -100,7 +100,7 @@ public abstract class BlockForestry extends BaseEntityBlock
                     TileForestry.class,
                     tile -> tile.onNeighborTileChange(level, pos, neighborPos));
         } catch (StackOverflowError error) {
-            Log.error("Stack Overflow Error in BlockForestry.neighborChanged()", error);
+            Log.error("Stack Overflow Error in Blockdragonshoard.forestry.neighborChanged()", error);
             throw error;
         }
     }

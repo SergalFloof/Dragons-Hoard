@@ -1,10 +1,10 @@
-package binnie.core.gui.fieldkit;
+package dragonshoard.binnie.core.gui.fieldkit;
 
-import binnie.core.Binnie;
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.core.machines.inventory.ValidatorSprite;
-import binnie.core.util.I18N;
-import forestry.api.genetics.AlleleManager;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.genetics.AlleleManager;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;
@@ -21,6 +21,6 @@ public class SlotValidatorIndividual extends SlotValidator {
 
 	@Override
 	public boolean isValid(ItemStack value) {
-		return AlleleManager.alleleRegistry.isIndividual(value) || Binnie.GENETICS.getConversion(value) != null;
+		return AlleleManager.alleleRegistry.isIndividual(value) || dragonshoard.binnie.GENETICS.getConversion(value) != null;
 	}
 }

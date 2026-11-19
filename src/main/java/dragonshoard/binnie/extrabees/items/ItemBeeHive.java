@@ -1,6 +1,6 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
-import binnie.extrabees.blocks.type.EnumHiveType;
+import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.creativetab.CreativeTabs;

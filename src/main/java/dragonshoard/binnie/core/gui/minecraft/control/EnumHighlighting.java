@@ -1,7 +1,7 @@
-package binnie.core.gui.minecraft.control;
+package dragonshoard.binnie.core.gui.minecraft.control;
 
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.minecraft.MinecraftTooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.minecraft.MinecraftTooltip;
 
 public enum EnumHighlighting {
 	ERROR,

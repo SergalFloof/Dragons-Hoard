@@ -1,6 +1,6 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
-import binnie.extrabees.items.types.EnumIndustrialFrame;
+import dragonshoard.binnie.extrabees.items.types.EnumIndustrialFrame;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;

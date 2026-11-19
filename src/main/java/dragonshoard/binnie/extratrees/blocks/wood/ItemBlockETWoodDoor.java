@@ -1,6 +1,6 @@
-package binnie.extratrees.blocks.wood;
+package dragonshoard.binnie.extratrees.blocks.wood;
 
-import forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.items.IColoredItem;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.state.IBlockState;

@@ -1,12 +1,12 @@
-package binnie.core.machines.errors;
+package dragonshoard.binnie.core.machines.errors;
 
-import binnie.core.gui.minecraft.ContainerCraftGUI;
-import binnie.core.gui.minecraft.CustomSlot;
-import binnie.core.machines.inventory.InventorySlot;
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.core.machines.inventory.Validator;
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.binnie.core.gui.minecraft.ContainerCraftGUI;
+import dragonshoard.binnie.core.gui.minecraft.CustomSlot;
+import dragonshoard.binnie.core.machines.inventory.InventorySlot;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.core.machines.inventory.Validator;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.entity.player.InventoryPlayer;

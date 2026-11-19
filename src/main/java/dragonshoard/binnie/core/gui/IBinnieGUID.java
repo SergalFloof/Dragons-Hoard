@@ -1,7 +1,7 @@
-package binnie.core.gui;
+package dragonshoard.binnie.core.gui;
 
-import binnie.core.gui.minecraft.Window;
-import binnie.core.network.IOrdinaled;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.network.IOrdinaled;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;

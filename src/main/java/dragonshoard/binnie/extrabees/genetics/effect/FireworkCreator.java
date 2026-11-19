@@ -1,4 +1,4 @@
-package binnie.extrabees.genetics.effect;
+package dragonshoard.binnie.extrabees.genetics.effect;
 
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;

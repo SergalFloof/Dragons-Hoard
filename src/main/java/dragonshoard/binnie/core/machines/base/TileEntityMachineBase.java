@@ -1,15 +1,15 @@
-package binnie.core.machines.base;
+package dragonshoard.binnie.core.machines.base;
 
-import binnie.core.Constants;
-import binnie.core.machines.Machine;
-import binnie.core.machines.inventory.IInventoryMachine;
-import binnie.core.machines.inventory.TankSlot;
-import binnie.core.machines.power.IPoweredMachine;
-import binnie.core.machines.power.ITankMachine;
-import binnie.core.machines.power.PowerInfo;
-import binnie.core.machines.power.PowerInterface;
-import binnie.core.machines.power.TankInfo;
-import binnie.core.util.MjHelper;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
+import dragonshoard.binnie.core.machines.inventory.TankSlot;
+import dragonshoard.binnie.core.machines.power.IPoweredMachine;
+import dragonshoard.binnie.core.machines.power.ITankMachine;
+import dragonshoard.binnie.core.machines.power.PowerInfo;
+import dragonshoard.binnie.core.machines.power.PowerInterface;
+import dragonshoard.binnie.core.machines.power.TankInfo;
+import dragonshoard.binnie.core.util.MjHelper;
 import buildcraft.api.mj.IMjConnector;
 import buildcraft.api.mj.IMjPassiveProvider;
 import buildcraft.api.mj.IMjReadable;

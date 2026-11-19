@@ -1,6 +1,6 @@
-package binnie.extratrees.genetics.fruits;
+package dragonshoard.binnie.extratrees.genetics.fruits;
 
-import binnie.core.Constants;
+import dragonshoard.binnie.core.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.ResourceLocation;

@@ -1,10 +1,10 @@
-package binnie.extrabees.circuit;
+package dragonshoard.binnie.extrabees.circuit;
 
-import binnie.core.ModId;
-import binnie.core.util.I18N;
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.circuits.ICircuitSocketType;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.circuits.ICircuitSocketType;
 
 public class BinnieCircuitLayout implements ICircuitLayout {
 
@@ -19,7 +19,7 @@ public class BinnieCircuitLayout implements ICircuitLayout {
 
 	@Override
 	public String getUID() {
-		return "binnie.circuitLayout" + this.uid;
+		return "dragonshoard.binnie.circuitLayout" + this.uid;
 	}
 
 	@Override

@@ -1,11 +1,11 @@
-package binnie.design.items;
+package dragonshoard.binnie.design.items;
 
-import binnie.core.block.ItemMetadata;
-import binnie.core.block.TileEntityMetadata;
-import binnie.design.DesignHelper;
-import binnie.design.blocks.BlockDesign;
-import binnie.design.blocks.DesignBlock;
-import forestry.core.items.IColoredItem;
+import dragonshoard.binnie.core.block.ItemMetadata;
+import dragonshoard.binnie.core.block.TileEntityMetadata;
+import dragonshoard.binnie.design.DesignHelper;
+import dragonshoard.binnie.design.blocks.BlockDesign;
+import dragonshoard.binnie.design.blocks.DesignBlock;
+import dragonshoard.forestry.core.items.IColoredItem;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

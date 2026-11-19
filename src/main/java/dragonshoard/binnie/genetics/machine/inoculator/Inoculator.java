@@ -1,4 +1,4 @@
-package binnie.genetics.machine.inoculator;
+package dragonshoard.binnie.genetics.machine.inoculator;
 
 public class Inoculator {
 	public static final int SLOT_SERUM_VIAL = 0;

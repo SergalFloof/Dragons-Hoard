@@ -1,9 +1,9 @@
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 @FieldsAreNonnullByDefault
-package binnie.extrabees.machines.hatchery.window;
+package dragonshoard.binnie.extrabees.machines.hatchery.window;
 
-import binnie.core.util.FieldsAreNonnullByDefault;
+import dragonshoard.binnie.core.util.FieldsAreNonnullByDefault;
 import mcp.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

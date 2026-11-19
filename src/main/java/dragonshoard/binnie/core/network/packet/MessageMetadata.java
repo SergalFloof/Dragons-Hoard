@@ -1,6 +1,6 @@
-package binnie.core.network.packet;
+package dragonshoard.binnie.core.network.packet;
 
-import binnie.core.network.BinnieCorePacketID;
+import dragonshoard.binnie.core.network.BinnieCorePacketID;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.util.math.BlockPos;
 

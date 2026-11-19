@@ -1,4 +1,4 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

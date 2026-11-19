@@ -1,4 +1,4 @@
-package binnie.core.gui.controls.core;
+package dragonshoard.binnie.core.gui.controls.core;
 
 import java.util.Collection;
 

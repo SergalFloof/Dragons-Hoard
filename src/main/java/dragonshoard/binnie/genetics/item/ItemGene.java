@@ -1,10 +1,10 @@
-package binnie.genetics.item;
+package dragonshoard.binnie.genetics.item;
 
-import binnie.core.item.ItemCore;
-import binnie.core.util.I18N;
-import binnie.genetics.CreativeTabGenetics;
-import binnie.genetics.genetics.IGeneItem;
-import forestry.core.items.IColoredItem;
+import dragonshoard.binnie.core.item.ItemCore;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.CreativeTabGenetics;
+import dragonshoard.binnie.genetics.genetics.IGeneItem;
+import dragonshoard.forestry.core.items.IColoredItem;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;

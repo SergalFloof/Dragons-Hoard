@@ -1,12 +1,12 @@
-package binnie.extratrees.items;
+package dragonshoard.binnie.extratrees.items;
 
-import binnie.core.Mods;
-import binnie.core.item.IItemMiscProvider;
-import binnie.core.util.I18N;
-import binnie.extratrees.liquid.Juice;
-import binnie.extratrees.modules.ModuleCore;
-import forestry.api.recipes.RecipeManagers;
-import forestry.core.fluids.Fluids;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.item.IItemMiscProvider;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extratrees.liquid.Juice;
+import dragonshoard.binnie.extratrees.modules.ModuleCore;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.core.fluids.Fluids;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -434,15 +434,15 @@ public enum Food implements IItemMiscProvider {
 	}
 
 	public void addJuice(final Juice juice, final int time, final int amount, final int mulch) {
-		RecipeManagers.squeezerManager.addRecipe(time, this.get(1), Fluids.JUICE.getFluid(amount), Mods.Forestry.stack("mulch"), mulch);
+		RecipeManagers.squeezerManager.addRecipe(time, this.get(1), Fluids.JUICE.getFluid(amount), Mods.dragonshoard.forestry.stack("mulch"), mulch);
 	}
 
 	public void addJuice(final int time, final int amount, final int mulch) {
-		RecipeManagers.squeezerManager.addRecipe(time, this.get(1), Fluids.JUICE.getFluid(amount), Mods.Forestry.stack("mulch"), mulch);
+		RecipeManagers.squeezerManager.addRecipe(time, this.get(1), Fluids.JUICE.getFluid(amount), Mods.dragonshoard.forestry.stack("mulch"), mulch);
 	}
 
 	public void addOil(final int time, final int amount, final int mulch) {
-		RecipeManagers.squeezerManager.addRecipe(time, this.get(1), Fluids.SEED_OIL.getFluid(amount), Mods.Forestry.stack("mulch"), mulch);
+		RecipeManagers.squeezerManager.addRecipe(time, this.get(1), Fluids.SEED_OIL.getFluid(amount), Mods.dragonshoard.forestry.stack("mulch"), mulch);
 	}
 
 	protected Food registerCrop(final String string) {

@@ -1,6 +1,6 @@
-package binnie.extratrees.api.recipes;
+package dragonshoard.binnie.extratrees.api.recipes;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;

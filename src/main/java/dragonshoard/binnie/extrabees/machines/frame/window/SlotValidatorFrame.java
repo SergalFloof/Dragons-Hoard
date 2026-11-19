@@ -1,8 +1,8 @@
-package binnie.extrabees.machines.frame.window;
+package dragonshoard.binnie.extrabees.machines.frame.window;
 
-import binnie.core.machines.ManagerMachine;
-import binnie.core.machines.inventory.SlotValidator;
-import forestry.api.apiculture.IHiveFrame;
+import dragonshoard.binnie.core.machines.ManagerMachine;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.api.apiculture.IHiveFrame;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorFrame extends SlotValidator {

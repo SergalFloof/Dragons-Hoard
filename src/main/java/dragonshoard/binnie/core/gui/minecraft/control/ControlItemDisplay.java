@@ -1,14 +1,14 @@
-package binnie.core.gui.minecraft.control;
+package dragonshoard.binnie.core.gui.minecraft.control;
 
-import binnie.core.api.gui.IPoint;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;

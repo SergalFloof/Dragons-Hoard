@@ -1,6 +1,6 @@
-package binnie.extratrees.machines.lumbermill.recipes;
+package dragonshoard.binnie.extratrees.machines.lumbermill.recipes;
 
-import binnie.extratrees.api.recipes.ILumbermillRecipe;
+import dragonshoard.binnie.extratrees.api.recipes.ILumbermillRecipe;
 import com.google.common.base.MoreObjects;
 import net.minecraft.item.ItemStack;
 

@@ -66,7 +66,7 @@ public enum MothDefinition implements IButterflyDefinition {
 
 		String texture = StringUtil.camelCaseToUnderscores("butterflies/" + uid);
 
-		IAlleleButterflySpeciesBuilder speciesBuilder = ButterflyManager.butterflyFactory.createSpecies("forestry." + uid, unlocalizedName, "Sengir", unlocalizedDescription, Constants.MOD_ID, texture, dominant, branchDefinition.getBranch(), binomial, serumColor);
+		IAlleleButterflySpeciesBuilder speciesBuilder = ButterflyManager.butterflyFactory.createSpecies("dragonshoard.forestry." + uid, unlocalizedName, "Sengir", unlocalizedDescription, Constants.MOD_ID, texture, dominant, branchDefinition.getBranch(), binomial, serumColor);
 		speciesBuilder.setRarity(rarity);
 		speciesBuilder.setNocturnal();
 		setSpeciesProperties(speciesBuilder);

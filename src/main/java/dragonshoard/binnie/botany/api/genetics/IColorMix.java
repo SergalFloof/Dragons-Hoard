@@ -1,4 +1,4 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
 public interface IColorMix {
 	IFlowerColor getColorFirst();

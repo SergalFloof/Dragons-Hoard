@@ -1,7 +1,7 @@
-package binnie.extratrees.machines.fruitpress.recipes;
+package dragonshoard.binnie.extratrees.machines.fruitpress.recipes;
 
-import binnie.extratrees.api.recipes.IFruitPressManager;
-import binnie.extratrees.api.recipes.IFruitPressRecipe;
+import dragonshoard.binnie.extratrees.api.recipes.IFruitPressManager;
+import dragonshoard.binnie.extratrees.api.recipes.IFruitPressRecipe;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.item.Item;

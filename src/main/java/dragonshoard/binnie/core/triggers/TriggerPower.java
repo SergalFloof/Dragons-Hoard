@@ -1,7 +1,7 @@
-package binnie.core.triggers;
+package dragonshoard.binnie.core.triggers;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.power.IPoweredMachine;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.power.IPoweredMachine;
 
 public class TriggerPower {
 	private TriggerPower() {

@@ -1,9 +1,9 @@
-package binnie.genetics.integration.jei.genepool;
+package dragonshoard.binnie.genetics.integration.jei.genepool;
 
-import binnie.genetics.item.GeneticLiquid;
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.machine.genepool.GenepoolLogic;
-import forestry.core.fluids.Fluids;
+import dragonshoard.binnie.genetics.item.GeneticLiquid;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.machine.genepool.GenepoolLogic;
+import dragonshoard.forestry.core.fluids.Fluids;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.client.Minecraft;

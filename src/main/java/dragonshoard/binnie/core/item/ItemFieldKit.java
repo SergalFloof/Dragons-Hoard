@@ -1,9 +1,9 @@
-package binnie.core.item;
+package dragonshoard.binnie.core.item;
 
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.gui.BinnieCoreGUI;
-import forestry.api.core.IModelManager;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.client.renderer.ItemMeshDefinition;
 import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;

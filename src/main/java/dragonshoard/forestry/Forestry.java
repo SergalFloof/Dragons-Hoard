@@ -44,7 +44,7 @@ import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
 import dragonshoard.forestry.modules.ModuleManager;
-//import forestry.plugins.ForestryCompatPlugins;
+//import dragonshoard.forestry.plugins.ForestryCompatPlugins;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.EntityRegistration;

@@ -1,9 +1,9 @@
-package binnie.extrabees.machines.rainshield;
+package dragonshoard.binnie.extrabees.machines.rainshield;
 
-import binnie.core.machines.Machine;
-import binnie.extrabees.utils.ComponentBeeModifier;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
 
 public class ComponentRainShield extends ComponentBeeModifier implements IBeeModifier, IBeeListener {
 	public ComponentRainShield(final Machine machine) {

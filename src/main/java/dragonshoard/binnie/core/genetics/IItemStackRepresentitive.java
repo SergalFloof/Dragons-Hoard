@@ -1,6 +1,6 @@
-package binnie.core.genetics;
+package dragonshoard.binnie.core.genetics;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public interface IItemStackRepresentitive {
 	ItemStack getItemStackRepresentitive();

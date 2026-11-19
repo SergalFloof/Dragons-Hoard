@@ -1,6 +1,6 @@
-package binnie.genetics.integration.jei.incubator;
+package dragonshoard.binnie.genetics.integration.jei.incubator;
 
-import binnie.genetics.integration.jei.RecipeUids;
+import dragonshoard.binnie.genetics.integration.jei.RecipeUids;
 
 public class LarvaeIncubatorRecipeCategory extends IncubatorRecipeCategory {
 	@Override

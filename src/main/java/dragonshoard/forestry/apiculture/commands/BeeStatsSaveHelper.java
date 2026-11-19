@@ -22,7 +22,7 @@ public class BeeStatsSaveHelper implements IStatsSaveHelper {
 
     @Override
     public String getUnlocalizedSaveStatsString() {
-        return "for.chat.command.forestry.bee.save.stats";
+        return "for.chat.command.dragonshoard.forestry.bee.save.stats";
     }
 
     @Override
@@ -33,7 +33,7 @@ public class BeeStatsSaveHelper implements IStatsSaveHelper {
         IApiaristTracker tracker = (IApiaristTracker) breedingTracker;
 
         String discoveredLine = Translator.translateToLocal(
-                "for.chat.command.forestry.stats.save.key.discovered"
+                "for.chat.command.dragonshoard.forestry.stats.save.key.discovered"
         ) + ":";
 
         statistics.add(discoveredLine);

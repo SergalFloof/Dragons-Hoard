@@ -1,23 +1,26 @@
-package binnie.core.api.genetics;
+package dragonshoard.binnie.core.api.genetics;
 
 import com.mojang.authlib.GameProfile;
-import forestry.api.core.ForestryEvent;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IBreedingTracker;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.IClassification;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.IMutation;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.api.genetics.ISpeciesType;
+
+import dragonshoard.forestry.api.core.ForestryEvent;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.ISpeciesType;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -25,126 +28,127 @@ import java.util.List;
 import java.util.TreeSet;
 
 public interface IBreedingSystem {
-	ISpeciesRoot getSpeciesRoot();
 
-	Collection<IAlleleSpecies> getAllSpecies();
+    ISpeciesRoot getSpeciesRoot();
 
-	Collection<IAlleleSpecies> getDiscoveredSpecies(World world, GameProfile player);
+    Collection<IAlleleSpecies> getAllSpecies();
 
-	List<IClassification> getAllBranches();
+    Collection<IAlleleSpecies> getDiscoveredSpecies(Level world, GameProfile player);
 
-	Collection<IClassification> getDiscoveredBranches(World world, GameProfile player);
+    List<IClassification> getAllBranches();
 
-	List<IMutation> getDiscoveredMutations(World world, GameProfile player);
+    Collection<IClassification> getDiscoveredBranches(Level world, GameProfile player);
 
-	List<IMutation> getResultantMutations(final IAlleleSpecies species);
+    List<IMutation> getDiscoveredMutations(Level world, GameProfile player);
 
-	List<IMutation> getFurtherMutations(final IAlleleSpecies species);
+    List<IMutation> getResultantMutations(final IAlleleSpecies species);
 
-	boolean isMutationDiscovered(IMutation mutation, World world, GameProfile name);
+    List<IMutation> getFurtherMutations(final IAlleleSpecies species);
 
-	float getChance(IMutation mutation, EntityPlayer player, IAlleleSpecies firstSpecies, IAlleleSpecies secondSpecies);
+    boolean isMutationDiscovered(IMutation mutation, Level world, GameProfile name);
 
-	String getAlleleName(final IChromosomeType chromosome, final IAllele allele);
+    float getChance(IMutation mutation, Player player, IAlleleSpecies firstSpecies, IAlleleSpecies secondSpecies);
 
-	String getChromosomeName(final IChromosomeType chromo);
+    String getAlleleName(final IChromosomeType chromosome, final IAllele allele);
 
-	String getChromosomeShortName(final IChromosomeType chromo);
+    String getChromosomeName(final IChromosomeType chromo);
 
-	@Nullable
-	IIndividual getConversion(final ItemStack stack);
+    String getChromosomeShortName(final IChromosomeType chromo);
 
-	ItemStack getConversionStack(final ItemStack stack);
+    @Nullable
+    IIndividual getConversion(final ItemStack stack);
 
-	@Nullable
-	IIndividual getIndividual(String uid);
+    ItemStack getConversionStack(final ItemStack stack);
 
-	void calculateArrays();
+    @Nullable
+    IIndividual getIndividual(String uid);
 
-	void addExtraAlleles(final IChromosomeType p0, final TreeSet<IAllele> p1);
+    void calculateArrays();
 
-	String getDescriptor();
+    void addExtraAlleles(final IChromosomeType p0, final TreeSet<IAllele> p1);
 
-	String getIdent();
+    String getDescriptor();
 
-	ItemStack getItemStackRepresentitive();
+    String getIdent();
 
-	int getColour();
+    ItemStack getItemStackRepresentitive();
 
-	int getDiscoveredSpeciesCount();
+    int getColour();
 
-	int getTotalSpeciesCount();
+    int getDiscoveredSpeciesCount();
 
-	float getDiscoveredSpeciesPercentage();
+    int getTotalSpeciesCount();
 
-	int getTotalSecretCount();
+    float getDiscoveredSpeciesPercentage();
 
-	int getDiscoveredSecretCount();
+    int getTotalSecretCount();
 
-	float getDiscoveredBranchPercentage();
+    int getDiscoveredSecretCount();
 
-	int getTotalBranchCount();
+    float getDiscoveredBranchPercentage();
 
-	int getDiscoveredBranchCount();
+    int getTotalBranchCount();
 
-	String getEpitome();
+    int getDiscoveredBranchCount();
 
-	String getEpitome(float discoveredPercentage);
+    String getEpitome();
 
-	Collection<IMutation> getAllMutations();
+    String getEpitome(float discoveredPercentage);
 
-	void calculateAlleles(ISpeciesRoot speciesRoot);
+    Collection<IMutation> getAllMutations();
 
-	void calculateBranches(ISpeciesRoot speciesRoot);
+    void calculateAlleles(ISpeciesRoot speciesRoot);
 
-	void calculateMutations(ISpeciesRoot speciesRoot);
+    void calculateBranches(ISpeciesRoot speciesRoot);
 
-	boolean isBlacklisted(IAllele allele);
+    void calculateMutations(ISpeciesRoot speciesRoot);
 
-	boolean isMutationDiscovered(IMutation mutation, IBreedingTracker tracker);
+    boolean isBlacklisted(IAllele allele);
 
-	boolean isSpeciesDiscovered(IAlleleSpecies species, World world, GameProfile name);
+    boolean isMutationDiscovered(IMutation mutation, IBreedingTracker tracker);
 
-	boolean isSpeciesDiscovered(IAlleleSpecies species, IBreedingTracker tracker);
+    boolean isSpeciesDiscovered(IAlleleSpecies species, Level world, GameProfile name);
 
-	boolean isSecret(IAlleleSpecies species);
+    boolean isSpeciesDiscovered(IAlleleSpecies species, IBreedingTracker tracker);
 
-	boolean isSecret(IClassification branch);
+    boolean isSecret(IAlleleSpecies species);
 
-	Collection<IClassification> getDiscoveredBranches(IBreedingTracker tracker);
+    boolean isSecret(IClassification branch);
 
-	Collection<IAlleleSpecies> getDiscoveredSpecies(IBreedingTracker tracker);
+    Collection<IClassification> getDiscoveredBranches(IBreedingTracker tracker);
 
-	@SideOnly(Side.CLIENT)
-	TextureAtlasSprite getUndiscoveredIcon();
+    Collection<IAlleleSpecies> getDiscoveredSpecies(IBreedingTracker tracker);
 
-	@SideOnly(Side.CLIENT)
-	TextureAtlasSprite getDiscoveredIcon();
+    @OnlyIn(Dist.CLIENT)
+    TextureAtlasSprite getUndiscoveredIcon();
 
-	Class<? extends IBreedingTracker> getTrackerClass();
+    @OnlyIn(Dist.CLIENT)
+    TextureAtlasSprite getDiscoveredIcon();
 
-	@SubscribeEvent
-	void onSyncBreedingTracker(ForestryEvent.SyncedBreedingTracker event);
+    Class<? extends IBreedingTracker> getTrackerClass();
 
-	void syncTracker(IBreedingTracker tracker);
+    @SubscribeEvent
+    void onSyncBreedingTracker(ForestryEvent.SyncedBreedingTracker event);
 
-	void onSyncBreedingTracker(IBreedingTracker tracker);
+    void syncTracker(IBreedingTracker tracker);
 
-	String getName();
+    void onSyncBreedingTracker(IBreedingTracker tracker);
 
-	boolean isDNAManipulable(ItemStack stack);
+    String getName();
 
-	boolean isDNAManipulable(ISpeciesType type);
+    boolean isDNAManipulable(ItemStack stack);
 
-	IIndividual getDefaultIndividual();
+    boolean isDNAManipulable(ISpeciesType type);
 
-	ISpeciesType getDefaultType();
+    IIndividual getDefaultIndividual();
 
-	ISpeciesType[] getActiveTypes();
+    ISpeciesType getDefaultType();
 
-	Collection<IChromosomeType> getActiveKaryotype();
+    ISpeciesType[] getActiveTypes();
 
-	ItemStack getDefaultMember(String uid);
+    Collection<IChromosomeType> getActiveKaryotype();
 
-	IFieldKitPlugin getFieldKitPlugin();
+    ItemStack getDefaultMember(String uid);
+
+    IFieldKitPlugin getFieldKitPlugin();
 }

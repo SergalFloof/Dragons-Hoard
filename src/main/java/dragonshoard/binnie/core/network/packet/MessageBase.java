@@ -1,6 +1,6 @@
-package binnie.core.network.packet;
+package dragonshoard.binnie.core.network.packet;
 
-import binnie.core.util.Log;
+import dragonshoard.binnie.core.util.Log;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;

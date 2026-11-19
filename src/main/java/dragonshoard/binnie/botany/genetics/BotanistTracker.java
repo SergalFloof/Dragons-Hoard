@@ -1,10 +1,10 @@
-package binnie.botany.genetics;
+package dragonshoard.binnie.botany.genetics;
 
-import binnie.botany.api.BotanyAPI;
-import binnie.botany.api.genetics.IBotanistTracker;
-import forestry.api.genetics.IBreedingTracker;
-import forestry.api.genetics.IIndividual;
-import forestry.core.genetics.BreedingTracker;
+import dragonshoard.binnie.botany.api.BotanyAPI;
+import dragonshoard.binnie.botany.api.genetics.IBotanistTracker;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.genetics.BreedingTracker;
 import net.minecraft.entity.player.EntityPlayer;
 
 public class BotanistTracker extends BreedingTracker implements IBotanistTracker {

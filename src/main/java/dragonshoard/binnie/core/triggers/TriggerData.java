@@ -1,4 +1,4 @@
-package binnie.core.triggers;
+package dragonshoard.binnie.core.triggers;
 
 import buildcraft.api.statements.ITriggerExternal;
 

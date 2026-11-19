@@ -1,20 +1,22 @@
-package binnie.core.api.genetics;
+package dragonshoard.binnie.core.api.genetics;
 
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.ISpeciesRoot;
-import net.minecraft.nbt.NBTTagCompound;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+
+import net.minecraft.nbt.CompoundTag;
 
 public interface IGene extends INbtReadable, INbtWritable {
-	IChromosomeType getChromosome();
 
-	String getName();
+    IChromosomeType getChromosome();
 
-	ISpeciesRoot getSpeciesRoot();
+    String getName();
 
-	IAllele getAllele();
+    ISpeciesRoot getSpeciesRoot();
 
-	NBTTagCompound getNBTTagCompound();
+    IAllele getAllele();
+
+    CompoundTag getNBTTagCompound();
 }

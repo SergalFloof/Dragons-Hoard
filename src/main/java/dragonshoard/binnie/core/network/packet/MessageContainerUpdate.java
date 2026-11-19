@@ -1,4 +1,4 @@
-package binnie.core.network.packet;
+package dragonshoard.binnie.core.network.packet;
 
 import net.minecraft.nbt.NBTTagCompound;
 

@@ -2,7 +2,7 @@
 	"title": "Первые мутации",
 	"icon":{
 		"item": "forestry:bee_queen_ge",
-		"nbt": "{Genome:{Chromosomes:[{UID1:\"forestry.speciesCommon\",UID0:\"forestry.speciesCommon\",Slot:0b}]}}"
+		"nbt": "{Genome:{Chromosomes:[{UID1:\"dragonshoard.forestry.speciesCommon\",UID0:\"dragonshoard.forestry.speciesCommon\",Slot:0b}]}}"
 	},
 	"content": [
 		[
@@ -21,7 +21,7 @@
 			},
 			{
 				"type": "mutation",
-				"species": "forestry.speciesCommon"
+				"species": "dragonshoard.forestry.speciesCommon"
 			}
 		]
 	]

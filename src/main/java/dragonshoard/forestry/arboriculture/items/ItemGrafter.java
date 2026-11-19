@@ -41,7 +41,7 @@ public class ItemGrafter extends ItemForestryTool implements IToolGrafter {
 
         if (!stack.isDamaged()) {
             tooltip.add(Component.translatable(
-                    "item.forestry.uses",
+                    "item.dragonshoard.forestry.uses",
                     stack.getMaxDamage() + 1
             ));
         }

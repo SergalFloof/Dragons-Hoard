@@ -38,13 +38,13 @@ public final class CommandSaveStats {
 
     static {
         discoveredSymbol = Translator.translateToLocal(
-                "for.chat.command.forestry.stats.save.key.discovered.symbol"
+                "for.chat.command.dragonshoard.forestry.stats.save.key.discovered.symbol"
         );
         blacklistedSymbol = Translator.translateToLocal(
-                "for.chat.command.forestry.stats.save.key.blacklisted.symbol"
+                "for.chat.command.dragonshoard.forestry.stats.save.key.blacklisted.symbol"
         );
         notCountedSymbol = Translator.translateToLocal(
-                "for.chat.command.forestry.stats.save.key.notCounted.symbol"
+                "for.chat.command.dragonshoard.forestry.stats.save.key.notCounted.symbol"
         );
     }
 
@@ -94,7 +94,7 @@ public final class CommandSaveStats {
         statistics.add("");
 
         statistics.add(Translator.translateToLocalFormatted(
-                "for.chat.command.forestry.stats.save.mode",
+                "for.chat.command.dragonshoard.forestry.stats.save.mode",
                 getModeName.apply(level)
         ));
         statistics.add("");
@@ -121,19 +121,19 @@ public final class CommandSaveStats {
         statistics.add(
                 discoveredSymbol + ": " +
                 Translator.translateToLocal(
-                        "for.chat.command.forestry.stats.save.key.discovered"
+                        "for.chat.command.dragonshoard.forestry.stats.save.key.discovered"
                 )
         );
         statistics.add(
                 blacklistedSymbol + ": " +
                 Translator.translateToLocal(
-                        "for.chat.command.forestry.stats.save.key.blacklisted"
+                        "for.chat.command.dragonshoard.forestry.stats.save.key.blacklisted"
                 )
         );
         statistics.add(
                 notCountedSymbol + ": " +
                 Translator.translateToLocal(
-                        "for.chat.command.forestry.stats.save.key.notCounted"
+                        "for.chat.command.dragonshoard.forestry.stats.save.key.notCounted"
                 )
         );
         statistics.add("");
@@ -182,12 +182,12 @@ public final class CommandSaveStats {
 
         } catch (IOException exception) {
             source.sendFailure(Component.translatable(
-                    "for.chat.command.forestry.stats.save.error3"
+                    "for.chat.command.dragonshoard.forestry.stats.save.error3"
             ));
 
             Log.error(
                     Translator.translateToLocal(
-                            "for.chat.command.forestry.stats.save.error3"
+                            "for.chat.command.dragonshoard.forestry.stats.save.error3"
                     ),
                     exception
             );
@@ -197,7 +197,7 @@ public final class CommandSaveStats {
 
         source.sendSuccess(
                 () -> Component.translatable(
-                        "for.chat.command.forestry.stats.save.saved",
+                        "for.chat.command.dragonshoard.forestry.stats.save.saved",
                         player.getDisplayName()
                 ),
                 false

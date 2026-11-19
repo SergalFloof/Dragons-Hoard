@@ -1,9 +1,9 @@
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 @FieldsAreNonnullByDefault
-package binnie.botany.ceramic;
+package dragonshoard.binnie.botany.ceramic;
 
-import binnie.core.util.FieldsAreNonnullByDefault;
+import dragonshoard.binnie.core.util.FieldsAreNonnullByDefault;
 import mcp.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

@@ -1,15 +1,15 @@
-package binnie.core.gui.controls;
+package dragonshoard.binnie.core.gui.controls;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.genetics.Tolerance;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.Border;
-import binnie.core.gui.renderer.RenderUtil;
-import forestry.api.core.EnumTemperature;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.genetics.Tolerance;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.Border;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.api.core.EnumTemperature;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
@@ -62,7 +62,7 @@ public abstract class ControlToleranceBar<T extends Enum<T>> extends Control imp
 		}
 	}
 
-	public void setValues(T value, forestry.api.genetics.EnumTolerance enumTol) {
+	public void setValues(T value, dragonshoard.forestry.api.genetics.EnumTolerance enumTol) {
 		tolerated.clear();
 		Tolerance tol = Tolerance.get(enumTol);
 		for (T full : fullSet) {

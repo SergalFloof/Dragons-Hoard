@@ -1,11 +1,11 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.botany.Botany;
-import binnie.botany.gui.BotanyGUI;
-import binnie.core.api.gui.IGuiItem;
-import binnie.core.util.I18N;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.binnie.botany.Botany;
+import dragonshoard.binnie.botany.gui.BotanyGUI;
+import dragonshoard.binnie.core.api.gui.IGuiItem;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;

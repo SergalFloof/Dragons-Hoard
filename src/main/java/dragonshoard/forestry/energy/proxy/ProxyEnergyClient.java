@@ -7,13 +7,14 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.tiles.TileEngine;
 import dragonshoard.forestry.energy.render.RenderEngine;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
-        modid = dragonshoard.DragonsHoard.MOD_ID,
+        modid = Constants.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )

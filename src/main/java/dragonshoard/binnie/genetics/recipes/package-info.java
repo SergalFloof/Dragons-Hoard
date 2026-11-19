@@ -1,9 +1,9 @@
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 @FieldsAreNonnullByDefault
-package binnie.genetics.recipes;
+package dragonshoard.binnie.genetics.recipes;
 
-import binnie.core.util.FieldsAreNonnullByDefault;
+import dragonshoard.binnie.core.util.FieldsAreNonnullByDefault;
 import mcp.MethodsReturnNonnullByDefault;
 
 import javax.annotation.ParametersAreNonnullByDefault;

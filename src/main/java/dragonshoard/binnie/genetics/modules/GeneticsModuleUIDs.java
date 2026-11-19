@@ -1,4 +1,4 @@
-package binnie.genetics.modules;
+package dragonshoard.binnie.genetics.modules;
 
 public class GeneticsModuleUIDs {
 	public static final String CORE = "genetics.core";

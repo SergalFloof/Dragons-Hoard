@@ -1,15 +1,15 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.botany.CreativeTabBotany;
-import binnie.botany.EnumHelper;
-import binnie.botany.api.gardening.EnumAcidity;
-import binnie.botany.api.gardening.EnumMoisture;
-import binnie.botany.api.gardening.IBlockSoil;
-import binnie.botany.api.gardening.IGardeningManager;
-import binnie.botany.core.BotanyCore;
-import binnie.core.util.I18N;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.binnie.botany.CreativeTabBotany;
+import dragonshoard.binnie.botany.EnumHelper;
+import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
+import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
+import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
+import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
+import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;

@@ -1,7 +1,7 @@
-package binnie.genetics.genetics;
+package dragonshoard.binnie.genetics.genetics;
 
-import binnie.core.api.genetics.IGene;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

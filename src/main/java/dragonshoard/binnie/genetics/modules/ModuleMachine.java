@@ -1,20 +1,20 @@
-package binnie.genetics.modules;
+package dragonshoard.binnie.genetics.modules;
 
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.machines.MachineGroup;
-import binnie.core.machines.inventory.ValidatorSprite;
-import binnie.core.modules.BlankModule;
-import binnie.core.util.RecipeUtil;
-import binnie.genetics.CreativeTabGenetics;
-import binnie.genetics.Genetics;
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.machine.AdvGeneticMachine;
-import binnie.genetics.machine.GeneticMachine;
-import binnie.genetics.machine.LaboratoryMachine;
-import binnie.genetics.machine.acclimatiser.Acclimatiser;
-import binnie.genetics.machine.incubator.Incubator;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.genetics.CreativeTabGenetics;
+import dragonshoard.binnie.genetics.Genetics;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.machine.AdvGeneticMachine;
+import dragonshoard.binnie.genetics.machine.GeneticMachine;
+import dragonshoard.binnie.genetics.machine.LaboratoryMachine;
+import dragonshoard.binnie.genetics.machine.acclimatiser.Acclimatiser;
+import dragonshoard.binnie.genetics.machine.incubator.Incubator;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -93,14 +93,14 @@ public class ModuleMachine extends BlankModule {
 
 		RecipeUtil recipeUtil = new RecipeUtil(Constants.GENETICS_MOD_ID);
 		Acclimatiser.setupRecipes();
-		final Object[] standardCircuit = {Mods.Forestry.stack("chipsets", 1, 1)};
+		final Object[] standardCircuit = {Mods.dragonshoard.forestry.stack("chipsets", 1, 1)};
 		final Object[] advCircuit = {GeneticsItems.IntegratedCircuit.get(1)};
 		final String ironGear = !OreDictionary.getOres("gearIron").isEmpty() ? "gearIron" : "ingotIron";
 		final String goldGear = !OreDictionary.getOres("gearGold").isEmpty() ? "gearGold" : "ingotIron";
 		final String diamondGear = !OreDictionary.getOres("gearDiamond").isEmpty() ? "gearDiamond" : "ingotIron";
 		for (final Object circuit : standardCircuit) {
 			recipeUtil.addRecipe("incubator", LaboratoryMachine.Incubator.get(1), "gFg", "cCc", "aPa", 'C', GeneticsItems.LaboratoryCasing.get(1), 'F', Blocks.FURNACE, 'c', circuit, 'g', Blocks.GLASS_PANE, 'P', "gearBronze", 'a', ironGear);
-			Item alyzer = Mods.Forestry.item("portable_alyzer");
+			Item alyzer = Mods.dragonshoard.forestry.item("portable_alyzer");
 			recipeUtil.addRecipe("analyzer", LaboratoryMachine.Analyser.get(1), "gBg", "cCc", "aPa", 'C', GeneticsItems.LaboratoryCasing.get(1), 'B', alyzer, 'c', circuit, 'g', Blocks.GLASS_PANE, 'P', "gearBronze", 'a', GeneticsItems.DNADye.get(1));
 			recipeUtil.addRecipe("genepool", LaboratoryMachine.Genepool.get(1), "gBg", "cCc", "aPa", 'C', GeneticsItems.LaboratoryCasing.get(1), 'B', "gearBronze", 'c', circuit, 'g', Blocks.GLASS_PANE, 'P', "gearBronze", 'a', Blocks.GLASS);
 			recipeUtil.addRecipe("acclimatizer", LaboratoryMachine.Acclimatiser.get(1), "gBg", "cCc", "aPa", 'C', GeneticsItems.LaboratoryCasing.get(1), 'B', Items.LAVA_BUCKET, 'c', circuit, 'g', Blocks.GLASS_PANE, 'P', "gearBronze", 'a', Items.WATER_BUCKET);

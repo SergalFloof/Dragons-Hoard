@@ -56,7 +56,7 @@ import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
-        modid = dragonshoard.DragonsHoard.MOD_ID,
+        modid = Constants.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )

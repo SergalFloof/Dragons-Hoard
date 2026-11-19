@@ -1,6 +1,6 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.network.IOrdinaled;
+import dragonshoard.binnie.core.network.IOrdinaled;
 
 import java.util.function.Supplier;
 

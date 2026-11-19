@@ -1,7 +1,7 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.gui.minecraft.EnumColor;
-import forestry.api.core.INbtWritable;
+import dragonshoard.binnie.core.gui.minecraft.EnumColor;
+import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;

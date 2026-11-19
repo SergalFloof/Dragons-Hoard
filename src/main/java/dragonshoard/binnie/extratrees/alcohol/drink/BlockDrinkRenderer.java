@@ -1,4 +1,4 @@
-package binnie.extratrees.alcohol.drink;
+package dragonshoard.binnie.extratrees.alcohol.drink;
 
 //TODO RENDERING
 public class BlockDrinkRenderer //implements ISimpleBlockRenderingHandler

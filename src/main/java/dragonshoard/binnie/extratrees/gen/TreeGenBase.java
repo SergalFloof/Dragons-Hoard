@@ -1,7 +1,7 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import forestry.api.arboriculture.ITree;
-import forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.world.ITreeGenData;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenerator;

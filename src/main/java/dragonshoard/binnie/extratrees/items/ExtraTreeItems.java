@@ -1,8 +1,8 @@
-package binnie.extratrees.items;
+package dragonshoard.binnie.extratrees.items;
 
-import binnie.core.item.IItemMiscProvider;
-import binnie.core.util.I18N;
-import binnie.extratrees.modules.ModuleCore;
+import dragonshoard.binnie.core.item.IItemMiscProvider;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

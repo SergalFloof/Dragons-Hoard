@@ -16,7 +16,7 @@ public class CircuitLayout implements ICircuitLayout {
 
 	@Override
 	public String getUID() {
-		return "forestry." + this.uid;
+		return "dragonshoard.forestry." + this.uid;
 	}
 
 	@Override

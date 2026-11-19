@@ -1,6 +1,6 @@
-package binnie.botany.blocks;
+package dragonshoard.binnie.botany.blocks;
 
-import binnie.botany.modules.ModuleGardening;
+import dragonshoard.binnie.botany.modules.ModuleGardening;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IStringSerializable;
 

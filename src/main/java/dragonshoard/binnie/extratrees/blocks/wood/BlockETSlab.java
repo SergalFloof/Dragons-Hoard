@@ -1,10 +1,10 @@
-package binnie.extratrees.blocks.wood;
+package dragonshoard.binnie.extratrees.blocks.wood;
 
-import binnie.core.Constants;
-import binnie.extratrees.blocks.property.PropertyETWoodType;
-import binnie.extratrees.wood.EnumETLog;
-import binnie.extratrees.wood.WoodManager;
-import forestry.arboriculture.blocks.BlockForestrySlab;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.extratrees.blocks.property.PropertyETWoodType;
+import dragonshoard.binnie.extratrees.wood.EnumETLog;
+import dragonshoard.binnie.extratrees.wood.WoodManager;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestrySlab;
 import net.minecraft.util.ResourceLocation;
 
 import java.util.ArrayList;

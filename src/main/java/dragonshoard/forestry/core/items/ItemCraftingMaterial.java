@@ -76,7 +76,7 @@ public class ItemCraftingMaterial extends ItemForestry implements IItemModelRegi
     @Override
     public Component getName(ItemStack stack) {
         return Component.translatable(
-                "item.forestry.crafting_material." + getMaterialName(stack)
+                "item.dragonshoard.forestry.crafting_material." + getMaterialName(stack)
         );
     }
 

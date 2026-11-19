@@ -1,8 +1,8 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.Constants;
-import binnie.core.machines.IMachine;
-import binnie.core.util.NBTUtil;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.util.NBTUtil;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

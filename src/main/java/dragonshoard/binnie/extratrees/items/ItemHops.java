@@ -1,9 +1,9 @@
-package binnie.extratrees.items;
+package dragonshoard.binnie.extratrees.items;
 
-import binnie.core.util.I18N;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
-import forestry.api.core.Tabs;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.Tabs;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.state.IBlockState;

@@ -1,11 +1,11 @@
-package binnie.genetics.genetics;
+package dragonshoard.binnie.genetics.genetics;
 
-import binnie.core.Binnie;
-import binnie.core.api.genetics.IBreedingSystem;
-import binnie.core.api.genetics.IGene;
-import binnie.core.genetics.Gene;
-import forestry.api.core.INbtWritable;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.genetics.Gene;
+import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.text.TextFormatting;
@@ -61,7 +61,7 @@ public class GeneItem implements INbtWritable, IGeneItem {
 	}
 
 	public IBreedingSystem getBreedingSystem() {
-		return Binnie.GENETICS.getSystem(gene.getSpeciesRoot());
+		return dragonshoard.binnie.GENETICS.getSystem(gene.getSpeciesRoot());
 	}
 
 	public IGene getGene() {

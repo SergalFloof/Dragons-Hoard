@@ -1,6 +1,6 @@
-package binnie.extratrees.blocks;
+package dragonshoard.binnie.extratrees.blocks;
 
-import binnie.extratrees.modules.ModuleCore;
+import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.properties.PropertyEnum;

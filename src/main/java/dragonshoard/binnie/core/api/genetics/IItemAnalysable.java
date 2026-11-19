@@ -1,6 +1,6 @@
-package binnie.core.api.genetics;
+package dragonshoard.binnie.core.api.genetics;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public interface IItemAnalysable {
 	boolean isAnalysed(ItemStack stack);

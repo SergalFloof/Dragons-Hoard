@@ -1,8 +1,8 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.AbstractMod;
-import binnie.core.Binnie;
-import binnie.core.resource.BinnieSprite;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.resource.BinnieSprite;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +19,8 @@ public class ValidatorSprite {
 	public ValidatorSprite(final String modId, final String pathInput, final String pathOutput) {
 		this.spritesInput = new ArrayList<>();
 		this.spritesOutput = new ArrayList<>();
-		this.spritesInput.add(Binnie.RESOURCE.getItemSprite(modId, pathInput));
-		this.spritesOutput.add(Binnie.RESOURCE.getItemSprite(modId, pathOutput));
+		this.spritesInput.add(dragonshoard.binnie.RESOURCE.getItemSprite(modId, pathInput));
+		this.spritesOutput.add(dragonshoard.binnie.RESOURCE.getItemSprite(modId, pathOutput));
 	}
 
 	public BinnieSprite getSprite(final boolean input) {

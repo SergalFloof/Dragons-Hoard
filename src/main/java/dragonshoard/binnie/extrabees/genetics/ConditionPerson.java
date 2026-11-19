@@ -1,10 +1,10 @@
-package binnie.extrabees.genetics;
+package dragonshoard.binnie.extrabees.genetics;
 
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.climate.IClimateProvider;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.IMutationCondition;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.climate.IClimateProvider;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IMutationCondition;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;

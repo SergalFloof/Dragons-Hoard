@@ -1,4 +1,4 @@
-package binnie.core.gui.minecraft;
+package dragonshoard.binnie.core.gui.minecraft;
 
 public enum EnumColor {
 	BLACK("Black", 0x0, '0'),

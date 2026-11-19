@@ -1,7 +1,7 @@
-package binnie.extratrees.village;
+package dragonshoard.binnie.extratrees.village;
 
-import binnie.extratrees.blocks.BlockHops;
-import binnie.extratrees.modules.ModuleCore;
+import dragonshoard.binnie.extratrees.blocks.BlockHops;
+import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.state.IBlockState;

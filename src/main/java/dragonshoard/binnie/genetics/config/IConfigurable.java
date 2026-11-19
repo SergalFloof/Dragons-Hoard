@@ -1,4 +1,4 @@
-package binnie.genetics.config;
+package dragonshoard.binnie.genetics.config;
 
 import net.minecraftforge.common.config.Configuration;
 

@@ -126,10 +126,10 @@ public class ItemMinecartBeehouse extends Item implements IItemModelRegister {
         int variant = getVariant(stack);
 
         if (variant >= definition.length) {
-            return Component.translatable("item.forestry.unknown");
+            return Component.translatable("item.dragonshoard.forestry.unknown");
         }
 
-        return Component.translatable("item.forestry." + definition[variant]);
+        return Component.translatable("item.dragonshoard.forestry." + definition[variant]);
     }
 
     @Override

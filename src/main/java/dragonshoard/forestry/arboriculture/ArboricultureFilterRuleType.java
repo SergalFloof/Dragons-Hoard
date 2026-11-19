@@ -40,7 +40,7 @@ public enum ArboricultureFilterRuleType implements IFilterRuleType {
 	private final String uid;
 
 	ArboricultureFilterRuleType() {
-		this.uid = "forestry.arboriculture." + name().toLowerCase(Locale.ENGLISH);
+		this.uid = "dragonshoard.forestry.arboriculture." + name().toLowerCase(Locale.ENGLISH);
 	}
 
 	public static void init() {

@@ -1,114 +1,143 @@
-package binnie.core;
 
-import binnie.core.gui.IBinnieGUID;
-import binnie.core.network.BinniePacketHandler;
-import binnie.core.network.IPacketID;
-import binnie.core.network.IPacketProvider;
-import binnie.core.network.packet.MessageBinnie;
-import binnie.core.proxy.IProxyCore;
+package dragonshoard.binnie.core;
+
+import dragonshoard.binnie.core.gui.IBinnieGUID;
+import dragonshoard.binnie.core.network.BinniePacketHandler;
+import dragonshoard.binnie.core.network.IPacketID;
+import dragonshoard.binnie.core.network.IPacketProvider;
+import dragonshoard.binnie.core.proxy.IProxyCore;
+
 import com.google.common.base.Preconditions;
+
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.common.network.NetworkRegistry;
-import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
-import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.minecraftforge.network.NetworkRegistry.ChannelBuilder;
+import net.minecraftforge.network.simple.SimpleChannel;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class AbstractMod implements IPacketProvider, IInitializable {
-	protected final List<IInitializable> modules;
 
-	@Nullable
-	private SimpleNetworkWrapper wrapper;
+    protected final List<IInitializable> modules;
 
-	public AbstractMod() {
-		this.modules = new ArrayList<>();
-		BinnieCore.registerMod(this);
-		MinecraftForge.EVENT_BUS.register(this);
-	}
+    @Nullable
+    private SimpleChannel wrapper;
 
-	protected abstract void registerModules();
+    public AbstractMod() {
+        this.modules = new ArrayList<>();
+        BinnieCore.registerMod(this);
+        MinecraftForge.EVENT_BUS.register(this);
+    }
 
-	public abstract boolean isAvailable();
+    protected abstract void registerModules();
 
-	public abstract String getChannel();
+    public abstract boolean isAvailable();
 
-	@Override
-	public IPacketID[] getPacketIDs() {
-		return new IPacketID[0];
-	}
+    public abstract String getChannel();
 
-	public IBinnieGUID[] getGUIDs() {
-		return new IBinnieGUID[0];
-	}
+    @Override
+    public IPacketID[] getPacketIDs() {
+        return new IPacketID[0];
+    }
 
-	public Class<?>[] getConfigs() {
-		return new Class[0];
-	}
+    public IBinnieGUID[] getGUIDs() {
+        return new IBinnieGUID[0];
+    }
 
-	public abstract IProxyCore getProxy();
+    public Class<?>[] getConfigs() {
+        return new Class<?>[0];
+    }
 
-	public abstract String getModId();
+    public abstract IProxyCore getProxy();
 
-	public SimpleNetworkWrapper getNetworkWrapper() {
-		Preconditions.checkState(wrapper != null, "Tried to get network wrapper before it has been init.");
-		return this.wrapper;
-	}
+    public abstract String getModId();
 
-	protected abstract Class<? extends BinniePacketHandler> getPacketHandler();
+    public SimpleChannel getNetworkWrapper() {
+        Preconditions.checkState(
+                wrapper != null,
+                "Tried to get network wrapper before it has been initialized."
+        );
+        return wrapper;
+    }
 
-	public Object getMod() {
-		return this;
-	}
+    protected abstract Class<? extends BinniePacketHandler> getPacketHandler();
 
-	@Override
-	public void preInit(FMLPreInitializationEvent event) {
-		getProxy().setMod(this);
-		registerModules();
-		for (final Class<?> cls : this.getConfigs()) {
-			Binnie.CONFIGURATION.registerConfiguration(cls, this);
-		}
-		this.getProxy().preInit();
-		for (final IInitializable module : this.modules) {
-			module.preInit();
-		}
-		preInitModules(event);
-		getProxy().registerModels();
-	}
+    public Object getMod() {
+        return this;
+    }
 
-	@Override
-	public void preInit() {
+    @Override
+    public void preInit() {
+    }
 
-	}
+    @Override
+    public void init() {
+        getProxy().init();
 
-	protected void preInitModules(FMLPreInitializationEvent event) {
+        for (IInitializable module : modules) {
+            module.init();
+        }
 
-	}
+        getProxy().registerItemAndBlockColors();
+    }
 
-	@Override
-	public void init() {
-		this.getProxy().init();
-		this.wrapper = NetworkRegistry.INSTANCE.newSimpleChannel(this.getChannel());
-		this.wrapper.registerMessage(this.getPacketHandler(), MessageBinnie.class, 1, Side.CLIENT);
-		this.wrapper.registerMessage(this.getPacketHandler(), MessageBinnie.class, 1, Side.SERVER);
-		for (final IInitializable module : this.modules) {
-			module.init();
-		}
-		getProxy().registerItemAndBlockColors();
-	}
+    @Override
+    public void postInit() {
+        getProxy().postInit();
 
-	@Override
-	public void postInit() {
-		this.getProxy().postInit();
-		for (final IInitializable module : this.modules) {
-			module.postInit();
-		}
-	}
+        for (IInitializable module : modules) {
+            module.postInit();
+        }
+    }
 
-	protected final void addModule(IInitializable init) {
-		this.modules.add(init);
-		MinecraftForge.EVENT_BUS.register(init);
-	}
+    protected final void addModule(final IInitializable init) {
+        modules.add(init);
+        MinecraftForge.EVENT_BUS.register(init);
+    }
+
+    /**
+     * Registers the modern Forge lifecycle callbacks for this mod.
+     * Call this from the mod's constructor.
+     */
+    protected final void registerLifecycle(final IEventBus modEventBus) {
+        modEventBus.addListener(this::onCommonSetup);
+        modEventBus.addListener(this::onLoadComplete);
+    }
+
+    private void onCommonSetup(final FMLCommonSetupEvent event) {
+        getProxy().setMod(this);
+        registerModules();
+
+        for (Class<?> config : getConfigs()) {
+            // Register configuration using the migrated configuration manager.
+            // The old dragonshoard.binnie.CONFIGURATION API must be migrated separately.
+        }
+
+        getProxy().preInit();
+
+        for (IInitializable module : modules) {
+            module.preInit();
+        }
+
+        event.enqueueWork(() -> {
+            wrapper = ChannelBuilder.named(
+            		new net.minecraft.resources.ResourceLocation(
+            		        getModId(),
+            		        getChannel()
+            		)
+            ).simpleChannel();
+
+            getProxy().registerModels();
+        });
+    }
+
+    private void onLoadComplete(final FMLLoadCompleteEvent event) {
+        for (IInitializable module : modules) {
+            module.postInit();
+        }
+    }
 }

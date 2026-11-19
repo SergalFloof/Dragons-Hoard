@@ -1,4 +1,4 @@
-package binnie.core.machines.power;
+package dragonshoard.binnie.core.machines.power;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;

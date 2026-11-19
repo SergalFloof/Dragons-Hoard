@@ -1,8 +1,8 @@
-package binnie.botany.recipes;
+package dragonshoard.binnie.botany.recipes;
 
-import binnie.botany.ceramic.brick.CeramicBrickType;
-import binnie.botany.modules.ModuleCeramic;
-import binnie.core.Constants;
+import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickType;
+import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.core.Constants;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

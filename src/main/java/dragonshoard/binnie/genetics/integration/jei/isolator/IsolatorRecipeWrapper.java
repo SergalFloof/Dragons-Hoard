@@ -1,8 +1,8 @@
-package binnie.genetics.integration.jei.isolator;
+package dragonshoard.binnie.genetics.integration.jei.isolator;
 
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.machine.isolator.IsolatorLogic;
-import forestry.core.fluids.Fluids;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.machine.isolator.IsolatorLogic;
+import dragonshoard.forestry.core.fluids.Fluids;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.client.Minecraft;

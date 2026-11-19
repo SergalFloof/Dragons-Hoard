@@ -1,10 +1,10 @@
-package binnie.core.models;
+package dragonshoard.binnie.core.models;
 
-import binnie.core.block.IMultipassBlock;
-import forestry.api.core.IModelBaker;
-import forestry.core.blocks.properties.UnlistedBlockAccess;
-import forestry.core.blocks.properties.UnlistedBlockPos;
-import forestry.core.models.ModelBlockCached;
+import dragonshoard.binnie.core.block.IMultipassBlock;
+import dragonshoard.forestry.api.core.IModelBaker;
+import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
+import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
+import dragonshoard.forestry.core.models.ModelBlockCached;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.block.model.IBakedModel;

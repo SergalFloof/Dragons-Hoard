@@ -82,7 +82,7 @@ public class ItemCrated extends ItemForestry
     @Override
     public Component getName(ItemStack stack) {
         if (contained.isEmpty()) {
-            return Component.translatable("item.forestry.crate");
+            return Component.translatable("item.dragonshoard.forestry.crate");
         }
 
         return Component.translatable(

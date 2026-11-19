@@ -1,4 +1,4 @@
-package binnie.core.machines.errors;
+package dragonshoard.binnie.core.machines.errors;
 
 import java.util.HashMap;
 import java.util.Map;

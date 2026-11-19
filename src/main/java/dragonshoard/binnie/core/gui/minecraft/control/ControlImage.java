@@ -1,10 +1,10 @@
-package binnie.core.gui.minecraft.control;
+package dragonshoard.binnie.core.gui.minecraft.control;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.resource.textures.Texture;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

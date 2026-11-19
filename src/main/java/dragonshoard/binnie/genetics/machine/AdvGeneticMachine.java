@@ -1,9 +1,9 @@
-package binnie.genetics.machine;
+package dragonshoard.binnie.genetics.machine;
 
-import binnie.core.machines.IMachineType;
-import binnie.core.machines.MachinePackage;
-import binnie.genetics.machine.splicer.PackageSplicer;
-import binnie.genetics.modules.ModuleMachine;
+import dragonshoard.binnie.core.machines.IMachineType;
+import dragonshoard.binnie.core.machines.MachinePackage;
+import dragonshoard.binnie.genetics.machine.splicer.PackageSplicer;
+import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import net.minecraft.item.ItemStack;
 
 import java.util.function.Supplier;

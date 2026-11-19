@@ -1,8 +1,8 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
-import binnie.core.Constants;
-import binnie.core.ModId;
-import binnie.core.proxy.I18NProxy;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.proxy.I18NProxy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.Language;
 import net.minecraft.client.resources.LanguageManager;
@@ -70,7 +70,7 @@ public class I18N {
 	}
 
 	@SuppressWarnings("NullableProblems")
-	@SidedProxy(clientSide = "binnie.core.proxy.I18NClient", serverSide = "binnie.core.proxy.I18NServer", modId = Constants.CORE_MOD_ID)
+	@SidedProxy(clientSide = "dragonshoard.binnie.core.proxy.I18NClient", serverSide = "dragonshoard.binnie.core.proxy.I18NServer", modId = Constants.CORE_MOD_ID)
 	private static I18NProxy proxy;
 
 	@SuppressWarnings("ConstantConditions")

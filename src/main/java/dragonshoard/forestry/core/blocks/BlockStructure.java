@@ -69,7 +69,7 @@ public abstract class BlockStructure extends BlockForestry {
 
                 if (validationError != null && level.isClientSide) {
                     if (controller.getClass().getName().equals(
-                            "forestry.apiculture.multiblock.AlvearyController")) {
+                            "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
                         logAlvearyValidationClick(
                                 level,
                                 pos,

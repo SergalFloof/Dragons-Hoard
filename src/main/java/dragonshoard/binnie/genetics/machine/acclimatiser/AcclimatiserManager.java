@@ -1,8 +1,8 @@
-package binnie.genetics.machine.acclimatiser;
+package dragonshoard.binnie.genetics.machine.acclimatiser;
 
-import binnie.genetics.api.acclimatiser.IAcclimatiserManager;
-import binnie.genetics.api.acclimatiser.IToleranceType;
-import forestry.api.genetics.IChromosomeType;
+import dragonshoard.binnie.genetics.api.acclimatiser.IAcclimatiserManager;
+import dragonshoard.binnie.genetics.api.acclimatiser.IToleranceType;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
 
 public class AcclimatiserManager implements IAcclimatiserManager {
 	@Override

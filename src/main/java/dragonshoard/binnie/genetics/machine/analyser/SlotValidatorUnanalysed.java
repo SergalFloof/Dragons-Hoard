@@ -1,8 +1,8 @@
-package binnie.genetics.machine.analyser;
+package dragonshoard.binnie.genetics.machine.analyser;
 
-import binnie.core.genetics.ManagerGenetics;
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.genetics.ManagerGenetics;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorUnanalysed extends SlotValidator {

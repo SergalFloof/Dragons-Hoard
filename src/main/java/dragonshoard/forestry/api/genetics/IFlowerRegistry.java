@@ -13,7 +13,7 @@ import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.core.IBlockPosPredicate;
 
-// See {@link forestry.api.apiculture.FlowerManager}.FlowerType___ for basic Forestry flower types.
+// See {@link dragonshoard.forestry.api.apiculture.FlowerManager}.FlowerType___ for basic Forestry flower types.
 // Each IFlowerProvider has one flower type, and multiple IFlowerProviders may share one type.
 // "Acceptable flowers" allow nearby bees to do work.
 // "Plantable flowers" are "Acceptable flowers" and are also planted randomly by bees.
@@ -51,7 +51,7 @@ public interface IFlowerRegistry {
 	 * The distribution is based on its own weight and the total number of plants for this flowerType.
 	 *
 	 * @param weight Weight for the flower (Vanilla = 1.0, modded flowers < 1.0).
-	 * @param flowerTypes See {@link forestry.api.apiculture.FlowerManager}.FlowerTypeXXX
+	 * @param flowerTypes See {@link dragonshoard.forestry.api.apiculture.FlowerManager}.FlowerTypeXXX
 	 */
 	void registerPlantableFlower(BlockState blockState, double weight, String... flowerTypes);
 
@@ -90,7 +90,7 @@ public interface IFlowerRegistry {
 	 *
 	 * @param beeHousing The bee housing that determines the area to check.
 	 * @param bee The bee that determines the area to check.
-	 * @param flowerType See {@link forestry.api.apiculture.FlowerManager}.FlowerTypeXXX
+	 * @param flowerType See {@link dragonshoard.forestry.api.apiculture.FlowerManager}.FlowerTypeXXX
 	 * @param maxFlowers The largest number of flowers to check before returning. Use 1 if you only need 1.
 	 * @deprecated Since Forestry 5.5.2. Use {@link #getAreaIterator(IBeeHousing, IBee)}
 	 * and {@link #createAcceptedFlowerPredicate(String)}.

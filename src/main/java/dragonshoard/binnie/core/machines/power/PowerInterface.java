@@ -1,7 +1,7 @@
-package binnie.core.machines.power;
+package dragonshoard.binnie.core.machines.power;
 
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class PowerInterface implements INbtReadable, INbtWritable {

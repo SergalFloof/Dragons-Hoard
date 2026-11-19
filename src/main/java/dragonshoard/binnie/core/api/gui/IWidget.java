@@ -1,8 +1,8 @@
-package binnie.core.api.gui;
+package dragonshoard.binnie.core.api.gui;
 
-import binnie.core.api.gui.events.Event;
-import binnie.core.api.gui.events.EventHandlerOrigin;
-import binnie.core.api.gui.events.OnEventHandler;
+import dragonshoard.binnie.core.api.gui.events.Event;
+import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
+import dragonshoard.binnie.core.api.gui.events.OnEventHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

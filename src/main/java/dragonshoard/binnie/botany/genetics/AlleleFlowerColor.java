@@ -1,8 +1,8 @@
-package binnie.botany.genetics;
+package dragonshoard.binnie.botany.genetics;
 
-import binnie.botany.api.genetics.IAlleleFlowerColor;
-import binnie.core.util.I18N;
-import forestry.api.genetics.IAlleleInteger;
+import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerColor;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
 
 import java.awt.Color;
 

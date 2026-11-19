@@ -1,8 +1,8 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.botany.api.gardening.EnumSoilType;
-import binnie.botany.blocks.BlockSoil;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
+import dragonshoard.binnie.botany.blocks.BlockSoil;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;

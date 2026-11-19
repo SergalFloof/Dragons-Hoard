@@ -1,6 +1,6 @@
-package binnie.core.gui.minecraft;
+package dragonshoard.binnie.core.gui.minecraft;
 
-import binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;

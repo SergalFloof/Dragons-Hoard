@@ -1,10 +1,10 @@
-package binnie.core.gui.resource.stylesheet;
+package dragonshoard.binnie.core.gui.resource.stylesheet;
 
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.Border;
-import binnie.core.gui.resource.textures.Texture;
-import binnie.core.resource.IBinnieTexture;
-import binnie.core.util.Log;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.Border;
+import dragonshoard.binnie.core.gui.resource.textures.Texture;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.util.Log;
 import com.google.common.base.Charsets;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

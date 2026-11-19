@@ -27,7 +27,7 @@ public class FermenterRecipeCategory extends ForestryRecipeCategory<FermenterRec
     public FermenterRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(
                 new ResourceLocation(Constants.MOD_ID, "textures/gui/fermenter.png"),
-                34, 18, 108, 60), "block.forestry.fermenter");
+                34, 18, 108, 60), "block.dragonshoard.forestry.fermenter");
         ResourceLocation texture = new ResourceLocation(
                 Constants.MOD_ID, "textures/gui/fermenter.png");
         IDrawableStatic ferment = guiHelper.createDrawable(texture, 176, 60, 4, 18);

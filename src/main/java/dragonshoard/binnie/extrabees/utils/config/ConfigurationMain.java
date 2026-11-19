@@ -1,4 +1,4 @@
-package binnie.extrabees.utils.config;
+package dragonshoard.binnie.extrabees.utils.config;
 
 import net.minecraftforge.common.config.Configuration;
 

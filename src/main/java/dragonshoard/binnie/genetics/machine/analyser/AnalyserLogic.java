@@ -1,12 +1,12 @@
-package binnie.genetics.machine.analyser;
+package dragonshoard.binnie.genetics.machine.analyser;
 
-import binnie.core.genetics.ManagerGenetics;
-import binnie.core.machines.Machine;
-import binnie.core.machines.errors.ErrorState;
-import binnie.core.machines.power.ComponentProcessSetCost;
-import binnie.core.machines.power.IProcess;
-import binnie.genetics.config.ConfigurationMain;
-import binnie.genetics.machine.GeneticsErrorCode;
+import dragonshoard.binnie.core.genetics.ManagerGenetics;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.errors.ErrorState;
+import dragonshoard.binnie.core.machines.power.ComponentProcessSetCost;
+import dragonshoard.binnie.core.machines.power.IProcess;
+import dragonshoard.binnie.genetics.config.ConfigurationMain;
+import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import net.minecraft.item.ItemStack;
 
 public class AnalyserLogic extends ComponentProcessSetCost implements IProcess {

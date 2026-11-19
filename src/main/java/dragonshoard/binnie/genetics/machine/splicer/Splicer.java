@@ -1,13 +1,13 @@
-package binnie.genetics.machine.splicer;
+package dragonshoard.binnie.genetics.machine.splicer;
 
-import binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.api.genetics.IGene;
 import com.google.common.base.Preconditions;
-import forestry.api.apiculture.IBee;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IChromosome;
-import forestry.api.genetics.IIndividual;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosome;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 

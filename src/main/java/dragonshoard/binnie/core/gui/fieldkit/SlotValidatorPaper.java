@@ -1,8 +1,8 @@
-package binnie.core.gui.fieldkit;
+package dragonshoard.binnie.core.gui.fieldkit;
 
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.core.machines.inventory.ValidatorSprite;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 

@@ -1,14 +1,14 @@
-package binnie.core.triggers;
+package dragonshoard.binnie.core.triggers;
 
-import binnie.core.AbstractMod;
-import binnie.core.BinnieCore;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.binnie.core.BinnieCore;
 import buildcraft.api.core.render.ISprite;
 import buildcraft.api.statements.IStatement;
 import buildcraft.api.statements.IStatementContainer;
 import buildcraft.api.statements.IStatementParameter;
 import buildcraft.api.statements.ITriggerExternal;
 import buildcraft.api.statements.StatementManager;
-import forestry.core.triggers.Sprite;
+import dragonshoard.forestry.core.triggers.Sprite;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;

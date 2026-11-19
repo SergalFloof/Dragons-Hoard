@@ -1,14 +1,14 @@
-package binnie.core.gui.controls.button;
+package dragonshoard.binnie.core.gui.controls.button;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.controls.ControlText;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.events.EventButtonClicked;
-import binnie.core.gui.events.EventMouse;
-import binnie.core.gui.geometry.TextJustification;
-import binnie.core.gui.resource.textures.CraftGUITexture;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.events.EventButtonClicked;
+import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

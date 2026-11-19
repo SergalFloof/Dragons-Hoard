@@ -1,7 +1,7 @@
-package binnie.genetics.recipes;
+package dragonshoard.binnie.genetics.recipes;
 
-import binnie.genetics.item.GeneticsItems;
-import forestry.core.utils.ItemStackUtil;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

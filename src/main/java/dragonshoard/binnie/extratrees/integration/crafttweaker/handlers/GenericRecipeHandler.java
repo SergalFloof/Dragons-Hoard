@@ -1,8 +1,8 @@
-package binnie.extratrees.integration.crafttweaker.handlers;
+package dragonshoard.binnie.extratrees.integration.crafttweaker.handlers;
 
-import binnie.core.api.IBinnieRecipe;
-import binnie.core.api.ICraftingManager;
-import binnie.core.util.ItemStackUtil;
+import dragonshoard.binnie.core.api.IBinnieRecipe;
+import dragonshoard.binnie.core.api.ICraftingManager;
+import dragonshoard.binnie.core.util.ItemStackUtil;
 import crafttweaker.CraftTweakerAPI;
 import crafttweaker.IAction;
 import net.minecraft.item.ItemStack;

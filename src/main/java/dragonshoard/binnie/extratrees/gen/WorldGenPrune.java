@@ -1,6 +1,6 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.arboriculture.ITree;
 
 public class WorldGenPrune extends BinnieWorldGenTree {
 	public WorldGenPrune(final ITree tree) {

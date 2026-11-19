@@ -1,10 +1,10 @@
-package binnie.botany.core;
+package dragonshoard.binnie.botany.core;
 
-import binnie.botany.GardeningManager;
-import binnie.botany.api.BotanyAPI;
-import binnie.botany.api.gardening.IGardeningManager;
-import binnie.botany.api.genetics.IFlowerRoot;
-import binnie.botany.genetics.FlowerRoot;
+import dragonshoard.binnie.botany.GardeningManager;
+import dragonshoard.binnie.botany.api.BotanyAPI;
+import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
+import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
+import dragonshoard.binnie.botany.genetics.FlowerRoot;
 
 public class BotanyCore {
 	public static final int CHANCE_INTERPOLLINATION = 20;

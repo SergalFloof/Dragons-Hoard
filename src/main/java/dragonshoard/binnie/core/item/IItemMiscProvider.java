@@ -1,4 +1,4 @@
-package binnie.core.item;
+package dragonshoard.binnie.core.item;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

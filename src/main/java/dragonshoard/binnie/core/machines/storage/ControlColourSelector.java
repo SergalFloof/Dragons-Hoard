@@ -1,13 +1,13 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.controls.core.IControlValue;
-import binnie.core.gui.minecraft.EnumColor;
-import binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.binnie.core.gui.minecraft.EnumColor;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

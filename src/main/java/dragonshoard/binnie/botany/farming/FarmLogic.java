@@ -1,6 +1,6 @@
-package binnie.botany.farming;
+package dragonshoard.binnie.botany.farming;
 
-import forestry.api.farming.IFarmLogic;
+import dragonshoard.forestry.api.farming.IFarmLogic;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;

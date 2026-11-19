@@ -1,8 +1,8 @@
-package binnie.extratrees.machines.nursery;
+package dragonshoard.binnie.extratrees.machines.nursery;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import net.minecraft.tileentity.TileEntity;
 
 public class Nursery {

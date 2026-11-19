@@ -1,15 +1,15 @@
-package binnie.extrabees.machines.hatchery;
+package dragonshoard.binnie.extrabees.machines.hatchery;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.transfer.TransferRequest;
-import binnie.extrabees.machines.TileExtraBeeAlveary;
-import binnie.extrabees.utils.ComponentBeeModifier;
-import binnie.extrabees.utils.Utils;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.transfer.TransferRequest;
+import dragonshoard.binnie.extrabees.machines.TileExtraBeeAlveary;
+import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
+import dragonshoard.binnie.extrabees.utils.Utils;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

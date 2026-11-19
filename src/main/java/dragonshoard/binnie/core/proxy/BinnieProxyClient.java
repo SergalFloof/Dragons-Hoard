@@ -1,11 +1,11 @@
-package binnie.core.proxy;
+package dragonshoard.binnie.core.proxy;
 
-import binnie.core.Constants;
-import binnie.core.gui.KeyBindings;
-import binnie.core.gui.resource.stylesheet.StyleSheetManager;
-import binnie.core.liquid.FluidType;
-import binnie.core.models.ModelManager;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.KeyBindings;
+import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
+import dragonshoard.binnie.core.liquid.FluidType;
+import dragonshoard.binnie.core.models.ModelManager;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;

@@ -1,22 +1,22 @@
-package binnie.botany.api.gardening;
+package dragonshoard.binnie.botany.api.gardening;
 
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 
 public interface IBlockSoil {
-	EnumAcidity getPH(World world, BlockPos pos);
+	EnumAcidity getPH(Level level, BlockPos pos);
 
-	EnumMoisture getMoisture(World world, BlockPos pos);
+	EnumMoisture getMoisture(Level level, BlockPos pos);
 
-	EnumSoilType getType(World world, BlockPos pos);
+	EnumSoilType getType(Level level, BlockPos pos);
 
-	boolean fertilise(World world, BlockPos pos, EnumSoilType soilType);
+	boolean fertilise(Level level, BlockPos pos, EnumSoilType soilType);
 
-	boolean degrade(World world, BlockPos pos, EnumSoilType soilType);
+	boolean degrade(Level level, BlockPos pos, EnumSoilType soilType);
 
-	boolean setPH(World world, BlockPos pos, EnumAcidity acidity);
+	boolean setPH(Level level, BlockPos pos, EnumAcidity acidity);
 
-	boolean setMoisture(World world, BlockPos pos, EnumMoisture moisture);
+	boolean setMoisture(Level level, BlockPos pos, EnumMoisture moisture);
 
-	boolean resistsWeeds(World world, BlockPos pos);
+	boolean resistsWeeds(Level level, BlockPos pos);
 }

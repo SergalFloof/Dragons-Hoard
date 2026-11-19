@@ -1,4 +1,4 @@
-package binnie.core.machines.transfer;
+package dragonshoard.binnie.core.machines.transfer;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;

@@ -1,7 +1,7 @@
-package binnie.genetics.api.analyst;
+package dragonshoard.binnie.genetics.api.analyst;
 
-import binnie.core.api.gui.IWidget;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.genetics.IIndividual;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

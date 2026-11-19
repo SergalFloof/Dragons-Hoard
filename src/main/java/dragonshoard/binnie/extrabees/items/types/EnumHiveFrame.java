@@ -1,18 +1,18 @@
-package binnie.extrabees.items.types;
+package dragonshoard.binnie.extrabees.items.types;
 
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.util.I18N;
-import binnie.core.util.RecipeUtil;
-import binnie.extrabees.items.ItemHiveFrame;
-import binnie.extrabees.utils.BeeModifierLogic;
-import binnie.extrabees.utils.EnumBeeBooleanModifier;
-import binnie.extrabees.utils.EnumBeeModifier;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeHousing;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.apiculture.IHiveFrame;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.extrabees.items.ItemHiveFrame;
+import dragonshoard.binnie.extrabees.utils.BeeModifierLogic;
+import dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier;
+import dragonshoard.binnie.extrabees.utils.EnumBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.apiculture.IHiveFrame;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -98,7 +98,7 @@ public enum EnumHiveFrame implements IHiveFrame, IBeeModifier {
 
 	public static void init() {
 		RecipeUtil recipeUtil = new RecipeUtil(Constants.EXTRA_BEES_MOD_ID);
-		ItemStack impregnatedFrame = Mods.Forestry.stack("frame_impregnated");
+		ItemStack impregnatedFrame = Mods.dragonshoard.forestry.stack("frame_impregnated");
 		for (EnumHiveFrame frame : values()) {
 			frame.init(recipeUtil, impregnatedFrame);
 		}

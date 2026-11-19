@@ -1,7 +1,7 @@
-package binnie.core.modules;
+package dragonshoard.binnie.core.modules;
 
-import binnie.core.AbstractMod;
-import forestry.api.core.ForestryAPI;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.forestry.api.core.ForestryAPI;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;

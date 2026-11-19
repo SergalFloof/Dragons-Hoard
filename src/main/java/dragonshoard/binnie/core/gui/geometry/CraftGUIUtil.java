@@ -1,9 +1,9 @@
-package binnie.core.gui.geometry;
+package dragonshoard.binnie.core.gui.geometry;
 
-import binnie.core.api.gui.IPoint;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.core.IControlValue;
-import binnie.core.gui.events.EventValueChanged;
+import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.binnie.core.gui.events.EventValueChanged;
 
 public class CraftGUIUtil {
 	public static void alignToWidget(final IWidget target, final IWidget relativeTo) {

@@ -1,10 +1,10 @@
-package binnie.extratrees.kitchen;
+package dragonshoard.binnie.extratrees.kitchen;
 
-import binnie.core.gui.minecraft.IMachineInformation;
-import binnie.core.machines.Machine;
-import binnie.core.machines.inventory.ComponentTankContainer;
-import binnie.extratrees.gui.ExtraTreesGUID;
-import binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
+import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 
 public class BottleRack {
 	public static class PackageBottleRack extends KitchenMachine.PackageKitchenMachine implements IMachineInformation {

@@ -1,10 +1,10 @@
-package binnie.extratrees.blocks.property;
+package dragonshoard.binnie.extratrees.blocks.property;
 
-import binnie.extratrees.wood.EnumETLog;
-import binnie.extratrees.wood.planks.ExtraTreePlanks;
+import dragonshoard.binnie.extratrees.wood.EnumETLog;
+import dragonshoard.binnie.extratrees.wood.planks.ExtraTreePlanks;
 import com.google.common.collect.Collections2;
 import com.google.common.collect.Lists;
-import forestry.arboriculture.blocks.PropertyWoodType;
+import dragonshoard.forestry.arboriculture.blocks.PropertyWoodType;
 
 import java.util.Collection;
 

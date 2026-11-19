@@ -1,7 +1,7 @@
-package binnie.genetics.api;
+package dragonshoard.binnie.genetics.api;
 
-import binnie.genetics.api.acclimatiser.IAcclimatiserManager;
-import binnie.genetics.api.analyst.IAnalystManager;
+import dragonshoard.binnie.genetics.api.acclimatiser.IAcclimatiserManager;
+import dragonshoard.binnie.genetics.api.analyst.IAnalystManager;
 
 import javax.annotation.Nullable;
 

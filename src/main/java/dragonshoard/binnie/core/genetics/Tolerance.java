@@ -1,7 +1,7 @@
-package binnie.core.genetics;
+package dragonshoard.binnie.core.genetics;
 
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
 import org.apache.commons.lang3.text.WordUtils;
 
 import java.util.Locale;
@@ -17,14 +17,14 @@ public enum Tolerance {
 
 	Tolerance(final int a, final int b) {
 		this.bounds = new int[]{a, b};
-		this.uid = "forestry.tolerance" + WordUtils.capitalize(this.toString());
+		this.uid = "dragonshoard.forestry.tolerance" + WordUtils.capitalize(this.toString());
 	}
 
-	public static Tolerance get(final forestry.api.genetics.EnumTolerance tol) {
+	public static Tolerance get(final dragonshoard.forestry.api.genetics.EnumTolerance tol) {
 		return values()[tol.ordinal()];
 	}
 
-	public static <T extends Enum<T>> boolean canTolerate(final T base, final T test, final forestry.api.genetics.EnumTolerance tol) {
+	public static <T extends Enum<T>> boolean canTolerate(final T base, final T test, final dragonshoard.forestry.api.genetics.EnumTolerance tol) {
 		return get(tol).canTolerate(base, test);
 	}
 

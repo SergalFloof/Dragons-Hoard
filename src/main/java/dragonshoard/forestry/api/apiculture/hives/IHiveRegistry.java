@@ -12,14 +12,14 @@ public interface IHiveRegistry {
 
     /* Forestry Hive Names */
     enum HiveType implements StringRepresentable {
-        FOREST("forestry:forest", "forestry.speciesForest"),
-        MEADOWS("forestry:meadows", "forestry.speciesMeadows"),
-        DESERT("forestry:desert", "forestry.speciesModest"),
-        JUNGLE("forestry:jungle", "forestry.speciesTropical"),
-        END("forestry:end", "forestry.speciesEnded"),
-        SNOW("forestry:snow", "forestry.speciesWintry"),
-        SWAMP("forestry:swamp", "forestry.speciesMarshy"),
-        SWARM("forestry:swarm", "forestry.speciesForest");
+        FOREST("forestry:forest", "dragonshoard.forestry.speciesForest"),
+        MEADOWS("forestry:meadows", "dragonshoard.forestry.speciesMeadows"),
+        DESERT("forestry:desert", "dragonshoard.forestry.speciesModest"),
+        JUNGLE("forestry:jungle", "dragonshoard.forestry.speciesTropical"),
+        END("forestry:end", "dragonshoard.forestry.speciesEnded"),
+        SNOW("forestry:snow", "dragonshoard.forestry.speciesWintry"),
+        SWAMP("forestry:swamp", "dragonshoard.forestry.speciesMarshy"),
+        SWARM("forestry:swarm", "dragonshoard.forestry.speciesForest");
 
         public static final HiveType[] VALUES = values();
 

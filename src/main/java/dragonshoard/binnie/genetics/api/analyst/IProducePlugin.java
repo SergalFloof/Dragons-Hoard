@@ -1,7 +1,7 @@
-package binnie.genetics.api.analyst;
+package dragonshoard.binnie.genetics.api.analyst;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.NonNullList;
 import net.minecraftforge.fluids.FluidStack;
 
 public interface IProducePlugin {

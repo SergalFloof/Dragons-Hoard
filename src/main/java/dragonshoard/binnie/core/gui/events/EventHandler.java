@@ -1,9 +1,9 @@
-package binnie.core.gui.events;
+package dragonshoard.binnie.core.gui.events;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.api.gui.events.Event;
-import binnie.core.api.gui.events.EventHandlerOrigin;
-import binnie.core.api.gui.events.OnEventHandler;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.api.gui.events.Event;
+import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
+import dragonshoard.binnie.core.api.gui.events.OnEventHandler;
 
 import javax.annotation.Nullable;
 

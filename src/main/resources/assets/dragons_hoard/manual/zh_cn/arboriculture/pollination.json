@@ -2,7 +2,7 @@
 	"title": "授粉",
 	"icon":{
 		"item": "forestry:pollen",
-		"nbt": "{Genome:{Chromosomes:[{UID1:\"forestry.treeEbony\",UID0:\"forestry..treeEbony\",Slot:0b}]}}"
+		"nbt": "{Genome:{Chromosomes:[{UID1:\"dragonshoard.forestry.treeEbony\",UID0:\"dragonshoard.forestry..treeEbony\",Slot:0b}]}}"
 	},
 	"content": [
 		[

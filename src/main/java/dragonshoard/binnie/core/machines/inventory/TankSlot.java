@@ -1,8 +1,8 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.Constants;
-import binnie.core.ModId;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;

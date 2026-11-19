@@ -1,7 +1,7 @@
-package binnie.genetics.api;
+package dragonshoard.binnie.genetics.api;
 
-import forestry.api.genetics.ISpeciesRoot;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 

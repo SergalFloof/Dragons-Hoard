@@ -1,13 +1,13 @@
-package binnie.genetics.machine.polymeriser;
+package dragonshoard.binnie.genetics.machine.polymeriser;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.errors.ErrorState;
-import binnie.core.machines.power.ComponentProcessSetCost;
-import binnie.core.machines.power.IProcess;
-import binnie.core.util.I18N;
-import binnie.genetics.config.ConfigurationMain;
-import binnie.genetics.genetics.Engineering;
-import binnie.genetics.machine.GeneticsErrorCode;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.errors.ErrorState;
+import dragonshoard.binnie.core.machines.power.ComponentProcessSetCost;
+import dragonshoard.binnie.core.machines.power.IProcess;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.config.ConfigurationMain;
+import dragonshoard.binnie.genetics.genetics.Engineering;
+import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import com.google.common.base.Preconditions;
 import net.minecraft.item.ItemStack;
 

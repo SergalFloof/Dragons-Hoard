@@ -1,4 +1,4 @@
-package binnie.extratrees.village;
+package dragonshoard.binnie.extratrees.village;
 
 public class VillageHandlerExtraTrees //implements VillagerRegistry.IVillageCreationHandler
 {

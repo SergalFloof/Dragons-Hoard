@@ -9,7 +9,7 @@ public class Constants implements IForestryConstants {
 	// System
 	public static final String MOD_NAME = "Forestry";
 	public static final String MOD_ID = "forestry";
-	public static final String URL = "http://forestry.sengir.net/";
+	public static final String URL = "http://dragonshoard.forestry.sengir.net/";
 
 	public static final String VERSION = "TAG_VERSION";
 	public static final String BUILD_NUMBER = "TAG_BUILD_NUMBER";

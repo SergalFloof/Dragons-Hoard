@@ -71,7 +71,7 @@ public class ItemFluidContainerForestry extends ItemForestry {
 
         if (fluid == null) {
             return Component.translatable(
-                    "item.forestry." + type.getName() + ".empty"
+                    "item.dragonshoard.forestry." + type.getName() + ".empty"
             );
         }
 
@@ -80,10 +80,10 @@ public class ItemFluidContainerForestry extends ItemForestry {
                 .getPath();
 
         String exactTranslationKey =
-                "item.forestry." + type.getName() + '.' + fluidName;
+                "item.dragonshoard.forestry." + type.getName() + '.' + fluidName;
 
         String grammarKey =
-                "item.forestry." + type.getName() + ".grammar";
+                "item.dragonshoard.forestry." + type.getName() + ".grammar";
 
         // The exact fluid-specific translation takes precedence.
         if (net.minecraft.locale.Language.getInstance()

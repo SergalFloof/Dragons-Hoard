@@ -1,6 +1,6 @@
-package binnie.genetics.machine.incubator;
+package dragonshoard.binnie.genetics.machine.incubator;
 
-import binnie.core.machines.MachineUtil;
+import dragonshoard.binnie.core.machines.MachineUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 

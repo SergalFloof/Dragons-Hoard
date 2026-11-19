@@ -1,8 +1,8 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import forestry.arboriculture.worldgen.ITreeBlockType;
-import forestry.core.utils.VectUtil;
-import forestry.core.worldgen.WorldGenHelper;
+import dragonshoard.forestry.arboriculture.worldgen.ITreeBlockType;
+import dragonshoard.forestry.core.utils.VectUtil;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3i;

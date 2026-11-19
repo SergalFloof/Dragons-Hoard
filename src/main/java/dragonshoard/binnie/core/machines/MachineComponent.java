@@ -1,8 +1,8 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.Binnie;
-import forestry.api.core.INbtReadable;
-import forestry.api.core.INbtWritable;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.api.core.INbtReadable;
+import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -35,7 +35,7 @@ public class MachineComponent implements INbtReadable, INbtWritable {
 	}
 
 	public Class<?>[] getComponentInterfaces() {
-		Class<?>[] componentInterfaces = Binnie.MACHINE.getComponentInterfaces(this.getClass());
+		Class<?>[] componentInterfaces = dragonshoard.binnie.MACHINE.getComponentInterfaces(this.getClass());
 		if (componentInterfaces == null) {
 			return new Class[0];
 		}

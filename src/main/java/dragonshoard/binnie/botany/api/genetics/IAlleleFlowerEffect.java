@@ -1,9 +1,10 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.IAlleleEffect;
-import forestry.api.genetics.IEffectData;
-import net.minecraft.world.World;
+import dragonshoard.forestry.api.genetics.IAlleleEffect;
+import dragonshoard.forestry.api.genetics.IEffectData;
+import net.minecraft.world.level.Level;
+
 
 public interface IAlleleFlowerEffect extends IAlleleEffect {
-	IEffectData doEffect(IFlowerGenome genome, IEffectData effect, World world, int x, int y, int z);
+	IEffectData doEffect(IFlowerGenome genome, IEffectData effect, Level level, int x, int y, int z);
 }

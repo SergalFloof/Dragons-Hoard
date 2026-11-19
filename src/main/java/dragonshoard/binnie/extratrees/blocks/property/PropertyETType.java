@@ -1,6 +1,6 @@
-package binnie.extratrees.blocks.property;
+package dragonshoard.binnie.extratrees.blocks.property;
 
-import binnie.extratrees.genetics.ETTreeDefinition;
+import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import com.google.common.collect.Collections2;
 import com.google.common.collect.Lists;
 import net.minecraft.block.properties.PropertyEnum;

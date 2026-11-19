@@ -1,7 +1,7 @@
-package binnie.genetics.config;
+package dragonshoard.binnie.genetics.config;
 
-import binnie.core.config.ConfigFile;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.config.ConfigFile;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraftforge.common.config.Configuration;
 
 @ConfigFile(filename = "/config/forestry/genetics/main.conf")

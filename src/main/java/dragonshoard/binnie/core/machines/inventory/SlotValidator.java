@@ -1,6 +1,6 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.AlleleManager;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;

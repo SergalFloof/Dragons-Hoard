@@ -1,8 +1,8 @@
-package binnie.extrabees.machines.lighting;
+package dragonshoard.binnie.extrabees.machines.lighting;
 
-import binnie.core.gui.minecraft.IMachineInformation;
-import binnie.core.machines.Machine;
-import binnie.extrabees.machines.ExtraBeeMachines;
+import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
 
 public class AlvearyLighting extends ExtraBeeMachines.AlvearyPackage implements IMachineInformation {
 	public AlvearyLighting() {

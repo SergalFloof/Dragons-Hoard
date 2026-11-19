@@ -1,14 +1,14 @@
-package binnie.genetics.machine.sequencer;
+package dragonshoard.binnie.genetics.machine.sequencer;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.errors.ErrorState;
-import binnie.core.machines.power.ComponentProcess;
-import binnie.core.machines.power.IProcess;
-import binnie.genetics.config.ConfigurationMain;
-import binnie.genetics.genetics.GeneTracker;
-import binnie.genetics.genetics.SequencerItem;
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.machine.GeneticsErrorCode;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.errors.ErrorState;
+import dragonshoard.binnie.core.machines.power.ComponentProcess;
+import dragonshoard.binnie.core.machines.power.IProcess;
+import dragonshoard.binnie.genetics.config.ConfigurationMain;
+import dragonshoard.binnie.genetics.genetics.GeneTracker;
+import dragonshoard.binnie.genetics.genetics.SequencerItem;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import com.google.common.base.Preconditions;
 import net.minecraft.item.ItemStack;
 

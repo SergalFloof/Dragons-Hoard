@@ -1,4 +1,4 @@
-package binnie.extratrees.integration.crafttweaker;
+package dragonshoard.binnie.extratrees.integration.crafttweaker;
 
 import crafttweaker.CraftTweakerAPI;
 import crafttweaker.api.item.IIngredient;

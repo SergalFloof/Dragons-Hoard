@@ -1,9 +1,9 @@
-package binnie.core.genetics;
+package dragonshoard.binnie.core.genetics;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
 
 public class ForestryAllele {
 	public enum Lifespan {
@@ -18,7 +18,7 @@ public class ForestryAllele {
 		Longest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.lifespan" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.lifespan" + this.toString());
 		}
 	}
 
@@ -32,7 +32,7 @@ public class ForestryAllele {
 		Fastest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.speed" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.speed" + this.toString());
 		}
 	}
 
@@ -43,7 +43,7 @@ public class ForestryAllele {
 		Maximum;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.fertility" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.fertility" + this.toString());
 		}
 	}
 
@@ -58,7 +58,7 @@ public class ForestryAllele {
 		Maximum;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.flowering" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.flowering" + this.toString());
 		}
 	}
 
@@ -69,7 +69,7 @@ public class ForestryAllele {
 		Largest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.territory" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.territory" + this.toString());
 		}
 	}
 
@@ -83,7 +83,7 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.sappiness" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.sappiness" + this.toString());
 		}
 	}
 
@@ -98,7 +98,7 @@ public class ForestryAllele {
 		Gigantic;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.height" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.height" + this.toString());
 		}
 	}
 
@@ -112,7 +112,7 @@ public class ForestryAllele {
 		Largest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.size" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.size" + this.toString());
 		}
 	}
 
@@ -126,7 +126,7 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.saplings" + name());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.saplings" + name());
 		}
 	}
 
@@ -140,7 +140,7 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.yield" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.yield" + this.toString());
 		}
 	}
 
@@ -154,7 +154,7 @@ public class ForestryAllele {
 		Fastest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.maturation" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.maturation" + this.toString());
 		}
 	}
 
@@ -167,7 +167,7 @@ public class ForestryAllele {
 		}
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.bool" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.bool" + this.toString());
 		}
 	}
 
@@ -175,7 +175,7 @@ public class ForestryAllele {
 		Tropical;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.growth" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.growth" + this.toString());
 		}
 	}
 
@@ -192,7 +192,7 @@ public class ForestryAllele {
 		Int10;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.i" + (this.ordinal() + 1) + 'd');
+			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.i" + (this.ordinal() + 1) + 'd');
 		}
 	}
 
@@ -231,7 +231,7 @@ public class ForestryAllele {
 		Demonic;
 
 		public IAlleleBeeSpecies getAllele() {
-			return (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("forestry.species" + this.toString());
+			return (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.species" + this.toString());
 		}
 
 		public IAllele[] getTemplate() {

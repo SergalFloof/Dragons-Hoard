@@ -1,8 +1,8 @@
-package binnie.botany.models;
+package dragonshoard.binnie.botany.models;
 
-import binnie.botany.api.genetics.IFlowerType;
-import binnie.botany.blocks.BlockFlower;
-import binnie.core.Constants;
+import dragonshoard.binnie.botany.api.genetics.IFlowerType;
+import dragonshoard.binnie.botany.blocks.BlockFlower;
+import dragonshoard.binnie.core.Constants;
 import com.google.common.collect.Maps;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;

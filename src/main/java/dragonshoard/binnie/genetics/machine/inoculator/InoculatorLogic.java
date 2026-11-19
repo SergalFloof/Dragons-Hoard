@@ -1,20 +1,20 @@
-package binnie.genetics.machine.inoculator;
+package dragonshoard.binnie.genetics.machine.inoculator;
 
-import binnie.core.api.genetics.IGene;
-import binnie.core.machines.Machine;
-import binnie.core.machines.MachineUtil;
-import binnie.core.machines.errors.ErrorState;
-import binnie.core.machines.power.ComponentProcess;
-import binnie.core.machines.power.IProcess;
-import binnie.core.util.I18N;
-import binnie.genetics.api.IItemSerum;
-import binnie.genetics.config.ConfigurationMain;
-import binnie.genetics.genetics.Engineering;
-import binnie.genetics.machine.GeneticsErrorCode;
-import binnie.genetics.machine.splicer.Splicer;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachineUtil;
+import dragonshoard.binnie.core.machines.errors.ErrorState;
+import dragonshoard.binnie.core.machines.power.ComponentProcess;
+import dragonshoard.binnie.core.machines.power.IProcess;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.api.IItemSerum;
+import dragonshoard.binnie.genetics.config.ConfigurationMain;
+import dragonshoard.binnie.genetics.genetics.Engineering;
+import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
+import dragonshoard.binnie.genetics.machine.splicer.Splicer;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IIndividual;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;

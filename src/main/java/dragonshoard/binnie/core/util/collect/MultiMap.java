@@ -1,4 +1,4 @@
-package binnie.core.util.collect;
+package dragonshoard.binnie.core.util.collect;
 
 import java.util.Collection;
 import java.util.HashMap;

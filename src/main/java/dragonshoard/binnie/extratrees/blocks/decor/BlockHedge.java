@@ -1,9 +1,9 @@
-package binnie.extratrees.blocks.decor;
+package dragonshoard.binnie.extratrees.blocks.decor;
 
-import forestry.api.arboriculture.EnumLeafType;
-import forestry.api.core.Tabs;
-import forestry.arboriculture.ModuleArboriculture;
-import forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.api.arboriculture.EnumLeafType;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.arboriculture.ModuleArboriculture;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockFenceGate;

@@ -9,7 +9,7 @@ import net.minecraft.core.Vec3i;
  * UID is created like this:
  * modId + '.' + category + WordUtils.capitalize(valueName);
  * For Example:
- * modId:forestry, category:height, valueName:smallest => forestry.heightSmallest
+ * modId:forestry, category:height, valueName:smallest => dragonshoard.forestry.heightSmallest
  * This is mainly for legacy compatibility and may change in future major versions.
  * <p>
  * <p>
@@ -21,10 +21,10 @@ import net.minecraft.core.Vec3i;
  * <p>
  * For example:
  * en_US
- * forestry.allele.smallest=Smallest
+ * dragonshoard.forestry.allele.smallest=Smallest
  * ru_RU
- * forestry.allele.smallest=????? ?????????
- * forestry.allele.height.smallest=????? ??????
+ * dragonshoard.forestry.allele.smallest=????? ?????????
+ * dragonshoard.forestry.allele.height.smallest=????? ??????
  */
 public interface IAlleleFactory {
 	/**

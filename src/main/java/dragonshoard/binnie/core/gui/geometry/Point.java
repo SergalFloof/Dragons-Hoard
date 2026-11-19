@@ -1,6 +1,6 @@
-package binnie.core.gui.geometry;
+package dragonshoard.binnie.core.gui.geometry;
 
-import binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.core.api.gui.IPoint;
 
 public class Point implements IPoint {
 	public static final Point ZERO = new Point(0, 0);

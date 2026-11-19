@@ -1,23 +1,23 @@
-package binnie.botany;
+package dragonshoard.binnie.botany;
 
-import binnie.botany.api.genetics.EnumFlowerChromosome;
-import binnie.botany.genetics.TolerancePh;
-import binnie.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
-import binnie.botany.gui.BotanyGUI;
-import binnie.botany.network.PacketID;
-import binnie.botany.proxy.Proxy;
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.gui.IBinnieGUID;
-import binnie.core.modules.BlankModuleContainer;
-import binnie.core.modules.BotanyModuleUIDs;
-import binnie.core.network.BinniePacketHandler;
-import binnie.core.network.IPacketID;
-import binnie.core.proxy.IProxyCore;
-import binnie.genetics.api.GeneticsApi;
-import binnie.genetics.api.acclimatiser.IAcclimatiserManager;
-import binnie.genetics.api.analyst.IAnalystManager;
-import forestry.api.core.ForestryAPI;
+import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
+import dragonshoard.binnie.botany.genetics.TolerancePh;
+import dragonshoard.binnie.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
+import dragonshoard.binnie.botany.gui.BotanyGUI;
+import dragonshoard.binnie.botany.network.PacketID;
+import dragonshoard.binnie.botany.proxy.Proxy;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.IBinnieGUID;
+import dragonshoard.binnie.core.modules.BlankModuleContainer;
+import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
+import dragonshoard.binnie.core.network.BinniePacketHandler;
+import dragonshoard.binnie.core.network.IPacketID;
+import dragonshoard.binnie.core.proxy.IProxyCore;
+import dragonshoard.binnie.genetics.api.GeneticsApi;
+import dragonshoard.binnie.genetics.api.acclimatiser.IAcclimatiserManager;
+import dragonshoard.binnie.genetics.api.analyst.IAnalystManager;
+import dragonshoard.forestry.api.core.ForestryAPI;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -40,7 +40,7 @@ public class Botany extends BlankModuleContainer {
 	@Mod.Instance(Constants.BOTANY_MOD_ID)
 	public static Botany instance;
 	@SuppressWarnings("NullableProblems")
-	@SidedProxy(clientSide = "binnie.botany.proxy.ProxyClient", serverSide = "binnie.botany.proxy.ProxyServer")
+	@SidedProxy(clientSide = "dragonshoard.binnie.botany.proxy.ProxyClient", serverSide = "dragonshoard.binnie.botany.proxy.ProxyServer")
 	public static Proxy proxy;
 
 	@Mod.EventHandler

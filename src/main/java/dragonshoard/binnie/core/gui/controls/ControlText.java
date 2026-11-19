@@ -1,14 +1,14 @@
-package binnie.core.gui.controls;
+package dragonshoard.binnie.core.gui.controls;
 
-import binnie.core.api.gui.IArea;
-import binnie.core.api.gui.IPoint;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.controls.core.IControlValue;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.geometry.TextJustification;
-import binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.core.api.gui.IArea;
+import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

@@ -1,6 +1,6 @@
-package binnie.core.gui.minecraft;
+package dragonshoard.binnie.core.gui.minecraft;
 
-import binnie.core.gui.window.Panel;
+import dragonshoard.binnie.core.gui.window.Panel;
 
 public class MinecraftGUI {
 	public enum PanelType implements Panel.IPanelType {

@@ -1,10 +1,10 @@
-package binnie.genetics.machine.lab;
+package dragonshoard.binnie.genetics.machine.lab;
 
-import binnie.core.api.gui.IGuiItem;
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.component.IInteraction;
-import binnie.core.machines.network.INetwork;
+import dragonshoard.binnie.core.api.gui.IGuiItem;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.component.IInteraction;
+import dragonshoard.binnie.core.machines.network.INetwork;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

@@ -1,8 +1,8 @@
-package binnie.core.machines.transfer;
+package dragonshoard.binnie.core.machines.transfer;
 
-import binnie.core.machines.inventory.IInventorySlots;
-import binnie.core.machines.inventory.InventorySlot;
-import binnie.core.machines.power.ITankMachine;
+import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
+import dragonshoard.binnie.core.machines.inventory.InventorySlot;
+import dragonshoard.binnie.core.machines.power.ITankMachine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;

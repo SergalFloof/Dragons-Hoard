@@ -1,7 +1,7 @@
-package binnie.genetics.integration.jei.polymeriser;
+package dragonshoard.binnie.genetics.integration.jei.polymeriser;
 
-import binnie.genetics.item.GeneticLiquid;
-import binnie.genetics.machine.polymeriser.PolymeriserLogic;
+import dragonshoard.binnie.genetics.item.GeneticLiquid;
+import dragonshoard.binnie.genetics.machine.polymeriser.PolymeriserLogic;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.init.Items;

@@ -7,19 +7,19 @@ public class GenericRatings {
 
 	public static String rateMetabolism(int metabolism) {
 		if (metabolism >= 19) {
-			return Translator.translateToLocal("forestry.allele.highest");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.highest");
 		} else if (metabolism >= 16) {
-			return Translator.translateToLocal("forestry.allele.higher");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.higher");
 		} else if (metabolism >= 13) {
-			return Translator.translateToLocal("forestry.allele.high");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.high");
 		} else if (metabolism >= 10) {
-			return Translator.translateToLocal("forestry.allele.average");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.average");
 		} else if (metabolism >= 7) {
-			return Translator.translateToLocal("forestry.allele.slow");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.slow");
 		} else if (metabolism >= 4) {
-			return Translator.translateToLocal("forestry.allele.slower");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.slower");
 		} else {
-			return Translator.translateToLocal("forestry.allele.slowest");
+			return Translator.translateToLocal("dragonshoard.forestry.allele.slowest");
 		}
 	}
 

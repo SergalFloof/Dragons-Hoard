@@ -1,11 +1,13 @@
-package binnie.botany.api;
 
-import net.minecraft.util.IStringSerializable;
-import net.minecraft.util.text.TextFormatting;
+package dragonshoard.binnie.botany.api;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.util.StringRepresentable;
 
 import javax.annotation.Nullable;
 
-public interface IBotanyColored extends IStringSerializable {
-	@Nullable
-	TextFormatting getColor();
+public interface IBotanyColored extends StringRepresentable {
+
+    @Nullable
+    ChatFormatting getColor();
 }

@@ -1,10 +1,10 @@
-package binnie.botany.machines;
+package dragonshoard.binnie.botany.machines;
 
-import binnie.botany.Botany;
-import binnie.botany.gui.BotanyGUI;
-import binnie.core.machines.Machine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.component.IInteraction;
+import dragonshoard.binnie.botany.Botany;
+import dragonshoard.binnie.botany.gui.BotanyGUI;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.component.IInteraction;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumFacing;

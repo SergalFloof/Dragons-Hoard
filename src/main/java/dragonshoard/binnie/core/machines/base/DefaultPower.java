@@ -1,9 +1,9 @@
-package binnie.core.machines.base;
+package dragonshoard.binnie.core.machines.base;
 
-import binnie.core.Constants;
-import binnie.core.machines.power.IPoweredMachine;
-import binnie.core.machines.power.PowerInfo;
-import binnie.core.machines.power.PowerInterface;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.machines.power.IPoweredMachine;
+import dragonshoard.binnie.core.machines.power.PowerInfo;
+import dragonshoard.binnie.core.machines.power.PowerInterface;
 import buildcraft.api.mj.IMjConnector;
 import ic2.api.energy.tile.IEnergyEmitter;
 import net.minecraft.util.EnumFacing;

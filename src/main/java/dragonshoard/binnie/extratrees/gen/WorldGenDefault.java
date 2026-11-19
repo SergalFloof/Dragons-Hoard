@@ -1,8 +1,8 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import binnie.extratrees.worldgen.BlockTypeLog;
-import binnie.extratrees.worldgen.WorldGenBlockType;
-import forestry.api.world.ITreeGenData;
+import dragonshoard.binnie.extratrees.worldgen.BlockTypeLog;
+import dragonshoard.binnie.extratrees.worldgen.WorldGenBlockType;
+import dragonshoard.forestry.api.world.ITreeGenData;
 
 public class WorldGenDefault extends BinnieWorldGenTree {
 	public WorldGenDefault(final ITreeGenData tree) {

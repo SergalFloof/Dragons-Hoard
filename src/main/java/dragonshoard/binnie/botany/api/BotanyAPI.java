@@ -1,8 +1,8 @@
-package binnie.botany.api;
+package dragonshoard.binnie.botany.api;
 
-import binnie.botany.api.gardening.IGardeningManager;
-import binnie.botany.api.genetics.IFlowerFactory;
-import binnie.botany.api.genetics.IFlowerRoot;
+import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
+import dragonshoard.binnie.botany.api.genetics.IFlowerFactory;
+import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
 
 public class BotanyAPI {
 	/**

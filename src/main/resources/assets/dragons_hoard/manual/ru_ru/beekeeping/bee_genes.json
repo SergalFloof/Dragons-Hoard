@@ -2,7 +2,7 @@
 	"title": "Bee Genes",
 	"icon":{
 		"item": "forestry:bee_larvae_ge",
-		"nbt": "{Genome:{Chromosomes:[{UID1:\"forestry.speciesDiligent\",UID0:\"forestry.speciesDiligent\",Slot:0b}]}}"
+		"nbt": "{Genome:{Chromosomes:[{UID1:\"dragonshoard.forestry.speciesDiligent\",UID0:\"dragonshoard.forestry.speciesDiligent\",Slot:0b}]}}"
 	},
 	"content": [
 		[

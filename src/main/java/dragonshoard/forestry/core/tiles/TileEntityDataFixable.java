@@ -14,7 +14,7 @@ public final class TileEntityDataFixable {
         String oldName = compound.getString("id")
                 .replace("minecraft:", "");
 
-        if (oldName.startsWith("forestry.")) {
+        if (oldName.startsWith("dragonshoard.forestry.")) {
             String remappedName =
                     MigrationHelper.getRemappedTileName(oldName);
 

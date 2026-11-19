@@ -1,7 +1,7 @@
-package binnie.extratrees.integration.jei.brewery;
+package dragonshoard.binnie.extratrees.integration.jei.brewery;
 
-import binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
-import binnie.extratrees.api.recipes.IBreweryRecipe;
+import dragonshoard.binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
+import dragonshoard.binnie.extratrees.api.recipes.IBreweryRecipe;
 
 import java.util.ArrayList;
 import java.util.List;

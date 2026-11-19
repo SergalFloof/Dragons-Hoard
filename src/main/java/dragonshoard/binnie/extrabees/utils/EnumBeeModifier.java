@@ -1,7 +1,7 @@
-package binnie.extrabees.utils;
+package dragonshoard.binnie.extrabees.utils;
 
-import binnie.core.ModId;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.util.I18N;
 
 public enum EnumBeeModifier {
 	TERRITORY,

@@ -1,4 +1,4 @@
-package binnie.core.network.packet;
+package dragonshoard.binnie.core.network.packet;
 
 import java.util.ArrayList;
 import java.util.List;

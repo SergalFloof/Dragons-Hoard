@@ -1,28 +1,33 @@
-package binnie.botany.api.genetics;
 
-import binnie.botany.api.gardening.EnumAcidity;
-import binnie.botany.api.gardening.EnumMoisture;
-import forestry.api.core.IModelManager;
-import forestry.api.genetics.IAlleleProperty;
-import forestry.api.genetics.IAlleleSpecies;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+package dragonshoard.binnie.botany.api.genetics;
+
+import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
+import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
+
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.genetics.IAlleleProperty;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.item.Item;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface IAlleleFlowerSpecies extends IAlleleSpecies, IAlleleProperty<IAlleleFlowerSpecies> {
-	IFlowerType getType();
 
-	EnumAcidity getPH();
+    IFlowerType getType();
 
-	EnumMoisture getMoisture();
+    EnumAcidity getPH();
 
-	@SideOnly(Side.CLIENT)
-	int getFlowerColor(EnumFlowerStage type, int renderPass);
+    EnumMoisture getMoisture();
 
-	@SideOnly(Side.CLIENT)
-	ModelResourceLocation getFlowerModel(EnumFlowerStage type, boolean flowered);
+    @OnlyIn(Dist.CLIENT)
+    int getFlowerColor(EnumFlowerStage type, int renderPass);
 
-	@SideOnly(Side.CLIENT)
-	void registerModels(Item item, IModelManager manager, EnumFlowerStage type);
+    @OnlyIn(Dist.CLIENT)
+    ModelResourceLocation getFlowerModel(EnumFlowerStage type, boolean flowered);
+
+    @OnlyIn(Dist.CLIENT)
+    void registerModels(Item item, IModelManager manager, EnumFlowerStage type);
 }

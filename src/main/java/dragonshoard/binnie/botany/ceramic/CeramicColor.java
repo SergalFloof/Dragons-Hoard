@@ -1,9 +1,9 @@
-package binnie.botany.ceramic;
+package dragonshoard.binnie.botany.ceramic;
 
-import binnie.botany.api.genetics.EnumFlowerColor;
-import binnie.botany.modules.ModuleCeramic;
-import binnie.core.block.TileEntityMetadata;
-import binnie.design.api.IDesignMaterial;
+import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
+import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.core.block.TileEntityMetadata;
+import dragonshoard.binnie.design.api.IDesignMaterial;
 import net.minecraft.item.ItemStack;
 
 import java.util.LinkedHashMap;

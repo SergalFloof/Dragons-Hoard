@@ -1,15 +1,15 @@
-package binnie.core.gui.minecraft.control;
+package dragonshoard.binnie.core.gui.minecraft.control;
 
-import binnie.core.ModId;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.KeyBindings;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.resource.textures.CraftGUITexture;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.KeyBindings;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

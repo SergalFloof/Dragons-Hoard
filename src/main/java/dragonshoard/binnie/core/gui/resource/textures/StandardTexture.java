@@ -1,8 +1,8 @@
-package binnie.core.gui.resource.textures;
+package dragonshoard.binnie.core.gui.resource.textures;
 
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.Border;
-import binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.Border;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

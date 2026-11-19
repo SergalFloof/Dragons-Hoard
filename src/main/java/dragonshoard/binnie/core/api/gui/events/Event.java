@@ -1,6 +1,6 @@
-package binnie.core.api.gui.events;
+package dragonshoard.binnie.core.api.gui.events;
 
-import binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.api.gui.IWidget;
 
 public class Event {
 	private final IWidget origin;

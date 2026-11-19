@@ -1,15 +1,15 @@
-package binnie.core.gui.renderer;
+package dragonshoard.binnie.core.gui.renderer;
 
-import binnie.core.BinnieCore;
-import binnie.core.api.gui.Alignment;
-import binnie.core.api.gui.IArea;
-import binnie.core.api.gui.IBorder;
-import binnie.core.api.gui.IPoint;
-import binnie.core.api.gui.ITexture;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.resource.stylesheet.IStyleSheet;
-import binnie.core.gui.resource.stylesheet.StyleSheetManager;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.binnie.core.api.gui.IArea;
+import dragonshoard.binnie.core.api.gui.IBorder;
+import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.core.api.gui.ITexture;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.resource.stylesheet.IStyleSheet;
+import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.GlStateManager;

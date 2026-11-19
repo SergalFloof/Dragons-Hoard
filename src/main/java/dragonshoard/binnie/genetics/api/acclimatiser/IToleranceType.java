@@ -1,6 +1,6 @@
-package binnie.genetics.api.acclimatiser;
+package dragonshoard.binnie.genetics.api.acclimatiser;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public interface IToleranceType {
 	float getEffect(final ItemStack stack);

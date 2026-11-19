@@ -1,4 +1,4 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
 enum AccessDirection {
 	BOTH,

@@ -1051,7 +1051,7 @@ public final class FactoryRecipeRegistration {
     private static void registerCircuitUpgradeRecipes() {
         ICircuitLayout layout =
                 ChipsetManager.circuitRegistry.getLayout(
-                        "forestry.machine.upgrade"
+                        "dragonshoard.forestry.machine.upgrade"
                 );
 
         if (layout == null) {

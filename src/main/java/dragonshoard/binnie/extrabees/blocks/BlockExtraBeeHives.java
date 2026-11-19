@@ -1,15 +1,15 @@
-package binnie.extrabees.blocks;
+package dragonshoard.binnie.extrabees.blocks;
 
-import binnie.core.util.TileUtil;
-import binnie.extrabees.blocks.type.EnumHiveType;
-import binnie.extrabees.modules.ModuleCore;
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IHiveDrop;
-import forestry.api.apiculture.IHiveTile;
-import forestry.api.core.Tabs;
-import forestry.apiculture.tiles.TileHive;
+import dragonshoard.binnie.core.util.TileUtil;
+import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.api.apiculture.IHiveTile;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.apiculture.tiles.TileHive;
 import net.minecraft.block.Block;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.properties.PropertyEnum;

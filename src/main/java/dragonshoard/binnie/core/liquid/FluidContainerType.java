@@ -1,7 +1,7 @@
-package binnie.core.liquid;
+package dragonshoard.binnie.core.liquid;
 
-import binnie.core.Mods;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -50,10 +50,10 @@ public enum FluidContainerType {
 	public ItemStack getEmpty() {
 		switch (this) {
 			case CAN: {
-				return Mods.Forestry.stack("can");
+				return Mods.dragonshoard.forestry.stack("can");
 			}
 			case CAPSULE: {
-				return Mods.Forestry.stack("capsule");
+				return Mods.dragonshoard.forestry.stack("capsule");
 			}
 			case CYLINDER:
 			case GLASS: {
@@ -64,7 +64,7 @@ public enum FluidContainerType {
 				}
 			}
 			case REFRACTORY: {
-				return Mods.Forestry.stack("refractory");
+				return Mods.dragonshoard.forestry.stack("refractory");
 			}
 			default: {
 				throw new IllegalArgumentException("Unknown container: " + this);

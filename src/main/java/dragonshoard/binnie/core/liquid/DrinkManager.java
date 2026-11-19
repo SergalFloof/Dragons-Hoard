@@ -1,4 +1,4 @@
-package binnie.core.liquid;
+package dragonshoard.binnie.core.liquid;
 
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;

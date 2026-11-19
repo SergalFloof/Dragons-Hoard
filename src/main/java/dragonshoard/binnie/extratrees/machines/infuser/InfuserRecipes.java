@@ -1,4 +1,4 @@
-package binnie.extratrees.machines.infuser;
+package dragonshoard.binnie.extratrees.machines.infuser;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.Fluid;

@@ -1,10 +1,10 @@
-package binnie.core.gui.resource.textures;
+package dragonshoard.binnie.core.gui.resource.textures;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.resource.BinnieResource;
-import binnie.core.resource.IBinnieTexture;
-import binnie.core.resource.ResourceType;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.ResourceType;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -34,7 +34,7 @@ public enum CraftGUITextureSheet implements IBinnieTexture {
 	@SideOnly(Side.CLIENT)
 	public BinnieResource getTexture() {
 		if (resource == null) {
-			resource = Binnie.RESOURCE.getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "craftgui-" + name);
+			resource = dragonshoard.binnie.RESOURCE.getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "craftgui-" + name);
 		}
 		return resource;
 	}

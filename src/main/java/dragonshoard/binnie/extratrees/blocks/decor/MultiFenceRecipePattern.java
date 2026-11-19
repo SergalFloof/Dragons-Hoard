@@ -1,7 +1,7 @@
-package binnie.extratrees.blocks.decor;
+package dragonshoard.binnie.extratrees.blocks.decor;
 
-import binnie.extratrees.wood.WoodManager;
-import binnie.extratrees.wood.planks.IPlankType;
+import dragonshoard.binnie.extratrees.wood.WoodManager;
+import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
 import net.minecraft.item.ItemStack;
 
 public class MultiFenceRecipePattern {

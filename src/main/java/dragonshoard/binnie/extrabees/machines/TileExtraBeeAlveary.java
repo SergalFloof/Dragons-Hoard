@@ -1,17 +1,17 @@
-package binnie.extrabees.machines;
+package dragonshoard.binnie.extrabees.machines;
 
-import binnie.core.machines.IMachine;
-import binnie.core.machines.TileEntityMachine;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.TileEntityMachine;
 import com.mojang.authlib.GameProfile;
-import forestry.api.apiculture.DefaultBeeListener;
-import forestry.api.apiculture.DefaultBeeModifier;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.multiblock.IAlvearyComponent;
-import forestry.api.multiblock.IMultiblockComponent;
-import forestry.api.multiblock.IMultiblockController;
-import forestry.api.multiblock.IMultiblockLogicAlveary;
-import forestry.api.multiblock.MultiblockManager;
+import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
+import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.multiblock.IAlvearyComponent;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.forestry.api.multiblock.IMultiblockController;
+import dragonshoard.forestry.api.multiblock.IMultiblockLogicAlveary;
+import dragonshoard.forestry.api.multiblock.MultiblockManager;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 

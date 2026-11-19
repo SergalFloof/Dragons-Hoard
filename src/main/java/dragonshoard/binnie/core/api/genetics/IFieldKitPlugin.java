@@ -1,8 +1,8 @@
-package binnie.core.api.genetics;
+package dragonshoard.binnie.core.api.genetics;
 
-import binnie.core.api.gui.IPoint;
-import binnie.core.api.gui.ITexture;
-import forestry.api.genetics.IChromosomeType;
+import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.core.api.gui.ITexture;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
 
 import java.util.Map;
 

@@ -1,6 +1,6 @@
-package binnie.core.gui.resource.stylesheet;
+package dragonshoard.binnie.core.gui.resource.stylesheet;
 
-import binnie.core.gui.resource.textures.Texture;
+import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

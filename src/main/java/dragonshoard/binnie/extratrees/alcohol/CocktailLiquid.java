@@ -1,7 +1,7 @@
-package binnie.extratrees.alcohol;
+package dragonshoard.binnie.extratrees.alcohol;
 
-import binnie.core.liquid.FluidType;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.liquid.FluidType;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraftforge.fluids.FluidStack;
 
 public class CocktailLiquid implements ICocktailLiquid {

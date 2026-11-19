@@ -1,4 +1,4 @@
-package binnie.genetics.proxy;
+package dragonshoard.binnie.genetics.proxy;
 
 public class ProxyServer extends Proxy implements IGeneticsProxy {
 }

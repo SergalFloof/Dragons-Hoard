@@ -1,10 +1,10 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.IInitializable;
-import binnie.core.machines.MachineGroup;
-import binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.binnie.core.util.RecipeUtil;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;

@@ -1,8 +1,8 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.machines.IMachine;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.core.machines.network.INetwork;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.core.machines.network.INetwork;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;

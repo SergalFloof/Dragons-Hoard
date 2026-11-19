@@ -1,7 +1,7 @@
-package binnie.core.proxy;
+package dragonshoard.binnie.core.proxy;
 
-import binnie.core.ModId;
-import binnie.core.util.Log;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.util.Log;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.util.ResourceLocation;

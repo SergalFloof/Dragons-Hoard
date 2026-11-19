@@ -1,77 +1,106 @@
-package binnie.core.integration.extrabees;
+package dragonshoard.binnie.core.integration.extrabees;
 
-import binnie.core.IInitializable;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAlleleSpecies;
-import net.minecraft.block.Block;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+
+import net.minecraftforge.fml.ModList;
 
 import javax.annotation.Nullable;
 
 public class ExtraBeesIntegration implements IInitializable {
 
-	private static final boolean loaded;
-	@Nullable
-	private static IAlleleBeeSpecies water;
-	@Nullable
-	private static IAlleleBeeSpecies rock;
-	@Nullable
-	private static IAlleleBeeSpecies basalt;
-	@Nullable
-	private static IAlleleBeeSpecies marble;
-	private static Block hive;
+    private static final boolean loaded;
 
-	static {
-		loaded = Loader.isModLoaded("extrabees");
-	}
+    @Nullable
+    private static IAlleleBeeSpecies water;
 
-	public static boolean isLoaded() {
-		return loaded;
-	}
+    @Nullable
+    private static IAlleleBeeSpecies rock;
 
-	@Override
-	public void preInit() {
+    @Nullable
+    private static IAlleleBeeSpecies basalt;
 
-	}
+    @Nullable
+    private static IAlleleBeeSpecies marble;
 
-	@Override
-	public void init() {
-		hive = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("extrabees", "hive"));
-	}
+    @Nullable
+    private static Block hive;
 
-	@Override
-	public void postInit() {
-		water = getExtraBeesSpecies("water");
-		rock = getExtraBeesSpecies("rock");
-		basalt = getExtraBeesSpecies("basalt");
-		marble = getExtraBeesSpecies("marble");
-	}
+    static {
+        loaded = ModList.get().isLoaded("extrabees");
+    }
 
-	public static ItemStack getHive(@Nullable IAlleleSpecies speciesCurrent) {
-		if (speciesCurrent == null || ExtraBeesIntegration.hive == null) {
-			return ItemStack.EMPTY;
-		}
-		if (speciesCurrent == ExtraBeesIntegration.water) {
-			return new ItemStack(ExtraBeesIntegration.hive, 1, 0);
-		}
-		if (speciesCurrent == ExtraBeesIntegration.rock) {
-			return new ItemStack(ExtraBeesIntegration.hive, 1, 1);
-		}
-		if (speciesCurrent == ExtraBeesIntegration.basalt) {
-			return new ItemStack(ExtraBeesIntegration.hive, 1, 2);
-		}
-		if (speciesCurrent == ExtraBeesIntegration.marble) {
-			return new ItemStack(ExtraBeesIntegration.hive, 1, 3);
-		}
-		return ItemStack.EMPTY;
-	}
+    public static boolean isLoaded() {
+        return loaded;
+    }
 
-	@Nullable
-	private IAlleleBeeSpecies getExtraBeesSpecies(String species) {
-		return (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("extrabees.species." + species);
-	}
+    @Override
+    public void preInit() {
+    }
+
+    @Override
+    public void init() {
+        if (!loaded) {
+            return;
+        }
+
+        ResourceLocation hiveId = new ResourceLocation("extrabees", "hive");
+
+        Block registeredHive = BuiltInRegistries.BLOCK.get(hiveId);
+
+        if (registeredHive != BuiltInRegistries.BLOCK.get(
+                new ResourceLocation("minecraft", "air"))) {
+            hive = registeredHive;
+        }
+    }
+
+    @Override
+    public void postInit() {
+        if (!loaded) {
+            return;
+        }
+
+        water = getExtraBeesSpecies("water");
+        rock = getExtraBeesSpecies("rock");
+        basalt = getExtraBeesSpecies("basalt");
+        marble = getExtraBeesSpecies("marble");
+    }
+
+    public static ItemStack getHive(@Nullable IAlleleSpecies speciesCurrent) {
+        if (speciesCurrent == null || hive == null) {
+            return ItemStack.EMPTY;
+        }
+
+        if (speciesCurrent == water) {
+            return new ItemStack(hive, 1);
+        }
+
+        if (speciesCurrent == rock) {
+            return new ItemStack(hive, 1);
+        }
+
+        if (speciesCurrent == basalt) {
+            return new ItemStack(hive, 1);
+        }
+
+        if (speciesCurrent == marble) {
+            return new ItemStack(hive, 1);
+        }
+
+        return ItemStack.EMPTY;
+    }
+
+    @Nullable
+    private IAlleleBeeSpecies getExtraBeesSpecies(String species) {
+        return (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele(
+            "extrabees.species." + species
+        );
+    }
 }

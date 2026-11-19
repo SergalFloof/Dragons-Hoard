@@ -1,16 +1,16 @@
-package binnie.genetics.machine.sequencer;
+package dragonshoard.binnie.genetics.machine.sequencer;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.ControlText;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.TextJustification;
-import binnie.core.gui.minecraft.MinecraftGUI;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.minecraft.control.ControlProgressBase;
-import binnie.core.gui.window.Panel;
-import binnie.core.machines.IMachine;
-import binnie.core.machines.Machine;
-import binnie.core.machines.MachineUtil;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
+import dragonshoard.binnie.core.gui.window.Panel;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachineUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 

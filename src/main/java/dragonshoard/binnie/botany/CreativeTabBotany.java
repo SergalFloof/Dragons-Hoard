@@ -1,6 +1,6 @@
-package binnie.botany;
+package dragonshoard.binnie.botany;
 
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;

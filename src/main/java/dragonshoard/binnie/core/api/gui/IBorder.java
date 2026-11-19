@@ -1,4 +1,4 @@
-package binnie.core.api.gui;
+package dragonshoard.binnie.core.api.gui;
 
 public interface IBorder {
 	int getTop();

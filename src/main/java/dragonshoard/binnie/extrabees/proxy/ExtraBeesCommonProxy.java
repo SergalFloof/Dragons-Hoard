@@ -1,6 +1,6 @@
-package binnie.extrabees.proxy;
+package dragonshoard.binnie.extrabees.proxy;
 
-import binnie.core.proxy.BinnieModProxy;
+import dragonshoard.binnie.core.proxy.BinnieModProxy;
 import net.minecraft.item.Item;
 
 public class ExtraBeesCommonProxy extends BinnieModProxy {

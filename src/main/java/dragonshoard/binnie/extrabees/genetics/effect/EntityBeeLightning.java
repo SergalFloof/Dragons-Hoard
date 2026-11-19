@@ -1,4 +1,4 @@
-package binnie.extrabees.genetics.effect;
+package dragonshoard.binnie.extrabees.genetics.effect;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;

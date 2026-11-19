@@ -1,11 +1,11 @@
-package binnie.extrabees.items.types;
+package dragonshoard.binnie.extrabees.items.types;
 
-import binnie.core.Mods;
-import binnie.core.util.I18N;
-import binnie.extrabees.modules.ModuleCore;
-import binnie.extrabees.utils.Utils;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.utils.Utils;
 import com.google.common.base.MoreObjects;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -507,7 +507,7 @@ public enum EnumHoneyComb implements IEBEnumItem {
 		@Override
 		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
 			addProduct(honeyDrop, 0.25f);
-			ItemStack compost = Mods.Forestry.stack("fertilizer_bio");
+			ItemStack compost = Mods.dragonshoard.forestry.stack("fertilizer_bio");
 			tryAddProduct(compost, 1.00f);
 		}
 	},
@@ -640,8 +640,8 @@ public enum EnumHoneyComb implements IEBEnumItem {
 
 	public static void addSubtypes() {
 		OreDictionary.registerOre("beeComb", new ItemStack(ModuleCore.comb, 1, 32767));
-		ItemStack beeswax = Mods.Forestry.stack("beeswax");
-		ItemStack honeyDrop = Mods.Forestry.stack("honey_drop");
+		ItemStack beeswax = Mods.dragonshoard.forestry.stack("beeswax");
+		ItemStack honeyDrop = Mods.dragonshoard.forestry.stack("honey_drop");
 		for (EnumHoneyComb comb : values()) {
 			comb.addSubtypes(beeswax, honeyDrop);
 		}

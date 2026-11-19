@@ -1,6 +1,6 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.IBreedingTracker;
+import dragonshoard.forestry.api.genetics.IBreedingTracker;
 
 public interface IBotanistTracker extends IBreedingTracker {
 }

@@ -1,9 +1,9 @@
-package binnie.core.item;
+package dragonshoard.binnie.core.item;
 
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.IInitializable;
-import binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.binnie.core.util.RecipeUtil;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;

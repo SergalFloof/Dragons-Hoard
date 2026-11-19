@@ -1,4 +1,4 @@
-package binnie.design.api;
+package dragonshoard.binnie.design.api;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraftforge.fml.relauncher.Side;

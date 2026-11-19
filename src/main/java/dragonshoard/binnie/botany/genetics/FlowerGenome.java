@@ -1,23 +1,23 @@
-package binnie.botany.genetics;
+package dragonshoard.binnie.botany.genetics;
 
-import binnie.botany.api.BotanyAPI;
-import binnie.botany.api.gardening.EnumAcidity;
-import binnie.botany.api.gardening.EnumMoisture;
-import binnie.botany.api.genetics.EnumFlowerChromosome;
-import binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import binnie.botany.api.genetics.IFlowerGenome;
-import binnie.botany.api.genetics.IFlowerType;
-import binnie.botany.core.BotanyCore;
-import binnie.core.Binnie;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IAlleleFloat;
-import forestry.api.genetics.IAlleleInteger;
-import forestry.api.genetics.IAlleleSpecies;
-import forestry.api.genetics.IAlleleTolerance;
-import forestry.api.genetics.IChromosome;
-import forestry.api.genetics.ISpeciesRoot;
-import forestry.core.genetics.Genome;
+import dragonshoard.binnie.botany.api.BotanyAPI;
+import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
+import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
+import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
+import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
+import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
+import dragonshoard.binnie.botany.api.genetics.IFlowerType;
+import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IAlleleFloat;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.IChromosome;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.Genome;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -118,7 +118,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumAcidity acidity) {
 		int pH = acidity.ordinal();
-		int[] pHTol = Binnie.GENETICS.getTolerance(getTolerancePH());
+		int[] pHTol = dragonshoard.binnie.GENETICS.getTolerance(getTolerancePH());
 		int fPH = getPrimary().getPH().ordinal();
 		return pH >= fPH + pHTol[0] && pH <= fPH + pHTol[1];
 	}
@@ -126,7 +126,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumMoisture moist) {
 		int moisture = moist.ordinal();
-		int[] moistTol = Binnie.GENETICS.getTolerance(getToleranceMoisture());
+		int[] moistTol = dragonshoard.binnie.GENETICS.getTolerance(getToleranceMoisture());
 		int fMoisture = getPrimary().getMoisture().ordinal();
 		return moisture >= fMoisture + moistTol[0] && moisture <= fMoisture + moistTol[1];
 	}
@@ -134,7 +134,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumTemperature temperature) {
 		int temp = temperature.ordinal();
-		int[] tempTol = Binnie.GENETICS.getTolerance(getToleranceTemperature());
+		int[] tempTol = dragonshoard.binnie.GENETICS.getTolerance(getToleranceTemperature());
 		int fTemp = getPrimary().getTemperature().ordinal();
 		return temp >= fTemp + tempTol[0] && temp <= fTemp + tempTol[1];
 	}

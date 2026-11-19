@@ -1,9 +1,9 @@
-package binnie.extratrees.kitchen;
+package dragonshoard.binnie.extratrees.kitchen;
 
-import binnie.core.machines.IMachineType;
-import binnie.core.machines.MachinePackage;
-import binnie.core.machines.TileEntityMachine;
-import binnie.extratrees.modules.ModuleKitchen;
+import dragonshoard.binnie.core.machines.IMachineType;
+import dragonshoard.binnie.core.machines.MachinePackage;
+import dragonshoard.binnie.core.machines.TileEntityMachine;
+import dragonshoard.binnie.extratrees.modules.ModuleKitchen;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 
@@ -13,7 +13,7 @@ public enum KitchenMachine implements IMachineType {
 	// TODO implement
 	Worktop(() -> null),
 	Cupboard(() -> null),
-	BottleRack(binnie.extratrees.kitchen.BottleRack.PackageBottleRack::new);
+	BottleRack(dragonshoard.binnie.extratrees.kitchen.BottleRack.PackageBottleRack::new);
 
 	private final Supplier<MachinePackage> supplier;
 

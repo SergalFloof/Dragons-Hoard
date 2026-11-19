@@ -1,6 +1,6 @@
-package binnie.core.item;
+package dragonshoard.binnie.core.item;
 
-import forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;

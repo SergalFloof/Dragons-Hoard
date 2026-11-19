@@ -1,6 +1,6 @@
-package binnie.extratrees.blocks.property;
+package dragonshoard.binnie.extratrees.blocks.property;
 
-import binnie.extratrees.genetics.ETTreeDefinition;
+import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import com.google.common.base.Predicate;
 
 import javax.annotation.Nullable;

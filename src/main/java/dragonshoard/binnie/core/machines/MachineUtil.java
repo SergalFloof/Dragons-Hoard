@@ -1,11 +1,11 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
-import binnie.core.machines.inventory.IChargedSlots;
-import binnie.core.machines.power.IPoweredMachine;
-import binnie.core.machines.power.IProcess;
-import binnie.core.machines.power.ITankMachine;
-import binnie.core.machines.power.PowerSystem;
-import binnie.core.util.ItemStackSet;
+import dragonshoard.binnie.core.machines.inventory.IChargedSlots;
+import dragonshoard.binnie.core.machines.power.IPoweredMachine;
+import dragonshoard.binnie.core.machines.power.IProcess;
+import dragonshoard.binnie.core.machines.power.ITankMachine;
+import dragonshoard.binnie.core.machines.power.PowerSystem;
+import dragonshoard.binnie.core.util.ItemStackSet;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;

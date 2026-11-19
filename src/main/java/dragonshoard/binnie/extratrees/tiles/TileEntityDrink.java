@@ -1,4 +1,4 @@
-package binnie.extratrees.tiles;
+package dragonshoard.binnie.extratrees.tiles;
 
 import net.minecraft.tileentity.TileEntity;
 

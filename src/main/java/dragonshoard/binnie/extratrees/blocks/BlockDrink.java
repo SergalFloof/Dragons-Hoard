@@ -1,6 +1,6 @@
-package binnie.extratrees.blocks;
+package dragonshoard.binnie.extratrees.blocks;
 
-import binnie.extratrees.tiles.TileEntityDrink;
+import dragonshoard.binnie.extratrees.tiles.TileEntityDrink;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;

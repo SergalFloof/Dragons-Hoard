@@ -1,9 +1,9 @@
-package binnie.core.gui.controls;
+package dragonshoard.binnie.core.gui.controls;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.geometry.TextJustification;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.geometry.TextJustification;
 
 public class ControlTextCentered extends ControlText {
 	public ControlTextCentered(final IWidget parent, final int y, final String text) {

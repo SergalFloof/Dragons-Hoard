@@ -1,16 +1,16 @@
-package binnie.extrabees.init;
+package dragonshoard.binnie.extrabees.init;
 
-import binnie.extrabees.ExtraBees;
-import binnie.extrabees.blocks.BlockEctoplasm;
-import binnie.extrabees.blocks.BlockExtraBeeHives;
-import binnie.extrabees.blocks.type.EnumHiveType;
-import binnie.extrabees.genetics.ExtraBeeDefinition;
-import binnie.extrabees.modules.ModuleCore;
-import binnie.extrabees.utils.HiveDrop;
-import binnie.extrabees.utils.Utils;
-import binnie.extrabees.utils.config.ConfigurationMain;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.binnie.extrabees.blocks.BlockEctoplasm;
+import dragonshoard.binnie.extrabees.blocks.BlockExtraBeeHives;
+import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
+import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.utils.HiveDrop;
+import dragonshoard.binnie.extrabees.utils.Utils;
+import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 
 public final class BlockRegister {
 

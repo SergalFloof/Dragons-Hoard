@@ -1,7 +1,7 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineComponent;
 import net.minecraft.inventory.IInventory;
 
 public abstract class ComponentInventory extends MachineComponent implements IInventory {

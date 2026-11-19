@@ -1,13 +1,13 @@
-package binnie.core.gui.controls;
+package dragonshoard.binnie.core.gui.controls;
 
-import binnie.core.Binnie;
-import binnie.core.api.genetics.IBreedingSystem;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.minecraft.control.ControlItemDisplay;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IIndividual;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
 
@@ -18,7 +18,7 @@ public class ControlIndividualDisplay extends ControlItemDisplay implements IToo
 
 	public ControlIndividualDisplay(IWidget parent, int x, int y, int size, IIndividual ind) {
 		super(parent, x, y, size);
-		IBreedingSystem system = Binnie.GENETICS.getSystem(ind.getGenome().getSpeciesRoot());
+		IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(ind.getGenome().getSpeciesRoot());
 		setItemStack(system.getSpeciesRoot().getMemberStack(ind, system.getDefaultType()));
 		setTooltip();
 	}

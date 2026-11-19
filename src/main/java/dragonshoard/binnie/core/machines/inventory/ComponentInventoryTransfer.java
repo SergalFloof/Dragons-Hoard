@@ -1,9 +1,9 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.transfer.TransferRequest;
-import binnie.core.machines.transfer.TransferResult;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.transfer.TransferRequest;
+import dragonshoard.binnie.core.machines.transfer.TransferResult;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;

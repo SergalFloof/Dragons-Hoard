@@ -1,39 +1,42 @@
-package binnie.botany.api.gardening;
 
-import binnie.botany.api.IBotanyColored;
-import net.minecraft.util.text.TextFormatting;
+package dragonshoard.binnie.botany.api.gardening;
+
+import dragonshoard.binnie.botany.api.IBotanyColored;
+
+import net.minecraft.ChatFormatting;
 
 import javax.annotation.Nullable;
 
 public enum EnumAcidity implements IBotanyColored {
-	ACID(TextFormatting.RED),
-	NEUTRAL(null),
-	ALKALINE(TextFormatting.AQUA);
+    ACID(ChatFormatting.RED),
+    NEUTRAL(null),
+    ALKALINE(ChatFormatting.AQUA);
 
-	@Nullable
-	private final TextFormatting color;
+    @Nullable
+    private final ChatFormatting color;
 
-	EnumAcidity(@Nullable TextFormatting color) {
-		this.color = color;
-	}
+    EnumAcidity(@Nullable ChatFormatting color) {
+        this.color = color;
+    }
 
-	@Override
-	public String getName() {
-		return name().toLowerCase();
-	}
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase();
+    }
 
-	@Override
-	public TextFormatting getColor() {
-		return color;
-	}
+    @Override
+    @Nullable
+    public ChatFormatting getColor() {
+        return color;
+    }
 
-	public static EnumAcidity getFromValue(float rawAcidity) {
-		if (rawAcidity <= -1.0f) {
-			return EnumAcidity.ACID;
-		} else if (rawAcidity >= 1.0f) {
-			return EnumAcidity.ALKALINE;
-		} else {
-			return EnumAcidity.NEUTRAL;
-		}
-	}
+    public static EnumAcidity getFromValue(float rawAcidity) {
+        if (rawAcidity <= -1.0f) {
+            return ACID;
+        } else if (rawAcidity >= 1.0f) {
+            return ALKALINE;
+        } else {
+            return NEUTRAL;
+        }
+    }
 }

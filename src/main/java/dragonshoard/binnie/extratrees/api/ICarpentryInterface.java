@@ -1,7 +1,7 @@
-package binnie.extratrees.api;
+package dragonshoard.binnie.extratrees.api;
 
-import binnie.design.api.IDesignMaterial;
-import net.minecraft.item.ItemStack;
+import dragonshoard.binnie.design.api.IDesignMaterial;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 

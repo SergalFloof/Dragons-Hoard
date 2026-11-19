@@ -1,4 +1,4 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
 public class TileEntityTESRMachine extends TileEntityMachine {
 	public TileEntityTESRMachine() {

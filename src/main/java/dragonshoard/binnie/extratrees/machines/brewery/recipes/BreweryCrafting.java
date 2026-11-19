@@ -1,7 +1,7 @@
-package binnie.extratrees.machines.brewery.recipes;
+package dragonshoard.binnie.extratrees.machines.brewery.recipes;
 
-import binnie.extratrees.api.recipes.IBreweryCrafting;
-import forestry.api.core.INbtWritable;
+import dragonshoard.binnie.extratrees.api.recipes.IBreweryCrafting;
+import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.fluids.FluidStack;

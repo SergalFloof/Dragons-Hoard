@@ -1,4 +1,4 @@
-package binnie.core.config;
+package dragonshoard.binnie.core.config;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

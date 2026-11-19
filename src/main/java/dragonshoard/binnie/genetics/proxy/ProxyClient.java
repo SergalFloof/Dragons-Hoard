@@ -1,7 +1,7 @@
-package binnie.genetics.proxy;
+package dragonshoard.binnie.genetics.proxy;
 
-import binnie.core.Constants;
-import binnie.core.models.ModelManager;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.models.ModelManager;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.relauncher.Side;

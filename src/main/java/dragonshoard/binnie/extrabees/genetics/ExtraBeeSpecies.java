@@ -1,11 +1,11 @@
-package binnie.extrabees.genetics;
+package dragonshoard.binnie.extrabees.genetics;
 
-import binnie.extrabees.items.ItemHoneyComb;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IClassification;
-import forestry.apiculture.genetics.alleles.AlleleBeeSpecies;
+import dragonshoard.binnie.extrabees.items.ItemHoneyComb;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.apiculture.genetics.alleles.AlleleBeeSpecies;
 import net.minecraft.item.ItemStack;
 
 public class ExtraBeeSpecies extends AlleleBeeSpecies {

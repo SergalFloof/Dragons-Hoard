@@ -1,4 +1,4 @@
-package binnie.extrabees.utils;
+package dragonshoard.binnie.extrabees.utils;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;

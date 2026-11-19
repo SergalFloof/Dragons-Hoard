@@ -1,9 +1,9 @@
-package binnie.extrabees.utils;
+package dragonshoard.binnie.extrabees.utils;
 
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IBeeRoot;
-import forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IBeeRoot;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;

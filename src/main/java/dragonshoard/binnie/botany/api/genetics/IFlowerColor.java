@@ -1,6 +1,6 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.api.genetics.IAlleleInteger;
 
 public interface IFlowerColor {
 	int getColor(boolean dis);

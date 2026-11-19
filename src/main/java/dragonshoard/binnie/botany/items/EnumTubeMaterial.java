@@ -1,6 +1,6 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.util.I18N;
 
 public enum EnumTubeMaterial {
 	COPPER(0xe3b78e, "copper"),

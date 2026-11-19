@@ -1,4 +1,4 @@
-package binnie.extrabees.utils.config;
+package dragonshoard.binnie.extrabees.utils.config;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Sets;

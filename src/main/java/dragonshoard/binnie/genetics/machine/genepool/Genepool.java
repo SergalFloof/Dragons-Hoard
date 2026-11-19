@@ -1,4 +1,4 @@
-package binnie.genetics.machine.genepool;
+package dragonshoard.binnie.genetics.machine.genepool;
 
 public class Genepool {
 	public static final int SLOT_BEE = 0;

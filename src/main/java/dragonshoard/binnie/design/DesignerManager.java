@@ -1,9 +1,9 @@
-package binnie.design;
+package dragonshoard.binnie.design;
 
-import binnie.design.api.IDesign;
-import binnie.design.api.IDesignCategory;
-import binnie.design.api.IDesignManager;
-import binnie.design.api.IDesignSystem;
+import dragonshoard.binnie.design.api.IDesign;
+import dragonshoard.binnie.design.api.IDesignCategory;
+import dragonshoard.binnie.design.api.IDesignManager;
+import dragonshoard.binnie.design.api.IDesignSystem;
 
 import java.util.ArrayList;
 import java.util.Collection;

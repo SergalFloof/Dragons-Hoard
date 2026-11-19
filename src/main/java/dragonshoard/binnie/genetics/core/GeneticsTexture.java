@@ -1,11 +1,11 @@
-package binnie.genetics.core;
+package dragonshoard.binnie.genetics.core;
 
-import binnie.core.Binnie;
-import binnie.core.resource.BinnieResource;
-import binnie.core.resource.BinnieSprite;
-import binnie.core.resource.IBinnieTexture;
-import binnie.core.resource.ResourceType;
-import binnie.genetics.Genetics;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.ResourceType;
+import dragonshoard.binnie.genetics.Genetics;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -35,7 +35,7 @@ public enum GeneticsTexture implements IBinnieTexture {
 	@SideOnly(Side.CLIENT)
 	public BinnieResource getTexture() {
 		if (resource == null) {
-			resource = Binnie.RESOURCE.getPNG(Genetics.instance, type, texture);
+			resource = dragonshoard.binnie.RESOURCE.getPNG(Genetics.instance, type, texture);
 		}
 		return resource;
 	}

@@ -1,10 +1,10 @@
-package binnie.core;
+package dragonshoard.binnie.core;
 
-import binnie.core.config.ManagerConfig;
-import binnie.core.genetics.ManagerGenetics;
-import binnie.core.liquid.ManagerLiquid;
-import binnie.core.machines.ManagerMachine;
-import binnie.core.resource.ManagerResource;
+import dragonshoard.binnie.core.config.ManagerConfig;
+import dragonshoard.binnie.core.genetics.ManagerGenetics;
+import dragonshoard.binnie.core.liquid.ManagerLiquid;
+import dragonshoard.binnie.core.machines.ManagerMachine;
+import dragonshoard.binnie.core.resource.ManagerResource;
 
 import java.util.ArrayList;
 import java.util.List;

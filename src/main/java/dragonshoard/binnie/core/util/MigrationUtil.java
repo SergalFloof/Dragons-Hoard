@@ -1,7 +1,7 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
-import binnie.core.Constants;
-import binnie.core.tile.TileEntityDataFixer;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.tile.TileEntityDataFixer;
 import net.minecraft.util.datafix.FixTypes;
 import net.minecraftforge.common.util.CompoundDataFixer;
 import net.minecraftforge.common.util.ModFixs;
@@ -19,10 +19,10 @@ public class MigrationUtil {
         addRemappedTile("botany.tile.flower", "botany:tile.flower");
         addRemappedTile("botany.tile.ceramic", "botany:tile.ceramic");
         addRemappedTile("botany.tile.ceramicBrick", "botany:tile.ceramicBrick");
-        addRemappedTile("binnie.tile.metadata", "binniecore:tile.metadata");
-        addRemappedTile("binnie.tile.machine", "binniecore:tile.machine");
+        addRemappedTile("dragonshoard.binnie.tile.metadata", "binniecore:tile.metadata");
+        addRemappedTile("dragonshoard.binnie.tile.machine", "binniecore:tile.machine");
         addRemappedTile("extrabees.tile.alveary", "extrabees:tile.alveary");
-        addRemappedTile("binnie.tile.nursery", "extratrees:tile.nursery");
+        addRemappedTile("dragonshoard.binnie.tile.nursery", "extratrees:tile.nursery");
     }
 
     @Nullable

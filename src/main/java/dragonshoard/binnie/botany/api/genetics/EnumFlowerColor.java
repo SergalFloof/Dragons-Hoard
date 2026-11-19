@@ -1,8 +1,8 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import binnie.botany.api.BotanyAPI;
-import binnie.botany.api.IBotanyColored;
-import net.minecraft.util.text.TextFormatting;
+import dragonshoard.binnie.botany.api.BotanyAPI;
+import dragonshoard.binnie.botany.api.IBotanyColored;
+import net.minecraft.ChatFormatting;
 
 import java.awt.Color;
 
@@ -115,12 +115,12 @@ public enum EnumFlowerColor implements IBotanyColored {
 	}
 
 	@Override
-	public String getName() {
-		return name().toLowerCase();
+	public String getSerializedName() {
+	    return name().toLowerCase(java.util.Locale.ROOT);
 	}
 
 	@Override
-	public TextFormatting getColor() {
+	public ChatFormatting getColor() {
 		return null;
 	}
 

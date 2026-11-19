@@ -1,8 +1,8 @@
-package binnie.extratrees.alcohol;
+package dragonshoard.binnie.extratrees.alcohol;
 
-import binnie.core.Constants;
-import binnie.core.util.I18N;
-import binnie.extratrees.modules.ModuleAlcohol;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

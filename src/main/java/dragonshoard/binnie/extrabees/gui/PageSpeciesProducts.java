@@ -1,14 +1,14 @@
-package binnie.extrabees.gui;
+package dragonshoard.binnie.extrabees.gui;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.ControlText;
-import binnie.core.gui.controls.ControlTextCentered;
-import binnie.core.gui.database.DatabaseConstants;
-import binnie.core.gui.database.DatabaseTab;
-import binnie.core.gui.database.PageSpecies;
-import binnie.core.util.I18N;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
+import dragonshoard.binnie.core.gui.database.DatabaseConstants;
+import dragonshoard.binnie.core.gui.database.DatabaseTab;
+import dragonshoard.binnie.core.gui.database.PageSpecies;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 
 public class PageSpeciesProducts extends PageSpecies {
 	private final ControlText title;

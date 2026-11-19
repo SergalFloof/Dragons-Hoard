@@ -1,7 +1,7 @@
-package binnie.genetics.integration.jei.polymeriser;
+package dragonshoard.binnie.genetics.integration.jei.polymeriser;
 
-import binnie.genetics.integration.jei.GeneticsJeiPlugin;
-import binnie.genetics.modules.ModuleCore;
+import dragonshoard.binnie.genetics.integration.jei.GeneticsJeiPlugin;
+import dragonshoard.binnie.genetics.modules.ModuleCore;
 import mezz.jei.api.recipe.IStackHelper;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;

@@ -1,9 +1,9 @@
-package binnie.core.gui.minecraft.control;
+package dragonshoard.binnie.core.gui.minecraft.control;
 
-import binnie.core.genetics.IItemStackRepresentitive;
-import binnie.core.gui.controls.tab.ControlTab;
-import binnie.core.gui.controls.tab.ControlTabBar;
-import binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.genetics.IItemStackRepresentitive;
+import dragonshoard.binnie.core.gui.controls.tab.ControlTab;
+import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
+import dragonshoard.binnie.core.gui.geometry.Point;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

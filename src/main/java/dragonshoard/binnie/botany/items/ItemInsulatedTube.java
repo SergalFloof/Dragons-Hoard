@@ -1,16 +1,16 @@
-package binnie.botany.items;
+package dragonshoard.binnie.botany.items;
 
-import binnie.botany.CreativeTabBotany;
-import binnie.core.item.ItemCore;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.botany.CreativeTabBotany;
+import dragonshoard.binnie.core.item.ItemCore;
+import dragonshoard.binnie.core.util.I18N;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.core.IModelManager;
-import forestry.core.circuits.SolderManager;
-import forestry.core.items.IColoredItem;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.circuits.SolderManager;
+import dragonshoard.forestry.core.items.IColoredItem;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;

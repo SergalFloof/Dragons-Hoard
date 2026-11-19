@@ -1,6 +1,6 @@
-package binnie.design.api;
+package dragonshoard.binnie.design.api;
 
-import forestry.api.core.ISpriteRegister;
+import dragonshoard.forestry.api.core.ISpriteRegister;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

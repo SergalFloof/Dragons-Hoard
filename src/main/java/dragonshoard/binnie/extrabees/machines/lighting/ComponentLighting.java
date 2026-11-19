@@ -1,9 +1,9 @@
-package binnie.extrabees.machines.lighting;
+package dragonshoard.binnie.extrabees.machines.lighting;
 
-import binnie.core.machines.Machine;
-import binnie.extrabees.utils.ComponentBeeModifier;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
 
 public class ComponentLighting extends ComponentBeeModifier implements IBeeModifier, IBeeListener {
 	public ComponentLighting(final Machine machine) {

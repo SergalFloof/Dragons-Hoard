@@ -1,6 +1,6 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.api.genetics.ISpeciesType;
 
 public enum EnumFlowerStage implements ISpeciesType {
 	FLOWER("Flower"),

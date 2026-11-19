@@ -1,6 +1,6 @@
-package binnie.extrabees.items.types;
+package dragonshoard.binnie.extrabees.items.types;
 
-import binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.relauncher.Side;

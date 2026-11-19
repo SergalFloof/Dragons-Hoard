@@ -1,6 +1,6 @@
-package binnie.extratrees.genetics.fruits;
+package dragonshoard.binnie.extratrees.genetics.fruits;
 
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 public enum ETFruitFamily implements IFruitFamily {
 	BERRY("Berries", "berry", "berri"),
@@ -18,7 +18,7 @@ public enum ETFruitFamily implements IFruitFamily {
 
 	@Override
 	public String getUID() {
-		return "binnie.family." + this.uid;
+		return "dragonshoard.binnie.family." + this.uid;
 	}
 
 	@Override

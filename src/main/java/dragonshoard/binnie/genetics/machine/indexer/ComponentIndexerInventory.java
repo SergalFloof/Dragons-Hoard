@@ -1,8 +1,8 @@
-package binnie.genetics.machine.indexer;
+package dragonshoard.binnie.genetics.machine.indexer;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.inventory.ComponentInventory;
-import binnie.core.machines.inventory.SetList;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventory;
+import dragonshoard.binnie.core.machines.inventory.SetList;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;

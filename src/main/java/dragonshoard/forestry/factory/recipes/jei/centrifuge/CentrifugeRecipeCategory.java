@@ -52,7 +52,7 @@ public class CentrifugeRecipeCategory
                         ),
                         11, 18, 154, 54
                 ),
-                "block.forestry.centrifuge"
+                "block.dragonshoard.forestry.centrifuge"
         );
 
         IDrawableStatic arrowFrame = guiHelper.createDrawable(

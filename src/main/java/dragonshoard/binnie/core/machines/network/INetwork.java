@@ -1,4 +1,4 @@
-package binnie.core.machines.network;
+package dragonshoard.binnie.core.machines.network;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;

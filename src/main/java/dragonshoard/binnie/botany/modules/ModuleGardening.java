@@ -1,32 +1,32 @@
-package binnie.botany.modules;
+package dragonshoard.binnie.botany.modules;
 
-import binnie.botany.Botany;
-import binnie.botany.CreativeTabBotany;
-import binnie.botany.api.gardening.EnumAcidity;
-import binnie.botany.api.gardening.EnumFertiliserType;
-import binnie.botany.api.gardening.EnumMoisture;
-import binnie.botany.api.gardening.EnumSoilType;
-import binnie.botany.api.gardening.IBlockSoil;
-import binnie.botany.api.gardening.IGardeningManager;
-import binnie.botany.blocks.BlockPlant;
-import binnie.botany.blocks.BlockSoil;
-import binnie.botany.core.BotanyCore;
-import binnie.botany.items.BotanyItems;
-import binnie.botany.items.ItemSoil;
-import binnie.botany.items.ItemSoilMeter;
-import binnie.botany.items.ItemTrowel;
-import binnie.botany.items.ItemWeed;
-import binnie.botany.tile.TileCeramic;
-import binnie.botany.tile.TileCeramicBrick;
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.item.ItemMisc;
-import binnie.core.modules.BlankModule;
-import binnie.core.modules.BotanyModuleUIDs;
-import binnie.core.util.OreDictionaryUtil;
-import binnie.core.util.RecipeUtil;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.botany.Botany;
+import dragonshoard.binnie.botany.CreativeTabBotany;
+import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
+import dragonshoard.binnie.botany.api.gardening.EnumFertiliserType;
+import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
+import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
+import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
+import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
+import dragonshoard.binnie.botany.blocks.BlockPlant;
+import dragonshoard.binnie.botany.blocks.BlockSoil;
+import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.binnie.botany.items.BotanyItems;
+import dragonshoard.binnie.botany.items.ItemSoil;
+import dragonshoard.binnie.botany.items.ItemSoilMeter;
+import dragonshoard.binnie.botany.items.ItemTrowel;
+import dragonshoard.binnie.botany.items.ItemWeed;
+import dragonshoard.binnie.botany.tile.TileCeramic;
+import dragonshoard.binnie.botany.tile.TileCeramicBrick;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.item.ItemMisc;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
+import dragonshoard.binnie.core.util.OreDictionaryUtil;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -182,27 +182,27 @@ public class ModuleGardening extends BlankModule {
 
 		recipeUtil.addShapelessRecipe("powder_ash",
 			BotanyItems.POWDER_ASH.get(4),
-			Mods.Forestry.stack("ash")
+			Mods.dragonshoard.forestry.stack("ash")
 		);
 
 		recipeUtil.addShapelessRecipe("powder_mulch",
 			BotanyItems.POWDER_MULCH.get(4),
-			Mods.Forestry.stack("mulch")
+			Mods.dragonshoard.forestry.stack("mulch")
 		);
 
 		recipeUtil.addShapelessRecipe("powder_compost",
 			BotanyItems.POWDER_COMPOST.get(4),
-			Mods.Forestry.stack("fertilizer_bio")
+			Mods.dragonshoard.forestry.stack("fertilizer_bio")
 		);
 
 		recipeUtil.addShapelessRecipe("powder_fertilizer",
 			BotanyItems.POWDER_FERTILISER.get(4),
-			Mods.Forestry.stack("fertilizer_compound")
+			Mods.dragonshoard.forestry.stack("fertilizer_compound")
 		);
 
 		recipeUtil.addShapelessRecipe("powder_pulp",
 			BotanyItems.POWDER_PULP.get(4),
-			Mods.Forestry.stack("wood_pulp")
+			Mods.dragonshoard.forestry.stack("wood_pulp")
 		);
 
 		recipeUtil.addShapelessRecipe("pigment_black",
@@ -212,20 +212,20 @@ public class ModuleGardening extends BlankModule {
 
 		gardening.registerFertiliser(EnumFertiliserType.ACID, BotanyItems.POWDER_SULPHUR.get(1), 1);
 		gardening.registerFertiliser(EnumFertiliserType.ACID, BotanyItems.POWDER_MULCH.get(1), 1);
-		gardening.registerFertiliser(EnumFertiliserType.ACID, Mods.Forestry.stack("mulch"), 2);
+		gardening.registerFertiliser(EnumFertiliserType.ACID, Mods.dragonshoard.forestry.stack("mulch"), 2);
 		for (ItemStack stack : OreDictionary.getOres("dustSulfur")) {
 			gardening.registerFertiliser(EnumFertiliserType.ACID, stack, 2);
 		}
 
 		gardening.registerFertiliser(EnumFertiliserType.ALKALINE, BotanyItems.POWDER_ASH.get(1), 1);
 		gardening.registerFertiliser(EnumFertiliserType.ALKALINE, BotanyItems.POWDER_PULP.get(1), 1);
-		gardening.registerFertiliser(EnumFertiliserType.ALKALINE, Mods.Forestry.stack("ash"), 2);
-		gardening.registerFertiliser(EnumFertiliserType.ALKALINE, Mods.Forestry.stack("wood_pulp"), 2);
+		gardening.registerFertiliser(EnumFertiliserType.ALKALINE, Mods.dragonshoard.forestry.stack("ash"), 2);
+		gardening.registerFertiliser(EnumFertiliserType.ALKALINE, Mods.dragonshoard.forestry.stack("wood_pulp"), 2);
 
 		gardening.registerFertiliser(EnumFertiliserType.NUTRIENT, BotanyItems.POWDER_COMPOST.get(1), 1);
 		gardening.registerFertiliser(EnumFertiliserType.NUTRIENT, BotanyItems.POWDER_FERTILISER.get(1), 1);
-		gardening.registerFertiliser(EnumFertiliserType.NUTRIENT, Mods.Forestry.stack("fertilizer_bio"), 2);
-		gardening.registerFertiliser(EnumFertiliserType.NUTRIENT, Mods.Forestry.stack("fertilizer_compound"), 2);
+		gardening.registerFertiliser(EnumFertiliserType.NUTRIENT, Mods.dragonshoard.forestry.stack("fertilizer_bio"), 2);
+		gardening.registerFertiliser(EnumFertiliserType.NUTRIENT, Mods.dragonshoard.forestry.stack("fertilizer_compound"), 2);
 
 		addFertiliserRecipes(recipeUtil);
 	}

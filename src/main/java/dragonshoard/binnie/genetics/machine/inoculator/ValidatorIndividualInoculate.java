@@ -1,9 +1,9 @@
-package binnie.genetics.machine.inoculator;
+package dragonshoard.binnie.genetics.machine.inoculator;
 
-import binnie.core.Binnie;
-import binnie.core.machines.inventory.SlotValidator;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.item.ItemStack;
 
 public class ValidatorIndividualInoculate extends SlotValidator {
@@ -14,7 +14,7 @@ public class ValidatorIndividualInoculate extends SlotValidator {
 	@Override
 	public boolean isValid(final ItemStack object) {
 		final ISpeciesRoot root = AlleleManager.alleleRegistry.getSpeciesRoot(object);
-		return root != null && Binnie.GENETICS.getSystem(root).isDNAManipulable(object);
+		return root != null && dragonshoard.binnie.GENETICS.getSystem(root).isDNAManipulable(object);
 	}
 
 	@Override

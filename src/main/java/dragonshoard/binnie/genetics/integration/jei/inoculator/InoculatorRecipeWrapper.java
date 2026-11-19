@@ -1,8 +1,8 @@
-package binnie.genetics.integration.jei.inoculator;
+package dragonshoard.binnie.genetics.integration.jei.inoculator;
 
-import binnie.genetics.item.GeneticLiquid;
-import binnie.genetics.machine.inoculator.InoculatorLogic;
-import binnie.genetics.machine.splicer.SplicerLogic;
+import dragonshoard.binnie.genetics.item.GeneticLiquid;
+import dragonshoard.binnie.genetics.machine.inoculator.InoculatorLogic;
+import dragonshoard.binnie.genetics.machine.splicer.SplicerLogic;
 import mezz.jei.api.gui.IGuiIngredient;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;

@@ -1,9 +1,9 @@
-package binnie.extrabees.items.types;
+package dragonshoard.binnie.extrabees.items.types;
 
-import binnie.core.util.I18N;
-import binnie.extrabees.modules.ModuleCore;
-import binnie.extrabees.utils.Utils;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.utils.Utils;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;

@@ -1,8 +1,8 @@
-package binnie.core.machines.base;
+package dragonshoard.binnie.core.machines.base;
 
-import binnie.core.machines.inventory.TankSlot;
-import binnie.core.machines.power.ITankMachine;
-import binnie.core.machines.power.TankInfo;
+import dragonshoard.binnie.core.machines.inventory.TankSlot;
+import dragonshoard.binnie.core.machines.power.ITankMachine;
+import dragonshoard.binnie.core.machines.power.TankInfo;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;

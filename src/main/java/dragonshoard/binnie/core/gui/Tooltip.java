@@ -1,4 +1,4 @@
-package binnie.core.gui;
+package dragonshoard.binnie.core.gui;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;

@@ -1,10 +1,10 @@
-package binnie.extrabees.modules;
+package dragonshoard.binnie.extrabees.modules;
 
-import binnie.core.Constants;
-import binnie.core.modules.BlankModule;
-import binnie.extrabees.ExtraBees;
-import binnie.extrabees.items.types.EnumHiveFrame;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.binnie.extrabees.items.types.EnumHiveFrame;
+import dragonshoard.forestry.api.modules.ForestryModule;
 
 @ForestryModule(moduleID = ExtraBeesModuleUIDs.FRAMES, containerID = Constants.EXTRA_BEES_MOD_ID, name = "Frames", unlocalizedDescription = "extrabees.module.frames")
 public class ModuleFrames extends BlankModule {

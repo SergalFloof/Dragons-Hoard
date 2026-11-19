@@ -1,17 +1,17 @@
-package binnie.extratrees.machines.designer;
+package dragonshoard.binnie.extratrees.machines.designer;
 
-import binnie.core.gui.minecraft.IMachineInformation;
-import binnie.core.machines.Machine;
-import binnie.core.machines.MachinePackage;
-import binnie.core.machines.TileEntityMachine;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.design.api.IDesignerType;
-import binnie.design.gui.ComponentDesignerRecipe;
-import binnie.design.gui.DesignerSlots;
-import binnie.design.gui.SlotValidatorDesignAdhesive;
-import binnie.design.gui.SlotValidatorDesignMaterial;
-import binnie.extratrees.gui.ExtraTreesGUID;
-import binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachinePackage;
+import dragonshoard.binnie.core.machines.TileEntityMachine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.design.api.IDesignerType;
+import dragonshoard.binnie.design.gui.ComponentDesignerRecipe;
+import dragonshoard.binnie.design.gui.DesignerSlots;
+import dragonshoard.binnie.design.gui.SlotValidatorDesignAdhesive;
+import dragonshoard.binnie.design.gui.SlotValidatorDesignMaterial;
+import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import net.minecraft.tileentity.TileEntity;
 
 public final class PackageDesigner extends MachinePackage implements IMachineInformation {

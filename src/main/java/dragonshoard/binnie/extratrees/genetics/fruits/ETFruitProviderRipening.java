@@ -1,7 +1,7 @@
-package binnie.extratrees.genetics.fruits;
+package dragonshoard.binnie.extratrees.genetics.fruits;
 
-import forestry.api.arboriculture.ITreeGenome;
-import forestry.api.genetics.IFruitFamily;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.genetics.IFruitFamily;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;

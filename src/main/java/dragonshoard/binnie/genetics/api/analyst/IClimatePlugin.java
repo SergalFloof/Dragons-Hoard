@@ -1,7 +1,7 @@
-package binnie.genetics.api.analyst;
+package dragonshoard.binnie.genetics.api.analyst;
 
-import forestry.api.genetics.EnumTolerance;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IIndividual;
 
 public interface IClimatePlugin<T extends IIndividual> {
 	EnumTolerance getTemperatureTolerance(T individual);

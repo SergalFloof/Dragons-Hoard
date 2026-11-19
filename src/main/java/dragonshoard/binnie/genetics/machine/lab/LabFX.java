@@ -1,9 +1,9 @@
-package binnie.genetics.machine.lab;
+package dragonshoard.binnie.genetics.machine.lab;
 
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.component.IRender;
-import binnie.core.util.EntityItemRenderer;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.component.IRender;
+import dragonshoard.binnie.core.util.EntityItemRenderer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;

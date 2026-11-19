@@ -1,4 +1,4 @@
-package binnie.genetics.recipes;
+package dragonshoard.binnie.genetics.recipes;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntComparators;

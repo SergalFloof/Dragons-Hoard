@@ -1,7 +1,7 @@
-package binnie.extratrees;
+package dragonshoard.binnie.extratrees;
 
-import binnie.core.Mods;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
@@ -29,6 +29,6 @@ public class CreativeTabCarpentry extends CreativeTabs {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public ItemStack createIcon() {
-		return new ItemStack(Mods.Forestry.block("carpenter"));
+		return new ItemStack(Mods.dragonshoard.forestry.block("carpenter"));
 	}
 }

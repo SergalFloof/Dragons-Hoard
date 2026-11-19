@@ -1,6 +1,6 @@
-package binnie.core.gui.controls.scroll;
+package dragonshoard.binnie.core.gui.controls.scroll;
 
-import binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.api.gui.IWidget;
 
 public interface IControlScrollable extends IWidget {
 	float getPercentageShown();

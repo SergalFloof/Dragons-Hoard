@@ -1,4 +1,4 @@
-package binnie.design.gui;
+package dragonshoard.binnie.design.gui;
 
 public abstract class DesignerSlots {
 	public static final int ADHESIVE_SLOT = 0;

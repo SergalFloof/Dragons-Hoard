@@ -1,7 +1,7 @@
-package binnie.genetics.integration.jei.database;
+package dragonshoard.binnie.genetics.integration.jei.database;
 
-import binnie.genetics.integration.jei.GeneticsJeiPlugin;
-import binnie.genetics.modules.ModuleCore;
+import dragonshoard.binnie.genetics.integration.jei.GeneticsJeiPlugin;
+import dragonshoard.binnie.genetics.modules.ModuleCore;
 import mezz.jei.api.gui.IDrawable;
 import mezz.jei.api.gui.IDrawableAnimated;
 import mezz.jei.api.ingredients.IIngredients;

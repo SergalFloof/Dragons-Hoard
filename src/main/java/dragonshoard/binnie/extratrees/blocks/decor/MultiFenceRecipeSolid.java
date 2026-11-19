@@ -1,7 +1,7 @@
-package binnie.extratrees.blocks.decor;
+package dragonshoard.binnie.extratrees.blocks.decor;
 
-import binnie.core.Constants;
-import binnie.extratrees.wood.WoodManager;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.extratrees.wood.WoodManager;
 import net.minecraft.init.Blocks;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;

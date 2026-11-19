@@ -1,15 +1,15 @@
-package binnie.botany.modules;
+package dragonshoard.binnie.botany.modules;
 
-import binnie.botany.Botany;
-import binnie.botany.machines.BotanyMachine;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.machines.MachineGroup;
-import binnie.core.modules.BlankModule;
-import binnie.core.modules.BotanyModuleUIDs;
-import binnie.core.util.RecipeUtil;
-import forestry.api.core.Tabs;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.botany.Botany;
+import dragonshoard.binnie.botany.machines.BotanyMachine;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -41,14 +41,14 @@ public class ModuleMachine extends BlankModule {
 		if (provenGear != null) {
 			tileworkerBase = new ItemStack(provenGear);
 		} else {
-			tileworkerBase = Mods.Forestry.stack("oak_stick");
+			tileworkerBase = Mods.dragonshoard.forestry.stack("oak_stick");
 		}
 		recipeUtil.addRecipe("tileworker", BotanyMachine.Tileworker.get(1),
 			"wGw", "GsG", "ggg",
 			'G', Blocks.GLASS,
 			'g', tileworkerBase,
 			'w', Items.CLAY_BALL,
-			's', Mods.Forestry.stack("impregnated_casing")
+			's', Mods.dragonshoard.forestry.stack("impregnated_casing")
 		);
 	}
 }

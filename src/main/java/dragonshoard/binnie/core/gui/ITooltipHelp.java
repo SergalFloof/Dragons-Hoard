@@ -1,4 +1,4 @@
-package binnie.core.gui;
+package dragonshoard.binnie.core.gui;
 
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraftforge.fml.relauncher.Side;

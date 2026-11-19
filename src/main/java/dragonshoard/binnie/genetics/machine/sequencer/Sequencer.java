@@ -1,6 +1,6 @@
-package binnie.genetics.machine.sequencer;
+package dragonshoard.binnie.genetics.machine.sequencer;
 
-import binnie.core.resource.BinnieSprite;
+import dragonshoard.binnie.core.resource.BinnieSprite;
 
 public class Sequencer {
 	public static final int SLOT_DYE = 0;

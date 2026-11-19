@@ -1,11 +1,11 @@
-package binnie.extrabees.machines.transmission;
+package dragonshoard.binnie.extrabees.machines.transmission;
 
-import binnie.core.machines.Machine;
-import binnie.extrabees.machines.TileExtraBeeAlveary;
-import binnie.extrabees.utils.ComponentBeeModifier;
-import forestry.api.apiculture.IBeeListener;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.multiblock.IMultiblockComponent;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extrabees.machines.TileExtraBeeAlveary;
+import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeListener;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.energy.CapabilityEnergy;

@@ -1,7 +1,7 @@
-package binnie.core.proxy;
+package dragonshoard.binnie.core.proxy;
 
-import binnie.core.AbstractMod;
-import binnie.core.IInitializable;
+import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.binnie.core.IInitializable;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;

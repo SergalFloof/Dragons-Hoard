@@ -1,8 +1,8 @@
-package binnie.genetics.machine.acclimatiser;
+package dragonshoard.binnie.genetics.machine.acclimatiser;
 
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.core.util.I18N;
-import binnie.genetics.api.acclimatiser.IToleranceType;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.api.acclimatiser.IToleranceType;
 import net.minecraft.item.ItemStack;
 
 public class ValidatorAcclimatiserItem extends SlotValidator {

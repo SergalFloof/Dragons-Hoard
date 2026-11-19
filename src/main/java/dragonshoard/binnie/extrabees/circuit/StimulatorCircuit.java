@@ -1,13 +1,13 @@
-package binnie.extrabees.circuit;
+package dragonshoard.binnie.extrabees.circuit;
 
-import binnie.core.Mods;
-import binnie.core.util.Log;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.util.Log;
 import com.google.common.collect.Lists;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuit;
-import forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuit;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nonnull;
@@ -21,9 +21,9 @@ public class StimulatorCircuit implements ICircuit, IBeeModifier {
 	private final List<String> tooltip;
 
 	public StimulatorCircuit(final AlvearySimulatorCircuitType type, final ICircuitLayout layout) {
-		uid = "binnie.circuit.stimulator." + type.toString().toLowerCase();
+		uid = "dragonshoard.binnie.circuit.stimulator." + type.toString().toLowerCase();
 		this.type = type;
-		ItemStack stack = new ItemStack(Mods.Forestry.item("thermionic_tubes"), 1, type.getRecipe());
+		ItemStack stack = new ItemStack(Mods.dragonshoard.forestry.item("thermionic_tubes"), 1, type.getRecipe());
 		ChipsetManager.circuitRegistry.registerCircuit(this);
 		ChipsetManager.solderManager.addRecipe(layout, stack, this);
 		tooltip = Lists.newArrayList();

@@ -1,8 +1,8 @@
-package binnie.extratrees.genetics;
+package dragonshoard.binnie.extratrees.genetics;
 
-import forestry.api.arboriculture.IAlleleFruit;
-import forestry.api.arboriculture.IFruitProvider;
-import forestry.core.genetics.alleles.AlleleCategorized;
+import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
+import dragonshoard.forestry.api.arboriculture.IFruitProvider;
+import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
 
 import javax.annotation.Nullable;
 
@@ -10,7 +10,7 @@ public class AlleleETFruit extends AlleleCategorized implements IAlleleFruit {
 	private final IFruitProvider provider;
 
 	public AlleleETFruit(String name, IFruitProvider provider) {
-		super(binnie.core.Constants.EXTRA_TREES_MOD_ID, "fruit", name, true);
+		super(dragonshoard.binnie.core.Constants.EXTRA_TREES_MOD_ID, "fruit", name, true);
 		this.provider = provider;
 	}
 

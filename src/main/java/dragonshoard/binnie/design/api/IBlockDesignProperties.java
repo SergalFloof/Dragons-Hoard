@@ -1,4 +1,4 @@
-package binnie.design.api;
+package dragonshoard.binnie.design.api;
 
 public interface IBlockDesignProperties {
 }

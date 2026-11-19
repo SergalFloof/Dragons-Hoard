@@ -1,6 +1,6 @@
-package binnie.extratrees.blocks.decor;
+package dragonshoard.binnie.extratrees.blocks.decor;
 
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.util.I18N;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;

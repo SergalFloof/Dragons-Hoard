@@ -1,6 +1,6 @@
-package binnie.genetics.integration.jei.inoculator;
+package dragonshoard.binnie.genetics.integration.jei.inoculator;
 
-import binnie.genetics.integration.jei.RecipeUids;
+import dragonshoard.binnie.genetics.integration.jei.RecipeUids;
 
 public class SplicerRecipeCategory extends InoculatorRecipeCategory {
 	public SplicerRecipeCategory() {

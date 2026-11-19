@@ -1,11 +1,11 @@
-package binnie.extrabees.gui;
+package dragonshoard.binnie.extrabees.gui;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.ControlTextCentered;
-import binnie.core.gui.database.DatabaseTab;
-import binnie.core.gui.database.PageSpecies;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
+import dragonshoard.binnie.core.gui.database.DatabaseTab;
+import dragonshoard.binnie.core.gui.database.PageSpecies;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 
 public class PageSpeciesClimate extends PageSpecies {
 	private final ControlClimateBar tempBar;

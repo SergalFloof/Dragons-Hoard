@@ -1,34 +1,34 @@
-package binnie.core;
+package dragonshoard.binnie.core;
 
-import binnie.core.block.TileEntityMetadata;
-import binnie.core.config.ConfigurationMain;
-import binnie.core.config.ConfigurationMods;
-import binnie.core.gui.BinnieCoreGUI;
-import binnie.core.gui.BinnieGUIHandler;
-import binnie.core.gui.IBinnieGUID;
-import binnie.core.gui.minecraft.ModuleCraftGUI;
-import binnie.core.integration.extrabees.ExtraBeesIntegration;
-import binnie.core.item.ItemFieldKit;
-import binnie.core.item.ItemGenesis;
-import binnie.core.item.ModuleItems;
-import binnie.core.liquid.FluidContainerType;
-import binnie.core.liquid.ItemFluidContainer;
-import binnie.core.machines.MachineGroup;
-import binnie.core.machines.errors.CoreErrorCode;
-import binnie.core.machines.errors.ErrorStateRegistry;
-import binnie.core.machines.storage.ModuleStorage;
-import binnie.core.models.ModelManager;
-import binnie.core.modules.ModuleContainer;
-import binnie.core.network.BinnieCorePacketID;
-import binnie.core.network.BinniePacketHandler;
-import binnie.core.network.IPacketID;
-import binnie.core.proxy.BinnieProxy;
-import binnie.core.proxy.IBinnieProxy;
-import binnie.core.triggers.ModuleTrigger;
-import binnie.core.util.MigrationUtil;
+import dragonshoard.binnie.core.block.TileEntityMetadata;
+import dragonshoard.binnie.core.config.ConfigurationMain;
+import dragonshoard.binnie.core.config.ConfigurationMods;
+import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.binnie.core.gui.BinnieGUIHandler;
+import dragonshoard.binnie.core.gui.IBinnieGUID;
+import dragonshoard.binnie.core.gui.minecraft.ModuleCraftGUI;
+import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
+import dragonshoard.binnie.core.item.ItemFieldKit;
+import dragonshoard.binnie.core.item.ItemGenesis;
+import dragonshoard.binnie.core.item.ModuleItems;
+import dragonshoard.binnie.core.liquid.FluidContainerType;
+import dragonshoard.binnie.core.liquid.ItemFluidContainer;
+import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
+import dragonshoard.binnie.core.machines.errors.ErrorStateRegistry;
+import dragonshoard.binnie.core.machines.storage.ModuleStorage;
+import dragonshoard.binnie.core.models.ModelManager;
+import dragonshoard.binnie.core.modules.ModuleContainer;
+import dragonshoard.binnie.core.network.BinnieCorePacketID;
+import dragonshoard.binnie.core.network.BinniePacketHandler;
+import dragonshoard.binnie.core.network.IPacketID;
+import dragonshoard.binnie.core.proxy.BinnieProxy;
+import dragonshoard.binnie.core.proxy.IBinnieProxy;
+import dragonshoard.binnie.core.triggers.ModuleTrigger;
+import dragonshoard.binnie.core.util.MigrationUtil;
 import com.google.common.base.Preconditions;
-import forestry.api.core.ForestryAPI;
-import forestry.api.modules.IModuleContainer;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.modules.IModuleContainer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
@@ -66,7 +66,7 @@ public final class BinnieCore extends AbstractMod {
 	@Mod.Instance(Constants.CORE_MOD_ID)
 	private static BinnieCore instance;
 	@SuppressWarnings("NullableProblems")
-	@SidedProxy(clientSide = "binnie.core.proxy.BinnieProxyClient", serverSide = "binnie.core.proxy.BinnieProxyServer")
+	@SidedProxy(clientSide = "dragonshoard.binnie.core.proxy.BinnieProxyClient", serverSide = "dragonshoard.binnie.core.proxy.BinnieProxyServer")
 	private static BinnieProxy proxy;
 	@Nullable
 	private static MachineGroup packageCompartment;
@@ -162,8 +162,8 @@ public final class BinnieCore extends AbstractMod {
 
 	@Mod.EventHandler
 	public void preInit(final FMLPreInitializationEvent evt) {
-		MinecraftForge.EVENT_BUS.register(Binnie.LIQUID);
-		Binnie.CONFIGURATION.registerConfiguration(ConfigurationMods.class, this);
+		MinecraftForge.EVENT_BUS.register(dragonshoard.binnie.LIQUID);
+		dragonshoard.binnie.CONFIGURATION.registerConfiguration(ConfigurationMods.class, this);
 		for (IModuleContainer container : ForestryAPI.moduleManager.getContainers()) {
 			if (!(container instanceof ModuleContainer)) {
 				continue;
@@ -200,7 +200,7 @@ public final class BinnieCore extends AbstractMod {
 
 	@Override
 	protected void registerModules() {
-		for (final ManagerBase baseManager : Binnie.MANAGERS) {
+		for (final ManagerBase baseManager : dragonshoard.binnie.MANAGERS) {
 			this.addModule(baseManager);
 		}
 		this.addModule(new ModuleCraftGUI());
@@ -261,9 +261,9 @@ public final class BinnieCore extends AbstractMod {
 	@SideOnly(Side.CLIENT)
 	public void handleTextureRemap(final TextureStitchEvent.Pre event) {
 		/*if (event.map.getTextureType() == 0) {
-			Binnie.Liquid.reloadIcons(event.map);
+			dragonshoard.binnie.Liquid.reloadIcons(event.map);
 		}*/
-		Binnie.RESOURCE.registerSprites();
+		dragonshoard.binnie.RESOURCE.registerSprites();
 	}
 
 	@SubscribeEvent

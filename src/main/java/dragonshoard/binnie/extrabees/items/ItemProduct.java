@@ -1,8 +1,8 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
-import binnie.extrabees.items.types.IEBEnumItem;
-import forestry.api.core.IItemModelRegister;
-import forestry.api.core.IModelManager;
+import dragonshoard.binnie.extrabees.items.types.IEBEnumItem;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;

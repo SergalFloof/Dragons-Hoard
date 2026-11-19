@@ -1,9 +1,9 @@
-package binnie.extratrees.blocks.wood;
+package dragonshoard.binnie.extratrees.blocks.wood;
 
-import binnie.extratrees.wood.WoodManager;
-import forestry.api.arboriculture.IWoodType;
-import forestry.arboriculture.IWoodTyped;
-import forestry.arboriculture.items.ItemBlockWood;
+import dragonshoard.binnie.extratrees.wood.WoodManager;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.arboriculture.items.ItemBlockWood;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 

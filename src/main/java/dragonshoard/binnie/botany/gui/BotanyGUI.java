@@ -1,9 +1,9 @@
-package binnie.botany.gui;
+package dragonshoard.binnie.botany.gui;
 
-import binnie.botany.gui.database.WindowBotanistDatabase;
-import binnie.core.gui.IBinnieGUID;
-import binnie.core.gui.minecraft.Window;
-import binnie.design.gui.WindowDesigner;
+import dragonshoard.binnie.botany.gui.database.WindowBotanistDatabase;
+import dragonshoard.binnie.core.gui.IBinnieGUID;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.design.gui.WindowDesigner;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;

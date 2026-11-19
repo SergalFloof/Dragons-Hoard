@@ -1,12 +1,12 @@
-package binnie.extrabees.machines.hatchery;
+package dragonshoard.binnie.extrabees.machines.hatchery;
 
-import binnie.core.gui.minecraft.IMachineInformation;
-import binnie.core.machines.Machine;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.core.machines.inventory.InventorySlot;
-import binnie.extrabees.gui.ExtraBeesGUID;
-import binnie.extrabees.machines.ExtraBeeMachines;
-import binnie.extrabees.machines.hatchery.window.SlotValidatorLarvae;
+import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.core.machines.inventory.InventorySlot;
+import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
+import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
+import dragonshoard.binnie.extrabees.machines.hatchery.window.SlotValidatorLarvae;
 
 public class AlvearyHatchery extends ExtraBeeMachines.AlvearyPackage implements IMachineInformation {
 	public static final int[] SLOT_LARVAE = new int[]{0, 1, 2, 3, 4};

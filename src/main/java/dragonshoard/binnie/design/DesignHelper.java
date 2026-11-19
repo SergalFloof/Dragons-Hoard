@@ -1,11 +1,11 @@
-package binnie.design;
+package dragonshoard.binnie.design;
 
-import binnie.core.block.TileEntityMetadata;
-import binnie.design.api.IDesign;
-import binnie.design.api.IDesignMaterial;
-import binnie.design.api.IDesignSystem;
-import binnie.design.blocks.BlockDesign;
-import binnie.design.blocks.DesignBlock;
+import dragonshoard.binnie.core.block.TileEntityMetadata;
+import dragonshoard.binnie.design.api.IDesign;
+import dragonshoard.binnie.design.api.IDesignMaterial;
+import dragonshoard.binnie.design.api.IDesignSystem;
+import dragonshoard.binnie.design.blocks.BlockDesign;
+import dragonshoard.binnie.design.blocks.DesignBlock;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;

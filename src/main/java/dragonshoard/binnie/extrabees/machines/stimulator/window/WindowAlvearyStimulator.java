@@ -1,13 +1,13 @@
-package binnie.extrabees.machines.stimulator.window;
+package dragonshoard.binnie.extrabees.machines.stimulator.window;
 
-import binnie.core.Constants;
-import binnie.core.api.gui.Alignment;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.minecraft.control.ControlEnergyBar;
-import binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import binnie.core.gui.minecraft.control.ControlSlot;
-import binnie.core.util.I18N;
-import binnie.extrabees.machines.stimulator.AlvearyStimulator;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlEnergyBar;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extrabees.machines.stimulator.AlvearyStimulator;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraftforge.fml.relauncher.Side;

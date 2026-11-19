@@ -1,27 +1,27 @@
-package binnie.genetics.modules;
+package dragonshoard.binnie.genetics.modules;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.item.ItemMisc;
-import binnie.core.liquid.FluidContainerType;
-import binnie.core.liquid.ManagerLiquid;
-import binnie.core.modules.BlankModule;
-import binnie.core.util.RecipeUtil;
-import binnie.genetics.CreativeTabGenetics;
-import binnie.genetics.Genetics;
-import binnie.genetics.item.GeneticLiquid;
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.item.ItemAnalyst;
-import binnie.genetics.item.ItemDatabase;
-import binnie.genetics.item.ItemMasterRegistry;
-import binnie.genetics.item.ItemRegistry;
-import binnie.genetics.item.ItemSequence;
-import binnie.genetics.item.ItemSerum;
-import binnie.genetics.item.ItemSerumArray;
-import binnie.genetics.recipes.RegistryRecipe;
-import forestry.api.modules.ForestryModule;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.item.ItemMisc;
+import dragonshoard.binnie.core.liquid.FluidContainerType;
+import dragonshoard.binnie.core.liquid.ManagerLiquid;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.genetics.CreativeTabGenetics;
+import dragonshoard.binnie.genetics.Genetics;
+import dragonshoard.binnie.genetics.item.GeneticLiquid;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.item.ItemAnalyst;
+import dragonshoard.binnie.genetics.item.ItemDatabase;
+import dragonshoard.binnie.genetics.item.ItemMasterRegistry;
+import dragonshoard.binnie.genetics.item.ItemRegistry;
+import dragonshoard.binnie.genetics.item.ItemSequence;
+import dragonshoard.binnie.genetics.item.ItemSerum;
+import dragonshoard.binnie.genetics.item.ItemSerumArray;
+import dragonshoard.binnie.genetics.recipes.RegistryRecipe;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -63,7 +63,7 @@ public class ModuleCore extends BlankModule {
 		itemSequencer = new ItemSequence();
 		Genetics.proxy.registerItem(itemSequencer);
 
-		Binnie.LIQUID.createLiquids(GeneticLiquid.values());
+		dragonshoard.binnie.LIQUID.createLiquids(GeneticLiquid.values());
 	}
 
 	@Override
@@ -76,7 +76,7 @@ public class ModuleCore extends BlankModule {
 			"iii",
 			"iYi",
 			"iii",
-			'i', "ingotIron", 'Y', Mods.Forestry.item("sturdy_machine")
+			'i', "ingotIron", 'Y', Mods.dragonshoard.forestry.item("sturdy_machine")
 		);
 		recipeUtil.addShapelessRecipe("dna_dye", GeneticsItems.DNADye.get(itemGenetics, 2), "dyePurple", "dyeMagenta", "dyePink");
 		recipeUtil.addShapelessRecipe("fluorescent_dye", GeneticsItems.FluorescentDye.get(itemGenetics, 2), "dyeOrange", "dyeYellow", "dustGlowstone");
@@ -109,7 +109,7 @@ public class ModuleCore extends BlankModule {
 			"l g",
 			" c ",
 			"g l",
-			'c', Mods.Forestry.stack("chipsets", 1, 1), 'l', new ItemStack(Items.DYE, 1, 4), 'g', "dustGlowstone"
+			'c', Mods.dragonshoard.forestry.stack("chipsets", 1, 1), 'l', new ItemStack(Items.DYE, 1, 4), 'g', "dustGlowstone"
 		);
 		recipeUtil.addRecipe("integrated_casing", GeneticsItems.IntegratedCasing.get(itemGenetics, 1),
 			"ccc",
@@ -125,7 +125,7 @@ public class ModuleCore extends BlankModule {
 		);
 
 
-		RecipeManagers.carpenterManager.addRecipe(100, Binnie.LIQUID.getFluidStack(ManagerLiquid.WATER, 2000), ItemStack.EMPTY,
+		RecipeManagers.carpenterManager.addRecipe(100, dragonshoard.binnie.LIQUID.getFluidStack(ManagerLiquid.WATER, 2000), ItemStack.EMPTY,
 			new ItemStack(database),
 			"X#X",
 			"YEY",
@@ -140,7 +140,7 @@ public class ModuleCore extends BlankModule {
 			" c ",
 			"cac",
 			" d ",
-			'c', GeneticsItems.IntegratedCircuit.get(itemGenetics, 1), 'a', Mods.Forestry.item("portable_alyzer"), 'd', new ItemStack(Items.DIAMOND)
+			'c', GeneticsItems.IntegratedCircuit.get(itemGenetics, 1), 'a', Mods.dragonshoard.forestry.item("portable_alyzer"), 'd', new ItemStack(Items.DIAMOND)
 		);
 
 		RegistryRecipe recipe = RegistryRecipe.create(registry, itemGenetics);

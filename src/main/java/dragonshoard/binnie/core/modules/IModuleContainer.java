@@ -1,4 +1,4 @@
-package binnie.core.modules;
+package dragonshoard.binnie.core.modules;
 
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;

@@ -1,9 +1,9 @@
-package binnie.extratrees.modules;
+package dragonshoard.binnie.extratrees.modules;
 
-import binnie.core.Constants;
-import binnie.core.modules.BlankModule;
-import binnie.core.modules.ExtraTreesModuleUIDs;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 

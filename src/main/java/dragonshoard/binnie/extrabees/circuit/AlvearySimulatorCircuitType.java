@@ -1,13 +1,13 @@
-package binnie.extrabees.circuit;
+package dragonshoard.binnie.extrabees.circuit;
 
-import binnie.core.ModId;
-import binnie.core.util.I18N;
-import binnie.extrabees.utils.BeeModifierLogic;
-import binnie.extrabees.utils.EnumBeeBooleanModifier;
-import binnie.extrabees.utils.EnumBeeModifier;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeModifier;
-import forestry.api.circuits.ICircuitLayout;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extrabees.utils.BeeModifierLogic;
+import dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier;
+import dragonshoard.binnie.extrabees.utils.EnumBeeModifier;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

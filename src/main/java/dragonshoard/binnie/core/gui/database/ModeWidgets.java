@@ -1,12 +1,12 @@
-package binnie.core.gui.database;
+package dragonshoard.binnie.core.gui.database;
 
-import binnie.core.api.gui.IArea;
-import binnie.core.gui.controls.listbox.ControlListBox;
-import binnie.core.gui.controls.page.ControlPage;
-import binnie.core.gui.controls.page.ControlPages;
-import binnie.core.gui.controls.tab.ControlTabBar;
-import binnie.core.gui.geometry.CraftGUIUtil;
-import binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.api.gui.IArea;
+import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
+import dragonshoard.binnie.core.gui.controls.page.ControlPage;
+import dragonshoard.binnie.core.gui.controls.page.ControlPages;
+import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
+import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
+import dragonshoard.binnie.core.gui.geometry.Point;
 
 public final class ModeWidgets {
 	public ControlPage<IDatabaseMode> getModePage() {

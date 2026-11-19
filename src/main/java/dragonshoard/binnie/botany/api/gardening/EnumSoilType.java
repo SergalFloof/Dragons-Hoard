@@ -1,26 +1,28 @@
-package binnie.botany.api.gardening;
 
-import binnie.botany.api.IBotanyColored;
-import net.minecraft.util.text.TextFormatting;
+package dragonshoard.binnie.botany.api.gardening;
+
+import dragonshoard.binnie.botany.api.IBotanyColored;
+
+import net.minecraft.ChatFormatting;
 
 public enum EnumSoilType implements IBotanyColored {
-	SOIL(TextFormatting.DARK_GRAY),
-	LOAM(TextFormatting.GOLD),
-	FLOWERBED(TextFormatting.LIGHT_PURPLE);
+    SOIL(ChatFormatting.DARK_GRAY),
+    LOAM(ChatFormatting.GOLD),
+    FLOWERBED(ChatFormatting.LIGHT_PURPLE);
 
-	private final TextFormatting color;
+    private final ChatFormatting color;
 
-	EnumSoilType(TextFormatting color) {
-		this.color = color;
-	}
+    EnumSoilType(ChatFormatting color) {
+        this.color = color;
+    }
 
-	@Override
-	public String getName() {
-		return name().toLowerCase();
-	}
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase();
+    }
 
-	@Override
-	public TextFormatting getColor() {
-		return color;
-	}
+    @Override
+    public ChatFormatting getColor() {
+        return color;
+    }
 }

@@ -1,6 +1,6 @@
-package binnie.core.gui.controls.core;
+package dragonshoard.binnie.core.gui.controls.core;
 
-import binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.api.gui.IWidget;
 
 import javax.annotation.Nullable;
 

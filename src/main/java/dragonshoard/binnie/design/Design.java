@@ -1,11 +1,11 @@
-package binnie.design;
+package dragonshoard.binnie.design;
 
-import binnie.core.Constants;
-import binnie.core.machines.errors.ErrorStateRegistry;
-import binnie.core.machines.inventory.ValidatorSprite;
-import binnie.design.api.DesignAPI;
-import binnie.design.api.IDesignManager;
-import binnie.design.gui.DesignErrorCode;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.machines.errors.ErrorStateRegistry;
+import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
+import dragonshoard.binnie.design.api.DesignAPI;
+import dragonshoard.binnie.design.api.IDesignManager;
+import dragonshoard.binnie.design.gui.DesignErrorCode;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;

@@ -1,44 +1,61 @@
-package binnie.core.proxy;
+package dragonshoard.binnie.core.proxy;
 
-import binnie.core.AbstractMod;
+import dragonshoard.binnie.core.AbstractMod;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.io.File;
 import java.util.function.Supplier;
 
 public interface IBinnieProxy extends IProxyCore {
-	boolean isClient();
 
-	boolean isServer();
+    boolean isClient();
 
-	File getDirectory();
+    boolean isServer();
 
-	void bindTexture(ResourceLocation location);
+    File getDirectory();
 
-	void openGui(final AbstractMod p0, final int p1, final EntityPlayer p2, final BlockPos pos);
+    void bindTexture(ResourceLocation location);
 
-	World getWorld();
+    void openGui(
+        final AbstractMod mod,
+        final int id,
+        final Player player,
+        final BlockPos pos
+    );
 
-	Minecraft getMinecraftInstance();
+    Level getWorld();
 
-	boolean needsTagCompoundSynched(Item item);
+    Minecraft getMinecraftInstance();
 
-	void registerTileEntity(final Class<? extends TileEntity> tile, final ResourceLocation location);
+    boolean needsTagCompoundSynched(Item item);
 
-	<T extends TileEntity> void registerTileEntity(Class<? extends T> tile, ResourceLocation location, ClientSupplier<TileEntitySpecialRenderer<T>> rendererSupplier);
+    void registerTileEntity(
+        final Class<? extends BlockEntity> tile,
+        final ResourceLocation location
+    );
 
-	interface ClientSupplier<T> extends Supplier<T> {
-		@SideOnly(Side.CLIENT)
-		@Override
-		T get();
-	}
+    <T extends BlockEntity> void registerTileEntity(
+        Class<? extends T> tile,
+        ResourceLocation location,
+        ClientSupplier<BlockEntityRenderer<T>> rendererSupplier
+    );
+
+    interface ClientSupplier<T> extends Supplier<T> {
+
+        @OnlyIn(Dist.CLIENT)
+        @Override
+        T get();
+    }
 }

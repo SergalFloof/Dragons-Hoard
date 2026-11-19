@@ -1,8 +1,8 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
-import binnie.extrabees.items.types.EnumPropolis;
-import forestry.api.core.Tabs;
-import forestry.core.items.IColoredItem;
+import dragonshoard.binnie.extrabees.items.types.EnumPropolis;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.core.items.IColoredItem;
 import net.minecraft.item.ItemStack;
 
 public class ItemPropolis extends ItemProduct<EnumPropolis> implements IColoredItem {

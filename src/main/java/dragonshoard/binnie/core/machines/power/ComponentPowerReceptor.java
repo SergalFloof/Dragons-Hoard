@@ -1,14 +1,14 @@
-package binnie.core.machines.power;
+package dragonshoard.binnie.core.machines.power;
 
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.component.IBuildcraft;
-import binnie.core.machines.component.IInteraction;
-import binnie.core.triggers.TriggerData;
-import binnie.core.triggers.TriggerPower;
-import binnie.core.util.MjHelper;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.component.IBuildcraft;
+import dragonshoard.binnie.core.machines.component.IInteraction;
+import dragonshoard.binnie.core.triggers.TriggerData;
+import dragonshoard.binnie.core.triggers.TriggerPower;
+import dragonshoard.binnie.core.util.MjHelper;
 import buildcraft.api.mj.IMjConnector;
 import ic2.api.energy.event.EnergyTileLoadEvent;
 import ic2.api.energy.event.EnergyTileUnloadEvent;
@@ -24,7 +24,7 @@ import javax.annotation.Nonnull;
 import java.util.LinkedList;
 import java.util.List;
 
-@Optional.Interface(iface = "binnie.core.machines.component.IBuildcraft.TriggerProvider", modid = Constants.BCLIB_MOD_ID)
+@Optional.Interface(iface = "dragonshoard.binnie.core.machines.component.IBuildcraft.TriggerProvider", modid = Constants.BCLIB_MOD_ID)
 public class ComponentPowerReceptor extends MachineComponent implements IPoweredMachine, IBuildcraft.TriggerProvider, IInteraction.ChunkUnload, IInteraction.Invalidation {
 	private static final int inputAverageTicks = 20;
 	private final float previousPower;

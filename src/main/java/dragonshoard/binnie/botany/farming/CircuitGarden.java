@@ -1,15 +1,15 @@
-package binnie.botany.farming;
+package dragonshoard.binnie.botany.farming;
 
-import binnie.botany.EnumHelper;
-import binnie.botany.api.gardening.EnumAcidity;
-import binnie.botany.api.gardening.EnumMoisture;
-import binnie.core.circuits.BinnieCircuit;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.botany.EnumHelper;
+import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
+import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
+import dragonshoard.binnie.core.circuits.BinnieCircuit;
+import dragonshoard.binnie.core.util.I18N;
 import com.google.common.base.Preconditions;
-import forestry.api.circuits.ChipsetManager;
-import forestry.api.circuits.ICircuitLayout;
-import forestry.api.farming.FarmDirection;
-import forestry.api.farming.IFarmHousing;
+import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.api.farming.FarmDirection;
+import dragonshoard.forestry.api.farming.IFarmHousing;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 
@@ -27,13 +27,13 @@ public class CircuitGarden extends BinnieCircuit {
 		if (ph != null) {
 			info += I18N.localise("botany.ph") + ": " + EnumHelper.getLocalisedName(ph, true) + TextFormatting.GRAY + ", ";
 		}
-		String fertilizedKey = fertilised ? "for.binnie.circuit.garden.fertilized" : "for.binnie.circuit.garden.unfertilized";
+		String fertilizedKey = fertilised ? "for.dragonshoard.binnie.circuit.garden.fertilized" : "for.dragonshoard.binnie.circuit.garden.unfertilized";
 		info += (fertilised ? TextFormatting.GREEN : TextFormatting.RED) + I18N.localise(fertilizedKey) + TextFormatting.GRAY;
-		addTooltipString(I18N.localise("for.binnie.circuit.garden.info", info));
+		addTooltipString(I18N.localise("for.dragonshoard.binnie.circuit.garden.info", info));
 	}
 
 	private static ICircuitLayout getLayout(boolean manual) {
-		String layoutUid = manual ? "forestry.farms.manual" : "forestry.farms.managed";
+		String layoutUid = manual ? "dragonshoard.forestry.farms.manual" : "dragonshoard.forestry.farms.managed";
 		ICircuitLayout layout = ChipsetManager.circuitRegistry.getLayout(layoutUid);
 		Preconditions.checkState(layout != null, "Couldn't find Forestry circuit layout %s.", layoutUid);
 		return layout;

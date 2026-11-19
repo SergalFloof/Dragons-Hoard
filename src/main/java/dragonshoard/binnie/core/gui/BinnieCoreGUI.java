@@ -1,9 +1,9 @@
-package binnie.core.gui;
+package dragonshoard.binnie.core.gui;
 
-import binnie.core.gui.fieldkit.WindowFieldKit;
-import binnie.core.gui.genesis.WindowGenesis;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.machines.storage.WindowCompartment;
+import dragonshoard.binnie.core.gui.fieldkit.WindowFieldKit;
+import dragonshoard.binnie.core.gui.genesis.WindowGenesis;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.machines.storage.WindowCompartment;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;

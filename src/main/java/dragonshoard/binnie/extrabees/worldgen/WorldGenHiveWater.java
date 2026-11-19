@@ -1,6 +1,6 @@
-package binnie.extrabees.worldgen;
+package dragonshoard.binnie.extrabees.worldgen;
 
-import forestry.api.apiculture.hives.IHiveGen;
+import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;

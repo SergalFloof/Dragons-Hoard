@@ -1,6 +1,6 @@
-package binnie.botany.proxy;
+package dragonshoard.binnie.botany.proxy;
 
-import binnie.core.proxy.IProxyCore;
+import dragonshoard.binnie.core.proxy.IProxyCore;
 
 public interface IBotanyProxy extends IProxyCore {
 }

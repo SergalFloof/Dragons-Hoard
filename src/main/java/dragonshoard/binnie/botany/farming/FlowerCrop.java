@@ -1,6 +1,6 @@
-package binnie.botany.farming;
+package dragonshoard.binnie.botany.farming;
 
-import forestry.api.farming.ICrop;
+import dragonshoard.forestry.api.farming.ICrop;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;

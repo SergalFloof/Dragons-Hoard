@@ -1,8 +1,8 @@
-package binnie.core.machines.render;
+package dragonshoard.binnie.core.machines.render;
 
-import binnie.core.machines.Machine;
-import binnie.core.machines.TileEntityTESRMachine;
-import binnie.core.machines.component.IRender;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.TileEntityTESRMachine;
+import dragonshoard.binnie.core.machines.component.IRender;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

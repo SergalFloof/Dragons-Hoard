@@ -13,7 +13,7 @@ public interface ITreeFactory {
 	 *
 	 * @param uid                    Unique Identifier for this species
 	 * @param unlocalizedName        Unlocalized name for this species
-	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base Forestry.
+	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.forestry.
 	 * @param unlocalizedDescription Unlocalized description for this species
 	 * @param dominant               Whether this species is genetically dominant (false means it is recessive)
 	 * @param branch                 Classification of this species

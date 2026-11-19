@@ -1,6 +1,6 @@
-package binnie.core.gui;
+package dragonshoard.binnie.core.gui;
 
-import binnie.core.api.gui.IWidgetAttribute;
+import dragonshoard.binnie.core.api.gui.IWidgetAttribute;
 
 public enum Attribute implements IWidgetAttribute {
 	MOUSE_OVER,

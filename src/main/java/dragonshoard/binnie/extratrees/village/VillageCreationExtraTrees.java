@@ -1,6 +1,6 @@
-package binnie.extratrees.village;
+package dragonshoard.binnie.extratrees.village;
 
-import binnie.core.Constants;
+import dragonshoard.binnie.core.Constants;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.gen.structure.MapGenStructureIO;

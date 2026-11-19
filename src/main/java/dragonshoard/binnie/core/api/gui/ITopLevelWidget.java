@@ -1,4 +1,4 @@
-package binnie.core.api.gui;
+package dragonshoard.binnie.core.api.gui;
 
 import javax.annotation.Nullable;
 

@@ -1,9 +1,9 @@
-package binnie.core.modules;
+package dragonshoard.binnie.core.modules;
 
-import binnie.core.Constants;
-import forestry.api.modules.ForestryModule;
-import forestry.api.modules.IForestryModule;
-import forestry.modules.ForestryPluginUtil;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.modules.ForestryPluginUtil;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
@@ -18,7 +18,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-public class ModuleContainer implements forestry.api.modules.IModuleContainer {
+public class ModuleContainer implements dragonshoard.forestry.api.modules.IModuleContainer {
 
 	private static final String CONFIG_CATEGORY = "modules";
 

@@ -12,7 +12,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 
 public class EventHandlerBook {
 
-    private static final String HAS_BOOK = "forestry.spawned_book";
+    private static final String HAS_BOOK = "dragonshoard.forestry.spawned_book";
 
     @SubscribeEvent
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {

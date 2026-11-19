@@ -1,14 +1,14 @@
-package binnie.genetics.gui.punnett;
+package dragonshoard.binnie.genetics.gui.punnett;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.resource.stylesheet.StyleSheetManager;
-import binnie.core.resource.BinnieResource;
-import binnie.core.resource.IBinnieTexture;
-import binnie.core.resource.ResourceType;
-import binnie.genetics.Genetics;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
+import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.ResourceType;
+import dragonshoard.binnie.genetics.Genetics;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraftforge.fml.relauncher.Side;
@@ -52,7 +52,7 @@ public class WindowPunnettSquare extends Window {
 		@SideOnly(Side.CLIENT)
 		public BinnieResource getTexture() {
 			if (resource == null) {
-				resource = Binnie.RESOURCE.getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "punnett");
+				resource = dragonshoard.binnie.RESOURCE.getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "punnett");
 			}
 			return resource;
 		}

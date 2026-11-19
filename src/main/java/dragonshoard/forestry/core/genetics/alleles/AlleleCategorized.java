@@ -9,9 +9,9 @@ import dragonshoard.forestry.core.utils.Translator;
  * For example, temperature tolerances or speeds are categories with several values.
  * <p>
  * This class helps localization by allowing specific names like
- * forestry.allele.speed.fast
+ * dragonshoard.forestry.allele.speed.fast
  * and can fall back on generic names like
- * forestry.allele.fast
+ * dragonshoard.forestry.allele.fast
  */
 public abstract class AlleleCategorized extends Allele {
     private final String modId;

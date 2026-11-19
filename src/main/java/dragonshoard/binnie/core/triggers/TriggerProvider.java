@@ -1,6 +1,6 @@
-package binnie.core.triggers;
+package dragonshoard.binnie.core.triggers;
 
-import binnie.core.machines.component.IBuildcraft;
+import dragonshoard.binnie.core.machines.component.IBuildcraft;
 import buildcraft.api.statements.IStatementContainer;
 import buildcraft.api.statements.ITriggerExternal;
 import buildcraft.api.statements.ITriggerInternal;

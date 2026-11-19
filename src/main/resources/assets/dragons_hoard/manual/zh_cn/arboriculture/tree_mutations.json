@@ -2,7 +2,7 @@
 	"title": "树木突变",
 	"icon":{
 			"item": "forestry:sapling",
-			"nbt": "{Genome:{Chromosomes:[{UID1:\"forestry.treeTeak\",UID0:\"forestry..treeTeak\",Slot:0b}]}}"
+			"nbt": "{Genome:{Chromosomes:[{UID1:\"dragonshoard.forestry.treeTeak\",UID0:\"dragonshoard.forestry..treeTeak\",Slot:0b}]}}"
 	},
 	"content": [
 		[

@@ -1,55 +1,59 @@
-package binnie.core.genetics;
+
+package dragonshoard.binnie.core.genetics;
 
 import com.mojang.authlib.GameProfile;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.IHousing;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
+
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.IHousing;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 
 class VirtualHousing implements IHousing {
-	private final EntityPlayer player;
 
-	public VirtualHousing(final EntityPlayer player) {
-		this.player = player;
-	}
+    private final Player player;
 
-	public int getXCoord() {
-		return (int) this.player.posX;
-	}
+    public VirtualHousing(final Player player) {
+        this.player = player;
+    }
 
-	public int getYCoord() {
-		return (int) this.player.posY;
-	}
+    public int getXCoord() {
+        return (int) player.getX();
+    }
 
-	public int getZCoord() {
-		return (int) this.player.posZ;
-	}
+    public int getYCoord() {
+        return (int) player.getY();
+    }
 
-	public EnumTemperature getTemperature() {
-		return EnumTemperature.getFromValue(this.getBiome().getDefaultTemperature());
-	}
+    public int getZCoord() {
+        return (int) player.getZ();
+    }
 
-	public EnumHumidity getHumidity() {
-		return EnumHumidity.getFromValue(this.getBiome().getRainfall());
-	}
+    public EnumTemperature getTemperature() {
+        return EnumTemperature.getFromValue(getBiome().getBaseTemperature());
+    }
 
-	public World getWorld() {
-		return this.player.world;
-	}
+    public EnumHumidity getHumidity() {
+        return EnumHumidity.getFromValue(getBiome().getModifiedClimateSettings().downfall());
+    }
 
-	public GameProfile getOwnerName() {
-		return this.player.getGameProfile();
-	}
+    public Level getWorld() {
+        return player.level();
+    }
 
-	public Biome getBiome() {
-		return this.player.world.getBiome(getCoordinates());
-	}
+    public GameProfile getOwnerName() {
+        return player.getGameProfile();
+    }
 
-	@Override
-	public BlockPos getCoordinates() {
-		return new BlockPos(getXCoord(), getYCoord(), getZCoord());
-	}
+    public Biome getBiome() {
+        return player.level().getBiome(getCoordinates()).value();
+    }
+
+    @Override
+    public BlockPos getCoordinates() {
+        return new BlockPos(getXCoord(), getYCoord(), getZCoord());
+    }
 }

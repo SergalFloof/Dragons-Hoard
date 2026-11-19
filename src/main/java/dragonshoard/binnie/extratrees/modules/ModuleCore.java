@@ -1,31 +1,31 @@
-package binnie.extratrees.modules;
+package dragonshoard.binnie.extratrees.modules;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.item.ItemMisc;
-import binnie.core.liquid.ManagerLiquid;
-import binnie.core.modules.BlankModule;
-import binnie.core.modules.ExtraTreesModuleUIDs;
-import binnie.core.util.RecipeUtil;
-import binnie.extratrees.ExtraTrees;
-import binnie.extratrees.blocks.BlockHops;
-import binnie.extratrees.config.ConfigurationMain;
-import binnie.extratrees.items.ExtraTreeItems;
-import binnie.extratrees.items.ExtraTreeLiquid;
-import binnie.extratrees.items.Food;
-import binnie.extratrees.items.ItemETFood;
-import binnie.extratrees.items.ItemHammer;
-import binnie.extratrees.items.ItemHops;
-import binnie.extratrees.village.VillageCreationExtraTrees;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.item.ItemMisc;
+import dragonshoard.binnie.core.liquid.ManagerLiquid;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.extratrees.blocks.BlockHops;
+import dragonshoard.binnie.extratrees.config.ConfigurationMain;
+import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.binnie.extratrees.items.ExtraTreeLiquid;
+import dragonshoard.binnie.extratrees.items.Food;
+import dragonshoard.binnie.extratrees.items.ItemETFood;
+import dragonshoard.binnie.extratrees.items.ItemHammer;
+import dragonshoard.binnie.extratrees.items.ItemHops;
+import dragonshoard.binnie.extratrees.village.VillageCreationExtraTrees;
 import com.google.common.collect.ImmutableSet;
-import forestry.api.core.Tabs;
-import forestry.api.fuels.EngineBronzeFuel;
-import forestry.api.fuels.FuelManager;
-import forestry.api.modules.ForestryModule;
-import forestry.api.recipes.ICarpenterManager;
-import forestry.api.recipes.IStillManager;
-import forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.api.fuels.EngineBronzeFuel;
+import dragonshoard.forestry.api.fuels.FuelManager;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.recipes.ICarpenterManager;
+import dragonshoard.forestry.api.recipes.IStillManager;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -63,7 +63,7 @@ public class ModuleCore extends BlankModule {
 		itemMisc = new ItemMisc(Tabs.tabArboriculture, ExtraTreeItems.values());
 		ExtraTrees.proxy.registerItem(itemMisc);
 
-		Binnie.LIQUID.createLiquids(ExtraTreeLiquid.values());
+		dragonshoard.binnie.LIQUID.createLiquids(ExtraTreeLiquid.values());
 		itemFood = new ItemETFood();
 		ExtraTrees.proxy.registerItem(itemFood);
 
@@ -168,7 +168,7 @@ public class ModuleCore extends BlankModule {
 		recipeUtil.addRecipe("grain_barley", ExtraTreeItems.GRAIN_BARLEY.get(3), false, " s ", "s  ", " s ", 's', ExtraTreeItems.GRAIN_WHEAT.get(1));
 		recipeUtil.addRecipe("grain_corn", ExtraTreeItems.GRAIN_CORN.get(3), false, " s ", "  s", " s ", 's', ExtraTreeItems.GRAIN_WHEAT.get(1));
 		recipeUtil.addRecipe("grain_rye", ExtraTreeItems.GRAIN_RYE.get(3), "   ", "s s", " s ", 's', ExtraTreeItems.GRAIN_WHEAT.get(1));
-		recipeUtil.addRecipe("proven_gear", ExtraTreeItems.PROVEN_GEAR.get(1), " s ", "s s", " s ", 's', Mods.Forestry.stack("oak_stick"));
+		recipeUtil.addRecipe("proven_gear", ExtraTreeItems.PROVEN_GEAR.get(1), " s ", "s s", " s ", 's', Mods.dragonshoard.forestry.stack("oak_stick"));
 		recipeUtil.addRecipe("glass_fitting", ExtraTreeItems.GLASS_FITTING.get(6), "s s", " i ", "s s", 'i', Items.IRON_INGOT, 's', Items.STICK);
 		GameRegistry.addSmelting(ExtraTreeItems.GRAIN_WHEAT.get(1), ExtraTreeItems.GRAIN_ROASTED.get(1), 0.0f);
 		GameRegistry.addSmelting(ExtraTreeItems.GRAIN_RYE.get(1), ExtraTreeItems.GRAIN_ROASTED.get(1), 0.0f);
@@ -182,10 +182,10 @@ public class ModuleCore extends BlankModule {
 		ICarpenterManager carpenterManager = RecipeManagers.carpenterManager;
 		IStillManager stillManager = RecipeManagers.stillManager;
 		stillManager.addRecipe(25, ExtraTreeLiquid.Resin.get(5), ExtraTreeLiquid.Turpentine.get(3));
-		carpenterManager.addRecipe(25, ExtraTreeLiquid.Turpentine.get(50), ItemStack.EMPTY, itemMisc.getStack(ExtraTreeItems.WOOD_WAX, 4), "x", 'x', Mods.Forestry.stack("beeswax"));
-		FluidStack creosoteOil = Binnie.LIQUID.getFluidStack(ManagerLiquid.CREOSOTE, 50);
+		carpenterManager.addRecipe(25, ExtraTreeLiquid.Turpentine.get(50), ItemStack.EMPTY, itemMisc.getStack(ExtraTreeItems.WOOD_WAX, 4), "x", 'x', Mods.dragonshoard.forestry.stack("beeswax"));
+		FluidStack creosoteOil = dragonshoard.binnie.LIQUID.getFluidStack(ManagerLiquid.CREOSOTE, 50);
 		if (creosoteOil != null) {
-			carpenterManager.addRecipe(25, creosoteOil, ItemStack.EMPTY, itemMisc.getStack(ExtraTreeItems.WOOD_WAX, 1), "x", 'x', Mods.Forestry.stack("beeswax"));
+			carpenterManager.addRecipe(25, creosoteOil, ItemStack.EMPTY, itemMisc.getStack(ExtraTreeItems.WOOD_WAX, 1), "x", 'x', Mods.dragonshoard.forestry.stack("beeswax"));
 		}
 
 		FuelManager.bronzeEngineFuel.put(ExtraTreeLiquid.Sap.get(1).getFluid(), new EngineBronzeFuel(ExtraTreeLiquid.Sap.get(1).getFluid(), 20, 10000, 1));

@@ -1029,7 +1029,7 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
 
     private void logAlvearyDetach(String event) {
         if (!getClass().getName().equals(
-                "forestry.apiculture.multiblock.AlvearyController")) {
+                "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
             return;
         }
 

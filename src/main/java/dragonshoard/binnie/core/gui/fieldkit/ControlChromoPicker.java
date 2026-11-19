@@ -1,18 +1,18 @@
-package binnie.core.gui.fieldkit;
+package dragonshoard.binnie.core.gui.fieldkit;
 
-import binnie.core.Binnie;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.events.EventValueChanged;
-import binnie.core.gui.events.EventWidget;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.resource.textures.StandardTexture;
-import binnie.core.gui.resource.textures.Texture;
-import binnie.core.texture.BinnieCoreTexture;
-import forestry.api.genetics.IChromosomeType;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.binnie.core.gui.events.EventWidget;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
+import dragonshoard.binnie.core.gui.resource.textures.Texture;
+import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -51,7 +51,7 @@ public class ControlChromoPicker extends Control implements ITooltip {
 
 	@Override
 	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.add(Binnie.GENETICS.getSystem(parent.getRoot()).getChromosomeName(type));
+		tooltip.add(dragonshoard.binnie.GENETICS.getSystem(parent.getRoot()).getChromosomeName(type));
 	}
 
 	@Nullable

@@ -12,7 +12,7 @@ public interface IBeeFactory {
 	 * @param modId                  The modId of the mod that is creating the species
 	 * @param uid                    Unique Identifier for this species
 	 * @param dominant               Whether this species is genetically dominant (false means it is recessive)
-	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base Forestry.
+	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.forestry.
 	 * @param unlocalizedName        Unlocalized name for this species
 	 * @param unlocalizedDescription Unlocalized description for this species
 	 * @param branch                 Classification of this species

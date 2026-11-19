@@ -55,7 +55,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.speciesForest"
+              "speciesUid": "dragonshoard.forestry.speciesForest"
             }
           ]
         },
@@ -66,7 +66,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.speciesCommon"
+              "speciesUid": "dragonshoard.forestry.speciesCommon"
             }
           ]
         },
@@ -77,7 +77,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.speciesMeadows"
+              "speciesUid": "dragonshoard.forestry.speciesMeadows"
             }
           ]
         },
@@ -103,7 +103,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.treeLime"
+              "speciesUid": "dragonshoard.forestry.treeLime"
             },
             {
               "function": "minecraft:set_count",
@@ -121,7 +121,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.treeCherry"
+              "speciesUid": "dragonshoard.forestry.treeCherry"
             },
             {
               "function": "minecraft:set_count",
@@ -139,7 +139,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.treeLarch"
+              "speciesUid": "dragonshoard.forestry.treeLarch"
             },
             {
               "function": "minecraft:set_count",
@@ -157,7 +157,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.treeTeak"
+              "speciesUid": "dragonshoard.forestry.treeTeak"
             },
             {
               "function": "minecraft:set_count",
@@ -172,7 +172,7 @@
           "functions": [
             {
               "function": "forestry:set_species_nbt",
-              "speciesUid": "forestry.treePadauk"
+              "speciesUid": "dragonshoard.forestry.treePadauk"
             },
             {
               "function": "minecraft:set_count",

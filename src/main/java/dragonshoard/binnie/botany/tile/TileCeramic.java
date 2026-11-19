@@ -1,7 +1,7 @@
-package binnie.botany.tile;
+package dragonshoard.binnie.botany.tile;
 
-import binnie.botany.api.genetics.EnumFlowerColor;
-import binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
+import dragonshoard.binnie.botany.modules.ModuleCeramic;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;

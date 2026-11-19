@@ -1,4 +1,4 @@
-package binnie.core.config;
+package dragonshoard.binnie.core.config;
 
 @ConfigFile(filename = "/config/forestry/binnie-mods.conf")
 public class ConfigurationMods {

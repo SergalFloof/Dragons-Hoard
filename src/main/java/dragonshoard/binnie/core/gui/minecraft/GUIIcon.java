@@ -1,8 +1,8 @@
-package binnie.core.gui.minecraft;
+package dragonshoard.binnie.core.gui.minecraft;
 
-import binnie.core.Binnie;
-import binnie.core.BinnieCore;
-import binnie.core.resource.BinnieSprite;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.resource.BinnieSprite;
 
 public enum GUIIcon {
 	ARROW_UP("arrow-up"),
@@ -26,7 +26,7 @@ public enum GUIIcon {
 	}
 
 	public void register() {
-		this.icon = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/" + this.path);
+		this.icon = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/" + this.path);
 	}
 
 	public BinnieSprite getIcon() {

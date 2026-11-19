@@ -1,38 +1,45 @@
-package binnie.core.texture;
+package dragonshoard.binnie.core.texture;
 
-import binnie.core.Binnie;
-import binnie.core.BinnieCore;
-import binnie.core.resource.BinnieResource;
-import binnie.core.resource.IBinnieTexture;
-import binnie.core.resource.ResourceType;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.ResourceType;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
 public enum BinnieCoreTexture implements IBinnieTexture {
-	GUI_BREEDING(ResourceType.GUI, "breeding"),
-	GUI_ANALYST(ResourceType.GUI, "guianalyst"),
-	GUI_PUNNETT(ResourceType.GUI, "punnett");
 
-	private final String texture;
-	private final ResourceType type;
+    GUI_BREEDING(ResourceType.GUI, "breeding"),
+    GUI_ANALYST(ResourceType.GUI, "guianalyst"),
+    GUI_PUNNETT(ResourceType.GUI, "punnett");
 
-	@SideOnly(Side.CLIENT)
-	@Nullable
-	private BinnieResource resource;
+    private final String texture;
+    private final ResourceType type;
 
-	BinnieCoreTexture(final ResourceType base, final String texture) {
-		this.texture = texture;
-		this.type = base;
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Nullable
+    private BinnieResource resource;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public BinnieResource getTexture() {
-		if (resource == null) {
-			resource = Binnie.RESOURCE.getPNG(BinnieCore.getInstance(), this.type, this.texture);
-		}
-		return resource;
-	}
+    BinnieCoreTexture(final ResourceType base, final String texture) {
+        this.texture = texture;
+        this.type = base;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public BinnieResource getTexture() {
+        if (resource == null) {
+            resource = Binnie.RESOURCE.getPNG(
+                BinnieCore.getInstance(),
+                this.type,
+                this.texture
+            );
+        }
+
+        return resource;
+    }
 }

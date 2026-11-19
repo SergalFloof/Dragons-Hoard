@@ -1,17 +1,17 @@
-package binnie.extrabees.init;
+package dragonshoard.binnie.extrabees.init;
 
-import binnie.core.Binnie;
-import binnie.core.Mods;
-import binnie.core.liquid.ManagerLiquid;
-import binnie.core.util.RecipeUtil;
-import binnie.extrabees.ExtraBees;
-import binnie.extrabees.items.types.EnumHoneyComb;
-import binnie.extrabees.items.types.EnumHoneyDrop;
-import binnie.extrabees.items.types.EnumPropolis;
-import binnie.extrabees.items.types.ExtraBeeItems;
-import binnie.extrabees.modules.ModuleCore;
-import forestry.api.recipes.RecipeManagers;
-import forestry.core.fluids.Fluids;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.liquid.ManagerLiquid;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
+import dragonshoard.binnie.extrabees.items.types.EnumHoneyDrop;
+import dragonshoard.binnie.extrabees.items.types.EnumPropolis;
+import dragonshoard.binnie.extrabees.items.types.ExtraBeeItems;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.core.fluids.Fluids;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -26,7 +26,7 @@ public final class RecipeRegister {
 
 	public static void doInitRecipes() {
 		if (Loader.isModLoaded("ic2")) {
-			RECIPE_UTIL.addRecipe("honey_crystal", ModuleCore.honeyCrystal.getCharged(0), "#@#", "@#@", "#@#", '@', Mods.Forestry.item("honey_drop"), '#', EnumHoneyDrop.ENERGY.get(1));
+			RECIPE_UTIL.addRecipe("honey_crystal", ModuleCore.honeyCrystal.getCharged(0), "#@#", "@#@", "#@#", '@', Mods.dragonshoard.forestry.item("honey_drop"), '#', EnumHoneyDrop.ENERGY.get(1));
 		}
 		for (final EnumHoneyComb info : EnumHoneyComb.values()) {
 			info.addRecipe();
@@ -44,7 +44,7 @@ public final class RecipeRegister {
 	private static void addForestryRecipes() {
 		RecipeManagers.carpenterManager.addRecipe(
 			100,
-			Binnie.LIQUID.getFluidStack(ManagerLiquid.WATER, 2000),
+			dragonshoard.binnie.LIQUID.getFluidStack(ManagerLiquid.WATER, 2000),
 			ItemStack.EMPTY,
 			new ItemStack(ModuleCore.dictionaryBees),
 			"X#X", "YEY", "RDR",
@@ -96,6 +96,6 @@ public final class RecipeRegister {
 		} else {
 			gear = new ItemStack(Blocks.PLANKS, 1);
 		}
-		RecipeManagers.carpenterManager.addRecipe(100, Fluids.FOR_HONEY.getFluid(500), ItemStack.EMPTY, ExtraBeeItems.SCENTED_GEAR.get(1), " j ", "bgb", " p ", 'j', Mods.Forestry.item("royal_jelly"), 'b', Mods.Forestry.item("beeswax"), 'p', Mods.Forestry.item("pollen"), 'g', gear);
+		RecipeManagers.carpenterManager.addRecipe(100, Fluids.FOR_HONEY.getFluid(500), ItemStack.EMPTY, ExtraBeeItems.SCENTED_GEAR.get(1), " j ", "bgb", " p ", 'j', Mods.dragonshoard.forestry.item("royal_jelly"), 'b', Mods.dragonshoard.forestry.item("beeswax"), 'p', Mods.dragonshoard.forestry.item("pollen"), 'g', gear);
 	}
 }

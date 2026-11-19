@@ -1,4 +1,4 @@
-package binnie.extratrees.blocks.decor;
+package dragonshoard.binnie.extratrees.blocks.decor;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemBlock;

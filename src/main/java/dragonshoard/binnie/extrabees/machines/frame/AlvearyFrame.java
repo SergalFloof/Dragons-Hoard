@@ -1,11 +1,11 @@
-package binnie.extrabees.machines.frame;
+package dragonshoard.binnie.extrabees.machines.frame;
 
-import binnie.core.gui.minecraft.IMachineInformation;
-import binnie.core.machines.Machine;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.extrabees.gui.ExtraBeesGUID;
-import binnie.extrabees.machines.ExtraBeeMachines;
-import binnie.extrabees.machines.frame.window.SlotValidatorFrame;
+import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
+import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
+import dragonshoard.binnie.extrabees.machines.frame.window.SlotValidatorFrame;
 
 public class AlvearyFrame extends ExtraBeeMachines.AlvearyPackage implements IMachineInformation {
 	public static final int SLOT_FRAME = 0;

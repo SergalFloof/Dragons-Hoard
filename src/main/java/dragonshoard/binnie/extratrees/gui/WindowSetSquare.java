@@ -1,7 +1,7 @@
-package binnie.extratrees.gui;
+package dragonshoard.binnie.extratrees.gui;
 
-import binnie.core.gui.minecraft.Window;
-import binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.extratrees.ExtraTrees;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.world.World;

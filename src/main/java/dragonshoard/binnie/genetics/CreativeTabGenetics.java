@@ -1,7 +1,7 @@
-package binnie.genetics;
+package dragonshoard.binnie.genetics;
 
-import binnie.core.util.I18N;
-import binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;

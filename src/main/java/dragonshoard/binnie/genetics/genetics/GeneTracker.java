@@ -1,15 +1,15 @@
-package binnie.genetics.genetics;
+package dragonshoard.binnie.genetics.genetics;
 
-import binnie.core.api.genetics.IGene;
-import binnie.core.genetics.Gene;
-import binnie.core.network.packet.MessageNBT;
-import binnie.genetics.Genetics;
-import binnie.genetics.core.GeneticsPacket;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.genetics.Gene;
+import dragonshoard.binnie.core.network.packet.MessageNBT;
+import dragonshoard.binnie.genetics.Genetics;
+import dragonshoard.binnie.genetics.core.GeneticsPacket;
 import com.mojang.authlib.GameProfile;
-import forestry.api.genetics.AlleleManager;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;

@@ -1,7 +1,7 @@
-package binnie.extratrees.integration.jei.lumbermill;
+package dragonshoard.binnie.extratrees.integration.jei.lumbermill;
 
-import binnie.extratrees.items.ExtraTreeItems;
-import binnie.extratrees.machines.lumbermill.LumbermillLogic;
+import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillLogic;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.item.ItemStack;

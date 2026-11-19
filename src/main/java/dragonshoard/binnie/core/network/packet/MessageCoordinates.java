@@ -1,4 +1,4 @@
-package binnie.core.network.packet;
+package dragonshoard.binnie.core.network.packet;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.tileentity.TileEntity;

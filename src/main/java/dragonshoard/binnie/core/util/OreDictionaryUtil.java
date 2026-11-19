@@ -1,4 +1,4 @@
-package binnie.core.util;
+package dragonshoard.binnie.core.util;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;

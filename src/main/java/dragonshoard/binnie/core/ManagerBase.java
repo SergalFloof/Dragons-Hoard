@@ -1,7 +1,7 @@
-package binnie.core;
+package dragonshoard.binnie.core;
 
 public abstract class ManagerBase implements IInitializable {
 	public ManagerBase() {
-		Binnie.MANAGERS.add(this);
+		dragonshoard.binnie.MANAGERS.add(this);
 	}
 }

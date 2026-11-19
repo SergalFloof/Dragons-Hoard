@@ -1,4 +1,4 @@
-package binnie.extratrees.api.recipes;
+package dragonshoard.binnie.extratrees.api.recipes;
 
 import javax.annotation.Nullable;
 

@@ -1,4 +1,4 @@
-package binnie.core.machines;
+package dragonshoard.binnie.core.machines;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemBlock;

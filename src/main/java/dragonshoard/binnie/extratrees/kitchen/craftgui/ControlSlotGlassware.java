@@ -1,9 +1,9 @@
-package binnie.extratrees.kitchen.craftgui;
+package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.core.IControlValue;
-import binnie.core.gui.minecraft.control.ControlSlotBase;
-import binnie.extratrees.alcohol.GlasswareType;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotBase;
+import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
 import net.minecraft.item.ItemStack;
 
 public class ControlSlotGlassware extends ControlSlotBase implements IControlValue<GlasswareType> {

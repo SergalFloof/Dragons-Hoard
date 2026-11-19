@@ -1,9 +1,9 @@
-package binnie.genetics.machine.incubator;
+package dragonshoard.binnie.genetics.machine.incubator;
 
-import binnie.core.BinnieCore;
-import binnie.core.Mods;
-import binnie.genetics.item.GeneticLiquid;
-import binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.genetics.item.GeneticLiquid;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidRegistry;
@@ -36,7 +36,7 @@ public class Incubator {
 		Incubator.RECIPES.add(new IncubatorRecipe(new ItemStack(Items.DYE, 1, 15), GeneticLiquid.Bacteria.get(10), GeneticLiquid.BacteriaPoly.get(10), 0.1f));
 		Incubator.RECIPES.add(new IncubatorRecipe(new ItemStack(Items.BLAZE_POWDER), GeneticLiquid.Bacteria.get(10), GeneticLiquid.BacteriaVector.get(10), 0.05f));
 		if (BinnieCore.isApicultureActive()) {
-			final ItemStack beeLarvaeWildcard = Mods.Forestry.stack("bee_larvae_ge", 1, OreDictionary.WILDCARD_VALUE);
+			final ItemStack beeLarvaeWildcard = Mods.dragonshoard.forestry.stack("bee_larvae_ge", 1, OreDictionary.WILDCARD_VALUE);
 			LARVAE_RECIPE = new IncubatorRecipeLarvae(beeLarvaeWildcard);
 			Incubator.RECIPES.add(LARVAE_RECIPE);
 		}

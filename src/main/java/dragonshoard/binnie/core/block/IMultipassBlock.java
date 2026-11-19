@@ -1,33 +1,34 @@
-package binnie.core.block;
+package dragonshoard.binnie.core.block;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
 public interface IMultipassBlock<K> {
-	default AxisAlignedBB getItemBoundingBox() {
-		return Block.FULL_BLOCK_AABB;
+
+	default AABB getItemBoundingBox() {
+	    return new AABB(0, 0, 0, 1, 1, 1);
 	}
 
-	@SideOnly(Side.CLIENT)
-	int getRenderPasses();
+    @OnlyIn(Dist.CLIENT)
+    int getRenderPasses();
 
-	@SideOnly(Side.CLIENT)
-	K getInventoryKey(ItemStack stack);
+    @OnlyIn(Dist.CLIENT)
+    K getInventoryKey(ItemStack stack);
 
-	@SideOnly(Side.CLIENT)
-	K getWorldKey(IBlockState state);
+    @OnlyIn(Dist.CLIENT)
+    K getWorldKey(BlockState state);
 
-	/**
-	 * pass -1 and facing null = particle Sprite
-	 */
-	@SideOnly(Side.CLIENT)
-	TextureAtlasSprite getSprite(K key, @Nullable EnumFacing facing, int pass);
+    /**
+     * Pass -1 and facing null to retrieve the particle sprite.
+     */
+    @OnlyIn(Dist.CLIENT)
+    TextureAtlasSprite getSprite(@Nullable K key, @Nullable Direction facing, int pass);
 }

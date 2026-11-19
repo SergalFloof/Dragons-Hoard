@@ -1,10 +1,11 @@
-package binnie.design.api;
+package dragonshoard.binnie.design.api;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
 
 public interface IToolHammer {
 	boolean isActive(final ItemStack p0);
 
-	void onHammerUsed(final ItemStack p0, final EntityPlayer p1);
+	void onHammerUsed(final ItemStack p0, final Player p1);
 }

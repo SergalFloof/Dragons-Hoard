@@ -1,7 +1,7 @@
-package binnie.core.machines.storage;
+package dragonshoard.binnie.core.machines.storage;
 
-import binnie.core.gui.BinnieCoreGUI;
-import binnie.core.machines.Machine;
+import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.binnie.core.machines.Machine;
 
 class StandardCompartment {
 	public static class PackageCompartment extends Compartment.PackageCompartment {

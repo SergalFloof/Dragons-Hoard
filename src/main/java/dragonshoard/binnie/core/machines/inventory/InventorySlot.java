@@ -1,7 +1,7 @@
-package binnie.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
-import binnie.core.ModId;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.ModId;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;

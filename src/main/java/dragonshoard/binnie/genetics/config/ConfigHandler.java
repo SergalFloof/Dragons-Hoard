@@ -1,4 +1,4 @@
-package binnie.genetics.config;
+package dragonshoard.binnie.genetics.config;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Sets;

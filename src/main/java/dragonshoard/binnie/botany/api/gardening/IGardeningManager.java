@@ -1,65 +1,91 @@
-package binnie.botany.api.gardening;
 
-import binnie.botany.api.genetics.IFlower;
-import forestry.api.core.EnumTemperature;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+package dragonshoard.binnie.botany.api.gardening;
+
+import dragonshoard.binnie.botany.api.genetics.IFlower;
+import dragonshoard.forestry.api.core.EnumTemperature;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+
 import java.util.Collection;
 import java.util.Map;
 
 public interface IGardeningManager {
-	default boolean isSoil(Block block) {
-		return block instanceof IBlockSoil;
-	}
 
-	boolean isSoil(Item item);
+    default boolean isSoil(Block block) {
+        return block instanceof IBlockSoil;
+    }
 
-	boolean isSoil(ItemStack item);
+    boolean isSoil(Item item);
 
-	EnumMoisture getNaturalMoisture(World world, BlockPos pos);
+    boolean isSoil(ItemStack item);
 
-	EnumAcidity getNaturalPH(World world, BlockPos pos);
+    EnumMoisture getNaturalMoisture(Level world, BlockPos pos);
 
-	float getBiomeMoisture(World world, BlockPos pos);
+    EnumAcidity getNaturalPH(Level world, BlockPos pos);
 
-	float getBiomePH(World world, BlockPos pos);
+    float getBiomeMoisture(Level world, BlockPos pos);
 
-	IBlockState getSoil(EnumSoilType soil, boolean weedKill, EnumMoisture moisture, EnumAcidity acidity);
+    float getBiomePH(Level world, BlockPos pos);
 
-	void plantSoil(World world, BlockPos pos, EnumSoilType soil, EnumMoisture moisture, EnumAcidity acidity);
+    BlockState getSoil(
+        EnumSoilType soil,
+        boolean weedKill,
+        EnumMoisture moisture,
+        EnumAcidity acidity
+    );
 
-	Collection<ItemStack> getFertilisers(EnumFertiliserType type);
+    void plantSoil(
+        Level world,
+        BlockPos pos,
+        EnumSoilType soil,
+        EnumMoisture moisture,
+        EnumAcidity acidity
+    );
 
-	Map<EnumFertiliserType, Map<ItemStack, Integer>> getFertilisers();
+    Collection<ItemStack> getFertilisers(EnumFertiliserType type);
 
-	void registerFertiliser(EnumFertiliserType type, ItemStack stack, int strength);
+    Map<EnumFertiliserType, Map<ItemStack, Integer>> getFertilisers();
 
-	boolean isFertiliser(EnumFertiliserType type, ItemStack stack);
+    void registerFertiliser(EnumFertiliserType type, ItemStack stack, int strength);
 
-	int getFertiliserStrength(ItemStack stack);
+    boolean isFertiliser(EnumFertiliserType type, ItemStack stack);
 
-	boolean canTolerate(@Nullable IFlower flower, World world, BlockPos pos);
+    int getFertiliserStrength(ItemStack stack);
 
-	EnumSoilType getSoilType(World world, BlockPos pos);
+    boolean canTolerate(@Nullable IFlower flower, Level world, BlockPos pos);
 
-	default Block getSoilBlock(EnumSoilType type) {
-		return getSoilBlock(type, false);
-	}
+    EnumSoilType getSoilType(Level world, BlockPos pos);
 
-	Block getSoilBlock(EnumSoilType type, boolean weedKill);
+    default Block getSoilBlock(EnumSoilType type) {
+        return getSoilBlock(type, false);
+    }
 
-	boolean canTolerate(IFlower flower, EnumAcidity acidity, EnumMoisture moisture, EnumTemperature temperature);
+    Block getSoilBlock(EnumSoilType type, boolean weedKill);
 
-	boolean isWeedkiller(ItemStack heldItem);
+    boolean canTolerate(
+        IFlower flower,
+        EnumAcidity acidity,
+        EnumMoisture moisture,
+        EnumTemperature temperature
+    );
 
-	boolean addWeedKiller(World world, BlockPos pos);
+    boolean isWeedkiller(ItemStack heldItem);
 
-	boolean onFertiliseSoil(ItemStack heldItem, IBlockSoil soil, World world, BlockPos pos, EntityPlayer player);
+    boolean addWeedKiller(Level world, BlockPos pos);
+
+    boolean onFertiliseSoil(
+        ItemStack heldItem,
+        IBlockSoil soil,
+        Level world,
+        BlockPos pos,
+        Player player
+    );
 }

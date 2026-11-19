@@ -1,14 +1,14 @@
-package binnie.extratrees.machines.infuser;
+package dragonshoard.binnie.extratrees.machines.infuser;
 
-import binnie.core.gui.minecraft.IMachineInformation;
-import binnie.core.machines.Machine;
-import binnie.core.machines.TileEntityMachine;
-import binnie.core.machines.inventory.ComponentInventorySlots;
-import binnie.core.machines.inventory.ComponentTankContainer;
-import binnie.core.machines.inventory.TankSlot;
-import binnie.core.machines.power.ComponentPowerReceptor;
-import binnie.extratrees.gui.ExtraTreesGUID;
-import binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.TileEntityMachine;
+import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
+import dragonshoard.binnie.core.machines.inventory.TankSlot;
+import dragonshoard.binnie.core.machines.power.ComponentPowerReceptor;
+import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import net.minecraft.tileentity.TileEntity;
 
 public class InfuserMachine extends ExtraTreeMachine.PackageExtraTreeMachine implements IMachineInformation {

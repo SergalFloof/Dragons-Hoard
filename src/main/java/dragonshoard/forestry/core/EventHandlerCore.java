@@ -3,20 +3,14 @@ package dragonshoard.forestry.core;
 
 import java.util.Collection;
 
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -130,7 +124,7 @@ public class EventHandlerCore {
      */
 
     @Mod.EventBusSubscriber(
-            modid = dragonshoard.DragonsHoard.MOD_ID,
+            modid = Constants.MOD_ID,
             bus = Mod.EventBusSubscriber.Bus.MOD,
             value = Dist.CLIENT)
     public static class ClientEvents {

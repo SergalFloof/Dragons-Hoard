@@ -1,6 +1,6 @@
-package binnie.extrabees.utils;
+package dragonshoard.binnie.extrabees.utils;
 
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;

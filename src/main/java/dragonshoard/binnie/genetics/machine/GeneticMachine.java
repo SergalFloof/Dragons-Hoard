@@ -1,13 +1,13 @@
-package binnie.genetics.machine;
+package dragonshoard.binnie.genetics.machine;
 
-import binnie.core.machines.IMachineType;
-import binnie.core.machines.MachinePackage;
-import binnie.core.machines.TileEntityMachine;
-import binnie.genetics.machine.inoculator.PackageInoculator;
-import binnie.genetics.machine.isolator.PackageIsolator;
-import binnie.genetics.machine.polymeriser.PackagePolymeriser;
-import binnie.genetics.machine.sequencer.PackageSequencer;
-import binnie.genetics.modules.ModuleMachine;
+import dragonshoard.binnie.core.machines.IMachineType;
+import dragonshoard.binnie.core.machines.MachinePackage;
+import dragonshoard.binnie.core.machines.TileEntityMachine;
+import dragonshoard.binnie.genetics.machine.inoculator.PackageInoculator;
+import dragonshoard.binnie.genetics.machine.isolator.PackageIsolator;
+import dragonshoard.binnie.genetics.machine.polymeriser.PackagePolymeriser;
+import dragonshoard.binnie.genetics.machine.sequencer.PackageSequencer;
+import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

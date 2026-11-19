@@ -1,7 +1,7 @@
-package binnie.core.tile;
+package dragonshoard.binnie.core.tile;
 
-import binnie.core.util.Log;
-import binnie.core.util.MigrationUtil;
+import dragonshoard.binnie.core.util.Log;
+import dragonshoard.binnie.core.util.MigrationUtil;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.datafix.IFixableData;
 

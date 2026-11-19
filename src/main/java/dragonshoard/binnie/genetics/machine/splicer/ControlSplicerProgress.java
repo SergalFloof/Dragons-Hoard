@@ -1,9 +1,9 @@
-package binnie.genetics.machine.splicer;
+package dragonshoard.binnie.genetics.machine.splicer;
 
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.geometry.Area;
-import binnie.core.gui.minecraft.control.ControlProgressBase;
-import binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

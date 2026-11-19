@@ -1,4 +1,4 @@
-package binnie.core.gui.geometry;
+package dragonshoard.binnie.core.gui.geometry;
 
 public enum TextJustification {
 	TOP_LEFT(0.0f, 0.0f),

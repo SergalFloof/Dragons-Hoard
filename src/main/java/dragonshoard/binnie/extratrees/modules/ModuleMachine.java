@@ -1,24 +1,24 @@
-package binnie.extratrees.modules;
+package dragonshoard.binnie.extratrees.modules;
 
-import binnie.core.BinnieCore;
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.machines.MachineGroup;
-import binnie.core.modules.BlankModule;
-import binnie.core.modules.ExtraTreesModuleUIDs;
-import binnie.core.util.RecipeUtil;
-import binnie.extratrees.ExtraTrees;
-import binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
-import binnie.extratrees.items.ExtraTreeItems;
-import binnie.extratrees.machines.ExtraTreeMachine;
-import binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
-import binnie.extratrees.machines.distillery.recipes.DistilleryRecipeManager;
-import binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
-import binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
-import binnie.extratrees.machines.nursery.TileEntityNursery;
-import forestry.api.core.ForestryAPI;
-import forestry.api.core.Tabs;
-import forestry.api.modules.ForestryModule;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.binnie.core.modules.BlankModule;
+import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
+import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
+import dragonshoard.binnie.extratrees.machines.distillery.recipes.DistilleryRecipeManager;
+import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
+import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
+import dragonshoard.binnie.extratrees.machines.nursery.TileEntityNursery;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -47,21 +47,21 @@ public class ModuleMachine extends BlankModule {
 		machineGroup.setCreativeTab(Tabs.tabArboriculture);
 		blockMachine = machineGroup.getBlock();
 		// TODO fix rendering
-		Object rendererMachine = null;// BinnieCore.proxy.createObject("binnie.core.machines.RendererMachine");
+		Object rendererMachine = null;// BinnieCore.proxy.createObject("dragonshoard.binnie.core.machines.RendererMachine");
 		BinnieCore.getBinnieProxy().registerTileEntity(TileEntityNursery.class, new ResourceLocation("extratrees:tile.nursery"));
 	}
 
 	@Override
 	public void doInit() {
 		RecipeUtil recipeUtil = new RecipeUtil(Constants.EXTRA_TREES_MOD_ID);
-		recipeUtil.addRecipe("lumbermill", ExtraTreeMachine.Lumbermill.get(1), "gAg", "GsG", "gPg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'A', Items.IRON_AXE, 's', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
-		recipeUtil.addRecipe("press", ExtraTreeMachine.Press.get(1), "iGi", "tSt", "tPt", 'i', "ingotIron", 'G', Blocks.GLASS, 't', "ingotTin", 'S', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
-		recipeUtil.addRecipe("brewery", ExtraTreeMachine.BREWERY.get(1), "bGb", "iSi", "bPb", 'i', "ingotIron", 'G', Blocks.GLASS, 'b', "gearBronze", 'S', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
-		recipeUtil.addRecipe("distillery", ExtraTreeMachine.Distillery.get(1), "rGr", "iSi", "rPr", 'i', "ingotIron", 'G', Blocks.GLASS, 'r', "dustRedstone", 'S', Mods.Forestry.stack("sturdy_machine"), 'P', "gearBronze");
+		recipeUtil.addRecipe("lumbermill", ExtraTreeMachine.Lumbermill.get(1), "gAg", "GsG", "gPg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'A', Items.IRON_AXE, 's', Mods.dragonshoard.forestry.stack("sturdy_machine"), 'P', "gearBronze");
+		recipeUtil.addRecipe("press", ExtraTreeMachine.Press.get(1), "iGi", "tSt", "tPt", 'i', "ingotIron", 'G', Blocks.GLASS, 't', "ingotTin", 'S', Mods.dragonshoard.forestry.stack("sturdy_machine"), 'P', "gearBronze");
+		recipeUtil.addRecipe("brewery", ExtraTreeMachine.BREWERY.get(1), "bGb", "iSi", "bPb", 'i', "ingotIron", 'G', Blocks.GLASS, 'b', "gearBronze", 'S', Mods.dragonshoard.forestry.stack("sturdy_machine"), 'P', "gearBronze");
+		recipeUtil.addRecipe("distillery", ExtraTreeMachine.Distillery.get(1), "rGr", "iSi", "rPr", 'i', "ingotIron", 'G', Blocks.GLASS, 'r', "dustRedstone", 'S', Mods.dragonshoard.forestry.stack("sturdy_machine"), 'P', "gearBronze");
 		if (ForestryAPI.moduleManager.isModuleEnabled(Constants.EXTRA_TREES_MOD_ID, ExtraTreesModuleUIDs.CARPENTRY)) {
-			recipeUtil.addRecipe("woodworker", ExtraTreeMachine.Woodworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.PLANKS, 's', Mods.Forestry.stack("impregnated_casing"));
-			recipeUtil.addRecipe("panelworker", ExtraTreeMachine.Panelworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.WOODEN_SLAB, 's', Mods.Forestry.stack("impregnated_casing"));
-			recipeUtil.addRecipe("glassworker", ExtraTreeMachine.Glassworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.GLASS, 's', Mods.Forestry.stack("impregnated_casing"));
+			recipeUtil.addRecipe("woodworker", ExtraTreeMachine.Woodworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.PLANKS, 's', Mods.dragonshoard.forestry.stack("impregnated_casing"));
+			recipeUtil.addRecipe("panelworker", ExtraTreeMachine.Panelworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.WOODEN_SLAB, 's', Mods.dragonshoard.forestry.stack("impregnated_casing"));
+			recipeUtil.addRecipe("glassworker", ExtraTreeMachine.Glassworker.get(1), "wGw", "GsG", "ggg", 'G', Blocks.GLASS, 'g', ExtraTreeItems.PROVEN_GEAR.get(1), 'w', Blocks.GLASS, 's', Mods.dragonshoard.forestry.stack("impregnated_casing"));
 		}
 	}
 }

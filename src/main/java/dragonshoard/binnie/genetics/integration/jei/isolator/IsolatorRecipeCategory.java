@@ -1,9 +1,9 @@
-package binnie.genetics.integration.jei.isolator;
+package dragonshoard.binnie.genetics.integration.jei.isolator;
 
-import binnie.genetics.Genetics;
-import binnie.genetics.integration.jei.GeneticsJeiPlugin;
-import binnie.genetics.integration.jei.RecipeUids;
-import binnie.genetics.machine.isolator.Isolator;
+import dragonshoard.binnie.genetics.Genetics;
+import dragonshoard.binnie.genetics.integration.jei.GeneticsJeiPlugin;
+import dragonshoard.binnie.genetics.integration.jei.RecipeUids;
+import dragonshoard.binnie.genetics.machine.isolator.Isolator;
 import mezz.jei.api.gui.IDrawable;
 import mezz.jei.api.gui.IDrawableAnimated;
 import mezz.jei.api.gui.IGuiFluidStackGroup;

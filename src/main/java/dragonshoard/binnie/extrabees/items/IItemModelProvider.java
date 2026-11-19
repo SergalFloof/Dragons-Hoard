@@ -1,4 +1,4 @@
-package binnie.extrabees.items;
+package dragonshoard.binnie.extrabees.items;
 
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.relauncher.Side;

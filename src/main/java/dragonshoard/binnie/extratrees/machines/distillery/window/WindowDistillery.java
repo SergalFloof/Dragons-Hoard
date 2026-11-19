@@ -1,15 +1,15 @@
-package binnie.extratrees.machines.distillery.window;
+package dragonshoard.binnie.extratrees.machines.distillery.window;
 
-import binnie.core.api.gui.Alignment;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.minecraft.control.ControlEnergyBar;
-import binnie.core.gui.minecraft.control.ControlErrorState;
-import binnie.core.gui.minecraft.control.ControlLiquidTank;
-import binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import binnie.core.machines.Machine;
-import binnie.extratrees.ExtraTrees;
-import binnie.extratrees.machines.distillery.DistilleryLogic;
-import binnie.extratrees.machines.distillery.DistilleryMachine;
+import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlEnergyBar;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlErrorState;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlLiquidTank;
+import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
+import dragonshoard.binnie.extratrees.machines.distillery.DistilleryMachine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;

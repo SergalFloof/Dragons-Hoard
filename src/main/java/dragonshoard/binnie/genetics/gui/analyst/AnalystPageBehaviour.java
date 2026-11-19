@@ -1,14 +1,14 @@
-package binnie.genetics.gui.analyst;
+package dragonshoard.binnie.genetics.gui.analyst;
 
-import binnie.core.api.gui.IArea;
-import binnie.core.api.gui.ITitledWidget;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.controls.ControlTextCentered;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.util.I18N;
-import binnie.genetics.api.analyst.AnalystConstants;
-import binnie.genetics.api.analyst.IBehaviourPlugin;
-import forestry.api.genetics.IIndividual;
+import dragonshoard.binnie.core.api.gui.IArea;
+import dragonshoard.binnie.core.api.gui.ITitledWidget;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.genetics.api.analyst.AnalystConstants;
+import dragonshoard.binnie.genetics.api.analyst.IBehaviourPlugin;
+import dragonshoard.forestry.api.genetics.IIndividual;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

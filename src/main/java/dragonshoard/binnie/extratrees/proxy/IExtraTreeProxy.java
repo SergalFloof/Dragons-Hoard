@@ -1,6 +1,6 @@
-package binnie.extratrees.proxy;
+package dragonshoard.binnie.extratrees.proxy;
 
-import binnie.core.proxy.IProxyCore;
+import dragonshoard.binnie.core.proxy.IProxyCore;
 import net.minecraft.block.Block;
 
 public interface IExtraTreeProxy extends IProxyCore {

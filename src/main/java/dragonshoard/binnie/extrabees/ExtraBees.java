@@ -1,23 +1,23 @@
-package binnie.extrabees;
+package dragonshoard.binnie.extrabees;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.api.genetics.IBreedingSystem;
-import binnie.core.gui.BinnieGUIHandler;
-import binnie.core.gui.IBinnieGUID;
-import binnie.core.modules.BlankModuleContainer;
-import binnie.core.network.BinniePacketHandler;
-import binnie.core.proxy.IProxyCore;
-import binnie.extrabees.genetics.BeeBreedingSystem;
-import binnie.extrabees.genetics.gui.analyst.AnalystPagePlugin;
-import binnie.extrabees.gui.ExtraBeesGUID;
-import binnie.extrabees.modules.ModuleCore;
-import binnie.extrabees.proxy.ExtraBeesCommonProxy;
-import binnie.extrabees.utils.config.ConfigHandler;
-import binnie.extrabees.utils.config.ConfigurationMain;
-import binnie.genetics.api.GeneticsApi;
-import binnie.genetics.api.analyst.IAnalystManager;
-import forestry.api.apiculture.BeeManager;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.binnie.core.gui.BinnieGUIHandler;
+import dragonshoard.binnie.core.gui.IBinnieGUID;
+import dragonshoard.binnie.core.modules.BlankModuleContainer;
+import dragonshoard.binnie.core.network.BinniePacketHandler;
+import dragonshoard.binnie.core.proxy.IProxyCore;
+import dragonshoard.binnie.extrabees.genetics.BeeBreedingSystem;
+import dragonshoard.binnie.extrabees.genetics.gui.analyst.AnalystPagePlugin;
+import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
+import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy;
+import dragonshoard.binnie.extrabees.utils.config.ConfigHandler;
+import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
+import dragonshoard.binnie.genetics.api.GeneticsApi;
+import dragonshoard.binnie.genetics.api.analyst.IAnalystManager;
+import dragonshoard.forestry.api.apiculture.BeeManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -41,7 +41,7 @@ public class ExtraBees extends BlankModuleContainer {
 	@Mod.Instance(MODID)
 	public static ExtraBees instance;
 
-	@SidedProxy(clientSide = "binnie.extrabees.proxy.ExtraBeesClientProxy", serverSide = "binnie.extrabees.proxy.ExtraBeesCommonProxy")
+	@SidedProxy(clientSide = "dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy", serverSide = "dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy")
 	public static ExtraBeesCommonProxy proxy;
 
 	public static IBreedingSystem beeBreedingSystem;
@@ -64,7 +64,7 @@ public class ExtraBees extends BlankModuleContainer {
 
 		if (BeeManager.beeRoot != null) {
 			beeBreedingSystem = new BeeBreedingSystem();
-			Binnie.GENETICS.registerBreedingSystem(beeBreedingSystem);
+			dragonshoard.binnie.GENETICS.registerBreedingSystem(beeBreedingSystem);
 		}
 
 		IAnalystManager analystManager = GeneticsApi.analystManager;

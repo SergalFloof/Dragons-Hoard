@@ -7,7 +7,7 @@ import net.minecraftforge.fluids.FluidStack;
  * <p>
  * The manager is initialized at the beginning of Forestry's BaseMod.load()
  * cycle. Begin adding recipes in BaseMod.ModsLoaded() and this shouldn't be
- * null even if your mod loads before Forestry.
+ * null even if your mod loads before dragonshoard.forestry.
  * <p>
  * Accessible via {@link RecipeManagers}
  *

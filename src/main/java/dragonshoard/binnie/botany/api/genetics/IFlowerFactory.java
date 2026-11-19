@@ -1,7 +1,7 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IClassification;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IClassification;
 
 import java.awt.Color;
 

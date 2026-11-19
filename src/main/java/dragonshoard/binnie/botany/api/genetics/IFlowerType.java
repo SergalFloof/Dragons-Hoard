@@ -1,21 +1,24 @@
-package binnie.botany.api.genetics;
+package dragonshoard.binnie.botany.api.genetics;
 
-import forestry.api.core.IModelManager;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.core.IModelManager;
+
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.item.Item;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface IFlowerType<I extends IFlowerType<I>> extends Comparable<I> {
-	@SideOnly(Side.CLIENT)
-	void registerModels(Item item, IModelManager manager, EnumFlowerStage type);
 
-	@SideOnly(Side.CLIENT)
-	ModelResourceLocation getModel(EnumFlowerStage type, boolean flowered);
+    @OnlyIn(Dist.CLIENT)
+    void registerModels(Item item, IModelManager manager, EnumFlowerStage type);
 
-	String getName();
+    @OnlyIn(Dist.CLIENT)
+    ModelResourceLocation getModel(EnumFlowerStage type, boolean flowered);
 
-	int getSections();
+    String getName();
 
-	int ordinal();
+    int getSections();
+
+    int ordinal();
 }

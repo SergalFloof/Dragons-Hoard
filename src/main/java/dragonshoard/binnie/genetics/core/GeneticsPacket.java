@@ -1,10 +1,10 @@
-package binnie.genetics.core;
+package dragonshoard.binnie.genetics.core;
 
-import binnie.core.BinnieCore;
-import binnie.core.network.IPacketID;
-import binnie.core.network.packet.MessageBinnie;
-import binnie.core.network.packet.MessageNBT;
-import binnie.genetics.genetics.GeneTracker;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.network.IPacketID;
+import dragonshoard.binnie.core.network.packet.MessageBinnie;
+import dragonshoard.binnie.core.network.packet.MessageNBT;
+import dragonshoard.binnie.genetics.genetics.GeneTracker;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;

@@ -20,7 +20,7 @@ public class TreeStatsSaveHelper implements IStatsSaveHelper {
 
     @Override
     public String getUnlocalizedSaveStatsString() {
-        return "for.chat.command.forestry.tree.save.stats";
+        return "for.chat.command.dragonshoard.forestry.tree.save.stats";
     }
 
     @Override

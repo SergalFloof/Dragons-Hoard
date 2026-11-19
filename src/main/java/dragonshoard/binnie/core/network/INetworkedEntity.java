@@ -1,6 +1,6 @@
-package binnie.core.network;
+package dragonshoard.binnie.core.network;
 
-import binnie.core.network.packet.PacketPayload;
+import dragonshoard.binnie.core.network.packet.PacketPayload;
 
 public interface INetworkedEntity {
 	void writeToPacket(final PacketPayload p0);

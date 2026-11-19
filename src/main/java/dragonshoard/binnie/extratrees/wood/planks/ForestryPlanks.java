@@ -1,11 +1,11 @@
-package binnie.extratrees.wood.planks;
+package dragonshoard.binnie.extratrees.wood.planks;
 
-import binnie.core.util.I18N;
-import binnie.extratrees.wood.IFenceProvider;
-import forestry.api.arboriculture.EnumForestryWoodType;
-import forestry.api.arboriculture.IWoodType;
-import forestry.api.arboriculture.TreeManager;
-import forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.extratrees.wood.IFenceProvider;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
+import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.item.ItemStack;
@@ -60,12 +60,12 @@ public enum ForestryPlanks implements IPlankType, IFenceProvider {
 
 	@Override
 	public String getDesignMaterialName() {
-		return I18N.localise("extratrees.block.planks.forestry." + this.toString().toLowerCase());
+		return I18N.localise("extratrees.block.planks.dragonshoard.forestry." + this.toString().toLowerCase());
 	}
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extratrees.block.planks.forestry." + this.toString().toLowerCase() + ".desc");
+		return I18N.localise("extratrees.block.planks.dragonshoard.forestry." + this.toString().toLowerCase() + ".desc");
 	}
 
 	@SideOnly(Side.CLIENT)

@@ -1,6 +1,6 @@
-package binnie.genetics.api.acclimatiser;
+package dragonshoard.binnie.genetics.api.acclimatiser;
 
-import forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
 
 public interface IAcclimatiserManager {
 	void addTolerance(final IChromosomeType chromosome, final IToleranceType type);

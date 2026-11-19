@@ -1,6 +1,6 @@
-package binnie.core.gui.minecraft;
+package dragonshoard.binnie.core.gui.minecraft;
 
-import binnie.core.IInitializable;
+import dragonshoard.binnie.core.IInitializable;
 
 public class ModuleCraftGUI implements IInitializable {
 	@Override

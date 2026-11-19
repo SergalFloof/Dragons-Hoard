@@ -1,20 +1,20 @@
-package binnie.genetics.gui.analyst;
+package dragonshoard.binnie.genetics.gui.analyst;
 
-import binnie.core.Binnie;
-import binnie.core.api.genetics.IBreedingSystem;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.CraftGUI;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.resource.textures.StandardTexture;
-import binnie.core.gui.resource.textures.Texture;
-import binnie.core.texture.BinnieCoreTexture;
-import forestry.api.genetics.IAllele;
-import forestry.api.genetics.IChromosomeType;
-import forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
+import dragonshoard.binnie.core.gui.resource.textures.Texture;
+import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -50,7 +50,7 @@ public class ControlAnalystChromosome extends Control implements ITooltip {
 
 	@Override
 	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		IBreedingSystem system = Binnie.GENETICS.getSystem(root);
+		IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(root);
 		tooltip.add(system.getChromosomeName(chromosomeType));
 		if (isHomozygous()) {
 			tooltip.add(system.getAlleleName(chromosomeType, allele0));

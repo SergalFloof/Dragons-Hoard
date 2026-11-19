@@ -1,7 +1,7 @@
-package binnie.genetics.machine;
+package dragonshoard.binnie.genetics.machine;
 
-import binnie.core.machines.inventory.TankValidator;
-import forestry.core.fluids.Fluids;
+import dragonshoard.binnie.core.machines.inventory.TankValidator;
+import dragonshoard.forestry.core.fluids.Fluids;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 

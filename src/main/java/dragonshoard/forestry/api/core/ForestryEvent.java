@@ -63,7 +63,7 @@ public abstract class ForestryEvent extends Event {
 	@Deprecated
 	public static class PreInit extends ForestryEvent {
 		/**
-		 * The main mod instance for Forestry.
+		 * The main mod instance for dragonshoard.forestry.
 		 */
 		public Object instance;
 

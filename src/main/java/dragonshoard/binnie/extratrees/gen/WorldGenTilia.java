@@ -1,6 +1,6 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.arboriculture.ITree;
 
 public class WorldGenTilia {
 	public static class Basswood extends BinnieWorldGenTree {

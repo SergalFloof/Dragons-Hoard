@@ -41,7 +41,7 @@ public class MoistenerRecipeCategory
                         ),
                         15, 15, 145, 60
                 ),
-                "block.forestry.moistener"
+                "block.dragonshoard.forestry.moistener"
         );
 
         ResourceLocation texture = new ResourceLocation(

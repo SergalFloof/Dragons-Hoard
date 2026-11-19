@@ -1,20 +1,20 @@
-package binnie.genetics.machine.craftgui;
+package dragonshoard.binnie.genetics.machine.craftgui;
 
-import binnie.core.Binnie;
-import binnie.core.api.genetics.IBreedingSystem;
-import binnie.core.api.genetics.IGene;
-import binnie.core.api.gui.IWidget;
-import binnie.core.gui.Attribute;
-import binnie.core.gui.ITooltip;
-import binnie.core.gui.Tooltip;
-import binnie.core.gui.controls.core.Control;
-import binnie.core.gui.controls.core.IControlValue;
-import binnie.core.gui.events.EventMouse;
-import binnie.core.gui.geometry.Point;
-import binnie.core.gui.minecraft.Window;
-import binnie.core.gui.renderer.RenderUtil;
-import binnie.genetics.core.GeneticsTexture;
-import binnie.genetics.genetics.Engineering;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.binnie.core.gui.ITooltip;
+import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.binnie.core.gui.minecraft.Window;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
+import dragonshoard.binnie.genetics.core.GeneticsTexture;
+import dragonshoard.binnie.genetics.genetics.Engineering;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -41,7 +41,7 @@ public class ControlGene extends Control implements IControlValue<IGene>, IToolt
 
 	@Override
 	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		IBreedingSystem system = Binnie.GENETICS.getSystem(this.gene.getSpeciesRoot());
+		IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(this.gene.getSpeciesRoot());
 		final String cName = system.getChromosomeName(this.gene.getChromosome());
 		tooltip.add(cName + ": " + this.gene.getName());
 		if (this.isMouseOver() && this.canFill(Window.get(this).getHeldItemStack())) {

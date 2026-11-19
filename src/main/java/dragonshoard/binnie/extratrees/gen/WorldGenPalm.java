@@ -1,6 +1,6 @@
-package binnie.extratrees.gen;
+package dragonshoard.binnie.extratrees.gen;
 
-import forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.api.world.ITreeGenData;
 
 public class WorldGenPalm {
 	public static class Coconut extends BinnieWorldGenTree {

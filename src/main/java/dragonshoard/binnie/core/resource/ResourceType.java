@@ -1,4 +1,4 @@
-package binnie.core.resource;
+package dragonshoard.binnie.core.resource;
 
 public enum ResourceType {
 	ITEM("items"),

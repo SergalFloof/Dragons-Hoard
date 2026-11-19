@@ -1,11 +1,11 @@
-package binnie.genetics.machine.acclimatiser;
+package dragonshoard.binnie.genetics.machine.acclimatiser;
 
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineUtil;
-import binnie.core.machines.errors.ErrorState;
-import binnie.core.machines.power.ComponentProcessIndefinate;
-import binnie.genetics.config.ConfigurationMain;
-import binnie.genetics.machine.GeneticsErrorCode;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineUtil;
+import dragonshoard.binnie.core.machines.errors.ErrorState;
+import dragonshoard.binnie.core.machines.power.ComponentProcessIndefinate;
+import dragonshoard.binnie.genetics.config.ConfigurationMain;
+import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;

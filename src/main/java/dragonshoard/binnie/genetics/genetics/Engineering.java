@@ -1,12 +1,12 @@
-package binnie.genetics.genetics;
+package dragonshoard.binnie.genetics.genetics;
 
-import binnie.core.api.genetics.IGene;
-import binnie.genetics.api.IItemChargeable;
-import binnie.genetics.api.IItemSerum;
-import binnie.genetics.item.GeneticsItems;
-import binnie.genetics.item.ItemSerum;
-import binnie.genetics.item.ItemSerumArray;
-import binnie.genetics.modules.ModuleCore;
+import dragonshoard.binnie.core.api.genetics.IGene;
+import dragonshoard.binnie.genetics.api.IItemChargeable;
+import dragonshoard.binnie.genetics.api.IItemSerum;
+import dragonshoard.binnie.genetics.item.GeneticsItems;
+import dragonshoard.binnie.genetics.item.ItemSerum;
+import dragonshoard.binnie.genetics.item.ItemSerumArray;
+import dragonshoard.binnie.genetics.modules.ModuleCore;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 

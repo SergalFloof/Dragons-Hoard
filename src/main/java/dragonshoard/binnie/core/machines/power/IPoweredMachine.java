@@ -1,11 +1,11 @@
-package binnie.core.machines.power;
+package dragonshoard.binnie.core.machines.power;
 
 import buildcraft.api.mj.IMjConnector;
 import buildcraft.api.mj.IMjPassiveProvider;
 import buildcraft.api.mj.IMjReadable;
 import buildcraft.api.mj.IMjReceiver;
 import buildcraft.api.mj.IMjRedstoneReceiver;
-import forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import ic2.api.energy.tile.IEnergySink;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fml.common.Optional;

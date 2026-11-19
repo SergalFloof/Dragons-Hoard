@@ -1,8 +1,8 @@
-package binnie.extrabees.machines.mutator.window;
+package dragonshoard.binnie.extrabees.machines.mutator.window;
 
-import binnie.core.machines.ManagerMachine;
-import binnie.core.machines.inventory.SlotValidator;
-import binnie.extrabees.utils.AlvearyMutationHandler;
+import dragonshoard.binnie.core.machines.ManagerMachine;
+import dragonshoard.binnie.core.machines.inventory.SlotValidator;
+import dragonshoard.binnie.extrabees.utils.AlvearyMutationHandler;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorMutator extends SlotValidator {

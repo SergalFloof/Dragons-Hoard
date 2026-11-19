@@ -1,6 +1,6 @@
-package binnie.extrabees.blocks.type;
+package dragonshoard.binnie.extrabees.blocks.type;
 
-import forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.api.apiculture.IHiveDrop;
 import net.minecraft.util.IStringSerializable;
 
 import java.util.ArrayList;

@@ -1,30 +1,30 @@
-package binnie.extrabees.genetics;
+package dragonshoard.binnie.extrabees.genetics;
 
-import binnie.core.Constants;
-import binnie.core.Mods;
-import binnie.core.genetics.AlleleHelper;
-import binnie.extrabees.genetics.effect.ExtraBeesEffect;
-import binnie.extrabees.items.ItemHoneyComb;
-import binnie.extrabees.items.types.EnumHoneyComb;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.Mods;
+import dragonshoard.binnie.core.genetics.AlleleHelper;
+import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
+import dragonshoard.binnie.extrabees.items.ItemHoneyComb;
+import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
 import com.google.common.base.Preconditions;
-import forestry.api.apiculture.BeeManager;
-import forestry.api.apiculture.EnumBeeChromosome;
-import forestry.api.apiculture.EnumBeeType;
-import forestry.api.apiculture.IAlleleBeeSpecies;
-import forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
-import forestry.api.apiculture.IBee;
-import forestry.api.apiculture.IBeeGenome;
-import forestry.api.apiculture.IBeeMutationBuilder;
-import forestry.api.core.EnumHumidity;
-import forestry.api.core.EnumTemperature;
-import forestry.api.genetics.IAllele;
-import forestry.apiculture.genetics.Bee;
-import forestry.apiculture.genetics.BeeBranchDefinition;
-import forestry.apiculture.genetics.BeeDefinition;
-import forestry.apiculture.genetics.IBeeDefinition;
-import forestry.apiculture.genetics.alleles.AlleleEffects;
-import forestry.core.genetics.IBranchDefinition;
-import forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
+import dragonshoard.forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.api.apiculture.IBeeMutationBuilder;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.apiculture.genetics.Bee;
+import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
+import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
+import dragonshoard.forestry.core.genetics.IBranchDefinition;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.BiomeDictionary;
@@ -1012,7 +1012,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele("forestry.effectDrunkard"));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele("dragonshoard.forestry.effectDrunkard"));
 		}
 
 		@Override
@@ -1143,7 +1143,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.30f)
-				.addSpecialty(Mods.Forestry.stack("royal_jelly"), 0.25f)
+				.addSpecialty(Mods.dragonshoard.forestry.stack("royal_jelly"), 0.25f)
 				.setHasEffect();
 		}
 
@@ -1762,7 +1762,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.30f)
-				.addSpecialty(Mods.Forestry.stack("pollen"), 0.20f)
+				.addSpecialty(Mods.dragonshoard.forestry.stack("pollen"), 0.20f)
 				.addSpecialty(EnumHoneyComb.PURPLE.get(1), 0.15f)
 				.setIsNotCounted()
 				.setHasEffect();

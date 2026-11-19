@@ -1,11 +1,11 @@
-package binnie.genetics.machine.splicer;
+package dragonshoard.binnie.genetics.machine.splicer;
 
-import binnie.core.BinnieCore;
-import binnie.core.machines.IMachine;
-import binnie.core.machines.MachineComponent;
-import binnie.core.machines.component.IRender;
-import binnie.core.machines.network.INetwork;
-import binnie.core.util.EntityItemRenderer;
+import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.binnie.core.machines.MachineComponent;
+import dragonshoard.binnie.core.machines.component.IRender;
+import dragonshoard.binnie.core.machines.network.INetwork;
+import dragonshoard.binnie.core.util.EntityItemRenderer;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.item.ItemStack;

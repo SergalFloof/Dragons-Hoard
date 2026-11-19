@@ -1,15 +1,15 @@
-package binnie.extratrees.machines.designer;
+package dragonshoard.binnie.extratrees.machines.designer;
 
-import binnie.core.util.I18N;
-import binnie.design.DesignHelper;
-import binnie.design.EnumDesign;
-import binnie.design.api.IDesign;
-import binnie.design.api.IDesignMaterial;
-import binnie.design.api.IDesignSystem;
-import binnie.design.api.IDesignerType;
-import binnie.design.blocks.BlockDesign;
-import binnie.extratrees.carpentry.DesignSystem;
-import binnie.extratrees.modules.ModuleCarpentry;
+import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.design.DesignHelper;
+import dragonshoard.binnie.design.EnumDesign;
+import dragonshoard.binnie.design.api.IDesign;
+import dragonshoard.binnie.design.api.IDesignMaterial;
+import dragonshoard.binnie.design.api.IDesignSystem;
+import dragonshoard.binnie.design.api.IDesignerType;
+import dragonshoard.binnie.design.blocks.BlockDesign;
+import dragonshoard.binnie.extratrees.carpentry.DesignSystem;
+import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
 import net.minecraft.item.ItemStack;
 
 public enum DesignerType implements IDesignerType {

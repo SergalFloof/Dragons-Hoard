@@ -1,8 +1,8 @@
-package binnie.core.liquid;
+package dragonshoard.binnie.core.liquid;
 
-import binnie.core.Binnie;
-import binnie.core.Constants;
-import binnie.core.util.I18N;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.block.Block;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
@@ -26,7 +26,7 @@ public class FluidType {
 	private int flammability = 0;
 
 	public FluidType(String identifier, String unlocalizedName, int color) {
-		this.identifier = "binnie." + identifier;
+		this.identifier = "dragonshoard.binnie." + identifier;
 		this.unlocalizedName = unlocalizedName.toLowerCase();
 		this.color = color;
 		this.containerColor = color;
@@ -107,7 +107,7 @@ public class FluidType {
 	}
 
 	public FluidStack get(int amount) {
-		return Binnie.LIQUID.getFluidStack(this.getIdentifier(), amount);
+		return dragonshoard.binnie.LIQUID.getFluidStack(this.getIdentifier(), amount);
 	}
 
 	public FluidStack get() {
