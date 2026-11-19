@@ -709,21 +709,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 'S', Items.STRING
         );
 
-        // Bee-house and apiary transport.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
-                "bee_house_minecart",
-                ItemRegistration.BEEHOUSE_MINECART.get().getBeeHouseMinecart(),
-                "B", "C",
-                'B', BlockRegistration.BEE_HOUSE.get(),
-                'C', Items.MINECART
-        );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
-                "apiary_minecart",
-                ItemRegistration.BEEHOUSE_MINECART.get().getApiaryMinecart(),
-                "B", "C",
-                'B', BlockRegistration.APIARY.get(),
-                'C', Items.MINECART
-        );
+        
 
         // Alveary multiblock and its functional blocks.
         dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
