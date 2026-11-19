@@ -390,14 +390,14 @@ public abstract class ItemStackUtil {
             case "gemQuartz" -> "forge:gems/quartz";
             case "ingotGold" -> "forge:ingots/gold";
             case "ingotIron" -> "forge:ingots/iron";
-            case "blockCactus" -> "forge:storage_blocks/cactus";
+            case "blockCactus" -> "forge:cactus";
 
             // Wood, stone, glass and vanilla material groups.
             case "blockWool" -> "forge:wool";
             case "craftingTableWood" -> "forge:workbenches";
-            case "treeSapling" -> "forge:saplings";
-            case "logWood" -> "forge:logs";
-            case "plankWood" -> "forge:planks/wood";
+            case "treeSapling" -> "minecraft:saplings";
+            case "logWood" -> "minecraft:logs";
+            case "plankWood" -> "minecraft:planks";
             case "slabWood" -> "forge:slabs/wooden";
             case "fenceWood" -> "forge:fences/wooden";
             case "fenceGateWood" -> "forge:fence_gates/wooden";
@@ -439,9 +439,22 @@ public abstract class ItemStackUtil {
             case "cropPotato" -> "forge:crops/potato";
             case "cropCarrot" -> "forge:crops/carrot";
             case "fruitForestry" -> "forestry:fruits";
-            case "dyeYellow" -> "forge:dyes/yellow";
-            case "dyeBlue" -> "forge:dyes/blue";
+            case "dyeBlack" -> "forge:dyes/black";
             case "dyeRed" -> "forge:dyes/red";
+            case "dyeGreen" -> "forge:dyes/green";
+            case "dyeBrown" -> "forge:dyes/brown";
+            case "dyeBlue" -> "forge:dyes/blue";
+            case "dyePurple" -> "forge:dyes/purple";
+            case "dyeCyan" -> "forge:dyes/cyan";
+            case "dyeLightGray" -> "forge:dyes/light_gray";
+            case "dyeGray" -> "forge:dyes/gray";
+            case "dyePink" -> "forge:dyes/pink";
+            case "dyeLime" -> "forge:dyes/lime";
+            case "dyeYellow" -> "forge:dyes/yellow";
+            case "dyeLightBlue" -> "forge:dyes/light_blue";
+            case "dyeMagenta" -> "forge:dyes/magenta";
+            case "dyeOrange" -> "forge:dyes/orange";
+            case "dyeWhite" -> "forge:dyes/white";
             default -> null;
         };
 

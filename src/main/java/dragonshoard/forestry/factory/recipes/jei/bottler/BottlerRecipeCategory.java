@@ -1,78 +1,77 @@
 package dragonshoard.forestry.factory.recipes.jei.bottler;
-/*
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.ResourceLocation;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import dragonshoard.forestry.core.render.ForestryResource;
-
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
+import dragonshoard.forestry.registration.BlockRegistration;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 public class BottlerRecipeCategory extends ForestryRecipeCategory<BottlerRecipeWrapper> {
+    public static final RecipeType<BottlerRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "bottler", BottlerRecipeWrapper.class);
 
-	private static final int inputFull = 0;
-	private static final int outputEmpty = 1;
-	private static final int inputEmpty = 2;
-	private static final int outputFull = 3;
-	private static final int tankIndex = 0;
+    private final IDrawable slot;
+    private final IDrawable tank;
+    private final IDrawable arrow;
+    private final IDrawable tankOverlay;
+    private final IDrawable icon;
 
-	private final static ResourceLocation guiTexture = new ForestryResource("textures/gui/bottler.png");
+    public BottlerRecipeCategory(IGuiHelper guiHelper) {
+        super(guiHelper.createBlankDrawable(62, 60), "block.forestry.bottler");
+        ResourceLocation texture = new ResourceLocation(
+                Constants.MOD_ID, "textures/gui/bottler.png");
+        slot = guiHelper.getSlotDrawable();
+        tank = guiHelper.createDrawable(texture, 79, 13, 18, 60);
+        arrow = guiHelper.createDrawable(texture, 20, 25, 12, 8);
+        tankOverlay = guiHelper.createDrawable(texture, 176, 0, 16, 58);
+        icon = guiHelper.createDrawableItemStack(new ItemStack(BlockRegistration.BOTTLER.get()));
+    }
 
-	private final IDrawable slot;
-	private final IDrawable tank;
-	private final IDrawable arrowDown;
-	private final IDrawable tankOverlay;
+    @Override
+    public RecipeType<BottlerRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	public BottlerRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createBlankDrawable(62, 60), "tile.for.bottler.name");
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
 
-		this.slot = guiHelper.getSlotDrawable();
-		this.tank = guiHelper.createDrawable(guiTexture, 79, 13, 18, 60);
-		this.arrowDown = guiHelper.createDrawable(guiTexture, 20, 25, 12, 8);
-		this.tankOverlay = guiHelper.createDrawable(guiTexture, 176, 0, 16, 58);
-	}
+    @Override
+    public void setRecipe(IRecipeLayoutBuilder builder, BottlerRecipeWrapper recipe, IFocusGroup focuses) {
+        if (recipe.isFillRecipe()) {
+            builder.addInputSlot(44, 0).addItemStack(recipe.getInputStack());
+            builder.addOutputSlot(44, 42).addItemStack(recipe.getOutputStack());
+            builder.addInputSlot(23, 1)
+                    .setFluidRenderer(10000, false, 16, 58)
+                    .addIngredient(ForgeTypes.FLUID_STACK, recipe.getFluid());
+        } else {
+            builder.addInputSlot(0, 0).addItemStack(recipe.getInputStack());
+            builder.addOutputSlot(0, 42).addItemStack(recipe.getOutputStack());
+            builder.addOutputSlot(23, 1)
+                    .setFluidRenderer(10000, false, 16, 58)
+                    .addIngredient(ForgeTypes.FLUID_STACK, recipe.getFluid());
+        }
+    }
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.BOTTLER;
-	}
-
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		slot.draw(minecraft, 0, 0);
-		arrowDown.draw(minecraft, 3, 26);
-		slot.draw(minecraft, 0, 42);
-
-		tank.draw(minecraft, 22, 0);
-
-		slot.draw(minecraft, 44, 0);
-		arrowDown.draw(minecraft, 47, 26);
-		slot.draw(minecraft, 44, 42);
-	}
-
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, BottlerRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
-		IGuiFluidStackGroup guiFluidStacks = recipeLayout.getFluidStacks();
-
-		if (recipeWrapper.fillRecipe) {
-			guiItemStacks.init(inputEmpty, true, 44, 0);
-			guiItemStacks.init(outputFull, false, 44, 42);
-			guiFluidStacks.init(tankIndex, true, 23, 1, 16, 58, 10000, false, tankOverlay);
-		} else {
-			guiItemStacks.init(inputFull, true, 0, 0);
-			guiItemStacks.init(outputEmpty, false, 0, 42);
-			guiFluidStacks.init(tankIndex, false, 23, 1, 16, 58, 10000, false, tankOverlay);
-		}
-
-		guiItemStacks.set(ingredients);
-		guiFluidStacks.set(ingredients);
-	}
-
-}*/
+    @Override
+    public void draw(BottlerRecipeWrapper recipe,
+                     mezz.jei.api.gui.ingredient.IRecipeSlotsView slots,
+                     GuiGraphics graphics, double mouseX, double mouseY) {
+        slot.draw(graphics, 0, 0);
+        arrow.draw(graphics, 3, 26);
+        slot.draw(graphics, 0, 42);
+        tank.draw(graphics, 22, 0);
+        slot.draw(graphics, 44, 0);
+        arrow.draw(graphics, 47, 26);
+        slot.draw(graphics, 44, 42);
+        tankOverlay.draw(graphics, 23, 1);
+    }
+}

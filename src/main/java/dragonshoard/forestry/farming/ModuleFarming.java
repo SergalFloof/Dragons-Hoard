@@ -499,31 +499,23 @@ public class ModuleFarming extends BlankForestryModule {
     public void registerRecipes() {
         ItemRegistryCore coreItems = ModuleCore.getItems();
 
-        ItemStack basic = createFarmStack(EnumFarmBlockType.PLAIN);
-        ItemStack gearbox = createFarmStack(EnumFarmBlockType.GEARBOX);
-        ItemStack hatch = createFarmStack(EnumFarmBlockType.HATCH);
-        ItemStack valve = createFarmStack(EnumFarmBlockType.VALVE);
-        ItemStack control = createFarmStack(EnumFarmBlockType.CONTROL);
-
         for (EnumFarmBlockTexture block : EnumFarmBlockTexture.values()) {
-            CompoundTag compound = new CompoundTag();
-            block.saveToCompound(compound);
-
-            basic.setTag(compound.copy());
-            gearbox.setTag(compound.copy());
-            hatch.setTag(compound.copy());
-            valve.setTag(compound.copy());
-            control.setTag(compound.copy());
+            ItemStack basic = createFarmStack(EnumFarmBlockType.PLAIN, block);
+            ItemStack gearbox = createFarmStack(EnumFarmBlockType.GEARBOX, block);
+            ItemStack hatch = createFarmStack(EnumFarmBlockType.HATCH, block);
+            ItemStack valve = createFarmStack(EnumFarmBlockType.VALVE, block);
+            ItemStack control = createFarmStack(EnumFarmBlockType.CONTROL, block);
 
             RecipeUtil.addRecipe(
                     "farm_basic_" + block.getUid(),
                     basic,
-                    "I#I",
-                    "WCW",
+                    "   ",
+                    "C#C",
+                    "STS",
                     '#', block.getBase(),
-                    'W', "slabWood",
-                    'C', coreItems.tubes.get(EnumElectronTube.TIN, 1),
-                    'I', "ingotCopper"
+                    'S', OreDictUtil.SLAB_WOOD,
+                    'T', coreItems.tubes.get(EnumElectronTube.TIN, 1),
+                    'C', OreDictUtil.INGOT_COPPER
             );
 
             RecipeUtil.addRecipe(
@@ -723,9 +715,14 @@ public class ModuleFarming extends BlankForestryModule {
         );
     }
 
-    private static ItemStack createFarmStack(EnumFarmBlockType type) {
+    private static ItemStack createFarmStack(
+            EnumFarmBlockType type,
+            EnumFarmBlockTexture texture) {
         ItemStack stack = new ItemStack(BlockRegistration.FARM.get());
-        stack.setDamageValue(type.ordinal());
+        CompoundTag tag = new CompoundTag();
+        texture.saveToCompound(tag);
+        tag.putInt("Damage", type.ordinal());
+        stack.setTag(tag);
         return stack;
     }
 

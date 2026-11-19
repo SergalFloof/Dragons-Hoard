@@ -1,52 +1,74 @@
 package dragonshoard.forestry.factory.recipes.jei.fermenter;
-/*
+
 import java.util.ArrayList;
 import java.util.List;
-
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-
-import net.minecraftforge.oredict.OreDictionary;
+import java.util.Collection;
 
 import dragonshoard.forestry.api.recipes.IFermenterRecipe;
 import dragonshoard.forestry.api.recipes.IVariableFermentable;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.runtime.IIngredientManager;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceLocation;
 
-import mezz.jei.api.recipe.IStackHelper;
+public final class FermenterRecipeMaker {
+    private FermenterRecipeMaker() {
+    }
 
-public class FermenterRecipeMaker {
+    public static List<FermenterRecipeWrapper> getFermenterRecipes(IIngredientManager ingredientManager) {
+        List<FermenterRecipeWrapper> recipes = new ArrayList<>();
+        if (RecipeManagers.fermenterManager == null) {
+            return recipes;
+        }
 
-	private FermenterRecipeMaker() {
-	}
+        Collection<ItemStack> knownItems = ingredientManager.getAllIngredients(VanillaTypes.ITEM_STACK);
+        for (IFermenterRecipe recipe : RecipeManagers.fermenterManager.recipes()) {
+            ItemStack resource = recipe.getResource();
+            if (!resource.isEmpty()) {
+                if (resource.getItem() instanceof IVariableFermentable) {
+                    addVariableVariants(recipe, resource, knownItems, recipes);
+                } else {
+                    recipes.add(new FermenterRecipeWrapper(recipe, resource));
+                }
+                continue;
+            }
 
-	public static List<FermenterRecipeWrapper> getFermenterRecipes(IStackHelper stackHelper) {
-		List<FermenterRecipeWrapper> recipes = new ArrayList<>();
-		for (IFermenterRecipe recipe : RecipeManagers.fermenterManager.recipes()) {
-			if (!recipe.getResource().isEmpty()) {
-				addWrapperToList(stackHelper, recipe, recipe.getResource(), recipes);
-			} else if (recipe.getResourceOreName() != null) {
-				NonNullList<ItemStack> itemStacks = OreDictionary.getOres(recipe.getResourceOreName());
-				if (!itemStacks.isEmpty()) {
-					for (ItemStack resource : itemStacks) {
-						addWrapperToList(stackHelper, recipe, resource, recipes);
-					}
-				}
-			} else {
-				Log.error("Empty resource for recipe");
-			}
-		}
-		return recipes;
-	}
+            String oreName = recipe.getResourceOreName();
+            ResourceLocation tagId = ItemStackUtil.getLegacyOreTag(oreName);
+            if (tagId == null) {
+                continue;
+            }
 
-	private static void addWrapperToList(IStackHelper stackHelper, IFermenterRecipe recipe, ItemStack resource, List<FermenterRecipeWrapper> recipes) {
-		if (resource.getItem() instanceof IVariableFermentable) {
-			for (ItemStack stack : stackHelper.getSubtypes(resource)) {
-				recipes.add(new FermenterRecipeWrapper(recipe, stack));
-			}
-		} else {
-			recipes.add(new FermenterRecipeWrapper(recipe, resource));
-		}
-	}
+            TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
+            for (ItemStack candidate : knownItems) {
+                if (candidate.is(tag)) {
+                    recipes.add(new FermenterRecipeWrapper(recipe, candidate));
+                }
+            }
+        }
 
-}*/
+        return recipes;
+    }
+
+    private static void addVariableVariants(
+            IFermenterRecipe recipe,
+            ItemStack resource,
+            Collection<ItemStack> knownItems,
+            List<FermenterRecipeWrapper> recipes) {
+        boolean foundVariant = false;
+        for (ItemStack candidate : knownItems) {
+            if (candidate.getItem() == resource.getItem()) {
+                recipes.add(new FermenterRecipeWrapper(recipe, candidate));
+                foundVariant = true;
+            }
+        }
+        if (!foundVariant) {
+            recipes.add(new FermenterRecipeWrapper(recipe, resource));
+        }
+    }
+}

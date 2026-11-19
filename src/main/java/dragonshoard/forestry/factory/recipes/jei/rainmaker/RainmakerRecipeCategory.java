@@ -1,40 +1,109 @@
 package dragonshoard.forestry.factory.recipes.jei.rainmaker;
-/*
-import net.minecraft.client.Minecraft;
 
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
+import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.registration.BlockRegistration;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
+public class RainmakerRecipeCategory
+        extends ForestryRecipeCategory<RainmakerRecipeWrapper> {
 
-public class RainmakerRecipeCategory extends ForestryRecipeCategory<RainmakerRecipeWrapper> {
-	private static final int SLOT_INPUT_INDEX = 0;
-	private final IDrawable slot;
+    public static final RecipeType<RainmakerRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "forestry",
+                    "rainmaker",
+                    RainmakerRecipeWrapper.class
+            );
 
-	public RainmakerRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createBlankDrawable(150, 30), "tile.for.rainmaker.name");
-		this.slot = guiHelper.getSlotDrawable();
-	}
+    private final IDrawable slot;
+    private final IDrawable icon;
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.RAINMAKER;
-	}
+    public RainmakerRecipeCategory(IGuiHelper guiHelper) {
+        super(guiHelper.createBlankDrawable(150, 30), "block.forestry.rainmaker");
+        slot = guiHelper.getSlotDrawable();
+        icon = guiHelper.createDrawableItemStack(
+                new ItemStack(BlockRegistration.RAINMAKER.get())
+        );
+    }
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		super.drawExtras(minecraft);
-		slot.draw(minecraft);
-	}
+    @Override
+    public RecipeType<RainmakerRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, RainmakerRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
-		guiItemStacks.init(SLOT_INPUT_INDEX, true, 0, 0);
-		guiItemStacks.set(ingredients);
-	}
-}*/
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
+
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            RainmakerRecipeWrapper recipe,
+            IFocusGroup focuses) {
+        builder.addInputSlot(0, 0)
+                .addItemStack(recipe.getSubstrate().getItem());
+    }
+
+    @Override
+    public void draw(
+            RainmakerRecipeWrapper recipe,
+            mezz.jei.api.gui.ingredient.IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY) {
+        slot.draw(guiGraphics, 0, 0);
+
+        var substrate = recipe.getSubstrate();
+        Component effect = Component.translatable(
+                substrate.isReverse()
+                        ? "for.jei.rainmaker.stops.rain"
+                        : "for.jei.rainmaker.causes.rain"
+        );
+        Component speed = Component.translatable(
+                "for.jei.rainmaker.speed",
+                substrate.getSpeed()
+        );
+
+        var font = Minecraft.getInstance().font;
+        guiGraphics.drawString(
+                font,
+                effect,
+                24,
+                0,
+                0x404040,
+                false
+        );
+        guiGraphics.drawString(
+                font,
+                speed,
+                24,
+                10,
+                0x808080,
+                false
+        );
+
+        if (!substrate.isReverse()) {
+            Component duration = Component.translatable(
+                    "for.jei.rainmaker.duration",
+                    substrate.getDuration()
+            );
+            guiGraphics.drawString(
+                    font,
+                    duration,
+                    24,
+                    20,
+                    0x808080,
+                    false
+            );
+        }
+    }
+}
