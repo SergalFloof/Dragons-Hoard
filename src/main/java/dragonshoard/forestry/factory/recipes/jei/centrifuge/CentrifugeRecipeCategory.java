@@ -1,97 +1,130 @@
 package dragonshoard.forestry.factory.recipes.jei.centrifuge;
-/*
+
+import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.PriorityQueue;
-import java.util.Queue;
-import java.util.Set;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import dragonshoard.forestry.core.recipes.jei.ForestryTooltipCallback;
-import dragonshoard.forestry.core.render.ForestryResource;
+import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.registration.BlockRegistration;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
+public class CentrifugeRecipeCategory
+        extends ForestryRecipeCategory<CentrifugeRecipeWrapper> {
 
-public class CentrifugeRecipeCategory extends ForestryRecipeCategory<CentrifugeRecipeWrapper> {
+    public static final RecipeType<CentrifugeRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "forestry",
+                    "centrifuge",
+                    CentrifugeRecipeWrapper.class
+            );
 
-	private static final int[][] OUTPUTS = new int[][]{{0, 0}, {1, 0}, {2, 0}, {0, 1}, {1, 1}, {2, 1}, {0, 2}, {1, 2}, {2, 2}};
+    private static final int[][] OUTPUT_POSITIONS = {
+            {100, 0}, {118, 0}, {136, 0},
+            {100, 18}, {118, 18}, {136, 18},
+            {100, 36}, {118, 36}, {136, 36}
+    };
 
-	private static final Comparator<Entry<ItemStack, Float>> highestChanceComparator = (o1, o2) -> o2.getValue().compareTo(o1.getValue());
+    private final IDrawableAnimated arrow;
+    private final IDrawable icon;
 
-	private static final int inputSlot = 0;
-	private static final int outputSlot = 1;
+    public CentrifugeRecipeCategory(IGuiHelper guiHelper) {
+        super(
+                guiHelper.createDrawable(
+                        new ResourceLocation(
+                                Constants.MOD_ID,
+                                "textures/gui/centrifugesocket2.png"
+                        ),
+                        11, 18, 154, 54
+                ),
+                "block.forestry.centrifuge"
+        );
 
-	private final static ResourceLocation guiTexture = new ForestryResource("textures/gui/centrifugesocket2.png");
-	private final IDrawableAnimated arrow;
+        IDrawableStatic arrowFrame = guiHelper.createDrawable(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        "textures/gui/centrifugesocket2.png"
+                ),
+                176, 0, 4, 17
+        );
 
-	public CentrifugeRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createDrawable(guiTexture, 11, 18, 154, 54), "tile.for.centrifuge.name");
+        arrow = guiHelper.createAnimatedDrawable(
+                arrowFrame,
+                80,
+                IDrawableAnimated.StartDirection.BOTTOM,
+                false
+        );
 
-		IDrawableStatic arrowDrawable = guiHelper.createDrawable(guiTexture, 176, 0, 4, 17);
-		this.arrow = guiHelper.createAnimatedDrawable(arrowDrawable, 80, IDrawableAnimated.StartDirection.BOTTOM, false);
-	}
+        icon = guiHelper.createDrawableItemStack(
+                new ItemStack(BlockRegistration.CENTRIFUGE.get())
+        );
+    }
 
+    @Override
+    public RecipeType<CentrifugeRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.CENTRIFUGE;
-	}
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		arrow.draw(minecraft, 32, 18);
-		arrow.draw(minecraft, 56, 18);
-	}
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            CentrifugeRecipeWrapper wrapper,
+            IFocusGroup focuses) {
+        builder.addInputSlot(4, 18)
+                .addItemStack(wrapper.getRecipe().getInput());
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, CentrifugeRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
+        List<Map.Entry<ItemStack, Float>> products =
+                new ArrayList<>(wrapper.getRecipe().getAllProducts().entrySet());
+        products.sort(Map.Entry.<ItemStack, Float>comparingByValue().reversed());
 
-		guiItemStacks.init(inputSlot, true, 4, 18);
-		List<List<ItemStack>> inputs = ingredients.getInputs(VanillaTypes.ITEM);
-		guiItemStacks.set(inputSlot, inputs.get(0));
+        NumberFormat percentFormat = NumberFormat.getPercentInstance();
+        percentFormat.setMaximumFractionDigits(2);
 
-		ForestryTooltipCallback tooltip = new ForestryTooltipCallback();
-		Map<ItemStack, Float> products = recipeWrapper.getRecipe().getAllProducts();
-		setResults(tooltip, products, guiItemStacks);
-		guiItemStacks.addTooltipCallback(tooltip);
-	}
+        for (int i = 0; i < Math.min(products.size(), OUTPUT_POSITIONS.length); i++) {
+            Map.Entry<ItemStack, Float> product = products.get(i);
+            int[] position = OUTPUT_POSITIONS[i];
+            String chance = percentFormat.format(
+                    Math.max(0.0F, Math.min(1.0F, product.getValue()))
+            );
 
-	private static void setResults(ForestryTooltipCallback tooltip, Map<ItemStack, Float> outputs, IGuiItemStackGroup guiItemStacks) {
-		Set<Entry<ItemStack, Float>> entrySet = outputs.entrySet();
-		if (entrySet.isEmpty()) {
-			return;
-		}
-		Queue<Entry<ItemStack, Float>> sortByChance = new PriorityQueue<>(entrySet.size(), highestChanceComparator);
-		sortByChance.addAll(entrySet);
+            builder.addOutputSlot(position[0], position[1])
+                    .addItemStack(product.getKey())
+                    .addRichTooltipCallback((slotView, tooltip) ->
+                            tooltip.add(Component.translatable(
+                                    "for.jei.chance",
+                                    chance
+                            ).withStyle(ChatFormatting.GRAY)));
+        }
+    }
 
-		int i = 0;
-		while (!sortByChance.isEmpty()) {
-			Entry<ItemStack, Float> stack = sortByChance.poll();
-			if (i >= OUTPUTS.length) {
-				return;
-			}
-			int x = 100 + OUTPUTS[i][0] * 18;
-			int y = OUTPUTS[i][1] * 18;
-			int slotIndex = outputSlot + i;
-			guiItemStacks.init(slotIndex, false, x, y);
-			guiItemStacks.set(slotIndex, stack.getKey());
-			tooltip.addChanceTooltip(slotIndex, stack.getValue());
-			i++;
-		}
-	}
-
-}*/
+    @Override
+    public void draw(
+            CentrifugeRecipeWrapper recipe,
+            mezz.jei.api.gui.ingredient.IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY) {
+        arrow.draw(guiGraphics, 32, 18);
+        arrow.draw(guiGraphics, 56, 18);
+    }
+}

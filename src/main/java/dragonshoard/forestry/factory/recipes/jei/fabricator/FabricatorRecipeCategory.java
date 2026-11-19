@@ -1,112 +1,139 @@
 package dragonshoard.forestry.factory.recipes.jei.fabricator;
-/*
+
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-
-import net.minecraftforge.fluids.Fluid;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
+import dragonshoard.forestry.registration.BlockRegistration;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.fluids.FluidStack;
 
-import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
-import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import dragonshoard.forestry.core.render.ForestryResource;
-import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
-
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.ICraftingGridHelper;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
-
 public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorRecipeWrapper> {
+    public static final RecipeType<FabricatorRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "fabricator", FabricatorRecipeWrapper.class);
 
-	private static final int planSlot = 0;
-	private static final int smeltingInputSlot = 1;
-	private static final int craftOutputSlot = 2;
-	private static final int craftInputSlot = 3;
+    private final IDrawable icon;
 
-	private static final int inputTank = 0;
+    public FabricatorRecipeCategory(IGuiHelper guiHelper) {
+        super(guiHelper.createDrawable(
+                new ResourceLocation(Constants.MOD_ID, "textures/gui/fabricator.png"),
+                20, 16, 136, 54), "block.forestry.fabricator");
+        icon = guiHelper.createDrawableItemStack(new ItemStack(BlockRegistration.FABRICATOR.get()));
+    }
 
-	private final static ResourceLocation guiTexture = new ForestryResource("textures/gui/fabricator.png");
-	private final ICraftingGridHelper craftingGridHelper;
+    @Override
+    public RecipeType<FabricatorRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	public FabricatorRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createDrawable(guiTexture, 20, 16, 136, 54), "tile.for.fabricator.name");
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
 
-		craftingGridHelper = guiHelper.createCraftingGridHelper(craftInputSlot, craftOutputSlot);
-	}
+    @Override
+    public void setRecipe(IRecipeLayoutBuilder builder, FabricatorRecipeWrapper wrapper, IFocusGroup focuses) {
+        var smeltingRecipe = wrapper.getSmeltingRecipe();
+        if (smeltingRecipe != null) {
+            builder.addInputSlot(28, 18)
+                    .addItemStack(smeltingRecipe.getResource());
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.FABRICATOR;
-	}
+            FluidStack moltenProduct = smeltingRecipe.getProduct();
+            if (moltenProduct != null && !moltenProduct.isEmpty()) {
+                builder.addOutputSlot(92, 18)
+                        .setFluidRenderer(10000, false, 16, 16)
+                        .addIngredient(ForgeTypes.FLUID_STACK, moltenProduct);
+            }
+            return;
+        }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, FabricatorRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
-		IGuiFluidStackGroup guiFluidStacks = recipeLayout.getFluidStacks();
+        var recipe = wrapper.getFabricatorRecipe();
+        if (recipe == null) {
+            return;
+        }
 
-		guiItemStacks.init(planSlot, true, 118, 0);
+        if (!recipe.getPlan().isEmpty()) {
+            builder.addInputSlot(118, 0).addItemStack(recipe.getPlan());
+        }
 
-		guiItemStacks.init(smeltingInputSlot, true, 5, 4);
+        FluidStack liquid = recipe.getLiquid();
+        List<ItemStack> smeltingInputs = new ArrayList<>();
+        if (liquid != null && !liquid.isEmpty()) {
+            for (var smelting : FabricatorSmeltingRecipeManager.recipes) {
+                FluidStack product = smelting.getProduct();
+                if (product != null && product.getFluid() == liquid.getFluid()) {
+                    ItemStack resource = smelting.getResource();
+                    if (resource != null && !resource.isEmpty()) {
+                        smeltingInputs.add(resource);
+                    }
+                }
+            }
+        }
+        if (!smeltingInputs.isEmpty()) {
+            builder.addInputSlot(5, 4).addItemStacks(smeltingInputs);
+        }
 
-		guiItemStacks.init(craftOutputSlot, false, 118, 36);
+        builder.addOutputSlot(118, 36).addItemStack(recipe.getRecipeOutput());
 
-		for (int y = 0; y < 3; ++y) {
-			for (int x = 0; x < 3; ++x) {
-				int index = craftInputSlot + x + y * 3;
-				guiItemStacks.init(index, true, 46 + x * 18, y * 18);
-			}
-		}
+        var ingredients = recipe.getIngredients();
+        var oreDicts = recipe.getOreDicts();
+        int width = recipe.getWidth();
+        int height = recipe.getHeight();
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int index = x + y * width;
+                if (index >= ingredients.size()) {
+                    continue;
+                }
 
-		guiFluidStacks.init(inputTank, true, 6, 32, 16, 16, 2000, false, null);
+                List<ItemStack> acceptedStacks = new ArrayList<>(ingredients.get(index));
 
-		IFabricatorRecipe recipe = recipeWrapper.getRecipe();
+                // Resolve legacy OreDictionary ingredients to modern item tags,
+                // otherwise JEI receives an empty slot for these recipe inputs.
+                if (index < oreDicts.size()) {
+                    String oreName = oreDicts.get(index);
+                    if (oreName != null && !oreName.isEmpty()) {
+                        ResourceLocation tagId = ItemStackUtil.getLegacyOreTag(oreName);
+                        if (tagId != null) {
+                            TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
+                            Collections.addAll(acceptedStacks, Ingredient.of(tag).getItems());
+                        }
+                    }
+                }
 
-		ItemStack plan = recipe.getPlan();
-		if (!plan.isEmpty()) {
-			guiItemStacks.set(planSlot, plan);
-		}
+                if (!acceptedStacks.isEmpty()) {
+                    builder.addInputSlot(46 + x * 18, y * 18)
+                            .addItemStacks(acceptedStacks);
+                }
+            }
+        }
 
-		List<ItemStack> smeltingInput = new ArrayList<>();
-		Fluid recipeFluid = recipe.getLiquid().getFluid();
-		for (IFabricatorSmeltingRecipe s : getSmeltingInputs().get(recipeFluid)) {
-			smeltingInput.add(s.getResource());
-		}
-		if (!smeltingInput.isEmpty()) {
-			guiItemStacks.set(smeltingInputSlot, smeltingInput);
-		}
+        if (liquid != null && !liquid.isEmpty()) {
+            builder.addInputSlot(6, 32)
+                    .setFluidRenderer(2000, false, 16, 16)
+                    .addIngredient(ForgeTypes.FLUID_STACK, liquid);
+        }
+    }
 
-		List<List<ItemStack>> itemOutputs = ingredients.getOutputs(VanillaTypes.ITEM);
-		guiItemStacks.set(craftOutputSlot, itemOutputs.get(0));
-
-		List<List<ItemStack>> itemStackInputs = ingredients.getInputs(VanillaTypes.ITEM);
-		craftingGridHelper.setInputs(guiItemStacks, itemStackInputs, recipe.getWidth(), recipe.getHeight());
-
-		List<List<FluidStack>> fluidInputs = ingredients.getInputs(VanillaTypes.FLUID);
-		if (!fluidInputs.isEmpty()) {
-			guiFluidStacks.set(inputTank, fluidInputs.get(0));
-		}
-	}
-
-	private static Map<Fluid, List<IFabricatorSmeltingRecipe>> getSmeltingInputs() {
-		Map<Fluid, List<IFabricatorSmeltingRecipe>> smeltingInputs = new HashMap<>();
-		for (IFabricatorSmeltingRecipe smelting : FabricatorSmeltingRecipeManager.recipes) {
-			Fluid fluid = smelting.getProduct().getFluid();
-			if (!smeltingInputs.containsKey(fluid)) {
-				smeltingInputs.put(fluid, new ArrayList<>());
-			}
-			smeltingInputs.get(fluid).add(smelting);
-		}
-		return smeltingInputs;
-	}
-
-}*/
+    @Override
+    public void draw(FabricatorRecipeWrapper recipe, mezz.jei.api.gui.ingredient.IRecipeSlotsView slots,
+                     GuiGraphics graphics, double mouseX, double mouseY) {
+        // All machine slots are positioned by the recipe layout.
+    }
+}

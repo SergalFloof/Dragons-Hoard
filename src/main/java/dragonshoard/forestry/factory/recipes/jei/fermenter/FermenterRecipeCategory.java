@@ -1,69 +1,77 @@
 package dragonshoard.forestry.factory.recipes.jei.fermenter;
-/*
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.ResourceLocation;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import dragonshoard.forestry.core.render.ForestryResource;
-
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
+import dragonshoard.forestry.registration.BlockRegistration;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 public class FermenterRecipeCategory extends ForestryRecipeCategory<FermenterRecipeWrapper> {
+    public static final RecipeType<FermenterRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "fermenter", FermenterRecipeWrapper.class);
 
-	private static final int resourceSlot = 0;
-	private static final int fuelSlot = 1;
+    private final IDrawable tankOverlay;
+    private final IDrawableAnimated fermentProgress;
+    private final IDrawableAnimated fuelProgress;
+    private final IDrawable icon;
 
-	private static final int inputTank = 0;
-	private static final int outputTank = 1;
+    public FermenterRecipeCategory(IGuiHelper guiHelper) {
+        super(guiHelper.createDrawable(
+                new ResourceLocation(Constants.MOD_ID, "textures/gui/fermenter.png"),
+                34, 18, 108, 60), "block.forestry.fermenter");
+        ResourceLocation texture = new ResourceLocation(
+                Constants.MOD_ID, "textures/gui/fermenter.png");
+        IDrawableStatic ferment = guiHelper.createDrawable(texture, 176, 60, 4, 18);
+        IDrawableStatic fuel = guiHelper.createDrawable(texture, 176, 78, 4, 18);
+        fermentProgress = guiHelper.createAnimatedDrawable(
+                ferment, 40, IDrawableAnimated.StartDirection.BOTTOM, false);
+        fuelProgress = guiHelper.createAnimatedDrawable(
+                fuel, 80, IDrawableAnimated.StartDirection.BOTTOM, false);
+        tankOverlay = guiHelper.createDrawable(texture, 192, 0, 16, 58);
+        icon = guiHelper.createDrawableItemStack(new ItemStack(BlockRegistration.FERMENTER.get()));
+    }
 
-	private static final ResourceLocation guiTexture = new ForestryResource("textures/gui/fermenter.png");
+    @Override
+    public RecipeType<FermenterRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	private final IDrawableAnimated progressBar0;
-	private final IDrawableAnimated progressBar1;
-	private final IDrawable tankOverlay;
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
 
-	public FermenterRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createDrawable(guiTexture, 34, 18, 108, 60), "tile.for.fermenter.name");
+    @Override
+    public void setRecipe(IRecipeLayoutBuilder builder, FermenterRecipeWrapper recipe, IFocusGroup focuses) {
+        builder.addInputSlot(50, 4).addItemStack(recipe.getFermentable());
+        if (!recipe.getFuelInputs().isEmpty()) {
+            builder.addInputSlot(40, 38).addItemStacks(recipe.getFuelInputs());
+        }
 
-		IDrawableStatic progressBarDrawable0 = guiHelper.createDrawable(guiTexture, 176, 60, 4, 18);
-		this.progressBar0 = guiHelper.createAnimatedDrawable(progressBarDrawable0, 40, IDrawableAnimated.StartDirection.BOTTOM, false);
-		IDrawableStatic progressBarDrawable1 = guiHelper.createDrawable(guiTexture, 176, 78, 4, 18);
-		this.progressBar1 = guiHelper.createAnimatedDrawable(progressBarDrawable1, 80, IDrawableAnimated.StartDirection.BOTTOM, false);
-		this.tankOverlay = guiHelper.createDrawable(guiTexture, 192, 0, 16, 58);
-	}
+        builder.addInputSlot(1, 1)
+                .setFluidRenderer(3000, false, 16, 58)
+                .addIngredient(ForgeTypes.FLUID_STACK, recipe.getFluidInput());
+        builder.addOutputSlot(91, 1)
+                .setFluidRenderer(3000, false, 16, 58)
+                .addIngredient(ForgeTypes.FLUID_STACK, recipe.getFluidOutput());
+    }
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.FERMENTER;
-	}
-
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		progressBar0.draw(minecraft, 40, 14);
-		progressBar1.draw(minecraft, 64, 28);
-	}
-
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, FermenterRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
-		IGuiFluidStackGroup guiFluidStacks = recipeLayout.getFluidStacks();
-
-		guiItemStacks.init(resourceSlot, true, 50, 4);
-		guiItemStacks.init(fuelSlot, true, 40, 38);
-
-		guiFluidStacks.init(inputTank, true, 1, 1, 16, 58, 3000, false, tankOverlay);
-		guiFluidStacks.init(outputTank, false, 91, 1, 16, 58, 3000, false, tankOverlay);
-
-		guiItemStacks.set(ingredients);
-		guiFluidStacks.set(ingredients);
-	}
-
-}*/
+    @Override
+    public void draw(FermenterRecipeWrapper recipe,
+                     mezz.jei.api.gui.ingredient.IRecipeSlotsView slots,
+                     GuiGraphics graphics, double mouseX, double mouseY) {
+        tankOverlay.draw(graphics, 1, 1);
+        tankOverlay.draw(graphics, 91, 1);
+        fermentProgress.draw(graphics, 40, 14);
+        fuelProgress.draw(graphics, 64, 28);
+    }
+}

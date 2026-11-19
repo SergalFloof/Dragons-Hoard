@@ -1,98 +1,124 @@
 package dragonshoard.forestry.factory.recipes.jei.carpenter;
-/*
+
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-
-import net.minecraftforge.fluids.FluidStack;
-
-import dragonshoard.forestry.api.recipes.ICarpenterRecipe;
-import dragonshoard.forestry.api.recipes.IDescriptiveRecipe;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategoryUid;
-import dragonshoard.forestry.core.render.ForestryResource;
-
-import mezz.jei.api.IGuiHelper;
-import mezz.jei.api.gui.ICraftingGridHelper;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IDrawableStatic;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.registration.BlockRegistration;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.Item;
 
 public class CarpenterRecipeCategory extends ForestryRecipeCategory<CarpenterRecipeWrapper> {
+    public static final RecipeType<CarpenterRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "carpenter", CarpenterRecipeWrapper.class);
 
-	private static final int boxSlot = 0;
-	private static final int craftOutputSlot = 1;
-	private static final int craftInputSlot = 2;
-	private static final int inputTank = 0;
+    private final IDrawable tankOverlay;
+    private final IDrawableAnimated progressArrow;
+    private final IDrawable icon;
 
-	private final static ResourceLocation guiTexture = new ForestryResource("textures/gui/carpenter.png");
-	private final ICraftingGridHelper craftingGridHelper;
-	private final IDrawableAnimated arrow;
-	private final IDrawable tankOverlay;
+    public CarpenterRecipeCategory(IGuiHelper guiHelper) {
+        super(guiHelper.createDrawable(
+                new ResourceLocation(Constants.MOD_ID, "textures/gui/carpenter.png"),
+                9, 16, 158, 61), "block.forestry.carpenter");
 
-	public CarpenterRecipeCategory(IGuiHelper guiHelper) {
-		super(guiHelper.createDrawable(guiTexture, 9, 16, 158, 61), "tile.for.carpenter.name");
+        ResourceLocation texture = new ResourceLocation(
+                Constants.MOD_ID, "textures/gui/carpenter.png");
+        IDrawableStatic arrow = guiHelper.createDrawable(texture, 176, 59, 4, 17);
+        progressArrow = guiHelper.createAnimatedDrawable(
+                arrow, 200, IDrawableAnimated.StartDirection.BOTTOM, false);
+        tankOverlay = guiHelper.createDrawable(texture, 176, 0, 16, 58);
+        icon = guiHelper.createDrawableItemStack(new ItemStack(BlockRegistration.CARPENTER.get()));
+    }
 
-		craftingGridHelper = guiHelper.createCraftingGridHelper(craftInputSlot, craftOutputSlot);
-		IDrawableStatic arrowDrawable = guiHelper.createDrawable(guiTexture, 176, 59, 4, 17);
-		this.arrow = guiHelper.createAnimatedDrawable(arrowDrawable, 200, IDrawableAnimated.StartDirection.BOTTOM, false);
-		this.tankOverlay = guiHelper.createDrawable(guiTexture, 176, 0, 16, 58);
-	}
+    @Override
+    public RecipeType<CarpenterRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
+    @Override
+    public IDrawable getIcon() {
+        return icon;
+    }
 
-	@Override
-	public String getUid() {
-		return ForestryRecipeCategoryUid.CARPENTER;
-	}
+    @Override
+    public void setRecipe(IRecipeLayoutBuilder builder, CarpenterRecipeWrapper wrapper, IFocusGroup focuses) {
+        var recipe = wrapper.getRecipe();
+        var grid = recipe.getCraftingGridRecipe();
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		arrow.draw(minecraft, 89, 34);
-	}
+        if (!recipe.getBox().isEmpty()) {
+            builder.addInputSlot(73, 3).addItemStack(recipe.getBox());
+        }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, CarpenterRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup guiItemStacks = recipeLayout.getItemStacks();
-		IGuiFluidStackGroup guiFluidStacks = recipeLayout.getFluidStacks();
+        builder.addOutputSlot(70, 34).addItemStack(grid.getOutput());
 
-		guiItemStacks.init(boxSlot, true, 73, 3);
+        var ingredients = grid.getRawIngredients();
+        var oreDicts = grid.getOreDicts();
+        int width = grid.getWidth();
+        int height = grid.getHeight();
 
-		guiItemStacks.init(craftOutputSlot, false, 70, 34);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int index = x + y * width;
+                if (index >= ingredients.size()) {
+                    continue;
+                }
 
-		for (int y = 0; y < 3; ++y) {
-			for (int x = 0; x < 3; ++x) {
-				int index = craftInputSlot + x + y * 3;
-				guiItemStacks.init(index, true, x * 18, 3 + y * 18);
-			}
-		}
+                List<ItemStack> acceptedStacks = new ArrayList<>(
+                        ingredients.get(index));
 
-		guiFluidStacks.init(inputTank, true, 141, 1, 16, 58, 10000, false, tankOverlay);
+                // Legacy Forestry recipes may specify an OreDictionary name
+                // instead of concrete stacks. Resolve its modern item tag so
+                // JEI can display every item accepted by that ingredient.
+                if (index < oreDicts.size()) {
+                    String oreName = oreDicts.get(index);
+                    if (oreName != null && !oreName.isEmpty()) {
+                        ResourceLocation tagId =
+                                ItemStackUtil.getLegacyOreTag(oreName);
+                        if (tagId != null) {
+                            TagKey<Item> tag =
+                                    TagKey.create(Registries.ITEM, tagId);
+                            Collections.addAll(
+                                    acceptedStacks,
+                                    Ingredient.of(tag).getItems());
+                        }
+                    }
+                }
 
-		ICarpenterRecipe recipe = recipeWrapper.getRecipe();
-		ItemStack box = recipe.getBox();
-		if (!box.isEmpty()) {
-			guiItemStacks.set(boxSlot, box);
-		}
+                if (!acceptedStacks.isEmpty()) {
+                    builder.addInputSlot(x * 18, 3 + y * 18)
+                            .addItemStacks(acceptedStacks);
+                }
+            }
+        }
 
-		List<List<ItemStack>> outputs = ingredients.getOutputs(VanillaTypes.ITEM);
-		guiItemStacks.set(craftOutputSlot, outputs.get(0));
+        var fluid = recipe.getFluidResource();
+        if (fluid != null && !fluid.isEmpty()) {
+            builder.addInputSlot(141, 1)
+                    .setFluidRenderer(10000, false, 16, 58)
+                    .addIngredient(ForgeTypes.FLUID_STACK, fluid);
+        }
+    }
 
-		IDescriptiveRecipe craftingGridRecipe = recipe.getCraftingGridRecipe();
-
-		List<List<ItemStack>> craftingInputs = recipeWrapper.getInputStacks();
-		craftingGridHelper.setInputs(guiItemStacks, craftingInputs, craftingGridRecipe.getWidth(), craftingGridRecipe.getHeight());
-
-		List<List<FluidStack>> fluidInputs = ingredients.getInputs(VanillaTypes.FLUID);
-		if (!fluidInputs.isEmpty()) {
-			guiFluidStacks.set(inputTank, fluidInputs.get(0));
-		}
-	}
-
-}*/
+    @Override
+    public void draw(CarpenterRecipeWrapper recipe, mezz.jei.api.gui.ingredient.IRecipeSlotsView slots,
+                     GuiGraphics graphics, double mouseX, double mouseY) {
+        tankOverlay.draw(graphics, 141, 1);
+        progressArrow.draw(graphics, 89, 34);
+    }
+}

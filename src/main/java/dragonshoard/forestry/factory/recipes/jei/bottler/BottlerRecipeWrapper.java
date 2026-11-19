@@ -1,40 +1,34 @@
 package dragonshoard.forestry.factory.recipes.jei.bottler;
-/*
-import javax.annotation.Nullable;
 
-import net.minecraft.item.ItemStack;
-
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
-import mezz.jei.api.recipe.IRecipeWrapper;
+public class BottlerRecipeWrapper {
+    private final ItemStack inputStack;
+    private final FluidStack fluid;
+    private final ItemStack outputStack;
+    private final boolean fillRecipe;
 
-public class BottlerRecipeWrapper implements IRecipeWrapper {
-	public final ItemStack inputStack;
-	public final FluidStack fluid;
-	@Nullable
-	public final ItemStack outputStack;
-	public final boolean fillRecipe;
+    public BottlerRecipeWrapper(ItemStack inputStack, FluidStack fluid, ItemStack outputStack, boolean fillRecipe) {
+        this.inputStack = inputStack.copy();
+        this.fluid = fluid.copy();
+        this.outputStack = outputStack.copy();
+        this.fillRecipe = fillRecipe;
+    }
 
-	public BottlerRecipeWrapper(ItemStack inputStack, FluidStack fluid, @Nullable ItemStack outputStack, boolean fillRecipe) {
-		this.inputStack = inputStack;
-		this.fluid = fluid;
-		this.outputStack = outputStack;
-		this.fillRecipe = fillRecipe;
-	}
+    public ItemStack getInputStack() {
+        return inputStack;
+    }
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		ingredients.setInput(VanillaTypes.ITEM, inputStack);
-		if (outputStack != null) {
-			ingredients.setOutput(VanillaTypes.ITEM, outputStack);
-		}
+    public FluidStack getFluid() {
+        return fluid;
+    }
 
-		if (fillRecipe) {
-			ingredients.setInput(VanillaTypes.FLUID, fluid);
-		} else {
-			ingredients.setOutput(VanillaTypes.FLUID, fluid);
-		}
-	}
-}*/
+    public ItemStack getOutputStack() {
+        return outputStack;
+    }
+
+    public boolean isFillRecipe() {
+        return fillRecipe;
+    }
+}

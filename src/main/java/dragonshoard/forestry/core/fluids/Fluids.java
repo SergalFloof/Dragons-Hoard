@@ -222,7 +222,7 @@ public enum Fluids {
     public final ResourceLocation getStillTexture() {
         return new ResourceLocation(
             FluidRegistration.MOD_ID,
-            "textures/block/liquid/" + getTag() + "_still.png"
+            "block/liquid/" + getTag() + "_still"
         );
     }
 
@@ -230,10 +230,9 @@ public enum Fluids {
      * Gets the flowing texture for this fluid.
      */
     public final ResourceLocation getFlowTexture() {
-        return new ResourceLocation(
-            FluidRegistration.MOD_ID,
-            "textures/block/liquid/" + getTag() + "_flow.png"
-        );
+        // The port currently includes still sprites only, so reuse them
+        // instead of requesting a missing flowing texture.
+        return getStillTexture();
     }
 
     /**
@@ -241,7 +240,7 @@ public enum Fluids {
      * exists depends on the resources supplied by the mod.
      */
     public boolean flowTextureExists() {
-        return true;
+        return false;
     }
 
     public ResourceLocation[] getResources() {

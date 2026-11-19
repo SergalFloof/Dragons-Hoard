@@ -1,52 +1,49 @@
 package dragonshoard.forestry.factory.recipes.jei.fermenter;
-/*
+
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.item.ItemStack;
-
-import net.minecraftforge.fluids.FluidStack;
-
-import dragonshoard.forestry.api.fuels.FermenterFuel;
 import dragonshoard.forestry.api.fuels.FuelManager;
+import dragonshoard.forestry.api.fuels.FermenterFuel;
 import dragonshoard.forestry.api.recipes.IFermenterRecipe;
 import dragonshoard.forestry.api.recipes.IVariableFermentable;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeWrapper;
-
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.ingredients.VanillaTypes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 
 public class FermenterRecipeWrapper extends ForestryRecipeWrapper<IFermenterRecipe> {
-	private final ItemStack fermentable;
+    private final ItemStack fermentable;
 
-	public FermenterRecipeWrapper(IFermenterRecipe recipe, ItemStack fermentable) {
-		super(recipe);
-		this.fermentable = fermentable;
-	}
+    public FermenterRecipeWrapper(IFermenterRecipe recipe, ItemStack fermentable) {
+        super(recipe);
+        this.fermentable = fermentable.copy();
+    }
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		List<ItemStack> fuelInputs = new ArrayList<>();
-		for (FermenterFuel fuel : FuelManager.fermenterFuel.values()) {
-			fuelInputs.add(fuel.getItem());
-		}
+    public ItemStack getFermentable() {
+        return fermentable;
+    }
 
-		ingredients.setInputLists(VanillaTypes.ITEM, Arrays.asList(
-			Collections.singletonList(fermentable),
-			fuelInputs
-		));
+    public List<ItemStack> getFuelInputs() {
+        List<ItemStack> fuels = new ArrayList<>();
+        if (FuelManager.fermenterFuel != null) {
+            for (FermenterFuel fuel : FuelManager.fermenterFuel.values()) {
+                fuels.add(fuel.getItem().copy());
+            }
+        }
+        return fuels;
+    }
 
-		FluidStack fluidInput = getRecipe().getFluidResource().copy();
-		fluidInput.amount = getRecipe().getFermentationValue();
-		ingredients.setInput(VanillaTypes.FLUID, fluidInput);
+    public FluidStack getFluidInput() {
+        FluidStack input = getRecipe().getFluidResource().copy();
+        input.setAmount(getRecipe().getFermentationValue());
+        return input;
+    }
 
-		int amount = Math.round(getRecipe().getFermentationValue() * getRecipe().getModifier());
-		if (fermentable.getItem() instanceof IVariableFermentable) {
-			amount *= ((IVariableFermentable) fermentable.getItem()).getFermentationModifier(fermentable);
-		}
-		FluidStack fluidOutput = new FluidStack(getRecipe().getOutput(), amount);
-		ingredients.setOutput(VanillaTypes.FLUID, fluidOutput);
-	}
-}*/
+    public FluidStack getFluidOutput() {
+        int amount = Math.round(getRecipe().getFermentationValue() * getRecipe().getModifier());
+        if (fermentable.getItem() instanceof IVariableFermentable variable) {
+            amount *= variable.getFermentationModifier(fermentable);
+        }
+        return new FluidStack(getRecipe().getOutput(), amount);
+    }
+}

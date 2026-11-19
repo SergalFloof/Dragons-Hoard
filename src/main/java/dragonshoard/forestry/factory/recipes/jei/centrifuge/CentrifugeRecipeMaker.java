@@ -1,22 +1,27 @@
 package dragonshoard.forestry.factory.recipes.jei.centrifuge;
-/*
+
 import java.util.ArrayList;
 import java.util.List;
 
 import dragonshoard.forestry.api.recipes.ICentrifugeRecipe;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 
-public class CentrifugeRecipeMaker {
+public final class CentrifugeRecipeMaker {
 
-	private CentrifugeRecipeMaker() {
-	}
+    private CentrifugeRecipeMaker() {
+    }
 
-	public static List<CentrifugeRecipeWrapper> getCentrifugeRecipe() {
-		List<CentrifugeRecipeWrapper> recipes = new ArrayList<>();
-		for (ICentrifugeRecipe recipe : RecipeManagers.centrifugeManager.recipes()) {
-			recipes.add(new CentrifugeRecipeWrapper(recipe));
-		}
-		return recipes;
-	}
+    public static List<CentrifugeRecipeWrapper> getCentrifugeRecipes() {
+        List<CentrifugeRecipeWrapper> recipes = new ArrayList<>();
 
-}*/
+        if (RecipeManagers.centrifugeManager == null) {
+            return recipes;
+        }
+
+        for (ICentrifugeRecipe recipe : RecipeManagers.centrifugeManager.recipes()) {
+            recipes.add(new CentrifugeRecipeWrapper(recipe));
+        }
+
+        return recipes;
+    }
+}

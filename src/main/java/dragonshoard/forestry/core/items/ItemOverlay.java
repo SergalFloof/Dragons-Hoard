@@ -80,6 +80,13 @@ public class ItemOverlay extends ItemForestry implements IColoredItem {
     }
 
     /**
+     * Stable JEI subtype identifier for this overlay variant.
+     */
+    public String getSubtypeUid(ItemStack stack) {
+        return getOverlayInfo(stack).getUid();
+    }
+
+    /**
      * Gets the translated name for the selected overlay.
      */
     @Override
