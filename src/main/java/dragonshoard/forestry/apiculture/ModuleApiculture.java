@@ -655,6 +655,45 @@ public class ModuleApiculture extends BlankForestryModule {
                 )
         );
 
+        // Food recipes are registered here in the original Forestry module.
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FOOD)) {
+            ItemRegistryFood foodItems =
+                    dragonshoard.forestry.food.ModuleFood.getItems();
+            ItemStack honeyDrop =
+                    createOverlayStack(ItemRegistration.HONEY_DROP.get(), 0);
+            ItemStack emptyWaxCapsule =
+                    new ItemStack(ItemRegistration.CAPSULE.get());
+            ItemStack honeydew =
+                    new ItemStack(ItemRegistration.HONEYDEW.get());
+            ItemStack royalJelly =
+                    new ItemStack(ItemRegistration.ROYAL_JELLY.get());
+
+            dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                    "honeyed_slice",
+                    new ItemStack(foodItems.honeyedSlice, 4),
+                    "###", "#X#", "###",
+                    '#', honeyDrop,
+                    'X', Items.BREAD
+            );
+
+            dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                    "honey_pot",
+                    new ItemStack(foodItems.honeyPot),
+                    "# #", " X ", "# #",
+                    '#', honeyDrop,
+                    'X', emptyWaxCapsule
+            );
+
+            dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                    "ambrosia",
+                    new ItemStack(foodItems.ambrosia),
+                    "#Y#", "XXX", "###",
+                    '#', honeydew,
+                    'X', royalJelly,
+                    'Y', emptyWaxCapsule
+            );
+        }
+
         // Apiarist's armor.
         dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
                 "apiarist_hat",
