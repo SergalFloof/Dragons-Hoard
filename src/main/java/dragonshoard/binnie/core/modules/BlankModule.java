@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.modules;
 
 import com.google.common.collect.ImmutableSet;
 import dragonshoard.forestry.api.modules.IForestryModule;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Set;
 

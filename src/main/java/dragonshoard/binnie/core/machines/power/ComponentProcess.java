@@ -1,88 +1,91 @@
 package dragonshoard.binnie.core.machines.power;
 
 import dragonshoard.binnie.core.machines.IMachine;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
 
 public abstract class ComponentProcess extends ComponentProcessIndefinate implements IProcessTimed {
-	private float progressAmount;
 
-	public ComponentProcess(final IMachine machine) {
-		super(machine, 0.0f);
-		this.progressAmount = 0.0f;
-	}
+    private float progressAmount;
 
-	@Override
-	public float getEnergyPerTick() {
-		return this.getProcessEnergy() / this.getProcessLength();
-	}
+    public ComponentProcess(IMachine machine) {
+        super(machine, 0.0f);
+        this.progressAmount = 0.0f;
+    }
 
-	@Override
-	public float getProgressPerTick() {
-		return 100.0f / this.getProcessLength();
-	}
+    @Override
+    public float getEnergyPerTick() {
+        return this.getProcessEnergy() / (float) this.getProcessLength();
+    }
 
-	@Override
-	protected void onStartTask() {
-		this.progressAmount += 0.01f;
-	}
+    @Override
+    public float getProgressPerTick() {
+        return 100.0f / this.getProcessLength();
+    }
 
-	@Override
-	protected void onCancelTask() {
-		this.progressAmount = 0.0f;
-	}
+    @Override
+    protected void onStartTask() {
+        this.progressAmount += 0.01f;
+    }
 
-	@Override
-	public void onUpdate() {
-		super.onUpdate();
-		if (this.progressAmount >= 100.0f) {
-			this.onFinishTask();
-			this.progressAmount = 0.0f;
-		}
-	}
+    @Override
+    protected void onCancelTask() {
+        this.progressAmount = 0.0f;
+    }
 
-	public void alterProgress(final float f) {
-		this.progressAmount += f;
-	}
+    @Override
+    public void onUpdate() {
+        super.onUpdate();
 
-	@Override
-	protected void progressTick() {
-		super.progressTick();
-		this.alterProgress(this.getProgressPerTick());
-	}
+        if (this.progressAmount >= 100.0f) {
+            this.onFinishTask();
+            this.progressAmount = 0.0f;
+        }
+    }
 
-	@Override
-	public boolean inProgress() {
-		return this.progressAmount > 0.0f;
-	}
+    public void alterProgress(float amount) {
+        this.progressAmount += amount;
+    }
 
-	@Override
-	public float getProgress() {
-		return this.progressAmount;
-	}
+    @Override
+    protected void progressTick() {
+        super.progressTick();
+        this.alterProgress(this.getProgressPerTick());
+    }
 
-	public void setProgress(final float f) {
-		this.progressAmount = f;
-	}
+    @Override
+    public boolean inProgress() {
+        return this.progressAmount > 0.0f;
+    }
 
-	protected void onFinishTask() {
-	}
+    @Override
+    public float getProgress() {
+        return this.progressAmount;
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbt) {
-		super.readFromNBT(nbt);
-		this.progressAmount = nbt.getFloat("progress");
-	}
+    public void setProgress(float progress) {
+        this.progressAmount = progress;
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbt1) {
-		NBTTagCompound nbt = super.writeToNBT(nbt1);
-		nbt.setFloat("progress", this.progressAmount);
-		return nbt;
-	}
+    protected void onFinishTask() {
+    }
 
-	@Override
-	public abstract int getProcessLength();
+    @Override
+    public void readFromNBT(CompoundTag nbt) {
+        super.readFromNBT(nbt);
+        this.progressAmount = nbt.getFloat("progress");
+    }
 
-	@Override
-	public abstract int getProcessEnergy();
+    @Override
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        nbt = super.writeToNBT(nbt);
+        nbt.putFloat("progress", this.progressAmount);
+        return nbt;
+    }
+
+    @Override
+    public abstract int getProcessLength();
+
+    @Override
+    public abstract int getProcessEnergy();
 }

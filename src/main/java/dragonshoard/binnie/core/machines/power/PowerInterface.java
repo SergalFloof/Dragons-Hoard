@@ -2,78 +2,85 @@ package dragonshoard.binnie.core.machines.power;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
 
 public class PowerInterface implements INbtReadable, INbtWritable {
-	private final int capacity;
-	private int energy;
 
-	public PowerInterface(final int capacity) {
-		this.capacity = capacity * 100;
-		this.energy = 0;
-	}
+    private final int capacity;
+    private int energy;
 
-	public int getCapacity() {
-		return this.capacity;
-	}
+    public PowerInterface(int capacity) {
+        this.capacity = capacity * 100;
+        this.energy = 0;
+    }
 
-	public int getEnergy() {
-		return this.energy;
-	}
+    public int getCapacity() {
+        return this.capacity;
+    }
 
-	public int addEnergy(final int amount, final boolean shouldDo) {
-		final int added = Math.min(this.getEnergySpace(), amount);
-		if (shouldDo) {
-			this.energy += added;
-		}
-		return added;
-	}
+    public int getEnergy() {
+        return this.energy;
+    }
 
-	public int useEnergy(final int amount, final boolean simulate) {
-		final int added = Math.min(this.getEnergy(), amount);
-		if (simulate) {
-			this.energy -= added;
-		}
-		return added;
-	}
+    public int addEnergy(int amount, boolean shouldDo) {
+        int added = Math.min(this.getEnergySpace(), amount);
 
-	public int getEnergySpace() {
-		return this.getCapacity() - this.getEnergy();
-	}
+        if (shouldDo) {
+            this.energy += added;
+        }
 
-	public double addEnergy(final PowerSystem unit, final double amount, final boolean simulate) {
-		return unit.convertTo(this.addEnergy(unit.convertFrom(amount), simulate));
-	}
+        return added;
+    }
 
-	public double useEnergy(final PowerSystem unit, final double amount, final boolean simulate) {
-		return unit.convertTo(this.useEnergy(unit.convertFrom(amount), simulate));
-	}
+    public int useEnergy(int amount, boolean simulate) {
+        int removed = Math.min(this.getEnergy(), amount);
 
-	public double getEnergy(final PowerSystem unit) {
-		return unit.convertTo(this.getEnergy());
-	}
+        if (simulate) {
+            this.energy -= removed;
+        }
 
-	public double getCapacity(final PowerSystem unit) {
-		return unit.convertTo(this.getCapacity());
-	}
+        return removed;
+    }
 
-	public double getEnergySpace(final PowerSystem unit) {
-		return unit.convertTo(this.getEnergySpace());
-	}
+    public int getEnergySpace() {
+        return this.getCapacity() - this.getEnergy();
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbt) {
-		this.energy = nbt.getInteger("Energy");
-		if (this.energy > this.capacity) {
-			this.energy = this.capacity;
-		} else if (this.energy < 0) {
-			this.energy = 0;
-		}
-	}
+    public double addEnergy(PowerSystem unit, double amount, boolean simulate) {
+        return unit.convertTo(this.addEnergy(unit.convertFrom(amount), simulate));
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbt) {
-		nbt.setInteger("Energy", this.getEnergy());
-		return nbt;
-	}
+    public double useEnergy(PowerSystem unit, double amount, boolean simulate) {
+        return unit.convertTo(this.useEnergy(unit.convertFrom(amount), simulate));
+    }
+
+    public double getEnergy(PowerSystem unit) {
+        return unit.convertTo(this.getEnergy());
+    }
+
+    public double getCapacity(PowerSystem unit) {
+        return unit.convertTo(this.getCapacity());
+    }
+
+    public double getEnergySpace(PowerSystem unit) {
+        return unit.convertTo(this.getEnergySpace());
+    }
+
+    @Override
+    public void readFromNBT(CompoundTag nbt) {
+        this.energy = nbt.getInt("Energy");
+
+        if (this.energy > this.capacity) {
+            this.energy = this.capacity;
+        } else if (this.energy < 0) {
+            this.energy = 0;
+        }
+    }
+
+    @Override
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        nbt.putInt("Energy", this.getEnergy());
+        return nbt;
+    }
 }

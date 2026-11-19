@@ -3,19 +3,45 @@ package dragonshoard.binnie.core.machines.render;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.TileEntityTESRMachine;
 import dragonshoard.binnie.core.machines.component.IRender;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-@SideOnly(Side.CLIENT)
-public class RenderTESRMachine extends TileEntitySpecialRenderer<TileEntityTESRMachine> {
-	@Override
-	public void render(TileEntityTESRMachine te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
-		Machine machine = te.getMachine();
-		if (machine != null) {
-			for (IRender.Render renders : machine.getInterfaces(IRender.Render.class)) {
-				renders.renderInWorld(x, y, z);
-			}
-		}
-	}
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
+public class RenderTESRMachine implements BlockEntityRenderer<TileEntityTESRMachine> {
+
+    public RenderTESRMachine(BlockEntityRendererProvider.Context context) {
+    }
+
+    @Override
+    public void render(
+            TileEntityTESRMachine te,
+            float partialTick,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int packedLight,
+            int packedOverlay
+    ) {
+        Machine machine = te.getMachine();
+
+        if (machine != null) {
+            for (IRender.Render renderer :
+                    machine.getInterfaces(IRender.Render.class)) {
+
+                renderer.renderInWorld(
+                        poseStack,
+                        bufferSource,
+                        partialTick,
+                        packedLight,
+                        packedOverlay
+                );
+            }
+        }
+    }
 }

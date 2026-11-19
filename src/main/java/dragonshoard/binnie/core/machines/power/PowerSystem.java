@@ -1,42 +1,39 @@
 package dragonshoard.binnie.core.machines.power;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 
 public enum PowerSystem {
-	MJ(100.0),
-	RF(10.0),
-	EU(40.0);
 
-	private final double conversion;
+    MJ(100.0),
+    RF(10.0),
+    EU(40.0);
 
-	PowerSystem(final double conversion) {
-		this.conversion = conversion;
-	}
+    private final double conversion;
 
-	public static PowerSystem get(final int i) {
-		return values()[i % values().length];
-	}
+    PowerSystem(double conversion) {
+        this.conversion = conversion;
+    }
 
-	public double convertTo(final int value) {
-		return value / this.conversion;
-	}
+    public static PowerSystem get(int index) {
+        return values()[Math.floorMod(index, values().length)];
+    }
 
-	public int convertFrom(final double value) {
-		return (int) (value * this.conversion);
-	}
+    public double convertTo(int value) {
+        return value / this.conversion;
+    }
 
-	public String getUnitName() {
-		return this.name();
-	}
+    public int convertFrom(double value) {
+        return (int) (value * this.conversion);
+    }
 
-	public ItemStack saveTo(final ItemStack stack) {
-		NBTTagCompound tag = stack.getTagCompound();
-		if (tag == null) {
-			tag = new NBTTagCompound();
-		}
-		tag.setByte("power-system", (byte) this.ordinal());
-		stack.setTagCompound(tag);
-		return stack;
-	}
+    public String getUnitName() {
+        return this.name();
+    }
+
+    public ItemStack saveTo(ItemStack stack) {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putByte("power-system", (byte) this.ordinal());
+        return stack;
+    }
 }

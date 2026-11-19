@@ -6,14 +6,18 @@ import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.core.machines.power.ITankMachine;
 import dragonshoard.binnie.core.machines.power.PowerSystem;
 import dragonshoard.binnie.core.util.ItemStackSet;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -21,204 +25,226 @@ import java.util.List;
 import java.util.Random;
 
 public class MachineUtil {
-	private static final Random DAMAGE_RANDOM = new Random();
-	private final IMachine machine;
 
-	public MachineUtil(final IMachine machine) {
-		this.machine = machine;
-	}
+    private static final RandomSource DAMAGE_RANDOM = RandomSource.create();
 
-	public IInventory getInventory() {
-		return this.machine.getInterface(IInventory.class);
-	}
+    private final IMachine machine;
 
-	public ITankMachine getTankContainer() {
-		return this.machine.getInterface(ITankMachine.class);
-	}
+    public MachineUtil(IMachine machine) {
+        this.machine = machine;
+    }
 
-	public IPoweredMachine getPoweredMachine() {
-		return this.machine.getInterface(IPoweredMachine.class);
-	}
+    public Container getInventory() {
+        return this.machine.getInterface(Container.class);
+    }
 
-	public boolean isSlotEmpty(final int slot) {
-		return this.getInventory().getStackInSlot(slot).isEmpty();
-	}
+    public ITankMachine getTankContainer() {
+        return this.machine.getInterface(ITankMachine.class);
+    }
 
-	public IFluidTank getTank(final int id) {
-		return this.getTankContainer().getTanks()[id];
-	}
+    public IPoweredMachine getPoweredMachine() {
+        return this.machine.getInterface(IPoweredMachine.class);
+    }
 
-	public boolean spaceInTank(final int id, final int amount) {
-		final IFluidTank tank = this.getTank(id);
-		final int space = tank.getCapacity() - tank.getFluidAmount();
-		return amount <= space;
-	}
+    public boolean isSlotEmpty(int slot) {
+        return this.getInventory().getItem(slot).isEmpty();
+    }
 
-	public ItemStack getStack(final int slot) {
-		return this.getInventory().getStackInSlot(slot);
-	}
+    public IFluidTank getTank(int id) {
+        return this.getTankContainer().getTanks()[id];
+    }
 
-	public void deleteStack(final int slot) {
-		this.setStack(slot, ItemStack.EMPTY);
-	}
+    public boolean spaceInTank(int id, int amount) {
+        IFluidTank tank = this.getTank(id);
+        int space = tank.getCapacity() - tank.getFluidAmount();
+        return amount <= space;
+    }
 
-	public ItemStack decreaseStack(final int slot, final int amount) {
-		return this.getInventory().decrStackSize(slot, amount);
-	}
+    public ItemStack getStack(int slot) {
+        return this.getInventory().getItem(slot);
+    }
 
-	public void setStack(final int slot, final ItemStack stack) {
-		this.getInventory().setInventorySlotContents(slot, stack);
-	}
+    public void deleteStack(int slot) {
+        this.setStack(slot, ItemStack.EMPTY);
+    }
 
-	public void fillTank(final int id, final FluidStack liquidStack) {
-		final IFluidTank tank = this.getTank(id);
-		tank.fill(liquidStack, true);
-	}
+    public ItemStack decreaseStack(int slot, int amount) {
+        return this.getInventory().removeItem(slot, amount);
+    }
 
-	public void addStack(final int slot, final ItemStack addition) {
-		final ItemStack merge = this.getStack(slot);
-		if (merge.isEmpty()) {
-			this.setStack(slot, addition);
-		} else {
-			if (merge.isItemEqual(addition) && merge.getCount() + addition.getCount() <= merge.getMaxStackSize()) {
-				merge.grow(addition.getCount());
-				this.setStack(slot, merge);
-			}
-		}
-	}
+    public void setStack(int slot, ItemStack stack) {
+        this.getInventory().setItem(slot, stack);
+    }
 
-	@Nullable
-	public FluidStack drainTank(final int tank, final int amount) {
-		return this.getTank(tank).drain(amount, true);
-	}
+    public void fillTank(int id, FluidStack liquidStack) {
+        this.getTank(id).fill(liquidStack, IFluidHandler.FluidAction.EXECUTE);
+    }
 
-	public boolean liquidInTank(final int tankIndex, final int amount) {
-		IFluidTank tank = this.getTank(tankIndex);
-		FluidStack drain = tank.drain(amount, false);
-		return drain != null && drain.amount == amount;
-	}
+    public void addStack(int slot, ItemStack addition) {
+        ItemStack merge = this.getStack(slot);
 
-	public void damageItem(final ItemStack item, final int slot, final int damage) {
-		if (damage < 0) {
-			item.setItemDamage(Math.max(0, item.getItemDamage() + damage));
-		} else {
-			if (item.attemptDamageItem(damage, DAMAGE_RANDOM, null)) {
-				this.setStack(slot, ItemStack.EMPTY);
-			}
-		}
-		this.setStack(slot, item);
-	}
+        if (merge.isEmpty()) {
+            this.setStack(slot, addition);
+        } else if (ItemStack.isSameItemSameTags(merge, addition)
+                && merge.getCount() + addition.getCount() <= merge.getMaxStackSize()) {
+            merge.grow(addition.getCount());
+            this.setStack(slot, merge);
+        }
+    }
 
-	public boolean isTankEmpty(final int tankInput) {
-		return this.getTank(tankInput).getFluidAmount() == 0;
-	}
+    @Nullable
+    public FluidStack drainTank(int tank, int amount) {
+        return this.getTank(tank).drain(amount, IFluidHandler.FluidAction.EXECUTE);
+    }
 
-	@Nullable
-	public FluidStack getFluid(final int tankInput) {
-		return this.getTank(tankInput).getFluid();
-	}
+    public boolean liquidInTank(int tankIndex, int amount) {
+        FluidStack drain = this.getTank(tankIndex).drain(
+                amount,
+                IFluidHandler.FluidAction.SIMULATE
+        );
 
-	public ItemStack[] getStacks(final int[] slots) {
-		return getStacks(slots, false);
-	}
+        return !drain.isEmpty() && drain.getAmount() == amount;
+    }
 
-	public ItemStack[] getStacks(final int[] slots, boolean copy) {
-		final ItemStack[] stacks = new ItemStack[slots.length];
-		for (int i = 0; i < slots.length; ++i) {
-			ItemStack stack = this.getStack(slots[i]);
-			if (copy) {
-				stack = stack.copy();
-			}
-			stacks[i] = stack;
-		}
-		return stacks;
-	}
+    public void damageItem(ItemStack item, int slot, int damage) {
+        if (damage < 0) {
+            item.setDamageValue(Math.max(0, item.getDamageValue() + damage));
+        } else if (item.hurt(damage, DAMAGE_RANDOM, null)) {
+            this.setStack(slot, ItemStack.EMPTY);
+            return;
+        }
 
-	public boolean hasIngredients(final int[] recipe, final int[] inventory) {
-		final ItemStackSet requiredStacks = new ItemStackSet();
-		Collections.addAll(requiredStacks, this.getStacks(recipe));
-		final ItemStackSet inventoryStacks = new ItemStackSet();
-		Collections.addAll(inventoryStacks, this.getStacks(inventory));
-		requiredStacks.removeAll(inventoryStacks);
-		return requiredStacks.isEmpty();
-	}
+        this.setStack(slot, item);
+    }
 
-	public boolean removeIngredients(final int[] recipe, final int[] inventorySlots) {
-		if (!hasIngredients(recipe, inventorySlots)) {
-			return false;
-		}
+    public boolean isTankEmpty(int tankInput) {
+        return this.getTank(tankInput).getFluidAmount() == 0;
+    }
 
-		List<ItemStack> requiredStacks = this.getNonEmptyStacks(recipe, true);
-		for (ItemStack requiredStack : requiredStacks) {
-			IInventory inventory = this.getInventory();
-			for (int slot : inventorySlots) {
-				ItemStack stackInSlot = this.getStack(slot);
-				if (!stackInSlot.isEmpty() && ItemStack.areItemsEqual(requiredStack, stackInSlot) && ItemStack.areItemStackTagsEqual(requiredStack, stackInSlot)) {
-					if (requiredStack.getCount() >= stackInSlot.getCount()) {
-						requiredStack.shrink(stackInSlot.getCount());
-						inventory.removeStackFromSlot(slot);
-					} else {
-						stackInSlot.shrink(requiredStack.getCount());
-						requiredStack.setCount(0);
-						break;
-					}
-				}
-			}
-		}
+    @Nullable
+    public FluidStack getFluid(int tankInput) {
+        return this.getTank(tankInput).getFluid();
+    }
 
-		return true;
-	}
+    public ItemStack[] getStacks(int[] slots) {
+        return getStacks(slots, false);
+    }
 
-	public void useEnergyMJ(final float powerUsage) {
-		this.getPoweredMachine().getInterface().useEnergy(PowerSystem.MJ, powerUsage, true);
-	}
+    public ItemStack[] getStacks(int[] slots, boolean copy) {
+        ItemStack[] stacks = new ItemStack[slots.length];
 
-	public boolean hasEnergyMJ(final float powerUsage) {
-		return this.getPoweredMachine().getInterface().useEnergy(PowerSystem.MJ, powerUsage, false) >= powerUsage;
-	}
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack stack = this.getStack(slots[i]);
 
-	public float getSlotCharge(final int slot) {
-		return this.machine.getInterface(IChargedSlots.class).getCharge(slot);
-	}
+            if (copy) {
+                stack = stack.copy();
+            }
 
-	public void useCharge(final int slot, final float loss) {
-		this.machine.getInterface(IChargedSlots.class).alterCharge(slot, -loss);
-	}
+            stacks[i] = stack;
+        }
 
-	public Random getRandom() {
-		return new Random();
-	}
+        return stacks;
+    }
 
-	public void refreshBlock() {
-		BlockPos pos = machine.getTileEntity().getPos();
-		World world = machine.getWorld();
-		IBlockState blockState = world.getBlockState(pos);
-		machine.getWorld().notifyBlockUpdate(pos, blockState, blockState, 0);
-	}
+    public boolean hasIngredients(int[] recipe, int[] inventory) {
+        ItemStackSet requiredStacks = new ItemStackSet();
+        Collections.addAll(requiredStacks, this.getStacks(recipe));
 
-	public IProcess getProcess() {
-		return this.machine.getInterface(IProcess.class);
-	}
+        ItemStackSet inventoryStacks = new ItemStackSet();
+        Collections.addAll(inventoryStacks, this.getStacks(inventory));
 
-	public NonNullList<ItemStack> getNonEmptyStacks(final int[] slots) {
-		return getNonEmptyStacks(slots, false);
-	}
+        requiredStacks.removeAll(inventoryStacks);
+        return requiredStacks.isEmpty();
+    }
 
-	public NonNullList<ItemStack> getNonEmptyStacks(final int[] slots, boolean copy) {
-		final NonNullList<ItemStack> stacks = NonNullList.create();
-		for (final ItemStack stack : this.getStacks(slots, copy)) {
-			if (!stack.isEmpty()) {
-				stacks.add(stack);
-			}
-		}
-		return stacks;
-	}
+    public boolean removeIngredients(int[] recipe, int[] inventorySlots) {
+        if (!hasIngredients(recipe, inventorySlots)) {
+            return false;
+        }
 
-	public boolean isServer() {
-		return !this.machine.getWorld().isRemote;
-	}
+        List<ItemStack> requiredStacks = this.getNonEmptyStacks(recipe, true);
 
-	public World getWorld() {
-		return this.machine.getWorld();
-	}
+        for (ItemStack requiredStack : requiredStacks) {
+            Container inventory = this.getInventory();
+
+            for (int slot : inventorySlots) {
+                ItemStack stackInSlot = this.getStack(slot);
+
+                if (!stackInSlot.isEmpty()
+                        && ItemStack.isSameItemSameTags(requiredStack, stackInSlot)) {
+
+                    if (requiredStack.getCount() >= stackInSlot.getCount()) {
+                        requiredStack.shrink(stackInSlot.getCount());
+                        inventory.removeItemNoUpdate(slot);
+                    } else {
+                        stackInSlot.shrink(requiredStack.getCount());
+                        requiredStack.setCount(0);
+                        break;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public void useEnergyMJ(float powerUsage) {
+        this.getPoweredMachine().getInterface().useEnergy(
+                PowerSystem.MJ, powerUsage, true
+        );
+    }
+
+    public boolean hasEnergyMJ(float powerUsage) {
+        return this.getPoweredMachine().getInterface().useEnergy(
+                PowerSystem.MJ, powerUsage, false
+        ) >= powerUsage;
+    }
+
+    public float getSlotCharge(int slot) {
+        return this.machine.getInterface(IChargedSlots.class).getCharge(slot);
+    }
+
+    public void useCharge(int slot, float loss) {
+        this.machine.getInterface(IChargedSlots.class).alterCharge(slot, -loss);
+    }
+
+    public Random getRandom() {
+        return new Random();
+    }
+
+    public void refreshBlock() {
+        BlockPos pos = this.machine.getTileEntity().getBlockPos();
+        Level world = this.machine.getWorld();
+        BlockState blockState = world.getBlockState(pos);
+
+        world.sendBlockUpdated(pos, blockState, blockState, 0);
+    }
+
+    public IProcess getProcess() {
+        return this.machine.getInterface(IProcess.class);
+    }
+
+    public NonNullList<ItemStack> getNonEmptyStacks(int[] slots) {
+        return getNonEmptyStacks(slots, false);
+    }
+
+    public NonNullList<ItemStack> getNonEmptyStacks(int[] slots, boolean copy) {
+        NonNullList<ItemStack> stacks = NonNullList.create();
+
+        for (ItemStack stack : this.getStacks(slots, copy)) {
+            if (!stack.isEmpty()) {
+                stacks.add(stack);
+            }
+        }
+
+        return stacks;
+    }
+
+    public boolean isServer() {
+        return !this.machine.getWorld().isClientSide;
+    }
+
+    public Level getWorld() {
+        return this.machine.getWorld();
+    }
 }

@@ -1,51 +1,60 @@
 package dragonshoard.binnie.core.machines.base;
 
 import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
 
-class DefaultMachineInventory implements IInventoryMachine {
-	private final DefaultInventory inventory;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.Container;
 
-	public DefaultMachineInventory() {
-		this.inventory = new DefaultInventory();
-	}
+public class DefaultMachineInventory implements IInventoryMachine {
 
-	@Override
-	public IInventory getInventory() {
-		return inventory;
-	}
+    private final DefaultInventory inventory;
 
-	@Override
-	public boolean isUsableByPlayer(final EntityPlayer entityplayer) {
-		return false;
-	}
+    public DefaultMachineInventory() {
+        this.inventory = new DefaultInventory();
+    }
 
-	@Override
-	public void markDirty() {
-	}
+    @Override
+    public Container getInventory() {
+        return inventory;
+    }
 
-	@Override
-	public int[] getSlotsForFace(EnumFacing side) {
-		return new int[0];
-	}
+    @Override
+    public boolean stillValid(Player player) {
+        return false;
+    }
 
-	@Override
-	public boolean canInsertItem(int index, ItemStack itemStackIn, EnumFacing direction) {
-		return false;
-	}
+    @Override
+    public void setChanged() {
+    }
 
-	@Override
-	public boolean canExtractItem(int index, ItemStack stack, EnumFacing direction) {
-		return false;
-	}
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return new int[0];
+    }
 
-	@Override
-	public ITextComponent getDisplayName() {
-		return new TextComponentString("");
-	}
+    @Override
+    public boolean canPlaceItemThroughFace(
+            int slot,
+            ItemStack stack,
+            Direction direction
+    ) {
+        return false;
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(
+            int slot,
+            ItemStack stack,
+            Direction direction
+    ) {
+        return false;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.literal("");
+    }
 }

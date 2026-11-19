@@ -3,108 +3,113 @@ package dragonshoard.binnie.core.machines.inventory;
 import dragonshoard.binnie.core.util.IValidator;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.EnumSet;
 
 public abstract class BaseSlot<V> implements INbtWritable, INbtReadable, IValidator<V> {
-	@Nullable
-	protected final ResourceLocation unlocLocation;
-	@Nullable
-	private Validator<V> validator;
-	private final SidedAccess access;
-	private boolean readOnly;
-	private int index;
 
-	public BaseSlot(final int index, final ResourceLocation unlocLocation) {
-		this.access = new SidedAccess();
-		this.setIndex(index);
-		this.unlocLocation = unlocLocation;
-	}
+    @Nullable
+    protected final ResourceLocation unlocLocation;
 
-	public void setReadOnly() {
-		this.readOnly = true;
-		this.forbidInsertion();
-	}
+    @Nullable
+    private Validator<V> validator;
 
-	@Override
-	public boolean isValid(@Nullable final V item) {
-		return item == null || this.validator == null || this.validator.isValid(item);
-	}
+    private final SidedAccess access;
 
-	@Nullable
-	public abstract V getContent();
+    private boolean readOnly;
+    private int index;
 
-	public boolean isReadOnly() {
-		return this.readOnly;
-	}
+    public BaseSlot(int index, @Nullable ResourceLocation unlocLocation) {
+        this.access = new SidedAccess();
+        this.setIndex(index);
+        this.unlocLocation = unlocLocation;
+    }
 
-	public int getIndex() {
-		return this.index;
-	}
+    public void setReadOnly() {
+        this.readOnly = true;
+        this.forbidInsertion();
+    }
 
-	private void setIndex(final int index) {
-		this.index = index;
-	}
+    @Override
+    public boolean isValid(@Nullable V item) {
+        return item == null || this.validator == null || this.validator.isValid(item);
+    }
 
-	public boolean canInsert() {
-		return !this.access.getInsertionSides().isEmpty();
-	}
+    @Nullable
+    public abstract V getContent();
 
-	public boolean canExtract() {
-		return !this.access.getExtractionSides().isEmpty();
-	}
+    public boolean isReadOnly() {
+        return this.readOnly;
+    }
 
-	public void forbidInteraction() {
-		this.readOnly = true;
-		this.forbidInsertion();
-		this.forbidExtraction();
-	}
+    public int getIndex() {
+        return this.index;
+    }
 
-	public void forbidExtraction() {
-		this.access.setExtract(false);
-		this.access.forbidExtractChange();
-	}
+    private void setIndex(int index) {
+        this.index = index;
+    }
 
-	public void forbidInsertion() {
-		this.access.setInsert(false);
-		this.access.forbidInsertChange();
-	}
+    public boolean canInsert() {
+        return !this.access.getInsertionSides().isEmpty();
+    }
 
-	public boolean canInsert(@Nullable EnumFacing dir) {
-		return this.access.canInsert(dir);
-	}
+    public boolean canExtract() {
+        return !this.access.getExtractionSides().isEmpty();
+    }
 
-	public boolean canExtract(@Nullable EnumFacing dir) {
-		return this.access.canExtract(dir);
-	}
+    public void forbidInteraction() {
+        this.readOnly = true;
+        this.forbidInsertion();
+        this.forbidExtraction();
+    }
 
-	public Collection<EnumFacing> getInputSides() {
-		return this.access.getInsertionSides();
-	}
+    public void forbidExtraction() {
+        this.access.setExtract(false);
+        this.access.forbidExtractChange();
+    }
 
-	public Collection<EnumFacing> getOutputSides() {
-		return this.access.getExtractionSides();
-	}
+    public void forbidInsertion() {
+        this.access.setInsert(false);
+        this.access.forbidInsertChange();
+    }
 
-	public void setOutputSides(final EnumSet<EnumFacing> sides) {
-		for (final EnumFacing side : EnumSet.complementOf(sides)) {
-			this.access.setExtract(side, false);
-		}
-	}
+    public boolean canInsert(@Nullable Direction direction) {
+        return this.access.canInsert(direction);
+    }
 
-	public abstract String getName();
+    public boolean canExtract(@Nullable Direction direction) {
+        return this.access.canExtract(direction);
+    }
 
-	@Nullable
-	public Validator<V> getValidator() {
-		return this.validator;
-	}
+    public Collection<Direction> getInputSides() {
+        return this.access.getInsertionSides();
+    }
 
-	public BaseSlot<V> setValidator(final Validator<V> val) {
-		this.validator = val;
-		return this;
-	}
+    public Collection<Direction> getOutputSides() {
+        return this.access.getExtractionSides();
+    }
+
+    public void setOutputSides(EnumSet<Direction> sides) {
+        for (Direction side : EnumSet.complementOf(sides)) {
+            this.access.setExtract(side, false);
+        }
+    }
+
+    public abstract String getName();
+
+    @Nullable
+    public Validator<V> getValidator() {
+        return this.validator;
+    }
+
+    public BaseSlot<V> setValidator(Validator<V> validator) {
+        this.validator = validator;
+        return this;
+    }
 }

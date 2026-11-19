@@ -1,5 +1,7 @@
 package dragonshoard.binnie.core.gui.minecraft.control;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
@@ -9,104 +11,133 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class ControlItemDisplay extends Control implements ITooltip {
-	private boolean hasTooltip;
-	private ItemStack itemStack;
-	private boolean rotating;
 
-	public ControlItemDisplay(final IWidget parent, final int x, final int y) {
-		this(parent, x, y, 16);
-	}
+    private boolean hasTooltip;
+    private ItemStack itemStack;
+    private boolean rotating;
 
-	public ControlItemDisplay(final IWidget parent, final int f, final int y, final ItemStack stack, final boolean tooltip) {
-		this(parent, f, y, 16);
-		this.setItemStack(stack);
-		if (tooltip) {
-			this.setTooltip();
-		}
-	}
+    public ControlItemDisplay(IWidget parent, int x, int y) {
+        this(parent, x, y, 16);
+    }
 
-	public ControlItemDisplay(final IWidget parent, final int x, final int y, final int size) {
-		super(parent, x, y, size, size);
-		this.itemStack = ItemStack.EMPTY;
-		this.hasTooltip = false;
-		this.rotating = false;
-	}
+    public ControlItemDisplay(
+            IWidget parent,
+            int x,
+            int y,
+            ItemStack stack,
+            boolean tooltip
+    ) {
+        this(parent, x, y, 16);
+        this.setItemStack(stack);
 
-	public void setTooltip() {
-		this.hasTooltip = true;
-		this.addAttribute(Attribute.MOUSE_OVER);
-	}
+        if (tooltip) {
+            this.setTooltip();
+        }
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		if (this.itemStack.isEmpty()) {
-			return;
-		}
+    public ControlItemDisplay(IWidget parent, int x, int y, int size) {
+        super(parent, x, y, size, size);
+        this.itemStack = ItemStack.EMPTY;
+        this.hasTooltip = false;
+        this.rotating = false;
+    }
 
-		final IPoint relativeToWindow = this.getAbsolutePosition().sub(this.getTopParent().getPosition());
-		if (relativeToWindow.xPos() > Window.get(this).getSize().xPos() + 100 || relativeToWindow.yPos() > Window.get(this).getSize().yPos() + 100) {
-			return;
-		}
+    public void setTooltip() {
+        this.hasTooltip = true;
+        this.addAttribute(Attribute.MOUSE_OVER);
+    }
 
-		GlStateManager.enableDepth();
-		if (this.getSize().xPos() != 16) {
-			GlStateManager.pushMatrix();
-			final float scale = this.getSize().xPos() / 16.0f;
-			GlStateManager.scale(scale, scale, 1);
-			RenderUtil.drawItem(Point.ZERO, this.itemStack, this.rotating);
-			GlStateManager.popMatrix();
-		} else {
-			RenderUtil.drawItem(Point.ZERO, this.itemStack, this.rotating);
-		}
-		GlStateManager.enableAlpha();
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        if (this.itemStack.isEmpty()) {
+            return;
+        }
 
-	public ItemStack getItemStack() {
-		return this.itemStack;
-	}
+        IPoint relativeToWindow = this.getAbsolutePosition()
+                .sub(this.getTopParent().getPosition());
 
-	@Nullable
-	@Override
-	public Object getIngredient() {
-		return getItemStack();
-	}
+        if (relativeToWindow.xPos() > Window.get(this).getSize().xPos() + 100
+                || relativeToWindow.yPos() > Window.get(this).getSize().yPos() + 100) {
+            return;
+        }
 
-	@Override
-	public boolean showBasicHelpTooltipsByDefault() {
-		return getItemStack().isEmpty();
-	}
+        GuiGraphics graphics = RenderUtil.getGuiGraphics();
+        if (graphics == null) {
+            return;
+        }
 
-	public void setItemStack(ItemStack itemStack) {
-		this.itemStack = itemStack;
-	}
+        int size = this.getSize().xPos();
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		if (this.hasTooltip && !this.itemStack.isEmpty()) {
-			List<String> itemStackTooltip = this.itemStack.getTooltip(((Window) this.getTopParent()).getPlayer(), tooltipFlag);
-			tooltip.add(itemStackTooltip);
-			tooltip.setItemStack(this.itemStack);
-		}
-		super.getTooltip(tooltip, tooltipFlag);
-	}
+        PoseStack poseStack = graphics.pose();
+        poseStack.pushPose();
 
-	public void setRotating() {
-		this.rotating = true;
-	}
+        if (size != 16) {
+            float scale = size / 16.0F;
+            poseStack.scale(scale, scale, 1.0F);
+        }
 
-	public void setHasTooltip(boolean hasTooltip) {
-		this.hasTooltip = hasTooltip;
-	}
+        RenderUtil.drawItem(Point.ZERO, this.itemStack, this.rotating);
+
+        poseStack.popPose();
+    }
+
+    public ItemStack getItemStack() {
+        return this.itemStack;
+    }
+
+    @Nullable
+    @Override
+    public Object getIngredient() {
+        return this.getItemStack();
+    }
+
+    @Override
+    public boolean showBasicHelpTooltipsByDefault() {
+        return this.getItemStack().isEmpty();
+    }
+
+    public void setItemStack(ItemStack itemStack) {
+        this.itemStack = itemStack;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(Tooltip tooltip, net.minecraft.world.item.TooltipFlag tooltipFlag) {
+        if (this.hasTooltip && !this.itemStack.isEmpty()) {
+            List<net.minecraft.network.chat.Component> itemStackTooltip =
+                    this.itemStack.getTooltipLines(
+                            Minecraft.getInstance().player,
+                            tooltipFlag
+                    );
+
+            for (net.minecraft.network.chat.Component line : itemStackTooltip) {
+                tooltip.add(line.getString());
+            }
+
+            tooltip.setItemStack(this.itemStack);
+        }
+
+        super.getTooltip(tooltip, tooltipFlag);
+    }
+
+    public void setRotating() {
+        this.rotating = true;
+    }
+
+    public void setHasTooltip(boolean hasTooltip) {
+        this.hasTooltip = hasTooltip;
+    }
 }

@@ -5,30 +5,87 @@ import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.IInitializable;
 import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.util.RecipeUtil;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraftforge.oredict.OreDictionary;
+
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 
 public class ModuleStorage implements IInitializable {
-	@Override
-	public void preInit() {
-		MachineGroup machineGroup = new MachineGroup(BinnieCore.getInstance(), "machine.storage", "storage", Compartment.values());
-		BinnieCore.setPackageCompartment(machineGroup);
-		machineGroup.setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
-	}
 
-	@Override
-	public void init() {
-		RecipeUtil recipeUtil = new RecipeUtil(Constants.CORE_MOD_ID);
-		final String ironGear = OreDictionary.getOres("gearIron").isEmpty() ? "ingotIron" : "gearIron";
-		final String goldGear = OreDictionary.getOres("gearGold").isEmpty() ? "ingotGold" : "gearGold";
-		final String diamondGear = "gemDiamond";
-		recipeUtil.addRecipe("compartment", Compartment.Compartment.get(1), "pcp", "cbc", "pcp", 'b', Items.BOOK, 'c', "chestWood", 'p', Blocks.STONE_BUTTON);
-		recipeUtil.addRecipe("compartment_copper", Compartment.CompartmentCopper.get(1), "pcp", "cbc", "pcp", 'b', Compartment.Compartment.get(1), 'c', "gearCopper", 'p', Blocks.STONE_BUTTON);
-		recipeUtil.addRecipe("compartment_bronze", Compartment.CompartmentBronze.get(1), "pcp", "cbc", "pcp", 'b', Compartment.CompartmentCopper.get(1), 'c', "gearBronze", 'p', Items.GOLD_NUGGET);
-		recipeUtil.addRecipe("compartment_iron", Compartment.CompartmentIron.get(1), "pcp", "cbc", "pcp", 'b', Compartment.CompartmentCopper.get(1), 'c', ironGear, 'p', Items.GOLD_NUGGET);
-		recipeUtil.addRecipe("compartment_gold", Compartment.CompartmentGold.get(1), "pcp", "cbc", "pcp", 'b', Compartment.CompartmentIron.get(1), 'c', goldGear, 'p', "gemEmerald");
-		recipeUtil.addRecipe("compartment_diamond", Compartment.CompartmentDiamond.get(1), "pcp", "cbc", "pcp", 'b', Compartment.CompartmentGold.get(1), 'c', diamondGear, 'p', "gemEmerald");
-	}
+    @Override
+    public void preInit() {
+        MachineGroup machineGroup = new MachineGroup(
+                BinnieCore.getInstance(),
+                "machine.storage",
+                "storage",
+                Compartment.values()
+        );
+
+        BinnieCore.setPackageCompartment(machineGroup);
+        machineGroup.setCreativeTab(CreativeModeTabs.BUILDING_BLOCKS);
+    }
+
+    @Override
+    public void init() {
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.CORE_MOD_ID);
+
+        // Modern Forge tag identifiers replace the old OreDictionary names.
+        String ironGear = "forge:gears/iron";
+        String goldGear = "forge:gears/gold";
+        String diamondGear = "forge:gems/diamond";
+
+        recipeUtil.addRecipe(
+                "compartment",
+                Compartment.Compartment.get(1),
+                "pcp", "cbc", "pcp",
+                'b', Items.BOOK,
+                'c', "minecraft:chests",
+                'p', Blocks.STONE_BUTTON
+        );
+
+        recipeUtil.addRecipe(
+                "compartment_copper",
+                Compartment.CompartmentCopper.get(1),
+                "pcp", "cbc", "pcp",
+                'b', Compartment.Compartment.get(1),
+                'c', "forge:gears/copper",
+                'p', Blocks.STONE_BUTTON
+        );
+
+        recipeUtil.addRecipe(
+                "compartment_bronze",
+                Compartment.CompartmentBronze.get(1),
+                "pcp", "cbc", "pcp",
+                'b', Compartment.CompartmentCopper.get(1),
+                'c', "forge:gears/bronze",
+                'p', Items.GOLD_NUGGET
+        );
+
+        recipeUtil.addRecipe(
+                "compartment_iron",
+                Compartment.CompartmentIron.get(1),
+                "pcp", "cbc", "pcp",
+                'b', Compartment.CompartmentCopper.get(1),
+                'c', ironGear,
+                'p', Items.GOLD_NUGGET
+        );
+
+        recipeUtil.addRecipe(
+                "compartment_gold",
+                Compartment.CompartmentGold.get(1),
+                "pcp", "cbc", "pcp",
+                'b', Compartment.CompartmentIron.get(1),
+                'c', goldGear,
+                'p', "forge:gems/emerald"
+        );
+
+        recipeUtil.addRecipe(
+                "compartment_diamond",
+                Compartment.CompartmentDiamond.get(1),
+                "pcp", "cbc", "pcp",
+                'b', Compartment.CompartmentGold.get(1),
+                'c', diamondGear,
+                'p', "forge:gems/emerald"
+        );
+    }
 }

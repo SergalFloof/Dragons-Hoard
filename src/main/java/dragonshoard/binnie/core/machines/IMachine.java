@@ -1,26 +1,27 @@
 package dragonshoard.binnie.core.machines;
 
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.World;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
 
 public interface IMachine extends IOwnable {
-	void addComponent(MachineComponent component);
 
-	MachineUtil getMachineUtil();
+    void addComponent(MachineComponent component);
 
-	@Nullable
-	<T> T getInterface(Class<T> Interface);
+    MachineUtil getMachineUtil();
 
-	void markDirty();
+    @Nullable
+    <T> T getInterface(Class<T> type);
 
-	World getWorld();
+    void markDirty();
 
-	TileEntity getTileEntity();
+    Level getWorld();
 
-	<T> Collection<T> getInterfaces(Class<T> Interface);
+    BlockEntity getTileEntity();
 
-	MachinePackage getPackage();
+    <T> Collection<T> getInterfaces(Class<T> type);
+
+    MachinePackage getPackage();
 }

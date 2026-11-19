@@ -2,66 +2,75 @@ package dragonshoard.binnie.core.machines.storage;
 
 import dragonshoard.binnie.core.gui.minecraft.EnumColor;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 
-class CompartmentTab implements INbtWritable {
-	private String name;
-	private ItemStack icon;
-	private EnumColor color;
-	private final int id;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
-	public CompartmentTab(int id) {
-		this.name = "";
-		this.icon = new ItemStack(Items.PAPER);
-		this.color = EnumColor.WHITE;
-		this.id = id;
-	}
+public class CompartmentTab implements INbtWritable {
 
-	public CompartmentTab(NBTTagCompound nbt) {
-		this.name = nbt.getString("name");
-		this.icon = new ItemStack(nbt.getCompoundTag("icon"));
-		this.color = EnumColor.values()[nbt.getByte("color")];
-		this.id = nbt.getByte("id");
-	}
+    private String name;
+    private ItemStack icon;
+    private EnumColor color;
+    private final int id;
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-		nbt.setString("name", this.name);
-		final NBTTagCompound n = new NBTTagCompound();
-		this.icon.writeToNBT(n);
-		nbt.setTag("icon", n);
-		nbt.setByte("color", (byte) this.color.ordinal());
-		nbt.setByte("id", (byte) this.id);
-		return nbt;
-	}
+    public CompartmentTab(int id) {
+        this.name = "";
+        this.icon = new ItemStack(Items.PAPER);
+        this.color = EnumColor.WHITE;
+        this.id = id;
+    }
 
-	public String getName() {
-		return this.name;
-	}
+    public CompartmentTab(CompoundTag nbt) {
+        this.name = nbt.getString("name");
+        this.icon = ItemStack.of(nbt.getCompound("icon"));
 
-	public void setName(final String name) {
-		this.name = name;
-	}
+        int colorId = Byte.toUnsignedInt(nbt.getByte("color"));
+        EnumColor[] colors = EnumColor.values();
+        this.color = colorId < colors.length ? colors[colorId] : EnumColor.WHITE;
 
-	public ItemStack getIcon() {
-		return this.icon;
-	}
+        this.id = Byte.toUnsignedInt(nbt.getByte("id"));
+    }
 
-	public void setIcon(final ItemStack icon) {
-		this.icon = icon;
-	}
+    @Override
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        nbt.putString("name", this.name);
 
-	public EnumColor getColor() {
-		return this.color;
-	}
+        CompoundTag iconTag = new CompoundTag();
+        this.icon.save(iconTag);
+        nbt.put("icon", iconTag);
 
-	public void setColor(final EnumColor color) {
-		this.color = color;
-	}
+        nbt.putByte("color", (byte) this.color.ordinal());
+        nbt.putByte("id", (byte) this.id);
 
-	public int getId() {
-		return this.id;
-	}
+        return nbt;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public ItemStack getIcon() {
+        return this.icon;
+    }
+
+    public void setIcon(ItemStack icon) {
+        this.icon = icon;
+    }
+
+    public EnumColor getColor() {
+        return this.color;
+    }
+
+    public void setColor(EnumColor color) {
+        this.color = color;
+    }
+
+    public int getId() {
+        return this.id;
+    }
 }

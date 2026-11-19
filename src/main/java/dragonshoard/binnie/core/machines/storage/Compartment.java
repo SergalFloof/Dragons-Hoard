@@ -4,43 +4,44 @@ import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.core.machines.MachinePackage;
 import dragonshoard.binnie.core.machines.TileEntityMachine;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
+
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
 
 enum Compartment implements IMachineType {
-	Compartment(StandardCompartment.PackageCompartment::new),
-	CompartmentCopper(StandardCompartment.PackageCompartmentCopper::new),
-	CompartmentBronze(StandardCompartment.PackageCompartmentBronze::new),
-	CompartmentIron(StandardCompartment.PackageCompartmentIron::new),
-	CompartmentGold(StandardCompartment.PackageCompartmentGold::new),
-	CompartmentDiamond(StandardCompartment.PackageCompartmentDiamond::new);
 
-	private final Supplier<MachinePackage> supplier;
+    Compartment(StandardCompartment.PackageCompartment::new),
+    CompartmentCopper(StandardCompartment.PackageCompartmentCopper::new),
+    CompartmentBronze(StandardCompartment.PackageCompartmentBronze::new),
+    CompartmentIron(StandardCompartment.PackageCompartmentIron::new),
+    CompartmentGold(StandardCompartment.PackageCompartmentGold::new),
+    CompartmentDiamond(StandardCompartment.PackageCompartmentDiamond::new);
 
-	Compartment(final Supplier<MachinePackage> supplier) {
-		this.supplier = supplier;
-	}
+    private final Supplier<MachinePackage> supplier;
 
-	@Override
-	public Supplier<MachinePackage> getSupplier() {
-		return supplier;
-	}
+    Compartment(Supplier<MachinePackage> supplier) {
+        this.supplier = supplier;
+    }
 
-	public ItemStack get(final int i) {
-		return new ItemStack(BinnieCore.getPackageCompartment().getBlock(), i, this.ordinal());
-	}
+    @Override
+    public Supplier<MachinePackage> getSupplier() {
+        return supplier;
+    }
 
-	public abstract static class PackageCompartment extends MachinePackage {
-		protected PackageCompartment(final String uid) {
-			super(uid);
-		}
+    public ItemStack get(int amount) {
+        return new ItemStack(BinnieCore.getPackageCompartment().getBlock(), amount);
+    }
 
-		@Override
-		public TileEntity createTileEntity() {
-			return new TileEntityMachine(this);
-		}
+    public abstract static class PackageCompartment extends MachinePackage {
 
-	}
+        protected PackageCompartment(String uid) {
+            super(uid);
+        }
+
+        @Override
+        public TileEntityMachine createTileEntity() {
+            return new TileEntityMachine(this);
+        }
+    }
 }

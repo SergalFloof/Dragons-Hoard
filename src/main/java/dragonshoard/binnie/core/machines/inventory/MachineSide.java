@@ -2,8 +2,8 @@ package dragonshoard.binnie.core.machines.inventory;
 
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
-import com.google.common.collect.ImmutableList;
-import net.minecraft.util.EnumFacing;
+
+import net.minecraft.core.Direction;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -12,37 +12,69 @@ import java.util.EnumSet;
 import java.util.List;
 
 public class MachineSide {
-	public static final EnumSet<EnumFacing> TOP_AND_BOTTOM = EnumSet.of(EnumFacing.UP, EnumFacing.DOWN);
-	public static final EnumSet<EnumFacing> NONE = EnumSet.noneOf(EnumFacing.class);
-	public static final EnumSet<EnumFacing> TOP = EnumSet.of(EnumFacing.UP);
-	public static final EnumSet<EnumFacing> BOTTOM = EnumSet.of(EnumFacing.DOWN);
-	public static final EnumSet<EnumFacing> SIDES = EnumSet.of(EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.EAST, EnumFacing.WEST);
-	private static final List<EnumFacing> ALL = ImmutableList.of(EnumFacing.UP, EnumFacing.DOWN, EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.EAST, EnumFacing.WEST);
 
-	public static String asString(final Collection<EnumFacing> sides) {
-		if (sides.containsAll(MachineSide.ALL)) {
-			return I18N.localise(ModId.CORE, "side.any");
-		}
-		if (sides.isEmpty()) {
-			return I18N.localise(ModId.CORE, "side.none");
-		}
-		if (sides.containsAll(SIDES) && SIDES.containsAll(sides)) {
-			return I18N.localise(ModId.CORE, "side.sides");
-		}
+    public static final EnumSet<Direction> TOP_AND_BOTTOM =
+            EnumSet.of(Direction.UP, Direction.DOWN);
 
-		StringBuilder text = new StringBuilder();
-		boolean firstSide = true;
-		List<EnumFacing> sortedSides = new ArrayList<>(sides);
-		sortedSides.sort(Comparator.comparing(ALL::indexOf));
-		for (EnumFacing side : sortedSides) {
-			String localized = I18N.localise(ModId.CORE, "side." + side.getName());
-			if (firstSide) {
-				firstSide = false;
-			} else {
-				text.append(", ");
-			}
-			text.append(localized);
-		}
-		return text.toString();
-	}
+    public static final EnumSet<Direction> NONE =
+            EnumSet.noneOf(Direction.class);
+
+    public static final EnumSet<Direction> TOP =
+            EnumSet.of(Direction.UP);
+
+    public static final EnumSet<Direction> BOTTOM =
+            EnumSet.of(Direction.DOWN);
+
+    public static final EnumSet<Direction> SIDES =
+            EnumSet.of(
+                    Direction.NORTH,
+                    Direction.SOUTH,
+                    Direction.EAST,
+                    Direction.WEST
+            );
+
+    private static final List<Direction> ALL = List.of(
+            Direction.UP,
+            Direction.DOWN,
+            Direction.NORTH,
+            Direction.SOUTH,
+            Direction.EAST,
+            Direction.WEST
+    );
+
+    public static String asString(Collection<Direction> sides) {
+        if (sides.containsAll(ALL)) {
+            return I18N.localise(ModId.CORE, "side.any");
+        }
+
+        if (sides.isEmpty()) {
+            return I18N.localise(ModId.CORE, "side.none");
+        }
+
+        if (sides.containsAll(SIDES) && SIDES.containsAll(sides)) {
+            return I18N.localise(ModId.CORE, "side.sides");
+        }
+
+        StringBuilder text = new StringBuilder();
+        boolean firstSide = true;
+
+        List<Direction> sortedSides = new ArrayList<>(sides);
+        sortedSides.sort(Comparator.comparingInt(ALL::indexOf));
+
+        for (Direction side : sortedSides) {
+            String localized = I18N.localise(
+                    ModId.CORE,
+                    "side." + side.getName()
+            );
+
+            if (!firstSide) {
+                text.append(", ");
+            }
+
+            firstSide = false;
+            text.append(localized);
+        }
+
+        return text.toString();
+    }
 }

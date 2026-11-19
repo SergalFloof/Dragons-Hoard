@@ -1,6 +1,5 @@
 package dragonshoard.binnie.core.machines.base;
 
-import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
@@ -9,283 +8,288 @@ import dragonshoard.binnie.core.machines.power.ITankMachine;
 import dragonshoard.binnie.core.machines.power.PowerInfo;
 import dragonshoard.binnie.core.machines.power.PowerInterface;
 import dragonshoard.binnie.core.machines.power.TankInfo;
-import dragonshoard.binnie.core.util.MjHelper;
-import buildcraft.api.mj.IMjConnector;
-import buildcraft.api.mj.IMjPassiveProvider;
-import buildcraft.api.mj.IMjReadable;
-import buildcraft.api.mj.IMjReceiver;
-import buildcraft.api.mj.IMjRedstoneReceiver;
-import ic2.api.energy.tile.IEnergyEmitter;
-import ic2.api.energy.tile.IEnergySink;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ITickable;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.WorldlyContainer;
+
 import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.energy.CapabilityEnergy;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
-import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fml.common.Optional;
-import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-@Optional.Interface(iface = "ic2.api.energy.tile.IEnergySink", modid = "ic2")
-public class TileEntityMachineBase extends TileEntity implements IInventoryMachine, ITankMachine, IPoweredMachine, ITickable, IEnergySink {
+import java.util.ArrayList;
+import java.util.List;
 
-	@Override
-	public IInventoryMachine getInventory() {
-		final IInventoryMachine inv = Machine.getInterface(IInventoryMachine.class, this);
-		return (inv == null || inv == this) ? new DefaultMachineInventory() : inv;
-	}
+public class TileEntityMachineBase extends BlockEntity
+        implements IInventoryMachine, ITankMachine, IPoweredMachine {
 
-	public ITankMachine getTankContainer() {
-		final ITankMachine inv = Machine.getInterface(ITankMachine.class, this);
-		return (inv == null || inv == this) ? DefaultTankContainer.INSTANCE : inv;
-	}
+    private final List<LazyOptional<?>> capabilityCache = new ArrayList<>();
 
-	public IPoweredMachine getPower() {
-		final IPoweredMachine inv = Machine.getInterface(IPoweredMachine.class, this);
-		return (inv == null || inv == this) ? DefaultPower.INSTANCE : inv;
-	}
+    protected TileEntityMachineBase(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
+    }
 
-	@Override
-	public ItemStack removeStackFromSlot(int index) {
-		return this.getInventory().removeStackFromSlot(index);
-	}
+    @Override
+    public IInventoryMachine getInventory() {
+        IInventoryMachine inventory =
+                Machine.getInterface(IInventoryMachine.class, this);
 
-	@Override
-	public boolean isUsableByPlayer(final EntityPlayer entityplayer) {
-		return !this.isInvalid() &&
-			this.getWorld().getTileEntity(getPos()) == this &&
-			entityplayer.getDistanceSqToCenter(getPos()) <= 64.0 &&
-			this.getInventory().isUsableByPlayer(entityplayer);
-	}
+        return inventory == null || inventory == this
+                ? new DefaultMachineInventory()
+                : inventory;
+    }
 
-	@Override
-	public void markDirty() {
-		super.markDirty();
-		this.getInventory().markDirty();
-	}
+    public ITankMachine getTankContainer() {
+        ITankMachine tankContainer =
+                Machine.getInterface(ITankMachine.class, this);
 
-	@Override
-	public int[] getSlotsForFace(EnumFacing side) {
-		return this.getInventory().getSlotsForFace(side);
-	}
+        return tankContainer == null || tankContainer == this
+                ? DefaultTankContainer.INSTANCE
+                : tankContainer;
+    }
 
-	@Override
-	public boolean canInsertItem(final int i, final ItemStack itemstack, EnumFacing j) {
-		return this.getInventory().canInsertItem(i, itemstack, j);
-	}
+    public IPoweredMachine getPower() {
+        IPoweredMachine power =
+                Machine.getInterface(IPoweredMachine.class, this);
 
-	@Override
-	public boolean canExtractItem(final int i, final ItemStack itemstack, EnumFacing j) {
-		return this.getInventory().canExtractItem(i, itemstack, j);
-	}
+        return power == null || power == this
+                ? DefaultPower.INSTANCE
+                : power;
+    }
 
-	@Override
-	public PowerInfo getPowerInfo() {
-		return this.getPower().getPowerInfo();
-	}
+    @Override
+    public ItemStack removeItemNoUpdate(int index) {
+        return getInventory().removeItemNoUpdate(index);
+    }
 
-	@Override
-	public TankInfo[] getTankInfos() {
-		return this.getTankContainer().getTankInfos();
-	}
+    @Override
+    public boolean stillValid(Player player) {
+        return level != null
+                && level.getBlockEntity(worldPosition) == this
+                && player.distanceToSqr(
+                        worldPosition.getX() + 0.5D,
+                        worldPosition.getY() + 0.5D,
+                        worldPosition.getZ() + 0.5D
+                ) <= 64.0D
+                && getInventory().stillValid(player);
+    }
 
-	@Override
-	public boolean isTankReadOnly(final int index) {
-		return this.getTankContainer().isTankReadOnly(index);
-	}
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        getInventory().setChanged();
+    }
 
-	@Override
-	public boolean isLiquidValidForTank(final FluidStack liquid, final int index) {
-		return this.getTankContainer().isLiquidValidForTank(liquid, index);
-	}
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return getInventory().getSlotsForFace(side);
+    }
 
-	@Override
-	public TankSlot addTank(final int index, final String name, final int capacity) {
-		return this.getTankContainer().addTank(index, name, capacity);
-	}
+    @Override
+    public boolean canPlaceItemThroughFace(
+            int slot,
+            ItemStack stack,
+            Direction direction
+    ) {
+        return getInventory().canPlaceItemThroughFace(
+                slot, stack, direction
+        );
+    }
 
-	@Override
-	public TankSlot addTank(final int index, final ResourceLocation name, final int capacity) {
-		return this.getTankContainer().addTank(index, name, capacity);
-	}
+    @Override
+    public boolean canTakeItemThroughFace(
+            int slot,
+            ItemStack stack,
+            Direction direction
+    ) {
+        return getInventory().canTakeItemThroughFace(
+                slot, stack, direction
+        );
+    }
 
-	@Override
-	public IFluidTank getTank(final int index) {
-		return this.getTankContainer().getTank(index);
-	}
+    @Override
+    public PowerInfo getPowerInfo() {
+        return getPower().getPowerInfo();
+    }
 
-	@Override
-	public TankSlot getTankSlot(final int index) {
-		return this.getTankContainer().getTankSlot(index);
-	}
+    @Override
+    public TankInfo[] getTankInfos() {
+        return getTankContainer().getTankInfos();
+    }
 
-	@Override
-	public IFluidTank[] getTanks() {
-		return this.getTankContainer().getTanks();
-	}
+    @Override
+    public boolean isTankReadOnly(int index) {
+        return getTankContainer().isTankReadOnly(index);
+    }
 
-	@Override
-	@Optional.Method(modid = "ic2")
-	public double getDemandedEnergy() {
-		return this.getPower().getDemandedEnergy();
-	}
+    @Override
+    public boolean isLiquidValidForTank(FluidStack liquid, int index) {
+        return getTankContainer().isLiquidValidForTank(liquid, index);
+    }
 
-	@Override
-	@Optional.Method(modid = "ic2")
-	public int getSinkTier() {
-		return this.getPower().getSinkTier();
-	}
+    @Override
+    @Deprecated
+    public TankSlot addTank(int index, String name, int capacity) {
+        return getTankContainer().addTank(index, name, capacity);
+    }
 
-	@Override
-	@Optional.Method(modid = "ic2")
-	public double injectEnergy(EnumFacing directionFrom, double amount, double voltage) {
-		return this.getPower().injectEnergy(directionFrom, amount, voltage);
-	}
+    @Override
+    public TankSlot addTank(
+            int index,
+            ResourceLocation name,
+            int capacity
+    ) {
+        return getTankContainer().addTank(index, name, capacity);
+    }
 
-	@Override
-	@Optional.Method(modid = "ic2")
-	public boolean acceptsEnergyFrom(IEnergyEmitter emitter, EnumFacing direction) {
-		return this.getPower().acceptsEnergyFrom(emitter, direction);
-	}
+    @Override
+    public IFluidTank getTank(int index) {
+        return getTankContainer().getTank(index);
+    }
 
-	@Override
-	public int receiveEnergy(int maxReceive, boolean simulate) {
-		return this.getPower().receiveEnergy(maxReceive, simulate);
-	}
+    @Override
+    @Nullable
+    public TankSlot getTankSlot(int index) {
+        return getTankContainer().getTankSlot(index);
+    }
 
-	@Override
-	public int extractEnergy(int maxExtract, boolean simulate) {
-		return this.getPower().extractEnergy(maxExtract, simulate);
-	}
+    @Override
+    public IFluidTank[] getTanks() {
+        return getTankContainer().getTanks();
+    }
 
-	@Override
-	public int getEnergyStored() {
-		return this.getPower().getEnergyStored();
-	}
+    @Override
+    public int receiveEnergy(int maxReceive, boolean simulate) {
+        return getPower().receiveEnergy(maxReceive, simulate);
+    }
 
-	@Override
-	public int getMaxEnergyStored() {
-		return this.getPower().getMaxEnergyStored();
-	}
+    @Override
+    public int extractEnergy(int maxExtract, boolean simulate) {
+        return getPower().extractEnergy(maxExtract, simulate);
+    }
 
-	@Override
-	public boolean canExtract() {
-		return this.getPower().canExtract();
-	}
+    @Override
+    public int getEnergyStored() {
+        return getPower().getEnergyStored();
+    }
 
-	@Override
-	public boolean canReceive() {
-		return this.getPower().canReceive();
-	}
+    @Override
+    public int getMaxEnergyStored() {
+        return getPower().getMaxEnergyStored();
+    }
 
-	@Override
-	@Optional.Method(modid = Constants.BCLIB_MOD_ID)
-	public long extractPower(long min, long max, boolean simulate) {
-		return this.getPower().extractPower(min, max, simulate);
-	}
+    @Override
+    public boolean canExtract() {
+        return getPower().canExtract();
+    }
 
-	@Override
-	@Optional.Method(modid = Constants.BCLIB_MOD_ID)
-	public long getStored() {
-		return this.getPower().getStored();
-	}
+    @Override
+    public boolean canReceive() {
+        return getPower().canReceive();
+    }
 
-	@Override
-	@Optional.Method(modid = Constants.BCLIB_MOD_ID)
-	public long getCapacity() {
-		return this.getPower().getCapacity();
-	}
+    @Override
+    public PowerInterface getInterface() {
+        return getPower().getInterface();
+    }
 
-	@Override
-	@Optional.Method(modid = Constants.BCLIB_MOD_ID)
-	public long getPowerRequested() {
-		return this.getPower().getPowerRequested();
-	}
+    @Override
+    @Nullable
+    public IFluidHandler getHandler(@Nullable Direction from) {
+        return getTankContainer().getHandler(from);
+    }
 
-	@Override
-	@Optional.Method(modid = Constants.BCLIB_MOD_ID)
-	public long receivePower(long microJoules, boolean simulate) {
-		return this.getPower().receivePower(microJoules, simulate);
-	}
+    @Override
+    @Nullable
+    public IFluidHandler getHandler(int[] targetTanks) {
+        return getTankContainer().getHandler(targetTanks);
+    }
 
-	@Override
-	@Optional.Method(modid = Constants.BCLIB_MOD_ID)
-	public boolean canConnect(@Nonnull IMjConnector other) {
-		return this.getPower().canConnect(other);
-	}
+    private <T> LazyOptional<T> trackCapability(
+            LazyOptional<T> capability
+    ) {
+        capabilityCache.add(capability);
+        return capability;
+    }
 
-	@Override
-	public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
-		return (capability == CapabilityEnergy.ENERGY && (canExtract() || canReceive())) || capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY || (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && getTankContainer() != DefaultTankContainer.INSTANCE) || super.hasCapability(capability, facing);
-	}
+    @Override
+    public <T> LazyOptional<T> getCapability(
+            Capability<T> capability,
+            @Nullable Direction side
+    ) {
+        if (capability == ForgeCapabilities.ENERGY) {
+            return trackCapability(
+                    ForgeCapabilities.ENERGY.orEmpty(
+                            capability,
+                            LazyOptional.of(() -> (IEnergyStorage) this)
+                    )
+            );
+        }
 
-	@Override
-	@Nullable
-	public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
-		if (capability == CapabilityEnergy.ENERGY) {
-			return CapabilityEnergy.ENERGY.cast(this);
-		} else if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
-			if (facing != null) {
-				SidedInvWrapper sidedInvWrapper = new SidedInvWrapper(getInventory(), facing);
-				return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(sidedInvWrapper);
-			} else {
-				InvWrapper invWrapper = new InvWrapper(getInventory());
-				return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(invWrapper);
-			}
-		} else if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
-			return CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY.cast(getHandler(facing));
-		} else if (MjHelper.isMjCapability(capability)) {
-			Capability<IMjConnector> mjConnector = MjHelper.CAP_CONNECTOR;
-			Capability<IMjPassiveProvider> mjPassiveProvider = MjHelper.CAP_PASSIVE_PROVIDER;
-			Capability<IMjReadable> mjReadable = MjHelper.CAP_READABLE;
-			Capability<IMjReceiver> mjReceiver = MjHelper.CAP_RECEIVER;
-			Capability<IMjRedstoneReceiver> mjRedstoneReceiver = MjHelper.CAP_REDSTONE_RECEIVER;
+        if (capability == ForgeCapabilities.ITEM_HANDLER) {
+            LazyOptional<IItemHandler> itemHandler;
 
-			if (capability == mjPassiveProvider) {
-				return mjPassiveProvider.cast(this);
-			} else if (capability == mjReceiver) {
-				return mjReceiver.cast(this);
-			} else if (capability == mjRedstoneReceiver) {
-				return mjRedstoneReceiver.cast(this);
-			} else if (capability == mjReadable) {
-				return mjReadable.cast(this);
-			} else if (capability == mjConnector) {
-				return mjConnector.cast(this);
-			}
-		}
-		return super.getCapability(capability, facing);
-	}
+            if (side != null) {
+                itemHandler = LazyOptional.of(
+                        () -> new SidedInvWrapper(
+                                (WorldlyContainer) getInventory(),
+                                side
+                        )
+                );
+            } else {
+                itemHandler = LazyOptional.of(
+                        () -> new InvWrapper(getInventory())
+                );
+            }
 
-	@Override
-	public PowerInterface getInterface() {
-		return this.getPower().getInterface();
-	}
+            return trackCapability(
+                    ForgeCapabilities.ITEM_HANDLER.orEmpty(
+                            capability,
+                            itemHandler
+                    )
+            );
+        }
 
-	@Override
-	public void update() {
+        if (capability == ForgeCapabilities.FLUID_HANDLER
+                && getTankContainer() != DefaultTankContainer.INSTANCE) {
+            return trackCapability(
+                    ForgeCapabilities.FLUID_HANDLER.orEmpty(
+                            capability,
+                            LazyOptional.<IFluidHandler>of(() -> getHandler(side))
+                    )
+            );
+        }
 
-	}
+        return super.getCapability(capability, side);
+    }
 
-	@Override
-	@Nullable
-	public IFluidHandler getHandler(@Nullable EnumFacing from) {
-		return getTankContainer().getHandler(from);
-	}
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
 
-	@Nullable
-	@Override
-	public IFluidHandler getHandler(int[] targetTanks) {
-		return getTankContainer().getHandler(targetTanks);
-	}
+        for (LazyOptional<?> capability : capabilityCache) {
+            capability.invalidate();
+        }
+
+        capabilityCache.clear();
+    }
 }

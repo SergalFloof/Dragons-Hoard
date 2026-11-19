@@ -14,156 +14,193 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.HashMap;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BlockItem;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import java.util.Comparator;
 import java.util.LinkedHashMap;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class SearchDialog extends Dialog {
-	private final Control slotGrid;
-	private final WindowCompartment windowCompartment;
-	private String textSearch = "";
-	private boolean sortByName;
-	private boolean includeItems;
-	private boolean includeBlocks;
 
-	public SearchDialog(WindowCompartment windowCompartment) {
-		super(windowCompartment, 252, 192);
-		this.windowCompartment = windowCompartment;
+    private final Control slotGrid;
+    private final WindowCompartment windowCompartment;
 
-		final ControlScrollableContent<IWidget> scroll = new SearchScrollContent(this);
-		this.slotGrid = new Control(scroll, 1, 1, 108, 18);
-		scroll.setScrollableContent(this.slotGrid);
-		new ControlPlayerInventory(this, true);
-		new ControlTextEdit(this, 16, 16, 100, 14).addEventHandler(EventTextEdit.class, event -> {
-			textSearch = event.getValue();
-			updateSearch();
-		});
-		this.includeItems = true;
-		this.includeBlocks = true;
-		new SortAlphabeticalCheckbox(this);
-		new IncludeItemsCheckbox(this);
-		new IncludeBlocksCheckbox(this);
-		this.updateSearch();
-	}
+    private String textSearch = "";
+    private boolean sortByName;
+    private boolean includeItems;
+    private boolean includeBlocks;
 
-	private void updateSearch() {
-		Map<Integer, String> slotIds = new HashMap<>();
-		final IInventory inv = windowCompartment.getInventory();
-		for (int i = 0; i < inv.getSizeInventory(); ++i) {
-			final ItemStack stack = inv.getStackInSlot(i);
-			if (!stack.isEmpty()) {
-				final String name = stack.getDisplayName().toLowerCase();
-				if (this.textSearch == null || name.contains(this.textSearch)) {
-					if (this.includeBlocks || Block.getBlockFromItem(stack.getItem()) == Blocks.AIR) {
-						if (this.includeItems || Block.getBlockFromItem(stack.getItem()) != Blocks.AIR) {
-							slotIds.put(i, name);
-						}
-					}
-				}
-			}
-		}
-		if (this.sortByName) {
-			final List<Map.Entry<Integer, String>> list = new LinkedList<>(slotIds.entrySet());
-			list.sort((o1, o2) -> -o2.getValue().compareTo(o1.getValue()));
-			final Map<Integer, String> result = new LinkedHashMap<>();
-			for (final Map.Entry<Integer, String> entry : list) {
-				result.put(entry.getKey(), entry.getValue());
-			}
-			slotIds = result;
-		}
-		int y = 0;
-		int x = 0;
-		final int width = 108;
-		final int height = 2 + 18 * (1 + (slotIds.size() - 1) / 6);
-		this.slotGrid.deleteAllChildren();
-		this.slotGrid.setSize(new Point(width, height));
-		for (final int k : slotIds.keySet()) {
-			new ControlSlot.Builder(this.slotGrid, x, y).assign(k);
-			x += 18;
-			if (x >= 108) {
-				x = 0;
-				y += 18;
-			}
-		}
-		while (y < 108 || x != 0) {
-			// TODO: what was this supposed to do?
-			new ControlSlot.Builder(this.slotGrid, x, y);
-			x += 18;
-			if (x >= 108) {
-				x = 0;
-				y += 18;
-			}
-		}
-	}
+    public SearchDialog(WindowCompartment windowCompartment) {
+        super(windowCompartment, 252, 192);
 
-	private static class SearchScrollContent extends ControlScrollableContent<IWidget> {
-		private final SearchDialog searchDialog;
+        this.windowCompartment = windowCompartment;
 
-		public SearchScrollContent(SearchDialog searchDialog) {
-			super(searchDialog, 124, 16, 116, 92, 6);
-			this.searchDialog = searchDialog;
-		}
+        ControlScrollableContent<IWidget> scroll = new SearchScrollContent(this);
+        this.slotGrid = new Control(scroll, 1, 1, 108, 18);
+        scroll.setScrollableContent(this.slotGrid);
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onRenderBackground(int guiWidth, int guiHeight) {
-			RenderUtil.setColour(11184810);
-			CraftGUI.RENDER.texture(CraftGUITexture.OUTLINE, this.getArea().inset(new Border(0, 6, 0, 0)));
-		}
-	}
+        new ControlPlayerInventory(this, true);
 
-	private static class SortAlphabeticalCheckbox extends ControlCheckbox {
-		private final SearchDialog searchDialog;
+        new ControlTextEdit(this, 16, 16, 100, 14)
+                .addEventHandler(EventTextEdit.class, event -> {
+                    this.textSearch = event.getValue();
+                    this.updateSearch();
+                });
 
-		public SortAlphabeticalCheckbox(SearchDialog searchDialog) {
-			super(searchDialog, 16, 40, 100, "Sort A-Z", searchDialog.sortByName);
-			this.searchDialog = searchDialog;
-		}
+        this.includeItems = true;
+        this.includeBlocks = true;
 
-		@Override
-		protected void onValueChanged(final boolean value) {
-			searchDialog.sortByName = value;
-			searchDialog.updateSearch();
-		}
-	}
+        new SortAlphabeticalCheckbox(this);
+        new IncludeItemsCheckbox(this);
+        new IncludeBlocksCheckbox(this);
 
-	private static class IncludeItemsCheckbox extends ControlCheckbox {
-		private final SearchDialog searchDialog;
+        this.updateSearch();
+    }
 
-		public IncludeItemsCheckbox(SearchDialog searchDialog) {
-			super(searchDialog, 16, 64, 100, "Include Items", searchDialog.includeItems);
-			this.searchDialog = searchDialog;
-		}
+    private void updateSearch() {
+        Map<Integer, String> slotIds = new HashMap<>();
+        Container inventory = this.windowCompartment.getInventory();
 
-		@Override
-		protected void onValueChanged(final boolean value) {
-			searchDialog.includeItems = value;
-			searchDialog.updateSearch();
-		}
-	}
+        for (int i = 0; i < inventory.getContainerSize(); ++i) {
+            ItemStack stack = inventory.getItem(i);
 
-	private static class IncludeBlocksCheckbox extends ControlCheckbox {
-		private final SearchDialog searchDialog;
+            if (stack.isEmpty()) {
+                continue;
+            }
 
-		public IncludeBlocksCheckbox(SearchDialog searchDialog) {
-			super(searchDialog, 16, 88, 100, "Include Blocks", searchDialog.includeBlocks);
-			this.searchDialog = searchDialog;
-		}
+            String name = stack.getHoverName().getString().toLowerCase();
 
-		@Override
-		protected void onValueChanged(final boolean value) {
-			searchDialog.includeBlocks = value;
-			searchDialog.updateSearch();
-		}
-	}
+            if (this.textSearch != null && !name.contains(this.textSearch.toLowerCase())) {
+                continue;
+            }
+
+            boolean isBlock = stack.getItem() instanceof BlockItem;
+
+            if (!this.includeBlocks && isBlock) {
+                continue;
+            }
+
+            if (!this.includeItems && !isBlock) {
+                continue;
+            }
+
+            slotIds.put(i, name);
+        }
+
+        if (this.sortByName) {
+            Map<Integer, String> sorted = new LinkedHashMap<>();
+
+            slotIds.entrySet().stream()
+                    .sorted(Map.Entry.comparingByValue(String.CASE_INSENSITIVE_ORDER))
+                    .forEach(entry -> sorted.put(entry.getKey(), entry.getValue()));
+
+            slotIds = sorted;
+        }
+
+        int x = 0;
+        int y = 0;
+
+        int width = 108;
+        int height = 2 + 18 * (1 + (slotIds.size() - 1) / 6);
+
+        this.slotGrid.deleteAllChildren();
+        this.slotGrid.setSize(new Point(width, height));
+
+        for (int slotId : slotIds.keySet()) {
+            new ControlSlot.Builder(this.slotGrid, x, y).assign(slotId);
+
+            x += 18;
+
+            if (x >= width) {
+                x = 0;
+                y += 18;
+            }
+        }
+
+        while (y < 108 || x != 0) {
+            new ControlSlot.Builder(this.slotGrid, x, y);
+
+            x += 18;
+
+            if (x >= width) {
+                x = 0;
+                y += 18;
+            }
+        }
+    }
+
+    private static class SearchScrollContent extends ControlScrollableContent<IWidget> {
+
+        private final SearchDialog searchDialog;
+
+        public SearchScrollContent(SearchDialog searchDialog) {
+            super(searchDialog, 124, 16, 116, 92, 6);
+            this.searchDialog = searchDialog;
+        }
+
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public void onRenderBackground(int guiWidth, int guiHeight) {
+            RenderUtil.setColour(11184810);
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.OUTLINE,
+                    this.getArea().inset(new Border(0, 6, 0, 0))
+            );
+        }
+    }
+
+    private static class SortAlphabeticalCheckbox extends ControlCheckbox {
+
+        private final SearchDialog searchDialog;
+
+        public SortAlphabeticalCheckbox(SearchDialog searchDialog) {
+            super(searchDialog, 16, 40, 100, "Sort A-Z", searchDialog.sortByName);
+            this.searchDialog = searchDialog;
+        }
+
+        @Override
+        protected void onValueChanged(boolean value) {
+            this.searchDialog.sortByName = value;
+            this.searchDialog.updateSearch();
+        }
+    }
+
+    private static class IncludeItemsCheckbox extends ControlCheckbox {
+
+        private final SearchDialog searchDialog;
+
+        public IncludeItemsCheckbox(SearchDialog searchDialog) {
+            super(searchDialog, 16, 64, 100, "Include Items", searchDialog.includeItems);
+            this.searchDialog = searchDialog;
+        }
+
+        @Override
+        protected void onValueChanged(boolean value) {
+            this.searchDialog.includeItems = value;
+            this.searchDialog.updateSearch();
+        }
+    }
+
+    private static class IncludeBlocksCheckbox extends ControlCheckbox {
+
+        private final SearchDialog searchDialog;
+
+        public IncludeBlocksCheckbox(SearchDialog searchDialog) {
+            super(searchDialog, 16, 88, 100, "Include Blocks", searchDialog.includeBlocks);
+            this.searchDialog = searchDialog;
+        }
+
+        @Override
+        protected void onValueChanged(boolean value) {
+            this.searchDialog.includeBlocks = value;
+            this.searchDialog.updateSearch();
+        }
+    }
 }

@@ -1,36 +1,36 @@
 package dragonshoard.binnie.core.modules;
 
-import net.minecraftforge.common.config.Configuration;
-import net.minecraftforge.fml.client.event.ConfigChangedEvent;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 
 import java.io.File;
 import java.util.Set;
 
 public interface IModuleContainer {
 
-	/**
-	 * @return Unique identifier for the module container, no spaces!
-	 */
-	String getID();
+    /**
+     * @return Unique identifier for the module container, no spaces!
+     */
+    String getID();
 
-	/**
-	 * @return The config folder of this container.
-	 */
-	File getConfigFolder();
+    /**
+     * @return The config folder of this container.
+     */
+    File getConfigFolder();
 
-	void enableModule(String uid);
+    void enableModule(String uid);
 
-	boolean isModuleEnabled(String moduleID);
+    boolean isModuleEnabled(String moduleID);
 
-	Set<Module> getLoadedModules();
+    Set<Module> getLoadedModules();
 
-	Set<Module> getUnloadedModules();
+    Set<Module> getUnloadedModules();
 
-	boolean isAvailable();
+    boolean isAvailable();
 
-	Configuration getModulesConfig();
+    ForgeConfigSpec getModulesConfig();
 
-	void registerConfigHandler(IConfigHandler handler);
+    void registerConfigHandler(IConfigHandler handler);
 
-	void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event);
+    void onConfigChanged(ModConfigEvent.Reloading event);
 }

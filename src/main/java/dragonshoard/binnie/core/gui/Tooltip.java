@@ -1,103 +1,107 @@
 package dragonshoard.binnie.core.gui;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Tooltip {
-	public static final String NBT_SEPARATOR = "~~~";
-	public static final String NBT_TYPE_KEY = "nbt-type";
-	public static final byte TYPE_ITEM = 105;
-	public static final byte TYPE_FLUID = 102;
 
-	private int maxWidth;
-	private final List<String> tooltip;
-	private ITooltipType type;
-	private ItemStack itemStack = ItemStack.EMPTY;
+    public static final String NBT_SEPARATOR = "~~~";
+    public static final String NBT_TYPE_KEY = "nbt-type";
 
-	public Tooltip() {
-		this.tooltip = new ArrayList<>();
-		this.type = Type.STANDARD;
-		this.maxWidth = 256;
-	}
+    public static final byte TYPE_ITEM = 105;
+    public static final byte TYPE_FLUID = 102;
 
-	/**
-	 * Gets the itemStack seen by tooltip event handlers.
-	 */
-	public ItemStack getItemStack() {
-		return itemStack;
-	}
+    private int maxWidth;
+    private final List<String> tooltip;
+    private ITooltipType type;
+    private ItemStack itemStack = ItemStack.EMPTY;
 
-	/**
-	 * Sets the itemStack seen by tooltip event handlers.
-	 */
-	public void setItemStack(ItemStack itemStack) {
-		this.itemStack = itemStack;
-	}
+    public Tooltip() {
+        this.tooltip = new ArrayList<>();
+        this.type = Type.STANDARD;
+        this.maxWidth = 256;
+    }
 
-	public void add(String string) {
-		this.tooltip.add(string);
-	}
+    /**
+     * Gets the itemStack seen by tooltip event handlers.
+     */
+    public ItemStack getItemStack() {
+        return itemStack;
+    }
 
-	public void add(final List<String> list) {
-		this.tooltip.addAll(list);
-	}
+    /**
+     * Sets the itemStack seen by tooltip event handlers.
+     */
+    public void setItemStack(ItemStack itemStack) {
+        this.itemStack = itemStack;
+    }
 
-	public List<String> getList() {
-		return this.tooltip;
-	}
+    public void add(String string) {
+        this.tooltip.add(string);
+    }
 
-	public boolean exists() {
-		return this.tooltip.size() > 0;
-	}
+    public void add(List<String> list) {
+        this.tooltip.addAll(list);
+    }
 
-	public void setMaxWidth(final int w) {
-		this.maxWidth = w;
-	}
+    public List<String> getList() {
+        return this.tooltip;
+    }
 
-	public ITooltipType getType() {
-		return this.type;
-	}
+    public boolean exists() {
+        return !this.tooltip.isEmpty();
+    }
 
-	public void setType(final ITooltipType type) {
-		this.type = type;
-	}
+    public void setMaxWidth(int width) {
+        this.maxWidth = width;
+    }
 
-	/**
-	 * Add a tooltip that also displays an itemStack on the tooltip directly.
-	 */
-	public void add(ItemStack itemStack, String string) {
-		NBTTagCompound nbt = new NBTTagCompound();
-		itemStack.writeToNBT(nbt);
-		nbt.setByte(NBT_TYPE_KEY, TYPE_ITEM);
-		this.add(NBT_SEPARATOR + nbt.toString() + NBT_SEPARATOR + string);
-	}
+    public ITooltipType getType() {
+        return this.type;
+    }
 
-	/**
-	 * Add a tooltip that also displays an fluidStack on the tooltip directly.
-	 */
-	public void add(FluidStack fluidStack, String string) {
-		NBTTagCompound nbt = new NBTTagCompound();
-		fluidStack.writeToNBT(nbt);
-		nbt.setByte(NBT_TYPE_KEY, TYPE_FLUID);
-		this.add(NBT_SEPARATOR + nbt.toString() + NBT_SEPARATOR + string);
-	}
+    public void setType(ITooltipType type) {
+        this.type = type;
+    }
 
-	public int getMaxWidth() {
-		return maxWidth;
-	}
+    /**
+     * Adds a tooltip that also displays an item stack directly.
+     */
+    public void add(ItemStack itemStack, String string) {
+        CompoundTag nbt = new CompoundTag();
+        itemStack.save(nbt);
+        nbt.putByte(NBT_TYPE_KEY, TYPE_ITEM);
 
-	public enum Type implements ITooltipType {
-		STANDARD,
-		HELP,
-		INFORMATION,
-		USER,
-		POWER
-	}
+        this.add(NBT_SEPARATOR + nbt + NBT_SEPARATOR + string);
+    }
 
-	public interface ITooltipType {
-	}
+    /**
+     * Adds a tooltip that also displays a fluid stack directly.
+     */
+    public void add(FluidStack fluidStack, String string) {
+        CompoundTag nbt = new CompoundTag();
+        fluidStack.writeToNBT(nbt);
+        nbt.putByte(NBT_TYPE_KEY, TYPE_FLUID);
+
+        this.add(NBT_SEPARATOR + nbt + NBT_SEPARATOR + string);
+    }
+
+    public int getMaxWidth() {
+        return maxWidth;
+    }
+
+    public enum Type implements ITooltipType {
+        STANDARD,
+        HELP,
+        INFORMATION,
+        USER,
+        POWER
+    }
+
+    public interface ITooltipType {
+    }
 }

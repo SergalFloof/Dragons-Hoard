@@ -1,25 +1,35 @@
 package dragonshoard.binnie.core.machines.component;
 
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
-import java.util.Random;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 
 public interface IRender {
-	interface DisplayTick {
-		@SideOnly(Side.CLIENT)
-		void onDisplayTick(World world, BlockPos pos, Random rand);
-	}
 
-	interface RandomDisplayTick {
-		@SideOnly(Side.CLIENT)
-		void onRandomDisplayTick(World world, BlockPos pos, Random rand);
-	}
+    interface DisplayTick {
+        @OnlyIn(Dist.CLIENT)
+        void onDisplayTick(Level level, BlockPos pos, RandomSource random);
+    }
 
-	interface Render {
-		@SideOnly(Side.CLIENT)
-		void renderInWorld(double xPos, double yPos, double zPos);
-	}
+    interface RandomDisplayTick {
+        @OnlyIn(Dist.CLIENT)
+        void onRandomDisplayTick(Level level, BlockPos pos, RandomSource random);
+    }
+
+    interface Render {
+        @OnlyIn(Dist.CLIENT)
+        void renderInWorld(
+                PoseStack poseStack,
+                MultiBufferSource buffer,
+                float partialTick,
+                int packedLight,
+                int packedOverlay
+        );
+    }
 }

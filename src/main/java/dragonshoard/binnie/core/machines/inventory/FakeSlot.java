@@ -1,54 +1,55 @@
 package dragonshoard.binnie.core.machines.inventory;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 
 public final class FakeSlot extends InventorySlot {
-	public static final FakeSlot INSTANCE = new FakeSlot();
 
-	private FakeSlot() {
-		super(0, null);
-	}
+    public static final FakeSlot INSTANCE = new FakeSlot();
 
-	@Override
-	public boolean isFake() {
-		return true;
-	}
+    private FakeSlot() {
+        super(0, null);
+    }
 
-	@Override
-	public void setType(Type type) {
-	}
+    @Override
+    public boolean isFake() {
+        return true;
+    }
 
-	@Override
-	public void setContent(ItemStack itemStack) {
-	}
+    @Override
+    public void setType(Type type) {
+    }
 
-	@Override
-	public ItemStack decrStackSize(int amount) {
-		return ItemStack.EMPTY;
-	}
+    @Override
+    public void setContent(ItemStack itemStack) {
+    }
 
-	@Override
-	public ItemStack getContent() {
-		return ItemStack.EMPTY;
-	}
+    @Override
+    public ItemStack decrStackSize(int amount) {
+        return ItemStack.EMPTY;
+    }
 
-	@Override
-	public ItemStack getItemStack() {
-		return ItemStack.EMPTY;
-	}
+    @Override
+    public ItemStack getContent() {
+        return ItemStack.EMPTY;
+    }
 
-	@Override
-	public String getName() {
-		return "Fake Slot!";
-	}
+    @Override
+    public ItemStack getItemStack() {
+        return ItemStack.EMPTY;
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound slotNBT) {
-		return slotNBT;
-	}
+    @Override
+    public String getName() {
+        return "Fake Slot!";
+    }
 
-	@Override
-	public void readFromNBT(NBTTagCompound slotNBT) {
-	}
+    @Override
+    public CompoundTag writeToNBT(CompoundTag slotNBT) {
+        return slotNBT;
+    }
+
+    @Override
+    public void readFromNBT(CompoundTag slotNBT) {
+    }
 }

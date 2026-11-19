@@ -3,56 +3,61 @@ package dragonshoard.binnie.core.machines;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.world.Container;
+import net.minecraft.nbt.CompoundTag;
 
 public class MachineComponent implements INbtReadable, INbtWritable {
-	private IMachine machine;
 
-	public MachineComponent(final IMachine machine) {
-		this.machine = machine;
-		machine.addComponent(this);
-	}
+    private IMachine machine;
 
-	public IMachine getMachine() {
-		return this.machine;
-	}
+    public MachineComponent(IMachine machine) {
+        this.machine = machine;
+        machine.addComponent(this);
+    }
 
-	public void setMachine(final IMachine machine) {
-		this.machine = machine;
-	}
+    public IMachine getMachine() {
+        return this.machine;
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbttagcompound) {
-	}
+    public void setMachine(IMachine machine) {
+        this.machine = machine;
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbttagcompound) {
-		return nbttagcompound;
-	}
+    @Override
+    public void readFromNBT(CompoundTag nbt) {
+    }
 
-	public void onUpdate() {
-	}
+    @Override
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        return nbt;
+    }
 
-	public Class<?>[] getComponentInterfaces() {
-		Class<?>[] componentInterfaces = dragonshoard.binnie.MACHINE.getComponentInterfaces(this.getClass());
-		if (componentInterfaces == null) {
-			return new Class[0];
-		}
-		return componentInterfaces;
-	}
+    public void onUpdate() {
+    }
 
-	public void onInventoryUpdate() {
-	}
+    public Class<?>[] getComponentInterfaces() {
+        Class<?>[] componentInterfaces =
+                Binnie.MACHINE.getComponentInterfaces(this.getClass());
 
-	public MachineUtil getUtil() {
-		return this.getMachine().getMachineUtil();
-	}
+        if (componentInterfaces == null) {
+            return new Class<?>[0];
+        }
 
-	public void onDestruction() {
-	}
+        return componentInterfaces;
+    }
 
-	public IInventory getInventory() {
-		return this.getMachine().getInterface(IInventory.class);
-	}
+    public void onInventoryUpdate() {
+    }
+
+    public MachineUtil getUtil() {
+        return this.getMachine().getMachineUtil();
+    }
+
+    public void onDestruction() {
+    }
+
+    public Container getInventory() {
+        return this.getMachine().getInterface(Container.class);
+    }
 }

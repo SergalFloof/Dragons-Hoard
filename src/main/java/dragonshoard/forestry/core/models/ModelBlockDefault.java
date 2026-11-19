@@ -4,9 +4,6 @@ import com.google.common.base.Preconditions;
 
 import dragonshoard.forestry.api.core.IModelBakerModel;
 import dragonshoard.forestry.core.models.baker.ModelBaker;
-import dragonshoard.forestry.core.models.baker.ModelBakerModel;
-import dragonshoard.forestry.core.utils.ResourceUtil;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;

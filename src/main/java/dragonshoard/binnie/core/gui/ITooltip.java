@@ -1,10 +1,11 @@
 package dragonshoard.binnie.core.gui;
 
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface ITooltip {
-	@SideOnly(Side.CLIENT)
-	void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag);
+
+    @OnlyIn(Dist.CLIENT)
+    void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag);
 }

@@ -1,23 +1,31 @@
 package dragonshoard.binnie.core.gui.window;
 
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
 public abstract class WindowMachine extends Window {
-	public WindowMachine(final int width, final int height, final EntityPlayer player, @Nullable final IInventory inventory, final Side side) {
-		super(width, height, player, inventory, side);
-	}
 
-	public abstract String getTitle();
+    public WindowMachine(
+            int width,
+            int height,
+            Player player,
+            @Nullable Container inventory,
+            Dist side
+    ) {
+        super(width, height, player, inventory, side);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		this.setTitle(this.getTitle());
-	}
+    public abstract String getTitle();
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void initialiseClient() {
+        this.setTitle(this.getTitle());
+    }
 }

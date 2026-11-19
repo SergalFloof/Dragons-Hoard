@@ -6,119 +6,134 @@ import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;
 
-public abstract class ComponentProcessIndefinate extends MachineComponent implements IProcess, INetwork.TilePacketSync {
-	private final int clientEnergyPerSecond;
-	private int clientInProgress;
-	private float energyPerTick;
-	private boolean inProgress;
-	private float actionPauseProcess;
-	private float actionCancelTask;
+public abstract class ComponentProcessIndefinate extends MachineComponent
+        implements IProcess, INetwork.TilePacketSync {
 
-	public ComponentProcessIndefinate(final IMachine machine, final float energyPerTick) {
-		super(machine);
-		this.actionPauseProcess = 0.0f;
-		this.actionCancelTask = 0.0f;
-		this.clientEnergyPerSecond = 0;
-		this.energyPerTick = energyPerTick;
-	}
+    private final int clientEnergyPerSecond;
+    private int clientInProgress;
+    private float energyPerTick;
+    private boolean inProgress;
+    private float actionPauseProcess;
+    private float actionCancelTask;
 
-	@Override
-	public void syncFromNBT(final NBTTagCompound nbt) {
-		this.inProgress = nbt.getBoolean("progress");
-	}
+    public ComponentProcessIndefinate(IMachine machine, float energyPerTick) {
+        super(machine);
 
-	@Override
-	public void syncToNBT(final NBTTagCompound nbt) {
-		nbt.setBoolean("progress", this.inProgress);
-	}
+        this.actionPauseProcess = 0.0f;
+        this.actionCancelTask = 0.0f;
+        this.clientEnergyPerSecond = 0;
+        this.energyPerTick = energyPerTick;
+    }
 
-	protected final IPoweredMachine getPower() {
-		return this.getMachine().getInterface(IPoweredMachine.class);
-	}
+    @Override
+    public void syncFromNBT(CompoundTag nbt) {
+        this.inProgress = nbt.getBoolean("progress");
+    }
 
-	@Override
-	public float getEnergyPerTick() {
-		return this.energyPerTick;
-	}
+    @Override
+    public void syncToNBT(CompoundTag nbt) {
+        nbt.putBoolean("progress", this.inProgress);
+    }
 
-	@Override
-	public void onUpdate() {
-		if (this.canWork() == null) {
-			if (!this.isInProgress() && this.canProgress() == null) {
-				this.onStartTask();
-			} else if (this.canProgress() == null) {
-				this.progressTick();
-				this.onTickTask();
-			}
-		} else if (this.isInProgress()) {
-			this.onCancelTask();
-		}
-		if (this.actionPauseProcess > 0.0f) {
-			--this.actionPauseProcess;
-		}
-		if (this.actionCancelTask > 0.0f) {
-			--this.actionCancelTask;
-		}
-		super.onUpdate();
-		if (this.inProgress != this.inProgress()) {
-			this.inProgress = this.inProgress();
-			this.getUtil().refreshBlock();
-		}
-	}
+    protected final IPoweredMachine getPower() {
+        return this.getMachine().getInterface(IPoweredMachine.class);
+    }
 
-	protected void progressTick() {
-		this.getPower().getInterface().useEnergy(PowerSystem.RF, this.getEnergyPerTick(), true);
-	}
+    @Override
+    public float getEnergyPerTick() {
+        return this.energyPerTick;
+    }
 
-	@Override
-	@Nullable
-	public ErrorState canWork() {
-		if (this.actionCancelTask == 0.0f) {
-			return null;
-		} else {
-			return new ErrorState(CoreErrorCode.TASK_CANCELLED);
-		}
-	}
+    @Override
+    public void onUpdate() {
+        if (this.canWork() == null) {
+            if (!this.isInProgress() && this.canProgress() == null) {
+                this.onStartTask();
+            } else if (this.canProgress() == null) {
+                this.progressTick();
+                this.onTickTask();
+            }
+        } else if (this.isInProgress()) {
+            this.onCancelTask();
+        }
 
-	@Override
-	@Nullable
-	public ErrorState canProgress() {
-		if (this.actionPauseProcess != 0.0f) {
-			return new ErrorState(CoreErrorCode.TASK_PAUSED);
-		} else if (this.getPower().getInterface().getEnergy(PowerSystem.RF) < this.getEnergyPerTick()) {
-			return new ErrorState(CoreErrorCode.INSUFFICIENT_POWER);
-		} else {
-			return null;
-		}
-	}
+        if (this.actionPauseProcess > 0.0f) {
+            --this.actionPauseProcess;
+        }
 
-	@Override
-	public final boolean isInProgress() {
-		return this.inProgress;
-	}
+        if (this.actionCancelTask > 0.0f) {
+            --this.actionCancelTask;
+        }
 
-	protected abstract boolean inProgress();
+        super.onUpdate();
 
-	protected void onCancelTask() {
-	}
+        if (this.inProgress != this.inProgress()) {
+            this.inProgress = this.inProgress();
+            this.getUtil().refreshBlock();
+        }
+    }
 
-	protected void onStartTask() {
-	}
+    protected void progressTick() {
+        this.getPower().getInterface().useEnergy(
+                PowerSystem.RF,
+                this.getEnergyPerTick(),
+                true
+        );
+    }
 
-	protected void onTickTask() {
-	}
+    @Override
+    @Nullable
+    public ErrorState canWork() {
+        if (this.actionCancelTask == 0.0f) {
+            return null;
+        }
 
-	@Override
-	public String getTooltip() {
-		return I18N.localise("binniecore.machine.tooltips.processing");
-	}
+        return new ErrorState(CoreErrorCode.TASK_CANCELLED);
+    }
 
-	@Override
-	public final ProcessInfo getInfo() {
-		return new ProcessInfo(this);
-	}
+    @Override
+    @Nullable
+    public ErrorState canProgress() {
+        if (this.actionPauseProcess != 0.0f) {
+            return new ErrorState(CoreErrorCode.TASK_PAUSED);
+        }
+
+        if (this.getPower().getInterface().getEnergy(PowerSystem.RF)
+                < this.getEnergyPerTick()) {
+            return new ErrorState(CoreErrorCode.INSUFFICIENT_POWER);
+        }
+
+        return null;
+    }
+
+    @Override
+    public final boolean isInProgress() {
+        return this.inProgress;
+    }
+
+    protected abstract boolean inProgress();
+
+    protected void onCancelTask() {
+    }
+
+    protected void onStartTask() {
+    }
+
+    protected void onTickTask() {
+    }
+
+    @Override
+    public String getTooltip() {
+        return I18N.localise("binniecore.machine.tooltips.processing");
+    }
+
+    @Override
+    public final ProcessInfo getInfo() {
+        return new ProcessInfo(this);
+    }
 }

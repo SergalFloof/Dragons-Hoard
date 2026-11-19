@@ -3,67 +3,73 @@ package dragonshoard.binnie.core.machines.base;
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.core.machines.power.ITankMachine;
 import dragonshoard.binnie.core.machines.power.TankInfo;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nullable;
 
-class DefaultTankContainer implements ITankMachine {
+public class DefaultTankContainer implements ITankMachine {
 
-	public static final DefaultTankContainer INSTANCE = new DefaultTankContainer();
+    public static final DefaultTankContainer INSTANCE = new DefaultTankContainer();
 
-	@Override
-	public TankInfo[] getTankInfos() {
-		return new TankInfo[0];
-	}
+    private DefaultTankContainer() {
+    }
 
-	@Override
-	public boolean isTankReadOnly(final int index) {
-		return false;
-	}
+    @Override
+    public TankInfo[] getTankInfos() {
+        return new TankInfo[0];
+    }
 
-	@Override
-	public boolean isLiquidValidForTank(final FluidStack liquid, final int index) {
-		return false;
-	}
+    @Override
+    public boolean isTankReadOnly(int index) {
+        return false;
+    }
 
-	@Override
-	public TankSlot addTank(final int index, final String name, final int capacity) {
-		return null;
-	}
+    @Override
+    public boolean isLiquidValidForTank(FluidStack liquid, int index) {
+        return false;
+    }
 
-	@Override
-	public TankSlot addTank(int index, ResourceLocation name, int capacity) {
-		return null;
-	}
+    @Override
+    @Deprecated
+    public TankSlot addTank(int index, String name, int capacity) {
+        return null;
+    }
 
-	@Override
-	public IFluidTank getTank(final int index) {
-		return null;
-	}
+    @Override
+    public TankSlot addTank(int index, ResourceLocation name, int capacity) {
+        return null;
+    }
 
-	@Override
-	public TankSlot getTankSlot(final int index) {
-		return null;
-	}
+    @Override
+    public IFluidTank getTank(int index) {
+        return null;
+    }
 
-	@Override
-	@Nullable
-	public IFluidHandler getHandler(@Nullable EnumFacing from) {
-		return null;
-	}
+    @Override
+    @Nullable
+    public TankSlot getTankSlot(int index) {
+        return null;
+    }
 
-	@Nullable
-	@Override
-	public IFluidHandler getHandler(int[] targetTanks) {
-		return null;
-	}
+    @Override
+    @Nullable
+    public IFluidHandler getHandler(@Nullable Direction from) {
+        return null;
+    }
 
-	@Override
-	public IFluidTank[] getTanks() {
-		return new IFluidTank[0];
-	}
+    @Override
+    @Nullable
+    public IFluidHandler getHandler(int[] targetTanks) {
+        return null;
+    }
+
+    @Override
+    public IFluidTank[] getTanks() {
+        return new IFluidTank[0];
+    }
 }

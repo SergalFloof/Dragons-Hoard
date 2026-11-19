@@ -3,272 +3,299 @@ package dragonshoard.binnie.core.machines.inventory;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.util.NBTUtil;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Random;
 
-public class ComponentInventorySlots extends ComponentInventory implements IInventoryMachine, IInventorySlots {
-	private static final String INVENTORY_KEY = "inventory";
-	private static final String INDEX_KEY = "id";
-	private static final float ACCEL = 0.05f;
+public class ComponentInventorySlots extends ComponentInventory
+        implements IInventoryMachine, IInventorySlots {
 
-	private final Map<Integer, InventorySlot> inventory;
-	private final Map<EnumFacing, int[]> slotsForFace;
+    private static final String INVENTORY_KEY = "inventory";
+    private static final String INDEX_KEY = "id";
+    private static final float ACCEL = 0.05f;
 
-	public ComponentInventorySlots(final IMachine machine) {
-		super(machine);
-		this.inventory = new LinkedHashMap<>();
-		this.slotsForFace = new LinkedHashMap<>();
-	}
+    private final Map<Integer, InventorySlot> inventory;
+    private final Map<Direction, int[]> slotsForFace;
 
-	@Override
-	public ItemStack removeStackFromSlot(int index) {
-		InventorySlot slot = getInternalSlot(index);
-		if (slot.isFake()) {
-			return ItemStack.EMPTY;
-		}
-		ItemStack content = slot.getItemStack();
-		slot.setContent(ItemStack.EMPTY);
-		this.markDirty();
-		return content;
-	}
+    public ComponentInventorySlots(IMachine machine) {
+        super(machine);
+        this.inventory = new LinkedHashMap<>();
+        this.slotsForFace = new LinkedHashMap<>();
+    }
 
-	@Override
-	public ITextComponent getDisplayName() {
-		return new TextComponentString("");
-	}
+    @Override
+    public int getContainerSize() {
+        int size = 0;
 
-	@Override
-	public int getSizeInventory() {
-		int size = 0;
-		for (int index : this.inventory.keySet()) {
-			size = Math.max(size, index + 1);
-		}
-		return size;
-	}
+        for (int index : this.inventory.keySet()) {
+            size = Math.max(size, index + 1);
+        }
 
-	@Override
-	public ItemStack getStackInSlot(final int index) {
-		if (this.inventory.containsKey(index)) {
-			return this.inventory.get(index).getItemStack();
-		}
-		return ItemStack.EMPTY;
-	}
+        return size;
+    }
 
-	@Override
-	public ItemStack decrStackSize(final int index, final int amount) {
-		InventorySlot slot = getInternalSlot(index);
-		ItemStack stack = slot.decrStackSize(amount);
-		if (!stack.isEmpty()) {
-			this.markDirty();
-		}
-		return stack;
-	}
+    @Override
+    public ItemStack getItem(int index) {
+        InventorySlot slot = this.inventory.get(index);
+        return slot != null ? slot.getItemStack() : ItemStack.EMPTY;
+    }
 
-	@Override
-	public void setInventorySlotContents(int index, ItemStack itemStack) {
-		InventorySlot slot = getInternalSlot(index);
-		if (!slot.isFake() && (itemStack.isEmpty() || slot.isValid(itemStack))) {
-			slot.setContent(itemStack);
-			this.markDirty();
-		}
-	}
+    @Override
+    public ItemStack removeItem(int index, int amount) {
+        InventorySlot slot = getInternalSlot(index);
+        ItemStack stack = slot.decrStackSize(amount);
 
-	@Override
-	public boolean isEmpty() {
-		return this.inventory.isEmpty();
-	}
+        if (!stack.isEmpty()) {
+            this.setChanged();
+        }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound compound) {
-		super.readFromNBT(compound);
-		NBTUtil.readFromList(compound, INVENTORY_KEY, (slotNBT) -> {
-			int index = slotNBT.getInteger(INDEX_KEY);
-			InventorySlot slot = getInternalSlot(index);
-			slot.readFromNBT(slotNBT);
-		});
-		this.markDirty();
-	}
+        return stack;
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-		compound = super.writeToNBT(compound);
-		NBTUtil.writeToList(compound, INVENTORY_KEY, inventory, (index, slot) -> {
-			NBTTagCompound slotTag = new NBTTagCompound();
-			slotTag.setInteger(INDEX_KEY, index);
-			slot.writeToNBT(slotTag);
-			return slotTag;
-		});
-		return compound;
-	}
+    @Override
+    public ItemStack removeItemNoUpdate(int index) {
+        InventorySlot slot = getInternalSlot(index);
 
-	public final InventorySlot addSlot(final int index, final ResourceLocation unlocLocation) {
-		InventorySlot slot = new InventorySlot(index, unlocLocation);
-		this.inventory.put(index, slot);
-		return slot;
-	}
+        if (slot.isFake()) {
+            return ItemStack.EMPTY;
+        }
 
-	/**
-	 * @deprecated use {@link #addSlot(int, ResourceLocation)}
-	 */
-	@Deprecated
-	public final InventorySlot addSlot(final int index, final String unlocName) {
-		ResourceLocation unlocLocation = new ResourceLocation(Constants.CORE_MOD_ID, "gui.slot." + unlocName);
-		return addSlot(index, unlocLocation);
-	}
+        ItemStack content = slot.getItemStack();
+        slot.setContent(ItemStack.EMPTY);
+        this.setChanged();
 
-	public final InventorySlot[] addSlotArray(final int[] indexes, final ResourceLocation unlocalizedName) {
-		return Arrays.stream(indexes)
-			.mapToObj(index -> addSlot(index, unlocalizedName))
-			.toArray(InventorySlot[]::new);
-	}
+        return content;
+    }
 
-	/**
-	 * @deprecated use {@link #addSlotArray(int[], ResourceLocation)}
-	 */
-	@Deprecated
-	public final InventorySlot[] addSlotArray(final int[] indexes, final String unlocalizedName) {
-		return Arrays.stream(indexes)
-			.mapToObj(index -> addSlot(index, unlocalizedName))
-			.toArray(InventorySlot[]::new);
-	}
+    @Override
+    public void setItem(int index, ItemStack itemStack) {
+        InventorySlot slot = getInternalSlot(index);
 
-	@Override
-	@Nullable
-	public InventorySlot getSlot(final int index) {
-		if (this.inventory.containsKey(index)) {
-			return this.inventory.get(index);
-		}
-		return null;
-	}
+        if (!slot.isFake() && (itemStack.isEmpty() || slot.isValid(itemStack))) {
+            slot.setContent(itemStack);
+            this.setChanged();
+        }
+    }
 
-	private InventorySlot getInternalSlot(int index) {
-		return inventory.getOrDefault(index, FakeSlot.INSTANCE);
-	}
+    @Override
+    public boolean isEmpty() {
+        for (InventorySlot slot : this.inventory.values()) {
+            if (!slot.getItemStack().isEmpty()) {
+                return false;
+            }
+        }
 
-	private boolean isReadOnly(final int slot) {
-		final InventorySlot iSlot = this.getSlot(slot);
-		return iSlot == null || iSlot.isReadOnly();
-	}
+        return true;
+    }
 
-	@Override
-	public boolean hasCustomName() {
-		return false;
-	}
+    @Override
+    public int getMaxStackSize() {
+        return 64;
+    }
 
-	@Override
-	public boolean isItemValidForSlot(final int index, final ItemStack itemStack) {
-		InventorySlot slot = this.getSlot(index);
-		return slot != null && (slot.isValid(itemStack) && !this.isReadOnly(index));
-	}
+    @Override
+    public void setChanged() {
+        super.setChanged();
+    }
 
-	@Override
-	public void onDestruction() {
-		IMachine machine = getMachine();
-		World world = machine.getWorld();
-		Random rand = world.rand;
-		BlockPos pos = machine.getTileEntity().getPos();
-		for (InventorySlot slot : this.inventory.values()) {
-			ItemStack stack = slot.getItemStack();
-			if (slot.isRecipe() || stack.isEmpty()) {
-				continue;
-			}
-			final float xOffset = rand.nextFloat() * 0.8f + 0.1f;
-			final float yOffset = rand.nextFloat() * 0.8f + 0.1f;
-			final float zOffset = rand.nextFloat() * 0.8f + 0.1f;
+    @Override
+    public boolean stillValid(Player player) {
+        return true;
+    }
 
-			final EntityItem entityItem = new EntityItem(world, pos.getX() + xOffset, pos.getY() + yOffset, pos.getZ() + zOffset, stack.copy());
-			entityItem.motionX = (float) rand.nextGaussian() * ACCEL;
-			entityItem.motionY = (float) rand.nextGaussian() * ACCEL + 0.2f;
-			entityItem.motionZ = (float) rand.nextGaussian() * ACCEL;
+    @Override
+    public void startOpen(Player player) {
+    }
 
-			world.spawnEntity(entityItem);
-		}
-	}
+    @Override
+    public void stopOpen(Player player) {
+    }
 
-	@Override
-	public int[] getSlotsForFace(final EnumFacing facing) {
-		if (!slotsForFace.containsKey(facing)) {
-			slotsForFace.put(facing, inventory.values().stream()
-				.filter(slot -> slot.canInsert() || slot.canExtract())
-				.mapToInt(InventorySlot::getIndex)
-				.toArray()
-			);
-		}
-		return slotsForFace.get(facing);
-	}
+    @Override
+    public boolean canPlaceItem(int index, ItemStack itemStack) {
+        InventorySlot slot = this.getSlot(index);
+        return slot != null && slot.isValid(itemStack) && !slot.isReadOnly();
+    }
 
-	@Override
-	public boolean canInsertItem(final int index, final ItemStack itemstack, final EnumFacing direction) {
-		if (!isItemValidForSlot(index, itemstack)) {
-			return false;
-		}
-		InventorySlot slot = this.getSlot(index);
-		return slot != null && slot.canInsert(direction);
-	}
+    @Override
+    public void clearContent() {
+        for (InventorySlot slot : this.inventory.values()) {
+            slot.setContent(ItemStack.EMPTY);
+        }
 
-	@Override
-	public boolean canExtractItem(final int index, final ItemStack itemstack, final EnumFacing direction) {
-		InventorySlot slot = this.getSlot(index);
-		return slot != null && slot.canExtract(direction);
-	}
+        this.setChanged();
+    }
 
-	@Override
-	public String getName() {
-		return "";
-	}
+    @Override
+    public void readFromNBT(CompoundTag compound) {
+        super.readFromNBT(compound);
 
-	@Override
-	public int getInventoryStackLimit() {
-		return 64;
-	}
+        NBTUtil.readFromList(compound, INVENTORY_KEY, slotNBT -> {
+            int index = slotNBT.getInt(INDEX_KEY);
+            InventorySlot slot = getInternalSlot(index);
+            slot.readFromNBT(slotNBT);
+        });
 
-	@Override
-	public boolean isUsableByPlayer(final EntityPlayer var1) {
-		return true;
-	}
+        this.setChanged();
+    }
 
-	@Override
-	public void closeInventory(EntityPlayer player) {
-	}
+    @Override
+    public CompoundTag writeToNBT(CompoundTag compound) {
+        compound = super.writeToNBT(compound);
 
-	@Override
-	public void openInventory(EntityPlayer player) {
-	}
+        NBTUtil.writeToList(compound, INVENTORY_KEY, inventory, (index, slot) -> {
+            CompoundTag slotTag = new CompoundTag();
+            slotTag.putInt(INDEX_KEY, index);
+            slot.writeToNBT(slotTag);
+            return slotTag;
+        });
 
-	@Override
-	public void clear() {
-		for (InventorySlot slot : this.inventory.values()) {
-			slot.setContent(ItemStack.EMPTY);
-		}
-		this.markDirty();
-	}
+        return compound;
+    }
 
-	@Override
-	public void setField(int id, int value) {
+    public final InventorySlot addSlot(int index, ResourceLocation unlocLocation) {
+        InventorySlot slot = new InventorySlot(index, unlocLocation);
+        this.inventory.put(index, slot);
+        this.slotsForFace.clear();
+        return slot;
+    }
 
-	}
+    /**
+     * @deprecated Use {@link #addSlot(int, ResourceLocation)}.
+     */
+    @Deprecated
+    public final InventorySlot addSlot(int index, String unlocName) {
+        ResourceLocation unlocLocation = new ResourceLocation(
+                Constants.CORE_MOD_ID,
+                "gui.slot." + unlocName
+        );
 
-	@Override
-	public int getField(int id) {
-		return 0;
-	}
+        return addSlot(index, unlocLocation);
+    }
 
-	@Override
-	public int getFieldCount() {
-		return 0;
-	}
+    public final InventorySlot[] addSlotArray(
+            int[] indexes,
+            ResourceLocation unlocalizedName
+    ) {
+        return Arrays.stream(indexes)
+                .mapToObj(index -> addSlot(index, unlocalizedName))
+                .toArray(InventorySlot[]::new);
+    }
+
+    /**
+     * @deprecated Use {@link #addSlotArray(int[], ResourceLocation)}.
+     */
+    @Deprecated
+    public final InventorySlot[] addSlotArray(
+            int[] indexes,
+            String unlocalizedName
+    ) {
+        return Arrays.stream(indexes)
+                .mapToObj(index -> addSlot(index, unlocalizedName))
+                .toArray(InventorySlot[]::new);
+    }
+
+    @Override
+    @Nullable
+    public InventorySlot getSlot(int index) {
+        return this.inventory.get(index);
+    }
+
+    private InventorySlot getInternalSlot(int index) {
+        return inventory.getOrDefault(index, FakeSlot.INSTANCE);
+    }
+
+    private boolean isReadOnly(int slot) {
+        InventorySlot inventorySlot = this.getSlot(slot);
+        return inventorySlot == null || inventorySlot.isReadOnly();
+    }
+
+    @Override
+    public void onDestruction() {
+        IMachine machine = getMachine();
+        Level world = machine.getWorld();
+
+        if (world.isClientSide) {
+            return;
+        }
+
+        RandomSource random = world.random;
+        BlockPos pos = machine.getTileEntity().getBlockPos();
+
+        for (InventorySlot slot : this.inventory.values()) {
+            ItemStack stack = slot.getItemStack();
+
+            if (slot.isRecipe() || stack.isEmpty()) {
+                continue;
+            }
+
+            float xOffset = random.nextFloat() * 0.8f + 0.1f;
+            float yOffset = random.nextFloat() * 0.8f + 0.1f;
+            float zOffset = random.nextFloat() * 0.8f + 0.1f;
+
+            ItemEntity entityItem = new ItemEntity(
+                    world,
+                    pos.getX() + xOffset,
+                    pos.getY() + yOffset,
+                    pos.getZ() + zOffset,
+                    stack.copy()
+            );
+
+            entityItem.setDeltaMovement(
+                    random.nextGaussian() * ACCEL,
+                    random.nextGaussian() * ACCEL + 0.2f,
+                    random.nextGaussian() * ACCEL
+            );
+
+            world.addFreshEntity(entityItem);
+        }
+    }
+
+    @Override
+    public int[] getSlotsForFace(Direction facing) {
+        return slotsForFace.computeIfAbsent(facing, side ->
+                inventory.values().stream()
+                        .filter(slot -> slot.canInsert(side) || slot.canExtract(side))
+                        .mapToInt(InventorySlot::getIndex)
+                        .toArray()
+        );
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(
+            int index,
+            ItemStack itemStack,
+            Direction direction
+    ) {
+        if (!canPlaceItem(index, itemStack)) {
+            return false;
+        }
+
+        InventorySlot slot = this.getSlot(index);
+        return slot != null && slot.canInsert(direction);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(
+            int index,
+            ItemStack itemStack,
+            Direction direction
+    ) {
+        InventorySlot slot = this.getSlot(index);
+        return slot != null && slot.canExtract(direction);
+    }
 }

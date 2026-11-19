@@ -5,25 +5,37 @@ import dragonshoard.binnie.core.gui.BinnieCoreGUI;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.component.IInteraction;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 class ComponentBinnieCoreGUI extends MachineComponent implements IInteraction.RightClick {
-	private final BinnieCoreGUI id;
 
-	public ComponentBinnieCoreGUI(final Machine machine, final BinnieCoreGUI id) {
-		super(machine);
-		this.id = id;
-	}
+    private final BinnieCoreGUI id;
 
-	@Override
-	public void onRightClick(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-		if (!player.isSneaking()) {
-			BinnieCore.getBinnieProxy().openGui(this.id, player, pos);
-		}
-	}
+    public ComponentBinnieCoreGUI(Machine machine, BinnieCoreGUI id) {
+        super(machine);
+        this.id = id;
+    }
+
+    @Override
+    public void onRightClick(
+            Level world,
+            BlockPos pos,
+            BlockState state,
+            Player player,
+            InteractionHand hand,
+            Direction facing,
+            float hitX,
+            float hitY,
+            float hitZ
+    ) {
+        if (!player.isShiftKeyDown()) {
+            BinnieCore.getBinnieProxy().openGui(this.id, player, pos);
+        }
+    }
 }

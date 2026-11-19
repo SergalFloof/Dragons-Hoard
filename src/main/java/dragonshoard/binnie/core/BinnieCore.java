@@ -167,8 +167,8 @@ public final class BinnieCore extends AbstractMod {
 
 	@Mod.EventHandler
 	public void preInit(final FMLPreInitializationEvent evt) {
-		MinecraftForge.EVENT_BUS.register(dragonshoard.binnie.LIQUID);
-		dragonshoard.binnie.CONFIGURATION.registerConfiguration(ConfigurationMods.class, this);
+		MinecraftForge.EVENT_BUS.register(Binnie.LIQUID);
+		Binnie.CONFIGURATION.registerConfiguration(ConfigurationMods.class, this);
 		for (IModuleContainer container : ForestryAPI.moduleManager.getContainers()) {
 			if (!(container instanceof ModuleContainer)) {
 				continue;
@@ -205,15 +205,12 @@ public final class BinnieCore extends AbstractMod {
 
 	@Override
 	protected void registerModules() {
-		for (final ManagerBase baseManager : dragonshoard.binnie.MANAGERS) {
+		for (final ManagerBase baseManager : Binnie.MANAGERS) {
 			this.addModule(baseManager);
 		}
 		this.addModule(new ModuleCraftGUI());
 		this.addModule(new ModuleStorage());
 		this.addModule(new ModuleItems());
-		if (Loader.isModLoaded(Constants.BCLIB_MOD_ID)) {
-			this.addModule(new ModuleTrigger());
-		}
 		if (ExtraBeesIntegration.isLoaded()) {
 			this.addModule(new ExtraBeesIntegration());
 		}
@@ -268,7 +265,7 @@ public final class BinnieCore extends AbstractMod {
 		/*if (event.map.getTextureType() == 0) {
 			dragonshoard.binnie.Liquid.reloadIcons(event.map);
 		}*/
-		dragonshoard.binnie.RESOURCE.registerSprites();
+		Binnie.RESOURCE.registerSprites();
 	}
 
 	@SubscribeEvent

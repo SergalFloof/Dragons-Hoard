@@ -9,63 +9,65 @@ import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.Widget;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Control extends Widget implements ITooltipHelp, ITooltip {
-	private final List<String> helpStrings;
-	private final List<String> tooltipStrings;
 
-	public Control(IWidget parent, int xPos, int yPos, int width, int height) {
-		super(parent);
-		this.helpStrings = new ArrayList<>();
-		this.tooltipStrings = new ArrayList<>();
-		this.position = new Point(xPos, yPos);
-		this.size = new Point(width, height);
-	}
+    private final List<String> helpStrings;
+    private final List<String> tooltipStrings;
 
-	public Control(IWidget parent, IArea area) {
-		this(parent, area.xPos(), area.yPos(), area.width(), area.height());
-	}
+    public Control(IWidget parent, int xPos, int yPos, int width, int height) {
+        super(parent);
+        this.helpStrings = new ArrayList<>();
+        this.tooltipStrings = new ArrayList<>();
+        this.position = new Point(xPos, yPos);
+        this.size = new Point(width, height);
+    }
 
-	public void addHelp(final String string) {
-		this.helpStrings.add(string);
-	}
+    public Control(IWidget parent, IArea area) {
+        this(parent, area.xPos(), area.yPos(), area.width(), area.height());
+    }
 
-	public void addHelp(final String[] strings) {
-		for (final String string : strings) {
-			this.addHelp(string);
-		}
-	}
+    public void addHelp(String string) {
+        this.helpStrings.add(string);
+    }
 
-	public void addTooltip(final String string) {
-		this.addAttribute(Attribute.MOUSE_OVER);
-		this.tooltipStrings.add(string);
-	}
+    public void addHelp(String[] strings) {
+        for (String string : strings) {
+            this.addHelp(string);
+        }
+    }
 
-	public void addTooltip(final String[] strings) {
-		for (final String string : strings) {
-			this.addTooltip(string);
-		}
-	}
+    public void addTooltip(String string) {
+        this.addAttribute(Attribute.MOUSE_OVER);
+        this.tooltipStrings.add(string);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getHelpTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.add(this.helpStrings);
-	}
+    public void addTooltip(String[] strings) {
+        for (String string : strings) {
+            this.addTooltip(string);
+        }
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.add(this.tooltipStrings);
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getHelpTooltip(Tooltip tooltip, TooltipFlag tooltipFlag) {
+        tooltip.add(this.helpStrings);
+    }
 
-	public Window getWindow() {
-		return (Window) this.getTopParent();
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag) {
+        tooltip.add(this.tooltipStrings);
+    }
+
+    public Window getWindow() {
+        return (Window) this.getTopParent();
+    }
 }

@@ -8,39 +8,50 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.minecraft.EnumColor;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 class ControlColourSelector extends Control implements ITooltip, IControlValue<EnumColor> {
-	private EnumColor value;
 
-	public ControlColourSelector(final IWidget parent, final int x, final int y, final int w, final int h, final EnumColor value) {
-		super(parent, x, y, w, h);
-		this.setValue(value);
-		this.addAttribute(Attribute.MOUSE_OVER);
-	}
+    private EnumColor value;
 
-	@Override
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.add(this.value.toString());
-	}
+    public ControlColourSelector(
+            IWidget parent,
+            int x,
+            int y,
+            int width,
+            int height,
+            EnumColor value
+    ) {
+        super(parent, x, y, width, height);
+        this.setValue(value);
+        this.addAttribute(Attribute.MOUSE_OVER);
+    }
 
-	@Override
-	public EnumColor getValue() {
-		return this.value;
-	}
+    @Override
+    public void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag) {
+        tooltip.add(this.value.toString());
+    }
 
-	@Override
-	public void setValue(final EnumColor value) {
-		this.value = value;
-		this.setColor(this.getValue().getColor());
-	}
+    @Override
+    public EnumColor getValue() {
+        return this.value;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		super.onRenderBackground(guiWidth, guiHeight);
-		RenderUtil.drawGradientRect(this.getArea(), -16777216 + this.value.getColor(), -16777216 + this.value.getColor());
-	}
+    @Override
+    public void setValue(EnumColor value) {
+        this.value = value;
+        this.setColor(value.getColor());
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        super.onRenderBackground(guiWidth, guiHeight);
+
+        int color = -16777216 + this.value.getColor();
+        RenderUtil.drawGradientRect(this.getArea(), color, color);
+    }
 }

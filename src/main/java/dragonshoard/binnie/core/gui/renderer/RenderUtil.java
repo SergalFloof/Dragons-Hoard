@@ -1,218 +1,343 @@
 package dragonshoard.binnie.core.gui.renderer;
 
-import dragonshoard.binnie.core.BinnieCore;
+import com.google.common.base.Preconditions;
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
-import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.core.ForestryAPI;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.RenderItem;
-import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fluids.Fluid;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.client.config.GuiUtils;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import org.joml.Quaternionf;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-@SideOnly(Side.CLIENT)
-public class RenderUtil {
+@OnlyIn(Dist.CLIENT)
+public final class RenderUtil {
 
-	private RenderUtil() {
+    @Nullable
+    private static GuiGraphics guiGraphics;
 
-	}
+    private RenderUtil() {
+    }
 
-	public static void drawItem(final Point pos, final ItemStack itemStack) {
-		drawItem(pos, itemStack, false);
-	}
+    /**
+     * Supplies the GuiGraphics instance for the current GUI render pass.
+     */
+    public static void setGuiGraphics(GuiGraphics graphics) {
+        guiGraphics = graphics;
+    }
 
-	public static void drawItem(final Point pos, final ItemStack itemStack, final boolean rotating) {
-		GlStateManager.enableBlend();
-		GlStateManager.enableDepth();
-		GlStateManager.pushAttrib();
-		Preconditions.checkNotNull(itemStack);
-		Minecraft minecraft = Minecraft.getMinecraft();
-		RenderHelper.enableGUIStandardItemLighting();
-		RenderItem renderItem = minecraft.getRenderItem();
-		FontRenderer font = getFontRenderer(minecraft, itemStack);
+    /**
+     * Clears the active GuiGraphics instance after rendering.
+     */
+    public static void clearGuiGraphics() {
+        guiGraphics = null;
+    }
 
-		if (rotating) {
-			GlStateManager.pushMatrix();
-			final float phase = Minecraft.getSystemTime() / 20;
-			/** {@link RenderItem#setupGuiTransform(int, int, boolean)} It adds 100 to zLevel from
-			 * {@link RenderItem#renderItemAndEffectIntoGUI(net.minecraft.entity.EntityLivingBase, net.minecraft.item.ItemStack, int, int)}.
-			 * So z=150
-			 **/
-			GlStateManager.translate(8, 8, 150);
-			GlStateManager.rotate(phase, 0, -0.866f, 0.5f);
-			GlStateManager.translate(-8, -8, -150);
-		}
+    @Nullable
+    public static GuiGraphics getGuiGraphics() {
+        return guiGraphics;
+    }
 
-		renderItem.renderItemAndEffectIntoGUI(null, itemStack, pos.xPos(), pos.yPos());
-		if (rotating) {
-			GlStateManager.popMatrix();
-		}
-		renderItem.renderItemOverlayIntoGUI(font, itemStack, pos.xPos(), pos.yPos(), null);
+    private static GuiGraphics getGraphics() {
+        return Preconditions.checkNotNull(
+                guiGraphics,
+                "RenderUtil was called outside an active GUI render pass."
+        );
+    }
 
-		RenderHelper.disableStandardItemLighting();
-		GlStateManager.popAttrib();
-		GlStateManager.disableBlend();
-		GlStateManager.disableDepth();
-	}
+    public static void drawItem(Point pos, ItemStack itemStack) {
+        drawItem(pos, itemStack, false);
+    }
 
-	private static FontRenderer getFontRenderer(Minecraft minecraft, ItemStack ingredient) {
-		FontRenderer fontRenderer = ingredient.getItem().getFontRenderer(ingredient);
-		if (fontRenderer == null) {
-			fontRenderer = minecraft.fontRenderer;
-		}
-		return fontRenderer;
-	}
+    public static void drawItem(Point pos, ItemStack itemStack, boolean rotating) {
+        Preconditions.checkNotNull(itemStack);
 
-	public static void drawTexture(double xCoord, double yCoord, TextureAtlasSprite textureSprite, int maskTop, int maskRight, double zLevel) {
-		double uMin = textureSprite.getMinU();
-		double uMax = textureSprite.getMaxU();
-		double vMin = textureSprite.getMinV();
-		double vMax = textureSprite.getMaxV();
-		uMax = uMax - maskRight / 16.0 * (uMax - uMin);
-		vMax = vMax - maskTop / 16.0 * (vMax - vMin);
+        if (itemStack.isEmpty()) {
+            return;
+        }
 
-		Tessellator tessellator = Tessellator.getInstance();
-		BufferBuilder bufferBuilder = tessellator.getBuffer();
-		bufferBuilder.begin(7, DefaultVertexFormats.POSITION_TEX);
-		bufferBuilder.pos(xCoord, yCoord + 16, zLevel).tex(uMin, vMax).endVertex();
-		bufferBuilder.pos(xCoord + 16 - maskRight, yCoord + 16, zLevel).tex(uMax, vMax).endVertex();
-		bufferBuilder.pos(xCoord + 16 - maskRight, yCoord + maskTop, zLevel).tex(uMax, vMin).endVertex();
-		bufferBuilder.pos(xCoord, yCoord + maskTop, zLevel).tex(uMin, vMin).endVertex();
-		tessellator.draw();
-	}
+        GuiGraphics graphics = getGraphics();
+        Minecraft minecraft = Minecraft.getInstance();
+        PoseStack poseStack = graphics.pose();
 
-	public static void setColour(final int hexColour) {
-		int a = (hexColour & 0xFF000000) >> 24;
-		final int r = (hexColour & 0xFF0000) >> 16;
-		final int g = (hexColour & 0xFF00) >> 8;
-		final int b = hexColour & 0xFF;
-		if (a < 0) {
-			a += 256;
-		}
-		if (a > 0 && a != 255) {
-			GlStateManager.color(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
-		} else {
-			GlStateManager.color(r / 255.0f, g / 255.0f, b / 255.0f);
-		}
-	}
+        poseStack.pushPose();
 
-	public static int getTextWidth(final String text) {
-		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
-		return fontRenderer.getStringWidth(text);
-	}
+        if (rotating) {
+            float phase = (System.currentTimeMillis() / 20L) % 360L;
 
-	public static int getTextHeight() {
-		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
-		return (fontRenderer == null) ? 0 : fontRenderer.FONT_HEIGHT;
-	}
+            poseStack.translate(8.0F, 8.0F, 150.0F);
+            poseStack.mulPose(
+                    new Quaternionf().rotationAxis(
+                            (float) Math.toRadians(phase),
+                            0.0F,
+                            -0.866F,
+                            0.5F
+                    )
+            );
+            poseStack.translate(-8.0F, -8.0F, -150.0F);
+        }
 
-	public static void drawText(final IPoint pos, final String text, final int colour) {
-		drawText(new Area(pos, new Point(500, 500)), TextJustification.TOP_LEFT, text, colour);
-	}
+        graphics.renderItem(itemStack, pos.xPos(), pos.yPos());
+        graphics.renderItemDecorations(
+                minecraft.font,
+                itemStack,
+                pos.xPos(),
+                pos.yPos()
+        );
 
-	public static void drawText(final IArea area, final TextJustification justification, final String text, final int colour) {
-		final IPoint pos = area.pos();
-		if (area.size().xPos() <= 0.0f) {
-			return;
-		}
-		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
-		final List<String> wrappedStrings = fontRenderer.listFormattedStringToWidth(text, area.size().xPos());
-		final float totalHeight = wrappedStrings.size() * getTextHeight();
-		float posY = pos.yPos();
-		if (area.size().yPos() > totalHeight) {
-			posY += (area.size().yPos() - totalHeight) * justification.getYOffset();
-		}
-		for (final String string : wrappedStrings) {
-			final float stringWidth = getTextWidth(string);
-			float posX = area.size().xPos() - stringWidth;
-			posX *= justification.getXOffset();
-			GlStateManager.disableDepth();
-			fontRenderer.drawString(string, (int) (pos.xPos() + posX), (int) posY, colour);
-			posY += getTextHeight();
-		}
-		GlStateManager.color(1.0f, 1.0f, 1.0f);
-	}
+        poseStack.popPose();
+    }
 
-	public static void drawSolidRect(float left, float top, float right, float bottom, final int color) {
-		GuiUtils.drawGradientRect(0, (int) left, (int) top, (int) right, (int) bottom, color, color);
-	}
+    public static void drawTexture(
+            double xCoord,
+            double yCoord,
+            TextureAtlasSprite sprite,
+            int maskTop,
+            int maskRight,
+            double zLevel
+    ) {
+        GuiGraphics graphics = getGraphics();
 
-	public static void drawSolidRect(final IArea area, final int colour) {
-		drawSolidRect(area.pos().xPos(), area.pos().yPos(), area.pos().xPos() + area.size().xPos(), area.pos().yPos() + area.size().yPos(), 0xFF000000 | colour);
-	}
+        int top = Mth.clamp(maskTop, 0, 16);
+        int right = Mth.clamp(maskRight, 0, 16);
 
-	public static void drawSolidRectWithAlpha(final IArea area, final int color) {
-		drawSolidRect(area.pos().xPos(), area.pos().yPos(), area.pos().xPos() + area.size().xPos(), area.pos().yPos() + area.size().yPos(), color);
-	}
+        if (top >= 16 || right >= 16) {
+            return;
+        }
 
-	public static void drawGradientRect(final IArea area, final int startColor, final int endColor) {
-		GuiUtils.drawGradientRect(0, area.pos().xPos(), area.pos().yPos(), area.pos().xPos() + area.size().xPos(), area.pos().yPos() + area.size().yPos(), startColor, endColor);
-	}
+        graphics.enableScissor(
+                (int) xCoord,
+                (int) (yCoord + top),
+                (int) (xCoord + 16 - right),
+                (int) (yCoord + 16)
+        );
 
-	public static void drawSprite(final Point pos, @Nullable final TextureAtlasSprite icon) {
-		if (icon != null) {
-			BinnieCore.getBinnieProxy().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-			drawTexture(pos.xPos(), pos.yPos(), icon, 0, 0, 0);
-		}
-	}
+        graphics.blit(
+                (int) xCoord,
+                (int) yCoord,
+                (int) zLevel,
+                16,
+                16,
+                sprite
+        );
 
-	public static void drawGuiSprite(final Point pos, @Nullable final TextureAtlasSprite icon) {
-		if (icon != null) {
-			BinnieCore.getBinnieProxy().bindTexture(ForestryAPI.textureManager.getGuiTextureMap());
-			drawTexture(pos.xPos(), pos.yPos(), icon, 0, 0, 0);
-		}
-	}
+        graphics.disableScissor();
+    }
 
-	public static void drawFluid(Point pos, @Nullable FluidStack fluidStack) {
-		GlStateManager.enableBlend();
-		GlStateManager.enableAlpha();
+   
 
-		Minecraft minecraft = Minecraft.getMinecraft();
-		if (fluidStack != null) {
-			Fluid fluid = fluidStack.getFluid();
-			if (fluid != null) {
-				TextureAtlasSprite stillSprite = getStillFluidSprite(minecraft, fluid);
+    public static void setColour(int hexColour) {
+        GuiGraphics graphics = getGraphics();
 
-				int fluidColor = fluid.getColor(fluidStack);
+        float alpha = ((hexColour >>> 24) & 0xFF) / 255.0F;
+        float red = ((hexColour >>> 16) & 0xFF) / 255.0F;
+        float green = ((hexColour >>> 8) & 0xFF) / 255.0F;
+        float blue = (hexColour & 0xFF) / 255.0F;
 
-				minecraft.renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-				setColour(fluidColor);
-				drawTexture(pos.xPos(), pos.yPos(), stillSprite, 0, 0, 100);
-			}
-		}
+        if (((hexColour >>> 24) & 0xFF) == 0) {
+            alpha = 1.0F;
+        }
 
-		GlStateManager.color(1, 1, 1, 1);
-	}
+        graphics.setColor(red, green, blue, alpha);
+    }
 
-	private static TextureAtlasSprite getStillFluidSprite(Minecraft minecraft, Fluid fluid) {
-		TextureMap textureMapBlocks = minecraft.getTextureMapBlocks();
-		ResourceLocation fluidStill = fluid.getStill();
-		TextureAtlasSprite fluidStillSprite = null;
-		if (fluidStill != null) {
-			fluidStillSprite = textureMapBlocks.getTextureExtry(fluidStill.toString());
-		}
-		if (fluidStillSprite == null) {
-			fluidStillSprite = textureMapBlocks.getMissingSprite();
-		}
-		return fluidStillSprite;
-	}
+    public static int getTextWidth(String text) {
+        return Minecraft.getInstance().font.width(text);
+    }
+
+    public static int getTextHeight() {
+        Font font = Minecraft.getInstance().font;
+        return font != null ? font.lineHeight : 0;
+    }
+
+    public static void drawText(IPoint pos, String text, int colour) {
+        drawText(
+                new Area(pos, new Point(500, 500)),
+                TextJustification.TOP_LEFT,
+                text,
+                colour
+        );
+    }
+
+    public static void drawText(
+            IArea area,
+            TextJustification justification,
+            String text,
+            int colour
+    ) {
+        if (area.size().xPos() <= 0.0F) {
+            return;
+        }
+
+        GuiGraphics graphics = getGraphics();
+        Font font = Minecraft.getInstance().font;
+
+        List<net.minecraft.util.FormattedCharSequence> wrappedStrings =
+                font.split(
+                        Component.literal(text),
+                        area.size().xPos()
+                );
+
+        float totalHeight = wrappedStrings.size() * getTextHeight();
+        float posY = area.pos().yPos();
+
+        if (area.size().yPos() > totalHeight) {
+            posY += (area.size().yPos() - totalHeight)
+                    * justification.getYOffset();
+        }
+
+        for (net.minecraft.util.FormattedCharSequence line : wrappedStrings) {
+            float stringWidth = font.width(line);
+
+            float posX = area.size().xPos() - stringWidth;
+            posX *= justification.getXOffset();
+
+            graphics.drawString(
+                    font,
+                    line,
+                    (int) (area.pos().xPos() + posX),
+                    (int) posY,
+                    colour,
+                    false
+            );
+
+            posY += getTextHeight();
+        }
+    }
+
+    public static void drawSolidRect(
+            float left,
+            float top,
+            float right,
+            float bottom,
+            int color
+    ) {
+        getGraphics().fill(
+                (int) left,
+                (int) top,
+                (int) right,
+                (int) bottom,
+                color
+        );
+    }
+
+    public static void drawSolidRect(IArea area, int colour) {
+        drawSolidRect(
+                area.pos().xPos(),
+                area.pos().yPos(),
+                area.pos().xPos() + area.size().xPos(),
+                area.pos().yPos() + area.size().yPos(),
+                0xFF000000 | colour
+        );
+    }
+
+    public static void drawSolidRectWithAlpha(IArea area, int color) {
+        drawSolidRect(
+                area.pos().xPos(),
+                area.pos().yPos(),
+                area.pos().xPos() + area.size().xPos(),
+                area.pos().yPos() + area.size().yPos(),
+                color
+        );
+    }
+
+    public static void drawGradientRect(
+            IArea area,
+            int startColor,
+            int endColor
+    ) {
+        getGraphics().fillGradient(
+                area.pos().xPos(),
+                area.pos().yPos(),
+                area.pos().xPos() + area.size().xPos(),
+                area.pos().yPos() + area.size().yPos(),
+                startColor,
+                endColor
+        );
+    }
+
+    public static void drawSprite(Point pos, @Nullable TextureAtlasSprite icon) {
+        if (icon != null) {
+            drawTexture(
+                    pos.xPos(),
+                    pos.yPos(),
+                    icon,
+                    0,
+                    0,
+                    0
+            );
+        }
+    }
+
+    public static void drawGuiSprite(Point pos, @Nullable TextureAtlasSprite icon) {
+        if (icon != null) {
+            drawTexture(
+                    pos.xPos(),
+                    pos.yPos(),
+                    icon,
+                    0,
+                    0,
+                    0
+            );
+        }
+    }
+
+    public static void drawFluid(Point pos, @Nullable FluidStack fluidStack) {
+        if (fluidStack == null || fluidStack.isEmpty()) {
+            return;
+        }
+
+        Fluid fluid = fluidStack.getFluid();
+        IClientFluidTypeExtensions extensions =
+                IClientFluidTypeExtensions.of(fluid);
+
+        net.minecraft.resources.ResourceLocation stillTexture =
+                extensions.getStillTexture(fluidStack);
+
+        if (stillTexture == null) {
+            return;
+        }
+
+        TextureAtlasSprite stillSprite =
+                Minecraft.getInstance()
+                        .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                        .apply(stillTexture);
+
+        int fluidColor = extensions.getTintColor(fluidStack);
+
+        GuiGraphics graphics = getGraphics();
+
+        float red = ((fluidColor >>> 16) & 0xFF) / 255.0F;
+        float green = ((fluidColor >>> 8) & 0xFF) / 255.0F;
+        float blue = (fluidColor & 0xFF) / 255.0F;
+        float alpha = ((fluidColor >>> 24) & 0xFF) / 255.0F;
+
+        graphics.setColor(red, green, blue, alpha);
+
+        drawTexture(pos.xPos(), pos.yPos(), stillSprite, 0, 0, 100);
+
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
 }

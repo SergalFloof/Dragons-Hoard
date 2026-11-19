@@ -2,106 +2,118 @@ package dragonshoard.binnie.core.machines.inventory;
 
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
 
 public class InventorySlot extends BaseSlot<ItemStack> {
-	private ItemStack content;
-	private Type type;
 
-	public InventorySlot(final int index, final ResourceLocation unlocLocation) {
-		super(index, unlocLocation);
-		this.content = ItemStack.EMPTY;
-		this.type = Type.Standard;
-	}
+    private ItemStack content;
+    private Type type;
 
-	public boolean isFake() {
-		return false;
-	}
+    public InventorySlot(int index, ResourceLocation unlocLocation) {
+        super(index, unlocLocation);
+        this.content = ItemStack.EMPTY;
+        this.type = Type.Standard;
+    }
 
-	@Override
-	@Nonnull
-	public ItemStack getContent() {
-		return this.content.isEmpty() ? ItemStack.EMPTY : this.content;
-	}
+    public boolean isFake() {
+        return false;
+    }
 
-	public void setContent(final ItemStack itemStack) {
-		this.content = itemStack;
-	}
+    @Override
+    @Nonnull
+    public ItemStack getContent() {
+        return this.content.isEmpty() ? ItemStack.EMPTY : this.content;
+    }
 
-	public ItemStack getItemStack() {
-		return this.content;
-	}
+    public void setContent(ItemStack itemStack) {
+        this.content = itemStack;
+    }
 
-	public ItemStack decrStackSize(final int amount) {
-		if (this.content.isEmpty()) {
-			return ItemStack.EMPTY;
-		}
-		if (this.content.getCount() <= amount) {
-			ItemStack stack = this.content.copy();
-			this.content = ItemStack.EMPTY;
-			return stack;
-		}
-		ItemStack stack = this.content.copy();
-		content.shrink(amount);
-		stack.setCount(amount);
-		return stack;
-	}
+    public ItemStack getItemStack() {
+        return this.content;
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound slotNBT) {
-		if (slotNBT.hasKey("item")) {
-			final NBTTagCompound itemNBT = slotNBT.getCompoundTag("item");
-			this.content = new ItemStack(itemNBT);
-		} else {
-			this.content = ItemStack.EMPTY;
-		}
-	}
+    public ItemStack decrStackSize(int amount) {
+        if (this.content.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound slotNBT) {
-		final NBTTagCompound itemNBT = new NBTTagCompound();
-		if (!this.content.isEmpty()) {
-			this.content.writeToNBT(itemNBT);
-		}
-		slotNBT.setTag("item", itemNBT);
-		return slotNBT;
-	}
+        if (this.content.getCount() <= amount) {
+            ItemStack stack = this.content.copy();
+            this.content = ItemStack.EMPTY;
+            return stack;
+        }
 
-	@Override
-	public SlotValidator getValidator() {
-		return (SlotValidator) super.getValidator();
-	}
+        ItemStack stack = this.content.copy();
+        this.content.shrink(amount);
+        stack.setCount(amount);
+        return stack;
+    }
 
-	public void setType(final Type type) {
-		this.type = type;
-		if (type == Type.Recipe) {
-			//this.setReadOnly();
-			this.forbidInteraction();
-		}
-	}
+    @Override
+    public void readFromNBT(CompoundTag slotNBT) {
+        if (slotNBT.contains("item", CompoundTag.TAG_COMPOUND)) {
+            this.content = ItemStack.of(slotNBT.getCompound("item"));
+        } else {
+            this.content = ItemStack.EMPTY;
+        }
+    }
 
-	public boolean isRecipe() {
-		return this.type == Type.Recipe;
-	}
+    @Override
+    public CompoundTag writeToNBT(CompoundTag slotNBT) {
+        CompoundTag itemNBT = new CompoundTag();
 
-	@Override
-	public String getName() {
-		SlotValidator validator = getValidator();
-		if (validator != null) {
-			return I18N.localise(ModId.CORE, "gui.slot.validated", validator.getTooltip());
-		}
-		if (this.unlocLocation == null) {
-			return "";
-		}
-		return I18N.localise(this.unlocLocation);
-	}
+        if (!this.content.isEmpty()) {
+            this.content.save(itemNBT);
+        }
 
-	public enum Type {
-		Standard,
-		Recipe
-	}
+        slotNBT.put("item", itemNBT);
+        return slotNBT;
+    }
+
+    @Override
+    public SlotValidator getValidator() {
+        return (SlotValidator) super.getValidator();
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+
+        if (type == Type.Recipe) {
+            this.forbidInteraction();
+        }
+    }
+
+    public boolean isRecipe() {
+        return this.type == Type.Recipe;
+    }
+
+    @Override
+    public String getName() {
+        SlotValidator validator = getValidator();
+
+        if (validator != null) {
+            return I18N.localise(
+                    ModId.CORE,
+                    "gui.slot.validated",
+                    validator.getTooltip()
+            );
+        }
+
+        if (this.unlocLocation == null) {
+            return "";
+        }
+
+        return I18N.localise(this.unlocLocation);
+    }
+
+    public enum Type {
+        Standard,
+        Recipe
+    }
 }
