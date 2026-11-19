@@ -49,7 +49,24 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, FabricatorRecipeWrapper wrapper, IFocusGroup focuses) {
-        var recipe = wrapper.getRecipe();
+        var smeltingRecipe = wrapper.getSmeltingRecipe();
+        if (smeltingRecipe != null) {
+            builder.addInputSlot(28, 18)
+                    .addItemStack(smeltingRecipe.getResource());
+
+            FluidStack moltenProduct = smeltingRecipe.getProduct();
+            if (moltenProduct != null && !moltenProduct.isEmpty()) {
+                builder.addOutputSlot(92, 18)
+                        .setFluidRenderer(10000, false, 16, 16)
+                        .addIngredient(ForgeTypes.FLUID_STACK, moltenProduct);
+            }
+            return;
+        }
+
+        var recipe = wrapper.getFabricatorRecipe();
+        if (recipe == null) {
+            return;
+        }
 
         if (!recipe.getPlan().isEmpty()) {
             builder.addInputSlot(118, 0).addItemStack(recipe.getPlan());
