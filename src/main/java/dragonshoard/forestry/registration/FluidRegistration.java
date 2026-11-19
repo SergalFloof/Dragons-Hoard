@@ -4,6 +4,7 @@ package dragonshoard.forestry.registration;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -12,7 +13,12 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientExtensionsEvent;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
@@ -281,6 +287,50 @@ public final class FluidRegistration {
 
         public int getColor() {
             return (this.red << 16) | (this.green << 8) | this.blue;
+        }
+    }
+
+    @Mod.EventBusSubscriber(
+            modid = dragonshoard.DragonsHoard.MOD_ID,
+            bus = Mod.EventBusSubscriber.Bus.MOD,
+            value = Dist.CLIENT
+    )
+    public static final class ClientEvents {
+
+        private ClientEvents() {
+        }
+
+        @SubscribeEvent
+        public static void registerFluidClientExtensions(
+                RegisterClientExtensionsEvent event
+        ) {
+            for (Fluids fluid : Fluids.values()) {
+                FluidEntry entry = FluidRegistration.get(fluid.getTag());
+                if (entry == null) {
+                    continue;
+                }
+
+                event.registerFluidType(
+                        new IClientFluidTypeExtensions() {
+                            @Override
+                            public ResourceLocation getStillTexture() {
+                                return fluid.getStillTexture();
+                            }
+
+                            // Forestry currently supplies still sprites only.
+                            @Override
+                            public ResourceLocation getFlowingTexture() {
+                                return fluid.getStillTexture();
+                            }
+
+                            @Override
+                            public int getTintColor() {
+                                return 0xFFFFFFFF;
+                            }
+                        },
+                        entry.type.get()
+                );
+            }
         }
     }
 }
