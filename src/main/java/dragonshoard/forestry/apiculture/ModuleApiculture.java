@@ -755,7 +755,8 @@ public class ModuleApiculture extends BlankForestryModule {
                 "alveary_heater",
                 new ItemStack(BlockRegistration.ALVEARY_HEATER.get()),
                 "#I#", " X ", "YYY",
-                '#', new ItemStack(ItemRegistration.THERMIONIC_TUBES.get()),
+                '#', ItemRegistration.THERMIONIC_TUBES.get().get(
+                        dragonshoard.forestry.core.items.EnumElectronTube.GOLD, 1),
                 'X', alvearyPlain,
                 'I', OreDictUtil.INGOT_IRON,
                 'Y', Items.STONE
