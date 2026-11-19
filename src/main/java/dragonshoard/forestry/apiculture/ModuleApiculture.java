@@ -737,7 +737,8 @@ public class ModuleApiculture extends BlankForestryModule {
                 "alveary_swarmer",
                 new ItemStack(BlockRegistration.ALVEARY_SWARMER.get()),
                 "#G#", " X ", "#G#",
-                '#', new ItemStack(ItemRegistration.THERMIONIC_TUBES.get()),
+                '#', ItemRegistration.THERMIONIC_TUBES.get().get(
+                        dragonshoard.forestry.core.items.EnumElectronTube.DIAMOND, 1),
                 'X', alvearyPlain,
                 'G', OreDictUtil.INGOT_GOLD
         );
@@ -745,7 +746,8 @@ public class ModuleApiculture extends BlankForestryModule {
                 "alveary_fan",
                 new ItemStack(BlockRegistration.ALVEARY_FAN.get()),
                 "I I", " X ", "I#I",
-                '#', new ItemStack(ItemRegistration.THERMIONIC_TUBES.get()),
+                '#', ItemRegistration.THERMIONIC_TUBES.get().get(
+                        dragonshoard.forestry.core.items.EnumElectronTube.GOLD, 1),
                 'X', alvearyPlain,
                 'I', OreDictUtil.INGOT_IRON
         );
