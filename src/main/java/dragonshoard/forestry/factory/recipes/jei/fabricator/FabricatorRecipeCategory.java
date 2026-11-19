@@ -1,10 +1,12 @@
 package dragonshoard.forestry.factory.recipes.jei.fabricator;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
+import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
 import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.forge.ForgeTypes;
@@ -14,8 +16,12 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.fluids.FluidStack;
 
 public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorRecipeWrapper> {
@@ -55,7 +61,10 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
             for (var smelting : FabricatorSmeltingRecipeManager.recipes) {
                 FluidStack product = smelting.getProduct();
                 if (product != null && product.getFluid() == liquid.getFluid()) {
-                    smeltingInputs.add(smelting.getResource());
+                    ItemStack resource = smelting.getResource();
+                    if (resource != null && !resource.isEmpty()) {
+                        smeltingInputs.add(resource);
+                    }
                 }
             }
         }
@@ -66,14 +75,34 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
         builder.addOutputSlot(118, 36).addItemStack(recipe.getRecipeOutput());
 
         var ingredients = recipe.getIngredients();
+        var oreDicts = recipe.getOreDicts();
         int width = recipe.getWidth();
         int height = recipe.getHeight();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int index = x + y * width;
-                if (index < ingredients.size() && !ingredients.get(index).isEmpty()) {
+                if (index >= ingredients.size()) {
+                    continue;
+                }
+
+                List<ItemStack> acceptedStacks = new ArrayList<>(ingredients.get(index));
+
+                // Resolve legacy OreDictionary ingredients to modern item tags,
+                // otherwise JEI receives an empty slot for these recipe inputs.
+                if (index < oreDicts.size()) {
+                    String oreName = oreDicts.get(index);
+                    if (oreName != null && !oreName.isEmpty()) {
+                        ResourceLocation tagId = ItemStackUtil.getLegacyOreTag(oreName);
+                        if (tagId != null) {
+                            TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
+                            Collections.addAll(acceptedStacks, Ingredient.of(tag).getItems());
+                        }
+                    }
+                }
+
+                if (!acceptedStacks.isEmpty()) {
                     builder.addInputSlot(46 + x * 18, y * 18)
-                            .addItemStacks(ingredients.get(index));
+                            .addItemStacks(acceptedStacks);
                 }
             }
         }
