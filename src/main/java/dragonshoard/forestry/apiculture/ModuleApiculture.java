@@ -644,6 +644,17 @@ public class ModuleApiculture extends BlankForestryModule {
         ItemStack alvearyPlain =
                 new ItemStack(BlockRegistration.ALVEARY_PLAIN.get());
 
+        // Pulsating mesh is crafted from four pulsating propolis.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "pulsating_mesh",
+                ItemCraftingMaterial.createStack("pulsating_mesh", 1),
+                "# #", " # ", "# #",
+                '#', createOverlayStack(
+                        ItemRegistration.PROPOLIS.get(),
+                        EnumPropolis.PULSATING.ordinal()
+                )
+        );
+
         // Apiarist's armor.
         dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
                 "apiarist_hat",
