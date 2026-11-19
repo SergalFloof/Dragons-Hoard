@@ -1,5 +1,8 @@
 package dragonshoard.binnie.core.machines;
 
+import com.google.common.base.Preconditions;
+import com.mojang.authlib.GameProfile;
+
 import dragonshoard.binnie.core.machines.component.IInteraction;
 import dragonshoard.binnie.core.machines.component.IRender;
 import dragonshoard.binnie.core.machines.network.INetwork;
@@ -8,21 +11,24 @@ import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.MessageBase;
 import dragonshoard.binnie.core.network.packet.MessageSyncTile;
 import dragonshoard.binnie.core.network.packet.PacketPayload;
-import com.google.common.base.Preconditions;
-import com.mojang.authlib.GameProfile;
+
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTUtil;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -31,270 +37,365 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Machine implements INetworkedEntity, INbtReadable, INbtWritable, INetwork.TilePacketSync, IMachine, INetwork.GuiNBT {
-	private final MachinePackage machinePackage;
-	private final Map<Class<?>, List<MachineComponent>> componentInterfaceMap;
-	private final Map<Class<?>, MachineComponent> componentMap;
-	private final TileEntity tile;
-	private boolean queuedInventoryUpdate;
-	@Nullable
-	private GameProfile owner;
+public class Machine implements INetworkedEntity,
+        INbtReadable,
+        INbtWritable,
+        INetwork.TilePacketSync,
+        IMachine,
+        INetwork.GuiNBT {
 
-	public Machine(final MachinePackage pack, final TileEntity tile) {
-		this.componentInterfaceMap = new LinkedHashMap<>();
-		this.componentMap = new LinkedHashMap<>();
-		this.queuedInventoryUpdate = false;
-		this.owner = null;
-		this.tile = tile;
-		pack.createMachine(this);
-		this.machinePackage = pack;
-	}
+    private final MachinePackage machinePackage;
+    private final Map<Class<?>, List<MachineComponent>> componentInterfaceMap;
+    private final Map<Class<?>, MachineComponent> componentMap;
+    private final BlockEntity tile;
 
-	@Nullable
-	public static IMachine getMachine(@Nullable final Object inventory) {
-		if (inventory instanceof IMachine) {
-			return (IMachine) inventory;
-		}
-		if (inventory instanceof TileEntityMachine) {
-			return ((TileEntityMachine) inventory).getMachine();
-		}
-		if (inventory instanceof MachineComponent) {
-			return ((MachineComponent) inventory).getMachine();
-		}
-		return null;
-	}
+    private boolean queuedInventoryUpdate;
 
-	@Nullable
-	public static <T> T getInterface(final Class<T> interfac, @Nullable final Object inventory) {
-		final IMachine machine = getMachine(inventory);
-		if (machine != null) {
-			return machine.getInterface(interfac);
-		}
-		if (interfac.isInstance(inventory)) {
-			return interfac.cast(inventory);
-		}
-		return null;
-	}
+    @Nullable
+    private GameProfile owner;
 
-	@Override
-	public void addComponent(final MachineComponent component) {
-		Preconditions.checkNotNull(component, "Can't have a null machine component!");
-		component.setMachine(this);
-		this.componentMap.put(component.getClass(), component);
-		for (final Class<?> inter : component.getComponentInterfaces()) {
-			if (!this.componentInterfaceMap.containsKey(inter)) {
-				this.componentInterfaceMap.put(inter, new ArrayList<>());
-			}
-			this.componentInterfaceMap.get(inter).add(component);
-		}
-	}
+    public Machine(final MachinePackage pack, final BlockEntity tile) {
+        this.componentInterfaceMap = new LinkedHashMap<>();
+        this.componentMap = new LinkedHashMap<>();
+        this.queuedInventoryUpdate = false;
+        this.owner = null;
+        this.tile = tile;
 
-	public Collection<MachineComponent> getComponents() {
-		return this.componentMap.values();
-	}
+        pack.createMachine(this);
+        this.machinePackage = pack;
+    }
 
-	public <T extends MachineComponent> T getComponent(final Class<T> componentClass) {
-		if (this.hasComponent(componentClass)) {
-			return componentClass.cast(this.componentMap.get(componentClass));
-		}
-		throw new IllegalArgumentException("No component found for " + componentClass);
-	}
+    @Nullable
+    public static IMachine getMachine(@Nullable final Object inventory) {
+        if (inventory instanceof IMachine machine) {
+            return machine;
+        }
 
-	@Override
-	@Nullable
-	public <T> T getInterface(final Class<T> interfaceClass) {
-		if (this.hasInterface(interfaceClass)) {
-			return this.getInterfaces(interfaceClass).get(0);
-		}
-		if (interfaceClass.isInstance(this.getPackage())) {
-			return interfaceClass.cast(this.getPackage());
-		}
-		for (final MachineComponent component : this.getComponents()) {
-			if (interfaceClass.isInstance(component)) {
-				return interfaceClass.cast(component);
-			}
-		}
-		return null;
-	}
+        if (inventory instanceof TileEntityMachine tileEntityMachine) {
+            return tileEntityMachine.getMachine();
+        }
 
-	@Override
-	public <T> List<T> getInterfaces(final Class<T> interfaceClass) {
-		final List<T> interfaces = new ArrayList<>();
-		if (!this.hasInterface(interfaceClass)) {
-			return interfaces;
-		}
-		for (final MachineComponent component : this.componentInterfaceMap.get(interfaceClass)) {
-			interfaces.add(interfaceClass.cast(component));
-		}
-		return interfaces;
-	}
+        if (inventory instanceof MachineComponent component) {
+            return component.getMachine();
+        }
 
-	public boolean hasInterface(final Class<?> interfaceClass) {
-		return this.componentInterfaceMap.containsKey(interfaceClass);
-	}
+        return null;
+    }
 
-	public boolean hasComponent(final Class<?> componentClass) {
-		return this.componentMap.containsKey(componentClass);
-	}
+    @Nullable
+    public static <T> T getInterface(
+            final Class<T> interfac,
+            @Nullable final Object inventory
+    ) {
+        final IMachine machine = getMachine(inventory);
 
-	@Override
-	public TileEntity getTileEntity() {
-		return this.tile;
-	}
+        if (machine != null) {
+            return machine.getInterface(interfac);
+        }
 
-	@Override
-	public void writeToPacket(final PacketPayload payload) {
-		for (final MachineComponent component : this.getComponents()) {
-			if (component instanceof INetworkedEntity) {
-				((INetworkedEntity) component).writeToPacket(payload);
-			}
-		}
-	}
+        if (interfac.isInstance(inventory)) {
+            return interfac.cast(inventory);
+        }
 
-	@Override
-	public void readFromPacket(final PacketPayload payload) {
-		for (final MachineComponent component : this.getComponents()) {
-			if (component instanceof INetworkedEntity) {
-				((INetworkedEntity) component).readFromPacket(payload);
-			}
-		}
-	}
+        return null;
+    }
 
-	public void onRightClick(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-		List<IInteraction.RightClick> interfaces = this.getInterfaces(IInteraction.RightClick.class);
-		for (final IInteraction.RightClick component : interfaces) {
-			component.onRightClick(world, pos, state, player, hand, facing, hitX, hitY, hitZ);
-		}
-	}
+    @Override
+    public void addComponent(final MachineComponent component) {
+        Preconditions.checkNotNull(
+                component,
+                "Can't have a null machine component!"
+        );
 
-	@Override
-	public void markDirty() {
-		this.queuedInventoryUpdate = true;
-	}
+        component.setMachine(this);
+        this.componentMap.put(component.getClass(), component);
 
-	public void onUpdate() {
-		if (!this.getWorld().isRemote) {
-			for (final MachineComponent component : this.getComponents()) {
-				component.onUpdate();
-			}
-		} else {
-			//noinspection MethodCallSideOnly
-			updateClient();
-		}
-		if (this.queuedInventoryUpdate) {
-			for (final MachineComponent component : this.getComponents()) {
-				component.onInventoryUpdate();
-			}
-			TileEntity tileEntity = getTileEntity();
-			getWorld().markChunkDirty(tileEntity.getPos(), tileEntity);
-			this.queuedInventoryUpdate = false;
-		}
-	}
+        for (final Class<?> inter : component.getComponentInterfaces()) {
+            this.componentInterfaceMap
+                    .computeIfAbsent(inter, key -> new ArrayList<>())
+                    .add(component);
+        }
+    }
 
-	@SideOnly(Side.CLIENT)
-	private void updateClient() {
-		for (IRender.DisplayTick renders : this.getInterfaces(IRender.DisplayTick.class)) {
-			renders.onDisplayTick(this.getWorld(), this.getTileEntity().getPos(), this.getWorld().rand);
-		}
-	}
+    public Collection<MachineComponent> getComponents() {
+        return this.componentMap.values();
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbttagcompound) {
-		for (final MachineComponent component : this.getComponents()) {
-			component.readFromNBT(nbttagcompound);
-		}
-		this.owner = NBTUtil.readGameProfileFromNBT(nbttagcompound.getCompoundTag("owner"));
-		this.markDirty();
-	}
+    public <T extends MachineComponent> T getComponent(
+            final Class<T> componentClass
+    ) {
+        if (this.hasComponent(componentClass)) {
+            return componentClass.cast(this.componentMap.get(componentClass));
+        }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbttagcompound) {
-		for (final MachineComponent component : this.getComponents()) {
-			component.writeToNBT(nbttagcompound);
-		}
-		if (this.owner != null) {
-			final NBTTagCompound nbt = new NBTTagCompound();
-			NBTUtil.writeGameProfile(nbt, this.owner);
-			nbttagcompound.setTag("owner", nbt);
-		}
-		return nbttagcompound;
-	}
+        throw new IllegalArgumentException(
+                "No component found for " + componentClass
+        );
+    }
 
-	@Override
-	public MachinePackage getPackage() {
-		return this.machinePackage;
-	}
+    @Override
+    @Nullable
+    public <T> T getInterface(final Class<T> interfaceClass) {
+        if (this.hasInterface(interfaceClass)) {
+            return this.getInterfaces(interfaceClass)
+                    .iterator()
+                    .next();
+        }
 
-	@Override
-	public MachineUtil getMachineUtil() {
-		return new MachineUtil(this);
-	}
+        if (interfaceClass.isInstance(this.getPackage())) {
+            return interfaceClass.cast(this.getPackage());
+        }
 
-	@Override
-	public World getWorld() {
-		return this.getTileEntity().getWorld();
-	}
+        for (final MachineComponent component : this.getComponents()) {
+            if (interfaceClass.isInstance(component)) {
+                return interfaceClass.cast(component);
+            }
+        }
 
-	public void onBlockDestroy() {
-		for (final MachineComponent component : this.getComponents()) {
-			component.onDestruction();
-		}
-	}
+        return null;
+    }
 
-	@Override
-	@Nullable
-	public GameProfile getOwner() {
-		return this.owner;
-	}
+    @Override
+    public <T> Collection<T> getInterfaces(final Class<T> interfaceClass) {
+        final List<T> interfaces = new ArrayList<>();
 
-	@Override
-	public void setOwner(final GameProfile owner) {
-		this.owner = owner;
-	}
+        if (!this.hasInterface(interfaceClass)) {
+            return interfaces;
+        }
 
-	@Nullable
-	public MessageBase getRefreshPacket() {
-		final NBTTagCompound nbt = new NBTTagCompound();
-		this.syncToNBT(nbt);
-		if (nbt.isEmpty()) {
-			return null;
-		}
-		return new MessageSyncTile(BinnieCorePacketID.TILE_DESCRIPTION_SYNC.ordinal(), this.getTileEntity(), nbt);
-	}
+        for (final MachineComponent component :
+                this.componentInterfaceMap.get(interfaceClass)) {
+            interfaces.add(interfaceClass.cast(component));
+        }
 
-	@Override
-	public void syncToNBT(final NBTTagCompound nbt) {
-		for (final INetwork.TilePacketSync comp : this.getInterfaces(INetwork.TilePacketSync.class)) {
-			comp.syncToNBT(nbt);
-		}
-	}
+        return interfaces;
+    }
 
-	@Override
-	public void syncFromNBT(final NBTTagCompound nbt) {
-		for (final INetwork.TilePacketSync comp : this.getInterfaces(INetwork.TilePacketSync.class)) {
-			comp.syncFromNBT(nbt);
-		}
-	}
+    public boolean hasInterface(final Class<?> interfaceClass) {
+        return this.componentInterfaceMap.containsKey(interfaceClass);
+    }
 
-	@Override
-	public void receiveGuiNBTOnServer(final EntityPlayer player, final String name, final NBTTagCompound nbt) {
-		for (final INetwork.ReceiveGuiNBT receive : this.getInterfaces(INetwork.ReceiveGuiNBT.class)) {
-			receive.receiveGuiNBTOnServer(player, name, nbt);
-		}
-	}
+    public boolean hasComponent(final Class<?> componentClass) {
+        return this.componentMap.containsKey(componentClass);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void receiveGuiNBTOnClient(EntityPlayer player, String name, NBTTagCompound nbt) {
-		for (final INetwork.ReceiveGuiNBT receive : this.getInterfaces(INetwork.ReceiveGuiNBT.class)) {
-			receive.receiveGuiNBTOnClient(player, name, nbt);
-		}
-	}
+    @Override
+    public BlockEntity getTileEntity() {
+        return this.tile;
+    }
 
-	@Override
-	public void sendGuiNBTToClient(final Map<String, NBTTagCompound> data) {
-		for (final INetwork.SendGuiNBT send : this.getInterfaces(INetwork.SendGuiNBT.class)) {
-			send.sendGuiNBTToClient(data);
-		}
-	}
+    @Override
+    public void writeToPacket(final PacketPayload payload) {
+        for (final MachineComponent component : this.getComponents()) {
+            if (component instanceof INetworkedEntity networkedEntity) {
+                networkedEntity.writeToPacket(payload);
+            }
+        }
+    }
+
+    @Override
+    public void readFromPacket(final PacketPayload payload) {
+        for (final MachineComponent component : this.getComponents()) {
+            if (component instanceof INetworkedEntity networkedEntity) {
+                networkedEntity.readFromPacket(payload);
+            }
+        }
+    }
+
+    public void onRightClick(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            Player player,
+            InteractionHand hand,
+            Direction facing,
+            float hitX,
+            float hitY,
+            float hitZ
+    ) {
+        Collection<IInteraction.RightClick> interfaces =
+                this.getInterfaces(IInteraction.RightClick.class);
+
+        for (final IInteraction.RightClick component : interfaces) {
+            component.onRightClick(
+                    level,
+                    pos,
+                    state,
+                    player,
+                    hand,
+                    facing,
+                    hitX,
+                    hitY,
+                    hitZ
+            );
+        }
+    }
+
+    @Override
+    public void markDirty() {
+        this.queuedInventoryUpdate = true;
+    }
+
+    public void onUpdate() {
+        Level level = this.getWorld();
+
+        if (!level.isClientSide) {
+            for (final MachineComponent component : this.getComponents()) {
+                component.onUpdate();
+            }
+        } else {
+            updateClient();
+        }
+
+        if (this.queuedInventoryUpdate) {
+            for (final MachineComponent component : this.getComponents()) {
+                component.onInventoryUpdate();
+            }
+
+            this.tile.setChanged();
+            this.queuedInventoryUpdate = false;
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private void updateClient() {
+        Level level = this.getWorld();
+        BlockPos pos = this.tile.getBlockPos();
+        RandomSource random = level.random;
+
+        for (IRender.DisplayTick renders :
+                this.getInterfaces(IRender.DisplayTick.class)) {
+            renders.onDisplayTick(level, pos, random);
+        }
+    }
+
+    @Override
+    public void readFromNBT(final CompoundTag nbt) {
+        for (final MachineComponent component : this.getComponents()) {
+            component.readFromNBT(nbt);
+        }
+
+        this.owner = nbt.contains("owner", CompoundTag.TAG_COMPOUND)
+                ? NbtUtils.readGameProfile(nbt.getCompound("owner"))
+                : null;
+
+        this.markDirty();
+    }
+
+    @Override
+    public CompoundTag writeToNBT(final CompoundTag nbt) {
+        for (final MachineComponent component : this.getComponents()) {
+            component.writeToNBT(nbt);
+        }
+
+        if (this.owner != null) {
+            CompoundTag ownerTag = new CompoundTag();
+            NbtUtils.writeGameProfile(ownerTag, this.owner);
+            nbt.put("owner", ownerTag);
+        }
+
+        return nbt;
+    }
+
+    @Override
+    public MachinePackage getPackage() {
+        return this.machinePackage;
+    }
+
+    @Override
+    public MachineUtil getMachineUtil() {
+        return new MachineUtil(this);
+    }
+
+    @Override
+    public Level getWorld() {
+        return Preconditions.checkNotNull(
+                this.tile.getLevel(),
+                "Machine block entity is not attached to a level"
+        );
+    }
+
+    public void onBlockDestroy() {
+        for (final MachineComponent component : this.getComponents()) {
+            component.onDestruction();
+        }
+    }
+
+    @Override
+    @Nullable
+    public GameProfile getOwner() {
+        return this.owner;
+    }
+
+    @Override
+    public void setOwner(final GameProfile owner) {
+        this.owner = owner;
+    }
+
+    @Nullable
+    public MessageBase getRefreshPacket() {
+        CompoundTag nbt = new CompoundTag();
+        this.syncToNBT(nbt);
+
+        if (nbt.isEmpty()) {
+            return null;
+        }
+
+        return new MessageSyncTile(
+                BinnieCorePacketID.TILE_DESCRIPTION_SYNC.ordinal(),
+                this.getTileEntity(),
+                nbt
+        );
+    }
+
+    @Override
+    public void syncToNBT(final CompoundTag nbt) {
+        for (final INetwork.TilePacketSync component :
+                this.getInterfaces(INetwork.TilePacketSync.class)) {
+            component.syncToNBT(nbt);
+        }
+    }
+
+    @Override
+    public void syncFromNBT(final CompoundTag nbt) {
+        for (final INetwork.TilePacketSync component :
+                this.getInterfaces(INetwork.TilePacketSync.class)) {
+            component.syncFromNBT(nbt);
+        }
+    }
+
+    @Override
+    public void receiveGuiNBTOnServer(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+        for (final INetwork.ReceiveGuiNBT receive :
+                this.getInterfaces(INetwork.ReceiveGuiNBT.class)) {
+            receive.receiveGuiNBTOnServer(player, name, nbt);
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void receiveGuiNBTOnClient(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+        for (final INetwork.ReceiveGuiNBT receive :
+                this.getInterfaces(INetwork.ReceiveGuiNBT.class)) {
+            receive.receiveGuiNBTOnClient(player, name, nbt);
+        }
+    }
+
+    @Override
+    public void sendGuiNBTToClient(
+            final Map<String, CompoundTag> data
+    ) {
+        for (final INetwork.SendGuiNBT send :
+                this.getInterfaces(INetwork.SendGuiNBT.class)) {
+            send.sendGuiNBTToClient(data);
+        }
+    }
 }

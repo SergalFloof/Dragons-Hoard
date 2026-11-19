@@ -8,144 +8,211 @@ import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.PacketPayload;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.play.server.SPacketUpdateTileEntity;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 
-public class TileEntityMachine extends TileEntityMachineBase implements INetworkedEntity, IInventorySlots {
-	@Nullable
-	private Machine machine;
+public class TileEntityMachine extends TileEntityMachineBase
+        implements INetworkedEntity, IInventorySlots {
 
-	public TileEntityMachine(final MachinePackage pack) {
-		this.setMachine(pack);
-	}
+    @Nullable
+    private Machine machine;
 
-	public TileEntityMachine() {
-	}
+    public TileEntityMachine(MachinePackage pack) {
+        this.setMachine(pack);
+    }
 
-	@Override
-	public void update() {
-		super.update();
-		if (this.machine != null) {
-			this.machine.onUpdate();
-		}
-	}
+    public TileEntityMachine(
+            net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbtTagCompound) {
-		super.readFromNBT(nbtTagCompound);
-		if (!nbtTagCompound.hasKey("sync")) {
-			final String name = nbtTagCompound.getString("name");
-			final String group = nbtTagCompound.getString("group");
-			final MachinePackage pack = dragonshoard.binnie.MACHINE.getPackage(group, name);
-			if (pack == null) {
-				this.invalidate();
-				return;
-			}
-			this.setMachine(pack);
-			this.getMachine().readFromNBT(nbtTagCompound);
-		}
-	}
+    public TileEntityMachine() {
+        super();
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbtTagCompound2) {
-		NBTTagCompound nbtTagCompound = super.writeToNBT(nbtTagCompound2);
-		final String name = this.machine.getPackage().getUID();
-		final String group = this.machine.getPackage().getGroup().getUID();
-		nbtTagCompound.setString("group", group);
-		nbtTagCompound.setString("name", name);
-		this.getMachine().writeToNBT(nbtTagCompound);
-		return nbtTagCompound;
-	}
+    @Override
+    public void onLoad() {
+        super.onLoad();
 
-	@Override
-	public void writeToPacket(final PacketPayload payload) {
-		this.machine.writeToPacket(payload);
-	}
+        if (machine == null && getBlockState() != null) {
+            MachinePackage pack = getMachinePackageFromBlockState();
+            if (pack != null) {
+                setMachine(pack);
+            }
+        }
+    }
 
-	@Override
-	public void readFromPacket(final PacketPayload payload) {
-		this.machine.readFromPacket(payload);
-	}
+    private void initializeMachineFromNBT(CompoundTag tag) {
+        if (machine != null) {
+            return;
+        }
 
-	@Nullable
-	@Override
-	public SPacketUpdateTileEntity getUpdatePacket() {
-		return new SPacketUpdateTileEntity(this.getPos(), 0, getUpdateTag());
-	}
+        String name = tag.getString("name");
+        String group = tag.getString("group");
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onDataPacket(NetworkManager net, SPacketUpdateTileEntity pkt) {
-		super.onDataPacket(net, pkt);
-		NBTTagCompound nbt = pkt.getNbtCompound();
-		handleUpdateTag(nbt);
-	}
+        MachinePackage pack = Binnie.MACHINE.getPackage(group, name);
 
-	@Override
-	public NBTTagCompound getUpdateTag() {
-		NBTTagCompound compound = super.getUpdateTag();
-		NBTTagCompound syncCompound = new NBTTagCompound();
-		machine.syncToNBT(syncCompound);
-		compound.setTag("sync", syncCompound);
-		return compound;
-	}
+        if (pack != null) {
+            setMachine(pack);
+        }
+    }
 
-	@Override
-	public void handleUpdateTag(NBTTagCompound tag) {
-		super.handleUpdateTag(tag);
-		NBTTagCompound syncCompound = tag.getCompoundTag("sync");
-		machine.syncFromNBT(syncCompound);
-	}
+    @Override
+    public void tick() {
+        super.tick();
 
-	@Nullable
-	public Machine getMachine() {
-		return this.machine;
-	}
+        if (machine != null) {
+            machine.onUpdate();
+        }
+    }
 
-	public void setMachine(MachinePackage pack) {
-		if (pack != null) {
-			this.machine = new Machine(pack, this);
-		}
-	}
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
 
-	public void onBlockDestroy() {
-		if (this.getMachine() != null) {
-			this.getMachine().onBlockDestroy();
-		}
-	}
+        if (machine == null) {
+            return;
+        }
 
-	@Override
-	public void invalidate() {
-		super.invalidate();
-		for (IInteraction.Invalidation c : this.getMachine().getInterfaces(IInteraction.Invalidation.class)) {
-			c.onInvalidation();
-		}
-	}
+        String name = machine.getPackage().getUID();
+        String group = machine.getPackage().getGroup().getUID();
 
-	@Override
-	public void onChunkUnload() {
-		super.onChunkUnload();
-		for (IInteraction.ChunkUnload c : this.getMachine().getInterfaces(IInteraction.ChunkUnload.class)) {
-			c.onChunkUnload();
-		}
-	}
+        tag.putString("group", group);
+        tag.putString("name", name);
 
-	@Nullable
-	@Override
-	public InventorySlot getSlot(int index) {
-		Machine machine = getMachine();
-		if (machine == null) {
-			return null;
-		}
-		if (!machine.hasComponent(ComponentInventorySlots.class)) {
-			return null;
-		}
-		ComponentInventorySlots inventorySlots = machine.getComponent(ComponentInventorySlots.class);
-		return inventorySlots.getSlot(index);
-	}
+        machine.writeToNBT(tag);
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+
+        if (!tag.contains("sync", CompoundTag.TAG_COMPOUND)) {
+            initializeMachineFromNBT(tag);
+
+            if (machine != null) {
+                machine.readFromNBT(tag);
+            }
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = super.getUpdateTag();
+
+        if (machine != null) {
+            CompoundTag syncTag = new CompoundTag();
+            machine.syncToNBT(syncTag);
+            tag.put("sync", syncTag);
+        }
+
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        super.handleUpdateTag(tag);
+
+        if (machine != null && tag.contains("sync", CompoundTag.TAG_COMPOUND)) {
+            machine.syncFromNBT(tag.getCompound("sync"));
+        }
+    }
+
+    @Nullable
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(
+            net.minecraft.network.Connection connection,
+            ClientboundBlockEntityDataPacket packet
+    ) {
+        super.onDataPacket(connection, packet);
+        CompoundTag tag = packet.getTag();
+
+        if (tag != null) {
+            handleUpdateTag(tag);
+        }
+    }
+
+    @Nullable
+    public Machine getMachine() {
+        return machine;
+    }
+
+    public void setMachine(@Nullable MachinePackage pack) {
+        if (pack != null) {
+            machine = new Machine(pack, this);
+        }
+    }
+
+    @Nullable
+    private MachinePackage getMachinePackageFromBlockState() {
+        if (level == null) {
+            return null;
+        }
+
+        BlockState state = getBlockState();
+
+        if (state.getBlock() instanceof BlockMachine blockMachine) {
+            int machineType = blockMachine.getMachineType(state);
+            return blockMachine.getGroup().getPackage(machineType);
+        }
+
+        return null;
+    }
+
+    public void onBlockDestroy() {
+        if (machine != null) {
+            machine.onBlockDestroy();
+        }
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+
+        if (machine != null) {
+            for (IInteraction.Invalidation component :
+                    machine.getInterfaces(IInteraction.Invalidation.class)) {
+                component.onInvalidation();
+            }
+        }
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+
+        if (machine != null) {
+            for (IInteraction.ChunkUnload component :
+                    machine.getInterfaces(IInteraction.ChunkUnload.class)) {
+                component.onChunkUnload();
+            }
+        }
+    }
+
+    @Nullable
+    @Override
+    public InventorySlot getSlot(int index) {
+        if (machine == null ||
+                !machine.hasComponent(ComponentInventorySlots.class)) {
+            return null;
+        }
+
+        ComponentInventorySlots inventorySlots =
+                machine.getComponent(ComponentInventorySlots.class);
+
+        return inventorySlots.getSlot(index);
+    }
 }

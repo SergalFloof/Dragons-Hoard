@@ -3,9 +3,6 @@ package dragonshoard.binnie.core.machines;
 import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -13,74 +10,89 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MachineGroup {
-	private final AbstractMod mod;
-	private final String uid;
-	private final Map<String, MachinePackage> packages;
-	private final Map<Integer, MachinePackage> packagesID;
-	private final BlockMachine block;
 
-	public MachineGroup(final AbstractMod mod, final String uid, final String blockName, final IMachineType[] types) {
-		this.packages = new LinkedHashMap<>();
-		this.packagesID = new LinkedHashMap<>();
-		this.mod = mod;
-		this.uid = uid;
-		createPackages(types);
-		dragonshoard.binnie.MACHINE.registerMachineGroup(this);
-		this.block = new BlockMachine(this, blockName);
-		mod.getProxy().registerBlock(this.block);
-		Item i = mod.getProxy().registerItem(new ItemMachine(this.block));
-		for (int j = 0; j < types.length; j++) {
-			BinnieCore.getBinnieProxy().registerModel(i, j, new ModelResourceLocation(i.getRegistryName(), "machine_type=" + j));
-		}
-	}
+    private final AbstractMod mod;
+    private final String uid;
 
-	private void createPackages(IMachineType[] types) {
-		for (IMachineType type : types) {
-			MachinePackage pack = type.getSupplier().get();
-			if (pack != null) {
-				pack.assignMetadata(type.ordinal());
-				pack.setActive(true);
-				this.addPackage(pack);
-			}
-		}
-	}
+    private final Map<String, MachinePackage> packages;
+    private final Map<Integer, MachinePackage> packagesID;
 
-	private void addPackage(final MachinePackage pack) {
-		this.packages.put(pack.getUID(), pack);
-		this.packagesID.put(pack.getMetadata(), pack);
-		pack.setGroup(this);
-	}
+    private final BlockMachine block;
 
-	public Collection<MachinePackage> getPackages() {
-		return this.packages.values();
-	}
+    public MachineGroup(
+            final AbstractMod mod,
+            final String uid,
+            final String blockName,
+            final IMachineType[] types
+    ) {
+        this.packages = new LinkedHashMap<>();
+        this.packagesID = new LinkedHashMap<>();
 
-	public BlockMachine getBlock() {
-		return this.block;
-	}
+        this.mod = mod;
+        this.uid = uid;
 
-	@Nullable
-	public MachinePackage getPackage(final int metadata) {
-		return this.packagesID.get(metadata);
-	}
+        createPackages(types);
 
-	public MachinePackage getPackage(final String name) {
-		return this.packages.get(name);
-	}
+        Binnie.MACHINE.registerMachineGroup(this);
 
-	public String getUID() {
-		return this.mod.getModId() + '.' + this.uid;
-	}
+        this.block = new BlockMachine(this, blockName);
 
-	public String getShortUID() {
-		return this.uid;
-	}
+        mod.getProxy().registerBlock(this.block);
 
-	public void setCreativeTab(final CreativeTabs tab) {
-		this.block.setCreativeTab(tab);
-	}
+        mod.getProxy().registerItem(new ItemMachine(this.block));
+    }
 
-	public AbstractMod getMod() {
-		return this.mod;
-	}
+    private void createPackages(final IMachineType[] types) {
+        for (final IMachineType type : types) {
+            MachinePackage pack = type.getSupplier().get();
+
+            if (pack != null) {
+                pack.assignMetadata(type.ordinal());
+                pack.setActive(true);
+                this.addPackage(pack);
+            }
+        }
+    }
+
+    private void addPackage(final MachinePackage pack) {
+        this.packages.put(pack.getUID(), pack);
+        this.packagesID.put(pack.getMetadata(), pack);
+        pack.setGroup(this);
+    }
+
+    public Collection<MachinePackage> getPackages() {
+        return this.packages.values();
+    }
+
+    public BlockMachine getBlock() {
+        return this.block;
+    }
+
+    @Nullable
+    public MachinePackage getPackage(final int metadata) {
+        return this.packagesID.get(metadata);
+    }
+
+    public MachinePackage getPackage(final String name) {
+        return this.packages.get(name);
+    }
+
+    public String getUID() {
+        return this.mod.getModId() + '.' + this.uid;
+    }
+
+    public String getShortUID() {
+        return this.uid;
+    }
+
+    public AbstractMod getMod() {
+        return this.mod;
+    }
+
+    /**
+     * Returns the Binnie proxy for this machine group's mod.
+     */
+    public BinnieCore getBinnieCore() {
+        return BinnieCore.getInstance();
+    }
 }

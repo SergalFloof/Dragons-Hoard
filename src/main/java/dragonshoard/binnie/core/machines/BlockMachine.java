@@ -1,200 +1,250 @@
 package dragonshoard.binnie.core.machines;
 
-import dragonshoard.binnie.core.machines.component.IRender;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.TileUtil;
 import com.google.common.base.Preconditions;
-import net.minecraft.block.Block;
-import net.minecraft.block.ITileEntityProvider;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.PropertyInteger;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumBlockRenderType;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
+
+import dragonshoard.binnie.core.machines.component.IRender;
+import dragonshoard.binnie.core.util.TileUtil;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.BlockHitResult;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
-import java.util.List;
-import java.util.Random;
 
-class BlockMachine extends Block implements IBlockMachine, ITileEntityProvider {
-	public static final PropertyInteger MACHINE_TYPE = PropertyInteger.create("machine_type", 0, 15);
-	private final MachineGroup group;
 
-	public BlockMachine(MachineGroup group, String blockName) {
-		super(Material.IRON);
-		this.group = group;
-		this.setHardness(1.5f);
-		this.setRegistryName(blockName);
-	}
+public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
 
-	@Override
-	public void getSubBlocks(CreativeTabs tab, NonNullList<ItemStack> itemList) {
-		for (final MachinePackage pack : this.group.getPackages()) {
-			if (pack.isActive()) {
-				itemList.add(new ItemStack(this, 1, pack.getMetadata()));
-			}
-		}
-	}
+    public static final IntegerProperty MACHINE_TYPE =
+            IntegerProperty.create("machine_type", 0, 15);
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isOpaqueCube(IBlockState state) {
-		return false;
-	}
+    private final MachineGroup group;
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isFullCube(IBlockState state) {
-		return false;
-	}
+    public BlockMachine(MachineGroup group, String blockName) {
+        super(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(1.5F));
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public EnumBlockRenderType getRenderType(IBlockState state) {
-		return EnumBlockRenderType.MODEL;
-	}
+        this.group = group;
 
-	@Override
-	public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
-		return layer == BlockRenderLayer.CUTOUT;
-	}
+        this.registerDefaultState(
+                this.stateDefinition.any().setValue(MACHINE_TYPE, 0)
+        );
+    }
 
-	@Override
-	public int getMetaFromState(IBlockState state) {
-		return state.getValue(MACHINE_TYPE);
-	}
+    @Override
+    protected void createBlockStateDefinition(
+            StateDefinition.Builder<Block, BlockState> builder
+    ) {
+        builder.add(MACHINE_TYPE);
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState().withProperty(MACHINE_TYPE, meta);
-	}
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
 
-	@Override
-	protected BlockStateContainer createBlockState() {
-		return new BlockStateContainer(this, MACHINE_TYPE);
-	}
+    @Override
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        return true;
+    }
 
-	@Nullable
-	private MachinePackage getPackage(final int meta) {
-		return this.group.getPackage(meta);
-	}
+    @Override
+    public boolean useShapeForLightOcclusion(BlockState state) {
+        return false;
+    }
 
-	@Override
-	public String getMachineName(final int meta) {
-		MachinePackage machinePackage = this.getPackage(meta);
-		return (machinePackage == null) ? "Unnamed Machine" : machinePackage.getDisplayName();
-	}
+    @Override
+    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+        return 0;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World player, List<String> tooltip, ITooltipFlag advanced) {
-		super.addInformation(stack, player, tooltip, advanced);
-		if (GuiScreen.isShiftKeyDown()) {
-			MachinePackage machinePackage = this.getPackage(stack.getMetadata());
-			if (machinePackage != null) {
-				tooltip.add(machinePackage.getInformation());
-			}
-		} else {
-			tooltip.add(TextFormatting.ITALIC + "<" + I18N.localise("for.gui.tooltip.tmi") + '>');
-		}
-	}
+    @Nullable
+    private MachinePackage getPackage(int metadata) {
+        return this.group.getPackage(metadata);
+    }
 
-	@Override
-	public int damageDropped(IBlockState state) {
-		return state.getValue(MACHINE_TYPE);
-	}
+    @Override
+    public String getMachineName(int metadata) {
+        MachinePackage machinePackage = this.getPackage(metadata);
+        return machinePackage == null
+                ? "Unnamed Machine"
+                : machinePackage.getDisplayName();
+    }
 
-	@Override
-	public TileEntity createNewTileEntity(final World world, final int meta) {
-		MachinePackage machinePackage = this.group.getPackage(meta);
-		if (machinePackage == null) {
-			machinePackage = this.group.getPackage(0);
-			Preconditions.checkNotNull(machinePackage, "Machine has no packages %s", this);
-		}
-		return machinePackage.createTileEntity();
-	}
+    @Override
+    public BlockState getStateForPlacement(
+            net.minecraft.world.item.context.BlockPlaceContext context
+    ) {
+        ItemStack stack = context.getItemInHand();
+        int metadata = stack.getOrCreateTag().getInt("MachineType");
 
-	@Override
-	public boolean onBlockActivated(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-		if (worldIn.isRemote) {
-			return true;
-		}
-		TileEntity tileEntity = worldIn.getTileEntity(pos);
-		if (tileEntity != null) {
-			if (!playerIn.isSneaking()) {
-				if (FluidUtil.interactWithFluidHandler(playerIn, hand, worldIn, pos, facing)) {
-					return true;
-				}
-			}
-			if (tileEntity instanceof TileEntityMachine) {
-				TileEntityMachine tileEntityMachine = (TileEntityMachine) tileEntity;
-				Machine machine = tileEntityMachine.getMachine();
-				machine.onRightClick(worldIn, pos, state, playerIn, hand, facing, hitX, hitY, hitZ);
-			}
-		}
-		return true;
-	}
+        return this.defaultBlockState().setValue(
+                MACHINE_TYPE,
+                Math.max(0, Math.min(15, metadata))
+        );
+    }
 
-	@Override
-	public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase entityliving, ItemStack stack) {
-		super.onBlockPlacedBy(world, pos, state, entityliving, stack);
-		if (world.isRemote) {
-			return;
-		}
-		final IMachine machine = Machine.getMachine(world.getTileEntity(pos));
-		if (machine == null) {
-			return;
-		}
-		if (entityliving instanceof EntityPlayer) {
-			machine.setOwner(((EntityPlayer) entityliving).getGameProfile());
-		}
-	}
+    @Override
+    public void setPlacedBy(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            @Nullable LivingEntity placer,
+            ItemStack stack
+    ) {
+        super.setPlacedBy(level, pos, state, placer, stack);
 
-	@Override
-	public void breakBlock(World world, BlockPos pos, IBlockState state) {
-		final TileEntityMachine entity = TileUtil.getTile(world, pos, TileEntityMachine.class);
-		if (entity != null) {
-			entity.onBlockDestroy();
-		}
-		super.breakBlock(world, pos, state);
-	}
+        if (level.isClientSide) {
+            return;
+        }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void randomDisplayTick(IBlockState state, World world, BlockPos pos, Random rand) {
-		if (world.isBlockLoaded(pos)) {
-			IMachine machine = Machine.getMachine(TileUtil.getTile(world, pos, TileEntity.class));
-			if (machine != null) {
-				for (IRender.RandomDisplayTick renders : machine.getInterfaces(IRender.RandomDisplayTick.class)) {
-					renders.onRandomDisplayTick(world, pos, rand);
-				}
-			}
-		}
-	}
+        IMachine machine = Machine.getMachine(level.getBlockEntity(pos));
 
-	@Override
-	public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
-		if (!player.capabilities.isCreativeMode) {
-			return super.removedByPlayer(state, world, pos, player, willHarvest);
-		}
-		return world.setBlockToAir(pos);
-	}
+        if (machine == null) {
+            return;
+        }
+
+        if (placer instanceof Player player) {
+            machine.setOwner(player.getGameProfile());
+        }
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
+        MachinePackage machinePackage =
+                this.group.getPackage(state.getValue(MACHINE_TYPE));
+
+        if (machinePackage == null) {
+            machinePackage = this.group.getPackage(0);
+            Preconditions.checkNotNull(
+                    machinePackage,
+                    "Machine has no packages %s",
+                    this
+            );
+        }
+
+        return machinePackage.createTileEntity();
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hit
+    ) {
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        net.minecraft.world.level.block.entity.BlockEntity blockEntity =
+                level.getBlockEntity(pos);
+
+        if (blockEntity != null) {
+            Direction facing = hit.getDirection();
+
+            if (!player.isShiftKeyDown()) {
+                if (FluidUtil.interactWithFluidHandler(
+                        player,
+                        hand,
+                        level,
+                        pos,
+                        facing
+                )) {
+                    return InteractionResult.SUCCESS;
+                }
+            }
+
+            if (blockEntity instanceof TileEntityMachine tileEntityMachine) {
+                Machine machine = tileEntityMachine.getMachine();
+
+                machine.onRightClick(
+                        level,
+                        pos,
+                        state,
+                        player,
+                        hand,
+                        facing,
+                        (float) (hit.getLocation().x - pos.getX()),
+                        (float) (hit.getLocation().y - pos.getY()),
+                        (float) (hit.getLocation().z - pos.getZ())
+                );
+            }
+        }
+
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void playerDestroy(
+            Level level,
+            Player player,
+            BlockPos pos,
+            BlockState state,
+            @Nullable net.minecraft.world.level.block.entity.BlockEntity blockEntity,
+            ItemStack tool
+    ) {
+        if (!level.isClientSide) {
+            TileEntityMachine machineEntity =
+                    TileUtil.getTile(level, pos, TileEntityMachine.class);
+
+            if (machineEntity != null) {
+                machineEntity.onBlockDestroy();
+            }
+        }
+
+        super.playerDestroy(level, player, pos, state, blockEntity, tool);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void animateTick(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        if (level.isLoaded(pos)) {
+            IMachine machine = Machine.getMachine(level.getBlockEntity(pos));
+
+            if (machine != null) {
+                for (IRender.RandomDisplayTick render :
+                        machine.getInterfaces(IRender.RandomDisplayTick.class)) {
+                    render.onRandomDisplayTick(level, pos, random);
+                }
+            }
+        }
+    }
+
+    public String getMachineInformation(int metadata) {
+        MachinePackage machinePackage = this.getPackage(metadata);
+        return machinePackage != null
+                ? machinePackage.getInformation()
+                : "";
+    }
 }

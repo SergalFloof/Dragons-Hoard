@@ -2,62 +2,80 @@ package dragonshoard.binnie.core.machines;
 
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public abstract class MachinePackage {
-	private final String uid;
-	private boolean active;
-	private int metadata;
-	private MachineGroup group;
 
-	protected MachinePackage(final String uid) {
-		this.active = true;
-		this.metadata = -1;
-		this.uid = uid;
-	}
+    private final String uid;
+    private boolean active;
+    private int metadata;
+    private MachineGroup group;
 
-	public String getUID() {
-		return this.uid;
-	}
+    protected MachinePackage(final String uid) {
+        this.active = true;
+        this.metadata = -1;
+        this.uid = uid;
+    }
 
-	public abstract void createMachine(final Machine p0);
+    public String getUID() {
+        return this.uid;
+    }
 
-	public abstract TileEntity createTileEntity();
+    public abstract void createMachine(final Machine machine);
 
-	public final String getDisplayName() {
-		return I18N.localise(this.group.getMod().getModId() + '.' + this.group.getShortUID() + '.' + this.getUID());
-	}
+    public abstract BlockEntity createTileEntity();
 
-	public final Integer getMetadata() {
-		return this.metadata;
-	}
+    public final String getDisplayName() {
+        return I18N.localise(
+                this.group.getMod().getModId()
+                        + '.'
+                        + this.group.getShortUID()
+                        + '.'
+                        + this.getUID()
+        );
+    }
 
-	public void assignMetadata(final int meta) {
-		this.metadata = meta;
-	}
+    public final Integer getMetadata() {
+        return this.metadata;
+    }
 
-	public MachineGroup getGroup() {
-		return this.group;
-	}
+    public void assignMetadata(final int meta) {
+        this.metadata = meta;
+    }
 
-	public void setGroup(final MachineGroup group) {
-		this.group = group;
-	}
+    public MachineGroup getGroup() {
+        return this.group;
+    }
 
-	public boolean isActive() {
-		return this.active;
-	}
+    public void setGroup(final MachineGroup group) {
+        this.group = group;
+    }
 
-	public void setActive(final boolean active) {
-		this.active = active;
-	}
+    public boolean isActive() {
+        return this.active;
+    }
 
-	public final String getInformation() {
-		return I18N.localise(this.group.getMod().getModId() + '.' + this.group.getShortUID() + '.' + this.getUID() + ".info");
-	}
+    public void setActive(final boolean active) {
+        this.active = active;
+    }
 
-	protected ResourceLocation getSlotRL(String slotName) {
-		return new ResourceLocation(Constants.CORE_MOD_ID, "gui.slots." + slotName);
-	}
+    public final String getInformation() {
+        return I18N.localise(
+                this.group.getMod().getModId()
+                        + '.'
+                        + this.group.getShortUID()
+                        + '.'
+                        + this.getUID()
+                        + ".info"
+        );
+    }
+
+    protected ResourceLocation getSlotRL(final String slotName) {
+        return new ResourceLocation(
+                Constants.CORE_MOD_ID,
+                "gui.slots." + slotName
+        );
+    }
 }
