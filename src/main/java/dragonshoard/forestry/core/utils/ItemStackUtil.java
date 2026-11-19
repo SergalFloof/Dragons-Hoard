@@ -439,9 +439,22 @@ public abstract class ItemStackUtil {
             case "cropPotato" -> "forge:crops/potato";
             case "cropCarrot" -> "forge:crops/carrot";
             case "fruitForestry" -> "forestry:fruits";
-            case "dyeYellow" -> "forge:dyes/yellow";
-            case "dyeBlue" -> "forge:dyes/blue";
+            case "dyeBlack" -> "forge:dyes/black";
             case "dyeRed" -> "forge:dyes/red";
+            case "dyeGreen" -> "forge:dyes/green";
+            case "dyeBrown" -> "forge:dyes/brown";
+            case "dyeBlue" -> "forge:dyes/blue";
+            case "dyePurple" -> "forge:dyes/purple";
+            case "dyeCyan" -> "forge:dyes/cyan";
+            case "dyeLightGray" -> "forge:dyes/light_gray";
+            case "dyeGray" -> "forge:dyes/gray";
+            case "dyePink" -> "forge:dyes/pink";
+            case "dyeLime" -> "forge:dyes/lime";
+            case "dyeYellow" -> "forge:dyes/yellow";
+            case "dyeLightBlue" -> "forge:dyes/light_blue";
+            case "dyeMagenta" -> "forge:dyes/magenta";
+            case "dyeOrange" -> "forge:dyes/orange";
+            case "dyeWhite" -> "forge:dyes/white";
             default -> null;
         };
 
