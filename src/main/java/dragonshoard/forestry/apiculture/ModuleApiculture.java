@@ -65,6 +65,7 @@ import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
+import dragonshoard.forestry.food.items.ItemRegistryFood;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
