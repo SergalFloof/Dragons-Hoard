@@ -635,6 +635,187 @@ public class ModuleApiculture extends BlankForestryModule {
 
     @Override
     public void registerRecipes() {
+        // Apiculture crafting recipes. These are added to the vanilla crafting
+        // recipe manager so JEI can display them alongside datapack recipes.
+        ItemStack wovenSilk =
+                ItemCraftingMaterial.createStack("woven_silk", 1);
+        ItemStack scentedPaneling =
+                ItemCraftingMaterial.createStack("scented_paneling", 1);
+        ItemStack alvearyPlain =
+                new ItemStack(BlockRegistration.ALVEARY_PLAIN.get());
+
+        // Apiarist's armor.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "apiarist_hat",
+                new ItemStack(ItemRegistration.APIARIST_HELMET.get()),
+                "###", "# #",
+                '#', wovenSilk
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "apiarist_chest",
+                new ItemStack(ItemRegistration.APIARIST_CHEST.get()),
+                "# #", "###", "###",
+                '#', wovenSilk
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "apiarist_legs",
+                new ItemStack(ItemRegistration.APIARIST_LEGS.get()),
+                "###", "# #", "# #",
+                '#', wovenSilk
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "apiarist_boots",
+                new ItemStack(ItemRegistration.APIARIST_BOOTS.get()),
+                "# #", "# #",
+                '#', wovenSilk
+        );
+
+        // Bee-handling tools and equipment.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "habitat_locator",
+                new ItemStack(ItemRegistration.HABITAT_LOCATOR.get()),
+                " X ", "X#X", " X ",
+                '#', OreDictUtil.DUST_REDSTONE,
+                'X', OreDictUtil.INGOT_BRONZE
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "scoop",
+                new ItemStack(ItemRegistration.SCOOP.get()),
+                "#X#", "###", " # ",
+                '#', OreDictUtil.STICK_WOOD,
+                'X', OreDictUtil.BLOCK_WOOL
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "smoker",
+                new ItemStack(ItemRegistration.SMOKER.get()),
+                "LS#", "LF#", "###",
+                '#', OreDictUtil.INGOT_TIN,
+                'S', OreDictUtil.STICK_WOOD,
+                'F', Items.FLINT_AND_STEEL,
+                'L', Items.LEATHER
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "frame_untreated",
+                new ItemStack(ItemRegistration.FRAME_UNTREATED.get()),
+                "###", "#S#", "###",
+                '#', OreDictUtil.STICK_WOOD,
+                'S', Items.STRING
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "frame_impregnated",
+                new ItemStack(ItemRegistration.FRAME_IMPREGNATED.get()),
+                "###", "#S#", "###",
+                '#', new ItemStack(ItemRegistration.IMPREGNATED_STICK.get()),
+                'S', Items.STRING
+        );
+
+        // Bee-house and apiary transport.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "bee_house_minecart",
+                ItemRegistration.BEEHOUSE_MINECART.get().getBeeHouseMinecart(),
+                "B", "C",
+                'B', BlockRegistration.BEE_HOUSE.get(),
+                'C', Items.MINECART
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "apiary_minecart",
+                ItemRegistration.BEEHOUSE_MINECART.get().getApiaryMinecart(),
+                "B", "C",
+                'B', BlockRegistration.APIARY.get(),
+                'C', Items.MINECART
+        );
+
+        // Alveary multiblock and its functional blocks.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_plain",
+                alvearyPlain,
+                "###", "#X#", "###",
+                'X', new ItemStack(ItemRegistration.IMPREGNATED_CASING.get()),
+                '#', scentedPaneling
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_swarmer",
+                new ItemStack(BlockRegistration.ALVEARY_SWARMER.get()),
+                "#G#", " X ", "#G#",
+                '#', new ItemStack(ItemRegistration.THERMIONIC_TUBES.get()),
+                'X', alvearyPlain,
+                'G', OreDictUtil.INGOT_GOLD
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_fan",
+                new ItemStack(BlockRegistration.ALVEARY_FAN.get()),
+                "I I", " X ", "I#I",
+                '#', new ItemStack(ItemRegistration.THERMIONIC_TUBES.get()),
+                'X', alvearyPlain,
+                'I', OreDictUtil.INGOT_IRON
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_heater",
+                new ItemStack(BlockRegistration.ALVEARY_HEATER.get()),
+                "#I#", " X ", "YYY",
+                '#', new ItemStack(ItemRegistration.THERMIONIC_TUBES.get()),
+                'X', alvearyPlain,
+                'I', OreDictUtil.INGOT_IRON,
+                'Y', Items.STONE
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_hygro",
+                new ItemStack(BlockRegistration.ALVEARY_HYGRO.get()),
+                "GIG", "GXG", "GIG",
+                'X', alvearyPlain,
+                'I', OreDictUtil.INGOT_IRON,
+                'G', Blocks.GLASS
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_stabiliser",
+                new ItemStack(BlockRegistration.ALVEARY_STABILISER.get()),
+                "G G", "GXG", "G G",
+                'X', alvearyPlain,
+                'G', OreDictUtil.GEM_QUARTZ
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "alveary_sieve",
+                new ItemStack(BlockRegistration.ALVEARY_SIEVE.get()),
+                "III", " X ", "WWW",
+                'X', alvearyPlain,
+                'I', OreDictUtil.INGOT_IRON,
+                'W', wovenSilk
+        );
+
+        // Apiary, bee house, and bee storage.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "apiary",
+                new ItemStack(BlockRegistration.APIARY.get()),
+                "XXX", "#C#", "###",
+                'X', OreDictUtil.SLAB_WOOD,
+                '#', OreDictUtil.PLANK_WOOD,
+                'C', new ItemStack(ItemRegistration.IMPREGNATED_CASING.get())
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "bee_chest",
+                new ItemStack(BlockRegistration.BEE_CHEST.get()),
+                " # ", "XYX", "XXX",
+                '#', Blocks.GLASS,
+                'X', OreDictUtil.BEE_COMB,
+                'Y', Blocks.CHEST
+        );
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "bee_house",
+                new ItemStack(BlockRegistration.BEE_HOUSE.get()),
+                "XXX", "#C#", "###",
+                'X', OreDictUtil.SLAB_WOOD,
+                '#', OreDictUtil.PLANK_WOOD,
+                'C', OreDictUtil.BEE_COMB
+        );
+
+        // Beeswax mould.
+        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+                "wax_cast",
+                new ItemStack(ItemRegistration.WAX_CAST.get()),
+                "###", "# #", "###",
+                '#', new ItemStack(ItemRegistration.BEESWAX.get())
+        );
+
         if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)) {
             ItemStack beeswax = new ItemStack(ItemRegistration.BEESWAX.get());
 
