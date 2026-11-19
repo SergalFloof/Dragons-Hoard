@@ -395,9 +395,9 @@ public abstract class ItemStackUtil {
             // Wood, stone, glass and vanilla material groups.
             case "blockWool" -> "forge:wool";
             case "craftingTableWood" -> "forge:workbenches";
-            case "treeSapling" -> "forge:saplings";
-            case "logWood" -> "forge:logs";
-            case "plankWood" -> "forge:planks/wood";
+            case "treeSapling" -> "minecraft:saplings";
+            case "logWood" -> "minecraft:logs";
+            case "plankWood" -> "minecraft:planks";
             case "slabWood" -> "forge:slabs/wooden";
             case "fenceWood" -> "forge:fences/wooden";
             case "fenceGateWood" -> "forge:fence_gates/wooden";
