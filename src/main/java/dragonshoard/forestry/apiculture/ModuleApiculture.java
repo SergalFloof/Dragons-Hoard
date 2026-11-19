@@ -644,7 +644,7 @@ public class ModuleApiculture extends BlankForestryModule {
         ItemStack alvearyPlain =
                 new ItemStack(BlockRegistration.ALVEARY_PLAIN.get());
 
-        // Pulsating mesh is crafted from four pulsating propolis.
+        // Pulsating mesh is crafted from five pulsating propolis.
         dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
                 "pulsating_mesh",
                 ItemCraftingMaterial.createStack("pulsating_mesh", 1),
