@@ -3,6 +3,7 @@ package dragonshoard.forestry.registration;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
@@ -13,12 +14,8 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
@@ -249,7 +246,35 @@ public final class FluidRegistration {
                             FluidType.Properties.create()
                                     .density(this.density)
                                     .viscosity(this.viscosity)
-                                    .temperature(this.temperature)));
+                                    .temperature(this.temperature)) {
+                        @Override
+                        public void initializeClient(
+                                Consumer<IClientFluidTypeExtensions> consumer
+                        ) {
+                            ResourceLocation stillTexture = new ResourceLocation(
+                                    FluidRegistration.MOD_ID,
+                                    "block/liquid/" + FluidEntry.this.name + "_still"
+                            );
+
+                            // Forestry currently supplies still sprites only.
+                            consumer.accept(new IClientFluidTypeExtensions() {
+                                @Override
+                                public ResourceLocation getStillTexture() {
+                                    return stillTexture;
+                                }
+
+                                @Override
+                                public ResourceLocation getFlowingTexture() {
+                                    return stillTexture;
+                                }
+
+                                @Override
+                                public int getTintColor() {
+                                    return 0xFFFFFFFF;
+                                }
+                            });
+                        }
+                    });
 
             this.source = FLUIDS.register(name, () ->
                     new ForgeFlowingFluid.Source(createFluidProperties()));
@@ -290,47 +315,4 @@ public final class FluidRegistration {
         }
     }
 
-    @Mod.EventBusSubscriber(
-            modid = dragonshoard.DragonsHoard.MOD_ID,
-            bus = Mod.EventBusSubscriber.Bus.MOD,
-            value = Dist.CLIENT
-    )
-    public static final class ClientEvents {
-
-        private ClientEvents() {
-        }
-
-        @SubscribeEvent
-        public static void registerFluidClientExtensions(
-                RegisterClientExtensionsEvent event
-        ) {
-            for (Fluids fluid : Fluids.values()) {
-                FluidEntry entry = FluidRegistration.get(fluid.getTag());
-                if (entry == null) {
-                    continue;
-                }
-
-                event.registerFluidType(
-                        new IClientFluidTypeExtensions() {
-                            @Override
-                            public ResourceLocation getStillTexture() {
-                                return fluid.getStillTexture();
-                            }
-
-                            // Forestry currently supplies still sprites only.
-                            @Override
-                            public ResourceLocation getFlowingTexture() {
-                                return fluid.getStillTexture();
-                            }
-
-                            @Override
-                            public int getTintColor() {
-                                return 0xFFFFFFFF;
-                            }
-                        },
-                        entry.type.get()
-                );
-            }
-        }
-    }
 }
