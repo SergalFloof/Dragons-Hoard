@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.util;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class UniqueItemStackSet extends ItemStackSet {
 	@Override
