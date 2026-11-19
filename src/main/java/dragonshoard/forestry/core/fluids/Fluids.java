@@ -222,7 +222,7 @@ public enum Fluids {
     public final ResourceLocation getStillTexture() {
         return new ResourceLocation(
             FluidRegistration.MOD_ID,
-            "textures/block/liquid/" + getTag() + "_still.png"
+            "block/liquid/" + getTag() + "_still"
         );
     }
 
@@ -232,7 +232,7 @@ public enum Fluids {
     public final ResourceLocation getFlowTexture() {
         return new ResourceLocation(
             FluidRegistration.MOD_ID,
-            "textures/block/liquid/" + getTag() + "_flow.png"
+            "block/liquid/" + getTag() + "_flow"
         );
     }
 
