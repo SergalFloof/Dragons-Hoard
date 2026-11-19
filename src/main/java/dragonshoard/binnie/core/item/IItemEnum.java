@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.item;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public interface IItemEnum {
 	boolean isActive();

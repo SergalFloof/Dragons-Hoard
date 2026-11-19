@@ -2,34 +2,41 @@ package dragonshoard.binnie.core.machines.power;
 
 import dragonshoard.binnie.core.machines.inventory.IValidatedTankContainer;
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nullable;
 
 public interface ITankMachine extends IValidatedTankContainer {
-	TankInfo[] getTankInfos();
 
-	IFluidTank[] getTanks();
+    TankInfo[] getTankInfos();
 
-	/**
-	 * @deprecated use {@link #addTank(int, ResourceLocation, int)}
-	 */
-	@Deprecated
-	TankSlot addTank(final int index, final String name, final int capacity);
+    IFluidTank[] getTanks();
 
-	TankSlot addTank(final int index, final ResourceLocation name, final int capacity);
+    /**
+     * @deprecated Use {@link #addTank(int, ResourceLocation, int)} instead.
+     */
+    @Deprecated
+    TankSlot addTank(final int index, final String name, final int capacity);
 
-	IFluidTank getTank(final int index);
+    TankSlot addTank(
+            final int index,
+            final ResourceLocation name,
+            final int capacity
+    );
 
-	@Nullable
-	TankSlot getTankSlot(final int index);
+    IFluidTank getTank(final int index);
 
-	@Nullable
-	IFluidHandler getHandler(@Nullable EnumFacing from);
+    @Nullable
+    TankSlot getTankSlot(final int index);
 
-	@Nullable
-	IFluidHandler getHandler(int[] targetTanks);
+    @Nullable
+    IFluidHandler getHandler(@Nullable Direction from);
+
+    @Nullable
+    IFluidHandler getHandler(final int[] targetTanks);
 }

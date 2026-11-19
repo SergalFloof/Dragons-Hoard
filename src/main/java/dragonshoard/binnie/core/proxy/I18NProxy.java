@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.proxy;
 
 import dragonshoard.binnie.core.ModId;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 
 
 public interface I18NProxy {

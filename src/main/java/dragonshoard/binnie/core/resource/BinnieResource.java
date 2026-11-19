@@ -1,7 +1,8 @@
 package dragonshoard.binnie.core.resource;
 
 import dragonshoard.binnie.core.AbstractMod;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+
 
 public class BinnieResource {
 	private final String mod;

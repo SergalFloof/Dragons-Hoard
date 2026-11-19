@@ -2,42 +2,46 @@ package dragonshoard.binnie.core.machines.power;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
 
 public class PowerInfo implements INbtReadable, INbtWritable {
-	private float currentEnergy;
-	private float maxEnergy;
 
-	public PowerInfo(final IPoweredMachine machine, final float currentInput) {
-		this.currentEnergy = 0.0f;
-		this.maxEnergy = 0.0f;
-		this.currentEnergy = (float) machine.getInterface().getEnergy(PowerSystem.RF);
-		this.maxEnergy = (float) machine.getInterface().getCapacity(PowerSystem.RF);
-	}
+    private float currentEnergy;
+    private float maxEnergy;
 
-	public PowerInfo() {
-		this.currentEnergy = 0.0f;
-		this.maxEnergy = 0.0f;
-	}
+    public PowerInfo(final IPoweredMachine machine, final float currentInput) {
+        this.currentEnergy = 0.0f;
+        this.maxEnergy = 0.0f;
 
-	public int getStoredEnergy() {
-		return (int) this.currentEnergy;
-	}
+        this.currentEnergy = (float) machine.getInterface().getEnergy(PowerSystem.RF);
+        this.maxEnergy = (float) machine.getInterface().getCapacity(PowerSystem.RF);
+    }
 
-	public int getMaxEnergy() {
-		return (int) this.maxEnergy;
-	}
+    public PowerInfo() {
+        this.currentEnergy = 0.0f;
+        this.maxEnergy = 0.0f;
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbttagcompound) {
-		this.currentEnergy = nbttagcompound.getInteger("current");
-		this.maxEnergy = nbttagcompound.getInteger("max");
-	}
+    public int getStoredEnergy() {
+        return (int) this.currentEnergy;
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbttagcompound) {
-		nbttagcompound.setInteger("current", this.getStoredEnergy());
-		nbttagcompound.setInteger("max", this.getMaxEnergy());
-		return nbttagcompound;
-	}
+    public int getMaxEnergy() {
+        return (int) this.maxEnergy;
+    }
+
+    @Override
+    public void readFromNBT(final CompoundTag tag) {
+        this.currentEnergy = tag.getInt("current");
+        this.maxEnergy = tag.getInt("max");
+    }
+
+    @Override
+    public CompoundTag writeToNBT(final CompoundTag tag) {
+        tag.putInt("current", this.getStoredEnergy());
+        tag.putInt("max", this.getMaxEnergy());
+
+        return tag;
+    }
 }

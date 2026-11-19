@@ -3,200 +3,184 @@ package dragonshoard.binnie.core.liquid;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.item.EnumAction;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.world.World;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.fluids.Fluid;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
-public class ItemFluidContainer extends ItemFood implements IItemModelRegister {
-	private final FluidContainerType container;
+public class ItemFluidContainer extends Item implements IItemModelRegister {
 
-	public ItemFluidContainer(FluidContainerType container) {
-		super(0, false);
-		this.container = container;
-		container.setItem(this);
-		this.maxStackSize = container.getMaxStackSize();
-		this.setHasSubtypes(true);
-		this.setTranslationKey("container" + container.getName());
-		this.setCreativeTab(CreativeTabs.MATERIALS);
-		setRegistryName(container.getName());
-	}
+    private final FluidContainerType container;
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack itemstack) {
-		FluidStack fluid = getContained(itemstack);
-		if (fluid == null) {
-			return "Empty " + container.getDisplayName();
-		}
-		return fluid.getFluid().getLocalizedName(fluid) + ' ' + this.container.getDisplayName();
-	}
+    public ItemFluidContainer(FluidContainerType container) {
+        super(new Item.Properties()
+                .stacksTo(container.getMaxStackSize()));
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		super.getSubItems(tab, items);
-		if (this.isInCreativeTab(tab)) {
-			for (FluidType type : dragonshoard.binnie.LIQUID.getFluids().values()) {
-				if (!type.canPlaceIn(this.container)) {
-					continue;
-				}
-				if (!type.showInCreative(this.container)) {
-					continue;
-				}
-				items.add(getContainer(type));
-			}
-		}
-	}
+        this.container = container;
+        container.setItem(this);
+    }
 
-	@Nullable
-	protected FluidStack getContained(ItemStack itemStack) {
-		if (itemStack.getCount() != 1) {
-			itemStack = itemStack.copy();
-			itemStack.setCount(1);
-		}
-		IFluidHandler fluidHandler = new FluidHandlerItemBinnie(itemStack, container);
-		return fluidHandler.drain(Integer.MAX_VALUE, false);
-	}
+    @Override
+    public Component getName(ItemStack stack) {
+        FluidStack fluid = getContained(stack);
 
-	public ItemStack getContainer(FluidType type) {
-		ItemStack itemStack = new ItemStack(this);
-		IFluidHandler fluidHandler = new FluidHandlerItemBinnie(itemStack, container);
-		FluidStack fluidStack = type.get();
-		if (fluidStack == null) {
-			return container.getEmpty();
-		}
-		if (fluidHandler.fill(fluidStack, true) == Fluid.BUCKET_VOLUME) {
-			return itemStack;
-		}
-		return container.getEmpty();
-	}
+        if (fluid == null || fluid.isEmpty()) {
+            return Component.literal("Empty " + container.getDisplayName());
+        }
 
-	@Override
-	public ItemStack onItemUseFinish(ItemStack stack, World world, EntityLivingBase entityLiving) {
-		if (entityLiving instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) entityLiving;
-			player.getFoodStats().addStats(this, stack);
-			world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 0.5F, world.rand.nextFloat() * 0.1F + 0.9F);
-			onFoodEaten(stack, world, player);
-			player.inventory.addItemStackToInventory(this.container.getEmpty());
-			stack.shrink(1);
-		}
-		return stack;
-	}
+        return Component.literal(
+                fluid.getDisplayName().getString() + " " + container.getDisplayName()
+        );
+    }
 
-	@Override
-	protected void onFoodEaten(final ItemStack itemStack, final World world, final EntityPlayer player) {
-		if (!world.isRemote) {
-			FluidStack fluid = getContained(itemStack);
-			if (fluid != null) {
-				final IDrinkLiquid liquid = DrinkManager.getLiquid(fluid);
-				if (liquid != null) {
-					AlcoholEffect.makeDrunk(player, liquid.getABV() * fluid.amount);
-				}
-			}
-		}
-	}
+    @Override
+    public void fillItemCategory(
+            CreativeModeTab tab,
+            NonNullList<ItemStack> items
+    ) {
+        // Creative variants are registered through BuildCreativeModeTabContentsEvent.
+    }
 
-	@Override
-	public EnumAction getItemUseAction(final ItemStack stack) {
-		if (isDrinkable(stack)) {
-			return EnumAction.DRINK;
-		}
-		return EnumAction.NONE;
-	}
+    public void addCreativeVariants(List<ItemStack> items) {
+        for (FluidType type : Binnie.LIQUID.getFluids().values()) {
+            if (type.canPlaceIn(container) && type.showInCreative(container)) {
+                items.add(getContainer(type));
+            }
+        }
+    }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		ItemStack stack = playerIn.getHeldItem(handIn);
-		if (this.isDrinkable(stack) && playerIn.canEat(false)) {
-			playerIn.setActiveHand(handIn);
-			return new ActionResult<>(EnumActionResult.SUCCESS, stack);
-		} else {
-			return super.onItemRightClick(worldIn, playerIn, handIn);
-		}
-	}
+    @Nullable
+    protected FluidStack getContained(ItemStack itemStack) {
+        ItemStack singleStack = itemStack.copy();
+        singleStack.setCount(1);
 
-	@Override
-	public int getMaxItemUseDuration(ItemStack stack) {
-		if (isDrinkable(stack)) {
-			return 32;
-		} else {
-			return 0;
-		}
-	}
+        IFluidHandler fluidHandler = new FluidHandlerItemBinnie(singleStack, container);
+        return fluidHandler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+    }
 
-	@Override
-	public float getSaturationModifier(ItemStack stack) {
-		return 0.0F;
-	}
+    public ItemStack getContainer(FluidType type) {
+        ItemStack itemStack = new ItemStack(this);
+        IFluidHandler fluidHandler = new FluidHandlerItemBinnie(itemStack, container);
 
-	@Override
-	public int getHealAmount(ItemStack stack) {
-		return 0;
-	}
+        FluidStack fluidStack = type.get();
 
-	private boolean isDrinkable(final ItemStack stack) {
-		final FluidStack fluid = getContained(stack);
-		if (fluid == null) {
-			return false;
-		}
-		final IDrinkLiquid liquid = DrinkManager.getLiquid(fluid);
-		return liquid != null && liquid.isConsumable();
-	}
+        if (fluidStack == null || fluidStack.isEmpty()) {
+            return container.getEmpty();
+        }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		FluidContainerMeshDefinition meshDefinition = new FluidContainerMeshDefinition();
-		manager.registerItemModel(item, meshDefinition);
-		ModelBakery.registerItemVariants(item, meshDefinition.location, meshDefinition.empty);
-	}
+        if (fluidHandler.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE)
+                == net.minecraftforge.fluids.FluidType.BUCKET_VOLUME) {
+            return itemStack;
+        }
 
-	@Override
-	public ICapabilityProvider initCapabilities(ItemStack stack, @Nullable NBTTagCompound nbt) {
-		return new FluidHandlerItemBinnie(stack, container);
-	}
+        return container.getEmpty();
+    }
 
-	@SideOnly(Side.CLIENT)
-	private class FluidContainerMeshDefinition implements ItemMeshDefinition {
+    @Override
+    public ItemStack finishUsingItem(
+            ItemStack stack,
+            Level level,
+            LivingEntity entity
+    ) {
+        if (entity instanceof Player player) {
+            if (!level.isClientSide) {
+                FluidStack fluid = getContained(stack);
 
-		private final ModelResourceLocation location;
-		private final ModelResourceLocation empty;
+                if (fluid != null && !fluid.isEmpty()) {
+                    IDrinkLiquid liquid = DrinkManager.getLiquid(fluid);
 
-		public FluidContainerMeshDefinition() {
-			ResourceLocation location = getRegistryName();
-			this.location = new ModelResourceLocation(location, "inventory");
-			this.empty = new ModelResourceLocation(new ResourceLocation(location.getNamespace(), location.getPath() + "_empty"), "inventory");
-		}
+                    if (liquid != null) {
+                        AlcoholEffect.makeDrunk(player, liquid.getABV() * fluid.getAmount());
+                    }
+                }
+            }
 
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			if (stack.getItemDamage() == 0) {
-				return empty;
-			}
-			return location;
-		}
-	}
+            level.playSound(
+                    null,
+                    player.getX(),
+                    player.getY(),
+                    player.getZ(),
+                    SoundEvents.PLAYER_BURP,
+                    SoundSource.PLAYERS,
+                    0.5F,
+                    level.random.nextFloat() * 0.1F + 0.9F
+            );
+
+            ItemStack emptyContainer = container.getEmpty();
+
+            if (!player.getAbilities().instabuild) {
+                stack.shrink(1);
+
+                if (!player.getInventory().add(emptyContainer)) {
+                    player.drop(emptyContainer, false);
+                }
+            }
+        }
+
+        return stack;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return isDrinkable(stack) ? UseAnim.DRINK : UseAnim.NONE;
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return isDrinkable(stack) ? 32 : 0;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (isDrinkable(stack) && player.canEat(false)) {
+            return ItemUtils.startUsingInstantly(level, player, hand);
+        }
+
+        return InteractionResultHolder.pass(stack);
+    }
+
+    @Override
+    public boolean isEdible() {
+        return false;
+    }
+
+    private boolean isDrinkable(ItemStack stack) {
+        FluidStack fluid = getContained(stack);
+
+        if (fluid == null || fluid.isEmpty()) {
+            return false;
+        }
+
+        IDrinkLiquid liquid = DrinkManager.getLiquid(fluid);
+        return liquid != null && liquid.isConsumable();
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        // The empty and filled appearances are selected by item model overrides.
+        manager.registerItemModel(item, 0);
+    }
 }

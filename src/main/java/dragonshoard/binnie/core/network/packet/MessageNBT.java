@@ -1,44 +1,47 @@
 package dragonshoard.binnie.core.network.packet;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;
+
 import java.io.IOException;
 
 public class MessageNBT extends MessageBase {
-	@Nullable
-	private NBTTagCompound nbt;
 
-	public MessageNBT(final int id) {
-		super(id);
-	}
+    @Nullable
+    private CompoundTag nbt;
 
-	public MessageNBT(final int id, final NBTTagCompound nbt) {
-		this(id);
-		this.setTagCompound(nbt);
-	}
+    public MessageNBT(final int id) {
+        super(id);
+    }
 
-	public MessageNBT(final MessageBinnie message) {
-		super(message);
-	}
+    public MessageNBT(final int id, final CompoundTag nbt) {
+        this(id);
+        this.setTagCompound(nbt);
+    }
 
-	@Nullable
-	public NBTTagCompound getTagCompound() {
-		return this.nbt;
-	}
+    public MessageNBT(final MessageBinnie message) {
+        super(message);
+    }
 
-	void setTagCompound(final NBTTagCompound nbt) {
-		this.nbt = nbt;
-	}
+    @Nullable
+    public CompoundTag getTagCompound() {
+        return this.nbt;
+    }
 
-	@Override
-	public void writeData(final ByteBuf data) throws IOException {
-		this.writeNBTTagCompound(this.nbt, data);
-	}
+    void setTagCompound(@Nullable final CompoundTag nbt) {
+        this.nbt = nbt;
+    }
 
-	@Override
-	public void readData(final ByteBuf data) throws IOException {
-		this.nbt = this.readNBTTagCompound(data);
-	}
+    @Override
+    public void writeData(final ByteBuf data) throws IOException {
+        this.writeNBTTagCompound(this.nbt, data);
+    }
+
+    @Override
+    public void readData(final ByteBuf data) throws IOException {
+        this.nbt = this.readNBTTagCompound(data);
+    }
 }

@@ -2,40 +2,61 @@ package dragonshoard.binnie.core.resource;
 
 import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.Binnie;
+
 import dragonshoard.binnie.core.api.gui.IBinnieSprite;
+
 import com.google.common.base.Preconditions;
+
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
 public class BinnieSprite extends BinnieResource implements IBinnieSprite {
 
-	@Nullable
-	private TextureAtlasSprite sprite;
+    @Nullable
+    private TextureAtlasSprite sprite;
 
-	public BinnieSprite(final AbstractMod mod, final ResourceType type, final String path) {
-		this(mod.getModId(), type, path);
-	}
+    public BinnieSprite(
+        AbstractMod mod,
+        ResourceType type,
+        String path
+    ) {
+        this(mod.getModId(), type, path);
+    }
 
-	public BinnieSprite(final String modid, final ResourceType type, final String path) {
-		super(modid, type, path);
-		this.sprite = null;
-		dragonshoard.binnie.RESOURCE.registerSprite(this);
-	}
+    public BinnieSprite(
+        String modId,
+        ResourceType type,
+        String path
+    ) {
+        super(modId, type, path);
+        this.sprite = null;
 
-	@SideOnly(Side.CLIENT)
-	public TextureAtlasSprite getSprite() {
-		Preconditions.checkState(this.sprite != null, "Tried to get sprite before it is registered.");
-		return this.sprite;
-	}
+        Binnie.RESOURCE.registerSprite(this);
+    }
 
-	@SideOnly(Side.CLIENT)
-	public void registerSprites() {
-		TextureMap textureMap = Minecraft.getMinecraft().getTextureMapBlocks();
-		sprite = textureMap.registerSprite(getResourceLocation());
-	}
+    @OnlyIn(Dist.CLIENT)
+    public TextureAtlasSprite getSprite() {
+        Preconditions.checkState(
+            sprite != null,
+            "Tried to get sprite before it is registered."
+        );
+
+        return sprite;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void registerSprites() {
+        TextureAtlas textureAtlas =
+            Minecraft.getInstance().getModelManager().getAtlas(
+                net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS
+            );
+
+        sprite = textureAtlas.getSprite(getResourceLocation());
+    }
 }

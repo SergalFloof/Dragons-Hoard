@@ -2,55 +2,68 @@ package dragonshoard.binnie.core.proxy;
 
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.Log;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.launchwrapper.Launch;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-@SideOnly(Side.CLIENT)
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.ResourceLocation;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+
+@OnlyIn(Dist.CLIENT)
 public class I18NClient implements I18NProxy {
 
-	private final boolean devEnvironment = Launch.blackboard.get("fml.deobfuscatedEnvironment") == Boolean.TRUE;
+    private final boolean devEnvironment = !FMLEnvironment.production;
 
-	public String localiseOrBlank(String key) {
-		String trans = localise(key);
-		return trans.equals(key) ? "" : trans;
-	}
+    @Override
+    public String localiseOrBlank(String key) {
+        String translation = localise(key);
+        return translation.equals(key) ? "" : translation;
+    }
 
-	public String localise(String key) {
-		if (I18n.hasKey(key)) {
-			return I18n.format(key);
-		}
-		if (devEnvironment) {
-			Log.warning("Key not localized: " + key);
-		}
-		return key;
-	}
+    @Override
+    public String localise(String key) {
+        if (I18n.exists(key)) {
+            return I18n.get(key);
+        }
 
-	public String localise(ModId modId, String path, Object... format) {
-		return localise(modId.getDomain() + '.' + path, format);
-	}
+        if (devEnvironment) {
+            Log.warning("Key not localized: " + key);
+        }
 
-	public String localise(ResourceLocation key) {
-		return this.localise(key.getNamespace() + '.' + key.getPath());
-	}
+        return key;
+    }
 
-	public boolean canLocalise(String key) {
-		return I18n.hasKey(key);
-	}
+    @Override
+    public String localise(ModId modId, String path, Object... format) {
+        return localise(modId.getDomain() + "." + path, format);
+    }
 
-	public String localise(String key, Object... format) {
-		if (I18n.hasKey(key)) {
-			return I18n.format(key, format);
-		}
-		if (devEnvironment) {
-			Log.warning("Key(format) not localized: " + key);
-		}
-		return key;
-	}
+    @Override
+    public String localise(ResourceLocation key) {
+        return localise(key.getNamespace() + "." + key.getPath());
+    }
 
-	public String localise(ResourceLocation key, Object... format) {
-		return this.localise(key.getNamespace() + '.' + key.getPath(), format);
-	}
+    @Override
+    public boolean canLocalise(String key) {
+        return I18n.exists(key);
+    }
+
+    @Override
+    public String localise(String key, Object... format) {
+        if (I18n.exists(key)) {
+            return I18n.get(key, format);
+        }
+
+        if (devEnvironment) {
+            Log.warning("Key(format) not localized: " + key);
+        }
+
+        return key;
+    }
+
+    @Override
+    public String localise(ResourceLocation key, Object... format) {
+        return localise(key.getNamespace() + "." + key.getPath(), format);
+    }
 }

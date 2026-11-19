@@ -1,91 +1,75 @@
 package dragonshoard.binnie.core.item;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
 import java.util.List;
 
 public class ItemFieldKit extends ItemCore {
-	private ModelResourceLocation fieldKit;
-	private ModelResourceLocation fieldKit1;
-	private ModelResourceLocation fieldKit2;
-	private ModelResourceLocation fieldKit3;
 
-	public ItemFieldKit() {
-		super("field_kit");
-		this.setTranslationKey("field_kit");
-		this.setCreativeTab(CreativeTabs.TOOLS);
-		this.setMaxStackSize(1);
-		this.setMaxDamage(64);
-	}
+    public ItemFieldKit() {
+        super("field_kit");
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, new FieldKitMeshDefinition());
-		fieldKit = new ModelResourceLocation(Constants.CORE_MOD_ID + ":field_kit", "inventory");
-		fieldKit1 = new ModelResourceLocation(Constants.CORE_MOD_ID + ":field_kit1", "inventory");
-		fieldKit2 = new ModelResourceLocation(Constants.CORE_MOD_ID + ":field_kit2", "inventory");
-		fieldKit3 = new ModelResourceLocation(Constants.CORE_MOD_ID + ":field_kit3", "inventory");
-		ModelBakery.registerItemVariants(item, fieldKit, fieldKit1, fieldKit2, fieldKit3);
-	}
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		if (!playerIn.isSneaking() && handIn == EnumHand.MAIN_HAND) {
-			BinnieCore.getBinnieProxy().openGui(BinnieCoreGUI.FIELD_KIT, playerIn, playerIn.getPosition());
-		}
-		return super.onItemRightClick(worldIn, playerIn, handIn);
-	}
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack stack = player.getItemInHand(hand);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		final int i = stack.getMaxDamage() - stack.getItemDamage();
-		if (i == 0) {
-			tooltip.add("No paper");
-		} else {
-			tooltip.add(i + " sheet" + ((i > 1) ? "s" : "") + " of paper");
-		}
-		super.addInformation(stack, worldIn, tooltip, flagIn);
-	}
+        if (!player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
+            BinnieCore.getBinnieProxy().openGui(
+                    BinnieCoreGUI.FIELD_KIT,
+                    player,
+                    player.blockPosition()
+            );
+        }
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack p_77653_1_) {
-		return "Field Kit";
-	}
+        return InteractionResultHolder.pass(stack);
+    }
 
-	@SideOnly(Side.CLIENT)
-	private class FieldKitMeshDefinition implements ItemMeshDefinition {
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			final int damage = stack.getItemDamage();
-			if (damage < 24) {
-				return fieldKit3;
-			}
-			if (damage < 48) {
-				return fieldKit2;
-			}
-			if (damage < 64) {
-				return fieldKit1;
-			}
-			return fieldKit;
-		}
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        int remaining = stack.getMaxDamage() - stack.getDamageValue();
+
+        if (remaining == 0) {
+            tooltip.add(Component.literal("No paper"));
+        } else {
+            tooltip.add(Component.literal(
+                    remaining + " sheet" + (remaining > 1 ? "s" : "") + " of paper"
+            ));
+        }
+
+        super.appendHoverText(stack, level, tooltip, flag);
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal("Field Kit");
+    }
 }

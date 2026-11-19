@@ -1,180 +1,196 @@
 package dragonshoard.binnie.core.liquid;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.block.Block;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
+import java.awt.Color;
+import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
-import java.awt.Color;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fluids.FluidStack;
+
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.binnie.core.util.I18N;
 
 public class FluidType {
-	private ResourceLocation textureFlowing;
-	private ResourceLocation textureStill;
-	private int color;
-	private int containerColor;
-	private int transparency;
-	private String unlocalizedName;
-	private final String identifier;
-	private ContainerShowHandler showHandler = (t) -> true;
-	private ContainerPlaceHandler placeHandler = (t) -> true;
-	private boolean flammable = false;
-	private int flammability = 0;
 
-	public FluidType(String identifier, String unlocalizedName, int color) {
-		this.identifier = "dragonshoard.binnie." + identifier;
-		this.unlocalizedName = unlocalizedName.toLowerCase();
-		this.color = color;
-		this.containerColor = color;
-		ResourceLocation texture = new ResourceLocation(Constants.CORE_MOD_ID, "blocks/liquids/blank");
-		this.textureFlowing = texture;
-		this.textureStill = texture;
-	}
+    private ResourceLocation textureFlowing;
+    private ResourceLocation textureStill;
 
-	public FluidType setFlammable(final boolean flammable) {
-		this.flammable = flammable;
-		return this;
-	}
+    private int color;
+    private int containerColor;
+    private int transparency;
 
-	public FluidType setFlammability(final int flammability) {
-		this.flammability = flammability;
-		return this;
-	}
+    private String unlocalizedName;
+    private final String identifier;
 
-	public Block makeBlock() {
-		return new BlockBinnieFluid(this, flammability, flammable);
-	}
+    private Predicate<FluidContainerType> showHandler = container -> true;
+    private Predicate<FluidContainerType> placeHandler = container -> true;
 
-	public final Color getParticleColor() {
-		return new Color(color);
-	}
+    private boolean flammable;
+    private int flammability;
 
-	@Nullable
-	public final Fluid getFluid() {
-		return FluidRegistry.getFluid(identifier);
-	}
+    @Nullable
+    private BinnieFluid registeredFluid;
 
-	/* TEXTURES */
-	public FluidType setTextures(ResourceLocation texture) {
-		this.textureFlowing = texture;
-		this.textureStill = texture;
-		return this;
-	}
+    public FluidType(String identifier, String unlocalizedName, int color) {
+        this.identifier = Constants.CORE_MOD_ID + "." + identifier;
+        this.unlocalizedName = unlocalizedName.toLowerCase();
+        this.color = color;
+        this.containerColor = color;
 
-	public FluidType setTextureFlowing(ResourceLocation textureFlowing) {
-		this.textureFlowing = textureFlowing;
-		return this;
-	}
+        ResourceLocation texture =
+                new ResourceLocation(Constants.CORE_MOD_ID, "blocks/liquids/blank");
 
-	public ResourceLocation getFlowing() {
-		return textureFlowing;
-	}
+        this.textureFlowing = texture;
+        this.textureStill = texture;
+    }
 
-	public FluidType setTextureStill(ResourceLocation textureStill) {
-		this.textureStill = textureStill;
-		return this;
-	}
+    public FluidType setFlammable(boolean flammable) {
+        this.flammable = flammable;
+        return this;
+    }
 
-	public ResourceLocation getStill() {
-		return textureStill;
-	}
+    public FluidType setFlammability(int flammability) {
+        this.flammability = flammability;
+        return this;
+    }
 
-	/* NAMES */
-	public String getDisplayName() {
-		return I18N.localise(unlocalizedName);
-	}
+    public boolean isFlammable() {
+        return flammable;
+    }
 
-	public String getTranslationKey() {
-		return this.unlocalizedName;
-	}
+    public int getFlammability() {
+        return flammability;
+    }
 
-	public FluidType setTranslationKey(String unlocalizedName) {
-		this.unlocalizedName = unlocalizedName;
-		return this;
-	}
+    public Color getParticleColor() {
+        return new Color(color, true);
+    }
 
-	public String getIdentifier() {
-		return identifier;
-	}
+    public int getColor() {
+        return color;
+    }
 
-	@Override
-	public String toString() {
-		return getDisplayName();
-	}
+    public FluidType setColor(int color) {
+        this.color = color;
+        return this;
+    }
 
-	public FluidStack get(int amount) {
-		return dragonshoard.binnie.LIQUID.getFluidStack(this.getIdentifier(), amount);
-	}
+    public int getContainerColor() {
+        return containerColor;
+    }
 
-	public FluidStack get() {
-		return get(Fluid.BUCKET_VOLUME);
-	}
+    public FluidType setContainerColor(int color) {
+        this.containerColor = color;
+        return this;
+    }
 
-	/* COLORS */
-	public FluidType setColor(int color) {
-		this.color = color;
-		return this;
-	}
+    public int getTransparency() {
+        return (int) (Math.min(1.0, transparency + 0.3) * 255);
+    }
 
-	public int getColor() {
-		return color;
-	}
+    public FluidType setTransparency(double transparency) {
+        this.transparency = (int) (transparency * 255);
+        return this;
+    }
 
-	public FluidType setContainerColor(int containerColor) {
-		this.containerColor = containerColor;
-		return this;
-	}
+    public FluidType setTransparency(int transparency) {
+        this.transparency = transparency;
+        return this;
+    }
 
-	public int getContainerColor() {
-		return containerColor;
-	}
+    public ResourceLocation getFlowing() {
+        return textureFlowing;
+    }
 
-	public FluidType setTransparency(double transparency) {
-		this.transparency = (int) (Math.min(1.0, transparency + 0.3) * 255.0);
-		return this;
-	}
+    public ResourceLocation getStill() {
+        return textureStill;
+    }
 
-	public FluidType setTransparency(int transparency) {
-		this.transparency = transparency;
-		return this;
-	}
+    public FluidType setTextures(ResourceLocation still, ResourceLocation flowing) {
+        this.textureStill = still;
+        this.textureFlowing = flowing;
+        return this;
+    }
 
-	public int getTransparency() {
-		return transparency;
-	}
+    public FluidType setTextureStill(ResourceLocation still) {
+        this.textureStill = still;
+        return this;
+    }
 
-	/* HANDLERS*/
-	public FluidType setPlaceHandler(ContainerPlaceHandler placeHandler) {
-		this.placeHandler = placeHandler;
-		return this;
-	}
+    public FluidType setTextureFlowing(ResourceLocation flowing) {
+        this.textureFlowing = flowing;
+        return this;
+    }
 
-	public FluidType setShowHandler(ContainerShowHandler showHandler) {
-		this.showHandler = showHandler;
-		return this;
-	}
+    public String getDisplayName() {
+        return I18N.localise(unlocalizedName);
+    }
 
-	public boolean canPlaceIn(FluidContainerType type) {
-		return placeHandler.canPlaceIn(type);
-	}
+    public String getTranslationKey() {
+        return unlocalizedName;
+    }
 
-	public boolean showInCreative(FluidContainerType type) {
-		return showHandler.showInCreative(type);
-	}
+    public FluidType setTranslationKey(String translationKey) {
+        this.unlocalizedName = translationKey;
+        return this;
+    }
 
-	public interface ContainerShowHandler {
-		boolean showInCreative(FluidContainerType type);
-	}
+    public String getIdentifier() {
+        return identifier;
+    }
 
-	public interface ContainerPlaceHandler {
-		boolean canPlaceIn(FluidContainerType type);
-	}
+    public FluidStack get(int amount) {
+        net.minecraft.world.level.material.Fluid fluid = getFluid();
 
-	public FluidType getDefinition() {
-		return this;
-	}
+        if (fluid == null) {
+            return FluidStack.EMPTY;
+        }
+
+        return new FluidStack(fluid, amount);
+    }
+
+    public FluidStack get() {
+        return get(IFluidDefinition.BUCKET_VOLUME);
+    }
+
+    @Nullable
+    public net.minecraft.world.level.material.Fluid getFluid() {
+        if (registeredFluid == null) {
+            return null;
+        }
+
+        return registeredFluid.getFluid();
+    }
+
+    void setRegisteredFluid(BinnieFluid fluid) {
+        this.registeredFluid = fluid;
+    }
+
+    public FluidType setPlaceHandler(Predicate<FluidContainerType> handler) {
+        this.placeHandler = handler;
+        return this;
+    }
+
+    public FluidType setShowHandler(Predicate<FluidContainerType> handler) {
+        this.showHandler = handler;
+        return this;
+    }
+
+    public boolean canPlaceIn(FluidContainerType container) {
+        return placeHandler.test(container);
+    }
+
+    public boolean showInCreative(FluidContainerType container) {
+        return showHandler.test(container);
+    }
+
+    public FluidType getDefinition() {
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        return identifier;
+    }
 }

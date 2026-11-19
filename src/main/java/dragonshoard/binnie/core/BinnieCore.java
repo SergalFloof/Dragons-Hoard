@@ -33,6 +33,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
@@ -80,6 +81,10 @@ public final class BinnieCore extends AbstractMod {
 	public BinnieCore() {
 		FluidRegistry.enableUniversalBucket();
 		MinecraftForge.EVENT_BUS.register(this);
+	}
+	
+	public static void register(IEventBus modEventBus) {
+	    Binnie.LIQUID.register(modEventBus);
 	}
 
 	public static MachineGroup getPackageCompartment() {

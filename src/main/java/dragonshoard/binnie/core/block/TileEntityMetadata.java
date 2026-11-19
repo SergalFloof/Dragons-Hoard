@@ -1,124 +1,145 @@
 package dragonshoard.binnie.core.block;
 
 import com.google.common.base.Preconditions;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.play.server.SPacketUpdateTileEntity;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 
-public class TileEntityMetadata extends TileEntity {
-	private int meta;
-	private boolean droppedBlock;
+public class TileEntityMetadata extends BlockEntity {
 
-	public TileEntityMetadata() {
-		this.droppedBlock = false;
-	}
+    private int meta;
+    private boolean droppedBlock;
 
-	@Nullable
-	public static TileEntityMetadata getTile(final IBlockAccess world, final BlockPos pos) {
-		final TileEntity tile = world.getTileEntity(pos);
-		if (!(tile instanceof TileEntityMetadata)) {
-			return null;
-		}
-		return (TileEntityMetadata) tile;
-	}
+    public TileEntityMetadata() {
+        super(null, BlockPos.ZERO, null);
+        this.droppedBlock = false;
+    }
 
-	public static ItemStack getItemStack(final Block block, final int damage) {
-		final Item item = Item.getItemFromBlock(block);
-		Preconditions.checkNotNull(item, "Could not get item for block %s", block);
-		final ItemStack itemStack = new ItemStack(item, 1, 0);
-		setItemDamage(itemStack, damage);
-		return itemStack;
-	}
+    @Nullable
+    public static TileEntityMetadata getTile(
+            final BlockGetter world,
+            final BlockPos pos
+    ) {
+        final BlockEntity tile = world.getBlockEntity(pos);
 
-	public static void setItemDamage(final ItemStack item, final int i) {
-		item.setItemDamage(Math.min(i, 16387));
-		final NBTTagCompound tag = new NBTTagCompound();
-		tag.setInteger("meta", i);
-		item.setTagCompound(tag);
-	}
+        if (!(tile instanceof TileEntityMetadata metadata)) {
+            return null;
+        }
 
-	public static int getItemDamage(final ItemStack item) {
-		if (item.hasTagCompound() && item.getTagCompound().hasKey("meta")) {
-			return item.getTagCompound().getInteger("meta");
-		}
-		return item.getItemDamage();
-	}
+        return metadata;
+    }
 
-	public static int getTileMetadata(final IBlockAccess world, final BlockPos pos) {
-		final TileEntityMetadata tile = getTile(world, pos);
-		return (tile == null) ? 0 : tile.getTileMetadata();
-	}
+    public static ItemStack getItemStack(final Block block, final int damage) {
+        final Item item = Item.byBlock(block);
+        Preconditions.checkNotNull(item, "Could not get item for block %s", block);
 
-	@Override
-	public boolean receiveClientEvent(final int id, final int type) {
-		if (id == 42) {
-			this.meta = type;
-			markDirty();
-		}
-		return true;
-	}
+        final ItemStack itemStack = new ItemStack(item);
+        setItemDamage(itemStack, damage);
 
-	@Override
-	public NBTTagCompound getUpdateTag() {
-		return writeToNBT(new NBTTagCompound());
-	}
+        return itemStack;
+    }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbt) {
-		super.readFromNBT(nbt);
-		if (world != null) {
-			setTileMetadata(nbt.getInteger("meta"), world.isRemote);
-		} else {
-			this.meta = nbt.getInteger("meta");
-		}
-	}
+    public static void setItemDamage(final ItemStack item, final int value) {
+        final int clampedValue = Math.min(value, 16387);
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbt) {
-		super.writeToNBT(nbt);
-		nbt.setInteger("meta", this.meta);
-		return nbt;
-	}
+        final CompoundTag tag = item.getOrCreateTag();
+        tag.putInt("meta", value);
 
-	public int getTileMetadata() {
-		return this.meta;
-	}
+        // Preserve the legacy damage value where the item supports durability.
+        if (item.isDamageableItem()) {
+            item.setDamageValue(clampedValue);
+        }
+    }
 
-	public void setTileMetadata(final int meta, final boolean notify) {
-		if (this.meta != meta) {
-			this.meta = meta;
-			if (notify) {
-				IBlockState state = world.getBlockState(pos);
-				world.notifyBlockUpdate(pos, state, state, 3);
-			}
-		}
-	}
+    public static int getItemDamage(final ItemStack item) {
+        final CompoundTag tag = item.getTag();
 
-	@Override
-	public void onDataPacket(NetworkManager net, SPacketUpdateTileEntity pkt) {
-		super.onDataPacket(net, pkt);
-		readFromNBT(pkt.getNbtCompound());
-	}
+        if (tag != null && tag.contains("meta")) {
+            return tag.getInt("meta");
+        }
 
-	@Override
-	public SPacketUpdateTileEntity getUpdatePacket() {
-		return new SPacketUpdateTileEntity(pos, 0, getUpdateTag());
-	}
+        return item.getDamageValue();
+    }
 
-	public boolean hasDroppedBlock() {
-		return this.droppedBlock;
-	}
+    public static int getTileMetadata(final BlockGetter world, final BlockPos pos) {
+        final TileEntityMetadata tile = getTile(world, pos);
+        return tile == null ? 0 : tile.getTileMetadata();
+    }
 
-	public void dropBlock() {
-		this.droppedBlock = true;
-	}
+    @Override
+    public boolean triggerEvent(final int id, final int type) {
+        if (id == 42) {
+            this.meta = type;
+            setChanged();
+            return true;
+        }
+
+        return super.triggerEvent(id, type);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    @Override
+    public void load(final CompoundTag nbt) {
+        super.load(nbt);
+
+        this.meta = nbt.getInt("meta");
+        this.droppedBlock = nbt.getBoolean("droppedBlock");
+    }
+
+    @Override
+    protected void saveAdditional(final CompoundTag nbt) {
+        super.saveAdditional(nbt);
+
+        nbt.putInt("meta", this.meta);
+        nbt.putBoolean("droppedBlock", this.droppedBlock);
+    }
+
+    public int getTileMetadata() {
+        return this.meta;
+    }
+
+    public void setTileMetadata(final int meta, final boolean notify) {
+        if (this.meta != meta) {
+            this.meta = meta;
+            setChanged();
+
+            if (notify && this.level != null && !this.level.isClientSide) {
+                final BlockState state = this.level.getBlockState(this.worldPosition);
+                this.level.sendBlockUpdated(this.worldPosition, state, state, 3);
+            }
+        }
+    }
+
+    @Override
+    @Nullable
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public boolean onlyOpCanSetNbt() {
+        return false;
+    }
+
+    public boolean hasDroppedBlock() {
+        return this.droppedBlock;
+    }
+
+    public void dropBlock() {
+        this.droppedBlock = true;
+        setChanged();
+    }
 }

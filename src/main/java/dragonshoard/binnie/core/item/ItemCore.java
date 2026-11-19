@@ -2,20 +2,20 @@ package dragonshoard.binnie.core.item;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.Item;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ItemCore extends Item implements IItemModelRegister {
 
-	public ItemCore(String registryName) {
-		setRegistryName(registryName);
-		setTranslationKey(registryName);
-	}
+    public ItemCore(String registryName) {
+        super(new Item.Properties());
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0);
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
 }

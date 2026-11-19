@@ -3,47 +3,64 @@ package dragonshoard.binnie.core.util;
 import dragonshoard.forestry.api.recipes.ICentrifugeRecipe;
 import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 public final class ForestryRecipeUtil {
-	private ForestryRecipeUtil() {
 
-	}
+    private ForestryRecipeUtil() {
+    }
 
-	public static void getCentrifugeOutputs(ItemStack inputStack, NonNullList<ItemStack> outputItems) {
-		for (ICentrifugeRecipe recipe : RecipeManagers.centrifugeManager.recipes()) {
-			if (inputStack.isItemEqual(recipe.getInput())) {
-				outputItems.addAll(recipe.getAllProducts().keySet());
-			}
-		}
-	}
+    public static void getCentrifugeOutputs(
+            ItemStack inputStack,
+            NonNullList<ItemStack> outputItems
+    ) {
+        for (ICentrifugeRecipe recipe : RecipeManagers.centrifugeManager.recipes()) {
+            if (ItemStack.isSameItem(inputStack, recipe.getInput())) {
+                outputItems.addAll(recipe.getAllProducts().keySet());
+            }
+        }
+    }
 
-	public static void getSqueezerOutputs(ItemStack inputStack, NonNullList<ItemStack> outputItems) {
-		for (ISqueezerRecipe recipe : RecipeManagers.squeezerManager.recipes()) {
-			if (matches(recipe, inputStack)) {
-				if (!recipe.getRemnants().isEmpty()) {
-					outputItems.add(recipe.getRemnants());
-				}
-			}
-		}
-	}
+    public static void getSqueezerOutputs(
+            ItemStack inputStack,
+            NonNullList<ItemStack> outputItems
+    ) {
+        for (ISqueezerRecipe recipe : RecipeManagers.squeezerManager.recipes()) {
+            if (matches(recipe, inputStack)) {
+                ItemStack remnants = recipe.getRemnants();
 
-	public static void getSqueezerFluidOutputs(ItemStack inputStack, NonNullList<FluidStack> outputFluids) {
-		for (ISqueezerRecipe recipe : RecipeManagers.squeezerManager.recipes()) {
-			if (matches(recipe, inputStack)) {
-				outputFluids.add(recipe.getFluidOutput());
-			}
-		}
-	}
+                if (!remnants.isEmpty()) {
+                    outputItems.add(remnants);
+                }
+            }
+        }
+    }
 
-	private static boolean matches(ISqueezerRecipe recipe, ItemStack inputStack) {
-		for (ItemStack obj : recipe.getResources()) {
-			if (inputStack.isItemEqual(obj)) {
-				return true;
-			}
-		}
-		return false;
-	}
+    public static void getSqueezerFluidOutputs(
+            ItemStack inputStack,
+            NonNullList<FluidStack> outputFluids
+    ) {
+        for (ISqueezerRecipe recipe : RecipeManagers.squeezerManager.recipes()) {
+            if (matches(recipe, inputStack)) {
+                FluidStack fluidOutput = recipe.getFluidOutput();
+
+                if (fluidOutput != null && !fluidOutput.isEmpty()) {
+                    outputFluids.add(fluidOutput);
+                }
+            }
+        }
+    }
+
+    private static boolean matches(ISqueezerRecipe recipe, ItemStack inputStack) {
+        for (ItemStack resource : recipe.getResources()) {
+            if (ItemStack.isSameItem(inputStack, resource)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

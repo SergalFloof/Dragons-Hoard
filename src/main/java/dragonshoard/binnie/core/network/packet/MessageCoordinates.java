@@ -1,53 +1,68 @@
 package dragonshoard.binnie.core.network.packet;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import javax.annotation.Nullable;
+
 import java.io.IOException;
 
 public class MessageCoordinates extends MessageBase {
-	private int posX;
-	private int posY;
-	private int posZ;
 
-	public MessageCoordinates(final MessageBinnie message) {
-		super(message);
-	}
+    private int posX;
+    private int posY;
+    private int posZ;
 
-	public MessageCoordinates(final int id, final BlockPos coordinates) {
-		this(id, coordinates.getX(), coordinates.getY(), coordinates.getZ());
-	}
+    public MessageCoordinates(final MessageBinnie message) {
+        super(message);
+    }
 
-	public MessageCoordinates(final int id, final int posX, final int posY, final int posZ) {
-		super(id);
-		this.posX = posX;
-		this.posY = posY;
-		this.posZ = posZ;
-	}
+    public MessageCoordinates(final int id, final BlockPos coordinates) {
+        this(id, coordinates.getX(), coordinates.getY(), coordinates.getZ());
+    }
 
-	@Override
-	public void writeData(final ByteBuf data) throws IOException {
-		data.writeInt(this.posX);
-		data.writeInt(this.posY);
-		data.writeInt(this.posZ);
-	}
+    public MessageCoordinates(
+            final int id,
+            final int posX,
+            final int posY,
+            final int posZ
+    ) {
+        super(id);
 
-	@Override
-	public void readData(final ByteBuf data) throws IOException {
-		this.posX = data.readInt();
-		this.posY = data.readInt();
-		this.posZ = data.readInt();
-	}
+        this.posX = posX;
+        this.posY = posY;
+        this.posZ = posZ;
+    }
 
-	public BlockPos getCoordinates() {
-		return new BlockPos(this.posX, this.posY, this.posZ);
-	}
+    @Override
+    public void writeData(final ByteBuf data) throws IOException {
+        data.writeInt(this.posX);
+        data.writeInt(this.posY);
+        data.writeInt(this.posZ);
+    }
 
-	@Nullable
-	public TileEntity getTileEntity(final World world) {
-		return world.getTileEntity(getCoordinates());
-	}
+    @Override
+    public void readData(final ByteBuf data) throws IOException {
+        this.posX = data.readInt();
+        this.posY = data.readInt();
+        this.posZ = data.readInt();
+    }
+
+    public BlockPos getCoordinates() {
+        return new BlockPos(this.posX, this.posY, this.posZ);
+    }
+
+    @Nullable
+    public BlockEntity getTileEntity(final Level level) {
+        final BlockPos pos = this.getCoordinates();
+
+        if (!level.hasChunkAt(pos)) {
+            return null;
+        }
+
+        return level.getBlockEntity(pos);
+    }
 }

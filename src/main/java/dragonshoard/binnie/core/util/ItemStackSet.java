@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.util;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -9,117 +9,136 @@ import java.util.List;
 import java.util.Set;
 
 public class ItemStackSet implements Set<ItemStack> {
-	protected final List<ItemStack> itemStacks;
 
-	public ItemStackSet() {
-		this.itemStacks = new ArrayList<>();
-	}
+    protected final List<ItemStack> itemStacks;
 
-	@Override
-	public String toString() {
-		return this.itemStacks.toString();
-	}
+    public ItemStackSet() {
+        this.itemStacks = new ArrayList<>();
+    }
 
-	protected ItemStack getExisting(final ItemStack stack) {
-		for (final ItemStack stack2 : this.itemStacks) {
-			if (ItemStack.areItemsEqual(stack2, stack) && ItemStack.areItemStackTagsEqual(stack2, stack)) {
-				return stack2;
-			}
-		}
-		return ItemStack.EMPTY;
-	}
+    @Override
+    public String toString() {
+        return this.itemStacks.toString();
+    }
 
-	@Override
-	public boolean add(final ItemStack e) {
-		if (!e.isEmpty()) {
-			ItemStack existing = this.getExisting(e);
-			if (existing.isEmpty()) {
-				return this.itemStacks.add(e.copy());
-			}
-			existing.grow(e.getCount());
-		}
-		return false;
-	}
+    protected ItemStack getExisting(final ItemStack stack) {
+        for (ItemStack existing : this.itemStacks) {
+            if (ItemStack.isSameItemSameTags(existing, stack)) {
+                return existing;
+            }
+        }
 
-	@Override
-	public boolean addAll(final Collection<? extends ItemStack> c) {
-		boolean addedAll = true;
-		for (final ItemStack stack : c) {
-			addedAll = (this.add(stack) && addedAll);
-		}
-		return addedAll;
-	}
+        return ItemStack.EMPTY;
+    }
 
-	@Override
-	public void clear() {
-		this.itemStacks.clear();
-	}
+    @Override
+    public boolean add(final ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
 
-	@Override
-	public boolean contains(final Object o) {
-		return o instanceof ItemStack && !this.getExisting((ItemStack) o).isEmpty();
-	}
+        ItemStack existing = this.getExisting(stack);
 
-	@Override
-	public boolean containsAll(final Collection<?> c) {
-		boolean addedAll = true;
-		for (final Object o : c) {
-			addedAll = (addedAll && this.contains(o));
-		}
-		return false;
-	}
+        if (existing.isEmpty()) {
+            return this.itemStacks.add(stack.copy());
+        }
 
-	@Override
-	public boolean isEmpty() {
-		return this.itemStacks.isEmpty();
-	}
+        existing.grow(stack.getCount());
+        return true;
+    }
 
-	@Override
-	public Iterator<ItemStack> iterator() {
-		return this.itemStacks.iterator();
-	}
+    @Override
+    public boolean addAll(final Collection<? extends ItemStack> collection) {
+        boolean changed = false;
 
-	@Override
-	public boolean remove(final Object o) {
-		if (this.contains(o)) {
-			final ItemStack r = (ItemStack) o;
-			final ItemStack existing = this.getExisting(r);
-			if (!existing.isEmpty() && existing.getCount() > r.getCount()) {
-				existing.shrink(r.getCount());
-			} else {
-				this.itemStacks.remove(existing);
-			}
-		}
-		return false;
-	}
+        for (ItemStack stack : collection) {
+            changed |= this.add(stack);
+        }
 
-	@Override
-	public boolean removeAll(final Collection<?> c) {
-		boolean addedAll = true;
-		for (final Object o : c) {
-			final boolean removed = this.remove(o);
-			addedAll = (removed && addedAll);
-		}
-		return false;
-	}
+        return changed;
+    }
 
-	@Override
-	public boolean retainAll(final Collection<?> c) {
-		return this.itemStacks.retainAll(c);
-	}
+    @Override
+    public void clear() {
+        this.itemStacks.clear();
+    }
 
-	@Override
-	public int size() {
-		return this.itemStacks.size();
-	}
+    @Override
+    public boolean contains(final Object object) {
+        return object instanceof ItemStack stack
+                && !this.getExisting(stack).isEmpty();
+    }
 
-	@Override
-	public Object[] toArray() {
-		return this.itemStacks.toArray();
-	}
+    @Override
+    public boolean containsAll(final Collection<?> collection) {
+        for (Object object : collection) {
+            if (!this.contains(object)) {
+                return false;
+            }
+        }
 
-	@Override
-	public <T> T[] toArray(final T[] a) {
-		return this.itemStacks.toArray(a);
-	}
+        return true;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return this.itemStacks.isEmpty();
+    }
+
+    @Override
+    public Iterator<ItemStack> iterator() {
+        return this.itemStacks.iterator();
+    }
+
+    @Override
+    public boolean remove(final Object object) {
+        if (!(object instanceof ItemStack stack)) {
+            return false;
+        }
+
+        ItemStack existing = this.getExisting(stack);
+
+        if (existing.isEmpty()) {
+            return false;
+        }
+
+        if (existing.getCount() > stack.getCount()) {
+            existing.shrink(stack.getCount());
+        } else {
+            this.itemStacks.remove(existing);
+        }
+
+        return true;
+    }
+
+    @Override
+    public boolean removeAll(final Collection<?> collection) {
+        boolean changed = false;
+
+        for (Object object : collection) {
+            changed |= this.remove(object);
+        }
+
+        return changed;
+    }
+
+    @Override
+    public boolean retainAll(final Collection<?> collection) {
+        return this.itemStacks.retainAll(collection);
+    }
+
+    @Override
+    public int size() {
+        return this.itemStacks.size();
+    }
+
+    @Override
+    public Object[] toArray() {
+        return this.itemStacks.toArray();
+    }
+
+    @Override
+    public <T> T[] toArray(final T[] array) {
+        return this.itemStacks.toArray(array);
+    }
 }

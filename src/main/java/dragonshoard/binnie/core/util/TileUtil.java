@@ -1,45 +1,64 @@
 package dragonshoard.binnie.core.util;
 
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 
 import javax.annotation.Nullable;
 
-public class TileUtil {
-	@Nullable
-	public static <T> T getTile(IBlockAccess world, BlockPos pos, Class<T> tileClass) {
-		TileEntity tileEntity = world.getTileEntity(pos);
-		if (tileClass.isInstance(tileEntity)) {
-			return tileClass.cast(tileEntity);
-		} else {
-			return null;
-		}
-	}
+public final class TileUtil {
 
-	public interface ITileAction<T> {
-		void actOnTile(T tile);
-	}
+    private TileUtil() {
+    }
 
-	/**
-	 * Performs an {@link ITileAction} on a tile if the tile exists.
-	 */
-	public static <T> void actOnTile(IBlockAccess world, BlockPos pos, Class<T> tileClass, ITileAction<T> tileAction) {
-		T tile = getTile(world, pos, tileClass);
-		if (tile != null) {
-			tileAction.actOnTile(tile);
-		}
-	}
+    @Nullable
+    public static <T> T getTile(Level world, BlockPos pos, Class<T> tileClass) {
+        BlockEntity tileEntity = world.getBlockEntity(pos);
 
-	@Nullable
-	public static <T> T getCapability(World world, BlockPos pos, Capability<T> capability, EnumFacing facing) {
-		TileEntity tileEntity = world.getTileEntity(pos);
-		if (tileEntity != null && tileEntity.hasCapability(capability, facing)) {
-			return tileEntity.getCapability(capability, facing);
-		}
-		return null;
-	}
+        if (tileClass.isInstance(tileEntity)) {
+            return tileClass.cast(tileEntity);
+        }
+
+        return null;
+    }
+
+    public interface ITileAction<T> {
+        void actOnTile(T tile);
+    }
+
+    /**
+     * Performs an {@link ITileAction} on a tile if the tile exists.
+     */
+    public static <T> void actOnTile(
+            Level world,
+            BlockPos pos,
+            Class<T> tileClass,
+            ITileAction<T> tileAction
+    ) {
+        T tile = getTile(world, pos, tileClass);
+
+        if (tile != null) {
+            tileAction.actOnTile(tile);
+        }
+    }
+
+    @Nullable
+    public static <T> T getCapability(
+            Level world,
+            BlockPos pos,
+            Capability<T> capability,
+            @Nullable Direction facing
+    ) {
+        BlockEntity tileEntity = world.getBlockEntity(pos);
+
+        if (tileEntity == null) {
+            return null;
+        }
+
+        LazyOptional<T> optional = tileEntity.getCapability(capability, facing);
+        return optional.resolve().orElse(null);
+    }
 }

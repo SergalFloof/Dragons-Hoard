@@ -1,0 +1,7 @@
+{
+  "parent": "block/template_fence_gate_wall",
+  "textures": {
+    "particle": "forestry:block/wood/planks.papaya",
+    "texture": "forestry:block/wood/planks.papaya"
+  }
+}

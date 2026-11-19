@@ -3,62 +3,79 @@ package dragonshoard.binnie.core.gui.resource.stylesheet;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
-import net.minecraft.client.resources.IResourceManager;
-import net.minecraft.client.resources.IResourceManagerReloadListener;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@SideOnly(Side.CLIENT)
-public class StyleSheetManager implements IResourceManagerReloadListener {
+@OnlyIn(Dist.CLIENT)
+public class StyleSheetManager implements ResourceManagerReloadListener {
 
-	public static final String DEFAULT_SHEET = "default";
-	public static final String PUNNETT_SHEET = "punnett";
+    public static final String DEFAULT_SHEET = "default";
+    public static final String PUNNETT_SHEET = "punnett";
 
-	private static Map<String, StyleSheet> sheets;
-	private static Map<String, ResourceLocation> sheetLocations;
+    private static final Map<String, StyleSheet> sheets = new HashMap<>();
+    private static final Map<String, ResourceLocation> sheetLocations = new HashMap<>();
 
-	public StyleSheetManager() {
-		sheets = new HashMap<>();
-		sheetLocations = new HashMap<>();
-		CraftGUI.styleSheetManager = this;
-		registerLocation(DEFAULT_SHEET, new ResourceLocation(Constants.CORE_MOD_ID, "gui/stylesheet.json"));
-		registerLocation(PUNNETT_SHEET, new ResourceLocation(Constants.CORE_MOD_ID, "gui/punnett_stylesheet.json"));
-	}
+    public StyleSheetManager() {
+        sheets.clear();
+        sheetLocations.clear();
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onResourceManagerReload(final IResourceManager manager) {
-		sheets.clear();
-		try {
-			for (Map.Entry<String, ResourceLocation> entry : sheetLocations.entrySet()) {
-				ResourceLocation location = entry.getValue();
-				StyleSheet styleSheet = StyleSheetParser.parseSheet(manager, location);
-				sheets.put(entry.getKey(), styleSheet);
-			}
-		} catch (Exception e) {
-			throw new RuntimeException("Failed to load default stylesheet for Binnie's Mods.", e);
-		}
-	}
+        CraftGUI.styleSheetManager = this;
 
-	@SideOnly(Side.CLIENT)
-	public static Texture getDefaultTexture(Object key) {
-		StyleSheet styleSheet = getDefaultSheet();
-		return styleSheet.getTexture(key);
-	}
+        registerLocation(
+                DEFAULT_SHEET,
+                new ResourceLocation(Constants.CORE_MOD_ID, "gui/stylesheet.json")
+        );
 
-	public static StyleSheet getDefaultSheet() {
-		return getSheet(DEFAULT_SHEET);
-	}
+        registerLocation(
+                PUNNETT_SHEET,
+                new ResourceLocation(Constants.CORE_MOD_ID, "gui/punnett_stylesheet.json")
+        );
+    }
 
-	public static StyleSheet getSheet(String name) {
-		return sheets.get(name);
-	}
+    @Override
+    public void onResourceManagerReload(final ResourceManager manager) {
+        sheets.clear();
 
-	public static void registerLocation(String name, ResourceLocation location) {
-		sheetLocations.put(name, location);
-	}
+        try {
+            for (Map.Entry<String, ResourceLocation> entry : sheetLocations.entrySet()) {
+                final ResourceLocation location = entry.getValue();
+                final StyleSheet styleSheet = StyleSheetParser.parseSheet(manager, location);
+
+                sheets.put(entry.getKey(), styleSheet);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(
+                    "Failed to load default stylesheet for Binnie's Mods.",
+                    e
+            );
+        }
+    }
+
+    public static Texture getDefaultTexture(final Object key) {
+        final StyleSheet styleSheet = getDefaultSheet();
+        return styleSheet.getTexture(key);
+    }
+
+    public static StyleSheet getDefaultSheet() {
+        return getSheet(DEFAULT_SHEET);
+    }
+
+    public static StyleSheet getSheet(final String name) {
+        return sheets.get(name);
+    }
+
+    public static void registerLocation(
+            final String name,
+            final ResourceLocation location
+    ) {
+        sheetLocations.put(name, location);
+    }
 }

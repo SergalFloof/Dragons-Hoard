@@ -1,30 +1,43 @@
 package dragonshoard.binnie.core.machines.network;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.Map;
 
 public interface INetwork {
-	interface SendGuiNBT {
-		void sendGuiNBTToClient(final Map<String, NBTTagCompound> data);
-	}
 
-	interface TilePacketSync {
-		void syncToNBT(NBTTagCompound nbt);
+    interface SendGuiNBT {
 
-		void syncFromNBT(NBTTagCompound nbt);
-	}
+        void sendGuiNBTToClient(final Map<String, CompoundTag> data);
+    }
 
-	interface ReceiveGuiNBT {
-		void receiveGuiNBTOnServer(final EntityPlayer player, final String name, final NBTTagCompound nbt);
+    interface TilePacketSync {
 
-		@SideOnly(Side.CLIENT)
-		void receiveGuiNBTOnClient(final EntityPlayer player, final String name, final NBTTagCompound nbt);
-	}
+        void syncToNBT(CompoundTag nbt);
 
-	interface GuiNBT extends ReceiveGuiNBT, SendGuiNBT {
-	}
+        void syncFromNBT(CompoundTag nbt);
+    }
+
+    interface ReceiveGuiNBT {
+
+        void receiveGuiNBTOnServer(
+                final Player player,
+                final String name,
+                final CompoundTag nbt
+        );
+
+        @OnlyIn(Dist.CLIENT)
+        void receiveGuiNBTOnClient(
+                final Player player,
+                final String name,
+                final CompoundTag nbt
+        );
+    }
+
+    interface GuiNBT extends ReceiveGuiNBT, SendGuiNBT {
+    }
 }

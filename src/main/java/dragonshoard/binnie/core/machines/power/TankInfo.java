@@ -2,73 +2,89 @@ package dragonshoard.binnie.core.machines.power;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
+
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 
 import javax.annotation.Nullable;
 
 public class TankInfo implements INbtReadable, INbtWritable {
-	@Nullable
-	private FluidStack liquid;
-	private float capacity;
 
-	public TankInfo(final IFluidTank tank) {
-		this.capacity = 0.0f;
-		this.capacity = tank.getCapacity();
-		this.liquid = tank.getFluid();
-	}
+    @Nullable
+    private FluidStack liquid;
 
-	public TankInfo() {
-		this.capacity = 0.0f;
-	}
+    private float capacity;
 
-	public static TankInfo[] get(final ITankMachine machine) {
-		final TankInfo[] info = new TankInfo[machine.getTanks().length];
-		for (int i = 0; i < info.length; ++i) {
-			info[i] = new TankInfo(machine.getTanks()[i]);
-		}
-		return info;
-	}
+    public TankInfo(final IFluidTank tank) {
+        this.capacity = tank.getCapacity();
 
-	public float getAmount() {
-		return (this.liquid == null) ? 0.0f : this.liquid.amount;
-	}
+        final FluidStack fluid = tank.getFluid();
+        this.liquid = fluid == null || fluid.isEmpty() ? null : fluid.copy();
+    }
 
-	public float getCapacity() {
-		return this.capacity;
-	}
+    public TankInfo() {
+        this.capacity = 0.0f;
+    }
 
-	public boolean isEmpty() {
-		return this.liquid == null;
-	}
+    public static TankInfo[] get(final ITankMachine machine) {
+        final IFluidTank[] tanks = machine.getTanks();
+        final TankInfo[] info = new TankInfo[tanks.length];
 
-	public String getName() {
-		return (this.liquid == null) ? "" : this.liquid.getFluid().getLocalizedName(this.liquid);
-	}
+        for (int i = 0; i < info.length; ++i) {
+            info[i] = new TankInfo(tanks[i]);
+        }
 
-	@Override
-	public void readFromNBT(final NBTTagCompound nbt) {
-		this.capacity = nbt.getInteger("capacity");
-		if (nbt.hasKey("liquid")) {
-			this.liquid = FluidStack.loadFluidStackFromNBT(nbt.getCompoundTag("liquid"));
-		}
-	}
+        return info;
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbt) {
-		nbt.setInteger("capacity", (int) this.getCapacity());
-		if (this.liquid == null) {
-			return nbt;
-		}
-		final NBTTagCompound tag = new NBTTagCompound();
-		this.liquid.writeToNBT(tag);
-		nbt.setTag("liquid", tag);
-		return nbt;
-	}
+    public float getAmount() {
+        return this.liquid == null ? 0.0f : this.liquid.getAmount();
+    }
 
-	@Nullable
-	public FluidStack getLiquid() {
-		return liquid;
-	}
+    public float getCapacity() {
+        return this.capacity;
+    }
+
+    public boolean isEmpty() {
+        return this.liquid == null || this.liquid.isEmpty();
+    }
+
+    public String getName() {
+        return this.liquid == null
+                ? ""
+                : this.liquid.getDisplayName().getString();
+    }
+
+    @Override
+    public void readFromNBT(final CompoundTag nbt) {
+        this.capacity = nbt.getInt("capacity");
+
+        this.liquid = nbt.contains("liquid", CompoundTag.TAG_COMPOUND)
+                ? FluidStack.loadFluidStackFromNBT(nbt.getCompound("liquid"))
+                : null;
+
+        if (this.liquid != null && this.liquid.isEmpty()) {
+            this.liquid = null;
+        }
+    }
+
+    @Override
+    public CompoundTag writeToNBT(final CompoundTag nbt) {
+        nbt.putInt("capacity", (int) this.getCapacity());
+
+        if (this.liquid != null && !this.liquid.isEmpty()) {
+            final CompoundTag tag = new CompoundTag();
+            this.liquid.writeToNBT(tag);
+            nbt.put("liquid", tag);
+        }
+
+        return nbt;
+    }
+
+    @Nullable
+    public FluidStack getLiquid() {
+        return this.liquid;
+    }
 }

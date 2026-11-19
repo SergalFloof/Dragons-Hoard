@@ -1,55 +1,66 @@
 package dragonshoard.binnie.core.util;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraftforge.oredict.OreDictionary;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.Collections;
 import java.util.List;
 
-public class OreDictionaryUtil {
+public final class OreDictionaryUtil {
 
-	public static final String GRAIN_BARLEY = "seedBarley";
-	public static final String GRAIN_WHEAT = "seedWheat";
-	public static final String GRAIN_RYE = "seedRye";
-	public static final String GRAIN_CORN = "seedCorn";
-	public static final String GRAIN_ROASTED = "seedRoasted";
-	public static final String HOPS = "cropHops";
+    public static final String GRAIN_BARLEY = "seedBarley";
+    public static final String GRAIN_WHEAT = "seedWheat";
+    public static final String GRAIN_RYE = "seedRye";
+    public static final String GRAIN_CORN = "seedCorn";
+    public static final String GRAIN_ROASTED = "seedRoasted";
+    public static final String HOPS = "cropHops";
 
-	private OreDictionaryUtil() {
+    private OreDictionaryUtil() {
+    }
 
-	}
+    public static List<ItemStack> getOres(String tagName) {
+        TagKey<Item> tag = getItemTag(tagName);
 
-	public static List<ItemStack> getOres(int oreId) {
-		String oreName = OreDictionary.getOreName(oreId);
-		if (OreDictionary.doesOreNameExist(oreName)) {
-			return OreDictionary.getOres(oreName);
-		} else {
-			return Collections.emptyList();
-		}
-	}
+        if (tag == null) {
+            return Collections.emptyList();
+        }
 
-	public static NonNullList<ItemStack> getOres(String oreName) {
-		return OreDictionary.getOres(oreName);
-	}
+        return BuiltInRegistries.ITEM.getTag(tag)
+                .map(namedTag -> namedTag.stream()
+                        .map(ItemStack::new)
+                        .toList())
+                .orElse(Collections.emptyList());
+    }
 
-	public static boolean hasOreId(ItemStack itemStack, int oreId) {
-		int[] oreIds = OreDictionary.getOreIDs(itemStack);
-		return contains(oreIds, oreId);
-	}
+    public static NonNullList<ItemStack> getOresList(String tagName) {
+        NonNullList<ItemStack> result = NonNullList.create();
+        result.addAll(getOres(tagName));
+        return result;
+    }
 
-	public static boolean hasOreName(ItemStack itemStack, String oreName) {
-		int[] oreIds = OreDictionary.getOreIDs(itemStack);
-		int oreId = OreDictionary.getOreID(oreName);
-		return contains(oreIds, oreId);
-	}
+    public static boolean hasOreName(ItemStack itemStack, String tagName) {
+        if (itemStack.isEmpty()) {
+            return false;
+        }
 
-	private static boolean contains(int[] array, int value) {
-		for (int arrayValue : array) {
-			if (arrayValue == value) {
-				return true;
-			}
-		}
-		return false;
-	}
+        TagKey<Item> tag = getItemTag(tagName);
+        return tag != null && itemStack.is(tag);
+    }
+
+    private static TagKey<Item> getItemTag(String tagName) {
+        ResourceLocation location = ResourceLocation.tryParse(tagName);
+
+        if (location == null) {
+            return null;
+        }
+
+        return TagKey.create(
+                net.minecraft.core.registries.Registries.ITEM,
+                location
+        );
+    }
 }

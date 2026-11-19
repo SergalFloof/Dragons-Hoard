@@ -3,21 +3,42 @@ package dragonshoard.binnie.core.gui.resource.textures;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
 import dragonshoard.binnie.core.resource.IBinnieTexture;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.resources.ResourceLocation;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class StandardTexture extends Texture {
-	public StandardTexture(final int u, final int v, final int w, final int h, final IBinnieTexture textureFile) {
-		this(u, v, w, h, 0, textureFile);
-	}
 
-	public StandardTexture(final int u, final int v, final int w, final int h, final int padding, final IBinnieTexture textureFile) {
-		super(new Area(u, v, w, h), Border.ZERO, new Border(padding), textureFile);
-	}
+    public StandardTexture(
+            final int u,
+            final int v,
+            final int w,
+            final int h,
+            final IBinnieTexture textureFile
+    ) {
+        this(u, v, w, h, 0, textureFile);
+    }
 
-	@SideOnly(Side.CLIENT)
-	public ResourceLocation getTexture() {
-		return this.getResourceLocation();
-	}
+    public StandardTexture(
+            final int u,
+            final int v,
+            final int w,
+            final int h,
+            final int padding,
+            final IBinnieTexture textureFile
+    ) {
+        super(
+                new Area(u, v, w, h),
+                Border.ZERO,
+                new Border(padding),
+                textureFile
+        );
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public ResourceLocation getTexture() {
+        return this.getResourceLocation();
+    }
 }

@@ -1,8 +1,14 @@
 package dragonshoard.binnie.core.network;
 
 import dragonshoard.binnie.core.network.packet.MessageBinnie;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import net.minecraftforge.network.NetworkEvent;
+
+import java.util.function.Supplier;
 
 public interface IPacketID extends IOrdinaled {
-	void onMessage(final MessageBinnie p0, final MessageContext p1);
+
+    void onMessage(
+            MessageBinnie message,
+            Supplier<NetworkEvent.Context> contextSupplier
+    );
 }

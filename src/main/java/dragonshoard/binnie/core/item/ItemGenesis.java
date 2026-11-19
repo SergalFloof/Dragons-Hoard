@@ -3,37 +3,43 @@ package dragonshoard.binnie.core.item;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.gui.IGuiItem;
 import dragonshoard.binnie.core.gui.BinnieCoreGUI;
-import dragonshoard.forestry.api.core.Tabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.world.World;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class ItemGenesis extends ItemCore implements IGuiItem {
 
-	public ItemGenesis() {
-		super("genesis");
-		this.setCreativeTab(Tabs.tabApiculture);
-		this.setTranslationKey("genesis");
-		this.setMaxStackSize(1);
-	}
+    public ItemGenesis() {
+        super("genesis");
+    }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		ItemStack itemStack = playerIn.getHeldItem(handIn);
-		openGuiOnRightClick(itemStack, worldIn, playerIn);
-		return new ActionResult<>(EnumActionResult.SUCCESS, itemStack);
-	}
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack itemStack = player.getItemInHand(hand);
+        openGuiOnRightClick(itemStack, level, player);
 
-	@Override
-	public void openGuiOnRightClick(ItemStack itemStack, World world, EntityPlayer playerIn) {
-		BinnieCore.getBinnieProxy().openGui(BinnieCoreGUI.GENESIS, playerIn, playerIn.getPosition());
-	}
+        return InteractionResultHolder.success(itemStack);
+    }
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack i) {
-		return "Genesis";
-	}
+    @Override
+    public void openGuiOnRightClick(ItemStack itemStack, Level world, Player player) {
+        BinnieCore.getBinnieProxy().openGui(
+                BinnieCoreGUI.GENESIS,
+                player,
+                player.blockPosition()
+        );
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal("Genesis");
+    }
 }

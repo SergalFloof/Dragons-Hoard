@@ -3,7 +3,6 @@ package dragonshoard.binnie.core.gui.minecraft;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.gui.minecraft.control.EnumHighlighting;
-import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
@@ -17,512 +16,667 @@ import dragonshoard.binnie.core.machines.power.TankInfo;
 import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import dragonshoard.binnie.core.machines.transfer.TransferResult;
 import dragonshoard.binnie.core.network.packet.MessageContainerUpdate;
+
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Sets;
 import com.mojang.authlib.GameProfile;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.inventory.ClickType;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IContainerListener;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.NonNullList;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Container;
+
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.wrapper.InvWrapper;
 
 import javax.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 
-public class ContainerCraftGUI extends Container {
-	private final Set<EntityPlayer> crafters = Sets.newConcurrentHashSet();
-	private final Window window;
-	private final Map<String, NBTTagCompound> syncedNBT;
-	private final Map<String, NBTTagCompound> sentNBT;
-	private final Map<Integer, TankInfo> syncedTanks;
-	private PowerInfo syncedPower;
-	private ProcessInfo syncedProcess;
-	private int errorType;
-	@Nullable
-	private ErrorState error;
-	private int mousedOverSlotNumber;
+public class ContainerCraftGUI extends AbstractContainerMenu {
 
-	public ContainerCraftGUI(final Window window) {
-		this.syncedNBT = new HashMap<>();
-		this.sentNBT = new HashMap<>();
-		this.syncedTanks = new HashMap<>();
-		this.syncedPower = new PowerInfo();
-		this.syncedProcess = new ProcessInfo();
-		this.errorType = 0;
-		this.error = null;
-		this.mousedOverSlotNumber = -1;
-		this.window = window;
-		final IMachine machine = Machine.getMachine(window.getInventory());
-		if (this.getSide() == Side.SERVER && machine != null) {
-			final GameProfile user = machine.getOwner();
-			if (user != null) {
-				final NBTTagCompound nbt = new NBTTagCompound();
-				nbt.setString("username", user.getName());
-				this.sendNBTToClient("username", nbt);
-			}
-		}
-		detectAndSendChanges();
-	}
+    private final Set<ServerPlayer> crafters = Sets.newConcurrentHashSet();
 
-	private Side getSide() {
-		return this.window.isServer() ? Side.SERVER : Side.CLIENT;
-	}
+    private final Window window;
 
-	@Override
-	public void onContainerClosed(final EntityPlayer playerIn) {
-		this.crafters.remove(playerIn);
-		super.onContainerClosed(playerIn);
-		WindowInventory inventory = this.window.getWindowInventory();
-		for (int i = 0; i < inventory.getSizeInventory(); ++i) {
-			if (inventory.dispenseOnClose(i)) {
-				ItemStack stack = inventory.getStackInSlot(i);
-				if (!stack.isEmpty()) {
-					TransferRequest transferRequest = new TransferRequest(stack, playerIn.inventory);
-					TransferResult transferResult = transferRequest.transfer(playerIn, true);
-					if (transferResult.isSuccess()) {
-						for (ItemStack result : transferResult.getRemaining()) {
-							playerIn.dropItem(result, false);
-						}
-					}
-				}
-			}
-		}
-	}
+    private final Map<String, CompoundTag> syncedNBT;
+    private final Map<String, CompoundTag> sentNBT;
+    private final Map<Integer, TankInfo> syncedTanks;
 
-	@Override
-	public ItemStack slotClick(int slotNum, int dragType, ClickType clickType, EntityPlayer player) {
-		final Slot slot = this.getSlot(slotNum);
-		if (slot instanceof CustomSlot && ((CustomSlot) slot).handleClick()) {
-			((CustomSlot) slot).onSlotClick(this, dragType, clickType, player);
-			return player.inventory.getItemStack();
-		}
-		return super.slotClick(slotNum, dragType, clickType, player);
-	}
+    private PowerInfo syncedPower;
+    private ProcessInfo syncedProcess;
 
-	public void sendNBTToClient(final String key, final NBTTagCompound nbt) {
-		this.syncedNBT.put(key, nbt);
-	}
+    private int errorType;
 
-	@Override
-	public boolean canInteractWith(EntityPlayer entityPlayer) {
-		if (entityPlayer instanceof EntityPlayerMP) {
-			crafters.add(entityPlayer);
-			this.sentNBT.clear();
-		}
-		IInventory inventory = this.window.getInventory();
-		return inventory == null || inventory.isUsableByPlayer(entityPlayer);
-	}
+    @Nullable
+    private ErrorState error;
 
-	@Override
-	public final ItemStack transferStackInSlot(final EntityPlayer player, final int slotID) {
-		return this.shiftClick(player, slotID);
-	}
+    private int mousedOverSlotNumber;
 
-	private ItemStack shiftClick(final EntityPlayer player, final int slotnumber) {
-		final TransferRequest request = this.getShiftClickRequest(player, slotnumber);
-		TransferResult transferResult = request.transfer(player, true);
-		if (transferResult.isSuccess()) {
-			NonNullList<ItemStack> results = transferResult.getRemaining();
-			if (results.size() >= 1) {
-				final ItemStack itemstack = results.get(results.size()-1);
-				final Slot shiftClickedSlot = this.inventorySlots.get(slotnumber);
-				shiftClickedSlot.putStack(itemstack);
-				shiftClickedSlot.onSlotChanged();
-			}
-		}
-		return ItemStack.EMPTY;
-	}
+    public ContainerCraftGUI(final Window window) {
+        // The registered MenuType and container ID must be supplied by the
+        // menu-opening code when Binnie's menu registration is migrated.
+        super(null, 0);
 
-	private TransferRequest getShiftClickRequest(final EntityPlayer player, final int slotnumber) {
-		final Slot shiftClickedSlot = this.inventorySlots.get(slotnumber);
-		ItemStack itemstack = ItemStack.EMPTY;
-		if (shiftClickedSlot.getHasStack()) {
-			ItemStack shiftClickedStack = shiftClickedSlot.getStack();
-			if (!shiftClickedStack.isEmpty()) {
-				itemstack = shiftClickedStack.copy();
-			}
-		}
-		final IInventory playerInventory = player.inventory;
-		final IInventory containerInventory = this.window.getInventory();
-		final IInventory windowInventory = this.window.getWindowInventory();
-		final IInventory fromPlayer = (containerInventory == null) ? windowInventory : containerInventory;
-		TransferRequest request;
-		if (shiftClickedSlot.inventory == playerInventory) {
-			request = new TransferRequest(itemstack, fromPlayer).setOrigin(shiftClickedSlot.inventory);
-		} else {
-			final int[] target = new int[36];
-			for (int i = 0; i < 36; ++i) {
-				target[i] = i;
-			}
-			request = new TransferRequest(itemstack, playerInventory).setOrigin(shiftClickedSlot.inventory).setTargetSlots(target);
-		}
-		if (this.window instanceof IWindowAffectsShiftClick) {
-			((IWindowAffectsShiftClick) this.window).alterRequest(request);
-		}
-		return request;
-	}
+        this.syncedNBT = new HashMap<>();
+        this.sentNBT = new HashMap<>();
+        this.syncedTanks = new HashMap<>();
+        this.syncedPower = new PowerInfo();
+        this.syncedProcess = new ProcessInfo();
+        this.errorType = 0;
+        this.error = null;
+        this.mousedOverSlotNumber = -1;
+        this.window = window;
 
-	public final void tankClick(final EntityPlayer player, final int slotID) {
-		IInventory inventory = this.window.getInventory();
-		if (inventory == null) {
-			return;
-		}
-		ItemStack heldItem = player.inventory.getItemStack();
-		if (heldItem.isEmpty()) {
-			return;
-		}
-		heldItem = heldItem.copy();
-		TransferRequest transferRequest = new TransferRequest(heldItem, inventory).setTargetTanks(slotID);
-		TransferResult transferResult = transferRequest.transfer(player, true);
-		if (transferResult.isSuccess()) {
-			NonNullList<ItemStack> results = transferResult.getRemaining();
-			if (results.size() > 0) {
-				ItemStack heldItemResult = results.remove(results.size() - 1);
-				player.inventory.setItemStack(heldItemResult);
-				if (player instanceof EntityPlayerMP) {
-					((EntityPlayerMP) player).updateHeldItem();
-				}
-				if (results.size() > 0) {
-					IItemHandler itemHandler = new InvWrapper(inventory);
-					for (ItemStack remaining : results) {
-						ItemHandlerHelper.insertItemStacked(itemHandler, remaining, false);
-					}
-				}
-			}
-		}
-	}
+        final var machine = Machine.getMachine(window.getInventory());
 
-	public boolean handleNBTServer(final EntityPlayer player, final String name, final NBTTagCompound action) {
-		if (name.equals("tank-click")) {
-			this.tankClick(player, action.getByte("id"));
-		}
-		if (name.equals("slot-reg")) {
-			final int type = action.getByte("t");
-			final int index = action.getShort("i");
-			final int slotNumber = action.getShort("n");
-			this.createServerSlot(InventoryType.values()[type % 4], index, slotNumber);
-			for (IContainerListener listener : listeners) {
-				listener.sendAllContents(this, this.getInventory());
-			}
-		}
-		return false;
-	}
+        if (this.window.isServer() && machine != null) {
+            final GameProfile user = machine.getOwner();
 
-	@SideOnly(Side.CLIENT)
-	public boolean handleNBTClient(final EntityPlayer player, final String name, final NBTTagCompound action) {
-		if (name.contains("tank-update")) {
-			this.onTankUpdate(action);
-		} else if (name.equals("power-update")) {
-			this.onPowerUpdate(action);
-		} else if (name.equals("process-update")) {
-			this.onProcessUpdate(action);
-		} else if (name.equals("error-update")) {
-			this.onErrorUpdate(action);
-		} else if (name.equals("mouse-over-slot")) {
-			this.onMouseOverSlot(player, action);
-		} else if (name.equals("shift-click-info")) {
-			this.onRecieveShiftClickHighlights(action);
-		}
-		return false;
-	}
+            if (user != null) {
+                final CompoundTag tag = new CompoundTag();
+                tag.putString("username", user.getName());
+                this.sendNBTToClient("username", tag);
+            }
+        }
 
-	@Override
-	public void detectAndSendChanges() {
-		super.detectAndSendChanges();
-		if (crafters.size() <= 0) {
-			return;
-		}
-		sendTankChanges();
-		final IPoweredMachine powered = Machine.getInterface(IPoweredMachine.class, this.window.getInventory());
-		final IErrorStateSource error = Machine.getInterface(IErrorStateSource.class, this.window.getInventory());
-		final IProcess process = Machine.getInterface(IProcess.class, this.window.getInventory());
-		if (powered != null && this.window.isServer()) {
-			this.syncedNBT.put("power-update", this.createPowerNBT(powered.getPowerInfo()));
-		}
-		if (process != null && this.window.isServer()) {
-			this.syncedNBT.put("process-update", this.createProcessNBT(process.getInfo()));
-		}
-		if (error != null && this.window.isServer()) {
-			this.syncedNBT.put("error-update", this.createErrorNBT(error));
-		}
-		final INetwork.SendGuiNBT machineSync = Machine.getInterface(INetwork.SendGuiNBT.class, this.window.getInventory());
-		if (machineSync != null) {
-			machineSync.sendGuiNBTToClient(this.syncedNBT);
-		}
-		sendChangesToPlayers();
-	}
+        this.broadcastChanges();
+    }
 
-	private void sendTankChanges() {
-		ITankMachine tanks = Machine.getInterface(ITankMachine.class, this.window.getInventory());
-		if (tanks != null && this.window.isServer()) {
-			for (int i = 0; i < tanks.getTankInfos().length; ++i) {
-				final TankInfo tank = tanks.getTankInfos()[i];
-				if (!this.getTankInfo(i).equals(tank)) {
-					this.syncedNBT.put("tank-update-" + i, this.createTankNBT(i, tank));
-					this.syncedTanks.put(i, tank);
-				}
-			}
-		}
-	}
+    @Override
+    public void removed(final Player player) {
+        super.removed(player);
 
-	private void sendChangesToPlayers() {
-		final Map<String, NBTTagCompound> sentThisTime = new HashMap<>();
-		for (final Map.Entry<String, NBTTagCompound> nbt : this.syncedNBT.entrySet()) {
-			nbt.getValue().setString("type", nbt.getKey());
-			boolean shouldSend = true;
-			final NBTTagCompound lastSent = this.sentNBT.get(nbt.getKey());
-			if (lastSent != null) {
-				shouldSend = !lastSent.equals(nbt.getValue());
-			}
-			if (shouldSend) {
-				//TODO INVENTORY
-				this.crafters.stream()
-					.filter(Objects::nonNull)
-					.forEach(
-						entityPlayer -> BinnieCore.getBinnieProxy().sendToPlayer(new MessageContainerUpdate(nbt.getValue()), entityPlayer)
-					);
-				sentThisTime.put(nbt.getKey(), nbt.getValue());
-			}
-		}
-		this.sentNBT.putAll(sentThisTime);
-		this.syncedNBT.clear();
-	}
+        if (player instanceof ServerPlayer serverPlayer) {
+            this.crafters.remove(serverPlayer);
+        }
 
-	private NBTTagCompound createErrorNBT(final IErrorStateSource error) {
-		final NBTTagCompound nbt = new NBTTagCompound();
-		ErrorState state = null;
-		if (error.canWork() != null) {
-			nbt.setByte("type", (byte) 0);
-			state = error.canWork();
-		} else if (error.canProgress() != null) {
-			nbt.setByte("type", (byte) 1);
-			state = error.canProgress();
-		}
-		if (state != null) {
-			state.writeToNBT(nbt);
-		}
-		return nbt;
-	}
+        final WindowInventory inventory = this.window.getWindowInventory();
 
-	public NBTTagCompound createPowerNBT(final PowerInfo powerInfo) {
-		final NBTTagCompound nbt = new NBTTagCompound();
-		powerInfo.writeToNBT(nbt);
-		return nbt;
-	}
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            if (!inventory.dispenseOnClose(i)) {
+                continue;
+            }
 
-	public NBTTagCompound createProcessNBT(final ProcessInfo powerInfo) {
-		final NBTTagCompound nbt = new NBTTagCompound();
-		powerInfo.writeToNBT(nbt);
-		return nbt;
-	}
+            final ItemStack stack = inventory.getItem(i);
 
-	public NBTTagCompound createTankNBT(final int tank, final TankInfo tankInfo) {
-		final NBTTagCompound nbt = new NBTTagCompound();
-		tankInfo.writeToNBT(nbt);
-		nbt.setByte("tank", (byte) tank);
-		return nbt;
-	}
+            if (stack.isEmpty()) {
+                continue;
+            }
 
-	public void onTankUpdate(final NBTTagCompound nbt) {
-		final int tankID = nbt.getByte("tank");
-		final TankInfo tank = new TankInfo();
-		tank.readFromNBT(nbt);
-		this.syncedTanks.put(tankID, tank);
-	}
+            final TransferRequest request =
+                    new TransferRequest(stack, player.getInventory());
 
-	public void onProcessUpdate(final NBTTagCompound nbt) {
-		(this.syncedProcess = new ProcessInfo()).readFromNBT(nbt);
-	}
+            final TransferResult result = request.transfer(player, true);
 
-	public void onPowerUpdate(final NBTTagCompound nbt) {
-		(this.syncedPower = new PowerInfo()).readFromNBT(nbt);
-	}
+            if (result.isSuccess()) {
+                for (final ItemStack remaining : result.getRemaining()) {
+                    if (!remaining.isEmpty()) {
+                        player.drop(remaining, false);
+                    }
+                }
+            }
+        }
+    }
 
-	public PowerInfo getPowerInfo() {
-		return this.syncedPower;
-	}
+    @Override
+    public void clicked(
+            final int slotNumber,
+            final int dragType,
+            final ClickType clickType,
+            final Player player
+    ) {
+        if (slotNumber >= 0 && slotNumber < this.slots.size()) {
+            final Slot slot = this.slots.get(slotNumber);
 
-	public ProcessInfo getProcessInfo() {
-		return this.syncedProcess;
-	}
+            if (slot instanceof CustomSlot customSlot && customSlot.handleClick()) {
+                customSlot.onSlotClick(this, dragType, clickType, player);
+                return;
+            }
+        }
 
-	public TankInfo getTankInfo(final int tank) {
-		return this.syncedTanks.containsKey(tank) ? this.syncedTanks.get(tank) : new TankInfo();
-	}
+        super.clicked(slotNumber, dragType, clickType, player);
+    }
 
-	public void onErrorUpdate(final NBTTagCompound nbt) {
-		this.errorType = nbt.getByte("type");
-		if (nbt.hasKey("name")) {
-			this.error = new ErrorState(nbt);
-		} else {
-			this.error = null;
-		}
-	}
+    public void sendNBTToClient(final String key, final CompoundTag nbt) {
+        this.syncedNBT.put(key, nbt.copy());
+    }
 
-	@Nullable
-	public ErrorState getErrorState() {
-		return this.error;
-	}
+    @Override
+    public boolean stillValid(final Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            this.crafters.add(serverPlayer);
+            this.sentNBT.clear();
+        }
 
-	public int getErrorType() {
-		return this.errorType;
-	}
+        final Container inventory = this.window.getInventory();
 
-	public CustomSlot[] getCustomSlots() {
-		final List<CustomSlot> slots = new ArrayList<>();
-		for (final Object object : this.inventorySlots) {
-			if (object instanceof CustomSlot) {
-				slots.add((CustomSlot) object);
-			}
-		}
-		return slots.toArray(new CustomSlot[0]);
-	}
+        return inventory == null || inventory.stillValid(player);
+    }
 
-	@SideOnly(Side.CLIENT)
-	public void setMouseOverSlot(final Slot slot) {
-		if (slot.slotNumber != this.mousedOverSlotNumber) {
-			this.mousedOverSlotNumber = slot.slotNumber;
-			ControlSlot.highlighting.get(EnumHighlighting.SHIFT_CLICK).clear();
-			final NBTTagCompound nbt = new NBTTagCompound();
-			nbt.setShort("slot", (short) slot.slotNumber);
-			this.window.sendClientAction("mouse-over-slot", nbt);
-		}
-	}
+    @Override
+    public final ItemStack quickMoveStack(final Player player, final int slotNumber) {
+        if (slotNumber < 0 || slotNumber >= this.slots.size()) {
+            return ItemStack.EMPTY;
+        }
 
-	private void onMouseOverSlot(final EntityPlayer player, final NBTTagCompound data) {
-		final int slotnumber = data.getShort("slot");
-		final TransferRequest request = this.getShiftClickRequest(player, slotnumber);
-		request.transfer(player, false);
-		final NBTTagCompound nbt = new NBTTagCompound();
-		final List<Integer> slots = new ArrayList<>();
-		for (final TransferRequest.TransferSlot tslot : request.getInsertedSlots()) {
-			final Slot slot = this.getSlot(tslot.getInventory(), tslot.getId());
-			if (slot != null) {
-				slots.add(slot.slotNumber);
-			}
-		}
-		final int[] array = new int[slots.size()];
-		for (int i = 0; i < slots.size(); ++i) {
-			array[i] = slots.get(i);
-		}
-		nbt.setIntArray("slots", array);
-		nbt.setShort("origin", (short) slotnumber);
-		this.syncedNBT.put("shift-click-info", nbt);
-	}
+        final TransferRequest request = this.getShiftClickRequest(player, slotNumber);
+        final ItemStack original = this.slots.get(slotNumber).getItem().copy();
 
-	@SideOnly(Side.CLIENT)
-	private void onRecieveShiftClickHighlights(NBTTagCompound data) {
-		ControlSlot.highlighting.get(EnumHighlighting.SHIFT_CLICK).clear();
-		for (final int slotnumber : data.getIntArray("slots")) {
-			ControlSlot.highlighting.get(EnumHighlighting.SHIFT_CLICK).add(slotnumber);
-		}
-	}
+        final TransferResult result = request.transfer(player, true);
 
-	@Nullable
-	private CustomSlot getSlot(@Nullable final IInventory inventory, final int id) {
-		if (inventory != null) {
-			for (final Object o : this.inventorySlots) {
-				final CustomSlot slot = (CustomSlot) o;
-				if (slot.inventory == inventory && slot.getSlotIndex() == id) {
-					return slot;
-				}
-			}
-		}
-		return null;
-	}
+        if (!result.isSuccess()) {
+            return ItemStack.EMPTY;
+        }
 
-	public void receiveNBTServer(final EntityPlayer player, final NBTTagCompound action) {
-		final String name = action.getString("type");
-		if (this.handleNBTServer(player, name, action)) {
-			return;
-		}
-		this.window.receiveGuiNBTOnServer(player, name, action);
-		final INetwork.ReceiveGuiNBT machine = Machine.getInterface(INetwork.ReceiveGuiNBT.class, this.window.getInventory());
-		if (machine != null) {
-			machine.receiveGuiNBTOnServer(player, name, action);
-		}
-	}
+        final List<ItemStack> remaining = result.getRemaining();
 
-	@SideOnly(Side.CLIENT)
-	public void receiveNBTClient(final EntityPlayer player, final NBTTagCompound action) {
-		final String name = action.getString("type");
-		if (this.handleNBTClient(player, name, action)) {
-			return;
-		}
-		this.window.receiveGuiNBTOnClient(player, name, action);
-		final INetwork.ReceiveGuiNBT machine = Machine.getInterface(INetwork.ReceiveGuiNBT.class, this.window.getInventory());
-		if (machine != null) {
-			machine.receiveGuiNBTOnClient(player, name, action);
-		}
-	}
+        final Slot sourceSlot = this.slots.get(slotNumber);
 
-	protected IInventory getInventory(final InventoryType type) {
-		switch (type) {
-			case MACHINE: {
-				IInventory inventory = this.window.getInventory();
-				Preconditions.checkState(inventory != null, "Window has no machine inventory: %s", this.window);
-				return inventory;
-			}
-			case PLAYER:
-				return this.window.getPlayer().inventory;
-			case WINDOW:
-				return this.window.getWindowInventory();
-			default:
-				throw new IllegalArgumentException("Unknown type: " + type);
-		}
-	}
+        if (remaining.isEmpty() || remaining.get(remaining.size() - 1).isEmpty()) {
+            sourceSlot.set(ItemStack.EMPTY);
+        } else {
+            sourceSlot.set(remaining.get(remaining.size() - 1));
+        }
 
-	/**
-	 * Creates a slot on the client side an sends the position and the index to the server. {@link #createServerSlot(InventoryType, int, int)}
-	 */
-	public Slot createClientSlot(final InventoryType type, final int index) {
-		final IInventory inventory = this.getInventory(type);
-		Slot slot = this.getSlot(inventory, index);
-		if (slot == null) {
-			slot = new CustomSlot(inventory, index);
-			this.addSlotToContainer(slot);
-		}
-		final NBTTagCompound nbt = new NBTTagCompound();
-		nbt.setByte("t", (byte) type.ordinal());
-		nbt.setShort("i", (short) index);
-		nbt.setShort("n", (short) slot.slotNumber);
-		this.window.sendClientAction("slot-reg", nbt);
-		return slot;
-	}
+        sourceSlot.setChanged();
 
-	/**
-	 * Creates a slot with the data that the server receives from the client. {@link #createClientSlot(InventoryType, int)}
-	 */
-	@Nullable
-	private Slot createServerSlot(final InventoryType type, final int index, final int slotNumber) {
-		final IInventory inventory = this.getInventory(type);
-		if (inventorySlots.size() > slotNumber && inventorySlots.get(slotNumber) != null) {
-			return null;
-		}
-		final Slot slot = new CustomSlot(inventory, index);
-		slot.slotNumber = slotNumber;
-		if (inventorySlots.size() > slotNumber) {
-			this.inventorySlots.set(slotNumber, slot);
-			this.inventoryItemStacks.set(slotNumber, ItemStack.EMPTY);
-		} else {
-			this.inventorySlots.add(slot);
-			this.inventoryItemStacks.add(ItemStack.EMPTY);
-		}
-		return slot;
-	}
+        return original;
+    }
+
+    private TransferRequest getShiftClickRequest(
+            final Player player,
+            final int slotNumber
+    ) {
+        final Slot clickedSlot = this.slots.get(slotNumber);
+        final ItemStack stack = clickedSlot.getItem().copy();
+
+        final Container playerInventory = player.getInventory();
+        final Container machineInventory = this.window.getInventory();
+        final Container windowInventory = this.window.getWindowInventory();
+
+        final Container destination =
+                clickedSlot.container == playerInventory
+                        ? (machineInventory == null ? windowInventory : machineInventory)
+                        : playerInventory;
+
+        final TransferRequest request = new TransferRequest(stack, destination)
+                .setOrigin(clickedSlot.container);
+
+        if (destination == playerInventory) {
+            final int[] targetSlots = new int[playerInventory.getContainerSize()];
+
+            for (int i = 0; i < targetSlots.length; i++) {
+                targetSlots[i] = i;
+            }
+
+            request.setTargetSlots(targetSlots);
+        }
+
+        if (this.window instanceof IWindowAffectsShiftClick affectsShiftClick) {
+            affectsShiftClick.alterRequest(request);
+        }
+
+        return request;
+    }
+
+    public void tankClick(final Player player, final int slotID) {
+        final Container inventory = this.window.getInventory();
+
+        if (inventory == null) {
+            return;
+        }
+
+        ItemStack heldItem = player.getMainHandItem();
+
+        if (heldItem.isEmpty()) {
+            heldItem = player.containerMenu.getCarried();
+        }
+
+        if (heldItem.isEmpty()) {
+            return;
+        }
+
+        heldItem = heldItem.copy();
+
+        final TransferRequest request =
+                new TransferRequest(heldItem, inventory).setTargetTanks(slotID);
+
+        final TransferResult result = request.transfer(player, true);
+
+        if (!result.isSuccess()) {
+            return;
+        }
+
+        final List<ItemStack> remaining = result.getRemaining();
+
+        if (!remaining.isEmpty()) {
+            final ItemStack heldItemResult = remaining.remove(remaining.size() - 1);
+            player.containerMenu.setCarried(heldItemResult);
+
+            if (!remaining.isEmpty()) {
+                final IItemHandler itemHandler = new InvWrapper(inventory);
+
+                for (final ItemStack stack : remaining) {
+                    ItemHandlerHelper.insertItemStacked(itemHandler, stack, false);
+                }
+            }
+        }
+    }
+
+    public boolean handleNBTServer(
+            final Player player,
+            final String name,
+            final CompoundTag action
+    ) {
+        if (name.equals("tank-click")) {
+            this.tankClick(player, action.getByte("id"));
+        }
+
+        if (name.equals("slot-reg")) {
+            final int type = action.getByte("t");
+            final int index = action.getShort("i");
+            final int slotNumber = action.getShort("n");
+
+            this.createServerSlot(
+                    InventoryType.values()[Math.floorMod(type, InventoryType.values().length)],
+                    index,
+                    slotNumber
+            );
+
+            this.broadcastChanges();
+        }
+
+        return false;
+    }
+
+    public boolean handleNBTClient(
+            final Player player,
+            final String name,
+            final CompoundTag action
+    ) {
+        if (name.startsWith("tank-update")) {
+            this.onTankUpdate(action);
+        } else if (name.equals("power-update")) {
+            this.onPowerUpdate(action);
+        } else if (name.equals("process-update")) {
+            this.onProcessUpdate(action);
+        } else if (name.equals("error-update")) {
+            this.onErrorUpdate(action);
+        } else if (name.equals("mouse-over-slot")) {
+            this.onMouseOverSlot(player, action);
+        } else if (name.equals("shift-click-info")) {
+            this.onRecieveShiftClickHighlights(action);
+        }
+
+        return false;
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+
+        if (this.crafters.isEmpty()) {
+            return;
+        }
+
+        this.sendTankChanges();
+
+        final IPoweredMachine powered =
+                Machine.getInterface(IPoweredMachine.class, this.window.getInventory());
+
+        final IErrorStateSource errorSource =
+                Machine.getInterface(IErrorStateSource.class, this.window.getInventory());
+
+        final IProcess process =
+                Machine.getInterface(IProcess.class, this.window.getInventory());
+
+        if (powered != null && this.window.isServer()) {
+            this.syncedNBT.put("power-update",
+                    this.createPowerNBT(powered.getPowerInfo()));
+        }
+
+        if (process != null && this.window.isServer()) {
+            this.syncedNBT.put("process-update",
+                    this.createProcessNBT(process.getInfo()));
+        }
+
+        if (errorSource != null && this.window.isServer()) {
+            this.syncedNBT.put("error-update",
+                    this.createErrorNBT(errorSource));
+        }
+
+        final INetwork.SendGuiNBT machineSync =
+                Machine.getInterface(INetwork.SendGuiNBT.class, this.window.getInventory());
+
+        if (machineSync != null) {
+            machineSync.sendGuiNBTToClient(this.syncedNBT);
+        }
+
+        this.sendChangesToPlayers();
+    }
+
+    private void sendTankChanges() {
+        final ITankMachine tanks =
+                Machine.getInterface(ITankMachine.class, this.window.getInventory());
+
+        if (tanks == null || !this.window.isServer()) {
+            return;
+        }
+
+        final TankInfo[] tankInfos = tanks.getTankInfos();
+
+        for (int i = 0; i < tankInfos.length; i++) {
+            final TankInfo tank = tankInfos[i];
+
+            if (!this.getTankInfo(i).equals(tank)) {
+                this.syncedNBT.put("tank-update-" + i, this.createTankNBT(i, tank));
+                this.syncedTanks.put(i, tank);
+            }
+        }
+    }
+
+    private void sendChangesToPlayers() {
+        final Map<String, CompoundTag> sentThisTime = new HashMap<>();
+
+        for (final Map.Entry<String, CompoundTag> entry : this.syncedNBT.entrySet()) {
+            final CompoundTag tag = entry.getValue().copy();
+            tag.putString("type", entry.getKey());
+
+            final CompoundTag lastSent = this.sentNBT.get(entry.getKey());
+
+            if (lastSent == null || !lastSent.equals(tag)) {
+                for (final ServerPlayer player : this.crafters) {
+                    BinnieCore.getBinnieProxy().sendToPlayer(
+                            new MessageContainerUpdate(tag),
+                            player
+                    );
+                }
+
+                sentThisTime.put(entry.getKey(), tag.copy());
+            }
+        }
+
+        this.sentNBT.putAll(sentThisTime);
+        this.syncedNBT.clear();
+    }
+
+    private CompoundTag createErrorNBT(final IErrorStateSource errorSource) {
+        final CompoundTag tag = new CompoundTag();
+        ErrorState state = null;
+
+        if (errorSource.canWork() != null) {
+            tag.putByte("type", (byte) 0);
+            state = errorSource.canWork();
+        } else if (errorSource.canProgress() != null) {
+            tag.putByte("type", (byte) 1);
+            state = errorSource.canProgress();
+        }
+
+        if (state != null) {
+            state.writeToNBT(tag);
+        }
+
+        return tag;
+    }
+
+    public CompoundTag createPowerNBT(final PowerInfo powerInfo) {
+        final CompoundTag tag = new CompoundTag();
+        powerInfo.writeToNBT(tag);
+        return tag;
+    }
+
+    public CompoundTag createProcessNBT(final ProcessInfo processInfo) {
+        final CompoundTag tag = new CompoundTag();
+        processInfo.writeToNBT(tag);
+        return tag;
+    }
+
+    public CompoundTag createTankNBT(final int tank, final TankInfo tankInfo) {
+        final CompoundTag tag = new CompoundTag();
+        tankInfo.writeToNBT(tag);
+        tag.putByte("tank", (byte) tank);
+        return tag;
+    }
+
+    public void onTankUpdate(final CompoundTag nbt) {
+        final int tankID = nbt.getByte("tank");
+        final TankInfo tank = new TankInfo();
+        tank.readFromNBT(nbt);
+        this.syncedTanks.put(tankID, tank);
+    }
+
+    public void onProcessUpdate(final CompoundTag nbt) {
+        this.syncedProcess = new ProcessInfo();
+        this.syncedProcess.readFromNBT(nbt);
+    }
+
+    public void onPowerUpdate(final CompoundTag nbt) {
+        this.syncedPower = new PowerInfo();
+        this.syncedPower.readFromNBT(nbt);
+    }
+
+    public PowerInfo getPowerInfo() {
+        return this.syncedPower;
+    }
+
+    public ProcessInfo getProcessInfo() {
+        return this.syncedProcess;
+    }
+
+    public TankInfo getTankInfo(final int tank) {
+        return this.syncedTanks.getOrDefault(tank, new TankInfo());
+    }
+
+    public void onErrorUpdate(final CompoundTag nbt) {
+        this.errorType = nbt.getByte("type");
+        this.error = nbt.contains("name")
+                ? new ErrorState(nbt)
+                : null;
+    }
+
+    @Nullable
+    public ErrorState getErrorState() {
+        return this.error;
+    }
+
+    public int getErrorType() {
+        return this.errorType;
+    }
+
+    public CustomSlot[] getCustomSlots() {
+        final List<CustomSlot> customSlots = new ArrayList<>();
+
+        for (final Slot slot : this.slots) {
+            if (slot instanceof CustomSlot customSlot) {
+                customSlots.add(customSlot);
+            }
+        }
+
+        return customSlots.toArray(new CustomSlot[0]);
+    }
+
+    public void setMouseOverSlot(final Slot slot) {
+        if (slot.index != this.mousedOverSlotNumber) {
+            this.mousedOverSlotNumber = slot.index;
+
+            ControlSlot.highlighting
+                    .get(EnumHighlighting.SHIFT_CLICK)
+                    .clear();
+
+            final CompoundTag tag = new CompoundTag();
+            tag.putShort("slot", (short) slot.index);
+
+            this.window.sendClientAction("mouse-over-slot", tag);
+        }
+    }
+
+    private void onMouseOverSlot(final Player player, final CompoundTag data) {
+        final int slotNumber = data.getShort("slot");
+
+        if (slotNumber < 0 || slotNumber >= this.slots.size()) {
+            return;
+        }
+
+        final TransferRequest request =
+                this.getShiftClickRequest(player, slotNumber);
+
+        request.transfer(player, false);
+
+        final CompoundTag tag = new CompoundTag();
+        final List<Integer> highlightedSlots = new ArrayList<>();
+
+        for (final TransferRequest.TransferSlot transferSlot : request.getInsertedSlots()) {
+            final CustomSlot slot = this.getSlot(
+                    transferSlot.getInventory(),
+                    transferSlot.getId()
+            );
+
+            if (slot != null) {
+                highlightedSlots.add(slot.index);
+            }
+        }
+
+        final int[] array = highlightedSlots.stream()
+                .mapToInt(Integer::intValue)
+                .toArray();
+
+        tag.putIntArray("slots", array);
+        tag.putShort("origin", (short) slotNumber);
+
+        this.syncedNBT.put("shift-click-info", tag);
+    }
+
+    private void onRecieveShiftClickHighlights(final CompoundTag data) {
+        ControlSlot.highlighting
+                .get(EnumHighlighting.SHIFT_CLICK)
+                .clear();
+
+        for (final int slotNumber : data.getIntArray("slots")) {
+            ControlSlot.highlighting
+                    .get(EnumHighlighting.SHIFT_CLICK)
+                    .add(slotNumber);
+        }
+    }
+
+    @Nullable
+    private CustomSlot getSlot(
+            @Nullable final Container inventory,
+            final int id
+    ) {
+        if (inventory == null) {
+            return null;
+        }
+
+        for (final Slot slot : this.slots) {
+            if (slot instanceof CustomSlot customSlot
+                    && customSlot.container == inventory
+                    && customSlot.getSlotIndex() == id) {
+                return customSlot;
+            }
+        }
+
+        return null;
+    }
+
+    public void receiveNBTServer(final Player player, final CompoundTag action) {
+        final String name = action.getString("type");
+
+        if (this.handleNBTServer(player, name, action)) {
+            return;
+        }
+
+        this.window.receiveGuiNBTOnServer(player, name, action);
+
+        final INetwork.ReceiveGuiNBT machine =
+                Machine.getInterface(INetwork.ReceiveGuiNBT.class, this.window.getInventory());
+
+        if (machine != null) {
+            machine.receiveGuiNBTOnServer(player, name, action);
+        }
+    }
+
+    public void receiveNBTClient(final Player player, final CompoundTag action) {
+        final String name = action.getString("type");
+
+        if (this.handleNBTClient(player, name, action)) {
+            return;
+        }
+
+        this.window.receiveGuiNBTOnClient(player, name, action);
+
+        final INetwork.ReceiveGuiNBT machine =
+                Machine.getInterface(INetwork.ReceiveGuiNBT.class, this.window.getInventory());
+
+        if (machine != null) {
+            machine.receiveGuiNBTOnClient(player, name, action);
+        }
+    }
+
+    protected Container getInventory(final InventoryType type) {
+        return switch (type) {
+            case MACHINE -> {
+                final Container inventory = this.window.getInventory();
+                Preconditions.checkState(
+                        inventory != null,
+                        "Window has no machine inventory: %s",
+                        this.window
+                );
+                yield inventory;
+            }
+            case PLAYER -> this.window.getPlayer().getInventory();
+            case WINDOW -> this.window.getWindowInventory();
+        };
+    }
+
+    public Slot createClientSlot(final InventoryType type, final int index) {
+        final Container inventory = this.getInventory(type);
+
+        CustomSlot slot = this.getSlot(inventory, index);
+
+        if (slot == null) {
+            slot = new CustomSlot(inventory, index);
+            this.addSlot(slot);
+        }
+
+        final CompoundTag tag = new CompoundTag();
+        tag.putByte("t", (byte) type.ordinal());
+        tag.putShort("i", (short) index);
+        tag.putShort("n", (short) slot.index);
+
+        this.window.sendClientAction("slot-reg", tag);
+
+        return slot;
+    }
+
+    @Nullable
+    private Slot createServerSlot(
+            final InventoryType type,
+            final int index,
+            final int slotNumber
+    ) {
+        if (slotNumber < 0 || slotNumber > this.slots.size()) {
+            return null;
+        }
+
+        if (slotNumber < this.slots.size()) {
+            return this.slots.get(slotNumber);
+        }
+
+        final Container inventory = this.getInventory(type);
+        final CustomSlot slot = new CustomSlot(inventory, index);
+
+        this.addSlot(slot);
+
+        return slot;
+    }
 }

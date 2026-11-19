@@ -1,71 +1,95 @@
 package dragonshoard.binnie.core.item;
 
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ItemMisc extends ItemCore {
-	private final IItemMiscProvider[] items;
 
-	public ItemMisc(final CreativeTabs tab, final IItemMiscProvider[] items, String name) {
-		super(name);
-		this.setCreativeTab(tab);
-		this.setHasSubtypes(true);
-		this.setTranslationKey(name);
-		this.items = items;
-	}
+    private final CreativeModeTab creativeTab;
+    private final IItemMiscProvider[] items;
 
-	public ItemMisc(CreativeTabs tab, final IItemMiscProvider[] items) {
-		this(tab, items, "misc");
-	}
+    public ItemMisc(CreativeModeTab tab, IItemMiscProvider[] items, String name) {
+        super(name);
+        this.creativeTab = tab;
+        this.items = items;
+    }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (IItemMiscProvider item : this.items) {
-				if (item.isActive()) {
-					items.add(this.getStack(item, 1));
-				}
-			}
-		}
-	}
+    public ItemMisc(CreativeModeTab tab, IItemMiscProvider[] items) {
+        this(tab, items, "misc");
+    }
 
-	private IItemMiscProvider getItem(int damage) {
-		return (damage >= this.items.length) ? this.items[0] : this.items[damage];
-	}
+    @Override
+    public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> stacks) {
+        if (tab == this.creativeTab) {
+            for (IItemMiscProvider item : this.items) {
+                if (item.isActive()) {
+                    stacks.add(getStack(item, 1));
+                }
+            }
+        }
+    }
 
-	public ItemStack getStack(IItemMiscProvider type, int size) {
-		return new ItemStack(this, size, type.ordinal());
-	}
+    private IItemMiscProvider getItem(int damage) {
+        if (damage < 0 || damage >= this.items.length) {
+            return this.items[0];
+        }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		super.addInformation(stack, worldIn, tooltip, flagIn);
-		IItemMiscProvider item = this.getItem(stack.getItemDamage());
-		item.addInformation(tooltip);
-	}
+        return this.items[damage];
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		for (IItemMiscProvider type : items) {
-			manager.registerItemModel(item, type.ordinal(), "misc/" + type.getModelPath());
-		}
-	}
+    public ItemStack getStack(IItemMiscProvider type, int size) {
+        ItemStack stack = new ItemStack(this, size);
+        stack.setDamageValue(type.ordinal());
+        return stack;
+    }
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack stack) {
-		IItemMiscProvider item = this.getItem(stack.getItemDamage());
-		return item.getDisplayName(stack);
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
+
+        IItemMiscProvider item = getItem(stack.getDamageValue());
+        List<String> information = new ArrayList<>();
+        item.addInformation(information);
+
+        for (String line : information) {
+            tooltip.add(Component.literal(line));
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        for (IItemMiscProvider type : items) {
+            manager.registerItemModel(
+                    item,
+                    type.ordinal(),
+                    "misc/" + type.getModelPath()
+            );
+        }
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        IItemMiscProvider item = getItem(stack.getDamageValue());
+        return Component.literal(item.getDisplayName(stack));
+    }
 }

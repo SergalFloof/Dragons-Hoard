@@ -1,0 +1,659 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "dragonshoard.binnie.juice.apple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.apple"
+      }
+    },
+    "dragonshoard.binnie.juice.apricot": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.apricot"
+      }
+    },
+    "dragonshoard.binnie.juice.banana": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.banana"
+      }
+    },
+    "dragonshoard.binnie.juice.cherry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.cherry"
+      }
+    },
+    "dragonshoard.binnie.juice.elderberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.elderberry"
+      }
+    },
+    "dragonshoard.binnie.juice.lemon": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.lemon"
+      }
+    },
+    "dragonshoard.binnie.juice.lime": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.lime"
+      }
+    },
+    "dragonshoard.binnie.juice.orange": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.orange"
+      }
+    },
+    "dragonshoard.binnie.juice.peach": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.peach"
+      }
+    },
+    "dragonshoard.binnie.juice.plum": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.plum"
+      }
+    },
+    "dragonshoard.binnie.juice.carrot": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.carrot"
+      }
+    },
+    "dragonshoard.binnie.juice.tomato": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.tomato"
+      }
+    },
+    "dragonshoard.binnie.juice.cranberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.cranberry"
+      }
+    },
+    "dragonshoard.binnie.juice.grapefruit": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.grapefruit"
+      }
+    },
+    "dragonshoard.binnie.juice.olive": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.olive"
+      }
+    },
+    "dragonshoard.binnie.juice.pineapple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.pineapple"
+      }
+    },
+    "dragonshoard.binnie.juice.pear": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.pear"
+      }
+    },
+    "dragonshoard.binnie.juice.white.grape": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.white.grape"
+      }
+    },
+    "dragonshoard.binnie.juice.red.grape": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice.red.grape"
+      }
+    },
+    "dragonshoard.binnie.liqueur.almond": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.almond"
+      }
+    },
+    "dragonshoard.binnie.liqueur.orange": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.orange"
+      }
+    },
+    "dragonshoard.binnie.liqueur.banana": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.banana"
+      }
+    },
+    "dragonshoard.binnie.liqueur.chocolate": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.chocolate"
+      }
+    },
+    "dragonshoard.binnie.liqueur.mint": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.mint"
+      }
+    },
+    "dragonshoard.binnie.liqueur.hazelnut": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.hazelnut"
+      }
+    },
+    "dragonshoard.binnie.liqueur.cinnamon": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.cinnamon"
+      }
+    },
+    "dragonshoard.binnie.liqueur.coffee": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.coffee"
+      }
+    },
+    "dragonshoard.binnie.liqueur.melon": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.melon"
+      }
+    },
+    "dragonshoard.binnie.liqueur.anise": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.anise"
+      }
+    },
+    "dragonshoard.binnie.liqueur.peach": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.peach"
+      }
+    },
+    "dragonshoard.binnie.liqueur.lemon": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.lemon"
+      }
+    },
+    "dragonshoard.binnie.liqueur.herbal": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.herbal"
+      }
+    },
+    "dragonshoard.binnie.liqueur.cherry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.cherry"
+      }
+    },
+    "dragonshoard.binnie.liqueur.blackcurrant": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.blackcurrant"
+      }
+    },
+    "dragonshoard.binnie.liqueur.blackberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.blackberry"
+      }
+    },
+    "dragonshoard.binnie.liqueur.raspberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liqueur.raspberry"
+      }
+    },
+    "dragonshoard.binnie.water.carbonated": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.water.carbonated"
+      }
+    },
+    "dragonshoard.binnie.water.tonic": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.water.tonic"
+      }
+    },
+    "dragonshoard.binnie.cream": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.cream"
+      }
+    },
+    "dragonshoard.binnie.gingerAle": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.gingerAle"
+      }
+    },
+    "dragonshoard.binnie.coffee": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.coffee"
+      }
+    },
+    "dragonshoard.binnie.syrup.simple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.syrup.simple"
+      }
+    },
+    "dragonshoard.binnie.syrup.agave": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.syrup.agave"
+      }
+    },
+    "dragonshoard.binnie.syrup.grenadine": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.syrup.grenadine"
+      }
+    },
+    "dragonshoard.binnie.spirit.neutral": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.spirit.neutral"
+      }
+    },
+    "dragonshoard.binnie.vodka": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.vodka"
+      }
+    },
+    "dragonshoard.binnie.rum.white": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.rum.white"
+      }
+    },
+    "dragonshoard.binnie.rum.dark": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.rum.dark"
+      }
+    },
+    "dragonshoard.binnie.whiskey": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.whiskey"
+      }
+    },
+    "dragonshoard.binnie.whiskey.corn": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.whiskey.corn"
+      }
+    },
+    "dragonshoard.binnie.whiskey.rye": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.whiskey.rye"
+      }
+    },
+    "dragonshoard.binnie.whiskey.wheat": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.whiskey.wheat"
+      }
+    },
+    "dragonshoard.binnie.wine.fortified": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.fortified"
+      }
+    },
+    "dragonshoard.binnie.tequila": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.tequila"
+      }
+    },
+    "dragonshoard.binnie.brandy.grape": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.grape"
+      }
+    },
+    "dragonshoard.binnie.brandy.apple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.apple"
+      }
+    },
+    "dragonshoard.binnie.brandy.pear": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.pear"
+      }
+    },
+    "dragonshoard.binnie.brandy.apricot": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.apricot"
+      }
+    },
+    "dragonshoard.binnie.brandy.plum": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.plum"
+      }
+    },
+    "dragonshoard.binnie.brandy.cherry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.cherry"
+      }
+    },
+    "dragonshoard.binnie.brandy.elderberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.elderberry"
+      }
+    },
+    "dragonshoard.binnie.brandy.citrus": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.citrus"
+      }
+    },
+    "dragonshoard.binnie.brandy.fruit": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.brandy.fruit"
+      }
+    },
+    "dragonshoard.binnie.spirit.sugarcane": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.spirit.sugarcane"
+      }
+    },
+    "dragonshoard.binnie.spirit.gin": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.spirit.gin"
+      }
+    },
+    "dragonshoard.binnie.liquor.apple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liquor.apple"
+      }
+    },
+    "dragonshoard.binnie.liquor.pear": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liquor.pear"
+      }
+    },
+    "dragonshoard.binnie.liquor.cherry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liquor.cherry"
+      }
+    },
+    "dragonshoard.binnie.liquor.elderberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liquor.elderberry"
+      }
+    },
+    "dragonshoard.binnie.liquor.apricot": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liquor.apricot"
+      }
+    },
+    "dragonshoard.binnie.liquor.fruit": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.liquor.fruit"
+      }
+    },
+    "dragonshoard.binnie.growth.medium": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.growth.medium"
+      }
+    },
+    "dragonshoard.binnie.bacteria": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.bacteria"
+      }
+    },
+    "dragonshoard.binnie.bacteria.poly": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.bacteria.poly"
+      }
+    },
+    "dragonshoard.binnie.dna.raw": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.dna.raw"
+      }
+    },
+    "dragonshoard.binnie.bacteria.vector": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.bacteria.vector"
+      }
+    },
+    "dragonshoard.binnie.sap": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.sap"
+      }
+    },
+    "dragonshoard.binnie.resin": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.resin"
+      }
+    },
+    "dragonshoard.binnie.latex": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.latex"
+      }
+    },
+    "dragonshoard.binnie.turpentine": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.turpentine"
+      }
+    },
+    "dragonshoard.binnie.cider.apple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.cider.apple"
+      }
+    },
+    "dragonshoard.binnie.wine.apricot": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.apricot"
+      }
+    },
+    "dragonshoard.binnie.wine.banana": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.banana"
+      }
+    },
+    "dragonshoard.binnie.wine.cherry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.cherry"
+      }
+    },
+    "dragonshoard.binnie.wine.elderberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.elderberry"
+      }
+    },
+    "dragonshoard.binnie.cider.peach": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.cider.peach"
+      }
+    },
+    "dragonshoard.binnie.ciderpear": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.ciderpear"
+      }
+    },
+    "dragonshoard.binnie.wine.plum": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.plum"
+      }
+    },
+    "dragonshoard.binnie.wine.carrot": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.carrot"
+      }
+    },
+    "dragonshoard.binnie.wine.white": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.white"
+      }
+    },
+    "dragonshoard.binnie.wine.red": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.red"
+      }
+    },
+    "dragonshoard.binnie.wine.sparkling": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.sparkling"
+      }
+    },
+    "dragonshoard.binnie.wine.agave": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.agave"
+      }
+    },
+    "dragonshoard.binnie.fermented.potatoes": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.fermented.potatoes"
+      }
+    },
+    "dragonshoard.binnie.wine.citrus": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.citrus"
+      }
+    },
+    "dragonshoard.binnie.wine.cranberry": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.cranberry"
+      }
+    },
+    "dragonshoard.binnie.wine.pineapple": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.pineapple"
+      }
+    },
+    "dragonshoard.binnie.wine.tomato": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.wine.tomato"
+      }
+    },
+    "dragonshoard.binnie.juice": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.juice"
+      }
+    },
+    "dragonshoard.binnie.beer.ale": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.beer.ale"
+      }
+    },
+    "dragonshoard.binnie.beer.lager": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.beer.lager"
+      }
+    },
+    "dragonshoard.binnie.beer.wheat": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.beer.wheat"
+      }
+    },
+    "dragonshoard.binnie.beer.rye": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.beer.rye"
+      }
+    },
+    "dragonshoard.binnie.beer.corn": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.beer.corn"
+      }
+    },
+    "dragonshoard.binnie.beer.stout": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.beer.stout"
+      }
+    },
+    "dragonshoard.binnie.mash.grain": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.mash.grain"
+      }
+    },
+    "dragonshoard.binnie.mash.wheat": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.mash.wheat"
+      }
+    },
+    "dragonshoard.binnie.mash.rye": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.mash.rye"
+      }
+    },
+    "dragonshoard.binnie.mash.corn": {
+      "model": "forge:fluid",
+      "custom": {
+        "fluid": "dragonshoard.binnie.mash.corn"
+      }
+    }
+  }
+}

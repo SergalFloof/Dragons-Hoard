@@ -10,118 +10,136 @@ import java.util.List;
 import java.util.Set;
 
 class FluidStackSet implements Set<FluidStack> {
-	protected final List<FluidStack> fluidStacks;
 
-	FluidStackSet() {
-		this.fluidStacks = new ArrayList<>();
-	}
+    protected final List<FluidStack> fluidStacks;
 
-	@Override
-	public String toString() {
-		return this.fluidStacks.toString();
-	}
+    FluidStackSet() {
+        this.fluidStacks = new ArrayList<>();
+    }
 
-	@Nullable
-	protected FluidStack getExisting(final FluidStack stack) {
-		for (final FluidStack stack2 : this.fluidStacks) {
-			if (stack2.isFluidEqual(stack)) {
-				return stack2;
-			}
-		}
-		return null;
-	}
+    @Override
+    public String toString() {
+        return this.fluidStacks.toString();
+    }
 
-	@Override
-	public boolean add(final FluidStack e) {
-		if (e != null) {
-			FluidStack existing = this.getExisting(e);
-			if (existing == null) {
-				return this.fluidStacks.add(e.copy());
-			}
-			existing.amount += e.amount;
-		}
-		return false;
-	}
+    @Nullable
+    protected FluidStack getExisting(final FluidStack stack) {
+        for (FluidStack existing : this.fluidStacks) {
+            if (existing.isFluidEqual(stack)) {
+                return existing;
+            }
+        }
+        return null;
+    }
 
-	@Override
-	public boolean addAll(final Collection<? extends FluidStack> c) {
-		boolean addedAll = true;
-		for (final FluidStack stack : c) {
-			addedAll = (this.add(stack) && addedAll);
-		}
-		return addedAll;
-	}
+    @Override
+    public boolean add(final FluidStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
 
-	@Override
-	public void clear() {
-		this.fluidStacks.clear();
-	}
+        FluidStack existing = this.getExisting(stack);
 
-	@Override
-	public boolean contains(final Object o) {
-		return o instanceof FluidStack && this.getExisting((FluidStack) o) != null;
-	}
+        if (existing == null) {
+            return this.fluidStacks.add(stack.copy());
+        }
 
-	@Override
-	public boolean containsAll(final Collection<?> c) {
-		boolean addedAll = true;
-		for (final Object o : c) {
-			addedAll = (addedAll && this.contains(o));
-		}
-		return false;
-	}
+        existing.setAmount(existing.getAmount() + stack.getAmount());
+        return true;
+    }
 
-	@Override
-	public boolean isEmpty() {
-		return this.fluidStacks.isEmpty();
-	}
+    @Override
+    public boolean addAll(final Collection<? extends FluidStack> collection) {
+        boolean changed = false;
 
-	@Override
-	public Iterator<FluidStack> iterator() {
-		return this.fluidStacks.iterator();
-	}
+        for (FluidStack stack : collection) {
+            changed |= this.add(stack);
+        }
 
-	@Override
-	public boolean remove(final Object o) {
-		if (this.contains(o)) {
-			final FluidStack r = (FluidStack) o;
-			final FluidStack existing = this.getExisting(r);
-			if (existing != null && existing.amount > r.amount) {
-				existing.amount -= r.amount;
-			} else {
-				this.fluidStacks.remove(existing);
-			}
-		}
-		return false;
-	}
+        return changed;
+    }
 
-	@Override
-	public boolean removeAll(final Collection<?> c) {
-		boolean addedAll = true;
-		for (final Object o : c) {
-			final boolean removed = this.remove(o);
-			addedAll = (removed && addedAll);
-		}
-		return false;
-	}
+    @Override
+    public void clear() {
+        this.fluidStacks.clear();
+    }
 
-	@Override
-	public boolean retainAll(final Collection<?> c) {
-		return this.fluidStacks.retainAll(c);
-	}
+    @Override
+    public boolean contains(final Object object) {
+        return object instanceof FluidStack stack
+                && this.getExisting(stack) != null;
+    }
 
-	@Override
-	public int size() {
-		return this.fluidStacks.size();
-	}
+    @Override
+    public boolean containsAll(final Collection<?> collection) {
+        for (Object object : collection) {
+            if (!this.contains(object)) {
+                return false;
+            }
+        }
 
-	@Override
-	public Object[] toArray() {
-		return this.fluidStacks.toArray();
-	}
+        return true;
+    }
 
-	@Override
-	public <T> T[] toArray(final T[] a) {
-		return this.fluidStacks.toArray(a);
-	}
+    @Override
+    public boolean isEmpty() {
+        return this.fluidStacks.isEmpty();
+    }
+
+    @Override
+    public Iterator<FluidStack> iterator() {
+        return this.fluidStacks.iterator();
+    }
+
+    @Override
+    public boolean remove(final Object object) {
+        if (!(object instanceof FluidStack stack)) {
+            return false;
+        }
+
+        FluidStack existing = this.getExisting(stack);
+
+        if (existing == null) {
+            return false;
+        }
+
+        if (existing.getAmount() > stack.getAmount()) {
+            existing.setAmount(existing.getAmount() - stack.getAmount());
+        } else {
+            this.fluidStacks.remove(existing);
+        }
+
+        return true;
+    }
+
+    @Override
+    public boolean removeAll(final Collection<?> collection) {
+        boolean changed = false;
+
+        for (Object object : collection) {
+            changed |= this.remove(object);
+        }
+
+        return changed;
+    }
+
+    @Override
+    public boolean retainAll(final Collection<?> collection) {
+        return this.fluidStacks.retainAll(collection);
+    }
+
+    @Override
+    public int size() {
+        return this.fluidStacks.size();
+    }
+
+    @Override
+    public Object[] toArray() {
+        return this.fluidStacks.toArray();
+    }
+
+    @Override
+    public <T> T[] toArray(final T[] array) {
+        return this.fluidStacks.toArray(array);
+    }
 }

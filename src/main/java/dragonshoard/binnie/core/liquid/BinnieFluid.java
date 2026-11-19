@@ -1,31 +1,77 @@
 package dragonshoard.binnie.core.liquid;
 
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraftforge.registries.RegistryObject;
 
-import java.awt.Color;
+public final class BinnieFluid {
 
-class BinnieFluid extends Fluid {
-	private final FluidType fluidType;
-	private final int color;
+    private final FluidType type;
 
-	BinnieFluid(FluidType fluid) {
-		super(fluid.getIdentifier(), fluid.getStill(), fluid.getFlowing());
-		this.fluidType = fluid;
-		this.color = new Color(this.fluidType.getColor()).getRGB();
-	}
+    private final RegistryObject<net.minecraftforge.fluids.FluidType> fluidType;
+    private final RegistryObject<FlowingFluid> source;
+    private final RegistryObject<FlowingFluid> flowing;
+    private final RegistryObject<LiquidBlock> block;
+    private final RegistryObject<Item> bucket;
 
-	@Override
-	public String getLocalizedName(FluidStack stack) {
-		return fluidType.getDisplayName();
-	}
+    public BinnieFluid(
+            FluidType type,
+            RegistryObject<net.minecraftforge.fluids.FluidType> fluidType,
+            RegistryObject<FlowingFluid> source,
+            RegistryObject<FlowingFluid> flowing,
+            RegistryObject<LiquidBlock> block,
+            RegistryObject<Item> bucket) {
 
-	@Override
-	public int getColor() {
-		return color;
-	}
+        this.type = type;
+        this.fluidType = fluidType;
+        this.source = source;
+        this.flowing = flowing;
+        this.block = block;
+        this.bucket = bucket;
+    }
 
-	public FluidType getType() {
-		return this.fluidType;
-	}
+    public FluidType getType() {
+        return type;
+    }
+
+    public net.minecraftforge.fluids.FluidType getFluidType() {
+        return fluidType.get();
+    }
+
+    public FlowingFluid getFluid() {
+        return source.get();
+    }
+
+    public FlowingFluid getSource() {
+        return source.get();
+    }
+
+    public FlowingFluid getFlowing() {
+        return flowing.get();
+    }
+
+    public LiquidBlock getBlock() {
+        return block.get();
+    }
+
+    public Item getBucket() {
+        return bucket.get();
+    }
+
+    public RegistryObject<FlowingFluid> getSourceRegistryObject() {
+        return source;
+    }
+
+    public RegistryObject<FlowingFluid> getFlowingRegistryObject() {
+        return flowing;
+    }
+
+    public RegistryObject<LiquidBlock> getBlockRegistryObject() {
+        return block;
+    }
+
+    public RegistryObject<Item> getBucketRegistryObject() {
+        return bucket;
+    }
 }

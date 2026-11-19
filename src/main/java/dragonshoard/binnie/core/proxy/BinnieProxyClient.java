@@ -2,187 +2,218 @@ package dragonshoard.binnie.core.proxy;
 
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.gui.KeyBindings;
-import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.binnie.core.liquid.FluidType;
 import dragonshoard.binnie.core.models.ModelManager;
-import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.renderer.block.statemap.StateMapperBase;
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.ItemModelShaper;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.client.resources.IReloadableResourceManager;
-import net.minecraft.client.resources.IResourceManager;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.client.FMLClientHandler;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import javax.annotation.Nullable;
 
 import java.io.File;
-import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
 
-@SideOnly(Side.CLIENT)
-public final class BinnieProxyClient extends BinnieProxy implements IBinnieProxy {
-	public static final ModelManager modelManager = new ModelManager(Constants.CORE_MOD_ID);
+@OnlyIn(Dist.CLIENT)
+public final class BinnieProxyClient extends BinnieProxy {
 
-	public static ModelManager getModelManager() {
-		return modelManager;
-	}
+    public static final ModelManager modelManager =
+            new ModelManager(Constants.CORE_MOD_ID);
 
-	@Override
-	public Item registerItem(Item item) {
-		getModelManager().registerItemClient(item);
-		return super.registerItem(item);
-	}
+    private static final Set<ResourceLocation> pendingSprites =
+            new HashSet<>();
 
-	@Override
-	public Block registerBlock(Block block) {
-		getModelManager().registerBlockClient(block);
-		return super.registerBlock(block);
-	}
+    public static ModelManager getModelManager() {
+        return modelManager;
+    }
 
-	@Override
-	public void registerModels() {
-		getModelManager().registerModels();
-	}
+    private static Minecraft getMinecraft() {
+        return Minecraft.getInstance();
+    }
 
-	@Override
-	public void reloadSprites() {
-		ModelManager.reloadSprites();
-	}
+    private static ItemModelShaper getItemModelShaper() {
+        return getMinecraft()
+                .getItemRenderer()
+                .getItemModelShaper();
+    }
 
-	@Override
-	public void registerItemAndBlockColors() {
-		getModelManager().registerItemAndBlockColors();
-	}
+    @Override
+    public Item registerItem(Item item) {
+        getModelManager().registerItemClient(item);
+        return super.registerItem(item);
+    }
 
-	@Override
-	public void registerFluidStateMapper(Block block, FluidType fluid) {
-		final ModelResourceLocation fluidLocation = new ModelResourceLocation("binniecore:blockbinniefluid", fluid.getIdentifier());
-		StateMapperBase ignoreState = new FluidStateMapper(fluidLocation);
-		ModelLoader.setCustomStateMapper(block, ignoreState);
-		ModelLoader.setCustomMeshDefinition(Item.getItemFromBlock(block), new FluidItemMeshDefinition(fluidLocation));
-		ModelBakery.registerItemVariants(Item.getItemFromBlock(block), fluidLocation);
-	}
+    @Override
+    public Block registerBlock(Block block) {
+        getModelManager().registerBlockClient(block);
+        return super.registerBlock(block);
+    }
 
-	private static class FluidStateMapper extends StateMapperBase {
-		private final ModelResourceLocation fluidLocation;
+    @Override
+    public void registerModels() {
+        getModelManager().registerModels();
+    }
 
-		public FluidStateMapper(ModelResourceLocation fluidLocation) {
-			this.fluidLocation = fluidLocation;
-		}
+    @Override
+    public void reloadSprites() {
+        ModelManager.reloadSprites();
+    }
 
-		@Override
-		protected ModelResourceLocation getModelResourceLocation(IBlockState iBlockState) {
-			return fluidLocation;
-		}
-	}
+    @Override
+    public void registerItemAndBlockColors() {
+        /*
+         * Color handlers are registered through
+         * RegisterColorHandlersEvent.Block and .Item.
+         *
+         * The legacy no-argument proxy method remains for compatibility.
+         */
+    }
 
-	private static class FluidItemMeshDefinition implements ItemMeshDefinition {
-		private final ModelResourceLocation fluidLocation;
+    /**
+     * The old StateMapperBase, ItemMeshDefinition and ModelBakery
+     * registration APIs are no longer available in Minecraft 1.20.1.
+     *
+     * Fluid blockstate and item models must be supplied through model
+     * resources and the modern model registration events.
+     */
+    @Override
+    public void registerFluidStateMapper(Block block, FluidType fluid) {
+        // Model registration is handled by the modern model resource system.
+    }
 
-		public FluidItemMeshDefinition(ModelResourceLocation fluidLocation) {
-			this.fluidLocation = fluidLocation;
-		}
+    /**
+     * Queues a sprite for registration during the block atlas stitch event.
+     *
+     * TextureAtlas sprites cannot be registered directly at arbitrary
+     * points in the client lifecycle.
+     */
+    @Override
+    public void registerSprite(ResourceLocation location) {
+        pendingSprites.add(location);
+    }
 
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			return fluidLocation;
-		}
-	}
+    /**
+     * Registers a model for an item.
+     *
+     * Retained as a compatibility method for existing Binnie callers.
+     */
+    public void registerModel(
+            Item item,
+            int meta,
+            ModelResourceLocation modelResourceLocation
+    ) {
+        getItemModelShaper().register(item, modelResourceLocation);
+    }
 
-	@Override
-	public void registerSprite(ResourceLocation location) {
-		Minecraft.getMinecraft().getTextureMapBlocks().registerSprite(location);
-	}
+    @Override
+    public void bindTexture(ResourceLocation location) {
+        getMinecraft()
+                .getTextureManager()
+                .bindForSetup(location);
+    }
 
-	@Override
-	public void registerModel(Item item, int meta, ModelResourceLocation modelResourceLocation) {
-		ModelLoader.setCustomModelResourceLocation(item, meta, modelResourceLocation);
-	}
+    @Override
+    public boolean checkTexture(ResourceLocation location) {
+        return getMinecraft()
+                .getResourceManager()
+                .getResource(location)
+                .isPresent();
+    }
 
-	@Override
-	public void bindTexture(final ResourceLocation location) {
-		this.getMinecraftInstance().getTextureManager().bindTexture(location);
-	}
+    @Override
+    @Nullable
+    public Level getWorld() {
+        return getMinecraft().level;
+    }
 
-	@Override
-	public boolean checkTexture(final ResourceLocation location) {
-		final SimpleTexture texture = new SimpleTexture(location);
-		try {
-			texture.loadTexture(this.getMinecraftInstance().getResourceManager());
-		} catch (IOException e) {
-			return false;
-		}
-		return true;
-	}
+    @Override
+    public Minecraft getMinecraftInstance() {
+        return getMinecraft();
+    }
 
-	@Override
-	public World getWorld() {
-		return this.getMinecraftInstance().world;
-	}
+    @Override
+    public boolean isClient() {
+        return true;
+    }
 
-	@Override
-	public Minecraft getMinecraftInstance() {
-		return FMLClientHandler.instance().getClient();
-	}
+    @Override
+    public boolean isServer() {
+        return false;
+    }
 
-	@Override
-	public boolean isClient() {
-		return true;
-	}
+    @Override
+    public File getDirectory() {
+        return getMinecraft().gameDirectory;
+    }
 
-	@Override
-	public boolean isServer() {
-		return false;
-	}
+    /**
+     * Block entity renderers are registered through
+     * EntityRenderersEvent.RegisterRenderers in modern Forge.
+     *
+     * The old class-based ClientRegistry binding method no longer exists.
+     * The renderer supplier is retained in the proxy API for compatibility;
+     * the actual renderer must be registered against its BlockEntityType.
+     */
+    @Override
+    public <T extends BlockEntity> void registerTileEntity(
+            Class<? extends T> tile,
+            ResourceLocation location,
+            ClientSupplier<BlockEntityRenderer<T>> rendererSupplier
+    ) {
+        super.registerTileEntity(tile, location, rendererSupplier);
+    }
 
-	@Override
-	public File getDirectory() {
-		return new File(".");
-	}
+    @Override
+    public TextureAtlasSprite getTextureAtlasSprite(
+            ResourceLocation location
+    ) {
+        return getMinecraft()
+                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                .apply(location);
+    }
 
-	@Override
-	public <T extends TileEntity> void registerTileEntity(Class<? extends T> tile, ResourceLocation location, ClientSupplier<TileEntitySpecialRenderer<T>> rendererSupplier) {
-		ClientRegistry.bindTileEntitySpecialRenderer(tile, rendererSupplier.get());
-		super.registerTileEntity(tile, location, rendererSupplier);
-	}
+    @Override
+    @Nullable
+    public Player getPlayer() {
+        return getMinecraft().player;
+    }
 
-	@Override
-	public TextureAtlasSprite getTextureAtlasSprite(ResourceLocation location) {
-		return Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(location.toString());
-	}
+    @Override
+    public void preInit() {
+        /*
+         * Resource reload listeners are registered through
+         * RegisterClientReloadListenersEvent in modern Forge.
+         *
+         * StyleSheetManager must implement the modern
+         * ResourceManagerReloadListener API before it can be registered.
+         * I18N's reload callback must be attached through that same event.
+         */
+    }
 
-	@Override
-	public EntityPlayer getPlayer() {
-		return Minecraft.getMinecraft().player;
-	}
+    @Override
+    public void init() {
+        super.init();
+        KeyBindings.init();
+    }
 
-	@Override
-	public void preInit() {
-		final IResourceManager manager = Minecraft.getMinecraft().getResourceManager();
-		if (manager instanceof IReloadableResourceManager) {
-			IReloadableResourceManager resourceManager = (IReloadableResourceManager) manager;
-			resourceManager.registerReloadListener(new StyleSheetManager());
-			resourceManager.registerReloadListener(resourceManager1 -> I18N.onResourceReload());
-		}
-	}
-
-	@Override
-	public void init() {
-		super.init();
-		KeyBindings.init();
-	}
+    /**
+     * Returns the sprites queued by registerSprite().
+     * The client texture-stitch event handler should add these to the
+     * block atlas using TextureStitchEvent.Pre.addSprite().
+     */
+    public static Set<ResourceLocation> getPendingSprites() {
+        return Set.copyOf(pendingSprites);
+    }
 }

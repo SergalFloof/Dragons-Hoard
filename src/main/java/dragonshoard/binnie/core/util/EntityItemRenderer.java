@@ -1,45 +1,61 @@
 package dragonshoard.binnie.core.util;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class EntityItemRenderer {
-	private final EntityItem dummyEntityItem;
-	private long lastTick;
 
-	public EntityItemRenderer() {
-		this.dummyEntityItem = new EntityItem(null);
-	}
+    private long lastTick;
 
-	@SideOnly(Side.CLIENT)
-	public void renderInWorld(ItemStack itemStack, World world, double x, double y, double z) {
-		if (!itemStack.isEmpty() && world != null) {
-			dummyEntityItem.world = world;
+    @OnlyIn(Dist.CLIENT)
+    public void renderInWorld(ItemStack itemStack, Level level, double x, double y, double z) {
+        if (itemStack.isEmpty() || level == null) {
+            return;
+        }
 
-			GlStateManager.pushMatrix();
-			{
-				GlStateManager.translate(x, y, z);
-				dummyEntityItem.setItem(itemStack);
+        Minecraft minecraft = Minecraft.getInstance();
 
-				if (world.getTotalWorldTime() != lastTick) {
-					lastTick = world.getTotalWorldTime();
-					dummyEntityItem.onUpdate();
-				}
+        ItemEntity dummyEntityItem = new ItemEntity(
+                level,
+                x,
+                y,
+                z,
+                itemStack.copy()
+        );
 
-				RenderManager rendermanager = Minecraft.getMinecraft().getRenderManager();
-				rendermanager.renderEntity(dummyEntityItem, 0.0D, 0.0D, 0.0D, 0.0F, 0.0F, false);
+        long worldTime = level.getGameTime();
+        if (worldTime != lastTick) {
+            lastTick = worldTime;
+            dummyEntityItem.tick();
+        }
 
-				//				rendermanager.renderEntity(dummyEntityItem, 0, 2, 0);
-			}
-			GlStateManager.popMatrix();
+        EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
+        PoseStack poseStack = new PoseStack();
+        MultiBufferSource.BufferSource bufferSource =
+                minecraft.renderBuffers().bufferSource();
 
-			dummyEntityItem.world = null; // prevent leaking the world object
-		}
-	}
+        int packedLight = dispatcher.getPackedLightCoords(dummyEntityItem, 0.0F);
+
+        dispatcher.render(
+                dummyEntityItem,
+                x,
+                y,
+                z,
+                0.0F,
+                0.0F,
+                poseStack,
+                bufferSource,
+                packedLight
+        );
+
+        bufferSource.endBatch();
+    }
 }

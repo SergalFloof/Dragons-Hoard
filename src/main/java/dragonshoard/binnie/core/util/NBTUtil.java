@@ -1,49 +1,65 @@
 package dragonshoard.binnie.core.util;
 
-import net.minecraft.nbt.NBTBase;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraftforge.energy.CapabilityEnergy;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraftforge.energy.EnergyStorage;
 
 import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
-public class NBTUtil {
+public final class NBTUtil {
 
-	private NBTUtil() {
-	}
+    private NBTUtil() {
+    }
 
-	public static void readFromList(NBTTagCompound compound, String listKey, Consumer<NBTTagCompound> consumer) {
-		if (!compound.hasKey(listKey, 9)) {
-			return;
-		}
-		NBTTagList tagList = compound.getTagList(listKey, 10);
-		for (int i = 0; i < tagList.tagCount(); ++i) {
-			consumer.accept(tagList.getCompoundTagAt(i));
-		}
-	}
+    public static void readFromList(
+            CompoundTag compound,
+            String listKey,
+            Consumer<CompoundTag> consumer
+    ) {
+        if (!compound.contains(listKey, Tag.TAG_LIST)) {
+            return;
+        }
 
-	public static <K, V> void writeToList(NBTTagCompound compound, String listKey, Map<K, V> content, BiFunction<K, V, NBTTagCompound> consumer) {
-		NBTTagList tagList = new NBTTagList();
-		for (Map.Entry<K, V> entry : content.entrySet()) {
-			tagList.appendTag(consumer.apply(entry.getKey(), entry.getValue()));
-		}
-		compound.setTag(listKey, tagList);
-	}
+        ListTag tagList = compound.getList(listKey, Tag.TAG_COMPOUND);
 
-	public static void readFromNBT(IEnergyStorage storage, String key, NBTTagCompound nbt) {
-		if (nbt.hasKey(key)) {
-			CapabilityEnergy.ENERGY.readNBT(storage, null, nbt.getTag(key));
-		}
-	}
+        for (int i = 0; i < tagList.size(); i++) {
+            consumer.accept(tagList.getCompound(i));
+        }
+    }
 
+    public static <K, V> void writeToList(
+            CompoundTag compound,
+            String listKey,
+            Map<K, V> content,
+            BiFunction<K, V, CompoundTag> consumer
+    ) {
+        ListTag tagList = new ListTag();
 
-	public static void writeToNBT(IEnergyStorage storage, String key, NBTTagCompound nbt) {
-		NBTBase nbtBase = CapabilityEnergy.ENERGY.writeNBT(storage, null);
-		if (nbtBase != null) {
-			nbt.setTag(key, nbtBase);
-		}
-	}
+        for (Map.Entry<K, V> entry : content.entrySet()) {
+            tagList.add(consumer.apply(entry.getKey(), entry.getValue()));
+        }
+
+        compound.put(listKey, tagList);
+    }
+
+    public static void readFromNBT(
+            EnergyStorage storage,
+            String key,
+            CompoundTag nbt
+    ) {
+        if (nbt.contains(key)) {
+            storage.deserializeNBT(nbt.get(key));
+        }
+    }
+
+    public static void writeToNBT(
+            EnergyStorage storage,
+            String key,
+            CompoundTag nbt
+    ) {
+        nbt.put(key, storage.serializeNBT());
+    }
 }

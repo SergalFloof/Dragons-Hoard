@@ -1,0 +1,23 @@
+{
+    "parent": "forestry:item/backpacks/woven_neutral",
+    "overrides": [
+        {
+            "predicate": {
+                "forestry:backpack_mode": 1
+            },
+            "model": "forestry:item/backpacks/woven_locked"
+        },
+        {
+            "predicate": {
+                "forestry:backpack_mode": 2
+            },
+            "model": "forestry:item/backpacks/woven_receive"
+        },
+        {
+            "predicate": {
+                "forestry:backpack_mode": 3
+            },
+            "model": "forestry:item/backpacks/woven_resupply"
+        }
+    ]
+}

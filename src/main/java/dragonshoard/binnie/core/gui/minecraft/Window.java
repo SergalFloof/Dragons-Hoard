@@ -32,300 +32,451 @@ import dragonshoard.binnie.core.network.packet.MessageCraftGUI;
 import dragonshoard.binnie.core.resource.BinnieResource;
 import dragonshoard.binnie.core.resource.IBinnieTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
+
 import com.google.common.base.Preconditions;
 import com.mojang.authlib.GameProfile;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.Container;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Deque;
 
 public abstract class Window extends TopLevelWidget implements INetwork.ReceiveGuiNBT {
-	private final Side side;
-	protected int titleButtonLeft;
-	protected int titleButtonRight;
-	@Nullable // client side only
-	private GuiCraftGUI gui;
-	private final ContainerCraftGUI container;
-	private final WindowInventory windowInventory;
-	@Nullable
-	private ControlText title;
-	@Nullable
-	private StandardTexture bgText1;
-	@Nullable
-	private StandardTexture bgText2;
-	private boolean hasBeenInitialised;
-	private final EntityPlayer player;
-	@Nullable
-	private final IInventory entityInventory;
 
-	public Window(final int width, final int height, final EntityPlayer player, @Nullable final IInventory inventory, final Side side) {
-		this.titleButtonLeft = 8;
-		this.titleButtonRight = 8;
-		this.bgText1 = null;
-		this.bgText2 = null;
-		this.hasBeenInitialised = false;
-		this.side = side;
-		this.player = player;
-		this.entityInventory = inventory;
-		this.container = new ContainerCraftGUI(this);
-		this.windowInventory = new WindowInventory(this);
+    private final Dist side;
 
-		if (side == Side.CLIENT) {
-			this.setSize(new Point(width, height));
-			this.gui = new GuiCraftGUI(this);
-			for (final EnumHighlighting h : EnumHighlighting.values()) {
-				ControlSlot.highlighting.put(h, new ArrayList<>());
-			}
-			CraftGUI.RENDER.setStyleSheet(StyleSheetManager.getDefaultSheet());
-			this.titleButtonLeft = -14;
-			if (this.showHelpButton()) {
-				new ControlHelp(this, this.titleButtonLeft += 22, 8);
-			}
-			String showInfoButton = this.showInfoButton();
-			if (showInfoButton != null) {
-				new ControlInfo(this, this.titleButtonLeft += 22, 8, showInfoButton);
-			}
-			this.addSelfEventHandler(EventWidget.ChangeSize.class, event -> {
-				if (Window.this.isClient()) {
-					Window.this.getGui().resize(Window.this.getSize());
-					if (Window.this.title != null) {
-						Window.this.title.setSize(new Point(Window.this.getWidth(), Window.this.title.getHeight()));
-					}
-				}
-			});
-		}
-	}
+    protected int titleButtonLeft;
+    protected int titleButtonRight;
 
-	public static <T extends Window> T get(final IWidget widget) {
-		return (T) widget.getTopParent();
-	}
+    @Nullable
+    private GuiCraftGUI gui;
 
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		final Deque<IWidget> queue = this.calculateMousedOverWidgets();
-		while (!queue.isEmpty()) {
-			final IWidget widget = queue.removeFirst();
-			if (widget.isEnabled() && widget.isVisible() && widget.calculateIsMouseOver()) {
-				if (widget instanceof ITooltip) {
-					((ITooltip) widget).getTooltip(tooltip, tooltipFlag);
-					if (tooltip.exists()) {
-						return;
-					}
-				}
-				if (widget.hasAttribute(Attribute.BLOCK_TOOLTIP)) {
-					return;
-				}
-			}
-		}
-	}
+    private final ContainerCraftGUI container;
+    private final WindowInventory windowInventory;
 
-	public boolean getHelpTooltip(MinecraftTooltip tooltip, ITooltipFlag tooltipFlag) {
-		final Deque<IWidget> queue = this.calculateMousedOverWidgets();
-		while (!queue.isEmpty()) {
-			final IWidget widget = queue.removeFirst();
-			if (widget.isEnabled() && widget.isVisible() && widget.calculateIsMouseOver()) {
-				if (widget instanceof ITooltipHelp) {
-					((ITooltipHelp) widget).getHelpTooltip(tooltip, tooltipFlag);
-					if (tooltip.exists()) {
-						return true;
-					}
-				}
-				if (widget.hasAttribute(Attribute.BLOCK_TOOLTIP)) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+    @Nullable
+    private ControlText title;
 
-	protected abstract String getModId();
+    @Nullable
+    private StandardTexture bgText1;
 
-	protected abstract String getBackgroundTextureName();
+    @Nullable
+    private StandardTexture bgText2;
 
-	public IBinnieTexture getBackgroundTextureFile(final int i) {
-		return new BackgroundTexture(this, i);
-	}
+    private boolean hasBeenInitialised;
 
-	public boolean showHelpButton() {
-		return Machine.getInterface(IInventoryMachine.class, this.getInventory()) != null;
-	}
+    private final Player player;
 
-	@Nullable
-	public String showInfoButton() {
-		IMachineInformation machineInformation = Machine.getInterface(IMachineInformation.class, this.getInventory());
-		if (machineInformation != null) {
-			return machineInformation.getInformation();
-		}
-		return null;
-	}
+    @Nullable
+    private final Container entityInventory;
 
-	public void setTitle(final String title) {
-		(this.title = new ControlTextCentered(this, 12, title)).setColor(4210752);
-	}
+    public Window(
+            final int width,
+            final int height,
+            final Player player,
+            @Nullable final Container inventory,
+            final Dist side
+    ) {
+        this.titleButtonLeft = 8;
+        this.titleButtonRight = 8;
+        this.bgText1 = null;
+        this.bgText2 = null;
+        this.hasBeenInitialised = false;
 
-	@SideOnly(Side.CLIENT)
-	public final GuiCraftGUI getGui() {
-		Preconditions.checkState(this.gui != null, "tried to get gui on server-side, should not be possible");
-		return this.gui;
-	}
+        this.side = side;
+        this.player = player;
+        this.entityInventory = inventory;
 
-	public final ContainerCraftGUI getContainer() {
-		return this.container;
-	}
+        this.container = new ContainerCraftGUI(this);
+        this.windowInventory = new WindowInventory(this);
 
-	public final WindowInventory getWindowInventory() {
-		return this.windowInventory;
-	}
+        if (side == Dist.CLIENT) {
+            this.setSize(new Point(width, height));
+            this.gui = new GuiCraftGUI(this);
 
-	@SideOnly(Side.CLIENT)
-	public final void initGui() {
-		if (this.hasBeenInitialised) {
-			return;
-		}
-		this.bgText1 = new StandardTexture(0, 0, 256, 256, this.getBackgroundTextureFile(1));
-		if (this.getSize().xPos() > 256) {
-			this.bgText2 = new StandardTexture(0, 0, 256, 256, this.getBackgroundTextureFile(2));
-		}
-		if (!BinnieCore.getBinnieProxy().checkTexture(this.bgText1.getTexture())) {
-			this.bgText1 = null;
-			this.bgText2 = null;
-		}
-		this.initialiseClient();
-		this.hasBeenInitialised = true;
-	}
+            for (final EnumHighlighting highlighting : EnumHighlighting.values()) {
+                ControlSlot.highlighting.put(highlighting, new ArrayList<>());
+            }
 
-	/**
-	 * Initialise the window on the client side.
-	 */
-	@SideOnly(Side.CLIENT)
-	public abstract void initialiseClient();
+            CraftGUI.RENDER.setStyleSheet(StyleSheetManager.getDefaultSheet());
 
-	/**
-	 * Initialise the window on the server side.
-	 */
-	public void initialiseServer() {
-	}
+            this.titleButtonLeft = -14;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		RenderUtil.setColour(0xffffff);
-		if (this.getBackground1() != null) {
-			CraftGUI.RENDER.texture(this.getBackground1(), Point.ZERO);
-		}
-		if (this.getBackground2() != null) {
-			CraftGUI.RENDER.texture(this.getBackground2(), new Point(256, 0));
-		}
-		RenderUtil.setColour(this.getColor());
-		CraftGUI.RENDER.texture(CraftGUITexture.WINDOW, this.getArea());
-	}
+            if (this.showHelpButton()) {
+                new ControlHelp(this, this.titleButtonLeft += 22, 8);
+            }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onUpdateClient() {
-		super.onUpdateClient();
-		ControlSlot.highlighting.get(EnumHighlighting.HELP).clear();
-		ControlSlot.shiftClickActive = false;
-	}
+            final String showInfoButton = this.showInfoButton();
 
-	public EntityPlayer getPlayer() {
-		return this.player;
-	}
+            if (showInfoButton != null) {
+                new ControlInfo(
+                        this,
+                        this.titleButtonLeft += 22,
+                        8,
+                        showInfoButton
+                );
+            }
 
-	public GameProfile getUsername() {
-		return this.getPlayer().getGameProfile();
-	}
+            this.addSelfEventHandler(EventWidget.ChangeSize.class, event -> {
+                if (Window.this.isClient()) {
+                    Window.this.getGui().resize(Window.this.getSize());
 
-	public ItemStack getHeldItemStack() {
-		return this.player.inventory.getItemStack();
-	}
+                    if (Window.this.title != null) {
+                        Window.this.title.setSize(
+                                new Point(
+                                        Window.this.getWidth(),
+                                        Window.this.title.getHeight()
+                                )
+                        );
+                    }
+                }
+            });
+        }
+    }
 
-	@Nullable
-	public IInventory getInventory() {
-		return this.entityInventory;
-	}
+    @SuppressWarnings("unchecked")
+    public static <T extends Window> T get(final IWidget widget) {
+        return (T) widget.getTopParent();
+    }
 
-	/**
-	 * Called if the player closes the window.
-	 */
-	public void onClose() {
-	}
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        final Deque<IWidget> queue = this.calculateMousedOverWidgets();
 
-	public boolean isServer() {
-		return !this.isClient();
-	}
+        while (!queue.isEmpty()) {
+            final IWidget widget = queue.removeFirst();
 
-	public boolean isClient() {
-		return this.side == Side.CLIENT;
-	}
+            if (widget.isEnabled()
+                    && widget.isVisible()
+                    && widget.calculateIsMouseOver()) {
 
-	public World getWorld() {
-		return this.getPlayer().world;
-	}
+                if (widget instanceof ITooltip tooltipWidget) {
+                    tooltipWidget.getTooltip(tooltip, tooltipFlag);
 
-	public void sendClientAction(final String name, final NBTTagCompound action) {
-		action.setString("type", name);
-		final MessageCraftGUI packet = new MessageCraftGUI(action);
-		BinnieCore.getBinnieProxy().sendToServer(packet);
-	}
+                    if (tooltip.exists()) {
+                        return;
+                    }
+                }
 
-	@Override
-	public void receiveGuiNBTOnServer(final EntityPlayer player, final String name, final NBTTagCompound nbt) {
+                if (widget.hasAttribute(Attribute.BLOCK_TOOLTIP)) {
+                    return;
+                }
+            }
+        }
+    }
 
-	}
+    @OnlyIn(Dist.CLIENT)
+    public boolean getHelpTooltip(
+            final MinecraftTooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        final Deque<IWidget> queue = this.calculateMousedOverWidgets();
 
-	@Override
-	public void receiveGuiNBTOnClient(EntityPlayer player, String name, NBTTagCompound nbt) {
-		if (name.equals("username")) {
-			final int w = this.getWidth();
-			final int titleButtonRight = this.titleButtonRight + 16;
-			this.titleButtonRight = titleButtonRight;
-			final ControlUser controlUser = new ControlUser(this, w - titleButtonRight, 8, nbt.getString("username"));
-			this.titleButtonRight += 6;
-		}
-		if (name.equals("power-system")) {
-			final int w2 = this.getWidth();
-			final int titleButtonRight2 = this.titleButtonRight + 16;
-			this.titleButtonRight = titleButtonRight2;
-			final ControlPowerSystem controlPowerSystem = new ControlPowerSystem(this, w2 - titleButtonRight2, 8, PowerSystem.get(nbt.getByte("system")));
-			this.titleButtonRight += 6;
-		}
-	}
+        while (!queue.isEmpty()) {
+            final IWidget widget = queue.removeFirst();
 
-	public void onWindowInventoryChanged() {
-	}
+            if (widget.isEnabled()
+                    && widget.isVisible()
+                    && widget.calculateIsMouseOver()) {
 
-	@Nullable
-	public Texture getBackground1() {
-		return this.bgText1;
-	}
+                if (widget instanceof ITooltipHelp tooltipWidget) {
+                    tooltipWidget.getHelpTooltip(tooltip, tooltipFlag);
 
-	@Nullable
-	public Texture getBackground2() {
-		return this.bgText2;
-	}
+                    if (tooltip.exists()) {
+                        return true;
+                    }
+                }
 
-	private static class BackgroundTexture implements IBinnieTexture {
-		private final int i;
-		private final Window window;
+                if (widget.hasAttribute(Attribute.BLOCK_TOOLTIP)) {
+                    return true;
+                }
+            }
+        }
 
-		public BackgroundTexture(Window window, int i) {
-			this.i = i;
-			this.window = window;
-		}
+        return false;
+    }
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public BinnieResource getTexture() {
-			return dragonshoard.binnie.RESOURCE.getPNG(window.getModId(), ResourceType.GUI, window.getBackgroundTextureName() + ((i == 1) ? "" : i));
-		}
-	}
+    protected abstract String getModId();
+
+    protected abstract String getBackgroundTextureName();
+
+    public IBinnieTexture getBackgroundTextureFile(final int index) {
+        return new BackgroundTexture(this, index);
+    }
+
+    public boolean showHelpButton() {
+        return Machine.getInterface(
+                IInventoryMachine.class,
+                this.getInventory()
+        ) != null;
+    }
+
+    @Nullable
+    public String showInfoButton() {
+        final IMachineInformation machineInformation =
+                Machine.getInterface(
+                        IMachineInformation.class,
+                        this.getInventory()
+                );
+
+        if (machineInformation != null) {
+            return machineInformation.getInformation();
+        }
+
+        return null;
+    }
+
+    public void setTitle(final String title) {
+        this.title = new ControlTextCentered(this, 12, title);
+        this.title.setColor(4210752);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public final GuiCraftGUI getGui() {
+        Preconditions.checkState(
+                this.gui != null,
+                "Tried to get GUI on server side"
+        );
+
+        return this.gui;
+    }
+
+    public final ContainerCraftGUI getContainer() {
+        return this.container;
+    }
+
+    public final WindowInventory getWindowInventory() {
+        return this.windowInventory;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public final void initGui() {
+        if (this.hasBeenInitialised) {
+            return;
+        }
+
+        this.bgText1 = new StandardTexture(
+                0,
+                0,
+                256,
+                256,
+                this.getBackgroundTextureFile(1)
+        );
+
+        if (this.getSize().xPos() > 256) {
+            this.bgText2 = new StandardTexture(
+                    0,
+                    0,
+                    256,
+                    256,
+                    this.getBackgroundTextureFile(2)
+            );
+        }
+
+        if (!BinnieCore.getBinnieProxy().checkTexture(
+                this.bgText1.getTexture()
+        )) {
+            this.bgText1 = null;
+            this.bgText2 = null;
+        }
+
+        this.initialiseClient();
+        this.hasBeenInitialised = true;
+    }
+
+    /**
+     * Initialise the window on the client side.
+     */
+    @OnlyIn(Dist.CLIENT)
+    public abstract void initialiseClient();
+
+    /**
+     * Initialise the window on the server side.
+     */
+    public void initialiseServer() {
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        RenderUtil.setColour(0xffffff);
+
+        if (this.getBackground1() != null) {
+            CraftGUI.RENDER.texture(
+                    this.getBackground1(),
+                    Point.ZERO
+            );
+        }
+
+        if (this.getBackground2() != null) {
+            CraftGUI.RENDER.texture(
+                    this.getBackground2(),
+                    new Point(256, 0)
+            );
+        }
+
+        RenderUtil.setColour(this.getColor());
+
+        CraftGUI.RENDER.texture(
+                CraftGUITexture.WINDOW,
+                this.getArea()
+        );
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onUpdateClient() {
+        super.onUpdateClient();
+
+        ControlSlot.highlighting
+                .get(EnumHighlighting.HELP)
+                .clear();
+
+        ControlSlot.shiftClickActive = false;
+    }
+
+    public Player getPlayer() {
+        return this.player;
+    }
+
+    public GameProfile getUsername() {
+        return this.player.getGameProfile();
+    }
+
+    public net.minecraft.world.item.ItemStack getHeldItemStack() {
+        final AbstractContainerMenu menu = this.player.containerMenu;
+        return menu.getCarried();
+    }
+
+    @Nullable
+    public Container getInventory() {
+        return this.entityInventory;
+    }
+
+    /**
+     * Called if the player closes the window.
+     */
+    public void onClose() {
+    }
+
+    public boolean isServer() {
+        return !this.isClient();
+    }
+
+    public boolean isClient() {
+        return this.side == Dist.CLIENT;
+    }
+
+    public Level getWorld() {
+        return this.player.level();
+    }
+
+    public void sendClientAction(
+            final String name,
+            final CompoundTag action
+    ) {
+        action.putString("type", name);
+
+        final MessageCraftGUI packet = new MessageCraftGUI(action);
+        BinnieCore.getBinnieProxy().sendToServer(packet);
+    }
+
+    @Override
+    public void receiveGuiNBTOnServer(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void receiveGuiNBTOnClient(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+        if (name.equals("username")) {
+            final int width = this.getWidth();
+            final int buttonRight = this.titleButtonRight + 16;
+
+            this.titleButtonRight = buttonRight;
+
+            new ControlUser(
+                    this,
+                    width - buttonRight,
+                    8,
+                    nbt.getString("username")
+            );
+
+            this.titleButtonRight += 6;
+        }
+
+        if (name.equals("power-system")) {
+            final int width = this.getWidth();
+            final int buttonRight = this.titleButtonRight + 16;
+
+            this.titleButtonRight = buttonRight;
+
+            new ControlPowerSystem(
+                    this,
+                    width - buttonRight,
+                    8,
+                    PowerSystem.get(nbt.getByte("system"))
+            );
+
+            this.titleButtonRight += 6;
+        }
+    }
+
+    public void onWindowInventoryChanged() {
+    }
+
+    @Nullable
+    public Texture getBackground1() {
+        return this.bgText1;
+    }
+
+    @Nullable
+    public Texture getBackground2() {
+        return this.bgText2;
+    }
+
+    private static class BackgroundTexture implements IBinnieTexture {
+
+        private final int index;
+        private final Window window;
+
+        public BackgroundTexture(final Window window, final int index) {
+            this.index = index;
+            this.window = window;
+        }
+
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public BinnieResource getTexture() {
+            return Binnie.RESOURCE.getPNG(
+                    this.window.getModId(),
+                    ResourceType.GUI,
+                    this.window.getBackgroundTextureName()
+                            + (this.index == 1 ? "" : this.index)
+            );
+        }
+    }
 }

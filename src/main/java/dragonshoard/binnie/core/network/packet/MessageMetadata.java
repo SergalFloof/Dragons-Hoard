@@ -1,36 +1,39 @@
 package dragonshoard.binnie.core.network.packet;
 
 import dragonshoard.binnie.core.network.BinnieCorePacketID;
+
 import io.netty.buffer.ByteBuf;
-import net.minecraft.util.math.BlockPos;
+
+import net.minecraft.core.BlockPos;
 
 import java.io.IOException;
 
 public class MessageMetadata extends MessageCoordinates {
-	private int meta;
 
-	public MessageMetadata(BlockPos coordinates, int meta) {
-		super(BinnieCorePacketID.TILE_METADATA.ordinal(), coordinates);
-		this.meta = meta;
-	}
+    private int meta;
 
-	public MessageMetadata(final MessageBinnie message) {
-		super(message);
-	}
+    public MessageMetadata(final BlockPos coordinates, final int meta) {
+        super(BinnieCorePacketID.TILE_METADATA.ordinal(), coordinates);
+        this.meta = meta;
+    }
 
-	@Override
-	public void writeData(final ByteBuf data) throws IOException {
-		super.writeData(data);
-		data.writeInt(this.meta);
-	}
+    public MessageMetadata(final MessageBinnie message) {
+        super(message);
+    }
 
-	@Override
-	public void readData(final ByteBuf data) throws IOException {
-		super.readData(data);
-		this.meta = data.readInt();
-	}
+    @Override
+    public void writeData(final ByteBuf data) throws IOException {
+        super.writeData(data);
+        data.writeInt(this.meta);
+    }
 
-	public int getMeta() {
-		return meta;
-	}
+    @Override
+    public void readData(final ByteBuf data) throws IOException {
+        super.readData(data);
+        this.meta = data.readInt();
+    }
+
+    public int getMeta() {
+        return this.meta;
+    }
 }

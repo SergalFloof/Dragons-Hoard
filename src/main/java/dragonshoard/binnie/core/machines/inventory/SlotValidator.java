@@ -1,60 +1,66 @@
 package dragonshoard.binnie.core.machines.inventory;
 
 import dragonshoard.forestry.api.genetics.AlleleManager;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
 public abstract class SlotValidator extends Validator<ItemStack> {
 
-	@Nullable
-	private final ValidatorSprite sprite;
+    @Nullable
+    private final ValidatorSprite sprite;
 
-	public SlotValidator(@Nullable final ValidatorSprite icon) {
-		this.sprite = icon;
-	}
+    public SlotValidator(@Nullable final ValidatorSprite icon) {
+        this.sprite = icon;
+    }
 
-	@Nullable
-	@SideOnly(Side.CLIENT)
-	public TextureAtlasSprite getIcon(final boolean input) {
-		return (this.sprite == null) ? null : this.sprite.getSprite(input).getSprite();
-	}
+    @Nullable
+    @OnlyIn(Dist.CLIENT)
+    public TextureAtlasSprite getIcon(final boolean input) {
+        return this.sprite == null
+                ? null
+                : this.sprite.getSprite(input).getSprite();
+    }
 
-	public static class Item extends SlotValidator {
-		private final ItemStack target;
+    public static class Item extends SlotValidator {
 
-		public Item(final ItemStack target, final ValidatorSprite icon) {
-			super(icon);
-			this.target = target;
-		}
+        private final ItemStack target;
 
-		@Override
-		public boolean isValid(final ItemStack itemStack) {
-			return itemStack.isItemEqual(this.target);
-		}
+        public Item(final ItemStack target, @Nullable final ValidatorSprite icon) {
+            super(icon);
+            this.target = target;
+        }
 
-		@Override
-		public String getTooltip() {
-			return this.target.getDisplayName();
-		}
-	}
+        @Override
+        public boolean isValid(final ItemStack itemStack) {
+            return ItemStack.isSameItemSameTags(itemStack, this.target);
+        }
 
-	public static class Individual extends SlotValidator {
-		public Individual() {
-			super(null);
-		}
+        @Override
+        public String getTooltip() {
+            return this.target.getHoverName().getString();
+        }
+    }
 
-		@Override
-		public boolean isValid(final ItemStack itemStack) {
-			return AlleleManager.alleleRegistry.getIndividual(itemStack) != null;
-		}
+    public static class Individual extends SlotValidator {
 
-		@Override
-		public String getTooltip() {
-			return "Breedable Individual";
-		}
-	}
+        public Individual() {
+            super(null);
+        }
+
+        @Override
+        public boolean isValid(final ItemStack itemStack) {
+            return AlleleManager.alleleRegistry.getIndividual(itemStack) != null;
+        }
+
+        @Override
+        public String getTooltip() {
+            return "Breedable Individual";
+        }
+    }
 }

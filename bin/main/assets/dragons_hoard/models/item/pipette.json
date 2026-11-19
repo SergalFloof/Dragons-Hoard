@@ -1,0 +1,14 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "forestry:item/pipette.0"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "forestry:filled": 1.0
+            },
+            "model": "forestry:item/pipette.1"
+        }
+    ]
+}

@@ -1,91 +1,129 @@
 package dragonshoard.binnie.core.util;
 
-import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.ModId;
-import dragonshoard.binnie.core.proxy.I18NProxy;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.Language;
-import net.minecraft.client.resources.LanguageManager;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fml.DistExecutor;
 
 import javax.annotation.Nullable;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-public class I18N {
-	@Nullable
-	private static NumberFormat percentFormat;
-	@Nullable
-	private static NumberFormat numberFormat;
+public final class I18N {
 
-	public static void onResourceReload() {
-		percentFormat = null;
-		numberFormat = null;
-	}
+    @Nullable
+    private static NumberFormat percentFormat;
 
-	public static NumberFormat getPercentFormat() {
-		if (percentFormat == null) {
-			percentFormat = DecimalFormat.getPercentInstance(getLocale());
-		}
-		return percentFormat;
-	}
+    @Nullable
+    private static NumberFormat numberFormat;
 
-	public static NumberFormat getNumberFormat() {
-		if (numberFormat == null) {
-			numberFormat = DecimalFormat.getNumberInstance(I18N.getLocale());
-		}
-		return numberFormat;
-	}
+    private I18N() {
+    }
 
-	public static String localiseOrBlank(String key) {
-		return proxy.localiseOrBlank(key);
-	}
+    public static void onResourceReload() {
+        percentFormat = null;
+        numberFormat = null;
+    }
 
-	public static String localise(String key) {
-		return proxy.localise(key);
-	}
+    public static NumberFormat getPercentFormat() {
+        if (percentFormat == null) {
+            percentFormat = NumberFormat.getPercentInstance(getLocale());
+        }
 
-	public static String localise(ModId modId, String path, Object... format) {
-		return proxy.localise(modId, path, format);
-	}
+        return percentFormat;
+    }
 
-	public static String localise(ResourceLocation key) {
-		return proxy.localise(key);
-	}
+    public static NumberFormat getNumberFormat() {
+        if (numberFormat == null) {
+            numberFormat = NumberFormat.getNumberInstance(getLocale());
+        }
 
-	public static boolean canLocalise(String key) {
-		return proxy.canLocalise(key);
-	}
+        return numberFormat;
+    }
 
-	public static String localise(String key, Object... format) {
-		return proxy.localise(key, format);
-	}
+    public static String localiseOrBlank(String key) {
+        String translation = localise(key);
+        return translation.equals(key) ? "" : translation;
+    }
 
-	public static String localise(ResourceLocation key, Object... format) {
-		return proxy.localise(key, format);
-	}
+    public static String localise(String key) {
+        String translation = DistExecutor.unsafeCallWhenOn(
+                Dist.CLIENT,
+                () -> () -> I18NClient.localise(key)
+        );
 
-	@SuppressWarnings("NullableProblems")
-	@SidedProxy(clientSide = "dragonshoard.binnie.core.proxy.I18NClient", serverSide = "dragonshoard.binnie.core.proxy.I18NServer", modId = Constants.CORE_MOD_ID)
-	private static I18NProxy proxy;
+        return translation != null ? translation : key;
+    }
 
-	@SuppressWarnings("ConstantConditions")
-	@SideOnly(Side.CLIENT)
-	public static Locale getLocale() {
-		Minecraft minecraft = Minecraft.getMinecraft();
-		if (minecraft != null) {
-			LanguageManager languageManager = minecraft.getLanguageManager();
-			if (languageManager != null) {
-				Language currentLanguage = languageManager.getCurrentLanguage();
-				if (currentLanguage != null) {
-					return currentLanguage.getJavaLocale();
-				}
-			}
-		}
-		return Locale.getDefault();
-	}
+    public static String localise(ModId modId, String path, Object... format) {
+        return localise(modId.getDomain() + "." + path, format);
+    }
+
+    public static String localise(ResourceLocation key) {
+        return localise(key.getNamespace() + "." + key.getPath());
+    }
+
+    public static boolean canLocalise(String key) {
+        Boolean result = DistExecutor.unsafeCallWhenOn(
+                Dist.CLIENT,
+                () -> () -> I18NClient.canLocalise(key)
+        );
+
+        return Boolean.TRUE.equals(result);
+    }
+
+    public static String localise(String key, Object... format) {
+        String translation = DistExecutor.unsafeCallWhenOn(
+                Dist.CLIENT,
+                () -> () -> I18NClient.localise(key, format)
+        );
+
+        if (translation != null) {
+            return translation;
+        }
+
+        return format.length == 0 ? key : String.format(Locale.getDefault(), key, format);
+    }
+
+    public static String localise(ResourceLocation key, Object... format) {
+        return localise(key.getNamespace() + "." + key.getPath(), format);
+    }
+
+    public static Locale getLocale() {
+        Locale locale = DistExecutor.unsafeCallWhenOn(
+                Dist.CLIENT,
+                () -> () -> I18NClient.getLocale()
+        );
+
+        return locale != null ? locale : Locale.getDefault();
+    }
+
+    private static final class I18NClient {
+
+        @OnlyIn(Dist.CLIENT)
+        private static String localise(String key) {
+            return net.minecraft.client.resources.language.I18n.get(key);
+        }
+
+        @OnlyIn(Dist.CLIENT)
+        private static String localise(String key, Object... format) {
+            return net.minecraft.client.resources.language.I18n.get(key, format);
+        }
+
+        @OnlyIn(Dist.CLIENT)
+        private static boolean canLocalise(String key) {
+            return net.minecraft.client.resources.language.I18n.exists(key);
+        }
+
+        @OnlyIn(Dist.CLIENT)
+        private static Locale getLocale() {
+            String language = net.minecraft.client.Minecraft.getInstance()
+                    .getLanguageManager()
+                    .getSelected();
+
+            return Locale.forLanguageTag(language.replace('_', '-'));
+        }
+    }
 }

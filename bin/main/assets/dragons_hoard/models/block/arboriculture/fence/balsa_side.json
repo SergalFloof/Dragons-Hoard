@@ -1,0 +1,7 @@
+{
+  "parent": "forestry:block/arboriculture/fence_side",
+  "textures": {
+    "particle": "forestry:block/wood/planks.balsa",
+    "texture": "forestry:block/wood/planks.balsa"
+  }
+}

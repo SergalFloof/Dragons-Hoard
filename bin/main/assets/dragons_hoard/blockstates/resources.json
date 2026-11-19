@@ -1,0 +1,7 @@
+{
+    "variants": {
+        "resource=apatite": { "model": "forestry:block/ores/apatite" },
+        "resource=copper": { "model": "forestry:block/ores/copper" },
+        "resource=tin": { "model": "forestry:block/ores/tin" }
+    }
+}

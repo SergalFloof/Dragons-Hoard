@@ -1,63 +1,82 @@
 package dragonshoard.binnie.core.network.packet;
 
 import dragonshoard.binnie.core.util.Log;
+
 import io.netty.buffer.ByteBuf;
-import net.minecraft.nbt.CompressedStreamTools;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 
 import javax.annotation.Nullable;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 public class MessageBase {
-	private int id;
 
-	public MessageBase(final int id) {
-		this.id = id;
-	}
+    private int id;
 
-	public MessageBase(final MessageBinnie message) {
-		ByteBuf data = message.getData();
-		try {
-			this.readData(data);
-		} catch (IOException e) {
-			Log.error("Failed to read message data.", e);
-		}
-		data.release();
-	}
+    public MessageBase(final int id) {
+        this.id = id;
+    }
 
-	public MessageBinnie GetMessage() {
-		return new MessageBinnie(this.id, this);
-	}
+    public MessageBase(final MessageBinnie message) {
+        final ByteBuf data = message.getData();
 
-	@Nullable
-	protected NBTTagCompound readNBTTagCompound(final ByteBuf data) throws IOException {
-		final short length = data.readShort();
-		if (length < 0) {
-			return null;
-		}
-		final byte[] compressed = new byte[length];
-		data.readBytes(compressed);
-		return CompressedStreamTools.readCompressed(new ByteArrayInputStream(compressed));
-	}
+        try {
+            this.readData(data);
+        } catch (IOException e) {
+            Log.error("Failed to read message data.", e);
+        } finally {
+            data.release();
+        }
+    }
 
-	protected void writeNBTTagCompound(@Nullable final NBTTagCompound nbttagcompound, final ByteBuf data) throws IOException {
-		if (nbttagcompound == null) {
-			data.writeShort(-1);
-		} else {
-			ByteArrayOutputStream o = new ByteArrayOutputStream();
-			CompressedStreamTools.writeCompressed(nbttagcompound, o);
-			o.flush();
-			byte[] compressed = o.toByteArray();
-			data.writeShort((short) compressed.length);
-			data.writeBytes(compressed);
-		}
-	}
+    public MessageBinnie GetMessage() {
+        return new MessageBinnie(this.id, this);
+    }
 
-	public void writeData(final ByteBuf data) throws IOException {
-	}
+    @Nullable
+    protected CompoundTag readNBTTagCompound(final ByteBuf data) throws IOException {
+        final short length = data.readShort();
 
-	public void readData(final ByteBuf data) throws IOException {
-	}
+        if (length < 0) {
+            return null;
+        }
+
+        final byte[] compressed = new byte[length];
+        data.readBytes(compressed);
+
+        return NbtIo.readCompressed(new ByteArrayInputStream(compressed));
+    }
+
+    protected void writeNBTTagCompound(
+            @Nullable final CompoundTag tag,
+            final ByteBuf data
+    ) throws IOException {
+        if (tag == null) {
+            data.writeShort(-1);
+            return;
+        }
+
+        final ByteArrayOutputStream output = new ByteArrayOutputStream();
+        NbtIo.writeCompressed(tag, output);
+        output.flush();
+
+        final byte[] compressed = output.toByteArray();
+
+        if (compressed.length > Short.MAX_VALUE) {
+            throw new IOException("Compressed NBT data exceeds the maximum supported packet size.");
+        }
+
+        data.writeShort(compressed.length);
+        data.writeBytes(compressed);
+    }
+
+    public void writeData(final ByteBuf data) throws IOException {
+    }
+
+    public void readData(final ByteBuf data) throws IOException {
+    }
 }

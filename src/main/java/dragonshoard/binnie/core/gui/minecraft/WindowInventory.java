@@ -1,172 +1,185 @@
 package dragonshoard.binnie.core.gui.minecraft;
 
 import dragonshoard.binnie.core.machines.inventory.SlotValidator;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
-public class WindowInventory implements IInventory {
-	private final Window window;
-	private final Map<Integer, ItemStack> inventory;
-	private final Map<Integer, SlotValidator> validators;
-	private final List<Integer> disabledAutoDispenses;
+public class WindowInventory implements Container {
 
-	public WindowInventory(final Window window) {
-		this.inventory = new HashMap<>();
-		this.validators = new HashMap<>();
-		this.disabledAutoDispenses = new ArrayList<>();
-		this.window = window;
-	}
+    private final Window window;
+    private final Map<Integer, ItemStack> inventory;
+    private final Map<Integer, SlotValidator> validators;
+    private final List<Integer> disabledAutoDispenses;
 
-	@Override
-	public int getSizeInventory() {
-		if (this.inventory.size() == 0) {
-			return 0;
-		}
-		int max = 0;
-		for (final int i : this.inventory.keySet()) {
-			if (i > max) {
-				max = i;
-			}
-		}
-		return max + 1;
-	}
+    public WindowInventory(final Window window) {
+        this.inventory = new HashMap<>();
+        this.validators = new HashMap<>();
+        this.disabledAutoDispenses = new ArrayList<>();
+        this.window = window;
+    }
 
-	@Override
-	public boolean isEmpty() {
-		return this.inventory.isEmpty();
-	}
+    @Override
+    public int getContainerSize() {
+        if (this.inventory.isEmpty()) {
+            return 0;
+        }
 
-	@Override
-	public ItemStack getStackInSlot(final int var1) {
-		if (this.inventory.containsKey(var1)) {
-			return this.inventory.get(var1);
-		}
-		return ItemStack.EMPTY;
-	}
+        int max = 0;
 
-	@Override
-	public ItemStack decrStackSize(final int index, int amount) {
-		if (this.inventory.containsKey(index)) {
-			final ItemStack item = this.inventory.get(index);
-			final ItemStack output = item.copy();
-			final int available = item.getCount();
-			if (amount > available) {
-				amount = available;
-			}
-			item.shrink(amount);
-			output.setCount(amount);
-			if (item.isEmpty()) {
-				this.setInventorySlotContents(index, ItemStack.EMPTY);
-			}
-			markDirty();
-			return output;
-		}
-		return ItemStack.EMPTY;
-	}
+        for (final int index : this.inventory.keySet()) {
+            if (index > max) {
+                max = index;
+            }
+        }
 
-	@Override
-	public void setInventorySlotContents(final int index, final ItemStack stack) {
-		this.inventory.put(index, stack);
-		this.markDirty();
-	}
+        return max + 1;
+    }
 
-	@Override
-	public int getInventoryStackLimit() {
-		return 64;
-	}
+    @Override
+    public boolean isEmpty() {
+        for (final ItemStack stack : this.inventory.values()) {
+            if (!stack.isEmpty()) {
+                return false;
+            }
+        }
 
-	@Override
-	public void markDirty() {
-		this.window.onWindowInventoryChanged();
-	}
+        return true;
+    }
 
-	@Override
-	public boolean isUsableByPlayer(final EntityPlayer var1) {
-		return true;
-	}
+    @Override
+    public ItemStack getItem(final int index) {
+        return this.inventory.getOrDefault(index, ItemStack.EMPTY);
+    }
 
-	@Override
-	public boolean isItemValidForSlot(final int i, final ItemStack itemstack) {
-		return !this.validators.containsKey(i) || this.validators.get(i).isValid(itemstack);
-	}
+    @Override
+    public ItemStack removeItem(final int index, int amount) {
+        final ItemStack item = this.inventory.get(index);
 
-	public void createSlot(final int slot) {
-		this.inventory.put(slot, ItemStack.EMPTY);
-	}
+        if (item == null || item.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
 
-	public void setValidator(final int slot, final SlotValidator validator) {
-		this.validators.put(slot, validator);
-	}
+        amount = Math.min(amount, item.getCount());
 
-	public void disableAutoDispense(final int i) {
-		this.disabledAutoDispenses.add(i);
-	}
+        final ItemStack output = item.copy();
+        output.setCount(amount);
 
-	public boolean dispenseOnClose(final int i) {
-		return !this.disabledAutoDispenses.contains(i);
-	}
+        item.shrink(amount);
 
-	@Nullable
-	public SlotValidator getValidator(final int slotIndex) {
-		return this.validators.get(slotIndex);
-	}
+        if (item.isEmpty()) {
+            this.setItem(index, ItemStack.EMPTY);
+        } else {
+            this.setChanged();
+        }
 
-	@Override
-	public boolean hasCustomName() {
-		return false;
-	}
+        return output;
+    }
 
-	@Override
-	public void openInventory(EntityPlayer player) {
+    @Override
+    public ItemStack removeItemNoUpdate(final int index) {
+        return this.inventory.remove(index);
+    }
 
-	}
+    @Override
+    public void setItem(final int index, final ItemStack stack) {
+        this.inventory.put(index, stack);
+        this.setChanged();
+    }
 
-	@Override
-	public void closeInventory(EntityPlayer player) {
+    @Override
+    public int getMaxStackSize() {
+        return 64;
+    }
 
-	}
+    @Override
+    public void setChanged() {
+        this.window.onWindowInventoryChanged();
+    }
 
-	@Override
-	public String getName() {
-		return "window.inventory";
-	}
+    @Override
+    public boolean stillValid(final Player player) {
+        return true;
+    }
 
-	@Override
-	public void clear() {
-		this.inventory.clear();
-	}
+    @Override
+    public void startOpen(final Player player) {
+    }
 
-	@Override
-	public int getField(int id) {
-		return 0;
-	}
+    @Override
+    public void stopOpen(final Player player) {
+    }
 
-	@Override
-	public int getFieldCount() {
-		return 0;
-	}
+    @Override
+    public boolean canPlaceItem(final int index, final ItemStack stack) {
+        final SlotValidator validator = this.validators.get(index);
 
-	@Override
-	public void setField(int id, int value) {
+        return validator == null || validator.isValid(stack);
+    }
 
-	}
+    @Override
+    public int countItem(final Item item) {
+        int count = 0;
 
-	@Override
-	public ItemStack removeStackFromSlot(int index) {
-		return this.inventory.remove(index);
-	}
+        for (final ItemStack stack : this.inventory.values()) {
+            if (stack.is(item)) {
+                count += stack.getCount();
+            }
+        }
 
-	@Override
-	public ITextComponent getDisplayName() {
-		return new TextComponentString("Inventory");
-	}
+        return count;
+    }
+
+    @Override
+    public boolean hasAnyOf(final Set<Item> items) {
+        for (final ItemStack stack : this.inventory.values()) {
+            if (items.contains(stack.getItem()) && !stack.isEmpty()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void createSlot(final int slot) {
+        this.inventory.put(slot, ItemStack.EMPTY);
+    }
+
+    public void setValidator(final int slot, final SlotValidator validator) {
+        this.validators.put(slot, validator);
+    }
+
+    public void disableAutoDispense(final int index) {
+        this.disabledAutoDispenses.add(index);
+    }
+
+    public boolean dispenseOnClose(final int index) {
+        return !this.disabledAutoDispenses.contains(index);
+    }
+
+    @Nullable
+    public SlotValidator getValidator(final int slotIndex) {
+        return this.validators.get(slotIndex);
+    }
+
+    @Override
+    public void clearContent() {
+        this.inventory.clear();
+        this.setChanged();
+    }
+
+    public Component getDisplayName() {
+        return Component.translatable("window.inventory");
+    }
 }

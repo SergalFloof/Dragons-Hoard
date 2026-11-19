@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forestry:block/machines/still/still"
+    },
+    "facing=east": {
+      "model": "forestry:block/machines/still/still",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forestry:block/machines/still/still",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forestry:block/machines/still/still",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "forestry:block/machines/still/still",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "forestry:block/machines/still/still",
+      "x": 90
+    }
+  }
+}

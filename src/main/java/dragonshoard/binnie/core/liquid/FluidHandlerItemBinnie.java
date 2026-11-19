@@ -1,55 +1,46 @@
 package dragonshoard.binnie.core.liquid;
 
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.Fluid;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStackSimple;
+import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 
-public class FluidHandlerItemBinnie extends FluidHandlerItemStackSimple {
-	private final FluidContainerType containerType;
+public class FluidHandlerItemBinnie extends FluidHandlerItemStack {
 
-	FluidHandlerItemBinnie(ItemStack container, FluidContainerType containerType) {
-		super(container, Fluid.BUCKET_VOLUME);
-		this.containerType = containerType;
-	}
+    private final FluidContainerType containerType;
 
-	private boolean contentsAllowed(FluidStack fluidStack) {
-		if (fluidStack == null) {
-			return false;
-		}
+    public FluidHandlerItemBinnie(ItemStack container, FluidContainerType containerType) {
+        super(container, FluidType.BUCKET_VOLUME);
+        this.containerType = containerType;
+    }
 
-		Fluid fluid = fluidStack.getFluid();
-		if (fluid == null) {
-			return false;
-		}
+    private boolean contentsAllowed(FluidStack fluidStack) {
+        if (fluidStack == null || fluidStack.isEmpty()) {
+            return false;
+        }
 
-		if (fluid instanceof BinnieFluid) {
-			BinnieFluid binnieFluid = (BinnieFluid) fluid;
-			FluidType definition = binnieFluid.getType();
-			return definition.canPlaceIn(containerType);
-		}
-		return false;
-	}
+        if (fluidStack.getFluid() instanceof BinnieFluid binnieFluid) {
+            FluidType definition = binnieFluid.getType();
+            return definition.canPlaceIn(containerType);
+        }
 
-	@Override
-	public boolean canFillFluidType(FluidStack fluid) {
-		return contentsAllowed(fluid);
-	}
+        return false;
+    }
 
-	@Override
-	public boolean canDrainFluidType(FluidStack fluid) {
-		return contentsAllowed(fluid);
-	}
+    @Override
+    public boolean isFluidValid(int tank, FluidStack stack) {
+        return contentsAllowed(stack);
+    }
 
-	@Override
-	protected void setContainerToEmpty() {
-		super.setContainerToEmpty();
-		container.setItemDamage(0); // show the empty container model
-	}
+    @Override
+    protected void setContainerToEmpty() {
+        super.setContainerToEmpty();
+        container.setDamageValue(0);
+    }
 
-	@Override
-	protected void setFluid(FluidStack fluid) {
-		super.setFluid(fluid);
-		container.setItemDamage(1); // show the filled container model
-	}
+    @Override
+    protected void setFluid(FluidStack fluid) {
+        super.setFluid(fluid);
+        container.setDamageValue(1);
+    }
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "bottom": "minecraft:block/spruce_planks",
+    "top": "minecraft:block/spruce_planks",
+    "side": "minecraft:block/spruce_planks"
+  }
+}

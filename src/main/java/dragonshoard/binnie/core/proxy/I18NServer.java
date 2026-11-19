@@ -2,53 +2,55 @@ package dragonshoard.binnie.core.proxy;
 
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.Log;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.text.translation.I18n;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.IllegalFormatException;
 
-@SideOnly(Side.SERVER)
+@OnlyIn(Dist.DEDICATED_SERVER)
 public class I18NServer implements I18NProxy {
 
-	public String localiseOrBlank(String key) {
-		String trans = localise(key);
-		return trans.equals(key) ? "" : trans;
-	}
+    @Override
+    public String localiseOrBlank(String key) {
+        String translation = localise(key);
+        return translation.equals(key) ? "" : translation;
+    }
 
-	public String localise(String key) {
-		if (I18n.canTranslate(key)) {
-			return I18n.translateToLocal(key);
-		} else {
-			return I18n.translateToFallback(key);
-		}
-	}
+    @Override
+    public String localise(String key) {
+        return key;
+    }
 
-	public String localise(ModId modId, String path, Object... format) {
-		return localise(modId.getDomain() + '.' + path, format);
-	}
+    @Override
+    public String localise(ModId modId, String path, Object... format) {
+        return localise(modId.getDomain() + "." + path, format);
+    }
 
-	public String localise(ResourceLocation key) {
-		return this.localise(key.getNamespace() + '.' + key.getPath());
-	}
+    @Override
+    public String localise(ResourceLocation key) {
+        return localise(key.getNamespace() + "." + key.getPath());
+    }
 
-	public boolean canLocalise(String key) {
-		return I18n.canTranslate(key);
-	}
+    @Override
+    public boolean canLocalise(String key) {
+        return false;
+    }
 
-	public String localise(String key, Object... format) {
-		String s = localise(key);
-		try {
-			return String.format(s, format);
-		} catch (IllegalFormatException e) {
-			String errorMessage = "Format error: " + s;
-			Log.error(errorMessage, e);
-			return errorMessage;
-		}
-	}
+    @Override
+    public String localise(String key, Object... format) {
+        try {
+            return String.format(key, format);
+        } catch (IllegalFormatException e) {
+            String errorMessage = "Format error: " + key;
+            Log.error(errorMessage, e);
+            return errorMessage;
+        }
+    }
 
-	public String localise(ResourceLocation key, Object... format) {
-		return this.localise(key.getNamespace() + '.' + key.getPath(), format);
-	}
+    @Override
+    public String localise(ResourceLocation key, Object... format) {
+        return localise(key.getNamespace() + "." + key.getPath(), format);
+    }
 }

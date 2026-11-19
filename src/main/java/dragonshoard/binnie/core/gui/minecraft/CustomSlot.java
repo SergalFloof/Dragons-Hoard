@@ -3,50 +3,60 @@ package dragonshoard.binnie.core.gui.minecraft;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.ClickType;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.Container;
 
 import javax.annotation.Nullable;
 
 public class CustomSlot extends Slot {
-	public CustomSlot(final IInventory inventory, final int index) {
-		super(inventory, index, 0, 0);
-	}
 
-	@Override
-	public boolean isItemValid(final ItemStack stack) {
-		return !stack.isEmpty() && this.inventory.isItemValidForSlot(this.getSlotIndex(), stack);
-	}
+    public CustomSlot(final Container inventory, final int index) {
+        super(inventory, index, 0, 0);
+    }
 
-	@Nullable
-	public InventorySlot getInventorySlot() {
-		final IInventorySlots slots = Machine.getInterface(IInventorySlots.class, this.inventory);
-		if (slots != null) {
-			return slots.getSlot(this.getSlotIndex());
-		}
-		return null;
-	}
+    @Override
+    public boolean mayPlace(final ItemStack stack) {
+        return !stack.isEmpty()
+                && this.container.canPlaceItem(this.getSlotIndex(), stack);
+    }
 
-	public boolean handleClick() {
-		final InventorySlot slot = this.getInventorySlot();
-		return slot != null && slot.isRecipe();
-	}
+    @Nullable
+    public InventorySlot getInventorySlot() {
+        final IInventorySlots slots =
+                Machine.getInterface(IInventorySlots.class, this.container);
 
-	public void onSlotClick(final ContainerCraftGUI container, final int dragType, final ClickType modifier, final EntityPlayer player) {
-		InventoryPlayer inventory = player.inventory;
-		ItemStack stack = inventory.getItemStack();
-		ItemStack slotStack = getStack().copy();
-		//TODO modifier==mouseButton2?
-		if (stack.isEmpty() || modifier == ClickType.PICKUP_ALL) {
-			this.putStack(ItemStack.EMPTY);
-		} else {
-			stack = stack.copy();
-			stack.setCount(1);
-			this.putStack(stack);
-		}
-	}
+        if (slots != null) {
+            return slots.getSlot(this.getSlotIndex());
+        }
+
+        return null;
+    }
+
+    public boolean handleClick() {
+        final InventorySlot slot = this.getInventorySlot();
+        return slot != null && slot.isRecipe();
+    }
+
+    public void onSlotClick(
+            final ContainerCraftGUI container,
+            final int dragType,
+            final ClickType clickType,
+            final Player player
+    ) {
+        final ItemStack carried = player.containerMenu.getCarried();
+
+        if (carried.isEmpty() || clickType == ClickType.PICKUP_ALL) {
+            this.set(ItemStack.EMPTY);
+        } else {
+            final ItemStack oneItem = carried.copy();
+            oneItem.setCount(1);
+            this.set(oneItem);
+        }
+
+        this.setChanged();
+    }
 }

@@ -1,45 +1,47 @@
 package dragonshoard.binnie.core.network.packet;
 
 import dragonshoard.binnie.core.util.Log;
+
 import io.netty.buffer.ByteBuf;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 
 import java.io.IOException;
 
-public final class MessageBinnie implements IMessage {
-	private int id;
-	private ByteBuf data;
-	private MessageBase message;
+public final class MessageBinnie {
 
-	public MessageBinnie() {
-	}
+    private int id;
+    private ByteBuf data;
+    private MessageBase message;
 
-	public MessageBinnie(final int id, final MessageBase base) {
-		this.id = id;
-		this.message = base;
-	}
+    public MessageBinnie() {
+    }
 
-	@Override
-	public void toBytes(final ByteBuf buf) {
-		buf.writeByte(this.id);
-		try {
-			this.message.writeData(buf);
-		} catch (IOException e) {
-			Log.error("Failed to write message data.", e);
-		}
-	}
+    public MessageBinnie(final int id, final MessageBase base) {
+        this.id = id;
+        this.message = base;
+    }
 
-	@Override
-	public void fromBytes(final ByteBuf buf) {
-		this.id = buf.readByte();
-		this.data = buf.retain();
-	}
+    public void toBytes(final ByteBuf buf) {
+        buf.writeByte(this.id);
 
-	public int getId() {
-		return id;
-	}
+        try {
+            if (this.message != null) {
+                this.message.writeData(buf);
+            }
+        } catch (IOException e) {
+            Log.error("Failed to write message data.", e);
+        }
+    }
 
-	public ByteBuf getData() {
-		return data;
-	}
+    public void fromBytes(final ByteBuf buf) {
+        this.id = buf.readUnsignedByte();
+        this.data = buf.retainedSlice();
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public ByteBuf getData() {
+        return this.data;
+    }
 }

@@ -1,15 +1,16 @@
 package dragonshoard.binnie.core.liquid;
 
-import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
 public interface IFluidDefinition {
 
-	FluidStack get(int amount);
+    int BUCKET_VOLUME = 1000;
 
-	default FluidStack get() {
-		return get(Fluid.BUCKET_VOLUME);
-	}
+    FluidStack get(int amount);
 
-	FluidType getType();
+    default FluidStack get() {
+        return get(BUCKET_VOLUME);
+    }
+
+    FluidType getType();
 }
