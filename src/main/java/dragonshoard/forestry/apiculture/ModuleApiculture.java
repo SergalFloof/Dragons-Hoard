@@ -855,6 +855,47 @@ public class ModuleApiculture extends BlankForestryModule {
                     '#', beeswax,
                     'X', ItemCraftingMaterial.createStack("silk_wisp", 1)
             );
+
+            // Honey drops and honeydew are squeezed into liquid honey.
+            FluidStack liquidHoney =
+                    Fluids.FOR_HONEY.getFluid(Constants.FLUID_PER_HONEY_DROP);
+            if (liquidHoney != null) {
+                ItemStack honeyDropForSqueezer =
+                        createOverlayStack(ItemRegistration.HONEY_DROP.get(), 0);
+                ItemStack honeydewForSqueezer =
+                        new ItemStack(ItemRegistration.HONEYDEW.get());
+                ItemStack propolisRemnant =
+                        createOverlayStack(
+                                ItemRegistration.PROPOLIS.get(),
+                                EnumPropolis.NORMAL.ordinal()
+                        );
+
+                RecipeManagers.squeezerManager.addRecipe(
+                        10,
+                        honeyDropForSqueezer,
+                        liquidHoney,
+                        propolisRemnant,
+                        5
+                );
+                RecipeManagers.squeezerManager.addRecipe(
+                        10,
+                        honeydewForSqueezer,
+                        liquidHoney
+                );
+            }
+
+            // Honeydew fermented with liquid honey produces short mead.
+            FluidStack shortMead = Fluids.SHORT_MEAD.getFluid(1);
+            FluidStack honey = Fluids.FOR_HONEY.getFluid(1);
+            if (shortMead != null && honey != null) {
+                RecipeManagers.fermenterManager.addRecipe(
+                        new ItemStack(ItemRegistration.HONEYDEW.get()),
+                        500,
+                        1.0F,
+                        shortMead,
+                        honey
+                );
+            }
         }
 
         ItemHoneyComb combs = ItemRegistration.BEE_COMBS.get();
