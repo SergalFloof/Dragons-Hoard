@@ -96,6 +96,11 @@ public class ModelAnalyzer {
     ) {
         poseStack.pushPose();
 
+        // Rotate around the center of the block. The model parts are centered
+        // at (0.5, 0.5, 0.5), so rotating around the block origin shifts the
+        // entire analyzer outside its own block space.
+        poseStack.translate(0.5D, 0.5D, 0.5D);
+
         switch (orientation) {
             case EAST:
                 poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
@@ -113,6 +118,8 @@ public class ModelAnalyzer {
             default:
                 break;
         }
+
+        poseStack.translate(-0.5D, -0.5D, -0.5D);
 
         // ModelPart cube coordinates are already converted from pixels to block units.
 
