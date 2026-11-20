@@ -3,7 +3,6 @@ package dragonshoard.forestry.core.utils;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -602,4 +601,35 @@ public abstract class ItemStackUtil {
 
         return ItemStack.isSameItemSameTags(a, b);
     }
+    
+
+/**
+ * Compares two stacks using the requested damage and NBT matching rules.
+ *
+ * Damage is only compared for items that can be depleted.
+ * Count is ignored.
+ */
+public static boolean isItemEqual(
+        ItemStack a,
+        ItemStack b,
+        boolean matchDamage,
+        boolean matchNBT
+) {
+    if (a.isEmpty() || b.isEmpty()) {
+        return false;
+    }
+
+    if (a.getItem() != b.getItem()) {
+        return false;
+    }
+
+    if (matchDamage
+            && a.getItem().canBeDepleted()
+            && a.getDamageValue() != b.getDamageValue()) {
+        return false;
+    }
+
+    return !matchNBT || ItemStack.isSameItemSameTags(a, b);
+}
+
 }
