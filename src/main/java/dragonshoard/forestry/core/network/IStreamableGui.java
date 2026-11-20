@@ -1,13 +1,15 @@
+
 package dragonshoard.forestry.core.network;
 
 import java.io.IOException;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface IStreamableGui {
-	void writeGuiData(PacketBufferForestry data);
 
-	@SideOnly(Side.CLIENT)
-	void readGuiData(PacketBufferForestry data) throws IOException;
+    void writeGuiData(PacketBufferForestry data);
+
+    @OnlyIn(Dist.CLIENT)
+    void readGuiData(PacketBufferForestry data) throws IOException;
 }
