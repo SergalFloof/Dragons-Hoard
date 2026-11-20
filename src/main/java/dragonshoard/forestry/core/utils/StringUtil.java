@@ -9,6 +9,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 
 public class StringUtil {
+	
+	public static final String EMPTY_STRING = "";
 
     private static final Pattern CAMEL_CASE_TO_UNDERSCORES = Pattern.compile("(.)([A-Z])");
 
