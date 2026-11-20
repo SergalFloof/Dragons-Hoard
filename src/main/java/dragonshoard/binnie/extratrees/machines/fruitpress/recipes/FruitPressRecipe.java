@@ -1,7 +1,8 @@
 package dragonshoard.binnie.extratrees.machines.fruitpress.recipes;
 
-import dragonshoard.binnie.core.util.FluidStackUtil;
 import dragonshoard.binnie.extratrees.api.recipes.IFruitPressRecipe;
+import dragonshoard.forestry.core.utils.FluidStackUtil;
+
 import com.google.common.base.MoreObjects;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;

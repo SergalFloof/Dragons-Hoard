@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.util;
+package dragonshoard.forestry.core.utils.datastructures;
 
 import net.minecraft.world.item.ItemStack;
 

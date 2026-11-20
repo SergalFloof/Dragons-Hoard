@@ -1,7 +1,8 @@
 package dragonshoard.binnie.extratrees.machines.distillery.recipes;
 
-import dragonshoard.binnie.core.util.FluidStackUtil;
 import dragonshoard.binnie.extratrees.api.recipes.IDistilleryRecipe;
+import dragonshoard.forestry.core.utils.FluidStackUtil;
+
 import com.google.common.base.MoreObjects;
 import net.minecraftforge.fluids.FluidStack;
 

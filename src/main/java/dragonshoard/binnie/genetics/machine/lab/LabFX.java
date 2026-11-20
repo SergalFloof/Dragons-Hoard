@@ -3,7 +3,7 @@ package dragonshoard.binnie.genetics.machine.lab;
 import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.component.IRender;
-import dragonshoard.binnie.core.util.EntityItemRenderer;
+import dragonshoard.forestry.core.utils.EntityItemRenderer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;

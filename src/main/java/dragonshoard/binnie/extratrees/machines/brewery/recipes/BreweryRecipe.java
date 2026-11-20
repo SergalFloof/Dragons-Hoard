@@ -1,8 +1,9 @@
 package dragonshoard.binnie.extratrees.machines.brewery.recipes;
 
-import dragonshoard.binnie.core.util.FluidStackUtil;
 import dragonshoard.binnie.extratrees.api.recipes.IBreweryCrafting;
 import dragonshoard.binnie.extratrees.api.recipes.IBreweryRecipe;
+import dragonshoard.forestry.core.utils.FluidStackUtil;
+
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.item.ItemStack;

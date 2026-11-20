@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.util;
+package dragonshoard.forestry.core.utils;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;

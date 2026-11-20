@@ -5,8 +5,7 @@ import dragonshoard.binnie.core.machines.power.IPoweredMachine;
 import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.core.machines.power.ITankMachine;
 import dragonshoard.binnie.core.machines.power.PowerSystem;
-import dragonshoard.binnie.core.util.ItemStackSet;
-
+import dragonshoard.forestry.core.utils.datastructures.ItemStackSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.util.RandomSource;

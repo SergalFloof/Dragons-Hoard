@@ -1,4 +1,5 @@
-package dragonshoard.binnie.core.util;
+
+package dragonshoard.forestry.core.utils;
 
 import dragonshoard.forestry.registration.LegacyRecipeRegistry;
 
@@ -14,11 +15,19 @@ public class RecipeUtil {
         this.modId = modId;
     }
 
-    public void addRecipe(String recipeName, Block block, Object... ingredients) {
+    public void addRecipe(
+            String recipeName,
+            Block block,
+            Object... ingredients
+    ) {
         addRecipe(recipeName, new ItemStack(block), ingredients);
     }
 
-    public void addRecipe(String recipeName, Item item, Object... ingredients) {
+    public void addRecipe(
+            String recipeName,
+            Item item,
+            Object... ingredients
+    ) {
         addRecipe(recipeName, new ItemStack(item), ingredients);
     }
 
@@ -51,7 +60,11 @@ public class RecipeUtil {
             Item item,
             Object... ingredients
     ) {
-        addShapelessRecipe(recipeName, new ItemStack(item), ingredients);
+        addShapelessRecipe(
+                recipeName,
+                new ItemStack(item),
+                ingredients
+        );
     }
 
     private String getRecipeName(String recipeName) {

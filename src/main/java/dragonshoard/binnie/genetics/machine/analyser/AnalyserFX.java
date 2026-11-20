@@ -5,7 +5,7 @@ import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.component.IRender;
 import dragonshoard.binnie.core.machines.network.INetwork;
-import dragonshoard.binnie.core.util.EntityItemRenderer;
+import dragonshoard.forestry.core.utils.EntityItemRenderer;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.item.ItemStack;

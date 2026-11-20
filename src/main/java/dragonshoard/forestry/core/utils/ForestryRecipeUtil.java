@@ -1,4 +1,5 @@
-package dragonshoard.binnie.core.util;
+
+package dragonshoard.forestry.core.utils;
 
 import dragonshoard.forestry.api.recipes.ICentrifugeRecipe;
 import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
@@ -54,7 +55,10 @@ public final class ForestryRecipeUtil {
         }
     }
 
-    private static boolean matches(ISqueezerRecipe recipe, ItemStack inputStack) {
+    private static boolean matches(
+            ISqueezerRecipe recipe,
+            ItemStack inputStack
+    ) {
         for (ItemStack resource : recipe.getResources()) {
             if (ItemStack.isSameItem(inputStack, resource)) {
                 return true;

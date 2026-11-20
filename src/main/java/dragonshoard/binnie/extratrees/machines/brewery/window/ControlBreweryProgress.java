@@ -1,6 +1,7 @@
 package dragonshoard.binnie.extratrees.machines.brewery.window;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.utils.datastructures.ItemStackSet;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.geometry.Area;
@@ -11,7 +12,6 @@ import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.util.ItemStackSet;
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.binnie.extratrees.machines.brewery.BreweryLogic;
 import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
