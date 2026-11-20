@@ -1,55 +1,61 @@
 package dragonshoard.binnie.core.gui.minecraft;
 
 import dragonshoard.binnie.core.gui.Tooltip;
-import net.minecraft.util.text.TextFormatting;
+
+import net.minecraft.ChatFormatting;
 
 public class MinecraftTooltip extends Tooltip {
-	public static int getOutline(ITooltipType type) {
-		return TypeColour.valueOf(type.toString()).getOutline();
-	}
 
-	public static String getTitle(ITooltipType type) {
-		return TypeColour.valueOf(type.toString()).getTitle();
-	}
+    public static int getOutline(final ITooltipType type) {
+        return TypeColour.valueOf(type.toString()).getOutline();
+    }
 
-	public static String getBody(ITooltipType type) {
-		return TypeColour.valueOf(type.toString()).getBody();
-	}
+    public static String getTitle(final ITooltipType type) {
+        return TypeColour.valueOf(type.toString()).getTitle();
+    }
 
-	public enum Type implements ITooltipType {
-		ERROR,
-		WARNING
-	}
+    public static String getBody(final ITooltipType type) {
+        return TypeColour.valueOf(type.toString()).getBody();
+    }
 
-	private enum TypeColour {
-		STANDARD(5243135, TextFormatting.WHITE, TextFormatting.GRAY),
-		HELP(5046016, TextFormatting.GREEN, TextFormatting.DARK_GREEN),
-		INFORMATION(49151, TextFormatting.AQUA, TextFormatting.DARK_AQUA),
-		ERROR(16724224, TextFormatting.RED, TextFormatting.DARK_RED),
-		WARNING(16752384, TextFormatting.YELLOW, TextFormatting.GOLD),
-		USER(9839667, TextFormatting.RED, TextFormatting.DARK_RED),
-		POWER(9006592, TextFormatting.YELLOW, TextFormatting.GOLD);
+    public enum Type implements ITooltipType {
+        ERROR,
+        WARNING
+    }
 
-		private final int outline;
-		private final String mainText;
-		private final String bodyText;
+    private enum TypeColour {
+        STANDARD(5243135, ChatFormatting.WHITE, ChatFormatting.GRAY),
+        HELP(5046016, ChatFormatting.GREEN, ChatFormatting.DARK_GREEN),
+        INFORMATION(49151, ChatFormatting.AQUA, ChatFormatting.DARK_AQUA),
+        ERROR(16724224, ChatFormatting.RED, ChatFormatting.DARK_RED),
+        WARNING(16752384, ChatFormatting.YELLOW, ChatFormatting.GOLD),
+        USER(9839667, ChatFormatting.RED, ChatFormatting.DARK_RED),
+        POWER(9006592, ChatFormatting.YELLOW, ChatFormatting.GOLD);
 
-		TypeColour(final int outline, final TextFormatting mainText, final TextFormatting bodyText) {
-			this.outline = outline;
-			this.mainText = mainText.toString();
-			this.bodyText = bodyText.toString();
-		}
+        private final int outline;
+        private final String mainText;
+        private final String bodyText;
 
-		public int getOutline() {
-			return this.outline;
-		}
+        TypeColour(
+                final int outline,
+                final ChatFormatting mainText,
+                final ChatFormatting bodyText
+        ) {
+            this.outline = outline;
+            this.mainText = mainText.toString();
+            this.bodyText = bodyText.toString();
+        }
 
-		public String getTitle() {
-			return this.mainText;
-		}
+        public int getOutline() {
+            return this.outline;
+        }
 
-		public String getBody() {
-			return this.bodyText;
-		}
-	}
+        public String getTitle() {
+            return this.mainText;
+        }
+
+        public String getBody() {
+            return this.bodyText;
+        }
+    }
 }

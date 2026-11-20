@@ -11,7 +11,9 @@ import dragonshoard.binnie.core.network.packet.PacketPayload;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
@@ -22,28 +24,21 @@ public class TileEntityMachine extends TileEntityMachineBase
     @Nullable
     private Machine machine;
 
-    public TileEntityMachine(MachinePackage pack) {
-        this.setMachine(pack);
-    }
-
     public TileEntityMachine(
-            net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+            BlockEntityType<?> type,
             BlockPos pos,
             BlockState state
     ) {
         super(type, pos, state);
     }
 
-    public TileEntityMachine() {
-        super();
-    }
-
     @Override
     public void onLoad() {
         super.onLoad();
 
-        if (machine == null && getBlockState() != null) {
+        if (machine == null) {
             MachinePackage pack = getMachinePackageFromBlockState();
+
             if (pack != null) {
                 setMachine(pack);
             }
@@ -65,12 +60,26 @@ public class TileEntityMachine extends TileEntityMachineBase
         }
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-
+    /**
+     * Called by the BlockEntityTicker supplied by BlockMachine.
+     */
+    public void tickMachine() {
         if (machine != null) {
             machine.onUpdate();
+        }
+    }
+
+    @Override
+    public void writeToPacket(PacketPayload payload) {
+        if (machine != null) {
+            machine.writeToPacket(payload);
+        }
+    }
+
+    @Override
+    public void readFromPacket(PacketPayload payload) {
+        if (machine != null) {
+            machine.readFromPacket(payload);
         }
     }
 
@@ -121,7 +130,8 @@ public class TileEntityMachine extends TileEntityMachineBase
     public void handleUpdateTag(CompoundTag tag) {
         super.handleUpdateTag(tag);
 
-        if (machine != null && tag.contains("sync", CompoundTag.TAG_COMPOUND)) {
+        if (machine != null
+                && tag.contains("sync", CompoundTag.TAG_COMPOUND)) {
             machine.syncFromNBT(tag.getCompound("sync"));
         }
     }
@@ -134,10 +144,11 @@ public class TileEntityMachine extends TileEntityMachineBase
 
     @Override
     public void onDataPacket(
-            net.minecraft.network.Connection connection,
+            Connection connection,
             ClientboundBlockEntityDataPacket packet
     ) {
         super.onDataPacket(connection, packet);
+
         CompoundTag tag = packet.getTag();
 
         if (tag != null) {
@@ -205,8 +216,8 @@ public class TileEntityMachine extends TileEntityMachineBase
     @Nullable
     @Override
     public InventorySlot getSlot(int index) {
-        if (machine == null ||
-                !machine.hasComponent(ComponentInventorySlots.class)) {
+        if (machine == null
+                || !machine.hasComponent(ComponentInventorySlots.class)) {
             return null;
         }
 

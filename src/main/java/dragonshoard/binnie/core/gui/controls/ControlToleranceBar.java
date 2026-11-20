@@ -10,69 +10,138 @@ import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.api.core.EnumTemperature;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.EnumSet;
 
-public abstract class ControlToleranceBar<T extends Enum<T>> extends Control implements ITooltip {
-	private final EnumSet<T> tolerated;
-	private final EnumSet<T> fullSet;
-	private final Class<T> enumClass;
+@OnlyIn(Dist.CLIENT)
+public abstract class ControlToleranceBar<T extends Enum<T>>
+        extends Control implements ITooltip {
 
-	public ControlToleranceBar(IWidget parent, int x, int y, int width, int height, Class<T> clss) {
-		super(parent, x, y, width, height);
-		addAttribute(Attribute.MOUSE_OVER);
-		enumClass = clss;
-		tolerated = EnumSet.noneOf(enumClass);
-		fullSet = EnumSet.allOf(enumClass);
-		if (enumClass == EnumTemperature.class) {
-			fullSet.remove(enumClass.cast(EnumTemperature.NONE));
-		}
-	}
+    private final EnumSet<T> tolerated;
+    private final EnumSet<T> fullSet;
+    private final Class<T> enumClass;
 
-	@Override
-	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		int types = fullSet.size();
-		int type = getRelativeMousePosition().xPos() / (getSize().xPos() / types);
-		for (T tol : fullSet) {
-			if (tol.ordinal() - ((enumClass == EnumTemperature.class) ? 1 : 0) == type) {
-				tooltip.add((tolerated.contains(tol) ? "" : TextFormatting.DARK_GRAY) + getName(tol));
-			}
-		}
-	}
+    public ControlToleranceBar(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final int width,
+            final int height,
+            final Class<T> clss
+    ) {
+        super(parent, x, y, width, height);
 
-	protected abstract String getName(T p0);
+        this.addAttribute(Attribute.MOUSE_OVER);
 
-	protected abstract int getColour(T p0);
+        this.enumClass = clss;
+        this.tolerated = EnumSet.noneOf(this.enumClass);
+        this.fullSet = EnumSet.allOf(this.enumClass);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		RenderUtil.drawGradientRect(getArea(), -1431655766, -1431655766);
-		int w = getArea().width() / fullSet.size();
-		int t = 0;
-		for (T value : fullSet) {
-			int col = (tolerated.contains(value) ? -16777216 : 855638016) + getColour(value);
-			Border inset = new Border(tolerated.contains(value) ? 1 : 3);
-			RenderUtil.drawGradientRect(new Area(w * t, 0, w, getHeight()).inset(inset), col, col);
-			++t;
-		}
-	}
+        if (this.enumClass == EnumTemperature.class) {
+            this.fullSet.remove(this.enumClass.cast(EnumTemperature.NONE));
+        }
+    }
 
-	public void setValues(T value, dragonshoard.forestry.api.genetics.EnumTolerance enumTol) {
-		tolerated.clear();
-		Tolerance tol = Tolerance.get(enumTol);
-		for (T full : fullSet) {
-			if (full.ordinal() > value.ordinal() + tol.getBounds()[1]) {
-				continue;
-			}
-			if (full.ordinal() < value.ordinal() + tol.getBounds()[0]) {
-				continue;
-			}
-			tolerated.add(full);
-		}
-	}
+    @Override
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        final int types = this.fullSet.size();
+
+        if (types == 0) {
+            return;
+        }
+
+        final int segmentWidth = this.getSize().xPos() / types;
+
+        if (segmentWidth <= 0) {
+            return;
+        }
+
+        final int type = this.getRelativeMousePosition().xPos() / segmentWidth;
+
+        for (final T tol : this.fullSet) {
+            if (tol.ordinal()
+                    - (this.enumClass == EnumTemperature.class ? 1 : 0) == type) {
+
+                final String name = this.tolerated.contains(tol)
+                        ? this.getName(tol)
+                        : ChatFormatting.DARK_GRAY + this.getName(tol);
+
+                tooltip.add(name);
+                break;
+            }
+        }
+    }
+
+    protected abstract String getName(T value);
+
+    protected abstract int getColour(T value);
+
+    @Override
+    public void onRenderBackground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        RenderUtil.drawGradientRect(
+                this.getArea(),
+                -1431655766,
+                -1431655766
+        );
+
+        final int segmentWidth = this.getArea().width() / this.fullSet.size();
+
+        int index = 0;
+
+        for (final T value : this.fullSet) {
+            final boolean isTolerated = this.tolerated.contains(value);
+
+            final int colour = (isTolerated ? -16777216 : 855638016)
+                    + this.getColour(value);
+
+            final Border inset = new Border(isTolerated ? 1 : 3);
+
+            RenderUtil.drawGradientRect(
+                    new Area(
+                            segmentWidth * index,
+                            0,
+                            segmentWidth,
+                            this.getHeight()
+                    ).inset(inset),
+                    colour,
+                    colour
+            );
+
+            index++;
+        }
+    }
+
+    public void setValues(
+            final T value,
+            final dragonshoard.forestry.api.genetics.EnumTolerance enumTol
+    ) {
+        this.tolerated.clear();
+
+        final Tolerance tolerance = Tolerance.get(enumTol);
+        final int[] bounds = tolerance.getBounds();
+
+        for (final T full : this.fullSet) {
+            if (full.ordinal() > value.ordinal() + bounds[1]) {
+                continue;
+            }
+
+            if (full.ordinal() < value.ordinal() + bounds[0]) {
+                continue;
+            }
+
+            this.tolerated.add(full);
+        }
+    }
 }

@@ -6,33 +6,73 @@ import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
+
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IIndividual;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlIndividualDisplay extends ControlItemDisplay implements ITooltip {
-	public ControlIndividualDisplay(IWidget parent, int x, int y, IIndividual ind) {
-		this(parent, x, y, 16, ind);
-	}
 
-	public ControlIndividualDisplay(IWidget parent, int x, int y, int size, IIndividual ind) {
-		super(parent, x, y, size);
-		IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(ind.getGenome().getSpeciesRoot());
-		setItemStack(system.getSpeciesRoot().getMemberStack(ind, system.getDefaultType()));
-		setTooltip();
-	}
+    public ControlIndividualDisplay(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final IIndividual individual
+    ) {
+        this(parent, x, y, 16, individual);
+    }
 
-	@Override
-	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		ItemStack stack = getItemStack();
-		if (stack.isEmpty()) {
-			return;
-		}
-		IIndividual ind = AlleleManager.alleleRegistry.getIndividual(stack);
-		if (ind == null) {
-			return;
-		}
-		tooltip.add(ind.getGenome().getPrimary().getAlleleName());
-	}
+    public ControlIndividualDisplay(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final int size,
+            final IIndividual individual
+    ) {
+        super(parent, x, y, size);
+
+        final IBreedingSystem system = Binnie.GENETICS.getSystem(
+                individual.getGenome().getSpeciesRoot()
+        );
+
+        if (system != null) {
+            this.setItemStack(
+                    system.getSpeciesRoot().getMemberStack(
+                            individual,
+                            system.getDefaultType()
+                    )
+            );
+        }
+
+        this.setTooltip();
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        final ItemStack stack = this.getItemStack();
+
+        if (stack.isEmpty()) {
+            return;
+        }
+
+        final IIndividual individual =
+                AlleleManager.alleleRegistry.getIndividual(stack);
+
+        if (individual == null) {
+            return;
+        }
+
+        tooltip.add(
+                individual.getGenome().getPrimary().getAlleleName()
+        );
+    }
 }

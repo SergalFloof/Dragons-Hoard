@@ -26,7 +26,7 @@ public enum GUIIcon {
 	}
 
 	public void register() {
-		this.icon = dragonshoard.binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/" + this.path);
+		this.icon = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/" + this.path);
 	}
 
 	public BinnieSprite getIcon() {

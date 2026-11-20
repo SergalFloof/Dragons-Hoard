@@ -13,50 +13,93 @@ import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.texture.BinnieCoreTexture;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
 public class ControlChromoPicker extends Control implements ITooltip {
-	private final Texture selected;
-	private final Texture texture;
-	private final IChromosomeType type;
-	private final ControlChromosome parent;
 
-	public ControlChromoPicker(ControlChromosome parent, int x, int y, IChromosomeType chromo) {
-		super(parent, x, y, 16, 16);
-		selected = new StandardTexture(160, 18, 16, 16, BinnieCoreTexture.GUI_PUNNETT);
-		texture = new StandardTexture(160, 34, 16, 16, BinnieCoreTexture.GUI_PUNNETT);
-		type = chromo;
-		addAttribute(Attribute.MOUSE_OVER);
-		this.parent = parent;
-		addSelfEventHandler(EventWidget.StartMouseOver.class, event -> {
-			callEvent(new EventValueChanged<Object>(getWidget(), type));
-		});
-		addSelfEventHandler(EventWidget.EndMouseOver.class, event -> {
-			callEvent(new EventValueChanged<>(getWidget(), null));
-		});
-	}
+    private final Texture selected;
+    private final Texture texture;
+    private final IChromosomeType type;
+    private final ControlChromosome parent;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		super.onRenderBackground(guiWidth, guiHeight);
-		boolean selected = isMouseOver();
-		Texture text = selected ? this.selected : texture;
-		CraftGUI.RENDER.texture(text, Point.ZERO);
-	}
+    public ControlChromoPicker(
+            final ControlChromosome parent,
+            final int x,
+            final int y,
+            final IChromosomeType chromo
+    ) {
+        super(parent, x, y, 16, 16);
 
-	@Override
-	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.add(dragonshoard.binnie.GENETICS.getSystem(parent.getRoot()).getChromosomeName(type));
-	}
+        this.selected = new StandardTexture(
+                160, 18, 16, 16,
+                BinnieCoreTexture.GUI_PUNNETT
+        );
 
-	@Nullable
-	@Override
-	public ControlChromosome getParent() {
-		return parent;
-	}
+        this.texture = new StandardTexture(
+                160, 34, 16, 16,
+                BinnieCoreTexture.GUI_PUNNETT
+        );
+
+        this.type = chromo;
+        this.parent = parent;
+
+        this.addAttribute(Attribute.MOUSE_OVER);
+
+        this.addSelfEventHandler(EventWidget.StartMouseOver.class, event ->
+                this.callEvent(
+                        new EventValueChanged<Object>(
+                                this.getWidget(),
+                                this.type
+                        )
+                )
+        );
+
+        this.addSelfEventHandler(EventWidget.EndMouseOver.class, event ->
+                this.callEvent(
+                        new EventValueChanged<Object>(
+                                this.getWidget(),
+                                null
+                        )
+                )
+        );
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        super.onRenderBackground(guiWidth, guiHeight);
+
+        final Texture currentTexture = this.isMouseOver()
+                ? this.selected
+                : this.texture;
+
+        CraftGUI.RENDER.texture(currentTexture, Point.ZERO);
+    }
+
+    @Override
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        tooltip.add(
+                Binnie.GENETICS
+                        .getSystem(this.parent.getRoot())
+                        .getChromosomeName(this.type)
+        );
+    }
+
+    @Nullable
+    @Override
+    public ControlChromosome getParent() {
+        return this.parent;
+    }
 }

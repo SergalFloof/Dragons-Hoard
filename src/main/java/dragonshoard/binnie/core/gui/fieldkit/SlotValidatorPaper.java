@@ -3,8 +3,9 @@ package dragonshoard.binnie.core.gui.fieldkit;
 import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import javax.annotation.Nullable;
 

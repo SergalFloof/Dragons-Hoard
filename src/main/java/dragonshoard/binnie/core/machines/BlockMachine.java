@@ -247,4 +247,11 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
                 ? machinePackage.getInformation()
                 : "";
     }
+    public MachineGroup getGroup() {
+        return this.group;
+    }
+
+    public int getMachineType(BlockState state) {
+        return state.getValue(MACHINE_TYPE);
+    }
 }

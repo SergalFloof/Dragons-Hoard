@@ -7,30 +7,33 @@ import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlInfo extends Control implements ITooltip {
-	private final String info;
 
-	public ControlInfo(final IWidget parent, final int x, final int y, final String info) {
-		super(parent, x, y, 16, 16);
-		this.addAttribute(Attribute.MOUSE_OVER);
-		this.info = info;
-	}
+    private final String info;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		CraftGUI.RENDER.texture(CraftGUITexture.INFO_BUTTON, this.getArea());
-	}
+    public ControlInfo(final IWidget parent, final int x, final int y, final String info) {
+        super(parent, x, y, 16, 16);
+        this.addAttribute(Attribute.MOUSE_OVER);
+        this.info = info;
+    }
 
-	@Override
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.setType(Tooltip.Type.INFORMATION);
-		tooltip.add("Info");
-		tooltip.add(this.info);
-		tooltip.setMaxWidth(200);
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        CraftGUI.RENDER.texture(CraftGUITexture.INFO_BUTTON, this.getArea());
+    }
+
+    @Override
+    public void getTooltip(final Tooltip tooltip, TooltipFlag tooltipFlag) {
+        tooltip.setType(Tooltip.Type.INFORMATION);
+        tooltip.add("Info");
+        tooltip.add(this.info);
+        tooltip.setMaxWidth(200);
+    }
 }

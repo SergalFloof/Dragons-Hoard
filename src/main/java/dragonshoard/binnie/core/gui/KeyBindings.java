@@ -1,35 +1,45 @@
 package dragonshoard.binnie.core.gui;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraft.client.settings.KeyBinding;
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.minecraft.client.KeyMapping;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
-import net.minecraftforge.client.settings.KeyModifier;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.lwjgl.input.Keyboard;
+
+import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public final class KeyBindings {
-	private static final String categoryName = "Binnie's Mods";
 
-	public static final KeyBinding holdForHelpTooltips;
-	private static final List<KeyBinding> allBindings;
+    private static final String CATEGORY_NAME = "Binnie's Mods";
 
-	static {
-		allBindings = ImmutableList.of(
-			holdForHelpTooltips = new KeyBinding("binniecore.key.hold.for.help.tooltips", KeyConflictContext.GUI, KeyModifier.NONE, Keyboard.KEY_TAB, categoryName)
-		);
-	}
+    public static final KeyMapping holdForHelpTooltips;
 
-	private KeyBindings() {
-	}
+    private static final List<KeyMapping> allBindings;
 
-	public static void init() {
-		for (KeyBinding binding : allBindings) {
-			ClientRegistry.registerKeyBinding(binding);
-		}
-	}
+    static {
+        allBindings = ImmutableList.of(
+                holdForHelpTooltips = new KeyMapping(
+                        "binniecore.key.hold.for.help.tooltips",
+                        KeyConflictContext.GUI,
+                        InputConstants.Type.KEYSYM,
+                        GLFW.GLFW_KEY_TAB,
+                        CATEGORY_NAME
+                )
+        );
+    }
+
+    private KeyBindings() {
+    }
+
+    public static void register(RegisterKeyMappingsEvent event) {
+        for (KeyMapping binding : allBindings) {
+            event.register(binding);
+        }
+    }
 }

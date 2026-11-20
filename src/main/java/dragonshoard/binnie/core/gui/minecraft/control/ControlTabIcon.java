@@ -4,7 +4,7 @@ import dragonshoard.binnie.core.genetics.IItemStackRepresentitive;
 import dragonshoard.binnie.core.gui.controls.tab.ControlTab;
 import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
 import dragonshoard.binnie.core.gui.geometry.Point;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

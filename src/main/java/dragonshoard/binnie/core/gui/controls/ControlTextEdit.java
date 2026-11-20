@@ -9,69 +9,127 @@ import dragonshoard.binnie.core.gui.events.EventKey;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.events.EventTextEdit;
 import dragonshoard.binnie.core.gui.events.EventWidget;
+import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import net.minecraft.client.gui.GuiTextField;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-@SideOnly(Side.CLIENT)
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
 public class ControlTextEdit extends Control implements IControlValue<String> {
-	private final GuiTextField field;
-	private String cachedValue;
 
-	public ControlTextEdit(final IWidget parent, final int x, final int y, final int width, final int height) {
-		super(parent, x, y, width, height);
-		this.cachedValue = "";
-		this.field = new GuiTextField(0, this.getWindow().getGui().getFontRenderer(), 0, 0, 10, 10);
-		this.addAttribute(Attribute.CAN_FOCUS);
-		this.addAttribute(Attribute.MOUSE_OVER);
-		this.field.setEnableBackgroundDrawing(false);
-		this.addSelfEventHandler(EventKey.Down.class, event -> {
-			this.field.textboxKeyTyped(event.getCharacter(), event.getKey());
-			final String text = this.getValue();
-			if (!text.equals(this.cachedValue)) {
-				this.cachedValue = text;
-				this.callEvent(new EventTextEdit(ControlTextEdit.this, this.cachedValue));
-				this.onTextEdit(this.cachedValue);
-			}
-		});
-		this.addSelfEventHandler(EventMouse.Down.class, event -> {
-			this.field.mouseClicked(this.getRelativeMousePosition().xPos(), this.getRelativeMousePosition().yPos(), event.getButton());
-		});
-		this.addSelfEventHandler(EventWidget.GainFocus.class, event -> {
-			this.field.setFocused(true);
-		});
-		this.addSelfEventHandler(EventWidget.LoseFocus.class, event -> {
-			this.field.setFocused(false);
-		});
-	}
+    private final EditBox field;
+    private String cachedValue;
 
-	@Override
-	public String getValue() {
-		return (this.field.getText() == null) ? "" : this.field.getText();
-	}
+    public ControlTextEdit(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final int width,
+            final int height
+    ) {
+        super(parent, x, y, width, height);
 
-	@Override
-	public void setValue(final String value) {
-		if (!this.getValue().equals(value)) {
-			this.field.setText(value);
-		}
-	}
+        this.cachedValue = "";
 
-	protected void onTextEdit(final String value) {
-	}
+        final Font font = Minecraft.getInstance().font;
 
-	@Override
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		CraftGUI.RENDER.texture(CraftGUITexture.SLOT, this.getArea());
-		this.renderTextField();
-	}
+        this.field = new EditBox(font, 0, 0, 10, 10, net.minecraft.network.chat.Component.empty());
+        this.field.setBordered(false);
 
-	protected void renderTextField() {
-		this.field.width = this.getWidth();
-		this.field.height = this.getHeight();
-		this.field.x = (int) ((this.getHeight() - 8.0f) / 2.0f);
-		this.field.y = (int) ((this.getHeight() - 8.0f) / 2.0f);
-		this.field.drawTextBox();
-	}
+        this.addAttribute(Attribute.CAN_FOCUS);
+        this.addAttribute(Attribute.MOUSE_OVER);
+
+        this.addSelfEventHandler(EventKey.Down.class, event -> {
+            this.field.keyPressed(
+                    event.getKey(),
+                    0,
+                    0
+            );
+
+            this.field.charTyped(
+                    event.getCharacter(),
+                    0
+            );
+
+            final String text = this.getValue();
+
+            if (!text.equals(this.cachedValue)) {
+                this.cachedValue = text;
+
+                this.callEvent(
+                        new EventTextEdit(this, this.cachedValue)
+                );
+
+                this.onTextEdit(this.cachedValue);
+            }
+        });
+
+        this.addSelfEventHandler(EventMouse.Down.class, event -> {
+            final var mousePosition = this.getRelativeMousePosition();
+
+            this.field.mouseClicked(
+                    mousePosition.xPos(),
+                    mousePosition.yPos(),
+                    event.getButton()
+            );
+        });
+
+        this.addSelfEventHandler(EventWidget.GainFocus.class, event ->
+                this.field.setFocused(true)
+        );
+
+        this.addSelfEventHandler(EventWidget.LoseFocus.class, event ->
+                this.field.setFocused(false)
+        );
+    }
+
+    @Override
+    public String getValue() {
+        final String text = this.field.getValue();
+        return text == null ? "" : text;
+    }
+
+    @Override
+    public void setValue(final String value) {
+        if (!this.getValue().equals(value)) {
+            this.field.setValue(value);
+            this.cachedValue = value;
+        }
+    }
+
+    protected void onTextEdit(final String value) {
+    }
+
+    @Override
+    public void onRenderBackground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        CraftGUI.RENDER.texture(
+                CraftGUITexture.SLOT,
+                this.getArea()
+        );
+
+        this.renderTextField();
+    }
+
+    protected void renderTextField() {
+        this.field.setWidth(this.getWidth());
+        this.field.setHeight(this.getHeight());
+
+        this.field.setX((this.getHeight() - 8) / 2);
+        this.field.setY((this.getHeight() - 8) / 2);
+
+        final GuiGraphics graphics = RenderUtil.getGuiGraphics();
+
+        if (graphics != null) {
+            this.field.render(graphics, 0, 0, 0.0F);
+        }
+    }
 }

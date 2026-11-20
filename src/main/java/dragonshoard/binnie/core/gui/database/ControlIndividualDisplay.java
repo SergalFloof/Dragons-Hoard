@@ -1,5 +1,7 @@
 package dragonshoard.binnie.core.gui.database;
 
+import com.mojang.authlib.GameProfile;
+
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.IWidget;
@@ -12,113 +14,189 @@ import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.util.I18N;
-import com.mojang.authlib.GameProfile;
+
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
+@OnlyIn(Dist.CLIENT)
 public class ControlIndividualDisplay extends ControlItemDisplay implements ITooltip {
-	private EnumDiscoveryState discovered;
-	@Nullable
-	private IAlleleSpecies species;
 
-	public ControlIndividualDisplay(final IWidget parent, final int x, final int y) {
-		this(parent, x, y, 16);
-	}
+    private EnumDiscoveryState discovered;
 
-	public ControlIndividualDisplay(final IWidget parent, final int x, final int y, final int size) {
-		super(parent, x, y, size);
-		this.species = null;
-		this.discovered = EnumDiscoveryState.SHOW;
-		this.addSelfEventHandler(EventMouse.Down.class, event -> {
-			if (event.getButton() == 0 && ControlIndividualDisplay.this.species != null && EnumDiscoveryState.SHOW == ControlIndividualDisplay.this.discovered) {
-				((WindowAbstractDatabase) ControlIndividualDisplay.this.getTopParent()).gotoSpeciesDelayed(ControlIndividualDisplay.this.species);
-			}
-		});
-	}
+    @Nullable
+    private IAlleleSpecies species;
 
-	public void setSpecies(final IAlleleSpecies species) {
-		this.setSpecies(species, EnumDiscoveryState.SHOW);
-	}
+    public ControlIndividualDisplay(
+            final IWidget parent,
+            final int x,
+            final int y
+    ) {
+        this(parent, x, y, 16);
+    }
 
-	public void setSpecies(final IAlleleSpecies species, EnumDiscoveryState state) {
-		final ISpeciesRoot speciesRoot = dragonshoard.binnie.GENETICS.getSpeciesRoot(species);
-		final IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(speciesRoot);
-		final IAllele[] template = system.getSpeciesRoot().getTemplate(species);
-		final IIndividual ind = system.getSpeciesRoot().templateAsIndividual(template);
-		super.setItemStack(system.getSpeciesRoot().getMemberStack(ind, system.getDefaultType()));
-		this.species = species;
-		final GameProfile username = Window.get(this).getUsername();
-		if (state == EnumDiscoveryState.UNDETERMINED) {
-			state = (system.isSpeciesDiscovered(species, Window.get(this).getWorld(), username) ? EnumDiscoveryState.DISCOVERED : EnumDiscoveryState.UNDISCOVERED);
-		}
-		if (Window.get(this) instanceof WindowAbstractDatabase && ((WindowAbstractDatabase) Window.get(this)).isMaster()) {
-			state = EnumDiscoveryState.SHOW;
-		}
-		this.discovered = state;
-		this.addAttribute(Attribute.MOUSE_OVER);
-	}
+    public ControlIndividualDisplay(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final int size
+    ) {
+        super(parent, x, y, size);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderForeground(int guiWidth, int guiHeight) {
+        this.species = null;
+        this.discovered = EnumDiscoveryState.SHOW;
 
-		TextureAtlasSprite icon = null;
-		if (this.species == null) {
-			return;
-		}
-		IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(this.species.getRoot());
-		switch (this.discovered) {
-			case SHOW: {
-				super.onRenderForeground(guiWidth, guiHeight);
-				return;
-			}
-			case DISCOVERED: {
-				icon = system.getDiscoveredIcon();
-				break;
-			}
-			case UNDISCOVERED: {
-				icon = system.getUndiscoveredIcon();
-				break;
-			}
-		}
-		if (icon != null) {
-			RenderUtil.drawGuiSprite(Point.ZERO, icon);
-		}
-	}
+        this.addSelfEventHandler(EventMouse.Down.class, event -> {
+            if (event.getButton() == 0
+                    && this.species != null
+                    && this.discovered == EnumDiscoveryState.SHOW) {
 
-	@Override
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		if (this.species != null) {
-			switch (this.discovered) {
-				case SHOW: {
-					tooltip.add(this.species.getAlleleName());
-					break;
-				}
-				case DISCOVERED: {
-					tooltip.add(I18N.localise(DatabaseConstants.DISCOVERED_KEY + ".discovered"));
-					break;
-				}
-				case UNDISCOVERED: {
-					tooltip.add(I18N.localise(DatabaseConstants.DISCOVERED_KEY + ".undiscovered"));
-					break;
-				}
-			}
-		}
-	}
+                if (this.getTopParent() instanceof WindowAbstractDatabase database) {
+                    database.gotoSpeciesDelayed(this.species);
+                }
+            }
+        });
+    }
 
-	public void setDiscovered(EnumDiscoveryState discovered) {
-		this.discovered = discovered;
-	}
+    public void setSpecies(final IAlleleSpecies species) {
+        this.setSpecies(species, EnumDiscoveryState.SHOW);
+    }
 
-	public EnumDiscoveryState getDiscovered() {
-		return discovered;
-	}
+    public void setSpecies(
+            final IAlleleSpecies species,
+            EnumDiscoveryState state
+    ) {
+        final ISpeciesRoot speciesRoot =
+                Binnie.GENETICS.getSpeciesRoot(species);
+
+        final IBreedingSystem system =
+                Binnie.GENETICS.getSystem(speciesRoot);
+
+        if (system == null) {
+            this.species = null;
+            this.setItemStack(net.minecraft.world.item.ItemStack.EMPTY);
+            return;
+        }
+
+        final IAllele[] template =
+                system.getSpeciesRoot().getTemplate(species);
+
+        final IIndividual individual =
+                system.getSpeciesRoot().templateAsIndividual(template);
+
+        this.setItemStack(
+                system.getSpeciesRoot().getMemberStack(
+                        individual,
+                        system.getDefaultType()
+                )
+        );
+
+        this.species = species;
+
+        final Window window = Window.get(this);
+        final GameProfile username = window.getUsername();
+
+        if (state == EnumDiscoveryState.UNDETERMINED) {
+            state = system.isSpeciesDiscovered(
+                    species,
+                    window.getWorld(),
+                    username
+            )
+                    ? EnumDiscoveryState.DISCOVERED
+                    : EnumDiscoveryState.UNDISCOVERED;
+        }
+
+        if (window instanceof WindowAbstractDatabase database
+                && database.isMaster()) {
+            state = EnumDiscoveryState.SHOW;
+        }
+
+        this.discovered = state;
+        this.addAttribute(Attribute.MOUSE_OVER);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderForeground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        if (this.species == null) {
+            return;
+        }
+
+        final IBreedingSystem system =
+                Binnie.GENETICS.getSystem(this.species.getRoot());
+
+        if (system == null) {
+            return;
+        }
+
+        final TextureAtlasSprite icon;
+
+        switch (this.discovered) {
+            case SHOW -> {
+                super.onRenderForeground(guiWidth, guiHeight);
+                return;
+            }
+
+            case DISCOVERED -> icon = system.getDiscoveredIcon();
+
+            case UNDISCOVERED -> icon = system.getUndiscoveredIcon();
+
+            default -> {
+                return;
+            }
+        }
+
+        if (icon != null) {
+            RenderUtil.drawGuiSprite(Point.ZERO, icon);
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        if (this.species == null) {
+            return;
+        }
+
+        switch (this.discovered) {
+            case SHOW ->
+                    tooltip.add(this.species.getAlleleName());
+
+            case DISCOVERED ->
+                    tooltip.add(I18N.localise(
+                            DatabaseConstants.DISCOVERED_KEY + ".discovered"
+                    ));
+
+            case UNDISCOVERED ->
+                    tooltip.add(I18N.localise(
+                            DatabaseConstants.DISCOVERED_KEY + ".undiscovered"
+                    ));
+
+            default -> {
+            }
+        }
+    }
+
+    public void setDiscovered(final EnumDiscoveryState discovered) {
+        this.discovered = discovered;
+    }
+
+    public EnumDiscoveryState getDiscovered() {
+        return this.discovered;
+    }
 }

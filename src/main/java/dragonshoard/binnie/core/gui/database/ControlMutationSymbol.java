@@ -15,58 +15,118 @@ import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
 class ControlMutationSymbol extends Control implements ITooltip {
-	private static final Texture MutationPlus = new StandardTexture(2, 94, 16, 16, CraftGUITextureSheet.CONTROLS);
-	private static final Texture MutationArrow = new StandardTexture(20, 94, 32, 16, CraftGUITextureSheet.CONTROLS);
-	private IMutation value;
-	private boolean discovered;
-	private final int type;
 
-	protected ControlMutationSymbol(final IWidget parent, final int x, final int y, final int type) {
-		super(parent, x, y, 16 + type * 16, 16);
-		this.value = null;
-		this.type = type;
-		this.addAttribute(Attribute.MOUSE_OVER);
-	}
+    private static final Texture MUTATION_PLUS =
+            new StandardTexture(
+                    2, 94, 16, 16,
+                    CraftGUITextureSheet.CONTROLS
+            );
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		super.onRenderBackground(guiWidth, guiHeight);
-		if (this.type == 0) {
-			CraftGUI.RENDER.texture(ControlMutationSymbol.MutationPlus, Point.ZERO);
-		} else {
-			CraftGUI.RENDER.texture(ControlMutationSymbol.MutationArrow, Point.ZERO);
-		}
-	}
+    private static final Texture MUTATION_ARROW =
+            new StandardTexture(
+                    20, 94, 32, 16,
+                    CraftGUITextureSheet.CONTROLS
+            );
 
-	public void setValue(final IMutation value) {
-		this.value = value;
-		final boolean isMaster = ((WindowAbstractDatabase) this.getTopParent()).isMaster();
-		final IBreedingSystem system = ((WindowAbstractDatabase) this.getTopParent()).getBreedingSystem();
-		this.discovered = (isMaster || system.isMutationDiscovered(value, Window.get(this).getWorld(), Window.get(this).getUsername()));
-		if (this.discovered) {
-			this.setColor(16777215);
-		} else {
-			this.setColor(7829367);
-		}
-	}
+    private IMutation value;
+    private boolean discovered;
+    private final int type;
 
-	@Override
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		if (this.type == 1 && this.discovered) {
-			final IAlleleSpecies species1 = this.value.getAllele0();
-			final IAlleleSpecies species2 = this.value.getAllele1();
-			final IBreedingSystem system = ((WindowAbstractDatabase) this.getTopParent()).getBreedingSystem();
-			final float chance = system.getChance(this.value, Window.get(this).getPlayer(), species1, species2);
-			tooltip.add(I18N.localise(DatabaseConstants.CONTROL_KEY + ".chance", chance));
-			for (final String string : this.value.getSpecialConditions()) {
-				tooltip.add(string);
-			}
-		}
-	}
+    protected ControlMutationSymbol(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final int type
+    ) {
+        super(parent, x, y, 16 + type * 16, 16);
+
+        this.value = null;
+        this.discovered = false;
+        this.type = type;
+
+        this.addAttribute(Attribute.MOUSE_OVER);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        super.onRenderBackground(guiWidth, guiHeight);
+
+        if (this.type == 0) {
+            CraftGUI.RENDER.texture(
+                    MUTATION_PLUS,
+                    Point.ZERO
+            );
+        } else {
+            CraftGUI.RENDER.texture(
+                    MUTATION_ARROW,
+                    Point.ZERO
+            );
+        }
+    }
+
+    public void setValue(final IMutation value) {
+        this.value = value;
+
+        final WindowAbstractDatabase database =
+                (WindowAbstractDatabase) this.getTopParent();
+
+        final IBreedingSystem system = database.getBreedingSystem();
+
+        this.discovered = database.isMaster()
+                || system.isMutationDiscovered(
+                        value,
+                        Window.get(this).getWorld(),
+                        Window.get(this).getUsername()
+                );
+
+        this.setColor(this.discovered ? 16777215 : 7829367);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        if (this.type != 1 || !this.discovered || this.value == null) {
+            return;
+        }
+
+        final IAlleleSpecies species1 = this.value.getAllele0();
+        final IAlleleSpecies species2 = this.value.getAllele1();
+
+        final IBreedingSystem system =
+                ((WindowAbstractDatabase) this.getTopParent())
+                        .getBreedingSystem();
+
+        final float chance = system.getChance(
+                this.value,
+                Window.get(this).getPlayer(),
+                species1,
+                species2
+        );
+
+        tooltip.add(
+                I18N.localise(
+                        DatabaseConstants.CONTROL_KEY + ".chance",
+                        chance
+                )
+        );
+
+        for (final String condition : this.value.getSpecialConditions()) {
+            tooltip.add(condition);
+        }
+    }
 }

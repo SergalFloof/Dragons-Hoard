@@ -16,98 +16,153 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlTabIcon;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlTab<T> extends Control implements ITooltip, IControlValue<T> {
-	protected T value;
-	private ControlTabBar<T> tabBar;
 
-	public ControlTab(final int x, final int y, final int w, final int h, final T value) {
-		super(null, x, y, w, h);
-		this.value = value;
-		this.addAttribute(Attribute.MOUSE_OVER);
-		this.addSelfEventHandler(EventMouse.Down.class, event -> {
-			ControlTab.this.callEvent(new EventValueChanged<Object>(ControlTab.this.getWidget(), ControlTab.this.getValue()));
-		});
-	}
+    protected T value;
+    private ControlTabBar<T> tabBar;
 
-	public void setTabBar(ControlTabBar<T> tabBar) {
-		super.setParent(tabBar);
-		this.tabBar = tabBar;
-	}
+    public ControlTab(
+            final int x,
+            final int y,
+            final int w,
+            final int h,
+            final T value
+    ) {
+        super(null, x, y, w, h);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		final String name = this.getName();
-		if (name != null && !name.isEmpty()) {
-			tooltip.add(this.getName());
-		}
-		if (this.value instanceof ITooltip) {
-			((ITooltip) this.value).getTooltip(tooltip, tooltipFlag);
-		}
-	}
+        this.value = value;
+        this.addAttribute(Attribute.MOUSE_OVER);
 
-	@Override
-	public T getValue() {
-		return this.value;
-	}
+        this.addSelfEventHandler(EventMouse.Down.class, event -> {
+            this.callEvent(new EventValueChanged<Object>(
+                    this.getWidget(),
+                    this.getValue()
+            ));
+        });
+    }
 
-	@Override
-	public void setValue(final T value) {
-		this.value = value;
-	}
+    public void setTabBar(final ControlTabBar<T> tabBar) {
+        super.setParent(tabBar);
+        this.tabBar = tabBar;
+    }
 
-	public boolean isCurrentSelection() {
-		return this.getValue().equals(this.tabBar.getValue());
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            final Tooltip tooltip,
+            final TooltipFlag tooltipFlag
+    ) {
+        final String name = this.getName();
 
-	public Alignment getTabPosition() {
-		return this.tabBar.getDirection();
-	}
+        if (name != null && !name.isEmpty()) {
+            tooltip.add(name);
+        }
 
-	public String getName() {
-		return this.value.toString();
-	}
+        if (this.value instanceof ITooltip valueTooltip) {
+            valueTooltip.getTooltip(tooltip, tooltipFlag);
+        }
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		Object texture = CraftGUITexture.TAB_DISABLED;
-		if (this.isMouseOver()) {
-			texture = CraftGUITexture.TAB_HIGHLIGHTED;
-		} else if (this.isCurrentSelection()) {
-			texture = CraftGUITexture.TAB;
-		}
-		final ITexture lTexture = CraftGUI.RENDER.getTexture(texture);
-		final Alignment alignment = this.getTabPosition();
-		ITexture iTexture = lTexture.crop(alignment, 8);
-		final IArea area = this.getArea();
-		if (texture == CraftGUITexture.TAB_DISABLED) {
-			if (alignment == Alignment.TOP || alignment == Alignment.LEFT) {
-				area.setPosition(area.getPosition().sub(new Point(4 * alignment.x(), 4 * alignment.y())));
-				area.setSize(area.getSize().add(new Point(4 * alignment.x(), 4 * alignment.y())));
-			} else {
-				area.setSize(area.getSize().sub(new Point(4 * alignment.x(), 4 * alignment.y())));
-			}
-		}
-		CraftGUI.RENDER.texture(iTexture, area);
-		if (this instanceof ControlTabIcon) {
-			final ControlTabIcon icon = (ControlTabIcon) this;
-			final ControlItemDisplay item = (ControlItemDisplay) getFirstChild();
-			if (texture == CraftGUITexture.TAB_DISABLED) {
-				item.setColor(-1431655766);
-			} else {
-				item.setColor(-1);
-			}
-			if (icon.hasOutline()) {
-				iTexture = CraftGUI.RENDER.getTexture(CraftGUITexture.TAB_OUTLINE);
-				iTexture = iTexture.crop(alignment, 8);
-				RenderUtil.setColour(icon.getOutlineColour());
-				CraftGUI.RENDER.texture(iTexture, area.inset(2));
-			}
-		}
-	}
+    @Override
+    public T getValue() {
+        return this.value;
+    }
+
+    @Override
+    public void setValue(final T value) {
+        this.value = value;
+    }
+
+    public boolean isCurrentSelection() {
+        return this.getValue().equals(this.tabBar.getValue());
+    }
+
+    public Alignment getTabPosition() {
+        return this.tabBar.getDirection();
+    }
+
+    public String getName() {
+        return this.value.toString();
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        Object texture = CraftGUITexture.TAB_DISABLED;
+
+        if (this.isMouseOver()) {
+            texture = CraftGUITexture.TAB_HIGHLIGHTED;
+        } else if (this.isCurrentSelection()) {
+            texture = CraftGUITexture.TAB;
+        }
+
+        final ITexture lTexture = CraftGUI.RENDER.getTexture(texture);
+        final Alignment alignment = this.getTabPosition();
+
+        ITexture iTexture = lTexture.crop(alignment, 8);
+        final IArea area = this.getArea();
+
+        if (texture == CraftGUITexture.TAB_DISABLED) {
+            if (alignment == Alignment.TOP || alignment == Alignment.LEFT) {
+                area.setPosition(
+                        area.getPosition().sub(
+                                new Point(
+                                        4 * alignment.x(),
+                                        4 * alignment.y()
+                                )
+                        )
+                );
+
+                area.setSize(
+                        area.getSize().add(
+                                new Point(
+                                        4 * alignment.x(),
+                                        4 * alignment.y()
+                                )
+                        )
+                );
+            } else {
+                area.setSize(
+                        area.getSize().sub(
+                                new Point(
+                                        4 * alignment.x(),
+                                        4 * alignment.y()
+                                )
+                        )
+                );
+            }
+        }
+
+        CraftGUI.RENDER.texture(iTexture, area);
+
+        if (this instanceof ControlTabIcon icon) {
+            final ControlItemDisplay item =
+                    (ControlItemDisplay) this.getFirstChild();
+
+            if (texture == CraftGUITexture.TAB_DISABLED) {
+                item.setColor(-1431655766);
+            } else {
+                item.setColor(-1);
+            }
+
+            if (icon.hasOutline()) {
+                iTexture = CraftGUI.RENDER.getTexture(
+                        CraftGUITexture.TAB_OUTLINE
+                );
+
+                iTexture = iTexture.crop(alignment, 8);
+
+                RenderUtil.setColour(icon.getOutlineColour());
+                CraftGUI.RENDER.texture(iTexture, area.inset(2));
+            }
+        }
+    }
 }

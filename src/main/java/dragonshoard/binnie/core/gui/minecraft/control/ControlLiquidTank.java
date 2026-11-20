@@ -1,9 +1,7 @@
 package dragonshoard.binnie.core.gui.minecraft.control;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
@@ -24,17 +22,14 @@ import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.core.machines.power.ITankMachine;
 import dragonshoard.binnie.core.machines.power.TankInfo;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.lwjgl.opengl.GL11;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.text.NumberFormat;
@@ -43,169 +38,365 @@ import java.util.Collection;
 import java.util.List;
 
 public class ControlLiquidTank extends Control implements ITooltip {
-	public static final List<Integer> tankError = new ArrayList<>();
-	private int tankID;
-	private boolean horizontal;
 
-	public ControlLiquidTank(IWidget parent, int x, int y, int tankID) {
-		this(parent, x, y, tankID, false);
-	}
+    public static final List<Integer> tankError = new ArrayList<>();
 
-	public ControlLiquidTank(IWidget parent, int x, int y, int tankID, boolean horizontal) {
-		super(parent, x, y, horizontal ? 60 : 18, horizontal ? 18 : 60);
-		this.tankID = tankID;
-		this.horizontal = false;
-		this.horizontal = horizontal;
-		this.addAttribute(Attribute.MOUSE_OVER);
-		this.addSelfEventHandler(EventMouse.Down.class, event -> {
-			if (event.getButton() == 0) {
-				final NBTTagCompound nbt = new NBTTagCompound();
-				nbt.setByte("id", (byte) ControlLiquidTank.this.tankID);
-				Window.get(ControlLiquidTank.this.getWidget()).sendClientAction("tank-click", nbt);
-			}
-		});
-	}
+    private final int tankID;
+    private final boolean horizontal;
 
-	private TankInfo getTank() {
-		return Window.get(this).getContainer().getTankInfo(this.tankID);
-	}
+    public ControlLiquidTank(
+            IWidget parent,
+            int x,
+            int y,
+            int tankID
+    ) {
+        this(parent, x, y, tankID, false);
+    }
 
-	public boolean isTankValid() {
-		return !this.getTank().isEmpty();
-	}
+    public ControlLiquidTank(
+            IWidget parent,
+            int x,
+            int y,
+            int tankID,
+            boolean horizontal
+    ) {
+        super(
+                parent,
+                x,
+                y,
+                horizontal ? 60 : 18,
+                horizontal ? 18 : 60
+        );
 
-	public int getTankCapacity() {
-		return (int) this.getTank().getCapacity();
-	}
+        this.tankID = tankID;
+        this.horizontal = horizontal;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		CraftGUI.RENDER.texture(this.horizontal ? CraftGUITexture.HORIZONTAL_LIQUID_TANK : CraftGUITexture.LIQUID_TANK, Point.ZERO);
-		GuiCraftGUI gui = Window.get(this).getGui();
-		if (this.isMouseOver() && gui.isHelpMode()) {
-			final int c = -1442840576 + MinecraftTooltip.getOutline(Tooltip.Type.HELP);
-			RenderUtil.drawGradientRect(this.getArea().inset(1), c, c);
-		} else if (ControlLiquidTank.tankError.contains(this.tankID)) {
-			final int c = -1442840576 + MinecraftTooltip.getOutline(MinecraftTooltip.Type.ERROR);
-			RenderUtil.drawGradientRect(this.getArea().inset(1), c, c);
-		} else if (this.getTopParent().getMousedOverWidget() == this) {
-			if (!gui.getDraggedItem().isEmpty()) {
-				RenderUtil.drawGradientRect(this.getArea().inset(1), -1426089575, -1426089575);
-			} else {
-				RenderUtil.drawGradientRect(this.getArea().inset(1), -2130706433, -2130706433);
-			}
-		}
+        this.addAttribute(Attribute.MOUSE_OVER);
 
-		if (this.isTankValid()) {
-			final int height = this.horizontal ? 16 : 58;
-			final int squaled = Math.round(height * (this.getTank().getAmount() / this.getTank().getCapacity()));
-			final int yPos = height + 1;
-			final Fluid fluid = this.getTank().getLiquid().getFluid();
-			final int hex = fluid.getColor(this.getTank().getLiquid());
-			final int r = (hex & 0xFF0000) >> 16;
-			final int g = (hex & 0xFF00) >> 8;
-			final int b = hex & 0xFF;
-			GlStateManager.color(r / 255.0f, g / 255.0f, b / 255.0f, 1.0f);
-			GlStateManager.enableBlend();
-			{
-				GlStateManager.blendFunc(770, 771);
-				final IPoint pos = this.getAbsolutePosition();
-				final IPoint offset = new Point(0, height - squaled);
-				final IArea limited = this.getArea().inset(1);
-				if (this.horizontal) {
-					limited.setSize(new Point(limited.width() - 1, limited.height()));
-				}
-				CraftGUI.RENDER.limitArea(new Area(limited.pos().add(pos).add(offset), limited.size().sub(offset)), guiWidth, guiHeight);
-				GL11.glEnable(GL11.GL_SCISSOR_TEST);
-				{
-					BinnieCore.getBinnieProxy().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-					for (int y = 0; y < height; y += 16) {
-						for (int x = 0; x < (this.horizontal ? 58 : 16); x += 16) {
-							final TextureAtlasSprite icon = BinnieCore.getBinnieProxy().getTextureAtlasSprite(fluid.getStill());
-							RenderUtil.drawSprite(new Point(1 + x, 1 + y), icon);
-						}
-					}
-				}
-				GL11.glDisable(GL11.GL_SCISSOR_TEST);
-			}
-			GlStateManager.disableBlend();
-			GlStateManager.color(1, 1, 1, 1);
-		}
-	}
+        this.addSelfEventHandler(EventMouse.Down.class, event -> {
+            if (event.getButton() == 0) {
+                final net.minecraft.nbt.CompoundTag nbt =
+                        new net.minecraft.nbt.CompoundTag();
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderForeground(int guiWidth, int guiHeight) {
-		CraftGUI.RENDER.texture(this.horizontal ? CraftGUITexture.HORIZONTAL_LIQUID_TANK_OVERLAY : CraftGUITexture.LIQUID_TANK_OVERLAY, Point.ZERO);
-		GuiCraftGUI gui = Window.get(this).getGui();
-		if (this.isMouseOver() && gui.isHelpMode()) {
-			final IArea area = this.getArea();
-			RenderUtil.setColour(MinecraftTooltip.getOutline(Tooltip.Type.HELP));
-			CraftGUI.RENDER.texture(CraftGUITexture.OUTLINE, area.outset(1));
-		}
-		if (ControlLiquidTank.tankError.contains(this.tankID)) {
-			final IArea area = this.getArea();
-			RenderUtil.setColour(MinecraftTooltip.getOutline(MinecraftTooltip.Type.ERROR));
-			CraftGUI.RENDER.texture(CraftGUITexture.OUTLINE, area.outset(1));
-		}
-	}
+                nbt.putByte("id", (byte) this.tankID);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getHelpTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		if (this.getTankSlot() != null) {
-			final TankSlot slot = this.getTankSlot();
-			tooltip.add(slot.getName());
-			NumberFormat numberFormat = I18N.getNumberFormat();
-			tooltip.add(I18N.localise(ModId.CORE, "gui.tank.capacity", numberFormat.format(this.getTankCapacity())));
-			if (tooltipFlag.isAdvanced()) {
-				Collection<EnumFacing> inputSides = slot.getInputSides();
-				if (inputSides.size() > 0) {
-					tooltip.add(TextFormatting.GRAY + I18N.localise(ModId.CORE, "gui.side.insert", MachineSide.asString(inputSides)));
-				}
-				Collection<EnumFacing> outputSides = slot.getOutputSides();
-				if (outputSides.size() > 0) {
-					tooltip.add(TextFormatting.GRAY + I18N.localise(ModId.CORE, "gui.side.extract", MachineSide.asString(outputSides)));
-				}
-				if (slot.isReadOnly()) {
-					tooltip.add(TextFormatting.GRAY + I18N.localise(ModId.CORE, "gui.tank.output"));
-				}
-			}
-		}
-	}
+                Window.get(this.getWidget())
+                        .sendClientAction("tank-click", nbt);
+            }
+        });
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		if (this.isTankValid()) {
-			NumberFormat numberFormat = I18N.getNumberFormat();
-			NumberFormat percentFormat = I18N.getPercentFormat();
-			final float percentage = this.getTank().getAmount() / this.getTankCapacity();
-			tooltip.add(this.getTank().getName());
-			String percentFull = percentFormat.format(percentage);
-			tooltip.add(I18N.localise(ModId.CORE, "gui.tank.percent.full", percentFull));
-			String tankAmount = numberFormat.format((int) this.getTank().getAmount());
-			tooltip.add(I18N.localise(ModId.CORE, "gui.tank.amount", tankAmount));
-			return;
-		}
-		tooltip.add("Empty");
-	}
+    private TankInfo getTank() {
+        return Window.get(this)
+                .getContainer()
+                .getTankInfo(this.tankID);
+    }
 
-	@Nullable
-	private TankSlot getTankSlot() {
-		final ITankMachine tank = Machine.getInterface(ITankMachine.class, Window.get(this).getInventory());
-		return (tank != null) ? tank.getTankSlot(this.tankID) : null;
-	}
+    public boolean isTankValid() {
+        return !this.getTank().isEmpty();
+    }
 
-	@Nullable
-	@Override
-	public Object getIngredient() {
-		return getTank().getLiquid();
-	}
+    public int getTankCapacity() {
+        return (int) this.getTank().getCapacity();
+    }
 
-	@Override
-	public boolean showBasicHelpTooltipsByDefault() {
-		return getIngredient() == null;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        CraftGUI.RENDER.texture(
+                this.horizontal
+                        ? CraftGUITexture.HORIZONTAL_LIQUID_TANK
+                        : CraftGUITexture.LIQUID_TANK,
+                Point.ZERO
+        );
+
+        GuiCraftGUI gui = Window.get(this).getGui();
+
+        if (this.isMouseOver() && gui.isHelpMode()) {
+            int color = -1442840576
+                    + MinecraftTooltip.getOutline(Tooltip.Type.HELP);
+
+            RenderUtil.drawGradientRect(
+                    this.getArea().inset(1),
+                    color,
+                    color
+            );
+        } else if (tankError.contains(this.tankID)) {
+            int color = -1442840576
+                    + MinecraftTooltip.getOutline(MinecraftTooltip.Type.ERROR);
+
+            RenderUtil.drawGradientRect(
+                    this.getArea().inset(1),
+                    color,
+                    color
+            );
+        } else if (this.getTopParent().getMousedOverWidget() == this) {
+            if (!gui.getDraggedItem().isEmpty()) {
+                RenderUtil.drawGradientRect(
+                        this.getArea().inset(1),
+                        -1426089575,
+                        -1426089575
+                );
+            } else {
+                RenderUtil.drawGradientRect(
+                        this.getArea().inset(1),
+                        -2130706433,
+                        -2130706433
+                );
+            }
+        }
+
+        if (this.isTankValid()) {
+            this.renderFluid(guiWidth, guiHeight);
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private void renderFluid(int guiWidth, int guiHeight) {
+        TankInfo tank = this.getTank();
+
+        float capacity = tank.getCapacity();
+        if (capacity <= 0.0F) {
+            return;
+        }
+
+        int height = this.horizontal ? 16 : 58;
+        int filledHeight = Math.round(
+                height * (tank.getAmount() / capacity)
+        );
+
+        filledHeight = Math.max(0, Math.min(height, filledHeight));
+
+        if (filledHeight <= 0) {
+            return;
+        }
+
+        int yOffset = height - filledHeight;
+
+        IArea limited = this.getArea().inset(1);
+
+        if (this.horizontal) {
+            limited.setSize(
+                    new Point(
+                            limited.width() - 1,
+                            limited.height()
+                    )
+            );
+        }
+
+        Point absolutePosition = new Point(
+                this.getAbsolutePosition().xPos(),
+                this.getAbsolutePosition().yPos()
+        );
+
+        Area scissorArea = new Area(
+                limited.pos().add(absolutePosition).add(
+                        new Point(0, yOffset)
+                ),
+                limited.size().sub(new Point(0, yOffset))
+        );
+
+        GuiGraphics graphics = RenderUtil.getGuiGraphics();
+
+        if (graphics == null) {
+            return;
+        }
+
+        graphics.enableScissor(
+                scissorArea.pos().xPos(),
+                scissorArea.pos().yPos(),
+                scissorArea.pos().xPos() + scissorArea.size().xPos(),
+                scissorArea.pos().yPos() + scissorArea.size().yPos()
+        );
+
+        try {
+            int width = this.horizontal ? 58 : 16;
+
+            for (int y = 0; y < height; y += 16) {
+                for (int x = 0; x < width; x += 16) {
+                    RenderUtil.drawFluid(
+                            new Point(1 + x, 1 + y),
+                            tank.getLiquid()
+                    );
+                }
+            }
+        } finally {
+            graphics.disableScissor();
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderForeground(int guiWidth, int guiHeight) {
+        CraftGUI.RENDER.texture(
+                this.horizontal
+                        ? CraftGUITexture.HORIZONTAL_LIQUID_TANK_OVERLAY
+                        : CraftGUITexture.LIQUID_TANK_OVERLAY,
+                Point.ZERO
+        );
+
+        GuiCraftGUI gui = Window.get(this).getGui();
+
+        if (this.isMouseOver() && gui.isHelpMode()) {
+            IArea area = this.getArea();
+
+            RenderUtil.setColour(
+                    MinecraftTooltip.getOutline(Tooltip.Type.HELP)
+            );
+
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.OUTLINE,
+                    area.outset(1)
+            );
+        }
+
+        if (tankError.contains(this.tankID)) {
+            IArea area = this.getArea();
+
+            RenderUtil.setColour(
+                    MinecraftTooltip.getOutline(MinecraftTooltip.Type.ERROR)
+            );
+
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.OUTLINE,
+                    area.outset(1)
+            );
+        }
+
+        GuiGraphics graphics = RenderUtil.getGuiGraphics();
+
+        if (graphics != null) {
+            graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getHelpTooltip(
+            final Tooltip tooltip,
+            TooltipFlag tooltipFlag
+    ) {
+        TankSlot slot = this.getTankSlot();
+
+        if (slot != null) {
+            tooltip.add(slot.getName());
+
+            NumberFormat numberFormat = I18N.getNumberFormat();
+
+            tooltip.add(
+                    I18N.localise(
+                            ModId.CORE,
+                            "gui.tank.capacity",
+                            numberFormat.format(this.getTankCapacity())
+                    )
+            );
+
+            if (tooltipFlag.isAdvanced()) {
+                Collection<Direction> inputSides = slot.getInputSides();
+
+                if (!inputSides.isEmpty()) {
+                    tooltip.add(
+                            ChatFormatting.GRAY
+                                    + I18N.localise(
+                                            ModId.CORE,
+                                            "gui.side.insert",
+                                            MachineSide.asString(inputSides)
+                                    )
+                    );
+                }
+
+                Collection<Direction> outputSides = slot.getOutputSides();
+
+                if (!outputSides.isEmpty()) {
+                    tooltip.add(
+                            ChatFormatting.GRAY
+                                    + I18N.localise(
+                                            ModId.CORE,
+                                            "gui.side.extract",
+                                            MachineSide.asString(outputSides)
+                                    )
+                    );
+                }
+
+                if (slot.isReadOnly()) {
+                    tooltip.add(
+                            ChatFormatting.GRAY
+                                    + I18N.localise(
+                                            ModId.CORE,
+                                            "gui.tank.output"
+                                    )
+                    );
+                }
+            }
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            final Tooltip tooltip,
+            TooltipFlag tooltipFlag
+    ) {
+        if (this.isTankValid()) {
+            TankInfo tank = this.getTank();
+
+            NumberFormat numberFormat = I18N.getNumberFormat();
+            NumberFormat percentFormat = I18N.getPercentFormat();
+
+            float percentage = tank.getCapacity() <= 0.0F
+                    ? 0.0F
+                    : tank.getAmount() / tank.getCapacity();
+
+            tooltip.add(tank.getName());
+
+            String percentFull = percentFormat.format(percentage);
+
+            tooltip.add(
+                    I18N.localise(
+                            ModId.CORE,
+                            "gui.tank.percent.full",
+                            percentFull
+                    )
+            );
+
+            String tankAmount = numberFormat.format(
+                    (int) tank.getAmount()
+            );
+
+            tooltip.add(
+                    I18N.localise(
+                            ModId.CORE,
+                            "gui.tank.amount",
+                            tankAmount
+                    )
+            );
+
+            return;
+        }
+
+        tooltip.add("Empty");
+    }
+
+    @Nullable
+    private TankSlot getTankSlot() {
+        ITankMachine tankMachine = Machine.getInterface(
+                ITankMachine.class,
+                Window.get(this).getInventory()
+        );
+
+        return tankMachine != null
+                ? tankMachine.getTankSlot(this.tankID)
+                : null;
+    }
+
+    @Nullable
+    @Override
+    public Object getIngredient() {
+        return this.getTank().getLiquid();
+    }
+
+    @Override
+    public boolean showBasicHelpTooltipsByDefault() {
+        return this.getIngredient() == null;
+    }
 }

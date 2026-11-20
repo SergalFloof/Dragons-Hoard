@@ -1,5 +1,7 @@
 package dragonshoard.binnie.core.gui.database;
 
+import com.mojang.authlib.GameProfile;
+
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.Alignment;
 import dragonshoard.binnie.core.api.gui.IWidget;
@@ -20,210 +22,405 @@ import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlHelp;
 import dragonshoard.binnie.core.gui.window.Panel;
 import dragonshoard.binnie.core.util.I18N;
-import com.mojang.authlib.GameProfile;
+
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IClassification;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public abstract class WindowAbstractDatabase extends Window {
-	private final boolean master;
-	private int selectionBoxWidth;
-	private final Map<IDatabaseMode, ModeWidgets> modes;
-	private final IBreedingSystem system;
-	@Nullable
-	private Panel panelInformation;
-	@Nullable
-	private Panel panelSearch;
-	@Nullable
-	private ControlPages<IDatabaseMode> modePages;
-	@Nullable
-	private IAlleleSpecies gotoSpecies;
 
-	public WindowAbstractDatabase(final EntityPlayer player, final Side side, final boolean master, final IBreedingSystem system, final int wid) {
-		super(100, 192, player, null, side);
-		this.selectionBoxWidth = 95;
-		this.modes = new HashMap<>();
-		this.panelInformation = null;
-		this.panelSearch = null;
-		this.modePages = null;
-		this.gotoSpecies = null;
-		this.master = master;
-		this.system = system;
-		this.selectionBoxWidth = wid;
-	}
+    private final boolean master;
+    private int selectionBoxWidth;
 
-	public void changeMode(final IDatabaseMode mode) {
-		this.modePages.setValue(mode);
-	}
+    private final Map<IDatabaseMode, ModeWidgets> modes;
+    private final IBreedingSystem system;
 
-	public ControlPages<DatabaseTab> getInfoPages(final IDatabaseMode mode) {
-		ModeWidgets modeWidgets = this.modes.get(mode);
-		return modeWidgets.getInfoPages();
-	}
+    @Nullable
+    private Panel panelInformation;
 
-	@Nullable
-	public ControlPages<IDatabaseMode> getModePages() {
-		return modePages;
-	}
+    @Nullable
+    private Panel panelSearch;
 
-	@Nullable
-	public Panel getPanelSearch() {
-		return panelSearch;
-	}
+    @Nullable
+    private ControlPages<IDatabaseMode> modePages;
 
-	@Nullable
-	public Panel getPanelInformation() {
-		return panelInformation;
-	}
+    @Nullable
+    private IAlleleSpecies gotoSpecies;
 
-	public boolean isMaster() {
-		return this.master;
-	}
+    public WindowAbstractDatabase(
+            final Player player,
+            final Dist side,
+            final boolean master,
+            final IBreedingSystem system,
+            final int wid
+    ) {
+        super(100, 192, player, null, side);
 
-	public IBreedingSystem getBreedingSystem() {
-		return this.system;
-	}
+        this.selectionBoxWidth = wid;
+        this.modes = new HashMap<>();
 
-	protected ModeWidgets createMode(final IDatabaseMode mode, final ModeWidgets widgets) {
-		this.modes.put(mode, widgets);
-		return widgets;
-	}
+        this.panelInformation = null;
+        this.panelSearch = null;
+        this.modePages = null;
+        this.gotoSpecies = null;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		this.setSize(new Point(176 + this.selectionBoxWidth + 22 + 8, 208));
-		this.addEventHandler(EventValueChanged.class, event -> {
-			Object value = event.getValue();
-			IWidget eventOriginParent = event.getOrigin().getParent();
-			if (eventOriginParent instanceof ControlPage && !(value instanceof DatabaseTab)) {
-				ControlPage parent = (ControlPage) eventOriginParent;
-				if (parent.getValue() instanceof IDatabaseMode) {
-					for (IWidget child : parent.getChildren()) {
-						if (child instanceof ControlPages) {
-							if (value == null) {
-								child.hide();
-							} else {
-								child.show();
-								for (IWidget widget : child.getChildren()) {
-									if (widget instanceof PageAbstract) {
-										PageAbstract pageAbstract = (PageAbstract) widget;
-										pageAbstract.onValueChanged(value);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		});
-		this.addEventHandler(EventTextEdit.class, EventHandlerOrigin.DIRECT_CHILD, this, event -> {
-			for (final ModeWidgets widgets : WindowAbstractDatabase.this.modes.values()) {
-				widgets.getListBox().setValidator(object -> {
-					if (Objects.equals(event.getValue(), "")) {
-						return true;
-					}
-					ControlTextOption controlTextOption = (ControlTextOption) object;
-					return controlTextOption.getText().toLowerCase().contains(event.getValue().toLowerCase());
-				});
-			}
-		});
-		new ControlHelp(this, 4, 4);
-		(this.panelInformation = new Panel(this, 24, 24, 144, 176, MinecraftGUI.PanelType.BLACK)).setColor(860416);
-		(this.panelSearch = new Panel(this, 176, 24, this.selectionBoxWidth, 160, MinecraftGUI.PanelType.BLACK)).setColor(860416);
-		this.modePages = new ControlPages<>(this, 0, 0, this.getSize().xPos(), this.getSize().yPos());
-		new ControlTextEdit(this, 176, 184, this.selectionBoxWidth, 16);
-		this.createMode(Mode.SPECIES, new ModeWidgets(Mode.SPECIES, this, (area, modePage) -> {
-			final GameProfile playerName = this.getUsername();
-			final Collection<IAlleleSpecies> speciesList = this.master ? this.system.getAllSpecies() : this.system.getDiscoveredSpecies(this.getWorld(), playerName);
-			ControlSpeciesBox controlSpeciesBox = new ControlSpeciesBox(modePage, area.xPos(), area.yPos(), area.width(), area.height());
-			controlSpeciesBox.setOptions(speciesList);
-			return controlSpeciesBox;
-		}));
-		this.createMode(Mode.BRANCHES, new ModeWidgets(Mode.BRANCHES, this, (area, modePage) -> {
-			final EntityPlayer player = this.getPlayer();
-			final GameProfile playerName = player.getGameProfile();
-			final Collection<IClassification> speciesList = this.master ? this.system.getAllBranches() : this.system.getDiscoveredBranches(this.getWorld(), playerName);
-			ControlBranchBox controlBranchBox = new ControlBranchBox(modePage, area.xPos(), area.yPos(), area.width(), area.height());
-			controlBranchBox.setOptions(speciesList);
-			return controlBranchBox;
-		}));
-		this.createMode(Mode.BREEDER, new ModeWidgets(Mode.BREEDER, this, (area, modePage) -> {
-			return new ControlListBox(modePage, area.xPos(), area.yPos(), area.width(), area.height(), 12);
-		}));
-		this.addTabs();
-		final ControlTabBar<IDatabaseMode> tab = new ControlTabBar<>(this, 176 + this.selectionBoxWidth, 24, 22, 176, Alignment.RIGHT, this.modePages.getValues(), DatabaseControlTab::new);
-		CraftGUIUtil.linkWidgets(tab, this.modePages);
-		this.changeMode(Mode.SPECIES);
-		for (final IDatabaseMode mode : this.modes.keySet()) {
-			ModeWidgets modeWidgets = this.modes.get(mode);
-			modeWidgets.setInfoTabs(new ControlTabBar<>(modeWidgets.getModePage(), 8, 24, 16, 176, Alignment.LEFT, modeWidgets.getInfoPages().getValues()));
-			CraftGUIUtil.linkWidgets(modeWidgets.getInfoTabs(), modeWidgets.getInfoPages());
-		}
-	}
+        this.master = master;
+        this.system = system;
+    }
 
-	@Override
-	public void initialiseServer() {
-		final IBreedingTracker tracker = this.system.getSpeciesRoot().getBreedingTracker(this.getWorld(), this.getUsername());
-		if (tracker != null) {
-			tracker.synchToPlayer(this.getPlayer());
-		}
-	}
+    public void changeMode(final IDatabaseMode mode) {
+        if (this.modePages != null) {
+            this.modePages.setValue(mode);
+        }
+    }
 
-	@SideOnly(Side.CLIENT)
-	protected void addTabs() {
-	}
+    public ControlPages<DatabaseTab> getInfoPages(final IDatabaseMode mode) {
+        final ModeWidgets modeWidgets = this.modes.get(mode);
+        return modeWidgets.getInfoPages();
+    }
 
-	public void gotoSpecies(final IAlleleSpecies value) {
-		if (value != null) {
-			this.modePages.setValue(Mode.SPECIES);
-			this.changeMode(Mode.SPECIES);
-			this.modes.get(this.modePages.getValue()).getListBox().setValue(value);
-		}
-	}
+    @Nullable
+    public ControlPages<IDatabaseMode> getModePages() {
+        return this.modePages;
+    }
 
-	public void gotoSpeciesDelayed(final IAlleleSpecies species) {
-		this.gotoSpecies = species;
-	}
+    @Nullable
+    public Panel getPanelSearch() {
+        return this.panelSearch;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onUpdateClient() {
-		super.onUpdateClient();
-		if (this.gotoSpecies != null) {
-			((WindowAbstractDatabase) this.getTopParent()).gotoSpecies(this.gotoSpecies);
-			this.gotoSpecies = null;
-		}
-	}
+    @Nullable
+    public Panel getPanelInformation() {
+        return this.panelInformation;
+    }
 
-	public enum Mode implements IDatabaseMode {
-		SPECIES,
-		BRANCHES,
-		BREEDER;
+    public boolean isMaster() {
+        return this.master;
+    }
 
-		@Override
-		public String getName() {
-			return I18N.localise(DatabaseConstants.MODE_KEY + '.' + this.name().toLowerCase());
-		}
-	}
+    public IBreedingSystem getBreedingSystem() {
+        return this.system;
+    }
 
-	private static class DatabaseControlTab extends ControlTab<IDatabaseMode> {
-		public DatabaseControlTab(int x, int y, int w, int h, IDatabaseMode value) {
-			super(x, y, w, h, value);
-		}
+    protected ModeWidgets createMode(
+            final IDatabaseMode mode,
+            final ModeWidgets widgets
+    ) {
+        this.modes.put(mode, widgets);
+        return widgets;
+    }
 
-		@Override
-		public String getName() {
-			return this.value.getName();
-		}
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void initialiseClient() {
+        this.setSize(
+                new Point(
+                        176 + this.selectionBoxWidth + 22 + 8,
+                        208
+                )
+        );
+
+        this.addEventHandler(EventValueChanged.class, event -> {
+            final Object value = event.getValue();
+            final IWidget eventOriginParent =
+                    event.getOrigin().getParent();
+
+            if (eventOriginParent instanceof ControlPage
+                    && !(value instanceof DatabaseTab)) {
+
+                final ControlPage<?> parent =
+                        (ControlPage<?>) eventOriginParent;
+
+                if (parent.getValue() instanceof IDatabaseMode) {
+                    for (final IWidget child : parent.getChildren()) {
+                        if (child instanceof ControlPages<?>) {
+                            if (value == null) {
+                                child.hide();
+                            } else {
+                                child.show();
+
+                                for (final IWidget widget : child.getChildren()) {
+                                    if (widget instanceof PageAbstract pageAbstract) {
+                                        pageAbstract.onValueChanged(value);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        this.addEventHandler(
+                EventTextEdit.class,
+                EventHandlerOrigin.DIRECT_CHILD,
+                this,
+                event -> {
+                    for (final ModeWidgets widgets : this.modes.values()) {
+                        widgets.getListBox().setValidator(object -> {
+                            if (Objects.equals(event.getValue(), "")) {
+                                return true;
+                            }
+
+                            final ControlTextOption<?> option =
+                                    (ControlTextOption<?>) object;
+
+                            return option.getText()
+                                    .toLowerCase()
+                                    .contains(event.getValue().toLowerCase());
+                        });
+                    }
+                }
+        );
+
+        new ControlHelp(this, 4, 4);
+
+        this.panelInformation = new Panel(
+                this,
+                24,
+                24,
+                144,
+                176,
+                MinecraftGUI.PanelType.BLACK
+        );
+        this.panelInformation.setColor(860416);
+
+        this.panelSearch = new Panel(
+                this,
+                176,
+                24,
+                this.selectionBoxWidth,
+                160,
+                MinecraftGUI.PanelType.BLACK
+        );
+        this.panelSearch.setColor(860416);
+
+        this.modePages = new ControlPages<>(
+                this,
+                0,
+                0,
+                this.getSize().xPos(),
+                this.getSize().yPos()
+        );
+
+        new ControlTextEdit(
+                this,
+                176,
+                184,
+                this.selectionBoxWidth,
+                16
+        );
+
+        this.createMode(
+                Mode.SPECIES,
+                new ModeWidgets(
+                        Mode.SPECIES,
+                        this,
+                        (area, modePage) -> {
+                            final GameProfile playerName = this.getUsername();
+
+                            final Collection<IAlleleSpecies> speciesList =
+                                    this.master
+                                            ? this.system.getAllSpecies()
+                                            : this.system.getDiscoveredSpecies(
+                                                    this.getWorld(),
+                                                    playerName
+                                            );
+
+                            final ControlSpeciesBox speciesBox =
+                                    new ControlSpeciesBox(
+                                            modePage,
+                                            area.xPos(),
+                                            area.yPos(),
+                                            area.width(),
+                                            area.height()
+                                    );
+
+                            speciesBox.setOptions(speciesList);
+                            return speciesBox;
+                        }
+                )
+        );
+
+        this.createMode(
+                Mode.BRANCHES,
+                new ModeWidgets(
+                        Mode.BRANCHES,
+                        this,
+                        (area, modePage) -> {
+                            final Player player = this.getPlayer();
+                            final GameProfile playerName =
+                                    player.getGameProfile();
+
+                            final Collection<IClassification> branches =
+                                    this.master
+                                            ? this.system.getAllBranches()
+                                            : this.system.getDiscoveredBranches(
+                                                    this.getWorld(),
+                                                    playerName
+                                            );
+
+                            final ControlBranchBox branchBox =
+                                    new ControlBranchBox(
+                                            modePage,
+                                            area.xPos(),
+                                            area.yPos(),
+                                            area.width(),
+                                            area.height()
+                                    );
+
+                            branchBox.setOptions(branches);
+                            return branchBox;
+                        }
+                )
+        );
+
+        this.createMode(
+                Mode.BREEDER,
+                new ModeWidgets(
+                        Mode.BREEDER,
+                        this,
+                        (area, modePage) ->
+                                new ControlListBox<>(
+                                        modePage,
+                                        area.xPos(),
+                                        area.yPos(),
+                                        area.width(),
+                                        area.height(),
+                                        12
+                                )
+                )
+        );
+
+        this.addTabs();
+
+        final ControlTabBar<IDatabaseMode> tab =
+                new ControlTabBar<>(
+                        this,
+                        176 + this.selectionBoxWidth,
+                        24,
+                        22,
+                        176,
+                        Alignment.RIGHT,
+                        this.modePages.getValues(),
+                        DatabaseControlTab::new
+                );
+
+        CraftGUIUtil.linkWidgets(tab, this.modePages);
+
+        this.changeMode(Mode.SPECIES);
+
+        for (final IDatabaseMode mode : this.modes.keySet()) {
+            final ModeWidgets modeWidgets = this.modes.get(mode);
+
+            modeWidgets.setInfoTabs(
+                    new ControlTabBar<>(
+                            modeWidgets.getModePage(),
+                            8,
+                            24,
+                            16,
+                            176,
+                            Alignment.LEFT,
+                            modeWidgets.getInfoPages().getValues()
+                    )
+            );
+
+            CraftGUIUtil.linkWidgets(
+                    modeWidgets.getInfoTabs(),
+                    modeWidgets.getInfoPages()
+            );
+        }
+    }
+
+    @Override
+    public void initialiseServer() {
+        final IBreedingTracker tracker =
+                this.system.getSpeciesRoot().getBreedingTracker(
+                        this.getWorld(),
+                        this.getUsername()
+                );
+
+        if (tracker != null) {
+            tracker.synchToPlayer(this.getPlayer());
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    protected void addTabs() {
+    }
+
+    public void gotoSpecies(final IAlleleSpecies value) {
+        if (value != null && this.modePages != null) {
+            this.modePages.setValue(Mode.SPECIES);
+            this.changeMode(Mode.SPECIES);
+
+            final ModeWidgets widgets =
+                    this.modes.get(this.modePages.getValue());
+
+            if (widgets != null) {
+                widgets.getListBox().setValue(value);
+            }
+        }
+    }
+
+    public void gotoSpeciesDelayed(final IAlleleSpecies species) {
+        this.gotoSpecies = species;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onUpdateClient() {
+        super.onUpdateClient();
+
+        if (this.gotoSpecies != null) {
+            this.gotoSpecies(this.gotoSpecies);
+            this.gotoSpecies = null;
+        }
+    }
+
+    public enum Mode implements IDatabaseMode {
+        SPECIES,
+        BRANCHES,
+        BREEDER;
+
+        @Override
+        public String getName() {
+            return I18N.localise(
+                    DatabaseConstants.MODE_KEY
+                            + '.'
+                            + this.name().toLowerCase()
+            );
+        }
+    }
+
+    private static class DatabaseControlTab
+            extends ControlTab<IDatabaseMode> {
+
+        public DatabaseControlTab(
+                final int x,
+                final int y,
+                final int w,
+                final int h,
+                final IDatabaseMode value
+        ) {
+            super(x, y, w, h, value);
+        }
+
+        @Override
+        public String getName() {
+            return this.value.getName();
+        }
+    }
 }

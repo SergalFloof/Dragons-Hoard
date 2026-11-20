@@ -19,232 +19,368 @@ import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.core.machines.inventory.MachineSide;
 import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.core.util.I18N;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.multiplayer.PlayerControllerMP;
-import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.ClickType;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.ChatFormatting;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class ControlSlot extends ControlSlotBase {
-	public static final Map<EnumHighlighting, List<Integer>> highlighting = new EnumMap<>(EnumHighlighting.class);
-	public static boolean shiftClickActive;
 
-	static {
-		for (final EnumHighlighting h : EnumHighlighting.values()) {
-			ControlSlot.highlighting.put(h, new ArrayList<>());
-		}
-	}
+    public static final Map<EnumHighlighting, List<Integer>> highlighting =
+            new EnumMap<>(EnumHighlighting.class);
 
-	public final Slot slot;
+    public static boolean shiftClickActive;
 
-	public ControlSlot(final IWidget parent, final int x, final int y, final Slot slot) {
-		super(parent, x, y);
-		this.slot = slot;
-		this.addSelfEventHandler(EventMouse.Down.class, event -> {
-			Window superParent = (Window) ControlSlot.this.getTopParent();
-			GuiCraftGUI superParentGui = superParent.getGui();
-			Minecraft mc = superParentGui.getMinecraft();
-			final PlayerControllerMP playerController = mc.playerController;
-			final int windowId = superParent.getContainer().windowId;
-			final int slotNumber = this.slot.slotNumber;
-			final int button = event.getButton();
-			Window.get(this.getWidget()).getGui();
-			if (playerController != null) {
-				boolean clone = mc.gameSettings.keyBindPickBlock.isActiveAndMatches(button - 100);
-				ClickType clickType;
-				if (clone) {
-					clickType = ClickType.CLONE;
-				} else if (GuiScreen.isShiftKeyDown()) {
-					clickType = ClickType.QUICK_MOVE;
-				} else {
-					clickType = ClickType.PICKUP;
-				}
-				playerController.windowClick(windowId, slotNumber, button, clickType, mc.player);
-			}
-		});
-	}
+    static {
+        for (final EnumHighlighting highlight : EnumHighlighting.values()) {
+            highlighting.put(highlight, new ArrayList<>());
+        }
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		CraftGUI.RENDER.texture(CraftGUITexture.SLOT, Point.ZERO);
-		final InventorySlot islot = this.getInventorySlot();
-		if (islot != null) {
-			SlotValidator validator = islot.getValidator();
-			if (validator != null) {
-				final TextureAtlasSprite icon = validator.getIcon(!islot.getInputSides().isEmpty());
-				if (icon != null && icon != Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite()) {
-					GlStateManager.enableBlend();
-					RenderUtil.drawSprite(new Point(1, 1), icon);
-					GlStateManager.disableBlend();
-				}
-			}
-		}
-	}
+    public final Slot slot;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderForeground(int guiWidth, int guiHeight) {
-		boolean highlighted = false;
-		for (final Map.Entry<EnumHighlighting, List<Integer>> highlight : ControlSlot.highlighting.entrySet()) {
-			if (highlight.getKey() == EnumHighlighting.SHIFT_CLICK && !ControlSlot.shiftClickActive) {
-				continue;
-			}
-			if (highlighted || !highlight.getValue().contains(this.slot.slotNumber)) {
-				continue;
-			}
-			highlighted = true;
-			final int c = -1442840576 + Math.min(highlight.getKey().getColour(), 16777215);
-			GlStateManager.disableBlend();
-			GlStateManager.disableDepth();
-			RenderUtil.drawGradientRect(new Area(1, 1, 16, 16), c, c);
-			GlStateManager.enableBlend();
-			GlStateManager.enableDepth();
-		}
-		if (!highlighted && this.getTopParent().getMousedOverWidget() == this) {
-			GuiCraftGUI gui = Window.get(this).getGui();
-			GlStateManager.disableBlend();
-			GlStateManager.disableDepth();
-			if (!gui.getDraggedItem().isEmpty() && !this.slot.isItemValid(gui.getDraggedItem())) {
-				RenderUtil.drawGradientRect(new Area(1, 1, 16, 16), -1426089575, -1426089575);
-			} else {
-				RenderUtil.drawGradientRect(new Area(1, 1, 16, 16), -2130706433, -2130706433);
-			}
-			GlStateManager.enableBlend();
-			GlStateManager.enableDepth();
-		}
-	}
+    public ControlSlot(
+            final IWidget parent,
+            final int x,
+            final int y,
+            final Slot slot
+    ) {
+        super(parent, x, y);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderOverlay() {
-		boolean highlighted = false;
-		for (final Map.Entry<EnumHighlighting, List<Integer>> highlight : ControlSlot.highlighting.entrySet()) {
-			if (highlight.getKey() == EnumHighlighting.SHIFT_CLICK && !ControlSlot.shiftClickActive) {
-				continue;
-			}
-			if (highlighted || !highlight.getValue().contains(this.slot.slotNumber)) {
-				continue;
-			}
-			highlighted = true;
-			final int c = highlight.getKey().getColour();
-			IArea area = this.getArea();
-			if (this.getParent() instanceof ControlSlotArray || this.getParent() instanceof ControlPlayerInventory) {
-				area = this.getParent().getArea();
-				area.setPosition(Point.ZERO.sub(this.getPosition()));
-			}
-			RenderUtil.setColour(c);
-			CraftGUI.RENDER.texture(CraftGUITexture.OUTLINE, area.outset(1));
-		}
-	}
+        this.slot = slot;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onUpdateClient() {
-		super.onUpdateClient();
-		if (this.isMouseOver() && GuiScreen.isShiftKeyDown()) {
-			Window.get(this).getContainer().setMouseOverSlot(this.slot);
-			ControlSlot.shiftClickActive = true;
-		}
-		if (Window.get(this).getGui().isHelpMode() && this.isMouseOver()) {
-			for (final ControlSlot slot2 : this.getControlSlots()) {
-				ControlSlot.highlighting.get(EnumHighlighting.HELP).add(slot2.slot.slotNumber);
-			}
-		}
-	}
+        this.addSelfEventHandler(EventMouse.Down.class, event -> {
+            Window superParent = (Window) ControlSlot.this.getTopParent();
+            GuiCraftGUI superParentGui = superParent.getGui();
+            Minecraft minecraft = superParentGui.getMinecraft();
 
-	private List<ControlSlot> getControlSlots() {
-		final List<ControlSlot> slots = new ArrayList<>();
-		if (this.getParent() instanceof ControlSlotArray || this.getParent() instanceof ControlPlayerInventory) {
-			for (final IWidget child : this.getParent().getChildren()) {
-				slots.add((ControlSlot) child);
-			}
-		} else {
-			slots.add(this);
-		}
-		return slots;
-	}
+            final int windowId = superParent.getContainer().containerId;
+            final int slotNumber = this.slot.index;
+            final int button = event.getButton();
 
-	@Override
-	public ItemStack getItemStack() {
-		return this.slot.getStack();
-	}
+            if (minecraft.gameMode != null) {
+                boolean clone = minecraft.options.keyPickItem.matchesMouse(button);
 
-	@Override
-	public void getHelpTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		final InventorySlot slot = this.getInventorySlot();
-		if (slot != null) {
-			tooltip.add(slot.getName());
-			if (tooltipFlag.isAdvanced()) {
-				Collection<EnumFacing> inputSides = slot.getInputSides();
-				if (inputSides.size() > 0) {
-					tooltip.add(TextFormatting.GRAY + I18N.localise(ModId.CORE, "gui.side.insert", MachineSide.asString(inputSides)));
-				}
-				Collection<EnumFacing> outputSides = slot.getOutputSides();
-				if (outputSides.size() > 0) {
-					tooltip.add(TextFormatting.GRAY + I18N.localise(ModId.CORE, "gui.side.extract", MachineSide.asString(outputSides)));
-				}
-				if (slot.isReadOnly()) {
-					tooltip.add(TextFormatting.GRAY + I18N.localise(ModId.CORE, "gui.slot.pickup.only"));
-				}
-			}
-		} else if (this.slot.inventory instanceof WindowInventory) {
-			if (tooltipFlag.isAdvanced()) {
-				final SlotValidator s = ((WindowInventory) this.slot.inventory).getValidator(this.slot.getSlotIndex());
-				tooltip.add("Accepts: " + ((s == null) ? "Any Item" : s.getTooltip()));
-			}
-		} else if (this.slot.inventory instanceof InventoryPlayer) {
-			if (tooltipFlag.isAdvanced()) {
-				tooltip.add(I18N.localise(ModId.CORE, "gui.slot.player.inventory"));
-			}
-		}
-	}
+                ClickType clickType;
 
-	@Nullable
-	public InventorySlot getInventorySlot() {
-		if (this.slot instanceof CustomSlot) {
-			CustomSlot customSlot = (CustomSlot) this.slot;
-			return customSlot.getInventorySlot();
-		} else {
-			return null;
-		}
-	}
+                if (clone) {
+                    clickType = ClickType.CLONE;
+                } else if (Screen.hasShiftDown()) {
+                    clickType = ClickType.QUICK_MOVE;
+                } else {
+                    clickType = ClickType.PICKUP;
+                }
 
-	public static class Builder {
-		private final IWidget parent;
-		private final int x;
-		private final int y;
+                minecraft.gameMode.handleInventoryMouseClick(
+                        windowId,
+                        slotNumber,
+                        button,
+                        clickType,
+                        minecraft.player
+                );
+            }
+        });
+    }
 
-		public Builder(final IWidget parent, final int x, final int y) {
-			this.parent = parent;
-			this.x = x;
-			this.y = y;
-		}
+    @Override
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        CraftGUI.RENDER.texture(
+                CraftGUITexture.SLOT,
+                Point.ZERO
+        );
 
-		public ControlSlot assign(final int index) {
-			return assign(InventoryType.MACHINE, index);
-		}
+        final InventorySlot inventorySlot = this.getInventorySlot();
 
-		public ControlSlot assign(final InventoryType inventory, final int index) {
-			Slot slot = ((Window) parent.getTopParent()).getContainer().createClientSlot(inventory, index);
-			return new ControlSlot(parent, x, y, slot);
-		}
-	}
+        if (inventorySlot != null) {
+            SlotValidator validator = inventorySlot.getValidator();
+
+            if (validator != null) {
+                final TextureAtlasSprite icon = validator.getIcon(
+                        !inventorySlot.getInputSides().isEmpty()
+                );
+
+                if (icon != null
+                        && icon != Minecraft.getInstance()
+                                .getTextureAtlas(
+                                        net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS
+                                )
+                                .apply(
+                                        net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS
+                                )) {
+                    RenderUtil.drawSprite(new Point(1, 1), icon);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onRenderForeground(int guiWidth, int guiHeight) {
+        boolean highlighted = false;
+
+        for (final Map.Entry<EnumHighlighting, List<Integer>> highlight
+                : ControlSlot.highlighting.entrySet()) {
+
+            if (highlight.getKey() == EnumHighlighting.SHIFT_CLICK
+                    && !ControlSlot.shiftClickActive) {
+                continue;
+            }
+
+            if (highlighted || !highlight.getValue().contains(this.slot.index)) {
+                continue;
+            }
+
+            highlighted = true;
+
+            final int color = -1442840576
+                    + Math.min(highlight.getKey().getColour(), 16777215);
+
+            RenderUtil.drawGradientRect(
+                    new Area(1, 1, 16, 16),
+                    color,
+                    color
+            );
+        }
+
+        if (!highlighted
+                && this.getTopParent().getMousedOverWidget() == this) {
+
+            GuiCraftGUI gui = Window.get(this).getGui();
+
+            if (!gui.getDraggedItem().isEmpty()
+                    && !this.slot.mayPlace(gui.getDraggedItem())) {
+
+                RenderUtil.drawGradientRect(
+                        new Area(1, 1, 16, 16),
+                        -1426089575,
+                        -1426089575
+                );
+            } else {
+                RenderUtil.drawGradientRect(
+                        new Area(1, 1, 16, 16),
+                        -2130706433,
+                        -2130706433
+                );
+            }
+        }
+    }
+
+    @Override
+    public void onRenderOverlay() {
+        boolean highlighted = false;
+
+        for (final Map.Entry<EnumHighlighting, List<Integer>> highlight
+                : ControlSlot.highlighting.entrySet()) {
+
+            if (highlight.getKey() == EnumHighlighting.SHIFT_CLICK
+                    && !ControlSlot.shiftClickActive) {
+                continue;
+            }
+
+            if (highlighted || !highlight.getValue().contains(this.slot.index)) {
+                continue;
+            }
+
+            highlighted = true;
+
+            final int color = highlight.getKey().getColour();
+
+            IArea area = this.getArea();
+
+            if (this.getParent() instanceof ControlSlotArray
+                    || this.getParent() instanceof ControlPlayerInventory) {
+
+                IArea parentArea = this.getParent().getArea();
+
+                area = new Area(
+                        parentArea.pos(),
+                        parentArea.size()
+                );
+
+                area.setPosition(Point.ZERO.sub(this.getPosition()));
+            }
+
+            RenderUtil.setColour(color);
+
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.OUTLINE,
+                    area.outset(1)
+            );
+
+            RenderUtil.setColour(0xFFFFFFFF);
+        }
+    }
+
+    @Override
+    public void onUpdateClient() {
+        super.onUpdateClient();
+
+        if (this.isMouseOver() && Screen.hasShiftDown()) {
+            Window.get(this).getContainer().setMouseOverSlot(this.slot);
+            ControlSlot.shiftClickActive = true;
+        }
+
+        if (Window.get(this).getGui().isHelpMode() && this.isMouseOver()) {
+            for (final ControlSlot controlSlot : this.getControlSlots()) {
+                ControlSlot.highlighting
+                        .get(EnumHighlighting.HELP)
+                        .add(controlSlot.slot.index);
+            }
+        }
+    }
+
+    private List<ControlSlot> getControlSlots() {
+        final List<ControlSlot> slots = new ArrayList<>();
+
+        if (this.getParent() instanceof ControlSlotArray
+                || this.getParent() instanceof ControlPlayerInventory) {
+
+            for (final IWidget child : this.getParent().getChildren()) {
+                if (child instanceof ControlSlot controlSlot) {
+                    slots.add(controlSlot);
+                }
+            }
+        } else {
+            slots.add(this);
+        }
+
+        return slots;
+    }
+
+    @Override
+    public ItemStack getItemStack() {
+        return this.slot.getItem();
+    }
+
+    @Override
+    public void getHelpTooltip(
+            final Tooltip tooltip,
+            TooltipFlag tooltipFlag
+    ) {
+        final InventorySlot inventorySlot = this.getInventorySlot();
+
+        if (inventorySlot != null) {
+            tooltip.add(inventorySlot.getName());
+
+            if (tooltipFlag.isAdvanced()) {
+                Collection<Direction> inputSides =
+                        inventorySlot.getInputSides();
+
+                if (!inputSides.isEmpty()) {
+                    tooltip.add(
+                            ChatFormatting.GRAY
+                                    + I18N.localise(
+                                            ModId.CORE,
+                                            "gui.side.insert",
+                                            MachineSide.asString(inputSides)
+                                    )
+                    );
+                }
+
+                Collection<Direction> outputSides =
+                        inventorySlot.getOutputSides();
+
+                if (!outputSides.isEmpty()) {
+                    tooltip.add(
+                            ChatFormatting.GRAY
+                                    + I18N.localise(
+                                            ModId.CORE,
+                                            "gui.side.extract",
+                                            MachineSide.asString(outputSides)
+                                    )
+                    );
+                }
+
+                if (inventorySlot.isReadOnly()) {
+                    tooltip.add(
+                            ChatFormatting.GRAY
+                                    + I18N.localise(
+                                            ModId.CORE,
+                                            "gui.slot.pickup.only"
+                                    )
+                    );
+                }
+            }
+        } else if (this.slot.container instanceof WindowInventory windowInventory) {
+            if (tooltipFlag.isAdvanced()) {
+                final SlotValidator validator =
+                        windowInventory.getValidator(this.slot.getSlotIndex());
+
+                tooltip.add(
+                        "Accepts: "
+                                + (validator == null
+                                        ? "Any Item"
+                                        : validator.getTooltip())
+                );
+            }
+        } else if (this.slot.container instanceof Inventory) {
+            if (tooltipFlag.isAdvanced()) {
+                tooltip.add(
+                        I18N.localise(
+                                ModId.CORE,
+                                "gui.slot.player.inventory"
+                        )
+                );
+            }
+        }
+    }
+
+    @Nullable
+    public InventorySlot getInventorySlot() {
+        if (this.slot instanceof CustomSlot customSlot) {
+            return customSlot.getInventorySlot();
+        }
+
+        return null;
+    }
+
+    public static class Builder {
+
+        private final IWidget parent;
+        private final int x;
+        private final int y;
+
+        public Builder(
+                final IWidget parent,
+                final int x,
+                final int y
+        ) {
+            this.parent = parent;
+            this.x = x;
+            this.y = y;
+        }
+
+        public ControlSlot assign(final int index) {
+            return this.assign(InventoryType.MACHINE, index);
+        }
+
+        public ControlSlot assign(
+                final InventoryType inventory,
+                final int index
+        ) {
+            Slot slot = ((Window) this.parent.getTopParent())
+                    .getContainer()
+                    .createClientSlot(inventory, index);
+
+            return new ControlSlot(this.parent, this.x, this.y, slot);
+        }
+    }
 }

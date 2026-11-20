@@ -142,4 +142,9 @@ public class TileEntityMetadata extends BlockEntity {
         this.droppedBlock = true;
         setChanged();
     }
+    
+    public TileEntityMetadata(BlockPos pos, BlockState state) {
+        super(null, pos, state);
+        this.droppedBlock = false;
+    }
 }

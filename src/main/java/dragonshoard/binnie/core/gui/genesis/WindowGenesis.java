@@ -27,220 +27,401 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class WindowGenesis extends Window {
-	private static final String ACTION_GENESIS = "genesis";
 
-	private ISpeciesRoot root;
-	private IAllele[] template;
-	private ControlListBox<Gene> geneList;
-	private ControlListBox<Gene> geneOptions;
-	private Panel panelPickup;
+    private static final String ACTION_GENESIS = "genesis";
 
-	public WindowGenesis(final EntityPlayer player, @Nullable final IInventory inventory, final Side side) {
-		super(342, 228, player, inventory, side);
-	}
+    private ISpeciesRoot root;
+    private IAllele[] template;
 
-	@Override
-	protected String getModId() {
-		return BinnieCore.getInstance().getModId();
-	}
+    private ControlListBox<Gene> geneList;
+    private ControlListBox<Gene> geneOptions;
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "Genesis";
-	}
+    private Panel panelPickup;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		new ControlPlayerInventory(this);
-		this.setTitle(I18N.localise("binniecore.gui.genesis.title"));
-		final ControlTabBar<IBreedingSystem> tabSystems = new GenesisTabSystems(this);
-		this.root = dragonshoard.binnie.GENETICS.getActiveSystems().iterator().next().getSpeciesRoot();
-		this.template = this.root.getDefaultTemplate();
-		final Area one = new Area(32, 28, 170, 100);
-		final Area two = new Area(214, 28, 100, 100);
-		new Panel(this, one.outset(1), MinecraftGUI.PanelType.BLACK);
-		new Panel(this, two.outset(1), MinecraftGUI.PanelType.BLACK);
-		this.geneList = new GeneList(this, one);
-		this.geneOptions = new GeneOptions(this, two);
-		tabSystems.addEventHandler(EventValueChanged.class, EventHandlerOrigin.SELF, tabSystems, event -> {
-			Object value = event.getValue();
-			if (!(value instanceof BreedingSystem)) {
-				return;
-			}
-			IBreedingSystem breedingSystem = (IBreedingSystem) value;
-			root = breedingSystem.getSpeciesRoot();
-			template = root.getDefaultTemplate();
-			refreshTemplate(null);
-		});
-		this.geneList.addEventHandler(EventValueChanged.class, EventHandlerOrigin.SELF, this.geneList, event -> {
-			Object value = event.getValue();
-			if (!(value instanceof Gene)) {
-				return;
-			}
-			Gene gene = (Gene) value;
-			Map<IChromosomeType, List<IAllele>> map = dragonshoard.binnie.GENETICS.getChromosomeMap(root);
-			List<Gene> options = new ArrayList<>();
-			IChromosomeType chromosomeType = gene.getChromosome();
-			List<IAllele> alleles = map.get(chromosomeType);
-			for (IAllele allele : alleles) {
-				options.add(new Gene(allele, chromosomeType, root));
-			}
-			geneOptions.setOptions(options);
-		});
-		this.geneOptions.addEventHandler(EventValueChanged.class, EventHandlerOrigin.SELF, this.geneOptions, event -> {
-			Object value = event.getValue();
-			if (!(value instanceof Gene)) {
-				return;
-			}
-			Gene gene = (Gene) value;
-			IChromosomeType chromosomeType = gene.getChromosome();
-			ISpeciesRoot speciesRoot = gene.getSpeciesRoot();
-			IAllele allele = gene.getAllele();
-			if (chromosomeType == speciesRoot.getSpeciesChromosomeType()) {
-				template = speciesRoot.getTemplate(allele.getUID());
-			} else {
-				template[chromosomeType.ordinal()] = allele;
-			}
-			refreshTemplate(chromosomeType);
-		});
-		this.panelPickup = new Panel(this, 16, 140, 60, 42, MinecraftGUI.PanelType.BLACK);
-		this.refreshTemplate(null);
-	}
+    public WindowGenesis(
+            final Player player,
+            @Nullable final net.minecraft.world.Container inventory,
+            final Dist side
+    ) {
+        super(342, 228, player, inventory, side);
+    }
 
-	private void refreshTemplate(@Nullable IChromosomeType selection) {
-		List<Gene> genes = new ArrayList<>();
-		IChromosomeType[] chromosomeTypes = dragonshoard.binnie.GENETICS.getChromosomeMap(this.root).keySet().toArray(new IChromosomeType[0]);
-		for (IChromosomeType type : chromosomeTypes) {
-			IAllele allele = this.template[type.ordinal()];
-			if (allele == null) {
-				throw new NullPointerException("Allele missing for Chromosome " + type.getName());
-			}
-			genes.add(new Gene(allele, type, this.root));
-		}
-		geneList.setOptions(genes);
-		if (selection != null) {
-			this.geneList.setValue(new Gene(this.template[selection.ordinal()], selection, this.root));
-		} else {
-			this.geneOptions.setOptions(new ArrayList<>());
-		}
-		this.refreshPickup();
-	}
+    @Override
+    protected String getModId() {
+        return BinnieCore.getInstance().getModId();
+    }
 
-	private void refreshPickup() {
-		this.panelPickup.deleteAllChildren();
-		int i = 0;
-		IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(this.root);
-		for (ISpeciesType type : system.getActiveTypes()) {
-			IIndividual ind = this.root.templateAsIndividual(this.template);
-			ind.analyze();
-			ItemStack stack = this.root.getMemberStack(ind, type);
-			ControlItemDisplay display = new ControlItemDisplay(this.panelPickup, 4 + i % 3 * 18, 4 + i / 3 * 18);
-			display.setItemStack(stack);
-			display.setTooltip();
-			display.addEventHandler(EventMouse.Down.class, EventHandlerOrigin.SELF, display, event -> {
-				NBTTagCompound nbt = new NBTTagCompound();
-				stack.writeToNBT(nbt);
-				Window.get(event.getOrigin()).sendClientAction(ACTION_GENESIS, nbt);
-			});
-			++i;
-		}
-	}
+    @Override
+    protected String getBackgroundTextureName() {
+        return "Genesis";
+    }
 
-	@Override
-	public void receiveGuiNBTOnServer(final EntityPlayer player, final String name, final NBTTagCompound nbt) {
-		super.receiveGuiNBTOnServer(player, name, nbt);
-		if (name.equals(ACTION_GENESIS)) {
-			ItemStack stack = new ItemStack(nbt);
-			InventoryPlayer inventoryPlayer = player.inventory;
-			ItemStack playerStack = inventoryPlayer.getItemStack();
-			if (stack.isEmpty()) {
-				return;
-			}
-			if (playerStack.isEmpty()) {
-				inventoryPlayer.setItemStack(stack);
-			} else if (playerStack.isItemEqual(stack) && ItemStack.areItemStackTagsEqual(playerStack, stack)) {
-				final int fit = stack.getMaxStackSize() - (stack.getCount() + playerStack.getCount());
-				if (fit >= 0) {
-					stack.grow(playerStack.getCount());
-					inventoryPlayer.setItemStack(stack);
-				}
-			}
-			player.openContainer.detectAndSendChanges();
-			if (player instanceof EntityPlayerMP) {
-				((EntityPlayerMP) player).updateHeldItem();
-			}
-		}
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void initialiseClient() {
+        new ControlPlayerInventory(this);
 
-	private static class GenesisTabSystems extends ControlTabBar<IBreedingSystem> {
-		public GenesisTabSystems(WindowGenesis windowGenesis) {
-			super(windowGenesis, 8, 28, 23, 100, Alignment.LEFT, dragonshoard.binnie.GENETICS.getActiveSystems(), GenesisTabIcon::new);
-		}
+        this.setTitle(I18N.localise("binniecore.gui.genesis.title"));
 
-		private static class GenesisTabIcon extends ControlTabIcon<IBreedingSystem> {
-			public GenesisTabIcon(int x, int y, int w, int h, IBreedingSystem value) {
-				super(x, y, w, h, value);
-			}
+        final ControlTabBar<IBreedingSystem> tabSystems =
+                new GenesisTabSystems(this);
 
-			@Override
-			public ItemStack getItemStack() {
-				final ISpeciesType type = this.value.getDefaultType();
-				final IIndividual ind = this.value.getDefaultIndividual();
-				return this.value.getSpeciesRoot().getMemberStack(ind, type);
-			}
+        this.root = Binnie.GENETICS
+                .getActiveSystems()
+                .iterator()
+                .next()
+                .getSpeciesRoot();
 
-			@Override
-			public String getName() {
-				return this.value.getName();
-			}
+        this.template = this.root.getDefaultTemplate();
 
-			@Override
-			public int getOutlineColour() {
-				return this.value.getColour();
-			}
+        final Area one = new Area(32, 28, 170, 100);
+        final Area two = new Area(214, 28, 100, 100);
 
-			@Override
-			public boolean hasOutline() {
-				return true;
-			}
-		}
-	}
+        new Panel(this, one.outset(1), MinecraftGUI.PanelType.BLACK);
+        new Panel(this, two.outset(1), MinecraftGUI.PanelType.BLACK);
 
-	private static class GeneList extends ControlListBox<Gene> {
-		public GeneList(WindowGenesis windowGenesis, Area one) {
-			super(windowGenesis, one.xPos(), one.yPos(), one.width(), one.height(), 10);
-		}
+        this.geneList = new GeneList(this, one);
+        this.geneOptions = new GeneOptions(this, two);
 
-		@Override
-		public IWidget createOption(final Gene value, final int y) {
-			return new ControlGenesisOption(this.getContent(), value, y);
-		}
-	}
+        this.panelPickup = new Panel(
+                this,
+                16,
+                140,
+                60,
+                42,
+                MinecraftGUI.PanelType.BLACK
+        );
 
-	private static class GeneOptions extends ControlListBox<Gene> {
-		public GeneOptions(WindowGenesis windowGenesis, Area two) {
-			super(windowGenesis, two.xPos(), two.yPos(), two.width(), two.height(), 10);
-		}
+        tabSystems.addEventHandler(
+                EventValueChanged.class,
+                EventHandlerOrigin.SELF,
+                tabSystems,
+                event -> {
+                    final Object value = event.getValue();
 
-		@Override
-		public IWidget createOption(final Gene value, final int y) {
-			return new ControlTextOption<>(this.getContent(), value, y);
-		}
-	}
+                    if (!(value instanceof BreedingSystem breedingSystem)) {
+                        return;
+                    }
+
+                    this.root = breedingSystem.getSpeciesRoot();
+                    this.template = this.root.getDefaultTemplate();
+
+                    this.refreshTemplate(null);
+                }
+        );
+
+        this.geneList.addEventHandler(
+                EventValueChanged.class,
+                EventHandlerOrigin.SELF,
+                this.geneList,
+                event -> {
+                    final Object value = event.getValue();
+
+                    if (!(value instanceof Gene gene)) {
+                        return;
+                    }
+
+                    final Map<IChromosomeType, List<IAllele>> map =
+                            Binnie.GENETICS.getChromosomeMap(this.root);
+
+                    final List<Gene> options = new ArrayList<>();
+
+                    final IChromosomeType chromosomeType =
+                            gene.getChromosome();
+
+                    final List<IAllele> alleles = map.get(chromosomeType);
+
+                    if (alleles == null) {
+                        this.geneOptions.setOptions(options);
+                        return;
+                    }
+
+                    for (final IAllele allele : alleles) {
+                        options.add(
+                                new Gene(allele, chromosomeType, this.root)
+                        );
+                    }
+
+                    this.geneOptions.setOptions(options);
+                }
+        );
+
+        this.geneOptions.addEventHandler(
+                EventValueChanged.class,
+                EventHandlerOrigin.SELF,
+                this.geneOptions,
+                event -> {
+                    final Object value = event.getValue();
+
+                    if (!(value instanceof Gene gene)) {
+                        return;
+                    }
+
+                    final IChromosomeType chromosomeType =
+                            gene.getChromosome();
+
+                    final ISpeciesRoot speciesRoot =
+                            gene.getSpeciesRoot();
+
+                    final IAllele allele = gene.getAllele();
+
+                    if (chromosomeType
+                            == speciesRoot.getSpeciesChromosomeType()) {
+                        this.template = speciesRoot.getTemplate(
+                                allele.getUID()
+                        );
+                    } else {
+                        this.template[chromosomeType.ordinal()] = allele;
+                    }
+
+                    this.refreshTemplate(chromosomeType);
+                }
+        );
+
+        this.refreshTemplate(null);
+    }
+
+    private void refreshTemplate(
+            @Nullable final IChromosomeType selection
+    ) {
+        final List<Gene> genes = new ArrayList<>();
+
+        final IChromosomeType[] chromosomeTypes =
+                Binnie.GENETICS
+                        .getChromosomeMap(this.root)
+                        .keySet()
+                        .toArray(new IChromosomeType[0]);
+
+        for (final IChromosomeType type : chromosomeTypes) {
+            final IAllele allele = this.template[type.ordinal()];
+
+            if (allele == null) {
+                throw new NullPointerException(
+                        "Allele missing for Chromosome " + type.getName()
+                );
+            }
+
+            genes.add(new Gene(allele, type, this.root));
+        }
+
+        this.geneList.setOptions(genes);
+
+        if (selection != null) {
+            this.geneList.setValue(
+                    new Gene(
+                            this.template[selection.ordinal()],
+                            selection,
+                            this.root
+                    )
+            );
+        } else {
+            this.geneOptions.setOptions(new ArrayList<>());
+        }
+
+        this.refreshPickup();
+    }
+
+    private void refreshPickup() {
+        this.panelPickup.deleteAllChildren();
+
+        int i = 0;
+
+        final IBreedingSystem system =
+                Binnie.GENETICS.getSystem(this.root);
+
+        for (final ISpeciesType type : system.getActiveTypes()) {
+            final IIndividual individual =
+                    this.root.templateAsIndividual(this.template);
+
+            individual.analyze();
+
+            final ItemStack stack =
+                    this.root.getMemberStack(individual, type);
+
+            final ControlItemDisplay display = new ControlItemDisplay(
+                    this.panelPickup,
+                    4 + i % 3 * 18,
+                    4 + i / 3 * 18
+            );
+
+            display.setItemStack(stack);
+            display.setTooltip();
+
+            display.addEventHandler(
+                    EventMouse.Down.class,
+                    EventHandlerOrigin.SELF,
+                    display,
+                    event -> {
+                        final CompoundTag tag = stack.save(new CompoundTag());
+
+                        Window.get(event.getOrigin()).sendClientAction(
+                                ACTION_GENESIS,
+                                tag
+                        );
+                    }
+            );
+
+            i++;
+        }
+    }
+
+    @Override
+    public void receiveGuiNBTOnServer(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+        super.receiveGuiNBTOnServer(player, name, nbt);
+
+        if (!name.equals(ACTION_GENESIS)) {
+            return;
+        }
+
+        final ItemStack stack = ItemStack.of(nbt);
+
+        if (stack.isEmpty()) {
+            return;
+        }
+
+        final ItemStack playerStack = player.containerMenu.getCarried();
+
+        if (playerStack.isEmpty()) {
+            player.containerMenu.setCarried(stack);
+        } else if (ItemStack.isSameItemSameTags(playerStack, stack)) {
+            final int combinedCount =
+                    playerStack.getCount() + stack.getCount();
+
+            if (combinedCount <= playerStack.getMaxStackSize()) {
+                final ItemStack mergedStack = playerStack.copy();
+                mergedStack.grow(stack.getCount());
+
+                player.containerMenu.setCarried(mergedStack);
+            }
+        }
+
+        player.containerMenu.broadcastChanges();
+    }
+
+    private static class GenesisTabSystems
+            extends ControlTabBar<IBreedingSystem> {
+
+        public GenesisTabSystems(final WindowGenesis windowGenesis) {
+            super(
+                    windowGenesis,
+                    8,
+                    28,
+                    23,
+                    100,
+                    Alignment.LEFT,
+                    Binnie.GENETICS.getActiveSystems(),
+                    GenesisTabIcon::new
+            );
+        }
+
+        private static class GenesisTabIcon
+                extends ControlTabIcon<IBreedingSystem> {
+
+            public GenesisTabIcon(
+                    final int x,
+                    final int y,
+                    final int width,
+                    final int height,
+                    final IBreedingSystem value
+            ) {
+                super(x, y, width, height, value);
+            }
+
+            @Override
+            public ItemStack getItemStack() {
+                final ISpeciesType type = this.value.getDefaultType();
+                final IIndividual individual =
+                        this.value.getDefaultIndividual();
+
+                return this.value.getSpeciesRoot()
+                        .getMemberStack(individual, type);
+            }
+
+            @Override
+            public String getName() {
+                return this.value.getName();
+            }
+
+            @Override
+            public int getOutlineColour() {
+                return this.value.getColour();
+            }
+
+            @Override
+            public boolean hasOutline() {
+                return true;
+            }
+        }
+    }
+
+    private static class GeneList extends ControlListBox<Gene> {
+
+        public GeneList(
+                final WindowGenesis windowGenesis,
+                final Area area
+        ) {
+            super(
+                    windowGenesis,
+                    area.xPos(),
+                    area.yPos(),
+                    area.width(),
+                    area.height(),
+                    10
+            );
+        }
+
+        @Override
+        public IWidget createOption(final Gene value, final int y) {
+            return new ControlGenesisOption(
+                    this.getContent(),
+                    value,
+                    y
+            );
+        }
+    }
+
+    private static class GeneOptions extends ControlListBox<Gene> {
+
+        public GeneOptions(
+                final WindowGenesis windowGenesis,
+                final Area area
+        ) {
+            super(
+                    windowGenesis,
+                    area.xPos(),
+                    area.yPos(),
+                    area.width(),
+                    area.height(),
+                    10
+            );
+        }
+
+        @Override
+        public IWidget createOption(final Gene value, final int y) {
+            return new ControlTextOption<>(
+                    this.getContent(),
+                    value,
+                    y
+            );
+        }
+    }
 }

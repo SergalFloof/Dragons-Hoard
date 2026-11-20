@@ -1,37 +1,51 @@
 package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.binnie.core.api.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IClassification;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-@SideOnly(Side.CLIENT)
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
 public class PageBranchSpecies extends PageBranch {
-	private final ControlText pageBranchSpecies_title;
-	private final ControlSpeciesBox pageBranchSpecies_speciesList;
 
-	/*@Mod.EventHandler
-		public void onHandleEvent(final EventValueChanged<IAlleleSpecies> event) {
-	}*/
+    private final ControlTextCentered pageBranchSpeciesTitle;
+    private final ControlSpeciesBox pageBranchSpeciesSpeciesList;
 
-	public PageBranchSpecies(final IWidget parent, final DatabaseTab tab) {
-		super(parent, tab);
-		this.pageBranchSpecies_title = new ControlTextCentered(this, 8, I18N.localise(DatabaseConstants.SPECIES_KEY));
-		this.addEventHandler(EventValueChanged.class, event -> {
-			if (event.isOrigin(PageBranchSpecies.this.pageBranchSpecies_speciesList)) {
-				((WindowAbstractDatabase) PageBranchSpecies.this.getTopParent()).gotoSpecies((IAlleleSpecies) event.getValue());
-			}
-		});
-		this.pageBranchSpecies_speciesList = new ControlSpeciesBox(this, 4, 20, 136, 152);
-	}
+    public PageBranchSpecies(
+            final IWidget parent,
+            final DatabaseTab tab
+    ) {
+        super(parent, tab);
 
-	@Override
-	public void onValueChanged(final IClassification branch) {
-		this.pageBranchSpecies_speciesList.setBranch(branch);
-	}
+        this.pageBranchSpeciesTitle = new ControlTextCentered(
+                this,
+                8,
+                I18N.localise(DatabaseConstants.SPECIES_KEY)
+        );
+
+        this.pageBranchSpeciesSpeciesList = new ControlSpeciesBox(
+                this,
+                4,
+                20,
+                136,
+                152
+        );
+
+        this.addEventHandler(EventValueChanged.class, event -> {
+            if (event.isOrigin(this.pageBranchSpeciesSpeciesList)) {
+                ((WindowAbstractDatabase) this.getTopParent())
+                        .gotoSpecies((IAlleleSpecies) event.getValue());
+            }
+        });
+    }
+
+    @Override
+    public void onValueChanged(final IClassification branch) {
+        this.pageBranchSpeciesSpeciesList.setBranch(branch);
+    }
 }
