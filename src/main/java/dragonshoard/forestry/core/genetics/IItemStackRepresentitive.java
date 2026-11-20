@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import net.minecraft.world.item.ItemStack;
 

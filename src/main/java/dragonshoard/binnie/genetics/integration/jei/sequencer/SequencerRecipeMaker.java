@@ -1,11 +1,11 @@
 package dragonshoard.binnie.genetics.integration.jei.sequencer;
 
-import dragonshoard.binnie.core.genetics.Gene;
 import dragonshoard.binnie.genetics.item.ItemSequence;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.Gene;
 import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;

@@ -1,12 +1,11 @@
 
-package dragonshoard.binnie.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.resource.BinnieSprite;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.collect.ListMultiMap;
+
 
 import dragonshoard.forestry.api.core.ForestryEvent;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
@@ -21,7 +20,8 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
-
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.datastructures.ListMultiMap;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +42,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
-public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepresentitive {
+public abstract class BreedingSystem implements IBreedingSystem {
 
     private float discoveredSpeciesPercentage;
     private int totalSpeciesCount;
@@ -88,7 +88,7 @@ public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepre
 
     @Override
     public String getChromosomeName(final IChromosomeType chromo) {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 "binniecore." + this.getSpeciesRoot().getUID()
                         + ".chromosome." + chromo.getName()
         );
@@ -96,7 +96,7 @@ public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepre
 
     @Override
     public String getChromosomeShortName(final IChromosomeType chromo) {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 "binniecore." + this.getSpeciesRoot().getUID()
                         + ".chromosome." + chromo.getName() + ".short"
         );
@@ -122,7 +122,7 @@ public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepre
             i = 5;
         }
 
-        return I18N.localise(
+        return Translator.translateToLocal(
                 "binniecore." + this.getSpeciesRoot().getUID() + ".epitome." + i
         );
     }
@@ -546,7 +546,7 @@ public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepre
 
     @Override
     public final String getDescriptor() {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 "binniecore." + this.getSpeciesRoot().getUID() + ".descriptor"
         );
     }
@@ -566,12 +566,12 @@ public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepre
     ) {
         if (allele instanceof IAlleleBoolean alleleBoolean) {
             return alleleBoolean.getValue()
-                    ? I18N.localise("binniecore.allele.true")
-                    : I18N.localise("binniecore.allele.false");
+                    ? Translator.translateToLocal("binniecore.allele.true")
+                    : Translator.translateToLocal("binniecore.allele.false");
         }
 
         if (Objects.equals(allele.getAlleleName(), "for.gui.maximum")) {
-            return I18N.localise("binniecore.allele.fertility.maximum");
+            return Translator.translateToLocal("binniecore.allele.fertility.maximum");
         }
 
         return allele.getAlleleName();
@@ -579,7 +579,7 @@ public abstract class BreedingSystem implements IBreedingSystem, IItemStackRepre
 
     @Override
     public String getName() {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 "binniecore." + this.getSpeciesRoot().getUID() + ".shortName"
         );
     }

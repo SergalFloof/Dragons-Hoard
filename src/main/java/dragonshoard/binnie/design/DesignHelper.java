@@ -1,12 +1,11 @@
 package dragonshoard.binnie.design;
 
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.design.api.IDesign;
 import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.binnie.design.api.IDesignSystem;
 import dragonshoard.binnie.design.blocks.BlockDesign;
 import dragonshoard.binnie.design.blocks.DesignBlock;
-
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;

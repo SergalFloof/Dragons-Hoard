@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.models;
+package dragonshoard.forestry.core.models.baker;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;

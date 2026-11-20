@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.design.DesignHelper;
 import dragonshoard.binnie.design.api.IDesign;
@@ -8,6 +7,7 @@ import dragonshoard.binnie.design.blocks.BlockDesign;
 import dragonshoard.binnie.design.blocks.DesignBlock;
 import dragonshoard.binnie.extratrees.carpentry.DesignSystem;
 import dragonshoard.binnie.extratrees.carpentry.GlassType;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;

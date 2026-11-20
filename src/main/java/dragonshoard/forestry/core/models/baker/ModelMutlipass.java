@@ -1,9 +1,7 @@
-package dragonshoard.binnie.core.models;
+package dragonshoard.forestry.core.models.baker;
 
-import dragonshoard.binnie.core.block.IMultipassBlock;
+import dragonshoard.forestry.core.blocks.IMultipassBlock;
 import dragonshoard.forestry.core.models.ModelBlockCached;
-import dragonshoard.forestry.core.models.baker.ModelBaker;
-
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;

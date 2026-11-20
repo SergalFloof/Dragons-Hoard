@@ -6,11 +6,14 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import net.minecraft.core.Vec3i;
 
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
+import dragonshoard.forestry.api.core.EnumHumidity;
+import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -21,6 +24,7 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.apiculture.flowers.FlowerProvider;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 
@@ -186,4 +190,236 @@ public class AlleleHelper implements IAlleleHelper {
 		}
 		throw new RuntimeException("could not create allele for category: " + category + " and value " + valueClass);
 	}
+	
+
+    // Binnie genetics allele lookup helpers
+
+    private static final Pattern UID_SEPARATOR = Pattern.compile("_");
+
+    public static IAllele getAllele(EnumTemperature temperature) {
+        return getAllele(getUid(temperature));
+    }
+
+    public static IAllele getAllele(EnumHumidity humidity) {
+        return getAllele(getUid(humidity));
+    }
+
+    public static IAllele getAllele(EnumTolerance tolerance) {
+        return getAllele(getUid(tolerance));
+    }
+
+    public static IAllele getAllele(EnumAllele.Fertility value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Territory value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Lifespan value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Sappiness value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Speed value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Flowering value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Height value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Maturation value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Yield value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(EnumAllele.Saplings value) {
+        return getAllele(getUid(value));
+    }
+
+    public static IAllele getAllele(int number) {
+        return getAllele("dragonshoard.forestry.i" + number + 'd');
+    }
+
+    public static IAllele getAllele(boolean value) {
+        return getAllele(value
+                ? "dragonshoard.forestry.boolTrue"
+                : "dragonshoard.forestry.boolFalse");
+    }
+
+    public static IAllele getAllele(String uid) {
+        return AlleleManager.alleleRegistry.getAllele(uid);
+    }
+
+    // Display helpers
+
+    public static String toDisplay(EnumTemperature temperature) {
+        return AlleleManager.climateHelper.toDisplay(temperature);
+    }
+
+    public static String toDisplay(EnumHumidity humidity) {
+        return AlleleManager.climateHelper.toDisplay(humidity);
+    }
+
+    public static String toDisplay(EnumTolerance tolerance) {
+        return toAlleleDisplay("tolerance", tolerance.name());
+    }
+
+    public static String toDisplay(EnumAllele.Flowering flowering) {
+        if (flowering == EnumAllele.Flowering.AVERAGE) {
+            return toAlleleDisplay("flowering", "normal");
+        }
+        return toAlleleDisplay(null, flowering.name());
+    }
+
+    public static String toDisplay(EnumAllele.Speed speed) {
+        return toAlleleDisplay(null, speed.name());
+    }
+
+    public static String toDisplay(EnumAllele.Lifespan lifespan) {
+        return toAlleleDisplay("lifespan", lifespan.name());
+    }
+
+    // Allele UID helpers
+
+    public static String getUid(EnumAllele.Fertility value) {
+        return getUid("fertility", value.name());
+    }
+
+    public static String getUid(EnumAllele.Lifespan value) {
+        return getUid("lifespan", value.name());
+    }
+
+    public static String getUid(EnumAllele.Sappiness value) {
+        return getUid("sappiness", value.name());
+    }
+
+    private static String getUid(EnumTemperature value) {
+        return getUid("temperature", value.name());
+    }
+
+    private static String getUid(EnumHumidity value) {
+        return getUid("humidity", value.name());
+    }
+
+    public static String getUid(EnumAllele.Saplings value) {
+        if (value == EnumAllele.Saplings.AVERAGE) {
+            return getUid("saplings", "Default", false);
+        }
+        if (value == EnumAllele.Saplings.HIGH) {
+            return getUid("saplings", "Double", false);
+        }
+        if (value == EnumAllele.Saplings.HIGHER) {
+            return getUid("saplings", "Triple", false);
+        }
+        return getUid("saplings", value.name());
+    }
+
+    public static String getUid(EnumAllele.Height value) {
+        if (value == EnumAllele.Height.AVERAGE) {
+            return getUid("height", "Max10", false);
+        }
+        return getUid("height", value.name());
+    }
+
+    public static String getUid(EnumAllele.Maturation value) {
+        return getUid("maturation", value.name());
+    }
+
+    public static String getUid(EnumAllele.Territory value) {
+        return getUid("territory", value.name());
+    }
+
+    public static String getUid(EnumAllele.Yield value) {
+        if (value == EnumAllele.Yield.AVERAGE) {
+            return getUid("yield", "Default", false);
+        }
+        return getUid("yield", value.name());
+    }
+
+    public static String getUid(EnumAllele.Fireproof value) {
+        return getUid("bool", value.name());
+    }
+
+    public static String getUid(EnumAllele.Flowering value) {
+        return getUid("flowering", value.name());
+    }
+
+    public static String getUid(EnumTolerance value) {
+        return getUid("tolerance", value.name());
+    }
+
+    public static String getUid(EnumAllele.Speed value) {
+        return getUid("speed", value.name());
+    }
+
+    protected static String getUid(String key, String valueName) {
+        return getUid(key, valueName, true);
+    }
+
+    private static String getUid(
+            String key,
+            String valueName,
+            boolean capitalize) {
+
+        if (capitalize) {
+            String lower = valueName.toLowerCase(Locale.ENGLISH);
+            StringBuilder result = new StringBuilder(lower.length());
+            boolean capitalizeNext = true;
+
+            for (int i = 0; i < lower.length(); i++) {
+                char character = lower.charAt(i);
+
+                if (character == '_') {
+                    capitalizeNext = true;
+                    continue;
+                }
+
+                result.append(capitalizeNext
+                        ? Character.toUpperCase(character)
+                        : character);
+
+                capitalizeNext = false;
+            }
+
+            valueName = result.toString();
+        }
+
+        valueName = UID_SEPARATOR.matcher(valueName).replaceAll("");
+        return "dragonshoard.forestry." + key + valueName;
+    }
+
+    private static String toAlleleDisplay(String key, String valueName) {
+        return toAlleleDisplayInternal(key, valueName);
+    }
+
+    private static String toAlleleDisplay(String valueName) {
+        return toAlleleDisplayInternal(null, valueName);
+    }
+
+    private static String toAlleleDisplayInternal(
+            String key,
+            String valueName) {
+
+        String name = valueName.toLowerCase(Locale.ENGLISH)
+                .replace("_", "");
+
+        String translationKey = key == null
+                ? "dragonshoard.forestry.allele." + name
+                : "dragonshoard.forestry.allele." + key + '.' + name;
+
+        return Translator.translateToLocal(translationKey);
+    }
+
 }

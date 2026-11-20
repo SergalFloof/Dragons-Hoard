@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import com.mojang.authlib.GameProfile;
 

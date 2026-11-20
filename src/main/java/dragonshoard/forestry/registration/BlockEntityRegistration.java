@@ -19,14 +19,8 @@ import dragonshoard.forestry.apiculture.tiles.TileCandle;
 import dragonshoard.forestry.arboriculture.tiles.TileFruitPod;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
+import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
-import dragonshoard.forestry.cultivation.tiles.TileBog;
-import dragonshoard.forestry.cultivation.tiles.TileArboretum;
-import dragonshoard.forestry.cultivation.tiles.TileFarmCrops;
-import dragonshoard.forestry.cultivation.tiles.TileFarmMushroom;
-import dragonshoard.forestry.cultivation.tiles.TileFarmGourd;
-import dragonshoard.forestry.cultivation.tiles.TileFarmNether;
-import dragonshoard.forestry.cultivation.tiles.TileFarmEnder;
 import dragonshoard.forestry.factory.tiles.TileFabricator;
 import dragonshoard.forestry.factory.tiles.TileRaintank;
 import dragonshoard.forestry.factory.tiles.TileBottler;
@@ -43,13 +37,13 @@ import dragonshoard.forestry.farming.tiles.TileFarmPlain;
 import dragonshoard.forestry.farming.tiles.TileFarmValve;
 import dragonshoard.forestry.factory.tiles.TileMillRainmaker;
 import dragonshoard.forestry.core.tiles.TileAnalyzer;
-import dragonshoard.forestry.core.tiles.TileEscritoire;
 import dragonshoard.forestry.apiculture.tiles.TileApiary;
 import dragonshoard.forestry.apiculture.tiles.TileBeeHouse;
 import dragonshoard.forestry.apiculture.tiles.TileApiaristChest;
 import dragonshoard.forestry.arboriculture.tiles.TileArboristChest;
 import dragonshoard.forestry.database.tiles.TileDatabase;
 import dragonshoard.forestry.worktable.tiles.TileWorktable;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.energy.tiles.TileEngineBiogas;
 import dragonshoard.forestry.energy.tiles.TileEngineClockwork;
@@ -96,6 +90,18 @@ public final class BlockEntityRegistration {
                     () -> BlockEntityType.Builder.of(
                             BlockEntityRegistration::createAlvearyPlain,
                             BlockRegistration.ALVEARY_PLAIN.get()
+                    ).build(null)
+            );
+    public static final RegistryObject<BlockEntityType<TileEntityMetadata>> METADATA =
+            BLOCK_ENTITIES.register(
+                    "metadata",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new TileEntityMetadata(
+                                    METADATA.get(),
+                                    pos,
+                                    state
+                            ),
+                            BotanyBlockRegistration.STAINED_GLASS.get()
                     ).build(null)
             );
 

@@ -1,8 +1,5 @@
 package dragonshoard.binnie.extratrees.blocks.decor;
 
-import dragonshoard.binnie.core.block.BlockMetadata;
-import dragonshoard.binnie.core.block.IBlockMetadata;
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.core.models.DefaultStateMapper;
 import dragonshoard.binnie.core.models.ModelManager;
 import dragonshoard.binnie.core.util.I18N;
@@ -14,6 +11,9 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.core.blocks.BlockMetadata;
+import dragonshoard.forestry.core.blocks.IBlockMetadata;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
 import dragonshoard.forestry.core.models.BlockModelEntry;

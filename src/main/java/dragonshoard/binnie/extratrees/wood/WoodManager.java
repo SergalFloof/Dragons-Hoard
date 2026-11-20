@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extratrees.wood;
 
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.binnie.extratrees.api.CarpentryManager;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
@@ -14,6 +13,7 @@ import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;

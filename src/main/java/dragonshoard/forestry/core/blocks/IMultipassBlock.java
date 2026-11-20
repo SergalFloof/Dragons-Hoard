@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.block;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;

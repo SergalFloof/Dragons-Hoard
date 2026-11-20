@@ -2,7 +2,6 @@ package dragonshoard.binnie.genetics.integration.jei.inoculator;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.genetics.Gene;
 import dragonshoard.binnie.genetics.genetics.Engineering;
 import dragonshoard.binnie.genetics.item.ItemSerum;
 import dragonshoard.binnie.genetics.item.ItemSerumArray;
@@ -11,6 +10,7 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.core.genetics.Gene;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 

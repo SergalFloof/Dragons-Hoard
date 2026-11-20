@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.genetics;
+package dragonshoard.forestry.core.genetics;
 
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;

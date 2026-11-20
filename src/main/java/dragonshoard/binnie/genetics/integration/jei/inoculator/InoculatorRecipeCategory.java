@@ -1,6 +1,5 @@
 package dragonshoard.binnie.genetics.integration.jei.inoculator;
 
-import dragonshoard.binnie.core.genetics.Gene;
 import dragonshoard.binnie.genetics.Genetics;
 import dragonshoard.binnie.genetics.integration.jei.GeneticsJeiPlugin;
 import dragonshoard.binnie.genetics.integration.jei.RecipeUids;
@@ -11,6 +10,7 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.Gene;
 import mezz.jei.api.gui.IDrawable;
 import mezz.jei.api.gui.IDrawableAnimated;
 import mezz.jei.api.gui.IGuiFluidStackGroup;

@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.machine.acclimatiser;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.genetics.Tolerance;
 import dragonshoard.binnie.core.liquid.FluidContainerType;
 import dragonshoard.binnie.core.util.ItemStackUtil;
 import dragonshoard.binnie.genetics.api.acclimatiser.IToleranceType;
@@ -12,6 +11,7 @@ import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.core.genetics.Tolerance;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;

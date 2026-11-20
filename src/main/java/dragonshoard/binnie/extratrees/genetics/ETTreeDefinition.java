@@ -1,7 +1,6 @@
 package dragonshoard.binnie.extratrees.genetics;
 
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.genetics.ForestryAllele;
 import dragonshoard.binnie.extratrees.gen.BinnieWorldGenTree;
 import dragonshoard.binnie.extratrees.gen.WorldGenAlder;
 import dragonshoard.binnie.extratrees.gen.WorldGenApple;
@@ -59,6 +58,7 @@ import dragonshoard.forestry.arboriculture.genetics.Tree;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenLemon;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPlum;
+import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import net.minecraft.block.Block;

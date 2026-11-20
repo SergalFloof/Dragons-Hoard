@@ -1,6 +1,5 @@
 package dragonshoard.binnie.core;
 
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.core.config.ConfigurationMain;
 import dragonshoard.binnie.core.config.ConfigurationMods;
 import dragonshoard.binnie.core.gui.BinnieCoreGUI;
@@ -8,9 +7,6 @@ import dragonshoard.binnie.core.gui.BinnieGUIHandler;
 import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.gui.minecraft.ModuleCraftGUI;
 import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
-import dragonshoard.binnie.core.item.ItemFieldKit;
-import dragonshoard.binnie.core.item.ItemGenesis;
-import dragonshoard.binnie.core.item.ModuleItems;
 import dragonshoard.binnie.core.liquid.FluidContainerType;
 import dragonshoard.binnie.core.liquid.ItemFluidContainer;
 import dragonshoard.binnie.core.machines.MachineGroup;
@@ -28,6 +24,10 @@ import dragonshoard.binnie.core.util.MigrationUtil;
 import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.modules.IModuleContainer;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.items.ItemFieldKit;
+import dragonshoard.forestry.core.items.ItemGenesis;
+import dragonshoard.forestry.core.items.ModuleItems;
 import dragonshoard.forestry.core.proxy.IProxy;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.ModelBakeEvent;

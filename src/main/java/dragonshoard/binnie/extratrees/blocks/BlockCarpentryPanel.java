@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.binnie.core.block.BlockMetadata;
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.design.DesignHelper;
 import dragonshoard.binnie.design.blocks.DesignBlock;
 import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
+import dragonshoard.forestry.core.blocks.BlockMetadata;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;

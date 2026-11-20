@@ -1,15 +1,15 @@
 package dragonshoard.binnie.extratrees.models;
 
-import dragonshoard.binnie.core.block.TileEntityMetadata;
-import dragonshoard.binnie.core.models.AABBModelBaker;
 import dragonshoard.binnie.core.models.ModelManager;
 import dragonshoard.binnie.extratrees.blocks.decor.BlockMultiFence;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.forestry.api.core.IModelBaker;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
 import dragonshoard.forestry.core.models.ModelBlockCached;
+import dragonshoard.forestry.core.models.baker.AABBModelBaker;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.state.IBlockState;

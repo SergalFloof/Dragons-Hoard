@@ -3,7 +3,6 @@ package dragonshoard.binnie.genetics.machine.craftgui;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.genetics.Gene;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
@@ -12,6 +11,7 @@ import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.genetics.genetics.GeneTracker;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.core.genetics.Gene;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;

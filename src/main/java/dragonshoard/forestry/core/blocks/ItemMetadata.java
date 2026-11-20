@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.block;
+package dragonshoard.forestry.core.blocks;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

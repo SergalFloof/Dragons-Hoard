@@ -2,9 +2,6 @@ package dragonshoard.forestry.botany.genetics;
 
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.genetics.BreedingSystem;
-import dragonshoard.binnie.core.genetics.ForestryAllele;
-import dragonshoard.binnie.core.genetics.Tolerance;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.texture.BinnieCoreTexture;
@@ -26,6 +23,9 @@ import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
 import dragonshoard.forestry.botany.core.BotanyCore;
+import dragonshoard.forestry.core.genetics.BreedingSystem;
+import dragonshoard.forestry.core.genetics.ForestryAllele;
+import dragonshoard.forestry.core.genetics.Tolerance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 

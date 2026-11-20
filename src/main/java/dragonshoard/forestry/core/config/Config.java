@@ -39,6 +39,11 @@ public class Config {
     public static final String CATEGORY_COMMON = "common";
     public static final String CATEGORY_FLUIDS = "fluids";
     public static final String CATEGORY_FARM = "farm";
+ // Binnie module settings
+    public static boolean extraBees = true;
+    public static boolean extraTrees = true;
+    public static boolean botany = true;
+    public static boolean genetics = true;
 
     private static final String[] GAME_MODES = {
             "EASY", "NORMAL", "HARD", "OP"
@@ -218,6 +223,12 @@ public class Config {
 
         doRetrogen = COMMON.doRetrogen.get();
         forceRetrogen = COMMON.forceRetrogen.get();
+        
+     // Binnie module settings
+        extraBees = COMMON.extraBees.get();
+        extraTrees = COMMON.extraTrees.get();
+        botany = COMMON.botany.get();
+        genetics = COMMON.genetics.get();
 
         if (forceRetrogen) {
             Log.info("Enabled force retrogen.");
@@ -456,6 +467,12 @@ public class Config {
         private final ForgeConfigSpec.BooleanValue generateApatiteOre;
         private final ForgeConfigSpec.BooleanValue generateCopperOre;
         private final ForgeConfigSpec.BooleanValue generateTinOre;
+        
+     // Binnie module settings
+        private final ForgeConfigSpec.BooleanValue extraBees;
+        private final ForgeConfigSpec.BooleanValue extraTrees;
+        private final ForgeConfigSpec.BooleanValue botany;
+        private final ForgeConfigSpec.BooleanValue genetics;
 
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionBlacklist;
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionWhitelist;
@@ -721,6 +738,22 @@ public class Config {
                     "blacklist",
                     List.of()
             );
+            
+            builder.push("modules");
+
+            builder.comment("Enables the Extra Bees module.");
+            extraBees = builder.define("extraBees", true);
+
+            builder.comment("Enables the Extra Trees module.");
+            extraTrees = builder.define("extraTrees", true);
+
+            builder.comment("Enables the Botany module.");
+            botany = builder.define("botany", true);
+
+            builder.comment("Enables the Genetics module.");
+            genetics = builder.define("genetics", true);
+
+            builder.pop();
 
             for (HiveType type : HiveType.values()) {
                 String category = "world.generate.hives." + type.getSerializedName();

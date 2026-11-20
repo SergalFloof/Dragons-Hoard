@@ -1,6 +1,5 @@
 package dragonshoard.binnie.genetics.machine.isolator;
 
-import dragonshoard.binnie.core.genetics.Gene;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.MachineUtil;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
@@ -16,6 +15,7 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IGenome;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.Gene;
 import net.minecraft.item.ItemStack;
 
 import java.util.Random;

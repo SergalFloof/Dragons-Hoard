@@ -1,12 +1,9 @@
 
-package dragonshoard.binnie.core.models;
+package dragonshoard.forestry.core.models.baker;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
 import dragonshoard.forestry.core.models.ModelManager;
-import dragonshoard.forestry.core.models.baker.ModelBakerFace;
-import dragonshoard.forestry.core.models.baker.ModelBakerModel;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;

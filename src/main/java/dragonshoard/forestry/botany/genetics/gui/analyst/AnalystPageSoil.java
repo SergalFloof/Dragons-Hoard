@@ -4,7 +4,6 @@ package dragonshoard.forestry.botany.genetics.gui.analyst;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.genetics.Tolerance;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.ControlToleranceBar;
@@ -21,6 +20,7 @@ import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
+import dragonshoard.forestry.core.genetics.Tolerance;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 

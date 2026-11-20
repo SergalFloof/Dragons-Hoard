@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.block;
+package dragonshoard.forestry.core.blocks;
 
 import com.google.common.base.Preconditions;
 

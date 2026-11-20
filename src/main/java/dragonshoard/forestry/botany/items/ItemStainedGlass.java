@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.block.ItemMetadata;
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
+import dragonshoard.forestry.core.blocks.ItemMetadata;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.items.IColoredItem;
 
 import net.minecraft.world.item.ItemStack;

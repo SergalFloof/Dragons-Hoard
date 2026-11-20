@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.genetics;
 
 import dragonshoard.binnie.core.api.genetics.IGene;
-import dragonshoard.binnie.core.genetics.Gene;
 import dragonshoard.binnie.core.network.packet.MessageNBT;
 import dragonshoard.binnie.genetics.Genetics;
 import dragonshoard.binnie.genetics.core.GeneticsPacket;
@@ -10,6 +9,7 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.Gene;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
