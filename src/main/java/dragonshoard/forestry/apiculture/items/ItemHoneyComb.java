@@ -1,29 +1,19 @@
+
 package dragonshoard.forestry.apiculture.items;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemForestry;
 
-public class ItemHoneyComb extends ItemForestry
-        implements IColoredItem, IItemModelRegister {
+public class ItemHoneyComb extends ItemForestry implements IColoredItem {
 
     public ItemHoneyComb() {
         super();
-    }
-
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        // The model uses item-property overrides registered by ProxyRenderClient.
-        manager.registerItemModel(item, 0, "bee_combs");
     }
 
     @Override

@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -28,17 +26,11 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.phys.BlockHitResult;
-
 import net.minecraft.world.level.block.BonemealableBlock;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
-
-public class BlockMushroom extends BushBlock implements IItemModelRegister, BonemealableBlock {
+public class BlockMushroom extends BushBlock implements BonemealableBlock {
 
     public static final EnumProperty<MushroomType> VARIANT =
             EnumProperty.create("mushroom", MushroomType.class);
@@ -220,9 +212,4 @@ public class BlockMushroom extends BushBlock implements IItemModelRegister, Bone
         generateGiantMushroom(level, pos, state, random);
     }
 
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "minecraft", "brown_mushroom");
-        manager.registerItemModel(item, 1, "minecraft", "red_mushroom");
-    }
 }

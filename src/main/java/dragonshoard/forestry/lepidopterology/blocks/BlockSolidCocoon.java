@@ -7,9 +7,7 @@ import java.util.function.Supplier;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -26,13 +24,11 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.lepidopterology.genetics.alleles.AlleleButterflyCocoon;
 import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
 import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
 
-public class BlockSolidCocoon extends Block implements EntityBlock, IItemModelRegister {
+public class BlockSolidCocoon extends Block implements EntityBlock {
 
     private static final PropertyCocoon COCOON =
             AlleleButterflyCocoon.COCOON;
@@ -153,10 +149,4 @@ public class BlockSolidCocoon extends Block implements EntityBlock, IItemModelRe
         }
     }
 
-    /* MODELS */
-
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "cocoon_late");
-    }
 }

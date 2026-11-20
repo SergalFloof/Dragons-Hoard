@@ -33,7 +33,6 @@ import net.minecraftforge.common.ToolActions;
 
 import dragonshoard.forestry.api.arboriculture.IToolGrafter;
 import dragonshoard.forestry.api.arboriculture.ITree;
-import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.arboriculture.LeafDecayHelper;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.registration.BlockRegistration;
@@ -41,7 +40,7 @@ import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.proxy.Proxies;
 
 public abstract class BlockAbstractLeaves extends Block
-        implements IItemModelRegister, IColoredBlock, IForgeShearable {
+        implements IColoredBlock, IForgeShearable {
 
     public static final int FOLIAGE_COLOR_INDEX = 0;
     public static final int FRUIT_COLOR_INDEX = 2;

@@ -18,6 +18,7 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.function.Function;
@@ -146,31 +147,6 @@ public class ProxyRenderClient extends ProxyRender {
         // These deferred-registered block items implement IItemModelRegister,
         // but they are not added to ModelManager's legacy registration set.
         // Register their existing inventory models explicitly.
-        ModelManager.getInstance().registerItemModel(
-                BlockRegistration.RESOURCES_COPPER.get().asItem(),
-                0,
-                "resources_copper"
-        );
-        ModelManager.getInstance().registerItemModel(
-                BlockRegistration.RESOURCES_APATITE.get().asItem(),
-                0,
-                "resources_apatite"
-        );
-        ModelManager.getInstance().registerItemModel(
-                BlockRegistration.RESOURCES_TIN.get().asItem(),
-                0,
-                "resources_tin"
-        );
-        ModelManager.getInstance().registerItemModel(
-                BlockRegistration.BOG_EARTH.get().asItem(),
-                0,
-                "bog_earth"
-        );
-        ModelManager.getInstance().registerItemModel(
-                BlockRegistration.HUMUS.get().asItem(),
-                0,
-                "humus"
-        );
 
         ModelManager.getInstance().registerItemModel(
                 BlockRegistration.RESOURCE_STORAGE_APATITE.get().asItem(),
@@ -331,6 +307,19 @@ public class ProxyRenderClient extends ProxyRender {
 
                     return 0.0F;
                 }
+                
+                
+        );
+        
+     // Pipette filled-state model predicate.
+        ItemProperties.register(
+                ItemRegistration.PIPETTE.get(),
+                new ResourceLocation(Constants.MOD_ID, "filled"),
+                (stack, level, entity, seed) ->
+                        FluidUtil.getFluidContained(stack)
+                                .filter(fluid -> !fluid.isEmpty())
+                                .map(fluid -> 1.0F)
+                                .orElse(0.0F)
         );
     }
 

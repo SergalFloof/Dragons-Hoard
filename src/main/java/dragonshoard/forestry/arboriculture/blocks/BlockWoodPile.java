@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -21,9 +20,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -35,12 +32,10 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.forestry.api.arboriculture.ICharcoalManager;
 import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.registration.BlockRegistration;
 
-public class BlockWoodPile extends Block implements IItemModelRegister {
+public class BlockWoodPile extends Block {
 
     public static final BooleanProperty IS_ACTIVE =
             BooleanProperty.create("active");
@@ -300,11 +295,7 @@ public class BlockWoodPile extends Block implements IItemModelRegister {
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
-    }
+   
 
     private float getCharcoalAmount(Level level, BlockPos pos) {
         float charcoalAmount = 0.0F;

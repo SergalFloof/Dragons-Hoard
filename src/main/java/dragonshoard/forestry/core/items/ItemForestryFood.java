@@ -1,14 +1,11 @@
+
 package dragonshoard.forestry.core.items;
 
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
-
-public class ItemForestryFood extends ItemForestry implements IItemModelRegister {
+public class ItemForestryFood extends ItemForestry {
 
     private boolean isDrink = false;
 
@@ -17,12 +14,16 @@ public class ItemForestryFood extends ItemForestry implements IItemModelRegister
     }
 
     public ItemForestryFood(int heal, float saturation) {
-        super(new Item.Properties().food(
+        super(new Properties().food(
                 new FoodProperties.Builder()
                         .nutrition(heal)
                         .saturationMod(saturation)
                         .build()
         ));
+    }
+
+    protected ItemForestryFood(FoodProperties foodProperties) {
+        super(new Properties().food(foodProperties));
     }
 
     @Override
@@ -33,14 +34,5 @@ public class ItemForestryFood extends ItemForestry implements IItemModelRegister
     public ItemForestryFood setIsDrink() {
         isDrink = true;
         return this;
-    }
-
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
-    }
-    
-    protected ItemForestryFood(FoodProperties foodProperties) {
-        super(new Item.Properties().food(foodProperties));
     }
 }

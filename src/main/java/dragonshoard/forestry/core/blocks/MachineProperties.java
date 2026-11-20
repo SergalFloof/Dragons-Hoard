@@ -2,14 +2,9 @@ package dragonshoard.forestry.core.blocks;
 
 import java.util.function.Supplier;
 
-import com.google.common.base.Preconditions;
-
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -20,10 +15,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.tiles.TileForestry;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.BlockUtil;
@@ -94,17 +85,7 @@ public class MachineProperties<T extends TileForestry>
         MigrationHelper.addTileRemappingName(name, name);
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        ResourceLocation registryName = BuiltInRegistries.ITEM.getKey(item);
-
-        Preconditions.checkNotNull(
-                registryName,
-                "No registry name for item");
-
-        manager.registerItemModel(item, 0, registryName.getPath());
-    }
+    
 
     @Nullable
     @Override

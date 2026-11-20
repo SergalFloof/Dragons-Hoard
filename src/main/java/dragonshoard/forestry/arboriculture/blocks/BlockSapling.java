@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -33,18 +34,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
+import dragonshoard.forestry.core.models.IItemModelProvider;
+import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
 public class BlockSapling extends BlockTreeContainer
-implements EntityBlock, BonemealableBlock, IItemModelRegister {
+implements EntityBlock, BonemealableBlock, IItemModelProvider {
 
     protected static final VoxelShape SAPLING_SHAPE =
             Block.box(1.6D, 0.0D, 1.6D, 14.4D, 12.8D, 14.4D);
@@ -114,10 +112,7 @@ implements EntityBlock, BonemealableBlock, IItemModelRegister {
     /* MODELS */
 
     @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(
-            net.minecraft.world.item.Item item,
-            IModelManager manager) {
+    public void registerModel(Item item, ModelManager manager) {
         manager.registerItemModel(item, 0, "germlings/sapling.tree_larch");
     }
 

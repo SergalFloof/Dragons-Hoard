@@ -14,15 +14,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.core.owner.IOwnedTile;
 import dragonshoard.forestry.core.owner.IOwnerHandler;
 import dragonshoard.forestry.core.tiles.TileForestry;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.Log;
 
-public abstract class BlockForestry extends BaseEntityBlock
-        implements IItemModelRegister {
+public abstract class BlockForestry extends BaseEntityBlock {
 
     protected BlockForestry(BlockBehaviour.Properties properties) {
         super(properties.strength(1.5F));

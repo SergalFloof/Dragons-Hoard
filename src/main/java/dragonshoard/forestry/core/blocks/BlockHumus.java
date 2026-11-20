@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -15,7 +14,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.SandBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -23,15 +21,10 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.PlantType;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
 
-public class BlockHumus extends Block implements IItemModelRegister {
+public class BlockHumus extends Block  {
 
     private static final int DEGRADE_DELIMITER =
             Config.humusDegradeDelimiter;
@@ -154,14 +147,5 @@ public class BlockHumus extends Block implements IItemModelRegister {
                 || plantType == PlantType.PLAINS;
     }
 
-    /**
-     * Register the humus item model.
-     *
-     * Degradation is a placed-block state and is not item metadata.
-     */
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "soil/humus");
-    }
+    
 }

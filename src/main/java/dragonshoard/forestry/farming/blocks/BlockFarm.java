@@ -5,7 +5,6 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -13,10 +12,6 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.blocks.BlockStructure;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
@@ -97,9 +92,4 @@ public class BlockFarm extends BlockStructure {
         return RenderShape.MODEL;
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        // Farm block item models are registered through the model manager.
-    }
 }

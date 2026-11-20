@@ -7,8 +7,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -23,11 +21,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.server.level.ServerLevel;
 
 import net.minecraftforge.common.IPlantable;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.config.Constants;
 
@@ -35,7 +28,7 @@ import dragonshoard.forestry.core.config.Constants;
  * Bog earth, which becomes peat when sufficiently moistened.
  */
 public class BlockBogEarth extends Block
-        implements IItemModelRegister, IBlockWithMeta {
+        implements  IBlockWithMeta {
 
     private static final int MATURITY_DELIMITER = 3;
 
@@ -188,9 +181,5 @@ public class BlockBogEarth extends Block
         return new ItemStack(this, amount);
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "soil/bog");
-    }
+    
 }

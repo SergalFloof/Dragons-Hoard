@@ -9,8 +9,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import dragonshoard.forestry.apiculture.entities.EntityMinecartApiary;
-import dragonshoard.forestry.apiculture.entities.EntityMinecartBeehouse;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
@@ -22,37 +20,7 @@ public final class EntityRegistration {
                     Constants.MOD_ID
             );
 
-    /**
-     * Bee house minecart entity.
-     */
-    public static final RegistryObject<EntityType<EntityMinecartBeehouse>>
-            BEEHOUSE_MINECART = ENTITY_TYPES.register(
-                    "cart.beehouse",
-                    () -> EntityType.Builder.of(
-                                    EntityMinecartBeehouse::new,
-                                    MobCategory.MISC
-                            )
-                            .sized(0.98F, 0.7F)
-                            .clientTrackingRange(16)
-                            .updateInterval(3)
-                            .build("cart.beehouse")
-            );
-
-    /**
-     * Apiary minecart entity.
-     */
-    public static final RegistryObject<EntityType<EntityMinecartApiary>>
-            APIARY_MINECART = ENTITY_TYPES.register(
-                    "cart.apiary",
-                    () -> EntityType.Builder.of(
-                                    EntityMinecartApiary::new,
-                                    MobCategory.MISC
-                            )
-                            .sized(0.98F, 0.7F)
-                            .clientTrackingRange(16)
-                            .updateInterval(3)
-                            .build("cart.apiary")
-            );
+   
 
     /**
      * Butterfly entity.

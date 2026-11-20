@@ -13,11 +13,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.item.Item;
-import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
@@ -166,23 +161,5 @@ public abstract class BlockDefaultLeaves extends BlockAbstractLeaves {
                 .getColor(false);
     }
     
-    /* MODELS */
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        for (BlockState state : stateDefinition.getPossibleStates()) {
-        	int meta = getVariant().getAllowedValues()
-        	        .stream()
-        	        .filter(variant -> variant.equals(state.getValue(getVariant())))
-        	        .findFirst()
-        	        .map(tree -> new ArrayList<>(getVariant().getAllowedValues()).indexOf(tree))
-        	        .orElse(0);
-
-            manager.registerItemModel(
-                    item,
-                    meta,
-                    "leaves.default." + blockNumber);
-        }
-    }
 }

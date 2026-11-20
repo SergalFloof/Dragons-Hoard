@@ -20,7 +20,6 @@ import dragonshoard.forestry.apiculture.items.ItemHabitatLocator;
 import dragonshoard.forestry.apiculture.items.ItemHiveFrame;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
 import dragonshoard.forestry.apiculture.items.ItemImprinter;
-import dragonshoard.forestry.apiculture.items.ItemMinecartBeehouse;
 import dragonshoard.forestry.apiculture.items.ItemPollenCluster;
 import dragonshoard.forestry.apiculture.items.ItemPropolis;
 import dragonshoard.forestry.apiculture.items.ItemSmoker;
@@ -269,8 +268,6 @@ public final class ItemRegistration {
     public static final RegistryObject<Item> IMPRINTER =
             register("imprinter", ItemImprinter::new);
 
-    public static final RegistryObject<Item> BEEHOUSE_MINECART =
-            register("cart_beehouse", ItemMinecartBeehouse::new);
 
     /* Apiculture: Frames */
 

@@ -174,8 +174,5 @@ public class BlockGeneticFilter extends BlockForestry {
         return true;
     }
 
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        // The item model is supplied by the block's model JSON.
-    }
+    
 }

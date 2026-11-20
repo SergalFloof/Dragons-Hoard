@@ -7,7 +7,6 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Mirror;
@@ -30,7 +29,6 @@ import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import net.minecraftforge.fluids.FluidUtil;
 
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.tiles.TileBase;
@@ -285,11 +283,6 @@ public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
         blockType.getMachineProperties().registerTileEntity();
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        blockType.getMachineProperties().registerModel(item, manager);
-    }
 
     @Override
     @OnlyIn(Dist.CLIENT)

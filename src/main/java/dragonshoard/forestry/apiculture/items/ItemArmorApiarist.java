@@ -3,6 +3,8 @@ package dragonshoard.forestry.apiculture.items;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
@@ -17,18 +19,13 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
 
-import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
-
 import dragonshoard.forestry.api.apiculture.ApicultureCapabilities;
 import dragonshoard.forestry.api.arboriculture.ArboricultureCapabilities;
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.apiculture.capabilities.ArmorApiarist;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.registration.ItemRegistration;
 
-public class ItemArmorApiarist extends ArmorItem implements IItemModelRegister {
+public class ItemArmorApiarist extends ArmorItem {
 
     private static final ArmorMaterial APIARIST_ARMOR = new ArmorMaterial() {
 
@@ -113,11 +110,6 @@ public class ItemArmorApiarist extends ArmorItem implements IItemModelRegister {
 
         return Constants.MOD_ID + ":"
                 + Constants.TEXTURE_APIARIST_ARMOR_PRIMARY;
-    }
-
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
     }
 
     @Override

@@ -11,7 +11,8 @@ import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
-
+import dragonshoard.forestry.core.models.IItemModelProvider;
+import dragonshoard.forestry.core.models.ModelManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -39,7 +40,7 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 
 public abstract class BlockDecorativeLeaves extends Block
-        implements IItemModelRegister, IColoredBlock, IForgeShearable {
+implements IItemModelProvider, IColoredBlock, IForgeShearable {
 
     private static final int VARIANTS_PER_BLOCK = 16;
 
@@ -137,12 +138,12 @@ public abstract class BlockDecorativeLeaves extends Block
     /* MODELS */
 
     @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
+    public void registerModel(Item item, ModelManager manager) {
         manager.registerItemModel(
                 item,
                 0,
-                "leaves.decorative." + blockNumber);
+                "leaves.decorative." + blockNumber
+        );
     }
 
     /* FIRE PROPERTIES */

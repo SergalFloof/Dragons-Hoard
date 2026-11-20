@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,8 +26,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
@@ -37,7 +34,7 @@ import dragonshoard.forestry.lepidopterology.genetics.alleles.AlleleButterflyCoc
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
 import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
 
-public class BlockCocoon extends Block implements EntityBlock, IItemModelRegister {
+public class BlockCocoon extends Block implements EntityBlock {
 
     public static final VoxelShape BOUNDING_BOX =
             Block.box(5.0D, 5.0D, 5.0D, 11.0D, 16.0D, 11.0D);
@@ -204,10 +201,4 @@ public class BlockCocoon extends Block implements EntityBlock, IItemModelRegiste
         return stack;
     }
 
-    /* MODELS */
-
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "cocoon_late");
-    }
 }

@@ -41,6 +41,7 @@ import dragonshoard.forestry.core.items.IColoredItem;
 public class ModelManager implements IModelManager {
 
     private static final ModelManager INSTANCE = new ModelManager();
+    private final Set<IItemModelProvider> itemModelProviders = new HashSet<>();
 
     /* CUSTOM MODELS */
     private final List<BlockModelEntry> customBlockModels = new ArrayList<>();
@@ -145,6 +146,9 @@ public class ModelManager implements IModelManager {
         if (block instanceof IColoredBlock coloredBlock) {
             blockColorList.add(coloredBlock);
         }
+        if (block instanceof IItemModelProvider provider) {
+            itemModelProviders.add(provider);
+        }
     }
 
     public void registerItemClient(Item item) {
@@ -154,6 +158,9 @@ public class ModelManager implements IModelManager {
 
         if (item instanceof IColoredItem coloredItem) {
             itemColorList.add(coloredItem);
+        }
+        if (item instanceof IItemModelProvider provider) {
+            itemModelProviders.add(provider);
         }
     }
 
@@ -174,6 +181,19 @@ public class ModelManager implements IModelManager {
 
         for (IStateMapperRegister register : stateMapperRegisters) {
             register.registerStateMapper();
+        }
+        for (IItemModelProvider provider : itemModelProviders) {
+            Item item = null;
+
+            if (provider instanceof Block block) {
+                item = block.asItem();
+            } else if (provider instanceof Item registeredItem) {
+                item = registeredItem;
+            }
+
+            if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                provider.registerModel(item, this);
+            }
         }
     }
 

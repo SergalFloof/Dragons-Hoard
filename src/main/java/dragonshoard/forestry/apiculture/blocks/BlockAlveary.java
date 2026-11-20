@@ -17,7 +17,6 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -36,7 +35,6 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.apiculture.multiblock.IAlvearyControllerInternal;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFan;
@@ -51,7 +49,6 @@ import dragonshoard.forestry.core.blocks.BlockStructure;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
-import dragonshoard.forestry.registration.BlockRegistration;
 
 
 public abstract class BlockAlveary extends BlockStructure
@@ -381,11 +378,7 @@ public abstract class BlockAlveary extends BlockStructure
         return false;
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        // Models are registered through block model resources.
-    }
+   
 
     @Override
     @OnlyIn(Dist.CLIENT)

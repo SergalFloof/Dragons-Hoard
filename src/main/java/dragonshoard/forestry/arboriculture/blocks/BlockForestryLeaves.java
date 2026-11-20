@@ -34,7 +34,6 @@ import net.minecraftforge.items.ItemHandlerHelper;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IToolScoop;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
@@ -145,15 +144,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
         }
     }
 
-    /* MODELS */
-
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(
-            net.minecraft.world.item.Item item,
-            IModelManager manager) {
-        manager.registerItemModel(item, 0, "leaves");
-    }
+    
 
     /* INTERACTION */
 

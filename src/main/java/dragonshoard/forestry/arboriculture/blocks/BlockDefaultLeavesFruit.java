@@ -11,7 +11,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -32,7 +31,6 @@ import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
 import dragonshoard.forestry.core.utils.NetworkUtil;
@@ -236,20 +234,7 @@ public abstract class BlockDefaultLeavesFruit extends BlockAbstractLeaves {
 
     /* MODELS */
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        List<PropertyTreeTypeFruit.LeafVariant> variants =
-                new ArrayList<>(getVariant().getAllowedValues());
-
-        for (int meta = 0; meta < variants.size(); meta++) {
-            manager.registerItemModel(
-                    item,
-                    meta,
-                    "leaves.default.fruit." + blockNumber
-            );
-        }
-    }
+    
 
     /* COLOR */
 

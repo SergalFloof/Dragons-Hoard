@@ -6,8 +6,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import dragonshoard.forestry.apiculture.entities.EntityMinecartApiary;
-import dragonshoard.forestry.apiculture.entities.EntityMinecartBeehouse;
 import dragonshoard.forestry.apiculture.items.ItemHabitatLocator;
 import dragonshoard.forestry.apiculture.items.ItemImprinter;
 import dragonshoard.forestry.apiculture.multiblock.TileAlveary;
@@ -107,10 +105,7 @@ public class GuiIdRegistry {
 			ItemForesterBook.class
 		));
 
-		registerGuiHandlers(GuiType.Entity, Arrays.asList(
-			EntityMinecartApiary.class,
-			EntityMinecartBeehouse.class
-		));
+		
 	}
 
 	private static void registerGuiHandlers(GuiType guiType, List<Class<? extends IGuiHandlerForestry>> guiHandlerClasses) {

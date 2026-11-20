@@ -4,7 +4,6 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -14,10 +13,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.tiles.TileForestry;
 
 public interface IMachineProperties<T extends TileForestry>
@@ -27,8 +22,6 @@ public interface IMachineProperties<T extends TileForestry>
 
     void registerTileEntity();
 
-    @OnlyIn(Dist.CLIENT)
-    void registerModel(Item item, IModelManager manager);
 
     @Nullable
     BlockEntity createTileEntity(BlockPos pos, BlockState state);

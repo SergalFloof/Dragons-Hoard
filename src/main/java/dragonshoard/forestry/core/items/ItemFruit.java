@@ -1,19 +1,18 @@
+
 package dragonshoard.forestry.core.items;
 
 import java.util.Locale;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.network.chat.Component;
 
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
 
-public class ItemFruit extends ItemForestry implements IItemModelRegister {
+public class ItemFruit extends ItemForestry {
 
     private static final String FRUIT_TAG = "ForestryFruit";
 
@@ -56,30 +55,20 @@ public class ItemFruit extends ItemForestry implements IItemModelRegister {
                 new FoodProperties.Builder()
                         .nutrition(1)
                         .saturationMod(0.2F)
-                        .build()));
+                        .build()
+        ));
     }
 
     /**
      * Creates a stack of the requested fruit variant.
-     *
-     * Minecraft 1.20.1 no longer supports the old metadata-based
-     * ItemStack constructor, so the variant is stored in the stack's tag.
+     * The variant is stored in the stack's tag.
      */
     public static ItemStack createStack(EnumFruit fruit, int amount) {
-        ItemStack stack = new ItemStack(
-                ItemRegistration.FRUITS.get(),
-                amount
-        );
+        ItemStack stack = new ItemStack(ItemRegistration.FRUITS.get(), amount);
 
-        stack.getOrCreateTag().putString(
-                FRUIT_TAG,
-                fruit.getSerializedName()
-        );
-
-        stack.getOrCreateTag().putInt(
-                "CustomModelData",
-                fruit.ordinal() + 1
-        );
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putString(FRUIT_TAG, fruit.getSerializedName());
+        tag.putInt("CustomModelData", fruit.ordinal() + 1);
 
         return stack;
     }
@@ -120,12 +109,5 @@ public class ItemFruit extends ItemForestry implements IItemModelRegister {
     @Override
     public String getDescriptionId(ItemStack stack) {
         return super.getDescriptionId();
-    }
-
-    @Override
-    public void registerModel(Item item, IModelManager manager) {
-        // All fruit variants share one item in 1.20.1. The CustomModelData
-        // tag selects the appropriate model through fruits.json overrides.
-        manager.registerItemModel(item, 0, "fruits");
     }
 }
