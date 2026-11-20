@@ -8,7 +8,7 @@ import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.core.machines.MachinePackage;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.api.core.ForestryAPI;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
 

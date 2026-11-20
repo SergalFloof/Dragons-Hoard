@@ -11,7 +11,6 @@ import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.blocks.BlockFlower;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.genetics.Flower;
-import dragonshoard.binnie.botany.genetics.FlowerDefinition;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.core.IItemModelRegister;
@@ -21,256 +20,323 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IPollinatable;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.items.IColoredItem;
-import net.minecraft.block.Block;
-import net.minecraft.block.SoundType;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegister {
-	private final EnumFlowerStage type;
-	private final String tag;
 
-	public ItemFlowerGE(String name, EnumFlowerStage type, String tag) {
-		this.type = type;
-		this.tag = tag;
-		setCreativeTab(CreativeTabBotany.INSTANCE);
-		setTranslationKey(name);
-		setRegistryName(name);
-		hasSubtypes = true;
-	}
+    private final EnumFlowerStage type;
+    private final String tag;
 
-	@Override
-	public boolean isDamageable() {
-		return false;
-	}
+    public ItemFlowerGE(String name, EnumFlowerStage type, String tag) {
+        super(new Item.Properties().stacksTo(64));
 
-	@Override
-	public boolean isRepairable() {
-		return false;
-	}
+        this.type = type;
+        this.tag = tag;
+    }
 
-	@Override
-	public boolean getShareTag() {
-		return true;
-	}
+    @Override
+    public boolean isRepairable(ItemStack stack) {
+        return false;
+    }
 
-	@Override
-	public boolean hasEffect(ItemStack itemstack) {
-		if (!itemstack.hasTagCompound()) {
-			return false;
-		}
-		IIndividual individual = getIndividual(itemstack);
-		return individual != null && individual.hasEffect();
-	}
+    @Override
+    public boolean isEnchantable(ItemStack stack) {
+        return false;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack itemStack, @Nullable World worldIn, List<String> list, ITooltipFlag flagIn) {
-		IFlower individual = (IFlower) getIndividual(itemStack);
-		if (individual == null) {
-			list.add(TextFormatting.DARK_RED + I18N.localise("item.botany.flower.destroy"));
-			return;
-		}
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        IIndividual individual = getIndividual(stack);
+        return individual != null && individual.hasEffect();
+    }
 
-		IFlowerGenome genome = individual.getGenome();
-		//Colors
-		String primaryColor = genome.getPrimaryColor().getColorName();
-		String secondaryColor = genome.getSecondaryColor().getColorName();
-		String stemColor = genome.getStemColor().getColorName();
-		String colorInfo;
-		if (!primaryColor.equals(secondaryColor)) {
-			colorInfo = I18N.localise("item.botany.grammar.flower.secondary", primaryColor, secondaryColor, stemColor);
-		} else {
-			colorInfo = I18N.localise("item.botany.grammar.flower", primaryColor, stemColor);
-		}
-		list.add(TextFormatting.YELLOW + colorInfo);
+    @Nullable
+    protected IIndividual getIndividual(ItemStack stack) {
+        if (!stack.hasTag()) {
+            return null;
+        }
 
-		if (individual.isAnalyzed()) {
-			if (GuiScreen.isShiftKeyDown()) {
-				individual.addTooltip(list);
-			} else {
-				list.add(TextFormatting.ITALIC + "<" + I18N.localise("for.gui.tooltip.tmi") + '>');
-			}
-		} else {
-			list.add('<' + I18N.localise("for.gui.unknown") + '>');
-		}
-	}
+        return new Flower(stack.getTag());
+    }
 
-	@Nullable
-	@Override
-	public String getCreatorModId(ItemStack itemStack) {
-		IIndividual individual = getIndividual(itemStack);
-		if (individual != null) {
-			IAlleleSpecies species = individual.getGenome().getPrimary();
-			return species.getModID();
-		}
-		return super.getCreatorModId(itemStack);
-	}
+    private IAlleleFlowerSpecies getPrimarySpecies(ItemStack stack) {
+        IFlower flower = BotanyCore.getFlowerRoot().getMember(stack);
 
-	@Nullable
-	protected IIndividual getIndividual(ItemStack itemstack) {
-		NBTTagCompound tagCompound = itemstack.getTagCompound();
-		if (tagCompound == null) {
-			return null;
-		}
-		return new Flower(tagCompound);
-	}
+        if (flower == null) {
+            return (IAlleleFlowerSpecies) BotanyCore.getFlowerRoot()
+                .getDefaultTemplate()[EnumFlowerChromosome.SPECIES.ordinal()];
+        }
 
-	private IAlleleFlowerSpecies getPrimarySpecies(ItemStack itemstack) {
-		IFlower flower = BotanyCore.getFlowerRoot().getMember(itemstack);
-		if (flower == null) {
-			return (IAlleleFlowerSpecies) BotanyCore.getFlowerRoot().getDefaultTemplate()[EnumFlowerChromosome.SPECIES.ordinal()];
-		}
-		return flower.getGenome().getPrimary();
-	}
+        return flower.getGenome().getPrimary();
+    }
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemstack) {
-		if (!itemstack.hasTagCompound()) {
-			return I18N.localise("item.botany.flower.corrupted.name");
-		}
-		IIndividual individual = getIndividual(itemstack);
-		if (individual != null) {
-			return individual.getDisplayName() + (!tag.isEmpty() ? ' ' + I18N.localise("item.botany." + tag + ".name") : "");
-		}
-		return I18N.localise("item.botany.flower.corrupted.name");
-	}
+    @Override
+    public Component getName(ItemStack stack) {
+        if (!stack.hasTag()) {
+            return Component.literal(I18N.localise("item.botany.flower.corrupted.name"));
+        }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			addCreativeItems(items, true);
-		}
-	}
+        IIndividual individual = getIndividual(stack);
 
-	public void addCreativeItems(NonNullList<ItemStack> itemList, boolean hideSecrets) {
-		for (IIndividual individual : BotanyCore.getFlowerRoot().getIndividualTemplates()) {
-			if (hideSecrets && individual.isSecret() && !Config.isDebug) {
-				continue;
-			}
-			itemList.add(BotanyCore.getFlowerRoot().getMemberStack(individual.copy(), type));
-		}
-	}
+        if (individual != null) {
+            String name = individual.getDisplayName();
 
-	@Override
-	public int getColorFromItemstack(ItemStack stack, int tintIndex) {
-		IFlower flower = BotanyCore.getFlowerRoot().getMember(stack);
-		if (flower == null) {
-			return 0xffffff;
-		}
-		if (tintIndex == 0) {
-			return flower.getGenome().getStemColor().getColor(flower.isWilted());
-		}
-		return (tintIndex == 1)
-			? flower.getGenome().getPrimaryColor().getColor(flower.isWilted())
-			: flower.getGenome().getSecondaryColor().getColor(flower.isWilted());
-	}
+            if (!tag.isEmpty()) {
+                name += " " + I18N.localise("item.botany." + tag + ".name");
+            }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		for (IFlowerType flowerType : (List<IFlowerType>) BlockFlower.FLOWER.getAllowedValues()) {
-			flowerType.registerModels(item, manager, type);
-		}
-		manager.registerItemModel(item, new BotanyMeshDefinition());
-	}
+            return Component.literal(name);
+        }
 
-	@Override
-	public EnumActionResult onItemUse(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-		ItemStack stack = player.getHeldItem(hand);
-		if (type == EnumFlowerStage.POLLEN) {
-			return pollinateFlower(world, pos, player, stack);
-		}
-		return placeFlower(player, stack, world, pos, hand, facing, hitX, hitY, hitZ);
-	}
+        return Component.literal(I18N.localise("item.botany.flower.corrupted.name"));
+    }
 
-	private EnumActionResult pollinateFlower(World world, BlockPos pos, EntityPlayer player, ItemStack stack) {
-		IFlower flower = BotanyAPI.flowerRoot.getMember(stack);
-		TileEntity target = world.getTileEntity(pos);
-		if (!(target instanceof IPollinatable)) {
-			return EnumActionResult.PASS;
-		}
-		IPollinatable pollinatable = (IPollinatable) target;
-		if (!pollinatable.canMateWith(flower)) {
-			return EnumActionResult.FAIL;
-		}
-		pollinatable.mateWith(flower);
-		if (!player.capabilities.isCreativeMode) {
-			stack.shrink(1);
-		}
-		return EnumActionResult.SUCCESS;
-	}
+    @Override
+    public void appendHoverText(
+        ItemStack stack,
+        @Nullable Level level,
+        List<Component> tooltip,
+        net.minecraft.world.item.TooltipFlag flag
+    ) {
+        IIndividual individual = getIndividual(stack);
 
-	private EnumActionResult placeFlower(EntityPlayer player, ItemStack stack, World world, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-		IBlockState blockState = world.getBlockState(pos);
-		Block block = blockState.getBlock();
+        if (!(individual instanceof IFlower flower)) {
+            tooltip.add(Component.literal(
+                I18N.localise("item.botany.flower.destroy")
+            ).withStyle(ChatFormatting.DARK_RED));
+            return;
+        }
 
-		if (!block.isReplaceable(world, pos)) {
-			pos = pos.offset(facing);
-		}
+        IFlowerGenome genome = flower.getGenome();
 
-		if (stack.getCount() != 0 && player.canPlayerEdit(pos, facing, stack) && world.mayPlace(ModuleFlowers.flower, pos, false, facing, null)) {
-			int i = getMetadata(stack.getMetadata());
-			IBlockState stateForPlacement = ModuleFlowers.flower.getStateForPlacement(world, pos, facing, hitX, hitY, hitZ, i, player, hand);
+        String primaryColor = genome.getPrimaryColor().getColorName();
+        String secondaryColor = genome.getSecondaryColor().getColorName();
+        String stemColor = genome.getStemColor().getColorName();
 
-			if (placeBlockAt(stack, player, world, pos, facing, hitX, hitY, hitZ, stateForPlacement)) {
-				SoundType soundType = block.getSoundType(stateForPlacement, world, pos, player);
-				world.playSound(player, pos, soundType.getPlaceSound(), SoundCategory.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
-				stack.shrink(1);
-			}
+        String colorInfo;
 
-			return EnumActionResult.SUCCESS;
-		}
-		return EnumActionResult.FAIL;
-	}
+        if (!primaryColor.equals(secondaryColor)) {
+            colorInfo = I18N.localise(
+                "item.botany.grammar.flower.secondary",
+                primaryColor,
+                secondaryColor,
+                stemColor
+            );
+        } else {
+            colorInfo = I18N.localise(
+                "item.botany.grammar.flower",
+                primaryColor,
+                stemColor
+            );
+        }
 
-	public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, BlockPos pos, EnumFacing side, float hitX, float hitY, float hitZ, IBlockState newState) {
-		if (!world.setBlockState(pos, newState, 3)) {
-			return false;
-		}
+        tooltip.add(Component.literal(colorInfo).withStyle(ChatFormatting.YELLOW));
 
-		IBlockState state = world.getBlockState(pos);
-		if (state.getBlock() == ModuleFlowers.flower) {
-			ItemBlock.setTileEntityNBT(world, player, pos, stack);
-			ModuleFlowers.flower.onBlockPlacedBy(world, pos, state, player, stack);
-		}
+        if (individual.isAnalyzed()) {
+            if (Screen.hasShiftDown()) {
+                List<String> information = new java.util.ArrayList<>();
+                individual.addTooltip(information);
 
-		return true;
-	}
+                for (String line : information) {
+                    tooltip.add(Component.literal(line));
+                }
+            } else {
+                tooltip.add(Component.literal(
+                    "<" + I18N.localise("for.gui.tooltip.tmi") + ">"
+                ).withStyle(ChatFormatting.ITALIC));
+            }
+        } else {
+            tooltip.add(Component.literal(
+                "<" + I18N.localise("for.gui.unknown") + ">"
+            ));
+        }
+    }
 
-	@SideOnly(Side.CLIENT)
-	private class BotanyMeshDefinition implements ItemMeshDefinition {
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			IFlower flower = BotanyCore.getFlowerRoot().getMember(stack);
-			if (flower == null) {
-				flower = FlowerDefinition.Poppy.getIndividual();
-			}
-			IAlleleFlowerSpecies flowerSpecies = flower.getGenome().getPrimary();
-			return flowerSpecies.getFlowerModel(type, flower.hasFlowered());
-		}
-	}
+    @Nullable
+    @Override
+    public String getCreatorModId(ItemStack stack) {
+        IIndividual individual = getIndividual(stack);
+
+        if (individual != null) {
+            IAlleleSpecies species = individual.getGenome().getPrimary();
+            return species.getModID();
+        }
+
+        return super.getCreatorModId(stack);
+    }
+
+    public void addCreativeItems(NonNullList<ItemStack> items, boolean hideSecrets) {
+        for (IIndividual individual : BotanyCore.getFlowerRoot().getIndividualTemplates()) {
+            if (hideSecrets && individual.isSecret() && !Config.isDebug) {
+                continue;
+            }
+
+            items.add(
+                BotanyCore.getFlowerRoot().getMemberStack(individual.copy(), type)
+            );
+        }
+    }
+
+    @Override
+    public int getColorFromItemstack(ItemStack stack, int tintIndex) {
+        IFlower flower = BotanyCore.getFlowerRoot().getMember(stack);
+
+        if (flower == null) {
+            return 0xFFFFFF;
+        }
+
+        if (tintIndex == 0) {
+            return flower.getGenome().getStemColor().getColor(flower.isWilted());
+        }
+
+        if (tintIndex == 1) {
+            return flower.getGenome().getPrimaryColor().getColor(flower.isWilted());
+        }
+
+        return flower.getGenome().getSecondaryColor().getColor(flower.isWilted());
+    }
+
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        for (IFlowerType flowerType : BlockFlower.FLOWER.getPossibleFlowerTypes()) {
+            flowerType.registerModels(item, manager, type);
+        }
+
+        manager.registerItemModel(item, 0);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        ItemStack stack = context.getItemInHand();
+        Level level = context.getLevel();
+
+        if (type == EnumFlowerStage.POLLEN) {
+            return pollinateFlower(context, stack);
+        }
+
+        return placeFlower(context, stack);
+    }
+
+    private InteractionResult pollinateFlower(UseOnContext context, ItemStack stack) {
+        Level level = context.getLevel();
+        BlockEntity target = level.getBlockEntity(context.getClickedPos());
+
+        IFlower flower = BotanyAPI.flowerRoot.getMember(stack);
+
+        if (flower == null || !(target instanceof IPollinatable pollinatable)) {
+            return InteractionResult.PASS;
+        }
+
+        if (!pollinatable.canMateWith(flower)) {
+            return InteractionResult.FAIL;
+        }
+
+        if (!level.isClientSide) {
+            pollinatable.mateWith(flower);
+
+            if (!context.getPlayer().getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private InteractionResult placeFlower(UseOnContext context, ItemStack stack) {
+        Level level = context.getLevel();
+
+        BlockPos pos = context.getClickedPos();
+        BlockState clickedState = level.getBlockState(pos);
+
+        if (!clickedState.canBeReplaced(new BlockPlaceContext(context))) {
+            pos = pos.relative(context.getClickedFace());
+        }
+
+        BlockPlaceContext placeContext = new BlockPlaceContext(
+            level,
+            context.getPlayer(),
+            context.getHand(),
+            stack,
+            new BlockHitResult(
+                context.getClickLocation(),
+                context.getClickedFace(),
+                pos,
+                context.isInside()
+            )
+        );
+
+        if (stack.isEmpty()
+            || !level.getBlockState(pos).canBeReplaced(placeContext)
+            || !ModuleFlowers.flower.canSurvive(
+                ModuleFlowers.flower.defaultBlockState(),
+                level,
+                pos
+            )) {
+            return InteractionResult.FAIL;
+        }
+
+        BlockState placementState = ModuleFlowers.flower.getStateForPlacement(placeContext);
+
+        if (placementState == null) {
+            return InteractionResult.FAIL;
+        }
+
+        if (!level.isClientSide) {
+            if (!level.setBlock(pos, placementState, Block.UPDATE_ALL)) {
+                return InteractionResult.FAIL;
+            }
+
+            BlockState placedState = level.getBlockState(pos);
+
+            if (placedState.getBlock() == ModuleFlowers.flower) {
+                BlockItem.updateCustomBlockEntityTag(level, context.getPlayer(), pos, stack);
+                ModuleFlowers.flower.setPlacedBy(
+                    level,
+                    pos,
+                    placedState,
+                    context.getPlayer(),
+                    stack
+                );
+            }
+
+            SoundType soundType = placedState.getSoundType(level, pos, context.getPlayer());
+
+            level.playSound(
+                null,
+                pos,
+                soundType.getPlaceSound(),
+                net.minecraft.sounds.SoundSource.BLOCKS,
+                (soundType.getVolume() + 1.0F) / 2.0F,
+                soundType.getPitch() * 0.8F
+            );
+
+            if (context.getPlayer() == null
+                || !context.getPlayer().getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
 }

@@ -8,68 +8,90 @@ import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmable;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import javax.annotation.Nullable;
 
 public class FarmableFlower implements IFarmable {
-	@Override
-	public boolean isSaplingAt(World world, BlockPos pos) {
-		return world.getBlockState(pos).getBlock() == ModuleFlowers.flower;
-	}
 
-	@Override
-	public boolean isSaplingAt(World world, BlockPos pos, IBlockState blockState) {
-		return blockState.getBlock() == ModuleFlowers.flower;
-	}
+    @Override
+    public boolean isSaplingAt(Level level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() == ModuleFlowers.flower;
+    }
 
-	@Nullable
-	@Override
-	public ICrop getCropAt(World world, BlockPos pos, IBlockState blockState) {
-		IFlower flower = null;
-		TileEntity tileEntity = world.getTileEntity(pos);
-		if (tileEntity instanceof TileEntityFlower) {
-			flower = ((TileEntityFlower) tileEntity).getFlower();
-		}
+    @Override
+    public boolean isSaplingAt(Level level, BlockPos pos, BlockState blockState) {
+        return blockState.getBlock() == ModuleFlowers.flower;
+    }
 
-		// TODO Look at TileEntityFlower::onShear logic
-		if (flower != null && flower.getAge() > 1) {
-			IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
-			ItemStack mature = flowerRoot.getMemberStack(flower, EnumFlowerStage.FLOWER);
-			ItemStack seed = flowerRoot.getMemberStack(flower, EnumFlowerStage.SEED);
-			if (!mature.isEmpty() && !seed.isEmpty()) {
-				world.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
-				return new FlowerCrop(pos, mature, seed);
-			}
-		}
-		return null;
-	}
+    @Nullable
+    @Override
+    public ICrop getCropAt(Level level, BlockPos pos, BlockState blockState) {
+        IFlower flower = null;
 
-	@Override
-	public boolean isGermling(ItemStack itemstack) {
-		EnumFlowerStage stage = BotanyCore.getFlowerRoot().getType(itemstack);
-		return stage == EnumFlowerStage.FLOWER || stage == EnumFlowerStage.SEED;
-	}
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof TileEntityFlower flowerTile) {
+            flower = flowerTile.getFlower();
+        }
 
-	@Override
-	public boolean isWindfall(ItemStack itemstack) {
-		return false;
-	}
+        // TODO: Look at TileEntityFlower::onShear logic.
+        if (flower != null && flower.getAge() > 1) {
+            IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
 
-	@Override
-	public boolean plantSaplingAt(EntityPlayer player, ItemStack germling, World world, BlockPos pos) {
-		IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
-		IFlower flower = flowerRoot.getMember(germling);
-		if (flower != null) {
-			flowerRoot.plant(world, pos, flower, player.getGameProfile());
-			return true;
-		}
-		return false;
-	}
+            ItemStack mature = flowerRoot.getMemberStack(
+                flower,
+                EnumFlowerStage.FLOWER
+            );
+
+            ItemStack seed = flowerRoot.getMemberStack(
+                flower,
+                EnumFlowerStage.SEED
+            );
+
+            if (!mature.isEmpty() && !seed.isEmpty()) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                return new FlowerCrop(pos, mature, seed);
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public boolean isGermling(ItemStack itemstack) {
+        EnumFlowerStage stage = BotanyCore.getFlowerRoot().getType(itemstack);
+
+        return stage == EnumFlowerStage.FLOWER
+            || stage == EnumFlowerStage.SEED;
+    }
+
+    @Override
+    public boolean isWindfall(ItemStack itemstack) {
+        return false;
+    }
+
+    @Override
+    public boolean plantSaplingAt(
+        Player player,
+        ItemStack germling,
+        Level level,
+        BlockPos pos
+    ) {
+        IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
+        IFlower flower = flowerRoot.getMember(germling);
+
+        if (flower != null) {
+            flowerRoot.plant(level, pos, flower, player.getGameProfile());
+            return true;
+        }
+
+        return false;
+    }
 }

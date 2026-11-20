@@ -1,8 +1,9 @@
 package dragonshoard.binnie.botany.items;
 
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 
 public enum EnumTubeInsulate {
 	CLAY(0xa1aacc, "clay"),
@@ -47,7 +48,7 @@ public enum EnumTubeInsulate {
 				return new ItemStack(Blocks.COBBLESTONE);
 
 			case HARDENED_CLAY:
-				return new ItemStack(Blocks.HARDENED_CLAY);
+			    return new ItemStack(Blocks.TERRACOTTA);
 
 			case SAND:
 				return new ItemStack(Blocks.SAND);

@@ -3,57 +3,66 @@ package dragonshoard.binnie.botany.items;
 import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
 import dragonshoard.binnie.botany.blocks.BlockSoil;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class ItemSoil extends ItemBlock {
-	private final EnumSoilType type;
-	private final boolean noWeed;
+public class ItemSoil extends BlockItem {
 
-	public ItemSoil(BlockSoil block) {
-		super(block);
-		type = block.getType();
-		noWeed = block.isWeedKilled();
-		hasSubtypes = true;
-	}
+    private final EnumSoilType type;
+    private final boolean noWeed;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flagIn) {
-		StringBuilder builder = new StringBuilder();
-		builder.append(BlockSoil.getMoisture(stack, true, true));
+    public ItemSoil(BlockSoil block) {
+        super(block, new Item.Properties());
 
-		String phInfo = BlockSoil.getPH(stack, true, true);
-		if (phInfo.length() > 0) {
-			if (builder.length() > 0) {
-				builder.append(", ");
-			}
-			builder.append(phInfo);
-		}
-		if (builder.length() > 0) {
-			tooltip.add(builder.toString());
-		}
+        this.type = block.getType();
+        this.noWeed = block.isWeedKilled();
+    }
 
-		if (noWeed) {
-			tooltip.add(TextFormatting.GREEN + I18N.localise("botany.soil.weedkiller"));
-		}
-	}
+    @Override
+    public void appendHoverText(
+        ItemStack stack,
+        @Nullable Level level,
+        List<Component> tooltip,
+        TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
 
-	@Override
-	public String getItemStackDisplayName(ItemStack stack) {
-		return getUnlocalizedNameInefficiently(stack).trim();
-	}
+        StringBuilder builder = new StringBuilder();
+        builder.append(BlockSoil.getMoisture(stack, true, true));
 
-	@Override
-	public int getMetadata(int damage) {
-		return damage;
-	}
+        String phInfo = BlockSoil.getPH(stack, true, true);
+
+        if (!phInfo.isEmpty()) {
+            if (builder.length() > 0) {
+                builder.append(", ");
+            }
+
+            builder.append(phInfo);
+        }
+
+        if (builder.length() > 0) {
+            tooltip.add(Component.literal(builder.toString()));
+        }
+
+        if (noWeed) {
+            tooltip.add(
+                Component.literal(I18N.localise("botany.soil.weedkiller"))
+                    .withStyle(ChatFormatting.GREEN)
+            );
+        }
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal(getDescriptionId(stack).trim());
+    }
 }

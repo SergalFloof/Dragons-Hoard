@@ -1,45 +1,52 @@
 package dragonshoard.binnie.botany.blocks;
 
 import dragonshoard.binnie.botany.modules.ModuleGardening;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.IStringSerializable;
 
-public enum PlantType implements IStringSerializable {
-	WEEDS("weeds", true),
-	WEEDS_LONG("weeds_long", true),
-	WEEDS_VERY_LONG("weeds_very_long", true),
-	DEAD_FLOWER("dead_flower"),
-	DECAYING_FLOWER("decaying_flower");
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
 
-	private final String name;
-	private final boolean isWeed;
+public enum PlantType implements StringRepresentable {
 
-	PlantType(String name) {
-		this(name, false);
-	}
+    WEEDS("weeds", true),
+    WEEDS_LONG("weeds_long", true),
+    WEEDS_VERY_LONG("weeds_very_long", true),
+    DEAD_FLOWER("dead_flower"),
+    DECAYING_FLOWER("decaying_flower");
 
-	PlantType(String name, boolean isWeed) {
-		this.name = name;
-		this.isWeed = isWeed;
-	}
+    private final String name;
+    private final boolean isWeed;
 
-	public static PlantType getType(int meta) {
-		if (meta >= values().length) {
-			meta = values().length - 1;
-		}
-		return values()[meta];
-	}
+    PlantType(String name) {
+        this(name, false);
+    }
 
-	public ItemStack get() {
-		return new ItemStack(ModuleGardening.plant, 1, ordinal());
-	}
+    PlantType(String name, boolean isWeed) {
+        this.name = name;
+        this.isWeed = isWeed;
+    }
 
-	public boolean isWeed() {
-		return isWeed;
-	}
+    public static PlantType getType(int meta) {
+        if (meta < 0) {
+            meta = 0;
+        } else if (meta >= values().length) {
+            meta = values().length - 1;
+        }
 
-	@Override
-	public String getName() {
-		return name;
-	}
+        return values()[meta];
+    }
+
+    public ItemStack get() {
+        ItemStack stack = new ItemStack(ModuleGardening.plant);
+        stack.getOrCreateTag().putInt("PlantType", ordinal());
+        return stack;
+    }
+
+    public boolean isWeed() {
+        return isWeed;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return name;
+    }
 }

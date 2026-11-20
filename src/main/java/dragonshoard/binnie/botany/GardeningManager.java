@@ -1,3 +1,4 @@
+
 package dragonshoard.binnie.botany;
 
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
@@ -15,18 +16,19 @@ import dragonshoard.binnie.core.util.OreDictionaryUtil;
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.core.EnumTemperature;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -34,239 +36,339 @@ import java.util.Map;
 import java.util.Set;
 
 public class GardeningManager implements IGardeningManager {
-	private final Map<EnumFertiliserType, Map<ItemStack, Integer>> fertilisers = new LinkedHashMap<>();
 
-	public GardeningManager() {
-		for (EnumFertiliserType type : EnumFertiliserType.values()) {
-			fertilisers.put(type, new LinkedHashMap<>());
-		}
-	}
+    private final Map<EnumFertiliserType, Map<ItemStack, Integer>> fertilisers =
+            new LinkedHashMap<>();
 
-	@Override
-	public boolean isSoil(Block block) {
-		return block instanceof IBlockSoil;
-	}
+    public GardeningManager() {
+        for (EnumFertiliserType type : EnumFertiliserType.values()) {
+            fertilisers.put(type, new LinkedHashMap<>());
+        }
+    }
 
-	@Override
-	public boolean isSoil(Item item) {
-		return item instanceof ItemBlock && isSoil(((ItemBlock) item).getBlock());
-	}
+    @Override
+    public boolean isSoil(Block block) {
+        return block instanceof IBlockSoil;
+    }
 
-	@Override
-	public boolean isSoil(ItemStack item) {
-		return isSoil(item.getItem());
-	}
+    @Override
+    public boolean isSoil(Item item) {
+        return item instanceof BlockItem blockItem
+                && isSoil(blockItem.getBlock());
+    }
 
-	@Override
-	public EnumMoisture getNaturalMoisture(World world, BlockPos pos) {
-		float moisture = getBiomeMoisture(world, pos);
+    @Override
+    public boolean isSoil(ItemStack item) {
+        return !item.isEmpty() && isSoil(item.getItem());
+    }
 
-		for (int offsetX = -1; offsetX < 2; ++offsetX) {
-			for (int offsetY = -1; offsetY < 2; ++offsetY) {
-				if (offsetX != 0 || offsetY != 0) {
-					Block block = world.getBlockState(pos.add(offsetX, 0, offsetY)).getBlock();
-					if (block == Blocks.SAND) {
-						moisture -= 1.5;
-					} else if (block == Blocks.WATER) {
-						moisture += 1.5;
-					}
-				}
-			}
-		}
+    @Override
+    public EnumMoisture getNaturalMoisture(Level level, BlockPos pos) {
+        float moisture = getBiomeMoisture(level, pos);
 
-		if (world.isRainingAt(pos.up())) {
-			moisture += 1.5;
-		}
+        for (int offsetX = -1; offsetX < 2; ++offsetX) {
+            for (int offsetZ = -1; offsetZ < 2; ++offsetZ) {
+                if (offsetX != 0 || offsetZ != 0) {
+                    Block block = level.getBlockState(
+                            pos.offset(offsetX, 0, offsetZ)
+                    ).getBlock();
 
-		for (int offsetX = -1; offsetX < 2; ++offsetX) {
-			for (int offsetY = -1; offsetY < 2; ++offsetY) {
-				if (offsetX != 0 || offsetY != 0) {
-					Block block = world.getBlockState(pos.add(offsetX, 0, offsetY)).getBlock();
-					if (block == Blocks.GRAVEL && moisture > 0.0f) {
-						moisture *= 0.4f;
-					}
-				}
-			}
-		}
-		return EnumMoisture.getFromValue(moisture);
-	}
+                    if (block == Blocks.SAND) {
+                        moisture -= 1.5f;
+                    } else if (block == Blocks.WATER) {
+                        moisture += 1.5f;
+                    }
+                }
+            }
+        }
 
-	@Override
-	public EnumAcidity getNaturalPH(World world, BlockPos pos) {
-		float acidity = getBiomePH(world, pos);
-		return EnumAcidity.getFromValue(acidity);
-	}
+        if (level.isRainingAt(pos.above())) {
+            moisture += 1.5f;
+        }
 
-	@Override
-	public float getBiomeMoisture(World world, BlockPos pos) {
-		IClimateState info = ClimateManager.climateRoot.getBiomeState(world, pos);
-		double humidity = info.getHumidity();
-		double temperature = info.getTemperature();
-		double moisture = 3.2 * (humidity - 0.5) - 0.4 * (1.0 + temperature + 0.5 * temperature * temperature) + 1.1 - 1.6 * (temperature - 0.9) * (temperature - 0.9) - 0.002 * (pos.getY() - 64);
-		return (float) ((moisture == 0.0) ? moisture : ((moisture < 0.0) ? (-Math.sqrt(moisture * moisture)) : Math.sqrt(moisture * moisture)));
-	}
+        for (int offsetX = -1; offsetX < 2; ++offsetX) {
+            for (int offsetZ = -1; offsetZ < 2; ++offsetZ) {
+                if (offsetX != 0 || offsetZ != 0) {
+                    Block block = level.getBlockState(
+                            pos.offset(offsetX, 0, offsetZ)
+                    ).getBlock();
 
-	@Override
-	public float getBiomePH(World world, BlockPos pos) {
-		IClimateState info = ClimateManager.climateRoot.getBiomeState(world, pos);
-		double humidity = info.getHumidity();
-		double temperature = info.getTemperature();
-		return (float) (-3.0 * (humidity - 0.5) + 0.5 * (temperature - 0.699999988079071) * (temperature - 0.699999988079071) + 0.02f * (pos.getY() - 64) - 0.15000000596046448);
-	}
+                    if (block == Blocks.GRAVEL && moisture > 0.0f) {
+                        moisture *= 0.4f;
+                    }
+                }
+            }
+        }
 
-	@Override
-	public IBlockState getSoil(EnumSoilType soil, boolean weedKill, EnumMoisture moisture, EnumAcidity acidity) {
-		IBlockState blockState = getSoilBlock(soil, weedKill).getDefaultState();
-		return blockState.withProperty(BlockSoil.MOISTURE, moisture).withProperty(BlockSoil.ACIDITY, acidity);
-	}
+        return EnumMoisture.getFromValue(moisture);
+    }
 
-	@Override
-	public void plantSoil(World world, BlockPos pos, EnumSoilType soil, EnumMoisture moisture, EnumAcidity acidity) {
-		IBlockState blockState = getSoil(soil, false, moisture, acidity);
-		world.setBlockState(pos, blockState, 2);
-	}
+    @Override
+    public EnumAcidity getNaturalPH(Level level, BlockPos pos) {
+        float acidity = getBiomePH(level, pos);
+        return EnumAcidity.getFromValue(acidity);
+    }
 
-	public Map<EnumFertiliserType, Map<ItemStack, Integer>> getFertilisers() {
-		return fertilisers;
-	}
+    @Override
+    public float getBiomeMoisture(Level level, BlockPos pos) {
+        IClimateState info = ClimateManager.climateRoot.getBiomeState(level, pos);
 
-	@Override
-	public Collection<ItemStack> getFertilisers(EnumFertiliserType type) {
-		Set<ItemStack> items = fertilisers.get(type).keySet();
-		return Collections.unmodifiableSet(items);
-	}
+        double humidity = info.getHumidity();
+        double temperature = info.getTemperature();
 
-	@Override
-	public boolean isFertiliser(EnumFertiliserType type, ItemStack stack) {
-		Collection<ItemStack> fertilisers = getFertilisers(type);
-		for (ItemStack fertiliser : fertilisers) {
-			if (!fertiliser.isEmpty() && fertiliser.isItemEqual(stack)) {
-				return true;
-			}
-		}
-		return false;
-	}
+        double moisture =
+                3.2 * (humidity - 0.5)
+                - 0.4 * (1.0 + temperature + 0.5 * temperature * temperature)
+                + 1.1
+                - 1.6 * (temperature - 0.9) * (temperature - 0.9)
+                - 0.002 * (pos.getY() - 64);
 
-	@Override
-	public void registerFertiliser(EnumFertiliserType type, ItemStack stack, int strength) {
-		fertilisers.get(type).put(stack, strength);
-	}
+        return (float) Math.abs(moisture);
+    }
 
-	@Override
-	public int getFertiliserStrength(ItemStack stack) {
-		for (EnumFertiliserType type : EnumFertiliserType.values()) {
-			for (Map.Entry<ItemStack, Integer> entry : fertilisers.get(type).entrySet()) {
-				if (entry.getKey().isItemEqual(stack)) {
-					return entry.getValue();
-				}
-			}
-		}
-		return 1;
-	}
+    @Override
+    public float getBiomePH(Level level, BlockPos pos) {
+        IClimateState info = ClimateManager.climateRoot.getBiomeState(level, pos);
 
-	@Override
-	public boolean onFertiliseSoil(ItemStack heldItem, IBlockSoil soil, World world, BlockPos pos, EntityPlayer player) {
-		int fertiliserStrength = getFertiliserStrength(heldItem);
-		if (isFertiliser(EnumFertiliserType.NUTRIENT, heldItem) && soil.getType(world, pos) != EnumSoilType.FLOWERBED) {
-			EnumSoilType type = soil.getType(world, pos);
-			int next = Math.min(type.ordinal() + fertiliserStrength, 2);
-			if (soil.fertilise(world, pos, EnumSoilType.values()[next])) {
-				if (!player.capabilities.isCreativeMode) {
-					heldItem.shrink(1);
-				}
-				return true;
-			}
-		}
+        double humidity = info.getHumidity();
+        double temperature = info.getTemperature();
 
-		if (isFertiliser(EnumFertiliserType.ACID, heldItem) && soil.getPH(world, pos) != EnumAcidity.ACID) {
-			EnumAcidity pH = soil.getPH(world, pos);
-			int next = Math.max(pH.ordinal() - fertiliserStrength, 0);
-			if (soil.setPH(world, pos, EnumAcidity.values()[next])) {
-				if (!player.capabilities.isCreativeMode) {
-					heldItem.shrink(1);
-				}
-				return true;
-			}
-		}
+        return (float) (
+                -3.0 * (humidity - 0.5)
+                + 0.5 * (temperature - 0.699999988079071)
+                * (temperature - 0.699999988079071)
+                + 0.02f * (pos.getY() - 64)
+                - 0.15000000596046448
+        );
+    }
 
-		if (isFertiliser(EnumFertiliserType.ALKALINE, heldItem) && soil.getPH(world, pos) != EnumAcidity.ALKALINE) {
-			EnumAcidity pH = soil.getPH(world, pos);
-			int next = Math.min(pH.ordinal() + fertiliserStrength, 2);
-			if (soil.setPH(world, pos, EnumAcidity.values()[next])) {
-				if (!player.capabilities.isCreativeMode) {
-					heldItem.shrink(1);
-				}
-				return true;
-			}
-		}
-		return false;
-	}
+    @Override
+    public BlockState getSoil(
+            EnumSoilType soil,
+            boolean weedKill,
+            EnumMoisture moisture,
+            EnumAcidity acidity
+    ) {
+        BlockState blockState = getSoilBlock(soil, weedKill).defaultBlockState();
 
-	@Override
-	public boolean canTolerate(@Nullable IFlower flower, World world, BlockPos pos) {
-		if (flower == null) {
-			return false;
-		}
-		IBlockState soil = world.getBlockState(pos.down());
-		Biome biome = world.getBiome(pos);
-		EnumAcidity acidity = soil.getValue(BlockSoil.ACIDITY);
-		EnumMoisture moisture = soil.getValue(BlockSoil.MOISTURE);
-		EnumTemperature temperature = EnumTemperature.getFromValue(biome.getDefaultTemperature());
-		return canTolerate(flower, acidity, moisture, temperature);
-	}
+        return blockState
+                .setValue(BlockSoil.MOISTURE, moisture)
+                .setValue(BlockSoil.ACIDITY, acidity);
+    }
 
-	@Override
-	public EnumSoilType getSoilType(World world, BlockPos pos) {
-		IBlockState blockState = world.getBlockState(pos);
-		if (blockState.getBlock() instanceof IBlockSoil) {
-			IBlockSoil soil = ((IBlockSoil) blockState.getBlock());
-			return soil.getType(world, pos);
-		}
-		return EnumSoilType.SOIL;
-	}
+    @Override
+    public void plantSoil(
+            Level level,
+            BlockPos pos,
+            EnumSoilType soil,
+            EnumMoisture moisture,
+            EnumAcidity acidity
+    ) {
+        BlockState blockState = getSoil(soil, false, moisture, acidity);
+        level.setBlock(pos, blockState, 2);
+    }
 
-	@Override
-	public Block getSoilBlock(EnumSoilType type) {
-		return getSoilBlock(type, false);
-	}
+    @Override
+    public Map<EnumFertiliserType, Map<ItemStack, Integer>> getFertilisers() {
+        return fertilisers;
+    }
 
-	@Override
-	public Block getSoilBlock(EnumSoilType type, boolean weedKill) {
-		switch (type) {
-			case FLOWERBED:
-				return weedKill ? ModuleGardening.flowerbedNoWeed : ModuleGardening.flowerbed;
+    @Override
+    public Collection<ItemStack> getFertilisers(EnumFertiliserType type) {
+        Set<ItemStack> items = fertilisers.get(type).keySet();
+        return Collections.unmodifiableSet(items);
+    }
 
-			case LOAM:
-				return weedKill ? ModuleGardening.loamNoWeed : ModuleGardening.loam;
-			default:
-				return weedKill ? ModuleGardening.soilNoWeed : ModuleGardening.soil;
-		}
-	}
+    @Override
+    public boolean isFertiliser(EnumFertiliserType type, ItemStack stack) {
+        for (ItemStack fertiliser : getFertilisers(type)) {
+            if (!fertiliser.isEmpty()
+                    && ItemStack.isSameItem(fertiliser, stack)) {
+                return true;
+            }
+        }
 
-	@Override
-	public boolean canTolerate(IFlower flower, EnumAcidity acidity, EnumMoisture moisture, EnumTemperature temperature) {
-		IFlowerGenome genome = flower.getGenome();
-		return genome.canTolerate(acidity) && genome.canTolerate(moisture) && genome.canTolerate(temperature);
-	}
+        return false;
+    }
 
-	@Override
-	public boolean isWeedkiller(ItemStack heldItem) {
-		return OreDictionaryUtil.hasOreName(heldItem, "weedkiller");
-	}
+    @Override
+    public void registerFertiliser(
+            EnumFertiliserType type,
+            ItemStack stack,
+            int strength
+    ) {
+        fertilisers.get(type).put(stack, strength);
+    }
 
-	@Override
-	public boolean addWeedKiller(World world, BlockPos pos) {
-		IBlockState oldState = world.getBlockState(pos);
-		if (!(oldState.getBlock() instanceof IBlockSoil)) {
-			return false;
-		}
+    @Override
+    public int getFertiliserStrength(ItemStack stack) {
+        for (EnumFertiliserType type : EnumFertiliserType.values()) {
+            for (Map.Entry<ItemStack, Integer> entry
+                    : fertilisers.get(type).entrySet()) {
 
-		EnumSoilType type = getSoilType(world, pos);
-		IBlockState newState = getSoil(type, true, oldState.getValue(BlockSoil.MOISTURE), oldState.getValue(BlockSoil.ACIDITY));
-		boolean done = world.setBlockState(pos, newState, 2);
-		if (done && BlockPlant.isWeed(world, pos.up())) {
-			world.setBlockToAir(pos.up());
-		}
-		return done;
-	}
+                if (ItemStack.isSameItem(entry.getKey(), stack)) {
+                    return entry.getValue();
+                }
+            }
+        }
+
+        return 1;
+    }
+
+    @Override
+    public boolean onFertiliseSoil(
+            ItemStack heldItem,
+            IBlockSoil soil,
+            Level level,
+            BlockPos pos,
+            Player player
+    ) {
+        int fertiliserStrength = getFertiliserStrength(heldItem);
+
+        if (isFertiliser(EnumFertiliserType.NUTRIENT, heldItem)
+                && soil.getType(level, pos) != EnumSoilType.FLOWERBED) {
+
+            EnumSoilType type = soil.getType(level, pos);
+            int next = Math.min(type.ordinal() + fertiliserStrength, 2);
+
+            if (soil.fertilise(level, pos, EnumSoilType.values()[next])) {
+                if (!player.getAbilities().instabuild) {
+                    heldItem.shrink(1);
+                }
+
+                return true;
+            }
+        }
+
+        if (isFertiliser(EnumFertiliserType.ACID, heldItem)
+                && soil.getPH(level, pos) != EnumAcidity.ACID) {
+
+            EnumAcidity pH = soil.getPH(level, pos);
+            int next = Math.max(pH.ordinal() - fertiliserStrength, 0);
+
+            if (soil.setPH(level, pos, EnumAcidity.values()[next])) {
+                if (!player.getAbilities().instabuild) {
+                    heldItem.shrink(1);
+                }
+
+                return true;
+            }
+        }
+
+        if (isFertiliser(EnumFertiliserType.ALKALINE, heldItem)
+                && soil.getPH(level, pos) != EnumAcidity.ALKALINE) {
+
+            EnumAcidity pH = soil.getPH(level, pos);
+            int next = Math.min(pH.ordinal() + fertiliserStrength, 2);
+
+            if (soil.setPH(level, pos, EnumAcidity.values()[next])) {
+                if (!player.getAbilities().instabuild) {
+                    heldItem.shrink(1);
+                }
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean canTolerate(
+            @Nullable IFlower flower,
+            Level level,
+            BlockPos pos
+    ) {
+        if (flower == null) {
+            return false;
+        }
+
+        BlockState soil = level.getBlockState(pos.below());
+
+        EnumAcidity acidity = soil.getValue(BlockSoil.ACIDITY);
+        EnumMoisture moisture = soil.getValue(BlockSoil.MOISTURE);
+
+        EnumTemperature temperature = EnumTemperature.getFromValue(
+                level.getBiome(pos).value().getBaseTemperature()
+        );
+
+        return canTolerate(flower, acidity, moisture, temperature);
+    }
+
+    @Override
+    public EnumSoilType getSoilType(Level level, BlockPos pos) {
+        BlockState blockState = level.getBlockState(pos);
+        Block block = blockState.getBlock();
+
+        if (block instanceof IBlockSoil soil) {
+            return soil.getType(level, pos);
+        }
+
+        return EnumSoilType.SOIL;
+    }
+
+    @Override
+    public Block getSoilBlock(EnumSoilType type, boolean weedKill) {
+        switch (type) {
+            case FLOWERBED:
+                return weedKill
+                        ? ModuleGardening.flowerbedNoWeed
+                        : ModuleGardening.flowerbed;
+
+            case LOAM:
+                return weedKill
+                        ? ModuleGardening.loamNoWeed
+                        : ModuleGardening.loam;
+
+            default:
+                return weedKill
+                        ? ModuleGardening.soilNoWeed
+                        : ModuleGardening.soil;
+        }
+    }
+
+    @Override
+    public boolean canTolerate(
+            IFlower flower,
+            EnumAcidity acidity,
+            EnumMoisture moisture,
+            EnumTemperature temperature
+    ) {
+        IFlowerGenome genome = flower.getGenome();
+
+        return genome.canTolerate(acidity)
+                && genome.canTolerate(moisture)
+                && genome.canTolerate(temperature);
+    }
+
+    @Override
+    public boolean isWeedkiller(ItemStack heldItem) {
+        return OreDictionaryUtil.hasOreName(heldItem, "weedkiller");
+    }
+
+    @Override
+    public boolean addWeedKiller(Level level, BlockPos pos) {
+        BlockState oldState = level.getBlockState(pos);
+
+        if (!(oldState.getBlock() instanceof IBlockSoil)) {
+            return false;
+        }
+
+        EnumSoilType type = getSoilType(level, pos);
+
+        BlockState newState = getSoil(
+                type,
+                true,
+                oldState.getValue(BlockSoil.MOISTURE),
+                oldState.getValue(BlockSoil.ACIDITY)
+        );
+
+        boolean done = level.setBlock(pos, newState, 2);
+
+        if (done && BlockPlant.isWeed(level, pos.above())) {
+            level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
+        }
+
+        return done;
+    }
 }

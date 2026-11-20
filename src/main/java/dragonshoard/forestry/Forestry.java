@@ -15,8 +15,6 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ForestryEvent;
@@ -44,7 +42,6 @@ import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
 import dragonshoard.forestry.modules.ModuleManager;
-//import dragonshoard.forestry.plugins.ForestryCompatPlugins;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.EntityRegistration;
@@ -101,6 +98,9 @@ import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
+import dragonshoard.binnie.botany.registration.BotanyItemRegistration;
+import dragonshoard.binnie.botany.registration.BotanyBlockEntityRegistration;
 
 public class Forestry {
 
@@ -114,6 +114,23 @@ public class Forestry {
 
 	public Forestry(IEventBus modEventBus) {
 		instance = this;
+		
+		// Register blocks.
+		BlockRegistration.register(modEventBus);
+		BotanyBlockRegistration.register(modEventBus);
+
+		// Existing registrations.
+		VillagerRegistration.register(modEventBus);
+		EntityRegistration.register(modEventBus);
+
+		// Register items.
+		ItemRegistration.register(modEventBus);
+
+		// Botany block items and regular items will be registered here.
+
+		// Register block entities.
+		BlockEntityRegistration.register(modEventBus);
+		BotanyBlockEntityRegistration.register(modEventBus);
 
 		// Initialize the Forestry API.
 		ForestryAPI.instance = this;
@@ -207,6 +224,12 @@ public class Forestry {
 		BlockEntityRegistration.register(modEventBus);
 		MenuRegistry.register(modEventBus);
 		FluidRegistration.register(modEventBus);
+		
+		ItemRegistration.register(modEventBus);
+		BotanyItemRegistration.register(modEventBus);
+		
+		BlockEntityRegistration.register(modEventBus);
+		BotanyBlockEntityRegistration.register(modEventBus);
 
 		LootFunctionRegistration.register(modEventBus);
 		

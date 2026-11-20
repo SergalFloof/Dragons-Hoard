@@ -3,52 +3,107 @@ package dragonshoard.binnie.botany.recipes;
 import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.genetics.IFlower;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
-import dragonshoard.binnie.core.Constants;
-import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraftforge.registries.IForgeRegistryEntry;
+import dragonshoard.binnie.botany.registration.BotanyRecipeRegistration;
 
-public class PigmentRecipe extends IForgeRegistryEntry.Impl<IRecipe> implements IRecipe {
-	public PigmentRecipe() {
-		setRegistryName(new ResourceLocation(Constants.BOTANY_MOD_ID, "pigment"));
-	}
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.Level;
 
-	@Override
-	public boolean matches(InventoryCrafting crafting, World world) {
-		return !getCraftingResult(crafting).isEmpty();
-	}
+public class PigmentRecipe extends CustomRecipe {
 
-	@Override
-	public ItemStack getRecipeOutput() {
-		return ItemStack.EMPTY;
-	}
+    public PigmentRecipe(
+            ResourceLocation id,
+            CraftingBookCategory category
+    ) {
+        super(id, category);
+    }
 
-	@Override
-	public ItemStack getCraftingResult(InventoryCrafting crafting) {
-		int n = 0;
-		ItemStack stack = ItemStack.EMPTY;
-		for (int i = 0; i < crafting.getSizeInventory(); ++i) {
-			ItemStack stackInSlot = crafting.getStackInSlot(i);
-			if (!stackInSlot.isEmpty()) {
-				if (++n > 1) {
-					return ItemStack.EMPTY;
-				}
-				if (BotanyAPI.flowerRoot.isMember(stackInSlot)) {
-					IFlower flower = BotanyAPI.flowerRoot.getMember(stackInSlot);
-					if (flower != null && flower.getAge() >= 1) {
-						stack = new ItemStack(ModuleCeramic.pigment, 1, flower.getGenome().getPrimaryColor().getID());
-					}
-				}
-			}
-		}
-		return stack;
-	}
+    @Override
+    public boolean matches(CraftingContainer crafting, Level level) {
+        int count = 0;
 
-	@Override
-	public boolean canFit(int width, int height) {
-		return width >= 1 && height >= 1;
-	}
+        for (int i = 0; i < crafting.getContainerSize(); i++) {
+            ItemStack stack = crafting.getItem(i);
+
+            if (stack.isEmpty()) {
+                continue;
+            }
+
+            if (++count > 1) {
+                return false;
+            }
+
+            if (BotanyAPI.flowerRoot == null
+                    || !BotanyAPI.flowerRoot.isMember(stack)) {
+                return false;
+            }
+
+            IFlower flower = BotanyAPI.flowerRoot.getMember(stack);
+
+            if (flower == null || flower.getAge() < 1) {
+                return false;
+            }
+        }
+
+        return count == 1;
+    }
+
+    @Override
+    public ItemStack assemble(
+            CraftingContainer crafting,
+            RegistryAccess registries
+    ) {
+        if (BotanyAPI.flowerRoot == null) {
+            return ItemStack.EMPTY;
+        }
+
+        for (int i = 0; i < crafting.getContainerSize(); i++) {
+            ItemStack stack = crafting.getItem(i);
+
+            if (stack.isEmpty()) {
+                continue;
+            }
+
+            IFlower flower = BotanyAPI.flowerRoot.getMember(stack);
+
+            if (flower == null || flower.getAge() < 1) {
+                return ItemStack.EMPTY;
+            }
+
+            ItemStack pigment = new ItemStack(ModuleCeramic.pigment);
+            pigment.setDamageValue(
+                    flower.getGenome().getPrimaryColor().getID()
+            );
+
+            return pigment;
+        }
+
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(
+            CraftingContainer crafting
+    ) {
+        return NonNullList.withSize(
+                crafting.getContainerSize(),
+                ItemStack.EMPTY
+        );
+    }
+
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {
+        return width >= 1 && height >= 1;
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return BotanyRecipeRegistration.PIGMENT.get();
+    }
 }

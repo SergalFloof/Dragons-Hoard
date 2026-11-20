@@ -1,37 +1,35 @@
 package dragonshoard.binnie.botany.items;
 
-import dragonshoard.binnie.botany.EnumHelper;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.botany.blocks.BlockCeramic;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.items.IColoredItem;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.binnie.botany.blocks.BlockCeramic;
 
-public class ItemCeramic extends ItemBlock implements IColoredItem {
-	public ItemCeramic(BlockCeramic block) {
-		super(block);
-		setHasSubtypes(true);
-	}
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 
-	@Override
-	public int getMetadata(int metadata) {
-		return metadata;
-	}
+public class ItemCeramic extends BlockItem implements IColoredItem {
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public int getColorFromItemstack(ItemStack stack, int tintIndex) {
-		EnumFlowerColor color = EnumFlowerColor.get(stack.getItemDamage());
-		return color.getFlowerColorAllele().getColor(false);
-	}
+    public ItemCeramic(BlockCeramic block) {
+        super(block, new Properties());
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public String getItemStackDisplayName(ItemStack itemStack) {
-		EnumFlowerColor color = EnumFlowerColor.get(itemStack.getItemDamage());
-		return I18N.localise("botany.ceramic.name", EnumHelper.getLocalisedName(color, false));
-	}
+    @Override
+    public int getColorFromItemstack(ItemStack stack, int tintIndex) {
+        EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
+        return color.getFlowerColorAllele().getColor(false);
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
+
+        return Component.literal(
+            I18N.localise(
+                "botany.ceramic.name",
+                I18N.localise("botany.color." + color.getSerializedName())
+            )
+        );
+    }
 }

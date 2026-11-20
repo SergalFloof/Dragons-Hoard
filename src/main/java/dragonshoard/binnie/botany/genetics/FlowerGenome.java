@@ -18,13 +18,13 @@ import dragonshoard.forestry.api.genetics.IAlleleTolerance;
 import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.Genome;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;
 
 public class FlowerGenome extends Genome implements IFlowerGenome {
-	public FlowerGenome(NBTTagCompound nbttagcompound) {
+	public FlowerGenome(CompoundTag nbttagcompound) {
 		super(nbttagcompound);
 	}
 
@@ -118,7 +118,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumAcidity acidity) {
 		int pH = acidity.ordinal();
-		int[] pHTol = dragonshoard.binnie.GENETICS.getTolerance(getTolerancePH());
+		int[] pHTol = Binnie.GENETICS.getTolerance(getTolerancePH());
 		int fPH = getPrimary().getPH().ordinal();
 		return pH >= fPH + pHTol[0] && pH <= fPH + pHTol[1];
 	}
@@ -126,7 +126,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumMoisture moist) {
 		int moisture = moist.ordinal();
-		int[] moistTol = dragonshoard.binnie.GENETICS.getTolerance(getToleranceMoisture());
+		int[] moistTol = Binnie.GENETICS.getTolerance(getToleranceMoisture());
 		int fMoisture = getPrimary().getMoisture().ordinal();
 		return moisture >= fMoisture + moistTol[0] && moisture <= fMoisture + moistTol[1];
 	}
@@ -134,7 +134,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumTemperature temperature) {
 		int temp = temperature.ordinal();
-		int[] tempTol = dragonshoard.binnie.GENETICS.getTolerance(getToleranceTemperature());
+		int[] tempTol = Binnie.GENETICS.getTolerance(getToleranceTemperature());
 		int fTemp = getPrimary().getTemperature().ordinal();
 		return temp >= fTemp + tempTol[0] && temp <= fTemp + tempTol[1];
 	}

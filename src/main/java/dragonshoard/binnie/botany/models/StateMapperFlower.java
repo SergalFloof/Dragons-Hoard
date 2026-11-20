@@ -3,35 +3,66 @@ package dragonshoard.binnie.botany.models;
 import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.blocks.BlockFlower;
 import dragonshoard.binnie.core.Constants;
-import com.google.common.collect.Maps;
-import net.minecraft.block.properties.IProperty;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.renderer.block.statemap.StateMapperBase;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import java.util.LinkedHashMap;
 import java.util.Map;
 
-@SideOnly(Side.CLIENT)
-public class StateMapperFlower extends StateMapperBase {
-	@Override
-	protected ModelResourceLocation getModelResourceLocation(IBlockState state) {
-		Map<IProperty<?>, Comparable<?>> properties = Maps.newLinkedHashMap(state.getProperties());
-		IFlowerType flowerType = (IFlowerType) state.getValue(BlockFlower.FLOWER);
-		if (flowerType.getSections() < 2) {
-			properties.remove(BlockFlower.SECTION);
-		} else if (flowerType.getSections() <= state.getValue(BlockFlower.SECTION)) {
-			properties.put(BlockFlower.SECTION, flowerType.getSections() - 1);
-		}
+@OnlyIn(Dist.CLIENT)
+public class StateMapperFlower {
 
-		if (state.getValue(BlockFlower.SEED)) {
-			properties.remove(BlockFlower.SECTION);
-			properties.remove(BlockFlower.FLOWER);
-			properties.remove(BlockFlower.FLOWERED);
-		} else {
-			properties.remove(BlockFlower.SEED);
-		}
-		return new ModelResourceLocation(Constants.BOTANY_MOD_ID + ":flower", getPropertyString(properties));
-	}
+    public ModelResourceLocation getModelResourceLocation(BlockState state) {
+        Map<Property<?>, Comparable<?>> properties =
+                new LinkedHashMap<>(state.getValues());
+
+        IFlowerType flowerType = (IFlowerType) state.getValue(BlockFlower.FLOWER);
+
+        if (flowerType.getSections() < 2) {
+            properties.remove(BlockFlower.SECTION);
+        } else if (flowerType.getSections() <= state.getValue(BlockFlower.SECTION)) {
+            properties.put(
+                    BlockFlower.SECTION,
+                    flowerType.getSections() - 1
+            );
+        }
+
+        if (state.getValue(BlockFlower.SEED)) {
+            properties.remove(BlockFlower.SECTION);
+            properties.remove(BlockFlower.FLOWER);
+            properties.remove(BlockFlower.FLOWERED);
+        } else {
+            properties.remove(BlockFlower.SEED);
+        }
+
+        StringBuilder variant = new StringBuilder();
+
+        for (Map.Entry<Property<?>, Comparable<?>> entry : properties.entrySet()) {
+            if (!variant.isEmpty()) {
+                variant.append(',');
+            }
+
+            variant.append(entry.getKey().getName())
+                    .append('=')
+                    .append(getPropertyName(entry.getKey(), entry.getValue()));
+        }
+
+        return new ModelResourceLocation(
+                new ResourceLocation(Constants.BOTANY_MOD_ID, "flower"),
+                variant.toString()
+        );
+    }
+
+    private static <T extends Comparable<T>> String getPropertyName(
+            Property<T> property,
+            Comparable<?> value
+    ) {
+        return property.getName((T) value);
+    }
 }

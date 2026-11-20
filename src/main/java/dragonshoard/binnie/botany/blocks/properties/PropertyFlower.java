@@ -3,50 +3,59 @@ package dragonshoard.binnie.botany.blocks.properties;
 import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
 import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.core.Constants;
-import com.google.common.base.Optional;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
-import net.minecraft.block.properties.PropertyHelper;
+import net.minecraft.world.level.block.state.properties.Property;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
-public class PropertyFlower<I extends IFlowerType<I>> extends PropertyHelper<I> {
-	public PropertyFlower(String name, Class<I> flowerTypeClass) {
-		super(name, flowerTypeClass);
-	}
+public class PropertyFlower<I extends IFlowerType<I>> extends Property<I> {
 
-	@Override
-	public List<I> getAllowedValues() {
-		List<I> flowerTypes = new ArrayList<>();
-		for (IAllele allele : AlleleManager.alleleRegistry.getRegisteredAlleles().values()) {
-			if (allele instanceof IAlleleFlowerSpecies) {
-				IFlowerType flowerType = ((IAlleleFlowerSpecies) allele).getType();
-				if (!flowerTypes.contains(flowerType)) {
-					flowerTypes.add((I) flowerType);
-				}
-			}
-		}
-		return flowerTypes;
-	}
+    public PropertyFlower(String name, Class<I> flowerTypeClass) {
+        super(name, flowerTypeClass);
+    }
 
-	/**
-	 * Get the name for the given value.
-	 */
-	@Override
-	public String getName(IFlowerType value) {
-		return value.getName().toLowerCase(Locale.ENGLISH);
-	}
+    @Override
+    public List<I> getPossibleValues() {
+        List<I> flowerTypes = new ArrayList<>();
 
-	@Override
-	public Optional<I> parseValue(String value) {
-		IAllele allele = AlleleManager.alleleRegistry.getAllele(Constants.BOTANY_MOD_ID + ".flower" + StringUtils.capitalize(value));
-		if (allele instanceof IAlleleFlowerSpecies) {
-			IAlleleFlowerSpecies alleleValue = (IAlleleFlowerSpecies) allele;
-			return Optional.of((I) alleleValue.getType());
-		}
-		return Optional.absent();
-	}
+        for (IAllele allele : AlleleManager.alleleRegistry.getRegisteredAlleles().values()) {
+            if (allele instanceof IAlleleFlowerSpecies flowerSpecies) {
+                IFlowerType<?> flowerType = flowerSpecies.getType();
+
+                @SuppressWarnings("unchecked")
+                I type = (I) flowerType;
+
+                if (!flowerTypes.contains(type)) {
+                    flowerTypes.add(type);
+                }
+            }
+        }
+
+        return flowerTypes;
+    }
+
+    @Override
+    public String getName(I value) {
+        return value.getName().toLowerCase(Locale.ENGLISH);
+    }
+
+    @Override
+    public Optional<I> getValue(String value) {
+        String alleleUid = Constants.BOTANY_MOD_ID + ".flower" + StringUtils.capitalize(value);
+        IAllele allele = AlleleManager.alleleRegistry.getAllele(alleleUid);
+
+        if (allele instanceof IAlleleFlowerSpecies flowerSpecies) {
+            @SuppressWarnings("unchecked")
+            I flowerType = (I) flowerSpecies.getType();
+
+            return Optional.of(flowerType);
+        }
+
+        return Optional.empty();
+    }
 }

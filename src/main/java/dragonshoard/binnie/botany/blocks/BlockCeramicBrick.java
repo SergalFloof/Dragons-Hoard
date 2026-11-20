@@ -1,264 +1,208 @@
+
 package dragonshoard.binnie.botany.blocks;
 
-import dragonshoard.binnie.botany.CreativeTabBotany;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickPair;
 import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickType;
-import dragonshoard.binnie.botany.tile.TileCeramic;
+import dragonshoard.binnie.botany.items.ItemCeramicBrick;
 import dragonshoard.binnie.botany.tile.TileCeramicBrick;
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.block.IMultipassBlock;
-import dragonshoard.binnie.core.models.DefaultStateMapper;
-import dragonshoard.binnie.core.models.ModelManager;
-import dragonshoard.binnie.core.models.ModelMutlipass;
-import dragonshoard.binnie.core.util.TileUtil;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.ISpriteRegister;
-import dragonshoard.forestry.api.core.IStateMapperRegister;
-import dragonshoard.forestry.api.core.ITextureManager;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
-import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
-import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
-import dragonshoard.forestry.core.models.BlockModelEntry;
-import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.IProperty;
-import net.minecraft.block.properties.PropertyEnum;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.common.property.ExtendedBlockState;
-import net.minecraftforge.common.property.IExtendedBlockState;
-import net.minecraftforge.common.property.IUnlistedProperty;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-public class BlockCeramicBrick extends Block implements IMultipassBlock<CeramicBrickPair>, IColoredBlock, ISpriteRegister, IStateMapperRegister, IItemModelRegister {
-	private static final PropertyEnum<CeramicBrickType> TYPE = PropertyEnum.create("type", CeramicBrickType.class);
+public class BlockCeramicBrick extends Block implements IItemModelRegister {
 
-	public BlockCeramicBrick() {
-		super(Material.ROCK);
-		setHardness(1.0f);
-		setResistance(5.0f);
-		setRegistryName("ceramicBrick");
-		setCreativeTab(CreativeTabBotany.INSTANCE);
-	}
+    public static final EnumProperty<CeramicBrickType> TYPE =
+            EnumProperty.create("type", CeramicBrickType.class);
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+    public BlockCeramicBrick() {
+        super(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .strength(1.0F, 5.0F)
+                .noOcclusion());
 
-	}
+        registerDefaultState(
+                stateDefinition.any().setValue(TYPE, CeramicBrickType.TILE)
+        );
+    }
 
-	@Override
-	public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, @Nullable EntityPlayer player, boolean willHarvest) {
-		List<ItemStack> drops = new ArrayList<>();
-		TileCeramic ceramic = TileUtil.getTile(world, pos, TileCeramic.class);
-		if (ceramic != null) {
-			drops = Collections.singletonList(ceramic.getStack());
-		}
-		boolean hasBeenBroken = world.setBlockToAir(pos);
-		if (hasBeenBroken && !world.isRemote && drops.size() > 0 && (player == null || !player.capabilities.isCreativeMode)) {
-			for (ItemStack drop : drops) {
-				spawnAsEntity(world, pos, drop);
-			}
-		}
-		return hasBeenBroken;
-	}
+    @Override
+    protected void createBlockStateDefinition(
+            StateDefinition.Builder<Block, BlockState> builder
+    ) {
+        builder.add(TYPE);
+    }
 
-	@Override
-	public TileEntity createTileEntity(World world, IBlockState state) {
-		return new TileCeramicBrick();
-	}
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        ItemStack stack = context.getItemInHand();
+        CeramicBrickPair pair = new CeramicBrickPair(stack);
 
-	@Override
-	public boolean hasTileEntity(IBlockState state) {
-		return true;
-	}
+        return defaultBlockState().setValue(TYPE, pair.getType());
+    }
 
-	@Override
-	public void getSubBlocks(CreativeTabs tab, NonNullList<ItemStack> itemList) {
-		for (EnumFlowerColor color : EnumFlowerColor.values()) {
-			itemList.add(new CeramicBrickPair(color, color, CeramicBrickType.TILE).getStack(1));
-		}
-		for (CeramicBrickType type : CeramicBrickType.VALUES) {
-			if (type.canDouble()) {
-				itemList.add(new CeramicBrickPair(EnumFlowerColor.Brown, EnumFlowerColor.Gold, type).getStack(1));
-			}
-		}
-		itemList.add(new CeramicBrickPair(EnumFlowerColor.Gold, EnumFlowerColor.Gold, CeramicBrickType.SPLIT).getStack(1));
-		itemList.add(new CeramicBrickPair(EnumFlowerColor.Brown, EnumFlowerColor.Brown, CeramicBrickType.CHEQUERED).getStack(1));
-		itemList.add(new CeramicBrickPair(EnumFlowerColor.Gold, EnumFlowerColor.Brown, CeramicBrickType.LARGE_BRICK).getStack(1));
-	}
+    
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerStateMapper() {
-		ResourceLocation resourceLocation = new ResourceLocation(Constants.BOTANY_MOD_ID, "ceramicBrick");
-		ModelLoader.setCustomStateMapper(this, new DefaultStateMapper(resourceLocation));
-		ModelManager.registerCustomBlockModel(new BlockModelEntry(
-			new ModelResourceLocation(resourceLocation, "normal"),
-			new ModelResourceLocation(resourceLocation, "inventory"),
-			new ModelMutlipass<>(BlockCeramicBrick.class),
-			this
-		));
-	}
+    @Override
+    public void setPlacedBy(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            @Nullable net.minecraft.world.entity.LivingEntity placer,
+            ItemStack stack
+    ) {
+        super.setPlacedBy(level, pos, state, placer, stack);
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, new CeramicBrickMeshDefinition());
-	}
+        if (level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
+            CeramicBrickPair pair = new CeramicBrickPair(stack);
+            ceramic.setColors(pair.getColorFirst(), pair.getColorSecond());
+        }
+    }
 
-	@Override
-	protected BlockStateContainer createBlockState() {
-		return new ExtendedBlockState(
-			this,
-			new IProperty[]{TYPE},
-			new IUnlistedProperty[]{
-				UnlistedBlockPos.POS,
-				UnlistedBlockAccess.BLOCKACCESS
-			}
-		);
-	}
+    @Override
+    public void playerWillDestroy(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            Player player
+    ) {
+        if (!level.isClientSide && !player.isCreative()) {
+            if (level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
+                popResource(level, pos, ceramic.getStack(1));
+            }
+        }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState().withProperty(TYPE, CeramicBrickType.VALUES[meta]);
-	}
+        super.playerWillDestroy(level, pos, state, player);
+    }
 
-	@Override
-	public int getMetaFromState(IBlockState state) {
-		return state.getValue(TYPE).ordinal();
-	}
+    @Override
+    public ItemStack getCloneItemStack(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos
+    ) {
+        if (level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
+            return ceramic.pair().getStack(1);
+        }
 
-	@Override
-	public IBlockState getExtendedState(IBlockState state, IBlockAccess world, BlockPos pos) {
-		return ((IExtendedBlockState) super.getExtendedState(state, world, pos)).withProperty(UnlistedBlockPos.POS, pos).withProperty(UnlistedBlockAccess.BLOCKACCESS, world);
-	}
+        return super.getCloneItemStack(state, level, pos);
+    }
 
-	@Override
-	public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, EntityLivingBase placer, EnumHand hand) {
-		ItemStack stack = placer.getHeldItem(hand);
-		CeramicBrickPair pair = new CeramicBrickPair(stack);
-		return getDefaultState().withProperty(TYPE, pair.getType());
-	}
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
 
-	@Override
-	public void onBlockPlacedBy(World worldIn, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
-		TileCeramicBrick ceramic = TileUtil.getTile(worldIn, pos, TileCeramicBrick.class);
-		if (ceramic != null) {
-			CeramicBrickPair pair = new CeramicBrickPair(stack);
-			ceramic.setColors(pair.getColorFirst(), pair.getColorSecond());
-		}
-	}
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable BlockGetter level,
+            List<Component> tooltip,
+            net.minecraft.world.item.TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
 
-	@Override
-	public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
-		TileCeramicBrick ceramic = TileUtil.getTile(world, pos, TileCeramicBrick.class);
-		if (ceramic != null) {
-			return ceramic.pair().getStack(1);
-		}
-		return super.getPickBlock(state, target, world, pos, player);
-	}
+        CeramicBrickPair pair = new CeramicBrickPair(stack);
+        tooltip.add(Component.literal(pair.getName()));
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public int colorMultiplier(IBlockState state, @Nullable IBlockAccess world, @Nullable BlockPos pos, int tintIndex) {
-		if (world != null && pos != null) {
-			TileCeramicBrick ceramic = TileUtil.getTile(world, pos, TileCeramicBrick.class);
-			if (ceramic != null) {
-				if (tintIndex == 1) {
-					return ceramic.getColorFirst().getFlowerColorAllele().getColor(false);
-				} else if (tintIndex == 2) {
-					return ceramic.getColorSecond().getFlowerColorAllele().getColor(false);
-				}
-			}
-		}
-		return 0xffffff;
-	}
+    public void addCreativeItems(NonNullList<ItemStack> items) {
+        for (EnumFlowerColor color : EnumFlowerColor.values()) {
+            items.add(new CeramicBrickPair(
+                    color,
+                    color,
+                    CeramicBrickType.TILE
+            ).getStack(1));
+        }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public BlockRenderLayer getRenderLayer() {
-		return BlockRenderLayer.CUTOUT;
-	}
+        for (CeramicBrickType type : CeramicBrickType.VALUES) {
+            if (type.canDouble()) {
+                items.add(new CeramicBrickPair(
+                        EnumFlowerColor.Brown,
+                        EnumFlowerColor.Gold,
+                        type
+                ).getStack(1));
+            }
+        }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public int getRenderPasses() {
-		return 3;
-	}
+        items.add(new CeramicBrickPair(
+                EnumFlowerColor.Gold,
+                EnumFlowerColor.Gold,
+                CeramicBrickType.SPLIT
+        ).getStack(1));
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public CeramicBrickPair getInventoryKey(ItemStack stack) {
-		return new CeramicBrickPair(stack);
-	}
+        items.add(new CeramicBrickPair(
+                EnumFlowerColor.Brown,
+                EnumFlowerColor.Brown,
+                CeramicBrickType.CHEQUERED
+        ).getStack(1));
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public CeramicBrickPair getWorldKey(IBlockState state) {
-		IExtendedBlockState extendedState = (IExtendedBlockState) state;
-		IBlockAccess world = extendedState.getValue(UnlistedBlockAccess.BLOCKACCESS);
-		BlockPos pos = extendedState.getValue(UnlistedBlockPos.POS);
-		TileCeramicBrick ceramic = TileUtil.getTile(world, pos, TileCeramicBrick.class);
-		if (ceramic != null) {
-			return ceramic.pair();
-		}
-		return CeramicBrickPair.EMPTY;
-	}
+        items.add(new CeramicBrickPair(
+                EnumFlowerColor.Gold,
+                EnumFlowerColor.Brown,
+                CeramicBrickType.LARGE_BRICK
+        ).getStack(1));
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public TextureAtlasSprite getSprite(CeramicBrickPair type, @Nullable EnumFacing facing, int pass) {
-		return type.getSprite(pass);
-	}
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerSprites(ITextureManager manager) {
-		TextureMap textureMap = Minecraft.getMinecraft().getTextureMapBlocks();
-		for (CeramicBrickType type : CeramicBrickType.VALUES) {
-			TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
-			for (int i = 0; i < 3; ++i) {
-				ResourceLocation location = new ResourceLocation(Constants.BOTANY_MOD_ID + ":blocks/ceramic." + type.getId() + '.' + i);
-				sprites[i] = textureMap.registerSprite(location);
-			}
-			type.setSprites(sprites);
-		}
-	}
+    @OnlyIn(Dist.CLIENT)
+    public int getTintColor(
+            BlockState state,
+            @Nullable BlockGetter level,
+            @Nullable BlockPos pos,
+            int tintIndex
+    ) {
+        if (level != null && pos != null
+                && level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
 
-	private static class CeramicBrickMeshDefinition implements ItemMeshDefinition {
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			return new ModelResourceLocation(Constants.BOTANY_MOD_ID + ":ceramicBrick", "inventory");
-		}
-	}
+            if (tintIndex == 1) {
+                return ceramic.getColorFirst()
+                        .getFlowerColorAllele().getColor(false);
+            }
+
+            if (tintIndex == 2) {
+                return ceramic.getColorSecond()
+                        .getFlowerColorAllele().getColor(false);
+            }
+        }
+
+        return 0xFFFFFF;
+    }
 }

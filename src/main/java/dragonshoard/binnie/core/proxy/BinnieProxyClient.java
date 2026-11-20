@@ -1,7 +1,6 @@
 package dragonshoard.binnie.core.proxy;
 
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.gui.KeyBindings;
 import dragonshoard.binnie.core.liquid.FluidType;
 import dragonshoard.binnie.core.models.ModelManager;
 import net.minecraft.client.Minecraft;
@@ -205,7 +204,6 @@ public final class BinnieProxyClient extends BinnieProxy {
     @Override
     public void init() {
         super.init();
-        KeyBindings.init();
     }
 
     /**

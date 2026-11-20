@@ -2,74 +2,116 @@ package dragonshoard.binnie.botany.network;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.network.IPacketID;
 import dragonshoard.binnie.core.network.packet.MessageBinnie;
 import dragonshoard.binnie.core.network.packet.MessageNBT;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.AlleleManager;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+
+import net.minecraftforge.network.NetworkEvent;
+
+import java.util.function.Supplier;
 
 public enum PacketID implements IPacketID {
-	FIELDKIT;
+    FIELDKIT;
 
-	@Override
-	public void onMessage(MessageBinnie message, MessageContext context) {
-		if (this == PacketID.FIELDKIT && context.side == Side.CLIENT) {
-			MessageNBT packet = new MessageNBT(message);
-			onUseFieldKit(packet.getTagCompound());
-		}
-	}
+    @Override
+    public void onMessage(
+            MessageBinnie message,
+            Supplier<NetworkEvent.Context> contextSupplier
+    ) {
+        NetworkEvent.Context context = contextSupplier.get();
 
-	public void onUseFieldKit(NBTTagCompound data) {
-		EntityPlayer player = BinnieCore.getBinnieProxy().getPlayer();
-		String info = "";
-		if (data.isEmpty()) {
-			info += I18N.localise("botany.flowers.species.not.discover");
-		} else {
-			IAlleleFlowerSpecies primary = (IAlleleFlowerSpecies) AlleleManager.alleleRegistry.getAllele(data.getString("Species"));
-			IAlleleFlowerSpecies secondary = (IAlleleFlowerSpecies) AlleleManager.alleleRegistry.getAllele(data.getString("Species2"));
-			float age = data.getFloat("Age");
-			EnumFlowerColor color1 = EnumFlowerColor.get(data.getShort("Colour"));
-			EnumFlowerColor color2 = EnumFlowerColor.get(data.getShort("Colour2"));
-			if (primary == null || secondary == null) {
-				return;
-			}
+        if (this == FIELDKIT
+                && context.getDirection().getReceptionSide().isClient()) {
 
-			info += I18N.localise("botany.flowers.fielkit.a");
-			if (age == 0.0f) {
-				info += "";
-			} else if (age < 0.25f) {
-				info += ' ' + I18N.localise("botany.flowers.fielkit.young");
-			} else if (age < 0.75f) {
-				info += ' ' + I18N.localise("botany.flowers.fielkit.mature");
-			} else {
-				info += ' ' + I18N.localise("botany.flowers.fielkit.old");
-			}
+            MessageNBT packet = new MessageNBT(message);
+            CompoundTag data = packet.getTagCompound();
 
-			if (color1 == color2) {
-				info = info + ' ' + color1.getName();
-			} else {
-				info = info + ' ' + color1.getName() + " & " + color2.getName();
-			}
+            context.enqueueWork(() -> onUseFieldKit(data));
+        }
 
-			if (primary == secondary) {
-				info = info + ' ' + primary.getAlleleName();
-			} else {
-				info = info + ' ' + primary.getAlleleName() + '-' + secondary.getAlleleName() + ' ' + I18N.localise("botany.flowers.species.hybrid");
-			}
+        context.setPacketHandled(true);
+    }
 
-			if (age == 0.0f) {
-				info += ' ' + I18N.localise("botany.flowers.species.germling");
-			}
-			if (data.getBoolean("Wilting")) {
-				info += ". " + I18N.localise("botany.flowers.species.wilting");
-			}
-		}
-		player.sendStatusMessage(new TextComponentString(info), false);
-	}
+    public void onUseFieldKit(CompoundTag data) {
+        if (data == null) {
+            return;
+        }
+
+        String info = "";
+
+        if (data.isEmpty()) {
+            info = I18N.localise("botany.flowers.species.not.discover");
+        } else {
+            IAlleleFlowerSpecies primary =
+                    (IAlleleFlowerSpecies) AlleleManager.alleleRegistry
+                            .getAllele(data.getString("Species"));
+
+            IAlleleFlowerSpecies secondary =
+                    (IAlleleFlowerSpecies) AlleleManager.alleleRegistry
+                            .getAllele(data.getString("Species2"));
+
+            float age = data.getFloat("Age");
+
+            EnumFlowerColor color1 =
+                    EnumFlowerColor.get(data.getShort("Colour"));
+
+            EnumFlowerColor color2 =
+                    EnumFlowerColor.get(data.getShort("Colour2"));
+
+            if (primary == null || secondary == null) {
+                return;
+            }
+
+            info += I18N.localise("botany.flowers.fielkit.a");
+
+            if (age < 0.25F && age != 0.0F) {
+                info += " " + I18N.localise("botany.flowers.fielkit.young");
+            } else if (age < 0.75F && age != 0.0F) {
+                info += " " + I18N.localise("botany.flowers.fielkit.mature");
+            } else if (age >= 0.75F) {
+                info += " " + I18N.localise("botany.flowers.fielkit.old");
+            }
+
+            if (color1 == color2) {
+                info += " " + color1.getFlowerColorAllele().getAlleleName();
+            } else {
+                info += " " + color1.getFlowerColorAllele().getAlleleName()
+                        + " & "
+                        + color2.getFlowerColorAllele().getAlleleName();
+            }
+
+            if (primary == secondary) {
+                info += " " + primary.getAlleleName();
+            } else {
+                info += " " + primary.getAlleleName()
+                        + "-"
+                        + secondary.getAlleleName()
+                        + " "
+                        + I18N.localise("botany.flowers.species.hybrid");
+            }
+
+            if (age == 0.0F) {
+                info += " " + I18N.localise("botany.flowers.species.germling");
+            }
+
+            if (data.getBoolean("Wilting")) {
+                info += ". " + I18N.localise("botany.flowers.species.wilting");
+            }
+        }
+
+        Minecraft minecraft = Minecraft.getInstance();
+
+        if (minecraft.player != null) {
+            minecraft.player.displayClientMessage(
+                    Component.literal(info),
+                    false
+            );
+        }
+    }
 }

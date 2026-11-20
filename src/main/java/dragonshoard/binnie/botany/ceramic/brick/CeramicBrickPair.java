@@ -1,103 +1,127 @@
 package dragonshoard.binnie.botany.ceramic.brick;
 
+import com.google.common.base.Preconditions;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
 import dragonshoard.binnie.core.util.I18N;
-import com.google.common.base.Preconditions;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagInt;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+
+import javax.annotation.Nullable;
 
 public class CeramicBrickPair {
-	public static final CeramicBrickPair EMPTY = new CeramicBrickPair(EnumFlowerColor.DarkSeaGreen, EnumFlowerColor.DarkSeaGreen, CeramicBrickType.TILE);
 
-	private final EnumFlowerColor colorFirst;
-	private final EnumFlowerColor colorSecond;
+    public static final CeramicBrickPair EMPTY = new CeramicBrickPair(
+            EnumFlowerColor.DarkSeaGreen,
+            EnumFlowerColor.DarkSeaGreen,
+            CeramicBrickType.TILE
+    );
 
-	private CeramicBrickType type;
-	private int ordinal;
+    private final EnumFlowerColor colorFirst;
+    private final EnumFlowerColor colorSecond;
 
-	public CeramicBrickPair(EnumFlowerColor colorFirst, EnumFlowerColor colorSecond, CeramicBrickType type) {
-		this.colorFirst = colorFirst;
-		this.colorSecond = colorSecond;
-		this.type = type;
-		ordinal = colorFirst.ordinal() + colorSecond.ordinal() * 256 + type.ordinal() * 256 * 256;
-	}
+    private CeramicBrickType type;
+    private int ordinal;
 
-	public CeramicBrickPair(ItemStack stack) {
-		this(getId(stack));
-	}
+    public CeramicBrickPair(
+            EnumFlowerColor colorFirst,
+            EnumFlowerColor colorSecond,
+            CeramicBrickType type
+    ) {
+        this.colorFirst = colorFirst;
+        this.colorSecond = colorSecond;
+        this.type = type;
+        updateOrdinal();
+    }
 
-	public CeramicBrickPair(int id) {
-		colorFirst = EnumFlowerColor.get(id & 0xFF);
-		colorSecond = EnumFlowerColor.get(id >> 8 & 0xFF);
-		type = CeramicBrickType.get(id >> 16 & 0xFF);
-	}
+    public CeramicBrickPair(ItemStack stack) {
+        this(getId(stack));
+    }
 
-	public boolean isTwoColors() {
-		return type.canDouble() && colorSecond != colorFirst;
-	}
+    public CeramicBrickPair(int id) {
+        colorFirst = EnumFlowerColor.get(id & 0xFF);
+        colorSecond = EnumFlowerColor.get((id >> 8) & 0xFF);
+        type = CeramicBrickType.get((id >> 16) & 0xFF);
+        updateOrdinal();
+    }
 
-	public static int getId(ItemStack stack) {
-		if (!stack.hasTagCompound()) {
-			return EMPTY.ordinal();
-		}
-		NBTTagCompound nbtTagCompound = stack.getTagCompound();
-		return nbtTagCompound.getInteger("id");
-	}
+    private void updateOrdinal() {
+        ordinal = colorFirst.ordinal()
+                + colorSecond.ordinal() * 256
+                + type.ordinal() * 256 * 256;
+    }
 
-	public ItemStack getStack(int i) {
-		ItemStack stack = new ItemStack(ModuleCeramic.ceramicBrick, i);
-		stack.setTagInfo("id", new NBTTagInt(ordinal()));
-		return stack;
-	}
+    public boolean isTwoColors() {
+        return type.canDouble() && colorSecond != colorFirst;
+    }
 
-	public String getName() {
-		String name = colorFirst.getFlowerColorAllele().getColorName();
-		if (type.canDouble() && colorSecond != colorFirst) {
-			name = name + " & " + colorSecond.getFlowerColorAllele().getColorName();
-		}
-		return I18N.localise("botany.ceramic.type." + type.getId() + ".name", name);
-	}
+    public static int getId(ItemStack stack) {
+        if (!stack.hasTag()) {
+            return EMPTY.ordinal();
+        }
 
-	public int ordinal() {
-		return ordinal;
-	}
+        CompoundTag tag = stack.getTag();
+        return tag != null ? tag.getInt("id") : EMPTY.ordinal();
+    }
 
-	@SideOnly(Side.CLIENT)
-	public TextureAtlasSprite getSprite(int pass) {
-		TextureAtlasSprite[] sprites = type.getSprites();
-		Preconditions.checkState(sprites != null, "Sprites have not been registered.");
-		return sprites[pass];
-	}
+    public ItemStack getStack(int amount) {
+        ItemStack stack = new ItemStack(ModuleCeramic.ceramicBrick, amount);
+        stack.getOrCreateTag().putInt("id", ordinal());
+        return stack;
+    }
 
-	@Override
-	public int hashCode() {
-		return Integer.hashCode(type.ordinal());
-	}
+    public String getName() {
+        String name = colorFirst.getFlowerColorAllele().getColorName();
 
-	@Override
-	public boolean equals(Object obj) {
-		return obj instanceof CeramicBrickPair
-			&& ((CeramicBrickPair) obj).type == type;
-	}
+        if (type.canDouble() && colorSecond != colorFirst) {
+            name += " & " + colorSecond.getFlowerColorAllele().getColorName();
+        }
 
-	public EnumFlowerColor getColorFirst() {
-		return colorFirst;
-	}
+        return I18N.localise("botany.ceramic.type." + type.getId() + ".name", name);
+    }
 
-	public EnumFlowerColor getColorSecond() {
-		return colorSecond;
-	}
+    public int ordinal() {
+        return ordinal;
+    }
 
-	public CeramicBrickType getType() {
-		return type;
-	}
+    @Nullable
+    public TextureAtlasSprite getSprite(int pass) {
+        TextureAtlasSprite[] sprites = type.getSprites();
 
-	public void setType(CeramicBrickType type) {
-		this.type = type;
-	}
+        Preconditions.checkState(
+                sprites != null,
+                "Sprites have not been registered."
+        );
+
+        return sprites[pass];
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(type.ordinal());
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof CeramicBrickPair other
+                && other.type == type;
+    }
+
+    public EnumFlowerColor getColorFirst() {
+        return colorFirst;
+    }
+
+    public EnumFlowerColor getColorSecond() {
+        return colorSecond;
+    }
+
+    public CeramicBrickType getType() {
+        return type;
+    }
+
+    public void setType(CeramicBrickType type) {
+        this.type = type;
+        updateOrdinal();
+    }
 }

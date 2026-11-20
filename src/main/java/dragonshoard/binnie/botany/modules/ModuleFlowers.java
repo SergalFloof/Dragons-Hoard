@@ -1,9 +1,7 @@
 package dragonshoard.binnie.botany.modules;
 
 import dragonshoard.binnie.botany.Botany;
-import dragonshoard.binnie.botany.CreativeTabBotany;
 import dragonshoard.binnie.botany.api.BotanyAPI;
-import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
 import dragonshoard.binnie.botany.api.genetics.IFlower;
@@ -25,6 +23,7 @@ import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.binnie.core.util.TileUtil;
+
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -34,214 +33,348 @@ import dragonshoard.forestry.api.storage.BackpackManager;
 import dragonshoard.forestry.api.storage.IBackpackInterface;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.storage.BackpackDefinition;
-import net.minecraft.block.Block;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import com.mojang.authlib.GameProfile;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.fml.common.eventhandler.Event;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import javax.annotation.Nullable;
 import java.awt.Color;
 import java.lang.reflect.Method;
 import java.util.function.Predicate;
 
-@ForestryModule(moduleID = BotanyModuleUIDs.FLOWERS, containerID = Constants.BOTANY_MOD_ID, name = "Flowers", unlocalizedDescription = "botany.module.flowers")
+@ForestryModule(
+        moduleID = BotanyModuleUIDs.FLOWERS,
+        containerID = Constants.BOTANY_MOD_ID,
+        name = "Flowers",
+        unlocalizedDescription = "botany.module.flowers"
+)
 public class ModuleFlowers extends BlankModule {
-	public static final AlleleEffectNone alleleEffectNone = new AlleleEffectNone();
-	@Nullable
-	public static Item botanistBackpack;
-	/* MODULE GENETIC */
-	public static BlockFlower flower;
-	public static ItemFlowerGE flowerItem;
-	public static ItemFlowerGE seed;
-	public static ItemFlowerGE pollen;
-	public static IBreedingSystem flowerBreedingSystem;
 
-	public ModuleFlowers() {
-		super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.GARDENING);
-	}
+    public static final AlleleEffectNone alleleEffectNone =
+            new AlleleEffectNone();
 
-	@Override
-	public void setupAPI() {
-		BotanyAPI.flowerFactory = new FlowerFactory();
-		AlleleManager.alleleRegistry.registerSpeciesRoot(BotanyCore.getFlowerRoot());
-	}
+    @Nullable
+    public static Item botanistBackpack;
 
-	@Override
-	public void registerItemsAndBlocks() {
-		AlleleManager.alleleRegistry.registerAllele(ModuleFlowers.alleleEffectNone);
-		FlowerColorMutations.registerFlowerColorMutations();
-		FlowerDefinition.preInitFlowers();
+    public static BlockFlower flower;
+    public static ItemFlowerGE flowerItem;
+    public static ItemFlowerGE seed;
+    public static ItemFlowerGE pollen;
 
-		IBackpackInterface backpackInterface = BackpackManager.backpackInterface;
-		if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "backpacks")) {
-			Predicate<ItemStack> filter = BackpackManager.backpackInterface.createNaturalistBackpackFilter("rootFlowers");
-			BackpackDefinition definition = new BackpackDefinition(new Color(0xf6e83e), Color.WHITE, filter);
-			BackpackManager.backpackInterface.registerBackpackDefinition("botanist", definition);
-			botanistBackpack = backpackInterface.createNaturalistBackpack("botanist", BotanyAPI.flowerRoot).setRegistryName("botanist_bag").setTranslationKey("botany.botanist_bag");
-			Botany.proxy.registerItem(botanistBackpack);
-			botanistBackpack.setCreativeTab(CreativeTabBotany.INSTANCE);
-		} else {
-			botanistBackpack = null;
-		}
+    public static IBreedingSystem flowerBreedingSystem;
 
-		/* ITEMS */
-		flower = new BlockFlower();
-		flowerItem = new ItemFlowerGE("itemFlower", EnumFlowerStage.FLOWER, "");
-		pollen = new ItemFlowerGE("pollen", EnumFlowerStage.POLLEN, "pollen");
-		seed = new ItemFlowerGE("seed", EnumFlowerStage.SEED, "germling");
+    public ModuleFlowers() {
+        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.GARDENING);
+    }
 
-		Botany.proxy.registerBlock(flower);
-		Botany.proxy.registerItem(flowerItem);
-		Botany.proxy.registerItem(pollen);
-		Botany.proxy.registerItem(seed);
+    @Override
+    public void setupAPI() {
+        BotanyAPI.flowerFactory = new FlowerFactory();
+        AlleleManager.alleleRegistry.registerSpeciesRoot(
+                BotanyCore.getFlowerRoot()
+        );
+    }
 
-		BinnieCore.getBinnieProxy().registerTileEntity(TileEntityFlower.class, new ResourceLocation("botany:tile.flower"));
-	}
+    @Override
+    public void registerItemsAndBlocks() {
+        AlleleManager.alleleRegistry.registerAllele(alleleEffectNone);
 
-	@Override
-	public void preInit() {
-		MinecraftForge.EVENT_BUS.register(this);
+        FlowerColorMutations.registerFlowerColorMutations();
+        FlowerDefinition.preInitFlowers();
 
-		flowerBreedingSystem = new FlowerBreedingSystem();
-		dragonshoard.binnie.GENETICS.registerBreedingSystem(flowerBreedingSystem);
-	}
+        if (ForestryAPI.moduleManager.isModuleEnabled(
+                "forestry",
+                ForestryModuleUids.BACKPACKS
+        )) {
+            IBackpackInterface backpackInterface =
+                    BackpackManager.backpackInterface;
 
-	@Override
-	public void doInit() {
-		if (!ForestryAPI.moduleManager.isModuleEnabled("forestry", "apiculture")) {
-			try {
-				Method createAlleles = ReflectionHelper.findMethod(AlleleHelper.class, "createAlleles", null, Class.class, IChromosomeType[].class);
-				createAlleles.invoke(AlleleHelper.getInstance(), EnumAllele.Fertility.class, new EnumFlowerChromosome[]{EnumFlowerChromosome.FERTILITY});
-				createAlleles.invoke(AlleleHelper.getInstance(), EnumAllele.Territory.class, new EnumFlowerChromosome[]{EnumFlowerChromosome.TERRITORY});
-				if (!ForestryAPI.moduleManager.isModuleEnabled("forestry", "lepidopterology")) {
-					createAlleles.invoke(AlleleHelper.getInstance(), EnumAllele.Tolerance.class, new EnumFlowerChromosome[]{EnumFlowerChromosome.TEMPERATURE_TOLERANCE, EnumFlowerChromosome.HUMIDITY_TOLERANCE});
-					createAlleles.invoke(AlleleHelper.getInstance(), EnumAllele.Lifespan.class, new EnumFlowerChromosome[]{EnumFlowerChromosome.LIFESPAN});
-				}
-			} catch (Exception e) {
-				throw new IllegalStateException("Failed to find method 'createAlleles' of the " + AlleleHelper.class, e);
-			}
-		}
-		FlowerColorMutations.registerFlowerColorAlleles();
-		FlowerDefinition.initFlowers();
+            Predicate<ItemStack> filter =
+                    backpackInterface.createNaturalistBackpackFilter(
+                            "rootFlowers"
+                    );
 
-		RecipeUtil recipeUtil = new RecipeUtil(Constants.BOTANY_MOD_ID);
-		if (FlowerManager.flowerRegistry != null) {
-			FlowerManager.flowerRegistry.registerAcceptableFlower(flower, "flowersVanilla");
-		}
-		recipeUtil.addRecipe("botanist_backpack", botanistBackpack,
-			"X#X",
-			"VYZ",
-			"X#X",
-			'#', Blocks.WOOL,
-			'X', Items.STRING,
-			'V', ModuleGardening.soilMeter,
-			'Z', "toolTrowel",
-			'Y', "chestWood"
-		);
-	}
+            BackpackDefinition definition = new BackpackDefinition(
+                    new Color(0xf6e83e),
+                    Color.WHITE,
+                    filter
+            );
 
-	@SubscribeEvent
-	public void onShearFlower(PlayerInteractEvent.RightClickBlock event) {
-		EntityPlayer player = event.getEntityPlayer();
-		if (player == null) {
-			return;
-		}
+            backpackInterface.registerBackpackDefinition(
+                    "botanist",
+                    definition
+            );
 
-		ItemStack heldItem = player.getHeldItemMainhand();
-		if (heldItem.isEmpty()) {
-			return;
-		}
+            botanistBackpack =
+                    backpackInterface.createNaturalistBackpack(
+                            "botanist",
+                            BotanyCore.getFlowerRoot()
+                    );
 
-		TileEntity tile = event.getWorld().getTileEntity(event.getPos());
-		if (!(tile instanceof TileEntityFlower)) {
-			return;
-		}
+            Botany.proxy.registerItem(botanistBackpack);
+        } else {
+            botanistBackpack = null;
+        }
 
-		TileEntityFlower flower = (TileEntityFlower) tile;
-		if (heldItem.getItem() == Items.SHEARS) {
-			if(flower.onShear()) {
-				heldItem.damageItem(1, player);
-			}
-		} else if (heldItem.getItem() == pollen) {
-			IFlower pollen = BotanyCore.getFlowerRoot().getMember(heldItem);
-			if (pollen != null && flower.canMateWith(pollen)) {
-				flower.mateWith(pollen);
-				if (!player.capabilities.isCreativeMode) {
-					heldItem.shrink(1);
-				}
-			}
-		}
-	}
+        flower = new BlockFlower();
 
-	@SubscribeEvent
-	public void plantVanilla(BlockEvent.PlaceEvent event) {
-		World world = event.getWorld();
-		BlockPos pos = event.getPos();
-		Block block = world.getBlockState(pos.down()).getBlock();
-		if (!BotanyCore.getGardening().isSoil(block)) {
-			return;
-		}
+        flowerItem = new ItemFlowerGE(
+                "itemFlower",
+                EnumFlowerStage.FLOWER,
+                ""
+        );
 
-		EntityPlayer player = event.getPlayer();
-		ItemStack heldItem = player.getHeldItem(event.getHand());
-		IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
-		IFlower flower = flowerRoot.getConversion(heldItem);
-		if (flower != null) {
-			flowerRoot.plant(world, pos, flower, player.getGameProfile());
-		}
-	}
+        pollen = new ItemFlowerGE(
+                "pollen",
+                EnumFlowerStage.POLLEN,
+                "pollen"
+        );
 
-	@Deprecated
-	public void onPlantVanilla(PlayerInteractEvent.RightClickBlock event) {
-		BlockPos pos = event.getPos();
-		World world = event.getWorld();
-		EntityPlayer player = event.getEntityPlayer();
-		ItemStack heldItem = player.getHeldItemMainhand();
-		if (event.getWorld().isRemote) {
-			return;
-		}
+        seed = new ItemFlowerGE(
+                "seed",
+                EnumFlowerStage.SEED,
+                "germling"
+        );
 
-		if (heldItem.isEmpty()) {
-			return;
-		}
+        Botany.proxy.registerBlock(flower);
+        Botany.proxy.registerItem(flowerItem);
+        Botany.proxy.registerItem(pollen);
+        Botany.proxy.registerItem(seed);
 
-		Block block = world.getBlockState(pos).getBlock();
-		int py = -1;
-		if (block instanceof IBlockSoil && (world.isAirBlock(pos.up()) || block.isReplaceable(world, pos))) {
-			py = 1;
-		}
-		if (py < 0) {
-			return;
-		}
+        BinnieCore.getBinnieProxy().registerTileEntity(
+                TileEntityFlower.class,
+                new ResourceLocation("botany", "tile.flower")
+        );
+    }
 
-		IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
-		IFlower flower = flowerRoot.getConversion(heldItem);
-		if (flower != null && flowerRoot.plant(world, pos.add(0, py, 0), flower, player.getGameProfile()) && !player.capabilities.isCreativeMode) {
-			heldItem.shrink(1);
-		}
-	}
+    @Override
+    public void preInit() {
+        MinecraftForge.EVENT_BUS.register(this);
 
-	@SubscribeEvent
-	public void onBonemeal(BonemealEvent event) {
-		BlockPos pos = event.getPos();
+        flowerBreedingSystem = new FlowerBreedingSystem();
+        Binnie.GENETICS.registerBreedingSystem(
+                flowerBreedingSystem
+        );
+    }
 
-		TileEntityFlower tile = TileUtil.getTile(event.getWorld(), pos, TileEntityFlower.class);
-		if (tile != null && tile.onBonemeal()) {
-			event.setResult(Event.Result.ALLOW);
-		}
-	}
+    @Override
+    public void doInit() {
+        if (!ForestryAPI.moduleManager.isModuleEnabled(
+                "forestry",
+                ForestryModuleUids.APICULTURE
+        )) {
+            try {
+                AlleleHelper helper = AlleleHelper.getInstance();
+
+                Method createAlleles = AlleleHelper.class.getDeclaredMethod(
+                        "createAlleles",
+                        Class.class,
+                        IChromosomeType[].class
+                );
+
+                createAlleles.setAccessible(true);
+
+                registerSharedAlleles(
+                        createAlleles,
+                        helper,
+                        EnumAllele.Fertility.class,
+                        EnumFlowerChromosome.FERTILITY
+                );
+
+                registerSharedAlleles(
+                        createAlleles,
+                        helper,
+                        EnumAllele.Territory.class,
+                        EnumFlowerChromosome.TERRITORY
+                );
+
+                if (!ForestryAPI.moduleManager.isModuleEnabled(
+                        "forestry",
+                        ForestryModuleUids.LEPIDOPTEROLOGY
+                )) {
+                    registerSharedAlleles(
+                            createAlleles,
+                            helper,
+                            EnumAllele.Tolerance.class,
+                            EnumFlowerChromosome.TEMPERATURE_TOLERANCE,
+                            EnumFlowerChromosome.HUMIDITY_TOLERANCE
+                    );
+
+                    registerSharedAlleles(
+                            createAlleles,
+                            helper,
+                            EnumAllele.Lifespan.class,
+                            EnumFlowerChromosome.LIFESPAN
+                    );
+                }
+            } catch (Exception exception) {
+                throw new IllegalStateException(
+                        "Failed to create shared Forestry alleles",
+                        exception
+                );
+            }
+        }
+
+        FlowerColorMutations.registerFlowerColorAlleles();
+        FlowerDefinition.initFlowers();
+
+        RecipeUtil recipeUtil =
+                new RecipeUtil(Constants.BOTANY_MOD_ID);
+
+        if (FlowerManager.flowerRegistry != null) {
+            FlowerManager.flowerRegistry.registerAcceptableFlower(
+                    flower,
+                    FlowerManager.FlowerTypeVanilla
+            );
+        }
+
+        if (botanistBackpack != null) {
+            recipeUtil.addRecipe(
+                    "botanist_backpack",
+                    botanistBackpack,
+                    "X#X",
+                    "VYZ",
+                    "X#X",
+                    '#', Blocks.WHITE_WOOL,
+                    'X', Items.STRING,
+                    'V', ModuleGardening.soilMeter,
+                    'Z', "toolTrowel",
+                    'Y', "chestWood"
+            );
+        }
+    }
+
+    private static void registerSharedAlleles(
+            Method method,
+            AlleleHelper helper,
+            Class<?> alleleClass,
+            IChromosomeType... chromosomes
+    ) throws Exception {
+        method.invoke(
+                helper,
+                alleleClass,
+                (Object) chromosomes
+        );
+    }
+
+    @SubscribeEvent
+    public void onShearFlower(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+
+        ItemStack heldItem = player.getItemInHand(
+                InteractionHand.MAIN_HAND
+        );
+
+        if (heldItem.isEmpty()) {
+            return;
+        }
+
+        BlockEntity blockEntity = event.getLevel().getBlockEntity(
+                event.getPos()
+        );
+
+        if (!(blockEntity instanceof TileEntityFlower flowerTile)) {
+            return;
+        }
+
+        if (heldItem.is(Items.SHEARS)) {
+            if (flowerTile.onShear()) {
+                heldItem.hurtAndBreak(
+                        1,
+                        player,
+                        entity -> entity.broadcastBreakEvent(
+                                InteractionHand.MAIN_HAND
+                        )
+                );
+            }
+        } else if (heldItem.getItem() == pollen) {
+            IFlower pollenFlower =
+                    BotanyCore.getFlowerRoot().getMember(heldItem);
+
+            if (pollenFlower != null
+                    && flowerTile.canMateWith(pollenFlower)) {
+
+                flowerTile.mateWith(pollenFlower);
+
+                if (!player.getAbilities().instabuild) {
+                    heldItem.shrink(1);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public void plantVanilla(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+
+        if (!(event.getLevel() instanceof Level level)) {
+            return;
+        }
+
+        BlockPos pos = event.getPos();
+
+        if (!BotanyCore.getGardening().isSoil(
+                level.getBlockState(pos.below()).getBlock()
+        )) {
+            return;
+        }
+
+        IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
+
+        ItemStack mainHand = player.getItemInHand(
+                InteractionHand.MAIN_HAND
+        );
+
+        IFlower flower = flowerRoot.getConversion(mainHand);
+
+        if (flower == null) {
+            ItemStack offHand = player.getItemInHand(
+                    InteractionHand.OFF_HAND
+            );
+
+            flower = flowerRoot.getConversion(offHand);
+        }
+
+        if (flower != null) {
+            GameProfile owner = player.getGameProfile();
+            flowerRoot.plant(level, pos, flower, owner);
+        }
+    }
+
+    @SubscribeEvent
+    public void onBonemeal(BonemealEvent event) {
+    	Level level = event.getLevel();
+            
+
+        TileEntityFlower flowerTile = TileUtil.getTile(
+                level,
+                event.getPos(),
+                TileEntityFlower.class
+        );
+
+        if (flowerTile != null && flowerTile.onBonemeal()) {
+            event.setResult(Event.Result.ALLOW);
+        }
+    }
 }

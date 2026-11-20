@@ -3,61 +3,87 @@ package dragonshoard.binnie.botany.items;
 import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.gui.BotanyGUI;
 import dragonshoard.binnie.core.api.gui.IGuiItem;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-public class ItemDatabaseBotany extends ItemBotany implements IItemModelRegister, IGuiItem {
-	public ItemDatabaseBotany() {
-		super("database");
-		setMaxStackSize(1);
-		setHasSubtypes(true);
-	}
+public class ItemDatabaseBotany extends ItemBotany implements IGuiItem {
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (int i = 0; i < 2; i++) {
-				items.add(new ItemStack(this, 1, i));
-			}
-		}
-	}
+    private static final String MASTER_TAG = "Master";
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0, "botanist_database");
-		manager.registerItemModel(item, 1, "botanist_database_master");
-	}
+    public ItemDatabaseBotany() {
+        super("database");
+    }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		ItemStack itemStack = playerIn.getHeldItem(handIn);
-		openGuiOnRightClick(itemStack, worldIn, playerIn);
-		return super.onItemRightClick(worldIn, playerIn, handIn);
-	}
+    public static ItemStack createStack(boolean master) {
+        ItemStack stack = new ItemStack(
+                dragonshoard.binnie.botany.modules.ModuleDatabase.database
+        );
 
-	@Override
-	public void openGuiOnRightClick(ItemStack itemStack, World world, EntityPlayer player) {
-		if (itemStack.getMetadata() == 0) {
-			Botany.proxy.openGui(BotanyGUI.DATABASE, player, player.getPosition());
-		} else {
-			Botany.proxy.openGui(BotanyGUI.DATABASE_MASTER, player, player.getPosition());
-		}
-	}
+        if (master) {
+            stack.getOrCreateTag().putBoolean(MASTER_TAG, true);
+        }
 
-	@Override
-	public String getItemStackDisplayName(ItemStack i) {
-		return I18N.localise("item.botany.database." + ((i.getItemDamage() == 0) ? "name" : "master.name"));
-	}
+        return stack;
+    }
+
+    public static boolean isMaster(ItemStack stack) {
+        return stack.hasTag()
+                && stack.getTag().getBoolean(MASTER_TAG);
+    }
+
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (!level.isClientSide) {
+            openGuiOnRightClick(stack, level, player);
+        }
+
+        return InteractionResultHolder.sidedSuccess(
+                stack,
+                level.isClientSide
+        );
+    }
+
+    @Override
+    public void openGuiOnRightClick(
+            ItemStack itemStack,
+            Level world,
+            Player player
+    ) {
+        BlockPos pos = player.blockPosition();
+
+        if (isMaster(itemStack)) {
+            Botany.proxy.openGui(
+                    BotanyGUI.DATABASE_MASTER,
+                    player,
+                    pos
+            );
+        } else {
+            Botany.proxy.openGui(
+                    BotanyGUI.DATABASE,
+                    player,
+                    pos
+            );
+        }
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.translatable(
+                isMaster(stack)
+                        ? "item.botany.database.master.name"
+                        : "item.botany.database.name"
+        );
+    }
 }

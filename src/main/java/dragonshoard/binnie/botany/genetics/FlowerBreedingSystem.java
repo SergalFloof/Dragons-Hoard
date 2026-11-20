@@ -25,8 +25,8 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -34,12 +34,12 @@ import java.util.TreeSet;
 
 public class FlowerBreedingSystem extends BreedingSystem {
 	public FlowerBreedingSystem() {
-		iconUndiscovered = dragonshoard.binnie.RESOURCE.getUndiscoveredBeeSprite();
-		iconDiscovered = dragonshoard.binnie.RESOURCE.getDiscoveredBeeSprite();
+		iconUndiscovered = Binnie.RESOURCE.getUndiscoveredBeeSprite();
+		iconDiscovered = Binnie.RESOURCE.getDiscoveredBeeSprite();
 	}
 
 	@Override
-	public float getChance(IMutation mutation, EntityPlayer player, IAlleleSpecies firstSpecies, IAlleleSpecies secondSpecies) {
+	public float getChance(IMutation mutation, Player player, IAlleleSpecies firstSpecies, IAlleleSpecies secondSpecies) {
 		return mutation.getBaseChance();
 	}
 

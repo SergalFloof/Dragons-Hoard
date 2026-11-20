@@ -2,53 +2,55 @@ package dragonshoard.binnie.botany.ceramic;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
-import dragonshoard.binnie.core.block.TileEntityMetadata;
 import dragonshoard.binnie.design.api.IDesignMaterial;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class CeramicColor implements IDesignMaterial {
-	private final static Map<EnumFlowerColor, CeramicColor> map = new LinkedHashMap<>();
 
-	static {
-		for (EnumFlowerColor c : EnumFlowerColor.values()) {
-			CeramicColor.map.put(c, new CeramicColor(c));
-		}
-	}
+    private static final Map<EnumFlowerColor, CeramicColor> MAP = new LinkedHashMap<>();
 
-	private final EnumFlowerColor color;
+    static {
+        for (EnumFlowerColor color : EnumFlowerColor.values()) {
+            MAP.put(color, new CeramicColor(color));
+        }
+    }
 
-	CeramicColor(EnumFlowerColor color) {
-		this.color = color;
-	}
+    private final EnumFlowerColor color;
 
-	public static CeramicColor get(EnumFlowerColor c) {
-		return CeramicColor.map.get(c);
-	}
+    CeramicColor(EnumFlowerColor color) {
+        this.color = color;
+    }
 
-	@Override
-	public ItemStack getStack() {
-		return TileEntityMetadata.getItemStack(ModuleCeramic.ceramic, color.ordinal());
-	}
+    public static CeramicColor get(EnumFlowerColor color) {
+        return MAP.get(color);
+    }
 
-	@Override
-	public ItemStack getStack(boolean fireproof) {
-		return getStack();
-	}
+    @Override
+    public ItemStack getStack() {
+        ItemStack stack = new ItemStack(ModuleCeramic.ceramic);
+        stack.getOrCreateTag().putInt("Color", color.getFlowerColorAllele().getID());
+        return stack;
+    }
 
-	@Override
-	public String getDesignMaterialName() {
-		return color.getName();
-	}
+    @Override
+    public ItemStack getStack(boolean fireproof) {
+        return getStack();
+    }
 
-	@Override
-	public int getColour() {
-		return color.getFlowerColorAllele().getColor(false);
-	}
+    @Override
+    public String getDesignMaterialName() {
+        return color.getName();
+    }
 
-	public int getMaterialIndex() {
-		return color.ordinal();
-	}
+    @Override
+    public int getColour() {
+        return color.getFlowerColorAllele().getColor(false);
+    }
+
+    public int getMaterialIndex() {
+        return color.ordinal();
+    }
 }

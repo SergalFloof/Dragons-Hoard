@@ -10,7 +10,7 @@ import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.binnie.design.api.IDesignSystem;
 import dragonshoard.binnie.design.api.IDesignerType;
 import dragonshoard.binnie.design.blocks.BlockDesign;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class Tileworker implements IDesignerType {
 	private static final String name = "tileworker";

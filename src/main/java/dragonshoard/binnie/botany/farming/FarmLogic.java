@@ -1,52 +1,56 @@
 package dragonshoard.binnie.botany.farming;
 
 import dragonshoard.forestry.api.farming.IFarmLogic;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class FarmLogic implements IFarmLogic {
-	private boolean isManual;
 
-	@Override
-	public IFarmLogic setManual(boolean flag) {
-		isManual = flag;
-		return this;
-	}
+    private boolean isManual;
 
-	protected final boolean isAirBlock(World world, BlockPos pos) {
-		return world.isAirBlock(pos);
-	}
+    @Override
+    public IFarmLogic setManual(boolean flag) {
+        isManual = flag;
+        return this;
+    }
 
-	protected final IBlockState getBlockState(World world, BlockPos pos) {
-		return world.getBlockState(pos);
-	}
+    protected final boolean isAirBlock(Level level, BlockPos pos) {
+        return level.isEmptyBlock(pos);
+    }
 
-	protected final Block getBlock(World world, BlockPos pos) {
-		return getBlockState(world, pos).getBlock();
-	}
+    protected final BlockState getBlockState(Level level, BlockPos pos) {
+        return level.getBlockState(pos);
+    }
 
-	protected final int getBlockMeta(World world, BlockPos pos) {
-		IBlockState blockState = world.getBlockState(pos);
-		return blockState.getBlock().getMetaFromState(blockState);
-	}
+    protected final Block getBlock(Level level, BlockPos pos) {
+        return getBlockState(level, pos).getBlock();
+    }
 
-	protected final ItemStack getAsItemStack(World world, BlockPos position) {
-		return new ItemStack(getBlock(world, position), 1, getBlockMeta(world, position));
-	}
+    protected final int getBlockMeta(Level level, BlockPos pos) {
+        return Block.getId(getBlockState(level, pos));
+    }
 
-	protected final boolean isWaterBlock(World world, BlockPos pos) {
-		return getBlock(world, pos) == Blocks.WATER;
-	}
+    protected final ItemStack getAsItemStack(Level level, BlockPos pos) {
+        return new ItemStack(getBlock(level, pos));
+    }
 
-	protected final void setBlock(World world, BlockPos pos, Block block, int meta) {
-		world.setBlockState(pos, block.getStateFromMeta(meta), 2);
-	}
+    protected final boolean isWaterBlock(Level level, BlockPos pos) {
+        return getBlock(level, pos) == Blocks.WATER;
+    }
 
-	public boolean isManual() {
-		return isManual;
-	}
+    protected final void setBlock(Level level, BlockPos pos, Block block, int meta) {
+        // Legacy metadata has no direct equivalent in modern block states.
+        // This helper is retained for compatibility with subclasses that use metadata.
+        BlockState state = block.defaultBlockState();
+        level.setBlock(pos, state, 2);
+    }
+
+    public boolean isManual() {
+        return isManual;
+    }
 }

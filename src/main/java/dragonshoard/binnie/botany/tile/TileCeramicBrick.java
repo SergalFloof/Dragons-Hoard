@@ -1,70 +1,103 @@
+
 package dragonshoard.binnie.botany.tile;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
+import dragonshoard.binnie.botany.blocks.BlockCeramicBrick;
 import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickPair;
 import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
-import dragonshoard.binnie.core.block.TileEntityMetadata;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
 
-public class TileCeramicBrick extends TileEntity {
-	private EnumFlowerColor colorFirst = EnumFlowerColor.Black;
-	private EnumFlowerColor colorSecond = EnumFlowerColor.White;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
-	public void setColors(EnumFlowerColor colorFirst, EnumFlowerColor colorSecond) {
-		this.colorFirst = colorFirst;
-		this.colorSecond = colorSecond;
-	}
+public class TileCeramicBrick extends BlockEntity {
 
-	public boolean hasTwoColors() {
-		return CeramicBrickType.VALUES[getBlockMetadata()].canDouble() && colorSecond != colorFirst;
-	}
+    private EnumFlowerColor colorFirst = EnumFlowerColor.Black;
+    private EnumFlowerColor colorSecond = EnumFlowerColor.White;
 
-	public ItemStack getStack(int i) {
-		ItemStack s = TileEntityMetadata.getItemStack(ModuleCeramic.ceramicBrick, ordinal());
-		s.setCount(i);
-		return s;
-	}
+    public TileCeramicBrick(
+            BlockEntityType<TileCeramicBrick> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
+    }
 
-	public int ordinal() {
-		return colorFirst.ordinal() + colorSecond.ordinal() * 256 + getBlockMetadata() * 256 * 256;
-	}
+    public void setColors(EnumFlowerColor colorFirst, EnumFlowerColor colorSecond) {
+        this.colorFirst = colorFirst;
+        this.colorSecond = colorSecond;
 
-	public CeramicBrickPair pair() {
-		return new CeramicBrickPair(colorFirst, colorSecond, CeramicBrickType.VALUES[getBlockMetadata()]);
-	}
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(
+                    worldPosition,
+                    getBlockState(),
+                    getBlockState(),
+                    3
+            );
+        }
+    }
 
-	public EnumFlowerColor getColorFirst() {
-		return colorFirst;
-	}
+    public boolean hasTwoColors() {
+        return getBrickType().canDouble() && colorSecond != colorFirst;
+    }
 
-	public EnumFlowerColor getColorSecond() {
-		return colorSecond;
-	}
+    public ItemStack getStack(int count) {
+        return pair().getStack(count);
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-		compound.setInteger("First", colorFirst.ordinal());
-		compound.setInteger("Second", colorSecond.ordinal());
-		return super.writeToNBT(compound);
-	}
+    public CeramicBrickPair pair() {
+        return new CeramicBrickPair(
+                colorFirst,
+                colorSecond,
+                getBrickType()
+        );
+    }
 
-	@Override
-	public NBTTagCompound getUpdateTag() {
-		return writeToNBT(new NBTTagCompound());
-	}
+    private CeramicBrickType getBrickType() {
+        return getBlockState().getValue(BlockCeramicBrick.TYPE);
+    }
 
-	@Override
-	public void readFromNBT(NBTTagCompound compound) {
-		super.readFromNBT(compound);
-		if (compound.hasKey("First")) {
-			colorFirst = EnumFlowerColor.VALUES[compound.getInteger("First")];
-		}
+    public EnumFlowerColor getColorFirst() {
+        return colorFirst;
+    }
 
-		if (compound.hasKey("Second")) {
-			colorSecond = EnumFlowerColor.VALUES[compound.getInteger("Second")];
-		}
-	}
+    public EnumFlowerColor getColorSecond() {
+        return colorSecond;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.putInt("First", colorFirst.ordinal());
+        tag.putInt("Second", colorSecond.ordinal());
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+
+        if (tag.contains("First")) {
+            colorFirst = EnumFlowerColor.get(tag.getInt("First"));
+        }
+
+        if (tag.contains("Second")) {
+            colorSecond = EnumFlowerColor.get(tag.getInt("Second"));
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }

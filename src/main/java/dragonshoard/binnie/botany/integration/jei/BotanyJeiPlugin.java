@@ -6,24 +6,47 @@ import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.api.core.ForestryAPI;
-import mezz.jei.api.*;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 
-@JEIPlugin
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.registration.ISubtypeRegistration;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+@JeiPlugin
 public class BotanyJeiPlugin implements IModPlugin {
 
     @Override
-    public void registerItemSubtypes(ISubtypeRegistry subtypeRegistry) {
-        if (ForestryAPI.moduleManager.isModuleEnabled(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.FLOWERS)) {
-            subtypeRegistry.registerSubtypeInterpreter(ModuleFlowers.flowerItem, (ItemStack itemStack) -> {
-                NBTTagCompound tagCompound = itemStack.getTagCompound();
-                if (tagCompound == null) {
-                    return ModuleFlowers.flowerItem.getTranslationKey();
-                }
-                IFlower flower = new Flower(tagCompound);
-                return flower.getGenome().getPrimary().getAlleleName();
-            });
+    public ResourceLocation getPluginUid() {
+        return new ResourceLocation(Constants.BOTANY_MOD_ID, "botany");
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        if (ForestryAPI.moduleManager.isModuleEnabled(
+                Constants.BOTANY_MOD_ID,
+                BotanyModuleUIDs.FLOWERS
+        )) {
+            registration.registerSubtypeInterpreter(
+                    ModuleFlowers.flowerItem,
+                    (IIngredientSubtypeInterpreter<ItemStack>)
+                            (ItemStack itemStack, UidContext context) -> {
+                                CompoundTag tag = itemStack.getTag();
+
+                                if (tag == null) {
+                                    return ModuleFlowers.flowerItem.getDescriptionId();
+                                }
+
+                                IFlower flower = new Flower(tag);
+                                return flower.getGenome()
+                                        .getPrimary()
+                                        .getAlleleName();
+                            }
+            );
         }
     }
 }

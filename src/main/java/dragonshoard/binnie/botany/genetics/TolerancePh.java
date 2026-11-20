@@ -4,7 +4,7 @@ import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.gardening.EnumFertiliserType;
 import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
 import dragonshoard.binnie.genetics.api.acclimatiser.IToleranceType;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class TolerancePh implements IToleranceType {
 	@Override

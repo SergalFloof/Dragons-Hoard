@@ -4,37 +4,53 @@ import dragonshoard.binnie.botany.gui.database.WindowBotanistDatabase;
 import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.design.gui.WindowDesigner;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.Container;
+
+import net.minecraftforge.api.distmarker.Dist;
 
 public enum BotanyGUI implements IBinnieGUID {
-	DATABASE,
-	DATABASE_MASTER,
-	TILEWORKER;
+    DATABASE,
+    DATABASE_MASTER,
+    TILEWORKER;
 
-	@Override
-	public Window getWindow(EntityPlayer player, World world, int x, int y, int z, Side side) {
-		Window window = null;
-		final TileEntity tileEntity = world.getTileEntity(new BlockPos(x, y, z));
-		IInventory inventory = null;
-		if (tileEntity instanceof IInventory) {
-			inventory = (IInventory) tileEntity;
-		}
-		switch (this) {
-			case DATABASE:
-			case DATABASE_MASTER: {
-				window = WindowBotanistDatabase.create(player, side, this != BotanyGUI.DATABASE);
-				break;
-			}
-			case TILEWORKER: {
-				window = WindowDesigner.create(player, inventory, side);
-				break;
-			}
-		}
-		return window;
-	}
+    @Override
+    public Window getWindow(
+            Player player,
+            Level level,
+            int x,
+            int y,
+            int z,
+            Dist side
+    ) {
+        Window window = null;
+
+        BlockEntity blockEntity = level.getBlockEntity(new BlockPos(x, y, z));
+
+        Container inventory = null;
+        if (blockEntity instanceof Container container) {
+            inventory = container;
+        }
+
+        switch (this) {
+            case DATABASE:
+            case DATABASE_MASTER:
+                window = WindowBotanistDatabase.create(
+                        player,
+                        side,
+                        this != DATABASE
+                );
+                break;
+
+            case TILEWORKER:
+                window = WindowDesigner.create(player, inventory, side);
+                break;
+        }
+
+        return window;
+    }
 }

@@ -1,5 +1,6 @@
 package dragonshoard.binnie.botany.genetics;
 
+import com.mojang.authlib.GameProfile;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
@@ -12,7 +13,6 @@ import dragonshoard.binnie.botany.api.genetics.IFlowerMutation;
 import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
-import com.mojang.authlib.GameProfile;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
@@ -20,16 +20,18 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.core.genetics.BreedingTracker;
 import dragonshoard.forestry.core.genetics.SpeciesRoot;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -40,311 +42,447 @@ import java.util.Map;
 import java.util.Random;
 
 public class FlowerRoot extends SpeciesRoot implements IFlowerRoot {
-	private static final String UID = "rootFlowers";
-	private static int flowerSpeciesCount = -1;
-	private static final ArrayList<IFlower> flowerTemplates = new ArrayList<>();
-	private static final ArrayList<IFlowerMutation> flowerMutations = new ArrayList<>();
-	private static final ArrayList<IColorMix> colourMixes = new ArrayList<>();
-	private final Map<ItemStack, IFlower> conversions;
 
-	public FlowerRoot() {
-		conversions = new HashMap<>();
-	}
+    private static final String UID = "rootFlowers";
 
-	@Override
-	public String getUID() {
-		return UID;
-	}
+    private static int flowerSpeciesCount = -1;
 
-	@Override
-	public int getSpeciesCount() {
-		if (FlowerRoot.flowerSpeciesCount < 0) {
-			FlowerRoot.flowerSpeciesCount = 0;
-			for (Map.Entry<String, IAllele> entry : AlleleManager.alleleRegistry.getRegisteredAlleles().entrySet()) {
-				if (entry.getValue() instanceof IAlleleFlowerSpecies && ((IAlleleFlowerSpecies) entry.getValue()).isCounted()) {
-					++FlowerRoot.flowerSpeciesCount;
-				}
-			}
-		}
-		return FlowerRoot.flowerSpeciesCount;
-	}
+    private static final ArrayList<IFlower> flowerTemplates = new ArrayList<>();
+    private static final ArrayList<IFlowerMutation> flowerMutations = new ArrayList<>();
+    private static final ArrayList<IColorMix> colourMixes = new ArrayList<>();
 
-	@Override
-	public boolean isMember(ItemStack stack) {
-		return !stack.isEmpty() && getType(stack) != null;
-	}
+    private final Map<ItemStack, IFlower> conversions;
 
-	@Override
-	public boolean isMember(ItemStack stack, ISpeciesType type) {
-		return getType(stack) == type;
-	}
+    public FlowerRoot() {
+        conversions = new HashMap<>();
+    }
 
-	@Override
-	public boolean isMember(IIndividual individual) {
-		return individual instanceof IFlower;
-	}
+    @Override
+    public String getUID() {
+        return UID;
+    }
 
-	@Override
-	public IAlyzerPlugin getAlyzerPlugin() {
-		return FlowerAlyzerPlugin.INSTANCE;
-	}
+    @Override
+    public int getSpeciesCount() {
+        if (flowerSpeciesCount < 0) {
+            flowerSpeciesCount = 0;
 
-	@Override
-	public ISpeciesType getIconType() {
-		return EnumFlowerStage.FLOWER;
-	}
+            for (Map.Entry<String, IAllele> entry :
+                    AlleleManager.alleleRegistry.getRegisteredAlleles().entrySet()) {
 
-	@Override
-	@Nullable
-	public EnumFlowerStage getType(ItemStack stack) {
-		Item item = stack.getItem();
-		if (ModuleFlowers.flowerItem == item) {
-			return EnumFlowerStage.SEED;
-		} else if (ModuleFlowers.pollen == item) {
-			return EnumFlowerStage.POLLEN;
-		} else if (ModuleFlowers.seed == item) {
-			return EnumFlowerStage.SEED;
-		}
-		return null;
-	}
+                if (entry.getValue() instanceof IAlleleFlowerSpecies flowerSpecies
+                        && flowerSpecies.isCounted()) {
+                    flowerSpeciesCount++;
+                }
+            }
+        }
 
-	@Override
-	public ItemStack getMemberStack(IIndividual flower, ISpeciesType type) {
-		if (!isMember(flower)) {
-			return ItemStack.EMPTY;
-		}
+        return flowerSpeciesCount;
+    }
 
-		Item flowerItem = ModuleFlowers.flowerItem;
-		if (type == EnumFlowerStage.SEED) {
-			flowerItem = ModuleFlowers.seed;
-		} else if (type == EnumFlowerStage.POLLEN) {
-			flowerItem = ModuleFlowers.pollen;
-		}
-		if (flowerItem != ModuleFlowers.flowerItem) {
-			((IFlower) flower).setAge(0);
-		}
+    @Override
+    public boolean isMember(ItemStack stack) {
+        return !stack.isEmpty() && getType(stack) != null;
+    }
 
-		NBTTagCompound nbttagcompound = new NBTTagCompound();
-		flower.writeToNBT(nbttagcompound);
-		ItemStack flowerStack = new ItemStack(flowerItem);
-		flowerStack.setTagCompound(nbttagcompound);
-		return flowerStack;
-	}
+    @Override
+    public boolean isMember(ItemStack stack, ISpeciesType type) {
+        return getType(stack) == type;
+    }
 
-	@Override
-	@Nullable
-	public IFlower getMember(ItemStack stack) {
-		if (!isMember(stack) || stack.getTagCompound() == null) {
-			return null;
-		}
-		return new Flower(stack.getTagCompound());
-	}
+    @Override
+    public boolean isMember(IIndividual individual) {
+        return individual instanceof IFlower;
+    }
 
-	@Override
-	public IFlower getFlower(IFlowerGenome genome) {
-		return new Flower(genome, 2);
-	}
+    @Override
+    public IAlyzerPlugin getAlyzerPlugin() {
+        return FlowerAlyzerPlugin.INSTANCE;
+    }
 
-	@Override
-	public IFlowerGenome templateAsGenome(IAllele[] template) {
-		return new FlowerGenome(templateAsChromosomes(template));
-	}
+    @Override
+    public ISpeciesType getIconType() {
+        return EnumFlowerStage.FLOWER;
+    }
 
-	@Override
-	public IFlowerGenome templateAsGenome(IAllele[] templateActive, IAllele[] templateInactive) {
-		return new FlowerGenome(templateAsChromosomes(templateActive, templateInactive));
-	}
+    @Override
+    @Nullable
+    public EnumFlowerStage getType(ItemStack stack) {
+        Item item = stack.getItem();
 
-	@Override
-	public IFlower templateAsIndividual(IAllele[] template) {
-		return new Flower(templateAsGenome(template), 2);
-	}
+        if (ModuleFlowers.flowerItem == item) {
+            return EnumFlowerStage.SEED;
+        } else if (ModuleFlowers.pollen == item) {
+            return EnumFlowerStage.POLLEN;
+        } else if (ModuleFlowers.seed == item) {
+            return EnumFlowerStage.SEED;
+        }
 
-	@Override
-	public IFlower templateAsIndividual(IAllele[] templateActive, IAllele[] templateInactive) {
-		return new Flower(templateAsGenome(templateActive, templateInactive), 2);
-	}
+        return null;
+    }
 
-	@Override
-	public ArrayList<IFlower> getIndividualTemplates() {
-		return FlowerRoot.flowerTemplates;
-	}
+    @Override
+    public ItemStack getMemberStack(IIndividual flower, ISpeciesType type) {
+        if (!isMember(flower)) {
+            return ItemStack.EMPTY;
+        }
 
-	@Override
-	public void registerTemplate(IAllele[] template) {
-		registerTemplate(template[0].getUID(), template);
-	}
+        Item flowerItem = ModuleFlowers.flowerItem;
 
-	@Override
-	public void registerTemplate(String identifier, IAllele[] template) {
-		FlowerRoot.flowerTemplates.add(new Flower(templateAsGenome(template), 2));
-		if (!speciesTemplates.containsKey(identifier)) {
-			speciesTemplates.put(identifier, template);
-		}
-	}
+        if (type == EnumFlowerStage.SEED) {
+            flowerItem = ModuleFlowers.seed;
+        } else if (type == EnumFlowerStage.POLLEN) {
+            flowerItem = ModuleFlowers.pollen;
+        }
 
-	@Override
-	public IAllele[] getTemplate(String identifier) {
-		return speciesTemplates.get(identifier);
-	}
+        if (flowerItem != ModuleFlowers.flowerItem) {
+            ((IFlower) flower).setAge(0);
+        }
 
-	@Override
-	public IAllele[] getDefaultTemplate() {
-		IAllele[] alleles = new IAllele[EnumFlowerChromosome.values().length];
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.SPECIES, FlowerDefinition.Poppy.getSpecies());
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.PRIMARY, EnumFlowerColor.Red.getFlowerColorAllele());
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.SECONDARY, EnumFlowerColor.Red.getFlowerColorAllele());
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.FERTILITY, EnumAllele.Fertility.NORMAL);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.TERRITORY, EnumAllele.Territory.AVERAGE);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.EFFECT, ModuleFlowers.alleleEffectNone);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.NONE);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.NONE);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.PH_TOLERANCE, EnumAllele.Tolerance.NONE);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.SAPPINESS, EnumAllele.Sappiness.AVERAGE);
-		AlleleHelper.getInstance().set(alleles, EnumFlowerChromosome.STEM, EnumFlowerColor.Green.getFlowerColorAllele());
-		return alleles;
-	}
+        CompoundTag tag = flower.writeToNBT(new CompoundTag());
 
-	@Override
-	public IAllele[] getRandomTemplate(Random rand) {
-		return speciesTemplates.values().toArray(new IAllele[0][])[rand.nextInt(speciesTemplates.values().size())];
-	}
+        ItemStack flowerStack = new ItemStack(flowerItem);
+        flowerStack.setTag(tag);
 
-	@Override
-	public ArrayList<IFlowerMutation> getMutations(boolean shuffle) {
-		if (shuffle) {
-			Collections.shuffle(FlowerRoot.flowerMutations);
-		}
-		return FlowerRoot.flowerMutations;
-	}
+        return flowerStack;
+    }
 
-	@Override
-	public void registerMutation(IMutation mutation) {
-		if (AlleleManager.alleleRegistry.isBlacklisted(mutation.getTemplate()[0].getUID())) {
-			return;
-		}
-		if (AlleleManager.alleleRegistry.isBlacklisted(mutation.getAllele0().getUID())) {
-			return;
-		}
-		if (AlleleManager.alleleRegistry.isBlacklisted(mutation.getAllele1().getUID())) {
-			return;
-		}
-		FlowerRoot.flowerMutations.add((IFlowerMutation) mutation);
-	}
+    @Override
+    @Nullable
+    public IFlower getMember(ItemStack stack) {
+        if (!isMember(stack)) {
+            return null;
+        }
 
-	@Override
-	public IBotanistTracker getBreedingTracker(World world, @Nullable GameProfile player) {
-		String filename = "BotanistTracker." + ((player == null) ? "common" : player.getId());
-		BotanistTracker tracker = (BotanistTracker) world.loadData(BotanistTracker.class, filename);
-		if (tracker == null) {
-			tracker = new BotanistTracker(filename);
-			world.setData(filename, tracker);
-		}
-		return tracker;
-	}
+        CompoundTag tag = stack.getTag();
 
-	@Override
-	public IIndividual getMember(NBTTagCompound compound) {
-		return new Flower(compound);
-	}
+        if (tag == null) {
+            return null;
+        }
 
-	@Override
-	public Class<IFlower> getMemberClass() {
-		return IFlower.class;
-	}
+        return new Flower(tag);
+    }
 
-	@Override
-	public IChromosomeType[] getKaryotype() {
-		return EnumFlowerChromosome.values();
-	}
+    @Override
+    public IFlower getFlower(IFlowerGenome genome) {
+        return new Flower(genome, 2);
+    }
 
-	@Override
-	public IChromosomeType getSpeciesChromosomeType() {
-		return EnumFlowerChromosome.SPECIES;
-	}
+    @Override
+    public IFlowerGenome templateAsGenome(IAllele[] template) {
+        return new FlowerGenome(templateAsChromosomes(template));
+    }
 
-	@Override
-	public void addConversion(ItemStack itemstack, IAllele[] template) {
-		IFlower flower = getFlower(templateAsGenome(template));
-		conversions.put(itemstack, flower);
-	}
+    @Override
+    public IFlowerGenome templateAsGenome(
+            IAllele[] templateActive,
+            IAllele[] templateInactive
+    ) {
+        return new FlowerGenome(
+                templateAsChromosomes(templateActive, templateInactive)
+        );
+    }
 
-	@Override
-	@Nullable
-	public IFlower getConversion(ItemStack itemstack) {
-		for (Map.Entry<ItemStack, IFlower> entry : conversions.entrySet()) {
-			if (entry.getKey().isItemEqual(itemstack)) {
-				return (IFlower) entry.getValue().copy();
-			}
-		}
-		return null;
-	}
+    @Override
+    public IFlower templateAsIndividual(IAllele[] template) {
+        return new Flower(templateAsGenome(template), 2);
+    }
 
-	@Override
-	public void registerColourMix(IColorMix colorMix) {
-		FlowerRoot.colourMixes.add(colorMix);
-	}
+    @Override
+    public IFlower templateAsIndividual(
+            IAllele[] templateActive,
+            IAllele[] templateInactive
+    ) {
+        return new Flower(
+                templateAsGenome(templateActive, templateInactive),
+                2
+        );
+    }
 
-	@Override
-	public Collection<IColorMix> getColorMixes(boolean shuffle) {
-		if (shuffle) {
-			Collections.shuffle(FlowerRoot.colourMixes);
-		}
-		return FlowerRoot.colourMixes;
-	}
+    @Override
+    public ArrayList<IFlower> getIndividualTemplates() {
+        return flowerTemplates;
+    }
 
-	public boolean plant(World world, BlockPos pos, IFlower flower, GameProfile owner) {
-		boolean set = world.setBlockState(pos, ModuleFlowers.flower.getDefaultState());
-		if (!set) {
-			return false;
-		}
+    @Override
+    public void registerTemplate(IAllele[] template) {
+        registerTemplate(template[0].getUID(), template);
+    }
 
-		TileEntity tile = world.getTileEntity(pos);
-		TileEntity below = world.getTileEntity(pos.down());
-		if (tile instanceof TileEntityFlower) {
-			TileEntityFlower tileFlower = (TileEntityFlower) tile;
-			if (below instanceof TileEntityFlower) {
-				tileFlower.setSection(((TileEntityFlower) below).getSection());
-			} else {
-				tileFlower.create(flower, owner);
-			}
-		}
+    @Override
+    public void registerTemplate(String identifier, IAllele[] template) {
+        flowerTemplates.add(new Flower(templateAsGenome(template), 2));
 
-		tryGrowSection(world, pos);
-		return true;
-	}
+        if (!speciesTemplates.containsKey(identifier)) {
+            speciesTemplates.put(identifier, template);
+        }
+    }
 
-	@Override
-	public void tryGrowSection(World world, BlockPos pos) {
-		if (world.isRemote) {
-			return;
-		}
+    @Override
+    public IAllele[] getTemplate(String identifier) {
+        return speciesTemplates.get(identifier);
+    }
 
-		TileEntity tileFlower = world.getTileEntity(pos);
-		if (!(tileFlower instanceof TileEntityFlower)) {
-			return;
-		}
+    @Override
+    public IAllele[] getDefaultTemplate() {
+        IAllele[] alleles = new IAllele[EnumFlowerChromosome.values().length];
 
-		IFlower flower = ((TileEntityFlower) tileFlower).getFlower();
-		int section = ((TileEntityFlower) tileFlower).getSection();
-		if (flower == null || section >= flower.getGenome().getPrimary().getType().getSections() - 1 || flower.getAge() <= 0) {
-			return;
-		}
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.SPECIES,
+                FlowerDefinition.Poppy.getSpecies()
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.PRIMARY,
+                EnumFlowerColor.Red.getFlowerColorAllele()
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.SECONDARY,
+                EnumFlowerColor.Red.getFlowerColorAllele()
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.FERTILITY,
+                EnumAllele.Fertility.NORMAL
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.TERRITORY,
+                EnumAllele.Territory.AVERAGE
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.EFFECT,
+                ModuleFlowers.alleleEffectNone
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.LIFESPAN,
+                EnumAllele.Lifespan.NORMAL
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.TEMPERATURE_TOLERANCE,
+                EnumAllele.Tolerance.NONE
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.HUMIDITY_TOLERANCE,
+                EnumAllele.Tolerance.NONE
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.PH_TOLERANCE,
+                EnumAllele.Tolerance.NONE
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.SAPPINESS,
+                EnumAllele.Sappiness.AVERAGE
+        );
+        AlleleHelper.getInstance().set(
+                alleles,
+                EnumFlowerChromosome.STEM,
+                EnumFlowerColor.Green.getFlowerColorAllele()
+        );
 
-		BlockPos up = pos.up();
-		IBlockState blockAbove = world.getBlockState(up);
-		if (blockAbove.getBlock().isReplaceable(world, up)) {
-			world.setBlockState(up, ModuleFlowers.flower.getDefaultState());
-			TileEntity flowerAbove = world.getTileEntity(up);
-			if (flowerAbove instanceof TileEntityFlower) {
-				((TileEntityFlower) flowerAbove).setSection(section + 1);
-			}
-		}
-	}
+        return alleles;
+    }
 
-	@Override
-	public void onGrowFromSeed(World world, BlockPos pos) {
-		tryGrowSection(world, pos);
-	}
+    @Override
+    public IAllele[] getRandomTemplate(Random rand) {
+        return super.getRandomTemplate(rand);
+    }
+
+    @Override
+    public ArrayList<IFlowerMutation> getMutations(boolean shuffle) {
+        if (shuffle) {
+            Collections.shuffle(flowerMutations);
+        }
+
+        return flowerMutations;
+    }
+
+    @Override
+    public void registerMutation(IMutation mutation) {
+        if (AlleleManager.alleleRegistry.isBlacklisted(
+                mutation.getTemplate()[0].getUID())) {
+            return;
+        }
+
+        if (AlleleManager.alleleRegistry.isBlacklisted(
+                mutation.getAllele0().getUID())) {
+            return;
+        }
+
+        if (AlleleManager.alleleRegistry.isBlacklisted(
+                mutation.getAllele1().getUID())) {
+            return;
+        }
+
+        flowerMutations.add((IFlowerMutation) mutation);
+    }
+
+    @Override
+    public IBotanistTracker getBreedingTracker(
+            Level level,
+            @Nullable GameProfile player
+    ) {
+        String filename = "BotanistTracker."
+                + (player == null ? "common" : player.getId());
+
+        BotanistTracker tracker;
+
+        if (level instanceof ServerLevel serverLevel) {
+            tracker = serverLevel.getDataStorage().computeIfAbsent(
+                    tag -> {
+                        BotanistTracker loaded = new BotanistTracker(filename);
+                        loaded.decodeFromNBT(tag);
+                        return loaded;
+                    },
+                    () -> new BotanistTracker(filename),
+                    filename
+            );
+        } else {
+            tracker = BreedingTracker.getClientTracker(
+                    filename,
+                    () -> new BotanistTracker(filename)
+            );
+        }
+
+        tracker.setUsername(player);
+        tracker.setWorld(level);
+
+        return tracker;
+    }
+
+    @Override
+    public IIndividual getMember(CompoundTag compound) {
+        return new Flower(compound);
+    }
+
+    @Override
+    public Class<IFlower> getMemberClass() {
+        return IFlower.class;
+    }
+
+    @Override
+    public IChromosomeType[] getKaryotype() {
+        return EnumFlowerChromosome.values();
+    }
+
+    @Override
+    public IChromosomeType getSpeciesChromosomeType() {
+        return EnumFlowerChromosome.SPECIES;
+    }
+
+    @Override
+    public void addConversion(ItemStack itemStack, IAllele[] template) {
+        IFlower flower = getFlower(templateAsGenome(template));
+        conversions.put(itemStack, flower);
+    }
+
+    @Override
+    @Nullable
+    public IFlower getConversion(ItemStack itemStack) {
+        for (Map.Entry<ItemStack, IFlower> entry : conversions.entrySet()) {
+            if (ItemStack.isSameItem(entry.getKey(), itemStack)) {
+                return (IFlower) entry.getValue().copy();
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public void registerColourMix(IColorMix colorMix) {
+        colourMixes.add(colorMix);
+    }
+
+    @Override
+    public Collection<IColorMix> getColorMixes(boolean shuffle) {
+        if (shuffle) {
+            Collections.shuffle(colourMixes);
+        }
+
+        return colourMixes;
+    }
+
+    @Override
+    public boolean plant(
+            Level level,
+            BlockPos pos,
+            IFlower flower,
+            GameProfile owner
+    ) {
+        boolean placed = level.setBlock(
+                pos,
+                ModuleFlowers.flower.getDefaultState(),
+                3
+        );
+
+        if (!placed) {
+            return false;
+        }
+
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        BlockEntity below = level.getBlockEntity(pos.below());
+
+        if (blockEntity instanceof TileEntityFlower tileFlower) {
+            if (below instanceof TileEntityFlower belowFlower) {
+                tileFlower.setSection(belowFlower.getSection());
+            } else {
+                tileFlower.create(flower, owner);
+            }
+        }
+
+        tryGrowSection(level, pos);
+        return true;
+    }
+
+    @Override
+    public void tryGrowSection(Level level, BlockPos pos) {
+        if (level.isClientSide) {
+            return;
+        }
+
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileEntityFlower tileFlower)) {
+            return;
+        }
+
+        IFlower flower = tileFlower.getFlower();
+        int section = tileFlower.getSection();
+
+        if (flower == null
+                || section >= flower.getGenome().getPrimary().getType().getSections() - 1
+                || flower.getAge() <= 0) {
+            return;
+        }
+
+        BlockPos abovePos = pos.above();
+        BlockState blockAbove = level.getBlockState(abovePos);
+
+        if (blockAbove.canBeReplaced()) {
+            level.setBlock(
+                    abovePos,
+                    ModuleFlowers.flower.getDefaultState(),
+                    3
+            );
+
+            BlockEntity flowerAbove = level.getBlockEntity(abovePos);
+
+            if (flowerAbove instanceof TileEntityFlower upperFlower) {
+                upperFlower.setSection(section + 1);
+            }
+        }
+    }
+
+    @Override
+    public void onGrowFromSeed(Level level, BlockPos pos) {
+        tryGrowSection(level, pos);
+    }
 }

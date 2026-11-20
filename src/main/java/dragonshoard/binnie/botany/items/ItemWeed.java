@@ -2,24 +2,26 @@ package dragonshoard.binnie.botany.items;
 
 import dragonshoard.binnie.botany.blocks.PlantType;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.block.Block;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
 
-public class ItemWeed extends ItemBlock {
-	public ItemWeed(Block block) {
-		super(block);
-		setHasSubtypes(true);
-		hasSubtypes = true;
-	}
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
-	@Override
-	public String getItemStackDisplayName(ItemStack stack) {
-		return I18N.localise("botany.plant." + PlantType.values()[stack.getItemDamage()].getName());
-	}
+public class ItemWeed extends BlockItem {
 
-	@Override
-	public int getMetadata(int damage) {
-		return damage;
-	}
+    public ItemWeed(Block block) {
+        super(block, new Item.Properties());
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        int metadata = stack.getDamageValue();
+        PlantType plantType = PlantType.values()[metadata];
+
+        return Component.literal(
+            I18N.localise("botany.plant." + plantType.getSerializedName())
+        );
+    }
 }

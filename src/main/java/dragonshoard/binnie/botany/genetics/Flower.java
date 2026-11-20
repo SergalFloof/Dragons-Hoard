@@ -12,257 +12,341 @@ import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.Individual;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class Flower extends Individual implements IFlower {
-	private final IFlowerGenome genome;
 
-	@Nullable
-	private IFlowerGenome mate;
+    private final IFlowerGenome genome;
 
-	private int age;
-	private boolean wilting;
-	private boolean flowered;
+    @Nullable
+    private IFlowerGenome mate;
 
-	public Flower(NBTTagCompound compound) {
-		super(compound);
+    private int age;
+    private boolean wilting;
+    private boolean flowered;
 
-		if (compound.hasKey("Age")) {
-			age = compound.getInteger("Age");
-		} else {
-			age = 0;
-		}
+    public Flower(CompoundTag compound) {
+        super(compound);
 
-		wilting = compound.hasKey("Wilt") && compound.getBoolean("Wilt");
+        age = compound.contains("Age") ? compound.getInt("Age") : 0;
 
-		if (compound.hasKey("Flowered")) {
-			flowered = compound.getBoolean("Flowered");
-		} else {
-			flowered = age > 0;
-		}
+        wilting = compound.contains("Wilt") && compound.getBoolean("Wilt");
 
-		if (compound.hasKey("Genome")) {
-			genome = new FlowerGenome(compound.getCompoundTag("Genome"));
-		} else {
-			genome = BotanyCore.getFlowerRoot().templateAsGenome(BotanyCore.getFlowerRoot().getDefaultTemplate());
-		}
+        flowered = compound.contains("Flowered")
+                ? compound.getBoolean("Flowered")
+                : age > 0;
 
-		if (compound.hasKey("Mate")) {
-			mate = new FlowerGenome(compound.getCompoundTag("Mate"));
-		}
-	}
+        if (compound.contains("Genome")) {
+            genome = new FlowerGenome(compound.getCompound("Genome"));
+        } else {
+            genome = BotanyCore.getFlowerRoot().templateAsGenome(
+                    BotanyCore.getFlowerRoot().getDefaultTemplate()
+            );
+        }
 
-	public Flower(IFlowerGenome genome, int age) {
-		this.genome = genome;
-		this.age = age;
-		wilting = false;
-		flowered = age > 0;
-	}
+        if (compound.contains("Mate")) {
+            mate = new FlowerGenome(compound.getCompound("Mate"));
+        }
+    }
 
-	@Override
-	public String getDisplayName() {
-		IAlleleFlowerSpecies species = getGenome().getPrimary();
-		String name = species.getAlleleName();
-		if (age == 0) {
-			name += "";
-		}
-		return name;
-	}
+    public Flower(IFlowerGenome genome, int age) {
+        this.genome = genome;
+        this.age = age;
+        this.wilting = false;
+        this.flowered = age > 0;
+    }
 
-	@Override
-	public void addTooltip(List<String> list) {
-		IAlleleFlowerSpecies primary = genome.getPrimary();
-		IAlleleFlowerSpecies secondary = genome.getSecondary();
-		if (!isPureBred(EnumFlowerChromosome.SPECIES)) {
-			list.add(TextFormatting.BLUE + I18N.localise("for.flowers.hybrid", primary.getAlleleName(), secondary.getAlleleName()));
-		}
+    @Override
+    public String getDisplayName() {
+        IAlleleFlowerSpecies species = getGenome().getPrimary();
+        return species.getAlleleName();
+    }
 
-		list.add(TextFormatting.GOLD + I18N.localise("item.botany.flower.age", getAge()));
-		list.add(TextFormatting.GREEN + "T: " + getGenome().getPrimary().getTemperature() + " / " + getGenome().getToleranceTemperature());
-		list.add(TextFormatting.AQUA + "M: " + getGenome().getPrimary().getMoisture() + " / " + getGenome().getToleranceMoisture());
-		list.add(TextFormatting.AQUA + "pH: " + getGenome().getPrimary().getHumidity() + " / " + getGenome().getTolerancePH());
-		list.add(TextFormatting.GOLD + "Fert: " + getGenome().getFertility() + 'x');
-	}
+    @Override
+    public void addTooltip(List<String> list) {
+        IAlleleFlowerSpecies primary = genome.getPrimary();
+        IAlleleFlowerSpecies secondary = genome.getSecondary();
 
-	@Override
-	public String getIdent() {
-		return getGenome().getPrimary().getUID();
-	}
+        if (!isPureBred(EnumFlowerChromosome.SPECIES)) {
+            list.add(ChatFormatting.BLUE + I18N.localise(
+                    "for.flowers.hybrid",
+                    primary.getAlleleName(),
+                    secondary.getAlleleName()
+            ));
+        }
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-		super.writeToNBT(compound);
-		compound.setInteger("Age", age);
-		compound.setBoolean("Wilt", wilting);
-		compound.setBoolean("Flowered", flowered);
-		NBTTagCompound compoundGenome = new NBTTagCompound();
-		genome.writeToNBT(compoundGenome);
-		compound.setTag("Genome", compoundGenome);
-		if (mate != null) {
-			NBTTagCompound compundMate = new NBTTagCompound();
-			mate.writeToNBT(compundMate);
-			compound.setTag("Mate", compundMate);
-		}
-		return compound;
-	}
+        list.add(ChatFormatting.GOLD + I18N.localise(
+                "item.botany.flower.age",
+                getAge()
+        ));
 
-	@Override
-	public IFlowerGenome getGenome() {
-		return genome;
-	}
+        list.add(ChatFormatting.GREEN + "T: "
+                + getGenome().getPrimary().getTemperature()
+                + " / " + getGenome().getToleranceTemperature());
 
-	@Override
-	public void mate(IFlower other) {
-		mate = new FlowerGenome(other.getGenome().getChromosomes());
-	}
+        list.add(ChatFormatting.AQUA + "M: "
+                + getGenome().getPrimary().getMoisture()
+                + " / " + getGenome().getToleranceMoisture());
 
-	@Override
-	@Nullable
-	public IFlowerGenome getMate() {
-		return mate;
-	}
+        list.add(ChatFormatting.AQUA + "pH: "
+                + getGenome().getPrimary().getHumidity()
+                + " / " + getGenome().getTolerancePH());
 
-	@Override
-	public IFlower copy() {
-		NBTTagCompound compound = new NBTTagCompound();
-		writeToNBT(compound);
-		return new Flower(compound);
-	}
+        list.add(ChatFormatting.GOLD + "Fert: "
+                + getGenome().getFertility() + 'x');
+    }
 
-	@Override
-	public int getAge() {
-		return age;
-	}
+    @Override
+    public String getIdent() {
+        return getGenome().getPrimary().getUID();
+    }
 
-	@Override
-	public void setAge(int i) {
-		age = i;
-	}
+    @Override
+    public CompoundTag writeToNBT(CompoundTag compound) {
+        super.writeToNBT(compound);
 
-	@Override
-	public void age() {
-		if (age < 15) {
-			age++;
-		}
-	}
+        compound.putInt("Age", age);
+        compound.putBoolean("Wilt", wilting);
+        compound.putBoolean("Flowered", flowered);
 
-	@Override
-	public int getMaxAge() {
-		return getGenome().getLifespan();
-	}
+        CompoundTag compoundGenome = new CompoundTag();
+        genome.writeToNBT(compoundGenome);
+        compound.put("Genome", compoundGenome);
 
-	@Override
-	public boolean isWilted() {
-		return wilting;
-	}
+        if (mate != null) {
+            CompoundTag compoundMate = new CompoundTag();
+            mate.writeToNBT(compoundMate);
+            compound.put("Mate", compoundMate);
+        }
 
-	@Override
-	public void setWilted(boolean wilted) {
-		wilting = wilted;
-	}
+        return compound;
+    }
 
-	@Override
-	public boolean hasFlowered() {
-		return flowered;
-	}
+    @Override
+    public IFlowerGenome getGenome() {
+        return genome;
+    }
 
-	@Override
-	public void setFlowered(boolean flowered) {
-		this.flowered = flowered;
-	}
+    @Override
+    public void mate(IFlower other) {
+        mate = new FlowerGenome(other.getGenome().getChromosomes());
+    }
 
-	@Override
-	public void removeMate() {
-		mate = null;
-	}
+    @Override
+    @Nullable
+    public IFlowerGenome getMate() {
+        return mate;
+    }
 
-	@Override
-	public IFlower getOffspring(World world, BlockPos pos) {
-		if (mate != null) {
-			IChromosome[] chromosomes = new IChromosome[genome.getChromosomes().length];
-			IChromosome[] parentFirst = mutateSpecies(world, pos, genome, mate);
-			IChromosome[] parentSecond = mutateSpecies(world, pos, mate, genome);
-			for (int i = 0; i < parentFirst.length; ++i) {
-				if (parentFirst[i] != null && parentSecond[i] != null) {
-					chromosomes[i] = Chromosome.inheritChromosome(world.rand, parentFirst[i], parentSecond[i]);
-				}
-			}
-			return new Flower(new FlowerGenome(chromosomes), 0);
-		}
+    @Override
+    public IFlower copy() {
+        CompoundTag compound = new CompoundTag();
+        writeToNBT(compound);
+        return new Flower(compound);
+    }
 
-		NBTTagCompound nbt = new NBTTagCompound();
-		writeToNBT(nbt);
-		return new Flower(nbt);
-	}
+    @Override
+    public int getAge() {
+        return age;
+    }
 
-	private IChromosome[] mutateSpecies(World world, BlockPos pos, IFlowerGenome genomeFirst, IFlowerGenome genomeSecond) {
-		IChromosome[] parentFirst = genomeFirst.getChromosomes();
-		IChromosome[] parentSecond = genomeSecond.getChromosomes();
-		IAlleleFlowerSpecies alleleFirst;
-		IAlleleFlowerSpecies alleleSecond;
-		IFlowerGenome genome0;
-		IFlowerGenome genome2;
-		if (world.rand.nextBoolean()) {
-			alleleFirst = (IAlleleFlowerSpecies) parentFirst[EnumFlowerChromosome.SPECIES.ordinal()].getPrimaryAllele();
-			alleleSecond = (IAlleleFlowerSpecies) parentSecond[EnumFlowerChromosome.SPECIES.ordinal()].getSecondaryAllele();
-			genome0 = genomeFirst;
-			genome2 = genomeSecond;
-		} else {
-			alleleFirst = (IAlleleFlowerSpecies) parentSecond[EnumFlowerChromosome.SPECIES.ordinal()].getPrimaryAllele();
-			alleleSecond = (IAlleleFlowerSpecies) parentFirst[EnumFlowerChromosome.SPECIES.ordinal()].getSecondaryAllele();
-			genome0 = genomeSecond;
-			genome2 = genomeFirst;
-		}
+    @Override
+    public void setAge(int age) {
+        this.age = age;
+    }
 
-		IFlowerColor colorFirst = genome0.getPrimaryColor();
-		IFlowerColor colorSecond = genome2.getPrimaryColor();
-		if (colorFirst != colorSecond) {
-			for (IColorMix mutation : BotanyCore.getFlowerRoot().getColorMixes(true)) {
-				if (mutation.isMutation(colorFirst, colorSecond) && world.rand.nextFloat() * 100.0f < mutation.getChance()) {
-					parentFirst[EnumFlowerChromosome.PRIMARY.ordinal()] = new Chromosome(mutation.getResult().getAllele());
-				}
-			}
-		}
+    @Override
+    public void age() {
+        if (age < 15) {
+            age++;
+        }
+    }
 
-		colorFirst = genome0.getSecondaryColor();
-		colorSecond = genome2.getSecondaryColor();
-		if (colorFirst != colorSecond) {
-			for (IColorMix mutation : BotanyCore.getFlowerRoot().getColorMixes(true)) {
-				if (mutation.isMutation(colorFirst, colorSecond) && world.rand.nextFloat() * 100.0f < mutation.getChance()) {
-					parentFirst[EnumFlowerChromosome.SECONDARY.ordinal()] = new Chromosome(mutation.getResult().getAllele());
-				}
-			}
-		}
-		colorFirst = genome0.getStemColor();
-		colorSecond = genome2.getStemColor();
-		if (colorFirst != colorSecond) {
-			for (IColorMix mutation : BotanyCore.getFlowerRoot().getColorMixes(true)) {
-				if (mutation.isMutation(colorFirst, colorSecond) && world.rand.nextFloat() * 100.0f < mutation.getChance()) {
-					parentFirst[EnumFlowerChromosome.STEM.ordinal()] = new Chromosome(mutation.getResult().getAllele());
-				}
-			}
-		}
+    @Override
+    public int getMaxAge() {
+        return getGenome().getLifespan();
+    }
 
-		IChromosome[] template = null;
-		for (IFlowerMutation mutation : BotanyCore.getFlowerRoot().getMutations(false)) {
-			if(mutation.getAllele0().equals(alleleFirst) && mutation.getAllele1().equals(alleleSecond)) {
-				float chance = mutation.getChance(world, pos, alleleFirst, alleleSecond, genome0, genome2);
-				if (chance > 0.0f && world.rand.nextFloat() * 100.0f < chance) {
-					template = BotanyCore.getFlowerRoot().templateAsChromosomes(mutation.getTemplate());
-					break;
-				}
-			}
-		}
+    @Override
+    public boolean isWilted() {
+        return wilting;
+    }
 
-		if (template != null) {
-			parentFirst = template;
-		}
-		return parentFirst;
-	}
+    @Override
+    public void setWilted(boolean wilted) {
+        wilting = wilted;
+    }
+
+    @Override
+    public boolean hasFlowered() {
+        return flowered;
+    }
+
+    @Override
+    public void setFlowered(boolean flowered) {
+        this.flowered = flowered;
+    }
+
+    @Override
+    public void removeMate() {
+        mate = null;
+    }
+
+    @Override
+    public IFlower getOffspring(Level level, BlockPos pos) {
+        if (mate != null) {
+            IChromosome[] chromosomes =
+                    new IChromosome[genome.getChromosomes().length];
+
+            IChromosome[] parentFirst =
+                    mutateSpecies(level, pos, genome, mate);
+
+            IChromosome[] parentSecond =
+                    mutateSpecies(level, pos, mate, genome);
+
+            for (int i = 0; i < parentFirst.length; ++i) {
+                if (parentFirst[i] != null && parentSecond[i] != null) {
+                    chromosomes[i] = Chromosome.inheritChromosome(
+                            level.random,
+                            parentFirst[i],
+                            parentSecond[i]
+                    );
+                }
+            }
+
+            return new Flower(new FlowerGenome(chromosomes), 0);
+        }
+
+        CompoundTag compound = new CompoundTag();
+        writeToNBT(compound);
+        return new Flower(compound);
+    }
+
+    private IChromosome[] mutateSpecies(
+            Level level,
+            BlockPos pos,
+            IFlowerGenome genomeFirst,
+            IFlowerGenome genomeSecond
+    ) {
+        IChromosome[] parentFirst = genomeFirst.getChromosomes();
+        IChromosome[] parentSecond = genomeSecond.getChromosomes();
+
+        IAlleleFlowerSpecies alleleFirst;
+        IAlleleFlowerSpecies alleleSecond;
+        IFlowerGenome genome0;
+        IFlowerGenome genome2;
+
+        if (level.random.nextBoolean()) {
+            alleleFirst = (IAlleleFlowerSpecies) parentFirst[
+                    EnumFlowerChromosome.SPECIES.ordinal()
+            ].getPrimaryAllele();
+
+            alleleSecond = (IAlleleFlowerSpecies) parentSecond[
+                    EnumFlowerChromosome.SPECIES.ordinal()
+            ].getSecondaryAllele();
+
+            genome0 = genomeFirst;
+            genome2 = genomeSecond;
+        } else {
+            alleleFirst = (IAlleleFlowerSpecies) parentSecond[
+                    EnumFlowerChromosome.SPECIES.ordinal()
+            ].getPrimaryAllele();
+
+            alleleSecond = (IAlleleFlowerSpecies) parentFirst[
+                    EnumFlowerChromosome.SPECIES.ordinal()
+            ].getSecondaryAllele();
+
+            genome0 = genomeSecond;
+            genome2 = genomeFirst;
+        }
+
+        IFlowerColor colorFirst = genome0.getPrimaryColor();
+        IFlowerColor colorSecond = genome2.getPrimaryColor();
+
+        if (colorFirst != colorSecond) {
+            for (IColorMix mutation :
+                    BotanyCore.getFlowerRoot().getColorMixes(true)) {
+
+                if (mutation.isMutation(colorFirst, colorSecond)
+                        && level.random.nextFloat() * 100.0F < mutation.getChance()) {
+
+                    parentFirst[EnumFlowerChromosome.PRIMARY.ordinal()] =
+                            new Chromosome(mutation.getResult().getAllele());
+                }
+            }
+        }
+
+        colorFirst = genome0.getSecondaryColor();
+        colorSecond = genome2.getSecondaryColor();
+
+        if (colorFirst != colorSecond) {
+            for (IColorMix mutation :
+                    BotanyCore.getFlowerRoot().getColorMixes(true)) {
+
+                if (mutation.isMutation(colorFirst, colorSecond)
+                        && level.random.nextFloat() * 100.0F < mutation.getChance()) {
+
+                    parentFirst[EnumFlowerChromosome.SECONDARY.ordinal()] =
+                            new Chromosome(mutation.getResult().getAllele());
+                }
+            }
+        }
+
+        colorFirst = genome0.getStemColor();
+        colorSecond = genome2.getStemColor();
+
+        if (colorFirst != colorSecond) {
+            for (IColorMix mutation :
+                    BotanyCore.getFlowerRoot().getColorMixes(true)) {
+
+                if (mutation.isMutation(colorFirst, colorSecond)
+                        && level.random.nextFloat() * 100.0F < mutation.getChance()) {
+
+                    parentFirst[EnumFlowerChromosome.STEM.ordinal()] =
+                            new Chromosome(mutation.getResult().getAllele());
+                }
+            }
+        }
+
+        IChromosome[] template = null;
+
+        for (IFlowerMutation mutation :
+                BotanyCore.getFlowerRoot().getMutations(false)) {
+
+            if (mutation.getAllele0().equals(alleleFirst)
+                    && mutation.getAllele1().equals(alleleSecond)) {
+
+                float chance = mutation.getChance(
+                        level,
+                        pos,
+                        alleleFirst,
+                        alleleSecond,
+                        genome0,
+                        genome2
+                );
+
+                if (chance > 0.0F
+                        && level.random.nextFloat() * 100.0F < chance) {
+
+                    template = BotanyCore.getFlowerRoot()
+                            .templateAsChromosomes(mutation.getTemplate());
+
+                    break;
+                }
+            }
+        }
+
+        if (template != null) {
+            parentFirst = template;
+        }
+
+        return parentFirst;
+    }
 }

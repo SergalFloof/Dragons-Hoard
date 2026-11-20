@@ -27,8 +27,8 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 
 import javax.annotation.Nullable;
@@ -984,20 +984,37 @@ public enum FlowerDefinition implements IFlowerDefinition {
 	}
 
 	private static void setupVariants() {
-		IFlowerRoot flowerRood = BotanyCore.getFlowerRoot();
-		flowerRood.addConversion(new ItemStack(Blocks.YELLOW_FLOWER, 1, 0), Dandelion.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 0), Poppy.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 1), Orchid.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 2), Allium.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 3), Bluet.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 7), Tulip.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 8), Daisy.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.DOUBLE_PLANT, 1, 1), Lilac.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.DOUBLE_PLANT, 1, 4), Rose.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.DOUBLE_PLANT, 1, 5), Peony.getTemplate());
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 6), Tulip.addVariant(EnumFlowerColor.White));
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 4), Tulip.addVariant(EnumFlowerColor.Crimson));
-		flowerRood.addConversion(new ItemStack(Blocks.RED_FLOWER, 1, 5), Tulip.addVariant(EnumFlowerColor.DarkOrange));
+	    IFlowerRoot flowerRoot = BotanyCore.getFlowerRoot();
+
+	    // Single-block vanilla flowers
+	    flowerRoot.addConversion(new ItemStack(Blocks.DANDELION), Dandelion.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.POPPY), Poppy.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.BLUE_ORCHID), Orchid.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.ALLIUM), Allium.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.AZURE_BLUET), Bluet.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.RED_TULIP), Tulip.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.OXEYE_DAISY), Daisy.getTemplate());
+
+	    // Double-height vanilla flowers
+	    flowerRoot.addConversion(new ItemStack(Blocks.LILAC), Lilac.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.ROSE_BUSH), Rose.getTemplate());
+	    flowerRoot.addConversion(new ItemStack(Blocks.PEONY), Peony.getTemplate());
+
+	    // Tulip color variants
+	    flowerRoot.addConversion(
+	            new ItemStack(Blocks.WHITE_TULIP),
+	            Tulip.addVariant(EnumFlowerColor.White)
+	    );
+
+	    flowerRoot.addConversion(
+	            new ItemStack(Blocks.ORANGE_TULIP),
+	            Tulip.addVariant(EnumFlowerColor.Crimson)
+	    );
+
+	    flowerRoot.addConversion(
+	            new ItemStack(Blocks.PINK_TULIP),
+	            Tulip.addVariant(EnumFlowerColor.DarkOrange)
+	    );
 	}
 
 	public static void preInitFlowers() {

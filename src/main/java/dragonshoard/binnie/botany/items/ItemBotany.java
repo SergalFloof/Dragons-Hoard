@@ -1,23 +1,21 @@
 package dragonshoard.binnie.botany.items;
 
-import dragonshoard.binnie.botany.CreativeTabBotany;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.item.Item;
 
 public class ItemBotany extends Item implements IItemModelRegister {
 
-	public ItemBotany(String registryName) {
-		setRegistryName(registryName);
-		setTranslationKey(registryName);
-		setCreativeTab(CreativeTabBotany.INSTANCE);
-	}
+    protected final String registryName;
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0);
-	}
+    public ItemBotany(String registryName) {
+        super(new Item.Properties());
+        this.registryName = registryName;
+    }
+
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
 }

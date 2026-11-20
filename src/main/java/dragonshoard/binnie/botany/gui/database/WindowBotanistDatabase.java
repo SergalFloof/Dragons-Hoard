@@ -2,7 +2,7 @@ package dragonshoard.binnie.botany.gui.database;
 
 import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.botany.api.genetics.IFlowerColor;
+import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IWidget;
@@ -22,72 +22,139 @@ import dragonshoard.binnie.core.gui.database.PageSpeciesResultant;
 import dragonshoard.binnie.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class WindowBotanistDatabase extends WindowAbstractDatabase {
-	public WindowBotanistDatabase(EntityPlayer player, Side side, boolean nei) {
-		super(player, side, nei, ModuleFlowers.flowerBreedingSystem, 130);
-	}
 
-	public static Window create(EntityPlayer player, Side side, boolean nei) {
-		return new WindowBotanistDatabase(player, side, nei);
-	}
+    public WindowBotanistDatabase(Player player, Dist side, boolean nei) {
+        super(player, side, nei, ModuleFlowers.flowerBreedingSystem, 130);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	protected void addTabs() {
-		new PageSpeciesOverview(getInfoPages(Mode.SPECIES), new DatabaseTab(Botany.instance, "species.overview"));
-		new PageSpeciesFlowerGenome(getInfoPages(Mode.SPECIES), new DatabaseTab(Botany.instance, "genome.title"));
-		new PageSpeciesClassification(getInfoPages(Mode.SPECIES), new DatabaseTab(Botany.instance, "species.classification"));
-		new PageSpeciesResultant(getInfoPages(Mode.SPECIES), new DatabaseTab(Botany.instance, "species.resultant"));
-		new PageSpeciesMutations(getInfoPages(Mode.SPECIES), new DatabaseTab(Botany.instance, "species.further"));
-		new PageBranchOverview(getInfoPages(Mode.BRANCHES), new DatabaseTab(Botany.instance, "branches.overview"));
-		new PageBranchSpecies(getInfoPages(Mode.BRANCHES), new DatabaseTab(Botany.instance, "branches.species"));
-		createMode(FlowerMode.Color, new ModeWidgets(FlowerMode.Color, this, (area, modePage) -> {
-			FlowerColorControlListBox listBox = new FlowerColorControlListBox(modePage, area);
-			List<IFlowerColor> colors = Arrays.stream(EnumFlowerColor.values()).map(EnumFlowerColor::getFlowerColorAllele).collect(Collectors.toList());
-			listBox.setOptions(colors);
-			return listBox;
-		}));
-		new PageColorMixResultant(getInfoPages(FlowerMode.Color), new DatabaseTab(Botany.instance, "color.resultant"));
-		new PageColorMix(getInfoPages(FlowerMode.Color), new DatabaseTab(Botany.instance, "color.further"));
-		new PageBreeder(getInfoPages(Mode.BREEDER), getUsername(), new DatabaseTab(Botany.instance, "breeder"));
-	}
+    public static Window create(Player player, Dist side, boolean nei) {
+        return new WindowBotanistDatabase(player, side, nei);
+    }
 
-	@Override
-	protected String getModId() {
-		return Botany.instance.getModId();
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    protected void addTabs() {
+        new PageSpeciesOverview(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(Botany.instance, "species.overview")
+        );
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "FlowerDatabase";
-	}
+        new PageSpeciesFlowerGenome(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(Botany.instance, "genome.title")
+        );
 
-	enum FlowerMode implements IDatabaseMode {
-		Color;
+        new PageSpeciesClassification(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(Botany.instance, "species.classification")
+        );
 
-		@Override
-		public String getName() {
-			return I18N.localise(DatabaseConstants.BOTANY_TAB_KEY + '.' + name().toLowerCase());
-		}
-	}
+        new PageSpeciesResultant(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(Botany.instance, "species.resultant")
+        );
 
-	@SideOnly(Side.CLIENT)
-	private static class FlowerColorControlListBox extends ControlListBox<IFlowerColor> {
-		public FlowerColorControlListBox(ControlPage<IDatabaseMode> modePage, IArea area) {
-			super(modePage, area.xPos(), area.yPos(), area.width(), area.height(), 12);
-		}
+        new PageSpeciesMutations(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(Botany.instance, "species.further")
+        );
 
-		@Override
-		public IWidget createOption(IFlowerColor value, int y) {
-			return new ControlColorOption(getContent(), value, y);
-		}
-	}
+        new PageBranchOverview(
+                getInfoPages(Mode.BRANCHES),
+                new DatabaseTab(Botany.instance, "branches.overview")
+        );
+
+        new PageBranchSpecies(
+                getInfoPages(Mode.BRANCHES),
+                new DatabaseTab(Botany.instance, "branches.species")
+        );
+
+        createMode(
+                FlowerMode.Color,
+                new ModeWidgets(
+                        FlowerMode.Color,
+                        this,
+                        (area, modePage) -> {
+                            FlowerColorControlListBox listBox =
+                                    new FlowerColorControlListBox(modePage, area);
+
+                            List<IAlleleFlowerColor> colors = Arrays.stream(EnumFlowerColor.values())
+                                    .map(EnumFlowerColor::getFlowerColorAllele)
+                                    .toList();
+
+                            listBox.setOptions(colors);
+                            return listBox;
+                        }
+                )
+        );
+
+        new PageColorMixResultant(
+                getInfoPages(FlowerMode.Color),
+                new DatabaseTab(Botany.instance, "color.resultant")
+        );
+
+        new PageColorMix(
+                getInfoPages(FlowerMode.Color),
+                new DatabaseTab(Botany.instance, "color.further")
+        );
+
+        new PageBreeder(
+                getInfoPages(Mode.BREEDER),
+                getUsername(),
+                new DatabaseTab(Botany.instance, "breeder")
+        );
+    }
+
+    @Override
+    protected String getModId() {
+        return Botany.instance.getModId();
+    }
+
+    @Override
+    protected String getBackgroundTextureName() {
+        return "FlowerDatabase";
+    }
+
+    enum FlowerMode implements IDatabaseMode {
+        Color;
+
+        @Override
+        public String getName() {
+            return I18N.localise(
+                    DatabaseConstants.BOTANY_TAB_KEY + '.' + name().toLowerCase()
+            );
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static class FlowerColorControlListBox
+            extends ControlListBox<IAlleleFlowerColor> {
+
+        public FlowerColorControlListBox(
+                ControlPage<IDatabaseMode> modePage,
+                IArea area
+        ) {
+            super(
+                    modePage,
+                    area.xPos(),
+                    area.yPos(),
+                    area.width(),
+                    area.height(),
+                    12
+            );
+        }
+
+        @Override
+        public IWidget createOption(IAlleleFlowerColor value, int y) {
+            return new ControlColorOption(getContent(), value, y);
+        }
+    }
 }

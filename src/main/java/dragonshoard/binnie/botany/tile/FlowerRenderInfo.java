@@ -6,91 +6,114 @@ import dragonshoard.binnie.botany.api.genetics.IFlowerColor;
 import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.genetics.EnumFlowerType;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.nbt.NBTTagCompound;
+
+import net.minecraft.nbt.CompoundTag;
 
 public class FlowerRenderInfo implements INbtWritable {
-	private final IFlowerColor primary;
-	private final IFlowerColor secondary;
-	private final IFlowerColor stem;
-	private final IFlowerType type;
-	private final byte age;
-	private final boolean wilted;
-	private final boolean flowered;
-	private final byte section;
 
-	public FlowerRenderInfo(IFlower flower, TileEntityFlower tile) {
-		this.section = (byte) tile.getSection();
-		this.primary = flower.getGenome().getPrimaryColor();
-		this.secondary = flower.getGenome().getSecondaryColor();
-		this.stem = flower.getGenome().getStemColor();
-		this.age = (byte) flower.getAge();
-		this.wilted = flower.isWilted();
-		this.flowered = flower.hasFlowered();
-		this.type = flower.getGenome().getType();
-	}
+    private final IFlowerColor primary;
+    private final IFlowerColor secondary;
+    private final IFlowerColor stem;
+    private final IFlowerType type;
 
-	public FlowerRenderInfo(NBTTagCompound nbt) {
-		this.primary = EnumFlowerColor.values()[nbt.getByte("primary")].getFlowerColorAllele();
-		this.secondary = EnumFlowerColor.values()[nbt.getByte("secondary")].getFlowerColorAllele();
-		this.stem = EnumFlowerColor.values()[nbt.getByte("stem")].getFlowerColorAllele();
-		this.type = EnumFlowerType.values()[nbt.getByte("type")];
-		this.age = nbt.getByte("age");
-		this.section = nbt.getByte("section");
-		this.wilted = nbt.getBoolean("wilted");
-		this.flowered = nbt.getBoolean("flowered");
-	}
+    private final byte age;
+    private final boolean wilted;
+    private final boolean flowered;
+    private final byte section;
 
-	@Override
-	public boolean equals(Object obj) {
-		if (obj instanceof FlowerRenderInfo) {
-			FlowerRenderInfo o = (FlowerRenderInfo) obj;
-			return o.age == age && o.wilted == wilted && o.flowered == flowered && o.primary == primary && o.secondary == secondary && o.stem == stem && o.type == type;
-		}
-		return super.equals(obj);
-	}
+    public FlowerRenderInfo(IFlower flower, TileEntityFlower tile) {
+        this.section = (byte) tile.getSection();
 
-	public IFlowerColor getPrimary() {
-		return primary;
-	}
+        this.primary = flower.getGenome().getPrimaryColor();
+        this.secondary = flower.getGenome().getSecondaryColor();
+        this.stem = flower.getGenome().getStemColor();
 
-	public IFlowerColor getSecondary() {
-		return secondary;
-	}
+        this.age = (byte) flower.getAge();
+        this.wilted = flower.isWilted();
+        this.flowered = flower.hasFlowered();
 
-	public IFlowerColor getStem() {
-		return stem;
-	}
+        this.type = flower.getGenome().getType();
+    }
 
-	public IFlowerType getType() {
-		return type;
-	}
+    public FlowerRenderInfo(CompoundTag nbt) {
+        this.primary = EnumFlowerColor.get(nbt.getByte("primary"))
+                .getFlowerColorAllele();
 
-	public byte getAge() {
-		return age;
-	}
+        this.secondary = EnumFlowerColor.get(nbt.getByte("secondary"))
+                .getFlowerColorAllele();
 
-	public boolean isWilted() {
-		return wilted;
-	}
+        this.stem = EnumFlowerColor.get(nbt.getByte("stem"))
+                .getFlowerColorAllele();
 
-	public boolean isFlowered() {
-		return flowered;
-	}
+        this.type = EnumFlowerType.VALUES[nbt.getByte("type")];
 
-	public byte getSection() {
-		return section;
-	}
+        this.age = nbt.getByte("age");
+        this.section = nbt.getByte("section");
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-		nbt.setByte("primary", (byte) primary.getID());
-		nbt.setByte("secondary", (byte) secondary.getID());
-		nbt.setByte("stem", (byte) stem.getID());
-		nbt.setByte("type", (byte) type.ordinal());
-		nbt.setByte("age", age);
-		nbt.setByte("section", section);
-		nbt.setBoolean("wilted", wilted);
-		nbt.setBoolean("flowered", flowered);
-		return nbt;
-	}
+        this.wilted = nbt.getBoolean("wilted");
+        this.flowered = nbt.getBoolean("flowered");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof FlowerRenderInfo other) {
+            return other.age == age
+                    && other.wilted == wilted
+                    && other.flowered == flowered
+                    && other.primary == primary
+                    && other.secondary == secondary
+                    && other.stem == stem
+                    && other.type == type;
+        }
+
+        return super.equals(obj);
+    }
+
+    public IFlowerColor getPrimary() {
+        return primary;
+    }
+
+    public IFlowerColor getSecondary() {
+        return secondary;
+    }
+
+    public IFlowerColor getStem() {
+        return stem;
+    }
+
+    public IFlowerType getType() {
+        return type;
+    }
+
+    public byte getAge() {
+        return age;
+    }
+
+    public boolean isWilted() {
+        return wilted;
+    }
+
+    public boolean isFlowered() {
+        return flowered;
+    }
+
+    public byte getSection() {
+        return section;
+    }
+
+    @Override
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        nbt.putByte("primary", (byte) primary.getID());
+        nbt.putByte("secondary", (byte) secondary.getID());
+        nbt.putByte("stem", (byte) stem.getID());
+
+        nbt.putByte("type", (byte) type.ordinal());
+        nbt.putByte("age", age);
+        nbt.putByte("section", section);
+
+        nbt.putBoolean("wilted", wilted);
+        nbt.putBoolean("flowered", flowered);
+
+        return nbt;
+    }
 }

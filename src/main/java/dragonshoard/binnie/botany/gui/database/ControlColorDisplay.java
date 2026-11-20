@@ -8,40 +8,48 @@ import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class ControlColorDisplay extends Control implements IControlValue<IFlowerColor>, ITooltip {
-	private IFlowerColor value;
+public class ControlColorDisplay extends Control
+        implements IControlValue<IFlowerColor>, ITooltip {
 
-	public ControlColorDisplay(IWidget parent, int x, int y, IFlowerColor value) {
-		super(parent, x, y, 16, 16);
-		this.value = value;
-		addAttribute(Attribute.MOUSE_OVER);
-	}
+    private IFlowerColor value;
 
-	@Override
-	public IFlowerColor getValue() {
-		return value;
-	}
+    public ControlColorDisplay(IWidget parent, int x, int y, IFlowerColor value) {
+        super(parent, x, y, 16, 16);
+        this.value = value;
+        addAttribute(Attribute.MOUSE_OVER);
+    }
 
-	@Override
-	public void setValue(IFlowerColor value) {
-		this.value = value;
-	}
+    @Override
+    public IFlowerColor getValue() {
+        return value;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		RenderUtil.drawSolidRect(getArea(), -1);
-		RenderUtil.drawSolidRect(getArea().inset(1), 0xff000000 + getValue().getColor(false));
-	}
+    @Override
+    public void setValue(IFlowerColor value) {
+        this.value = value;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		super.getTooltip(tooltip, tooltipFlag);
-		tooltip.add(value.getColorName());
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        RenderUtil.drawSolidRect(getArea(), -1);
+        RenderUtil.drawSolidRect(
+                getArea().inset(1),
+                0xff000000 | (getValue().getColor(false) & 0x00ffffff)
+        );
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag) {
+        super.getTooltip(tooltip, tooltipFlag);
+        tooltip.add(value.getColorName());
+    }
 }

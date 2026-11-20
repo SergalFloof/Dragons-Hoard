@@ -1,148 +1,168 @@
 package dragonshoard.binnie.botany.blocks;
 
-import dragonshoard.binnie.botany.CreativeTabBotany;
 import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
 import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockBush;
-import net.minecraft.block.SoundType;
-import net.minecraft.block.properties.PropertyEnum;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
 
-public class BlockPlant extends BlockBush implements IItemModelRegister {
-	public static final PropertyEnum<PlantType> PLANT_TYPE = PropertyEnum.create("plant_type", PlantType.class);
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	public BlockPlant() {
-		setRegistryName("plant");
-		setCreativeTab(CreativeTabBotany.INSTANCE);
-		setTickRandomly(true);
-		setSoundType(SoundType.PLANT);
-	}
+import java.util.List;
 
-	public static boolean isWeed(IBlockAccess world, BlockPos pos) {
-		IBlockState blockState = world.getBlockState(pos);
-		if (!(blockState.getBlock() instanceof BlockPlant)) {
-			return false;
-		}
+public class BlockPlant extends BushBlock implements IItemModelRegister {
 
-		PlantType type = blockState.getValue(PLANT_TYPE);
-		return type.isWeed();
-	}
+    public static final EnumProperty<PlantType> PLANT_TYPE =
+        EnumProperty.create("plant_type", PlantType.class);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		for (int i = 0; i < PlantType.values().length; i++) {
-			PlantType type = PlantType.getType(i);
-			manager.registerItemModel(item, i, type.getName());
-		}
-	}
+    public BlockPlant() {
+        super(BlockBehaviour.Properties.of()
+            .noCollission()
+            .instabreak()
+            .sound(SoundType.GRASS)
+            .randomTicks()
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+        );
 
-	@Override
-	protected BlockStateContainer createBlockState() {
-		return new BlockStateContainer(this, PLANT_TYPE);
-	}
+        registerDefaultState(
+            stateDefinition.any().setValue(PLANT_TYPE, PlantType.WEEDS)
+        );
+    }
 
-	@Override
-	public int getMetaFromState(IBlockState state) {
-		return state.getValue(PLANT_TYPE).ordinal();
-	}
+    public static boolean isWeed(BlockGetter level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState().withProperty(PLANT_TYPE, PlantType.getType(meta));
-	}
+        if (!(state.getBlock() instanceof BlockPlant)) {
+            return false;
+        }
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+        return state.getValue(PLANT_TYPE).isWeed();
+    }
 
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        for (int i = 0; i < PlantType.values().length; i++) {
+            PlantType type = PlantType.values()[i];
+            manager.registerItemModel(item, i, type.getSerializedName());
+        }
+    }
 
-	@Override
-	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
-		return super.canPlaceBlockAt(worldIn, pos) || BotanyCore.getGardening().isSoil(worldIn.getBlockState(pos).getBlock());
-	}
+    @Override
+    protected void createBlockStateDefinition(
+        StateDefinition.Builder<Block, BlockState> builder
+    ) {
+        builder.add(PLANT_TYPE);
+    }
 
-	@Override
-	public int damageDropped(IBlockState state) {
-		return getMetaFromState(state);
-	}
+    @Override
+    protected boolean mayPlaceOn(
+        BlockState state,
+        BlockGetter level,
+        BlockPos pos
+    ) {
+        return BotanyCore.getGardening().isSoil(state.getBlock())
+            || super.mayPlaceOn(state, level, pos);
+    }
 
-	@Override
-	public void getSubBlocks(CreativeTabs p_149666_2_, NonNullList<ItemStack> subBlocks) {
-		for (PlantType type : PlantType.values()) {
-			subBlocks.add(type.get());
-		}
-	}
+    @Override
+    public List<ItemStack> getDrops(
+        BlockState state,
+        LootParams.Builder builder
+    ) {
+        return List.of();
+    }
 
-	@Override
-	public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
-		PlantType type = state.getValue(PLANT_TYPE);
-		if (rand.nextInt(4) == 0) {
-			if (type == PlantType.WEEDS) {
-				world.setBlockState(pos, state.withProperty(PLANT_TYPE, PlantType.WEEDS_LONG), 2);
-			} else if (type == PlantType.WEEDS_LONG) {
-				world.setBlockState(pos, state.withProperty(PLANT_TYPE, PlantType.WEEDS_VERY_LONG), 2);
-			} else if (type == PlantType.DEAD_FLOWER) {
-				world.setBlockState(pos, state.withProperty(PLANT_TYPE, PlantType.DECAYING_FLOWER), 2);
-			} else if (type == PlantType.DECAYING_FLOWER) {
-				world.setBlockToAir(pos);
-				return;
-			}
-		}
+    @Override
+    public void randomTick(
+        BlockState state,
+        ServerLevel level,
+        BlockPos pos,
+        RandomSource random
+    ) {
+        PlantType type = state.getValue(PLANT_TYPE);
 
-		if (rand.nextInt(6) == 0) {
-			if (type == PlantType.WEEDS) {
-				world.setBlockToAir(pos);
-			} else if (type == PlantType.WEEDS_LONG) {
-				world.setBlockState(pos, state.withProperty(PLANT_TYPE, PlantType.WEEDS), 2);
-			} else if (type == PlantType.WEEDS_VERY_LONG) {
-				world.setBlockState(pos, state.withProperty(PLANT_TYPE, PlantType.WEEDS_LONG), 2);
-			}
-		}
+        if (random.nextInt(4) == 0) {
+            if (type == PlantType.WEEDS) {
+                level.setBlock(
+                    pos,
+                    state.setValue(PLANT_TYPE, PlantType.WEEDS_LONG),
+                    2
+                );
+            } else if (type == PlantType.WEEDS_LONG) {
+                level.setBlock(
+                    pos,
+                    state.setValue(PLANT_TYPE, PlantType.WEEDS_VERY_LONG),
+                    2
+                );
+            } else if (type == PlantType.DEAD_FLOWER) {
+                level.setBlock(
+                    pos,
+                    state.setValue(PLANT_TYPE, PlantType.DECAYING_FLOWER),
+                    2
+                );
+            } else if (type == PlantType.DECAYING_FLOWER) {
+                level.removeBlock(pos, false);
+                return;
+            }
+        }
 
-		Block below = world.getBlockState(pos.down()).getBlock();
-		if (!BotanyCore.getGardening().isSoil(below)) {
-			return;
-		}
+        if (random.nextInt(6) == 0) {
+            if (type == PlantType.WEEDS) {
+                level.removeBlock(pos, false);
+            } else if (type == PlantType.WEEDS_LONG) {
+                level.setBlock(
+                    pos,
+                    state.setValue(PLANT_TYPE, PlantType.WEEDS),
+                    2
+                );
+            } else if (type == PlantType.WEEDS_VERY_LONG) {
+                level.setBlock(
+                    pos,
+                    state.setValue(PLANT_TYPE, PlantType.WEEDS_LONG),
+                    2
+                );
+            }
+        }
 
-		IBlockSoil soil = (IBlockSoil) below;
-		if (rand.nextInt(3) != 0) {
-			return;
-		}
+        BlockPos soilPos = pos.below();
+        Block soilBlock = level.getBlockState(soilPos).getBlock();
 
-		if (type.isWeed()) {
-			if (!soil.degrade(world, pos.down(), EnumSoilType.LOAM)) {
-				soil.degrade(world, pos.down(), EnumSoilType.SOIL);
-			}
-		} else if (type == PlantType.DECAYING_FLOWER && !soil.fertilise(world, pos.down(), EnumSoilType.LOAM)) {
-			soil.fertilise(world, pos.down(), EnumSoilType.FLOWERBED);
-		}
-	}
+        if (!(soilBlock instanceof IBlockSoil soil)) {
+            return;
+        }
 
-	@Override
-	public boolean isReplaceable(IBlockAccess worldIn, BlockPos pos) {
-		return true;
-	}
+        if (random.nextInt(3) != 0) {
+            return;
+        }
 
-	@Override
-	public EnumOffsetType getOffsetType() {
-		return EnumOffsetType.XZ;
-	}
+        if (type.isWeed()) {
+            if (!soil.degrade(level, soilPos, EnumSoilType.LOAM)) {
+                soil.degrade(level, soilPos, EnumSoilType.SOIL);
+            }
+        } else if (
+            type == PlantType.DECAYING_FLOWER
+                && !soil.fertilise(level, soilPos, EnumSoilType.LOAM)
+        ) {
+            soil.fertilise(level, soilPos, EnumSoilType.FLOWERBED);
+        }
+    }
+
+   
 }

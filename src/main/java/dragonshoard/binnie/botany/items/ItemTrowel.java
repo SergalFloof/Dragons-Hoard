@@ -1,113 +1,156 @@
 package dragonshoard.binnie.botany.items;
 
-import dragonshoard.binnie.botany.CreativeTabBotany;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
 import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
 import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
 import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
-import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
-import com.google.common.collect.Multimap;
-import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.block.Block;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 
 public class ItemTrowel extends Item implements IItemModelRegister {
-	protected final ToolMaterial theToolMaterial;
-	protected final String modelName;
 
-	public ItemTrowel(ToolMaterial toolMaterial, String materialName) {
-		theToolMaterial = toolMaterial;
-		setMaxStackSize(1);
-		setMaxDamage(toolMaterial.getMaxUses());
-		setCreativeTab(CreativeTabBotany.INSTANCE);
-		modelName = "trowel_" + materialName;
-		setTranslationKey("botany." + modelName);
-		setRegistryName(modelName);
-	}
+    protected final Tier theToolMaterial;
+    protected final String modelName;
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, new ItemTrowelMeshDefinition());
-		ModelBakery.registerItemVariants(item, new ResourceLocation(Constants.BOTANY_MOD_ID + ":tools/" + modelName));
-	}
+    public ItemTrowel(Tier toolMaterial, String materialName) {
+        super(new Item.Properties()
+            .stacksTo(1)
+            .durability(toolMaterial.getUses()));
 
-	@Override
-	public EnumActionResult onItemUse(EntityPlayer player, World worldIn, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-		ItemStack stack = player.getHeldItem(hand);
-		if (!player.canPlayerEdit(pos, facing, stack)) {
-			return EnumActionResult.FAIL;
-		}
+        this.theToolMaterial = toolMaterial;
+        this.modelName = "trowel_" + materialName;
+    }
 
-		Block block = worldIn.getBlockState(pos).getBlock();
-		if (facing == EnumFacing.DOWN || (!worldIn.isAirBlock(pos.up()) && ForestryAPI.moduleManager.isModuleEnabled(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.FLOWERS) && worldIn.getBlockState(pos.up()).getBlock() != ModuleFlowers.flower) || (block != Blocks.GRASS && block != Blocks.DIRT && block != Blocks.GRASS_PATH)) {
-			return EnumActionResult.PASS;
-		}
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0, "tools/" + modelName);
+    }
 
-		worldIn.playSound(player, pos, SoundEvents.ITEM_SHOVEL_FLATTEN, SoundCategory.BLOCKS, 1.0F, 1.0F);
-		if (worldIn.isRemote) {
-			return EnumActionResult.SUCCESS;
-		}
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        Player player = context.getPlayer();
+        ItemStack stack = context.getItemInHand();
 
-		IGardeningManager gardening = BotanyCore.getGardening();
-		EnumMoisture moisture = gardening.getNaturalMoisture(worldIn, pos);
-		EnumAcidity acidity = gardening.getNaturalPH(worldIn, pos);
-		gardening.plantSoil(worldIn, pos, EnumSoilType.SOIL, moisture, acidity);
-		stack.damageItem(1, player);
-		return EnumActionResult.SUCCESS;
-	}
+        BlockPos pos = context.getClickedPos();
 
-	@Override
-	public Multimap<String, AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot equipmentSlot) {
-		Multimap<String, AttributeModifier> multimap = super.getItemAttributeModifiers(equipmentSlot);
+        if (player != null && !player.mayUseItemAt(
+            pos,
+            context.getClickedFace(),
+            stack
+        )) {
+            return InteractionResult.FAIL;
+        }
 
-		if (equipmentSlot == EntityEquipmentSlot.MAINHAND) {
-			multimap.put(SharedMonsterAttributes.ATTACK_DAMAGE.getName(), new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Tool modifier", theToolMaterial.getAttackDamage() + 0.5, 0));
-			multimap.put(SharedMonsterAttributes.ATTACK_SPEED.getName(), new AttributeModifier(ATTACK_SPEED_MODIFIER, "Tool modifier", -1.5, 0));
-		}
+        if (context.getClickedFace().getAxis().isVertical()
+            && context.getClickedFace().getAxisDirection()
+                == net.minecraft.core.Direction.AxisDirection.NEGATIVE) {
+            return InteractionResult.PASS;
+        }
 
-		return multimap;
-	}
+        if (!level.getBlockState(pos.above()).isAir()
+            && ModuleFlowers.flower != null
+            && level.getBlockState(pos.above()).getBlock() != ModuleFlowers.flower) {
+            return InteractionResult.PASS;
+        }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public boolean isFull3D() {
-		return true;
-	}
+        var block = level.getBlockState(pos).getBlock();
 
-	public String getToolMaterialName() {
-		return theToolMaterial.toString();
-	}
+        if (block != Blocks.GRASS_BLOCK
+            && block != Blocks.DIRT
+            && block != Blocks.DIRT_PATH) {
+            return InteractionResult.PASS;
+        }
 
-	@SideOnly(Side.CLIENT)
-	private class ItemTrowelMeshDefinition implements ItemMeshDefinition {
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			return new ModelResourceLocation(Constants.BOTANY_MOD_ID + ":tools/" + modelName, "inventory");
-		}
-	}
+        level.playSound(
+            player,
+            pos,
+            SoundEvents.SHOVEL_FLATTEN,
+            SoundSource.BLOCKS,
+            1.0F,
+            1.0F
+        );
+
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        IGardeningManager gardening = BotanyCore.getGardening();
+
+        EnumMoisture moisture = gardening.getNaturalMoisture(level, pos);
+        EnumAcidity acidity = gardening.getNaturalPH(level, pos);
+
+        gardening.plantSoil(
+            level,
+            pos,
+            EnumSoilType.SOIL,
+            moisture,
+            acidity
+        );
+
+        if (player != null) {
+            stack.hurtAndBreak(
+                1,
+                player,
+                p -> p.broadcastBreakEvent(context.getHand())
+            );
+        }
+
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(
+        EquipmentSlot equipmentSlot
+    ) {
+        if (equipmentSlot != EquipmentSlot.MAINHAND) {
+            return super.getDefaultAttributeModifiers(equipmentSlot);
+        }
+
+        return ImmutableMultimap.<Attribute, AttributeModifier>builder()
+            .put(
+                Attributes.ATTACK_DAMAGE,
+                new AttributeModifier(
+                    BASE_ATTACK_DAMAGE_UUID,
+                    "Tool modifier",
+                    theToolMaterial.getAttackDamageBonus() + 0.5,
+                    AttributeModifier.Operation.ADDITION
+                )
+            )
+            .put(
+                Attributes.ATTACK_SPEED,
+                new AttributeModifier(
+                    BASE_ATTACK_SPEED_UUID,
+                    "Tool modifier",
+                    -1.5,
+                    AttributeModifier.Operation.ADDITION
+                )
+            )
+            .build();
+    }
+
+    public String getToolMaterialName() {
+        return theToolMaterial.toString();
+    }
 }

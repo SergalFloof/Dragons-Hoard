@@ -18,101 +18,183 @@ import dragonshoard.binnie.genetics.api.analyst.IClimatePlugin;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAlleleTolerance;
 import dragonshoard.forestry.api.genetics.IIndividual;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.ChatFormatting;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
 
 public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
-	@Override
-	public boolean handles(IIndividual individual) {
-		return individual instanceof IFlower;
-	}
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addAnalystPages(IFlower individual, IWidget parent, IArea pageSize, List<ITitledWidget> analystPages, IAnalystManager analystManager) {
-		analystPages.add(analystManager.createClimatePage(parent, pageSize, individual, new ClimatePlugin()));
-		analystPages.add(new AnalystPageSoil(parent, pageSize, individual));
-		analystPages.add(analystManager.createBiologyPage(parent, pageSize, individual, new BiologyPlugin()));
-		analystPages.add(new AnalystPageAppearance(parent, pageSize, individual));
-	}
+    @Override
+    public boolean handles(IIndividual individual) {
+        return individual instanceof IFlower;
+    }
 
-	private static class BiologyPlugin implements IBiologyPlugin<IFlower> {
-		@Override
-		@SideOnly(Side.CLIENT)
-		public int addBiologyPages(IFlower flower, IWidget parent, int y, IAnalystManager analystManager) {
-			y += 10;
-			int butterflySpawn2 = Math.round(Constants.SPAWN_KOEF / (flower.getGenome().getSappiness() * 0.2f));
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".mothSpawn", TimeUtil.getTimeString(butterflySpawn2)))
-				.setColor(parent.getColor());
-			y += 30;
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void addAnalystPages(
+            IFlower individual,
+            IWidget parent,
+            IArea pageSize,
+            List<ITitledWidget> analystPages,
+            IAnalystManager analystManager
+    ) {
+        analystPages.add(
+                analystManager.createClimatePage(
+                        parent, pageSize, individual, new ClimatePlugin()
+                )
+        );
 
-			int fertility = flower.getGenome().getFertility();
-			float chanceDispersal = 0.8f;
-			chanceDispersal += 0.2f * fertility;
-			if (chanceDispersal > 1.0f) {
-				chanceDispersal = 1.0f;
-			}
+        analystPages.add(new AnalystPageSoil(parent, pageSize, individual));
 
-			float chancePollinate = 0.6f;
-			chancePollinate += 0.25f * fertility;
-			if (chancePollinate > 1.0f) {
-				chancePollinate = 1.0f;
-			}
+        analystPages.add(
+                analystManager.createBiologyPage(
+                        parent, pageSize, individual, new BiologyPlugin()
+                )
+        );
 
-			float maxAge = flower.getMaxAge();
-			float ageChance = flower.getGenome().getAgeChance();
-			float dispersalTime = Constants.SPAWN_KOEF / chanceDispersal;
-			float pollinateTime = Constants.SPAWN_KOEF / chancePollinate;
-			float lifespan2 = maxAge * 20.0f * 68.27f / ageChance;
-			float floweringLifespan = (maxAge - 1) * 20.0f * 68.27f / ageChance - Constants.SPAWN_KOEF;
+        analystPages.add(new AnalystPageAppearance(parent, pageSize, individual));
+    }
 
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".averageLifespan"))
-				.setColor(parent.getColor());
-			y += 12;
+    private static class BiologyPlugin implements IBiologyPlugin<IFlower> {
 
-			new ControlTextCentered(parent, y, TextFormatting.BOLD + TimeUtil.getMCDayString(lifespan2))
-				.setColor(parent.getColor());
-			y += 22;
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public int addBiologyPages(
+                IFlower flower,
+                IWidget parent,
+                int y,
+                IAnalystManager analystManager
+        ) {
+            y += 10;
 
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".seedDispersal"))
-				.setColor(parent.getColor());
-			y += 12;
+            int butterflySpawn = Math.round(
+                    Constants.SPAWN_KOEF
+                            / (flower.getGenome().getSappiness() * 0.2f)
+            );
 
-			new ControlTextCentered(parent, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.BIOLOGY_KEY + ".perLifetime", (int) (floweringLifespan / dispersalTime)))
-				.setColor(parent.getColor());
-			y += 22;
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    I18N.localise(
+                            AnalystConstants.BIOLOGY_KEY + ".mothSpawn",
+                            TimeUtil.getTimeString(butterflySpawn)
+                    )
+            ).setColor(parent.getColor());
 
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".pollination"))
-				.setColor(parent.getColor());
-			y += 12;
+            y += 30;
 
-			new ControlTextCentered(parent, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.BIOLOGY_KEY + ".perLifetime", (int) (floweringLifespan / pollinateTime)))
-				.setColor(parent.getColor());
-			y += 22;
-			return y;
-		}
-	}
+            int fertility = flower.getGenome().getFertility();
 
-	private static class ClimatePlugin implements IClimatePlugin<IFlower> {
+            float chanceDispersal = 0.8f;
+            chanceDispersal += 0.2f * fertility;
 
-		@Override
-		public EnumTolerance getTemperatureTolerance(IFlower flower) {
-			IFlowerGenome genome = flower.getGenome();
-			IAlleleTolerance tolerance = (IAlleleTolerance) genome.getActiveAllele(EnumFlowerChromosome.TEMPERATURE_TOLERANCE);
-			return tolerance.getValue();
-		}
+            if (chanceDispersal > 1.0f) {
+                chanceDispersal = 1.0f;
+            }
 
-		@Override
-		public EnumTolerance getHumidityTolerance(IFlower flower) {
-			return EnumTolerance.BOTH_5;
-		}
+            float chancePollinate = 0.6f;
+            chancePollinate += 0.25f * fertility;
 
-		@Override
-		public boolean showHumiditySection() {
-			return false;
-		}
-	}
+            if (chancePollinate > 1.0f) {
+                chancePollinate = 1.0f;
+            }
+
+            float maxAge = flower.getMaxAge();
+            float ageChance = flower.getGenome().getAgeChance();
+
+            float dispersalTime = Constants.SPAWN_KOEF / chanceDispersal;
+            float pollinateTime = Constants.SPAWN_KOEF / chancePollinate;
+
+            float lifespan = maxAge * 20.0f * 68.27f / ageChance;
+
+            float floweringLifespan =
+                    (maxAge - 1) * 20.0f * 68.27f / ageChance
+                            - Constants.SPAWN_KOEF;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    I18N.localise(AnalystConstants.BIOLOGY_KEY + ".averageLifespan")
+            ).setColor(parent.getColor());
+
+            y += 12;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    ChatFormatting.BOLD + TimeUtil.getMCDayString(lifespan)
+            ).setColor(parent.getColor());
+
+            y += 22;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    I18N.localise(AnalystConstants.BIOLOGY_KEY + ".seedDispersal")
+            ).setColor(parent.getColor());
+
+            y += 12;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    ChatFormatting.ITALIC
+                            + I18N.localise(
+                                    AnalystConstants.BIOLOGY_KEY + ".perLifetime",
+                                    (int) (floweringLifespan / dispersalTime)
+                            )
+            ).setColor(parent.getColor());
+
+            y += 22;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    I18N.localise(AnalystConstants.BIOLOGY_KEY + ".pollination")
+            ).setColor(parent.getColor());
+
+            y += 12;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    ChatFormatting.ITALIC
+                            + I18N.localise(
+                                    AnalystConstants.BIOLOGY_KEY + ".perLifetime",
+                                    (int) (floweringLifespan / pollinateTime)
+                            )
+            ).setColor(parent.getColor());
+
+            y += 22;
+
+            return y;
+        }
+    }
+
+    private static class ClimatePlugin implements IClimatePlugin<IFlower> {
+
+        @Override
+        public EnumTolerance getTemperatureTolerance(IFlower flower) {
+            IFlowerGenome genome = flower.getGenome();
+
+            IAlleleTolerance tolerance = (IAlleleTolerance) genome.getActiveAllele(
+                    EnumFlowerChromosome.TEMPERATURE_TOLERANCE
+            );
+
+            return tolerance.getValue();
+        }
+
+        @Override
+        public EnumTolerance getHumidityTolerance(IFlower flower) {
+            return EnumTolerance.BOTH_5;
+        }
+
+        @Override
+        public boolean showHumiditySection() {
+            return false;
+        }
+    }
 }

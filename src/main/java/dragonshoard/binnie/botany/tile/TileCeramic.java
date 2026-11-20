@@ -2,62 +2,86 @@ package dragonshoard.binnie.botany.tile;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.NetworkManager;
-import net.minecraft.network.play.server.SPacketUpdateTileEntity;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 
-public class TileCeramic extends TileEntity {
-	protected EnumFlowerColor color = EnumFlowerColor.Black;
+public class TileCeramic extends BlockEntity {
 
-	public EnumFlowerColor getColor() {
-		return color;
-	}
+    private static final String TAG_COLOR = "Color";
 
-	public void setColor(EnumFlowerColor color) {
-		this.color = color;
-	}
+    protected EnumFlowerColor color = EnumFlowerColor.Black;
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-		compound.setInteger("Color", color.getFlowerColorAllele().getID());
-		return super.writeToNBT(compound);
-	}
+    public TileCeramic(
+            BlockEntityType<TileCeramic> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
+    }
 
-	@Override
-	public void readFromNBT(NBTTagCompound compound) {
-		super.readFromNBT(compound);
-		color = EnumFlowerColor.VALUES[compound.getInteger("Color")];
-	}
+    public EnumFlowerColor getColor() {
+        return color;
+    }
 
-	public ItemStack getStack() {
-		return getStack(1);
-	}
+    public void setColor(EnumFlowerColor color) {
+        this.color = color;
+        setChanged();
 
-	public ItemStack getStack(int amount) {
-		int ID = 0;
-		if (color != null) {
-			ID = color.getFlowerColorAllele().getID();
-		}
-		return new ItemStack(ModuleCeramic.ceramic, amount, ID);
-	}
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(
+                    worldPosition,
+                    getBlockState(),
+                    getBlockState(),
+                    3
+            );
+        }
+    }
 
-	@Override
-	public NBTTagCompound getUpdateTag() {
-		return writeToNBT(new NBTTagCompound());
-	}
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.putInt(TAG_COLOR, color.getFlowerColorAllele().getID());
+    }
 
-	@Nullable
-	@Override
-	public SPacketUpdateTileEntity getUpdatePacket() {
-		return new SPacketUpdateTileEntity(pos, 0, getUpdateTag());
-	}
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
 
-	@Override
-	public void onDataPacket(NetworkManager net, SPacketUpdateTileEntity pkt) {
-		handleUpdateTag(pkt.getNbtCompound());
-	}
+        int colorId = tag.getInt(TAG_COLOR);
+
+        for (EnumFlowerColor flowerColor : EnumFlowerColor.VALUES) {
+            if (flowerColor.getFlowerColorAllele().getID() == colorId) {
+                color = flowerColor;
+                return;
+            }
+        }
+
+        color = EnumFlowerColor.Black;
+    }
+
+    public ItemStack getStack() {
+        return getStack(1);
+    }
+
+    public ItemStack getStack(int amount) {
+        return new ItemStack(ModuleCeramic.ceramic, amount);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    @Nullable
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }

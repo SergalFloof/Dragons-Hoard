@@ -1,82 +1,131 @@
+
 package dragonshoard.binnie.botany.recipes;
 
 import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickType;
+import dragonshoard.binnie.botany.items.ItemCeramicBrick;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
-import dragonshoard.binnie.core.Constants;
-import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.registries.IForgeRegistryEntry;
+import dragonshoard.binnie.botany.registration.BotanyRecipeRegistration;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CeramicTileRecipe extends IForgeRegistryEntry.Impl<IRecipe> implements IRecipe {
-	private ItemStack cached = ItemStack.EMPTY;
+public class CeramicTileRecipe extends CustomRecipe {
 
-	public CeramicTileRecipe() {
-		setRegistryName(new ResourceLocation(Constants.BOTANY_MOD_ID, "ceramic_tile"));
-	}
+    private ItemStack cached = ItemStack.EMPTY;
 
-	@Override
-	public boolean matches(InventoryCrafting inv, World world) {
-		cached = getCraftingResult(inv);
-		return !cached.isEmpty();
-	}
+    public CeramicTileRecipe(ResourceLocation id, CraftingBookCategory category) {
+        super(id, category);
+    }
 
-	@Override
-	public ItemStack getCraftingResult(InventoryCrafting inv) {
-		Item ceramicBlock = Item.getItemFromBlock(ModuleCeramic.ceramic);
-		Item ceramicTile = Item.getItemFromBlock(ModuleCeramic.ceramicTile);
-		Item ceramicBrick = Item.getItemFromBlock(ModuleCeramic.ceramicBrick);
-		Item mortar = ModuleCeramic.misc;
-		List<ItemStack> stacks = new ArrayList<>();
-		int ix = -1;
-		int iy = -1;
-		for (int i = 0; i < inv.getSizeInventory(); ++i) {
-			ItemStack stack = inv.getStackInSlot(i);
-			if (!stack.isEmpty()) {
-				int x = i / 3;
-				int y = i % 3;
-				if (ix == -1) {
-					ix = x;
-					iy = y;
-				}
-				if (x - ix >= 2 || y - iy >= 2 || y < iy || x < ix) {
-					return ItemStack.EMPTY;
-				}
-				if (stack.getItem() != ceramicBlock && stack.getItem() != ceramicTile && stack.getItem() != ceramicBrick && stack.getItem() != mortar) {
-					return ItemStack.EMPTY;
-				}
-				stacks.add(stack);
-			}
-		}
-		for (CeramicBrickType type : CeramicBrickType.VALUES) {
-			ItemStack result = type.getRecipe(stacks);
-			if (!result.isEmpty()) {
-				return result;
-			}
-		}
-		return ItemStack.EMPTY;
-	}
+    @Override
+    public boolean matches(CraftingContainer inventory, Level level) {
+        cached = getCraftingResult(inventory);
+        return !cached.isEmpty();
+    }
 
-	@Override
-	public boolean canFit(int width, int height) {
-		return width >= 2 && height >= 2;
-	}
+    private ItemStack getCraftingResult(CraftingContainer inventory) {
+        List<ItemStack> stacks = new ArrayList<>();
 
-	@Override
-	public ItemStack getRecipeOutput() {
-		return cached;
-	}
+        int firstX = -1;
+        int firstY = -1;
+        int width = inventory.getWidth();
 
-	@Override
-	public NonNullList<ItemStack> getRemainingItems(InventoryCrafting inv) {
-		return ForgeHooks.defaultRecipeGetRemainingItems(inv);
-	}
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+
+            if (stack.isEmpty()) {
+                continue;
+            }
+
+            int x = i % width;
+            int y = i / width;
+
+            if (firstX == -1) {
+                firstX = x;
+                firstY = y;
+            }
+
+            if (x - firstX >= 2
+                    || y - firstY >= 2
+                    || x < firstX
+                    || y < firstY) {
+                return ItemStack.EMPTY;
+            }
+
+            if (!isValidIngredient(stack)) {
+                return ItemStack.EMPTY;
+            }
+
+            stacks.add(stack);
+        }
+
+        for (CeramicBrickType type : CeramicBrickType.VALUES) {
+            ItemStack result = type.getRecipe(stacks);
+
+            if (!result.isEmpty()) {
+                return result;
+            }
+        }
+
+        return ItemStack.EMPTY;
+    }
+
+    private boolean isValidIngredient(ItemStack stack) {
+        return stack.is(ModuleCeramic.ceramic.asItem())
+                || stack.is(ModuleCeramic.ceramicTile.asItem())
+                || stack.getItem() instanceof ItemCeramicBrick
+                || stack.is(ModuleCeramic.misc);
+    }
+
+    @Override
+    public ItemStack assemble(
+            CraftingContainer inventory,
+            RegistryAccess registries
+    ) {
+        return getCraftingResult(inventory);
+    }
+
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {
+        return width >= 2 && height >= 2;
+    }
+
+    @Override
+    public ItemStack getResultItem(RegistryAccess registries) {
+        return cached.copy();
+    }
+
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        return NonNullList.create();
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingContainer inventory) {
+        return NonNullList.withSize(
+                inventory.getContainerSize(),
+                ItemStack.EMPTY
+        );
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return BotanyRecipeRegistration.CERAMIC_TILE_SERIALIZER.get();
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true;
+    }
 }
