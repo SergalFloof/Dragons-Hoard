@@ -6,10 +6,8 @@ import com.google.common.base.Preconditions;
 import javax.annotation.Nullable;
 import java.util.List;
 
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -27,8 +25,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.items.IItemHandler;
 
-import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.storage.BackpackStowEvent;
 import dragonshoard.forestry.api.storage.EnumBackpackType;
 import dragonshoard.forestry.api.storage.IBackpackDefinition;
@@ -48,11 +44,8 @@ import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
 import dragonshoard.forestry.storage.inventory.ItemInventoryBackpack;
 
-public class ItemBackpack extends ItemWithGui
-        implements IColoredItem, IItemModelRegister {
+public class ItemBackpack extends ItemWithGui implements IColoredItem {
 
-    private static final ResourceLocation BACKPACK_MODE =
-            new ResourceLocation(Constants.MOD_ID, "backpack_mode");
 
     private final IBackpackDefinition definition;
     private final EnumBackpackType type;
@@ -290,19 +283,7 @@ public class ItemBackpack extends ItemWithGui
         return Component.literal(definition.getName(itemStack));
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public void registerModel(Item item, IModelManager manager) {
-        // The item model JSON selects the correct visual model using
-        // the backpack_mode item property.
-        manager.registerItemModel(item, 0);
-
-        ItemProperties.register(
-                item,
-                BACKPACK_MODE,
-                (stack, level, entity, seed) -> getMode(stack).ordinal()
-        );
-    }
+   
 
     @Override
     public int getColorFromItemstack(ItemStack itemStack, int tintIndex) {

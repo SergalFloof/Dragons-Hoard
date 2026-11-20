@@ -5,6 +5,8 @@ import java.io.File;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -15,11 +17,13 @@ import net.minecraftforge.common.MinecraftForge;
 
 import dragonshoard.forestry.core.ClimateHandlerClient;
 import dragonshoard.forestry.core.TickHandlerCoreClient;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.multiblock.MultiblockClientTickHandler;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandlerClient;
 import dragonshoard.forestry.core.render.TextureManagerForestry;
 import dragonshoard.forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.storage.items.ItemBackpack;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)
@@ -49,6 +53,15 @@ public class ProxyClient extends ProxyCommon {
     public void registerItem(Item item) {
         ModelManager.getInstance().registerItemClient(item);
         TextureManagerForestry.getInstance().registerItem(item);
+
+        if (item instanceof ItemBackpack) {
+            ItemProperties.register(
+                    item,
+                    new ResourceLocation(Constants.MOD_ID, "backpack_mode"),
+                    (stack, level, entity, seed) ->
+                            ItemBackpack.getMode(stack).ordinal()
+            );
+        }
     }
 
     @Override

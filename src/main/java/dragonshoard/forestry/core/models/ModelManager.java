@@ -30,7 +30,6 @@ import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
@@ -48,7 +47,6 @@ public class ModelManager implements IModelManager {
     private final List<ModelEntry> customModels = new ArrayList<>();
 
     /* ITEM AND BLOCK REGISTERS */
-    private final Set<IItemModelRegister> itemModelRegisters = new HashSet<>();
     private final Set<IStateMapperRegister> stateMapperRegisters = new HashSet<>();
     private final Set<IColoredBlock> blockColorList = new HashSet<>();
     private final Set<IColoredItem> itemColorList = new HashSet<>();
@@ -135,9 +133,6 @@ public class ModelManager implements IModelManager {
     }
 
     public void registerBlockClient(Block block) {
-        if (block instanceof IItemModelRegister register) {
-            itemModelRegisters.add(register);
-        }
 
         if (block instanceof IStateMapperRegister register) {
             stateMapperRegisters.add(register);
@@ -152,9 +147,6 @@ public class ModelManager implements IModelManager {
     }
 
     public void registerItemClient(Item item) {
-        if (item instanceof IItemModelRegister register) {
-            itemModelRegisters.add(register);
-        }
 
         if (item instanceof IColoredItem coloredItem) {
             itemColorList.add(coloredItem);
@@ -165,19 +157,6 @@ public class ModelManager implements IModelManager {
     }
 
     public void registerModels() {
-        for (IItemModelRegister register : itemModelRegisters) {
-            Item item = null;
-
-            if (register instanceof Block block) {
-                item = block.asItem();
-            } else if (register instanceof Item registeredItem) {
-                item = registeredItem;
-            }
-
-            if (item != null && item != net.minecraft.world.item.Items.AIR) {
-                register.registerModel(item, this);
-            }
-        }
 
         for (IStateMapperRegister register : stateMapperRegisters) {
             register.registerStateMapper();
