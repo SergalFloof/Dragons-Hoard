@@ -35,10 +35,8 @@ public enum PacketIdServer implements IPacketId {
 	// Apiculture
 	BEE_LOGIC_ACTIVE_ENTITY_REQUEST,
 
-	// Mail
-	LETTER_INFO_REQUEST,
-	TRADING_ADDRESS_REQUEST,
-	LETTER_TEXT_SET;
+	// Core GUI actions
+	GUI_ACTION;
 
 	public static final PacketIdServer[] VALUES = values();
 

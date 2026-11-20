@@ -1,9 +1,10 @@
+
 package dragonshoard.forestry.botany.farming;
 
 import com.google.common.base.Preconditions;
 
+import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.circuits.BinnieCircuit;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -12,12 +13,11 @@ import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.botany.EnumHelper;
+import dragonshoard.forestry.core.circuits.Circuit;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nullable;
-
-public class CircuitGarden extends BinnieCircuit {
+public class CircuitGarden extends Circuit {
 
     private boolean isManual;
     private final GardenLogic logic;
@@ -30,9 +30,22 @@ public class CircuitGarden extends BinnieCircuit {
             ItemStack recipe,
             ItemStack icon
     ) {
-        super(getName(moisture, ph, manual, fertilised), 4, getLayout(manual), recipe);
+        super(
+                getName(moisture, ph, manual, fertilised),
+                "for.dragonshoard.binnie.circuit."
+                        + getName(moisture, ph, manual, fertilised),
+                "for.dragonshoard.binnie.circuit."
+                        + getName(moisture, ph, manual, fertilised)
+        );
 
         isManual = manual;
+
+        ICircuitLayout layout = getLayout(manual);
+
+        if (!recipe.isEmpty()) {
+            ChipsetManager.solderManager.addRecipe(layout, recipe, this);
+        }
+
         logic = new GardenLogic(
                 moisture,
                 ph,
@@ -60,7 +73,12 @@ public class CircuitGarden extends BinnieCircuit {
                 + I18N.localise(fertilizedKey)
                 + ChatFormatting.GRAY;
 
-        addTooltipString(I18N.localise("for.dragonshoard.binnie.circuit.garden.info", info));
+        addTooltipString(
+                I18N.localise(
+                        "for.dragonshoard.binnie.circuit.garden.info",
+                        info
+                )
+        );
     }
 
     private static ICircuitLayout getLayout(boolean manual) {
@@ -68,7 +86,8 @@ public class CircuitGarden extends BinnieCircuit {
                 ? "dragonshoard.forestry.farms.manual"
                 : "dragonshoard.forestry.farms.managed";
 
-        ICircuitLayout layout = ChipsetManager.circuitRegistry.getLayout(layoutUid);
+        ICircuitLayout layout =
+                ChipsetManager.circuitRegistry.getLayout(layoutUid);
 
         Preconditions.checkState(
                 layout != null,
@@ -124,6 +143,7 @@ public class CircuitGarden extends BinnieCircuit {
     @Override
     public void onInsertion(int slot, Object tile) {
         IFarmHousing housing = getCircuitable(tile);
+
         if (housing == null) {
             return;
         }
@@ -139,12 +159,13 @@ public class CircuitGarden extends BinnieCircuit {
 
     @Override
     public void onRemoval(int slot, Object tile) {
-        IFarmHousing farmHousing = getCircuitable(tile);
-        if (farmHousing == null) {
+        IFarmHousing housing = getCircuitable(tile);
+
+        if (housing == null) {
             return;
         }
 
-        farmHousing.resetFarmLogic(FarmDirection.values()[slot]);
+        housing.resetFarmLogic(FarmDirection.values()[slot]);
     }
 
     @Override

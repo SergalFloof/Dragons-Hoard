@@ -17,6 +17,7 @@ import dragonshoard.forestry.core.network.packets.PacketErrorUpdate;
 import dragonshoard.forestry.core.network.packets.PacketErrorUpdateEntity;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
 import dragonshoard.forestry.core.network.packets.PacketGenomeTrackerSync;
+import dragonshoard.forestry.core.network.packets.PacketGuiAction;
 import dragonshoard.forestry.core.network.packets.PacketGuiEnergy;
 import dragonshoard.forestry.core.network.packets.PacketGuiLayoutSelect;
 import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
@@ -47,6 +48,8 @@ public class PacketRegistryCore implements IPacketRegistry {
                 new PacketClimateListenerUpdateRequest.Handler());
         PacketIdServer.CLIMATE_LISTENER_UPDATE_REQUEST_ENTITY.setPacketHandler(
                 new PacketClimateListenerUpdateEntityRequest.Handler());
+        PacketIdServer.GUI_ACTION.setPacketHandler(
+                new PacketGuiAction.Handler());
     }
 
     @Override
