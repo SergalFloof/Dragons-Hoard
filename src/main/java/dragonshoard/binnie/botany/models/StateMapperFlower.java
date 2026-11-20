@@ -1,9 +1,8 @@
 package dragonshoard.binnie.botany.models;
 
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.blocks.BlockFlower;
 import dragonshoard.binnie.core.Constants;
-
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;

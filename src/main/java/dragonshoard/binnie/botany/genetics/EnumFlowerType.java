@@ -1,8 +1,8 @@
 package dragonshoard.binnie.botany.genetics;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.core.IModelManager;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;

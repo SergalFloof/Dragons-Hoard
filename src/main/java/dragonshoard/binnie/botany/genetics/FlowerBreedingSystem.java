@@ -1,10 +1,8 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
-import dragonshoard.binnie.botany.api.genetics.IBotanistTracker;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
@@ -17,6 +15,8 @@ import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.texture.BinnieCoreTexture;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.BotanyAPI;
+import dragonshoard.forestry.api.botany.genetics.IBotanistTracker;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;

@@ -1,9 +1,8 @@
 package dragonshoard.binnie.botany.items;
 
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
 import dragonshoard.binnie.botany.blocks.BlockSoil;
 import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

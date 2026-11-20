@@ -1,11 +1,11 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
-import dragonshoard.binnie.botany.api.genetics.IFlowerMutation;
-import dragonshoard.binnie.botany.api.genetics.IFlowerMutationBuilder;
-import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
 import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
+import dragonshoard.forestry.api.botany.genetics.IFlowerMutation;
+import dragonshoard.forestry.api.botany.genetics.IFlowerMutationBuilder;
+import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IMutation;

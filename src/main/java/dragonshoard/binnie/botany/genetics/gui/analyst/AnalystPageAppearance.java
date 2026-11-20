@@ -1,8 +1,5 @@
 package dragonshoard.binnie.botany.genetics.gui.analyst;
 
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.gui.database.ControlColorDisplay;
 import dragonshoard.binnie.botany.models.FlowerSpriteManager;
 import dragonshoard.binnie.core.api.gui.IArea;
@@ -15,7 +12,9 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlIconDisplay;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.api.analyst.AnalystConstants;
-
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 

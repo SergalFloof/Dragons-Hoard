@@ -1,10 +1,9 @@
 package dragonshoard.binnie.botany.models;
 
 import dragonshoard.binnie.botany.Botany;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.resource.BinnieSprite;
-
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

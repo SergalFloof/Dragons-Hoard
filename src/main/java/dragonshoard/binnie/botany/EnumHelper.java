@@ -1,14 +1,13 @@
 
 package dragonshoard.binnie.botany;
 
-import dragonshoard.binnie.botany.api.IBotanyColored;
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.api.botany.IBotanyColored;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import net.minecraft.ChatFormatting;
 
 public class EnumHelper {

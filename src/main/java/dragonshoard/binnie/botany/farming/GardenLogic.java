@@ -1,15 +1,15 @@
 package dragonshoard.binnie.botany.farming;
 
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumFertiliserType;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
-import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
-import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.modules.ModuleGardening;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
 import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.api.botany.gardening.EnumFertiliserType;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
+import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
+import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;

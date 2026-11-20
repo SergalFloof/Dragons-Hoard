@@ -1,12 +1,8 @@
 package dragonshoard.binnie.botany.gui.database;
 
 import dragonshoard.binnie.botany.EnumHelper;
-import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlText;
@@ -20,6 +16,10 @@ import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.BotanyAPI;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;

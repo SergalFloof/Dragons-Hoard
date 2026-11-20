@@ -1,7 +1,7 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
+import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
 import static dragonshoard.binnie.botany.api.genetics.EnumFlowerColor.*;

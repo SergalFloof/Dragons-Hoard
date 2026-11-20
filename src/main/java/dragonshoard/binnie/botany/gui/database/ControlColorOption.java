@@ -1,13 +1,12 @@
 package dragonshoard.binnie.botany.gui.database;
 
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerColor;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlTextOption;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.binnie.core.gui.geometry.Point;
-
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 

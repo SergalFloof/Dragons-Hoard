@@ -1,14 +1,14 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.BotanyAPI;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerColor;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpeciesBuilder;
-import dragonshoard.binnie.botany.api.genetics.IFlowerFactory;
-import dragonshoard.binnie.botany.api.genetics.IFlowerMutationBuilder;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.genetics.allele.AlleleFlowerSpecies;
 import dragonshoard.binnie.botany.models.FlowerSpriteManager;
+import dragonshoard.forestry.api.botany.BotanyAPI;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpeciesBuilder;
+import dragonshoard.forestry.api.botany.genetics.IFlowerFactory;
+import dragonshoard.forestry.api.botany.genetics.IFlowerMutationBuilder;
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IClassification;
 

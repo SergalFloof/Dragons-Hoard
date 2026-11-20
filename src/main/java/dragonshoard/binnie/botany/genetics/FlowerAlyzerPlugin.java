@@ -1,14 +1,14 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.BotanyAPI;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
 import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
 

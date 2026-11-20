@@ -2,7 +2,6 @@ package dragonshoard.binnie.botany.modules;
 
 import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
 import dragonshoard.binnie.botany.farming.CircuitGarden;
 import dragonshoard.binnie.botany.items.EnumTubeInsulate;
 import dragonshoard.binnie.botany.items.EnumTubeMaterial;
@@ -11,6 +10,7 @@ import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.items.EnumElectronTube;
 import dragonshoard.forestry.core.items.ItemElectronTube;

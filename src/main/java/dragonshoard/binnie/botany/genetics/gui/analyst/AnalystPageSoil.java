@@ -2,8 +2,6 @@ package dragonshoard.binnie.botany.genetics.gui.analyst;
 
 import dragonshoard.binnie.botany.EnumHelper;
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
 import dragonshoard.binnie.botany.blocks.BlockSoil;
 import dragonshoard.binnie.botany.modules.ModuleGardening;
 import dragonshoard.binnie.core.api.gui.IArea;
@@ -19,6 +17,8 @@ import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.api.analyst.AnalystConstants;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 
 import net.minecraft.ChatFormatting;

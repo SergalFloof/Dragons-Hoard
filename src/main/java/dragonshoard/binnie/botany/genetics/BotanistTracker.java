@@ -1,7 +1,7 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.BotanyAPI;
-import dragonshoard.binnie.botany.api.genetics.IBotanistTracker;
+import dragonshoard.forestry.api.botany.BotanyAPI;
+import dragonshoard.forestry.api.botany.genetics.IBotanistTracker;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.core.genetics.BreedingTracker;

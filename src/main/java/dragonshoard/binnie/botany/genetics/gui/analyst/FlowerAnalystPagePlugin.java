@@ -1,8 +1,6 @@
 package dragonshoard.binnie.botany.genetics.gui.analyst;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.ITitledWidget;
@@ -15,6 +13,8 @@ import dragonshoard.binnie.genetics.api.analyst.IAnalystManager;
 import dragonshoard.binnie.genetics.api.analyst.IAnalystPagePlugin;
 import dragonshoard.binnie.genetics.api.analyst.IBiologyPlugin;
 import dragonshoard.binnie.genetics.api.analyst.IClimatePlugin;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAlleleTolerance;
 import dragonshoard.forestry.api.genetics.IIndividual;

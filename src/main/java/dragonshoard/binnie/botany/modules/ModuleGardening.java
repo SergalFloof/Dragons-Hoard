@@ -2,11 +2,6 @@ package dragonshoard.binnie.botany.modules;
 
 import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumFertiliserType;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
-import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
-import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
 import dragonshoard.binnie.botany.blocks.BlockPlant;
 import dragonshoard.binnie.botany.blocks.BlockSoil;
 import dragonshoard.binnie.botany.core.BotanyCore;
@@ -24,7 +19,11 @@ import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.util.OreDictionaryUtil;
 import dragonshoard.binnie.core.util.RecipeUtil;
-
+import dragonshoard.forestry.api.botany.gardening.EnumFertiliserType;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
+import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
+import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.registration.ItemRegistration;
 

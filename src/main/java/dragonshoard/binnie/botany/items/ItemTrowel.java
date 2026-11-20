@@ -4,11 +4,11 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
-import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
+import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 

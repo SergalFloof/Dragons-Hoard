@@ -1,8 +1,8 @@
 package dragonshoard.binnie.botany.blocks.properties;
 
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import net.minecraft.world.level.block.state.properties.Property;

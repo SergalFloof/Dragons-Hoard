@@ -1,6 +1,5 @@
 package dragonshoard.binnie.botany.gui.database;
 
-import dragonshoard.binnie.botany.api.genetics.IColorMix;
 import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
@@ -13,6 +12,7 @@ import dragonshoard.binnie.core.gui.resource.textures.CraftGUITextureSheet;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.genetics.IColorMix;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.TooltipFlag;

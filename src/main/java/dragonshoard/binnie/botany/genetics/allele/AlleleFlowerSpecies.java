@@ -1,13 +1,13 @@
 package dragonshoard.binnie.botany.genetics.allele;
 
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpeciesBuilder;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpeciesBuilder;
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IClassification;

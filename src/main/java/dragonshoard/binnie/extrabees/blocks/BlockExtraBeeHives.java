@@ -1,150 +1,245 @@
+
 package dragonshoard.binnie.extrabees.blocks;
 
 import dragonshoard.binnie.core.util.TileUtil;
 import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
-import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.apiculture.IHiveDrop;
 import dragonshoard.forestry.api.apiculture.IHiveTile;
-import dragonshoard.forestry.api.core.Tabs;
 import dragonshoard.forestry.apiculture.tiles.TileHive;
-import net.minecraft.block.Block;
-import net.minecraft.block.ITileEntityProvider;
-import net.minecraft.block.properties.PropertyEnum;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 
-import javax.annotation.Nonnull;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
-public class BlockExtraBeeHives extends Block implements ITileEntityProvider {
+public class BlockExtraBeeHives extends BaseEntityBlock {
 
-	public static final PropertyEnum<EnumHiveType> HIVE_TYPE = PropertyEnum.create("type", EnumHiveType.class);
+    public static final EnumProperty<EnumHiveType> HIVE_TYPE =
+            EnumProperty.create("type", EnumHiveType.class);
 
-	public BlockExtraBeeHives() {
-		super(ModuleCore.materialBeehive);
-		this.setLightLevel(0.2f);
-		this.setHardness(1.0f);
-		this.setTickRandomly(true);
-		this.setRegistryName("hive");
-		this.setHarvestLevel("scoop", 0);
-		this.setCreativeTab(Tabs.tabApiculture);
-	}
+    public BlockExtraBeeHives() {
+        super(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .strength(1.0F)
+                .requiresCorrectToolForDrops()
+                .randomTicks()
+                .lightLevel(state -> 3));
 
-	@Override
-	public void getSubBlocks(CreativeTabs tab, NonNullList<ItemStack> itemList) {
-		for (int i = 0; i < EnumHiveType.values().length; ++i) {
-			itemList.add(new ItemStack(this, 1, i));
-		}
-	}
+        registerDefaultState(
+                defaultBlockState().setValue(HIVE_TYPE, EnumHiveType.ROCK)
+        );
+    }
 
-	@Override
-	public int getMetaFromState(IBlockState state) {
-		return state.getValue(HIVE_TYPE).ordinal();
-	}
+    @Override
+    protected void createBlockStateDefinition(
+            StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
+    ) {
+        builder.add(HIVE_TYPE);
+    }
 
-	@Override
-	public int damageDropped(IBlockState state) {
-		return getMetaFromState(state);
-	}
+    public static EnumHiveType getHiveType(BlockState state) {
+        return state.getValue(HIVE_TYPE);
+    }
 
-	@Override
-	@Nonnull
-	@SuppressWarnings("deprecation")
-	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState().withProperty(HIVE_TYPE, EnumHiveType.getHiveTypeForMeta(meta));
-	}
+    public BlockState getStateForType(EnumHiveType type) {
+        return defaultBlockState().setValue(HIVE_TYPE, type);
+    }
 
-	@Override
-	public void onBlockClicked(World world, BlockPos pos, EntityPlayer player) {
-		super.onBlockClicked(world, pos, player);
-		TileUtil.actOnTile(world, pos, IHiveTile.class, tile -> tile.onAttack(world, pos, player));
-	}
+    @Override
+    public void attack(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player
+    ) {
+        super.attack(state, level, pos, player);
 
-	@Override
-	public void onBlockHarvested(World world, BlockPos pos, IBlockState state, EntityPlayer player) {
-		boolean canHarvest = canHarvestBlock(world, pos, player);
-		TileUtil.actOnTile(world, pos, IHiveTile.class, tile -> tile.onBroken(world, pos, player, canHarvest));
-	}
+        TileUtil.actOnTile(
+                level,
+                pos,
+                IHiveTile.class,
+                tile -> tile.onAttack(level, pos, player)
+        );
+    }
 
-	@Nullable
-	@Override
-	public TileEntity createNewTileEntity(World worldIn, int meta) {
-		return new TileHive();
-	}
+    @Override
+    public void playerWillDestroy(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            Player player
+    ) {
+        boolean canHarvest = player.hasCorrectToolForDrops(state);
 
-	@Override
-	@Nonnull
-	protected BlockStateContainer createBlockState() {
-		return new BlockStateContainer(this, HIVE_TYPE);
-	}
+        TileUtil.actOnTile(
+                level,
+                pos,
+                IHiveTile.class,
+                tile -> tile.onBroken(level, pos, player, canHarvest)
+        );
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-		Random random = world instanceof World ? ((World) world).rand : RANDOM;
+        super.playerWillDestroy(level, pos, state, player);
+    }
 
-		List<IHiveDrop> hiveDrops = getDropsForHive(getMetaFromState(state));
-		Collections.shuffle(hiveDrops);
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TileHive(
+                BlockEntityRegistration.EXTRA_BEE_HIVE.get(),
+                pos,
+                state
+        );
+    }
 
-		// Grab a princess
-		int tries = 0;
-		boolean hasPrincess = false;
-		while (tries <= 10 && !hasPrincess) {
-			tries++;
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+        if (type == BlockEntityRegistration.EXTRA_BEE_HIVE.get()) {
+            return (level, pos, state, blockEntity) ->
+                    ((TileHive) blockEntity).tick();
+        }
 
-			for (IHiveDrop drop : hiveDrops) {
-				if (random.nextDouble() < drop.getChance(world, pos, fortune)) {
-					IBee bee = drop.getBeeType(world, pos);
-					if (random.nextFloat() < drop.getIgnobleChance(world, pos, fortune)) {
-						bee.setIsNatural(false);
-					}
+        return null;
+    }
 
-					ItemStack princess = BeeManager.beeRoot.getMemberStack(bee, EnumBeeType.PRINCESS);
-					drops.add(princess);
-					hasPrincess = true;
-					break;
-				}
-			}
-		}
+    @Override
+    public List<ItemStack> getDrops(
+            BlockState state,
+            LootParams.Builder builder
+    ) {
+        Level level = builder.getLevel();
 
-		// Grab drones
-		for (IHiveDrop drop : hiveDrops) {
-			if (random.nextDouble() < drop.getChance(world, pos, fortune)) {
-				IBee bee = drop.getBeeType(world, pos);
-				ItemStack drone = BeeManager.beeRoot.getMemberStack(bee, EnumBeeType.DRONE);
-				drops.add(drone);
-				break;
-			}
-		}
+        BlockPos pos = BlockPos.containing(
+                builder.getParameter(LootContextParams.ORIGIN)
+        );
 
-		// Grab anything else on offer
-		for (IHiveDrop drop : hiveDrops) {
-			if (random.nextDouble() < drop.getChance(world, pos, fortune)) {
-				drops.addAll(drop.getExtraItems(world, pos, fortune));
-				break;
-			}
-		}
-	}
+        int fortune = 0;
+        ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
 
-	private static List<IHiveDrop> getDropsForHive(int meta) {
-		EnumHiveType hive = EnumHiveType.getHiveTypeForMeta(meta);
-		if (hive == null) {
-			return Collections.emptyList();
-		}
-		return hive.getDrops();
-	}
+        if (tool != null) {
+            fortune = net.minecraft.world.item.enchantment.EnchantmentHelper
+                    .getItemEnchantmentLevel(
+                            net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE,
+                            tool
+                    );
+        }
 
+        List<IHiveDrop> hiveDrops = new ArrayList<>(
+                getHiveType(state).getDrops()
+        );
+
+        if (hiveDrops.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        Collections.shuffle(hiveDrops);
+
+        List<ItemStack> drops = new ArrayList<>();
+
+        // Grab a princess.
+        int tries = 0;
+        boolean hasPrincess = false;
+
+        while (tries <= 10 && !hasPrincess) {
+            tries++;
+
+            for (IHiveDrop drop : hiveDrops) {
+                if (level.getRandom().nextDouble()
+                        < drop.getChance(level, pos, fortune)) {
+
+                    IBee bee = drop.getBeeType(level, pos);
+
+                    if (level.getRandom().nextFloat()
+                            < drop.getIgnobleChance(level, pos, fortune)) {
+                        bee.setIsNatural(false);
+                    }
+
+                    ItemStack princess = BeeManager.beeRoot.getMemberStack(
+                            bee,
+                            EnumBeeType.PRINCESS
+                    );
+
+                    drops.add(princess);
+                    hasPrincess = true;
+                    break;
+                }
+            }
+        }
+
+        // Grab drones.
+        for (IHiveDrop drop : hiveDrops) {
+            if (level.getRandom().nextDouble()
+                    < drop.getChance(level, pos, fortune)) {
+
+                IBee bee = drop.getBeeType(level, pos);
+
+                ItemStack drone = BeeManager.beeRoot.getMemberStack(
+                        bee,
+                        EnumBeeType.DRONE
+                );
+
+                drops.add(drone);
+                break;
+            }
+        }
+
+        // Grab anything else on offer.
+        for (IHiveDrop drop : hiveDrops) {
+            if (level.getRandom().nextDouble()
+                    < drop.getChance(level, pos, fortune)) {
+
+                drops.addAll(drop.getExtraItems(level, pos, fortune));
+                break;
+            }
+        }
+
+        return drops;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(
+            BlockGetter level,
+            BlockPos pos,
+            BlockState state
+    ) {
+        ItemStack stack = new ItemStack(this);
+
+        net.minecraft.nbt.CompoundTag blockStateTag =
+                new net.minecraft.nbt.CompoundTag();
+
+        blockStateTag.putString(
+                HIVE_TYPE.getName(),
+                HIVE_TYPE.getName(state.getValue(HIVE_TYPE))
+        );
+
+        stack.getOrCreateTag().put("BlockStateTag", blockStateTag);
+
+        return stack;
+    }
 }

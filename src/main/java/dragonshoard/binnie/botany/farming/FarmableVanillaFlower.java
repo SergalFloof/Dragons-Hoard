@@ -1,9 +1,8 @@
 package dragonshoard.binnie.botany.farming;
 
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
 import dragonshoard.binnie.botany.core.BotanyCore;
-
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

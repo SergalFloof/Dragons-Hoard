@@ -1,8 +1,8 @@
 package dragonshoard.binnie.botany.gui.database;
 
-import dragonshoard.binnie.botany.api.genetics.IColorMix;
 import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
+import dragonshoard.forestry.api.botany.genetics.IColorMix;
 
 public class ControlColorMixBox extends ControlListBox<IColorMix> {
 	private int index;

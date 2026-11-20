@@ -1,32 +1,33 @@
+
 package dragonshoard.binnie.extrabees.blocks;
 
-import net.minecraft.block.BlockWeb;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.WebBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
 
-import java.util.Random;
+import java.util.List;
 
-public class BlockEctoplasm extends BlockWeb {
+public class BlockEctoplasm extends WebBlock {
 
-	public BlockEctoplasm() {
-		this.setLightOpacity(1);
-		this.setHardness(0.5f);
-		setRegistryName("ectoplasm");
-	}
+    public BlockEctoplasm() {
+        super(BlockBehaviour.Properties.of()
+                .strength(0.5F));
+    }
 
-	@Override
-	public int quantityDropped(final Random rand) {
-		return (rand.nextInt(5) == 0) ? 1 : 0;
-	}
+    @Override
+    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+        return 1;
+    }
 
-	@Override
-	public Item getItemDropped(IBlockState state, Random rand, int fortune) {
-		return Items.SLIME_BALL;
-	}
-
-	@Override
-	public String getTranslationKey() {
-		return "extrabees.block.ectoplasm";
-	}
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        return builder.getLevel().getRandom().nextInt(5) == 0
+                ? List.of(new ItemStack(Items.SLIME_BALL))
+                : List.of();
+    }
 }

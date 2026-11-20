@@ -1,7 +1,7 @@
 package dragonshoard.binnie.botany.genetics;
 
-import dragonshoard.binnie.botany.api.genetics.IColorMix;
-import dragonshoard.binnie.botany.api.genetics.IFlowerColor;
+import dragonshoard.forestry.api.botany.genetics.IColorMix;
+import dragonshoard.forestry.api.botany.genetics.IFlowerColor;
 
 public final class ColorMix implements IColorMix {
 	private final IFlowerColor colorFirst;

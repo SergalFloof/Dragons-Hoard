@@ -1,11 +1,11 @@
 package dragonshoard.binnie.botany.farming;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerStage;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmable;
 

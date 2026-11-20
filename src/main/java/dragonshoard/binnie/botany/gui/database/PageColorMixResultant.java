@@ -1,7 +1,5 @@
 package dragonshoard.binnie.botany.gui.database;
 
-import dragonshoard.binnie.botany.api.genetics.IColorMix;
-import dragonshoard.binnie.botany.api.genetics.IFlowerColor;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlText;
@@ -10,6 +8,8 @@ import dragonshoard.binnie.core.gui.database.DatabaseConstants;
 import dragonshoard.binnie.core.gui.database.DatabaseTab;
 import dragonshoard.binnie.core.gui.database.PageAbstract;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.genetics.IColorMix;
+import dragonshoard.forestry.api.botany.genetics.IFlowerColor;
 
 import java.util.ArrayList;
 import java.util.List;

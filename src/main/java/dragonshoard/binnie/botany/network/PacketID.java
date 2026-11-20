@@ -1,11 +1,11 @@
 package dragonshoard.binnie.botany.network;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
 import dragonshoard.binnie.core.network.IPacketID;
 import dragonshoard.binnie.core.network.packet.MessageBinnie;
 import dragonshoard.binnie.core.network.packet.MessageNBT;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
 import net.minecraft.client.Minecraft;

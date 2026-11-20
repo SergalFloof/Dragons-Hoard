@@ -2,7 +2,6 @@ package dragonshoard.binnie.botany.gui.database;
 
 import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IWidget;
@@ -22,6 +21,7 @@ import dragonshoard.binnie.core.gui.database.PageSpeciesResultant;
 import dragonshoard.binnie.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

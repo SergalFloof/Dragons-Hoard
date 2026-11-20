@@ -1,14 +1,14 @@
 package dragonshoard.binnie.botany.genetics;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerChromosome;
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerSpecies;
-import dragonshoard.binnie.botany.api.genetics.IColorMix;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerColor;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
-import dragonshoard.binnie.botany.api.genetics.IFlowerMutation;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
+import dragonshoard.forestry.api.botany.genetics.IColorMix;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerColor;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
+import dragonshoard.forestry.api.botany.genetics.IFlowerMutation;
 import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.Individual;

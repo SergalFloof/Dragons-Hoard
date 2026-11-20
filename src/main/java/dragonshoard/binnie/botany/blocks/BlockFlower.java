@@ -4,10 +4,6 @@ package dragonshoard.binnie.botany.blocks;
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.binnie.botany.Botany;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
-import dragonshoard.binnie.botany.api.genetics.IFlowerRoot;
-import dragonshoard.binnie.botany.api.genetics.IFlowerType;
 import dragonshoard.binnie.botany.blocks.properties.PropertyFlower;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.genetics.EnumFlowerType;
@@ -18,6 +14,10 @@ import dragonshoard.binnie.botany.tile.FlowerRenderInfo;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.network.packet.MessageNBT;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
+import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
+import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 
 import net.minecraft.core.BlockPos;

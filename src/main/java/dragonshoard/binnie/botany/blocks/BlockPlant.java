@@ -1,8 +1,8 @@
 package dragonshoard.binnie.botany.blocks;
 
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
-import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
 import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
+import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 

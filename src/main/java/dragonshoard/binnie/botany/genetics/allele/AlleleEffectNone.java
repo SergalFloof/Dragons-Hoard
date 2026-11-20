@@ -1,8 +1,8 @@
 package dragonshoard.binnie.botany.genetics.allele;
 
-import dragonshoard.binnie.botany.api.genetics.IAlleleFlowerEffect;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
 import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerEffect;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.genetics.IEffectData;
 
 import net.minecraft.world.level.Level;

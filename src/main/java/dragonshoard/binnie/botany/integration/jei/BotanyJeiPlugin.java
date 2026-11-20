@@ -1,10 +1,10 @@
 package dragonshoard.binnie.botany.integration.jei;
 
-import dragonshoard.binnie.botany.api.genetics.IFlower;
 import dragonshoard.binnie.botany.genetics.Flower;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.core.ForestryAPI;
 
 import mezz.jei.api.IModPlugin;

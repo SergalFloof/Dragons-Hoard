@@ -2,17 +2,17 @@
 package dragonshoard.binnie.botany;
 
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumFertiliserType;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
-import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
-import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
-import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.api.genetics.IFlowerGenome;
 import dragonshoard.binnie.botany.blocks.BlockPlant;
 import dragonshoard.binnie.botany.blocks.BlockSoil;
 import dragonshoard.binnie.botany.modules.ModuleGardening;
 import dragonshoard.binnie.core.util.OreDictionaryUtil;
+import dragonshoard.forestry.api.botany.gardening.EnumFertiliserType;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
+import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
+import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.core.EnumTemperature;

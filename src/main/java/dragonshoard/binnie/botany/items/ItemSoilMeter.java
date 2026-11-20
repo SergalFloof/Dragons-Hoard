@@ -2,13 +2,13 @@ package dragonshoard.binnie.botany.items;
 
 import dragonshoard.binnie.botany.CreativeTabBotany;
 import dragonshoard.binnie.botany.EnumHelper;
-import dragonshoard.binnie.botany.api.IBotanyColored;
 import dragonshoard.binnie.botany.api.gardening.EnumAcidity;
-import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
-import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
-import dragonshoard.binnie.botany.api.gardening.IGardeningManager;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.botany.IBotanyColored;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
+import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 
