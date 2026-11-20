@@ -1,6 +1,6 @@
 package dragonshoard.binnie.botany.items;
 
-import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyItemRegistration;
 import dragonshoard.binnie.core.item.IItemMiscProvider;
 import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +37,9 @@ public enum CeramicItems implements IItemMiscProvider {
 
 	@Override
 	public ItemStack get(int size) {
-		return new ItemStack(ModuleCeramic.misc, size, ordinal());
+	    ItemStack stack = new ItemStack(BotanyItemRegistration.CERAMIC_MISC.get(), size);
+	    stack.setDamageValue(ordinal());
+	    return stack;
 	}
 
 	@Override

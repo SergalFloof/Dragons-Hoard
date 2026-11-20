@@ -12,8 +12,8 @@ import dragonshoard.binnie.botany.blocks.properties.PropertyFlower;
 import dragonshoard.binnie.botany.core.BotanyCore;
 import dragonshoard.binnie.botany.genetics.EnumFlowerType;
 import dragonshoard.binnie.botany.genetics.FlowerDefinition;
-import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.botany.network.PacketID;
+import dragonshoard.binnie.botany.registration.BotanyBlockEntityRegistration;
 import dragonshoard.binnie.botany.tile.FlowerRenderInfo;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
 import dragonshoard.binnie.core.BinnieCore;
@@ -21,9 +21,6 @@ import dragonshoard.binnie.core.network.packet.MessageNBT;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockPos.MutableBlockPos;
-import net.minecraft.core.BlockSource;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -44,10 +41,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -96,7 +90,11 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new TileEntityFlower(pos, state);
+        return new TileEntityFlower(
+                BotanyBlockEntityRegistration.TILE_FLOWER.get(),
+                pos,
+                state
+        );
     }
 
     @Override
@@ -177,8 +175,8 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
         if (blockEntity instanceof TileEntityFlower flower
-                && flower.getType() != null
-                && flower.getType().getSections() > 1) {
+                && flower.getFlowerType() != null
+                && flower.getFlowerType().getSections() > 1) {
             return Shapes.block();
         }
 
@@ -369,9 +367,9 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
             BlockPos pos,
             TileEntityFlower flower) {
 
-        if (level.isClientSide || flower.getType() == null) {
-            return;
-        }
+    	if (level.isClientSide || flower.getFlowerType() == null) {
+    	    return;
+    	}
 
         BlockState state = level.getBlockState(pos);
 
@@ -380,7 +378,7 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
         }
 
         @SuppressWarnings("rawtypes")
-        IFlowerType type = flower.getType();
+        IFlowerType type = flower.getFlowerType();
         
         int section = Math.max(0, Math.min(
                 flower.getRenderSection(),

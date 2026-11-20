@@ -511,9 +511,6 @@ public class GardenLogic extends FarmLogic {
         housing.getFarmInventory().removeResources(resources);
     }
 
-    private boolean isWaterBlock(Level level, BlockPos pos) {
-        return level.getBlockState(pos).getFluidState().is(Fluids.WATER);
-    }
 
     private ItemStack getAsItemStack(BlockState state) {
         ItemStack stack = new ItemStack(state.getBlock().asItem());
@@ -525,7 +522,7 @@ public class GardenLogic extends FarmLogic {
         CompoundTag properties = new CompoundTag();
 
         for (Property<?> property : state.getProperties()) {
-            properties.putString(property.getName(), getPropertyValue(state, property));
+        	properties.putString(property.getName(), serializePropertyValue(state, property));
         }
 
         if (!properties.isEmpty()) {
@@ -535,16 +532,6 @@ public class GardenLogic extends FarmLogic {
         return stack;
     }
 
-    private String getPropertyValue(BlockState state, Property<?> property) {
-        return getPropertyValueUnchecked(state, property);
-    }
-
-    private <T extends Comparable<T>> String getPropertyValueUnchecked(
-            BlockState state,
-            Property<T> property
-    ) {
-        return property.getName(state.getValue(property));
-    }
 
     private BlockState getBlockStateFromStack(ItemStack stack, BlockItem blockItem) {
         BlockState state = blockItem.getBlock().defaultBlockState();
@@ -572,5 +559,16 @@ public class GardenLogic extends FarmLogic {
         return property.getValue(value)
                 .map(parsedValue -> state.setValue(property, parsedValue))
                 .orElse(state);
+    }
+    
+    private String serializePropertyValue(BlockState state, Property<?> property) {
+        return serializePropertyValueUnchecked(state, property);
+    }
+
+    private <T extends Comparable<T>> String serializePropertyValueUnchecked(
+            BlockState state,
+            Property<T> property
+    ) {
+        return property.getName(state.getValue(property));
     }
 }

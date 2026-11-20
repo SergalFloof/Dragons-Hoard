@@ -3,13 +3,10 @@ package dragonshoard.binnie.botany.registration;
 
 import dragonshoard.binnie.botany.tile.TileCeramic;
 import dragonshoard.binnie.botany.tile.TileCeramicBrick;
+import dragonshoard.binnie.botany.tile.TileEntityFlower;
 import dragonshoard.binnie.core.Constants;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.state.BlockState;
-
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -30,6 +27,12 @@ public final class BotanyBlockEntityRegistration {
     public static final RegistryObject<BlockEntityType<TileCeramicBrick>> TILE_CERAMIC_BRICK =
             BLOCK_ENTITIES.register("tile_ceramic_brick",
                     BotanyBlockEntityRegistration::createCeramicBrickType);
+    
+    public static final RegistryObject<BlockEntityType<TileEntityFlower>> TILE_FLOWER =
+            BLOCK_ENTITIES.register(
+                    "tile_flower",
+                    BotanyBlockEntityRegistration::createFlowerType
+            );
 
     private BotanyBlockEntityRegistration() {
     }
@@ -47,6 +50,17 @@ public final class BotanyBlockEntityRegistration {
                 (pos, state) -> new TileCeramicBrick(
                         TILE_CERAMIC_BRICK.get(), pos, state),
                 BotanyBlockRegistration.CERAMIC_BRICK.get()
+        ).build(null);
+    }
+    
+    private static BlockEntityType<TileEntityFlower> createFlowerType() {
+        return BlockEntityType.Builder.of(
+                (pos, state) -> new TileEntityFlower(
+                        TILE_FLOWER.get(),
+                        pos,
+                        state
+                ),
+                BotanyBlockRegistration.FLOWER.get()
         ).build(null);
     }
 

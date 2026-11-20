@@ -3,7 +3,7 @@ package dragonshoard.binnie.botany.ceramic;
 import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.items.CeramicItems;
-import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
 import dragonshoard.binnie.design.EnumPattern;
 import dragonshoard.binnie.design.api.DesignAPI;
 import dragonshoard.binnie.design.api.IDesignMaterial;
@@ -75,7 +75,8 @@ public class CeramicDesignSystem implements IDesignSystem {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void registerSprites() {
-        TextureAtlas textureAtlas = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+        var textureAtlas = Minecraft.getInstance()
+                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
 
         for (EnumPattern pattern : EnumPattern.values()) {
             String patternName = pattern.toString().toLowerCase();
@@ -107,7 +108,7 @@ public class CeramicDesignSystem implements IDesignSystem {
     @Override
     @Nullable
     public IDesignMaterial getMaterial(ItemStack itemStack) {
-        if (itemStack.is(ModuleCeramic.ceramic.asItem())) {
+        if (itemStack.is(BotanyBlockRegistration.CERAMIC.get().asItem())) {
             if (itemStack.hasTag()) {
                 return getMaterial(itemStack.getTag().getInt("Color"));
             }

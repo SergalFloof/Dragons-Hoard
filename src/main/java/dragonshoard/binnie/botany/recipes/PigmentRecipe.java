@@ -2,7 +2,7 @@ package dragonshoard.binnie.botany.recipes;
 
 import dragonshoard.binnie.botany.api.BotanyAPI;
 import dragonshoard.binnie.botany.api.genetics.IFlower;
-import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyItemRegistration;
 import dragonshoard.binnie.botany.registration.BotanyRecipeRegistration;
 
 import net.minecraft.core.NonNullList;
@@ -76,7 +76,7 @@ public class PigmentRecipe extends CustomRecipe {
                 return ItemStack.EMPTY;
             }
 
-            ItemStack pigment = new ItemStack(ModuleCeramic.pigment);
+            ItemStack pigment = new ItemStack(BotanyItemRegistration.PIGMENT.get());
             pigment.setDamageValue(
                     flower.getGenome().getPrimaryColor().getID()
             );

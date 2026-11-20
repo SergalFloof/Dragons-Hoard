@@ -6,6 +6,7 @@ import dragonshoard.binnie.botany.api.gardening.EnumMoisture;
 import dragonshoard.binnie.botany.api.gardening.EnumSoilType;
 import dragonshoard.binnie.botany.api.gardening.IBlockSoil;
 import dragonshoard.binnie.botany.core.BotanyCore;
+import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.botany.modules.ModuleGardening;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.core.IItemModelRegister;
@@ -66,7 +67,6 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
             .strength(0.5F)
             .sound(SoundType.GRAVEL)
             .randomTicks()
-            .lightBlock(15)
             .noOcclusion()
         );
 
@@ -78,6 +78,15 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
                 .setValue(MOISTURE, EnumMoisture.NORMAL)
                 .setValue(ACIDITY, EnumAcidity.NEUTRAL)
         );
+    }
+    
+    @Override
+    public int getLightBlock(
+        BlockState state,
+        BlockGetter level,
+        BlockPos pos
+    ) {
+        return 15;
     }
 
     /**

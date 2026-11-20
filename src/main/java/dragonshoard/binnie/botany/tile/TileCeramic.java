@@ -1,7 +1,7 @@
 package dragonshoard.binnie.botany.tile;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -71,7 +71,7 @@ public class TileCeramic extends BlockEntity {
     }
 
     public ItemStack getStack(int amount) {
-        return new ItemStack(ModuleCeramic.ceramic, amount);
+        return new ItemStack(BotanyBlockRegistration.CERAMIC.get(), amount);
     }
 
     @Override

@@ -83,10 +83,10 @@ public class CircuitGarden extends BinnieCircuit {
             boolean manual,
             boolean fertilised
     ) {
-        String name = "garden." + moisture.getName();
+        String name = "garden." + moisture.getSerializedName();
 
         if (ph != null) {
-            name += "." + ph.getName();
+            name += "." + ph.getSerializedName();
         }
 
         if (manual) {

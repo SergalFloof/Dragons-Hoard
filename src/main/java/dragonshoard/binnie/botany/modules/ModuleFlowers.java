@@ -14,9 +14,9 @@ import dragonshoard.binnie.botany.genetics.FlowerDefinition;
 import dragonshoard.binnie.botany.genetics.FlowerFactory;
 import dragonshoard.binnie.botany.genetics.allele.AlleleEffectNone;
 import dragonshoard.binnie.botany.items.ItemFlowerGE;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
 import dragonshoard.binnie.botany.tile.TileEntityFlower;
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.modules.BlankModule;
@@ -39,7 +39,6 @@ import dragonshoard.forestry.storage.BackpackDefinition;
 import com.mojang.authlib.GameProfile;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -135,7 +134,7 @@ public class ModuleFlowers extends BlankModule {
             botanistBackpack = null;
         }
 
-        flower = new BlockFlower();
+        flower = BotanyBlockRegistration.FLOWER.get();
 
         flowerItem = new ItemFlowerGE(
                 "itemFlower",
@@ -160,10 +159,8 @@ public class ModuleFlowers extends BlankModule {
         Botany.proxy.registerItem(pollen);
         Botany.proxy.registerItem(seed);
 
-        BinnieCore.getBinnieProxy().registerTileEntity(
-                TileEntityFlower.class,
-                new ResourceLocation("botany", "tile.flower")
-        );
+       
+        
     }
 
     @Override

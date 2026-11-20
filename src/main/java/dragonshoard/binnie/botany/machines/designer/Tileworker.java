@@ -2,6 +2,7 @@ package dragonshoard.binnie.botany.machines.designer;
 
 import dragonshoard.binnie.botany.ceramic.CeramicDesignSystem;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.design.DesignHelper;
 import dragonshoard.binnie.design.EnumDesign;
@@ -33,7 +34,7 @@ public class Tileworker implements IDesignerType {
 	}
 
 	private BlockDesign getBlock() {
-		return ModuleCeramic.ceramicTile;
+	    return BotanyBlockRegistration.CERAMIC_PATTERN.get();
 	}
 
 	@Override

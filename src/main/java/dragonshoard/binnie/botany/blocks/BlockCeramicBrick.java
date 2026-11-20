@@ -110,15 +110,15 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister {
 
     @Override
     public ItemStack getCloneItemStack(
-            BlockState state,
             BlockGetter level,
-            BlockPos pos
+            BlockPos pos,
+            BlockState state
     ) {
         if (level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
             return ceramic.pair().getStack(1);
         }
 
-        return super.getCloneItemStack(state, level, pos);
+        return super.getCloneItemStack(level, pos, state);
     }
 
     @Override

@@ -2,6 +2,7 @@ package dragonshoard.binnie.botany.ceramic;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
 import dragonshoard.binnie.design.api.IDesignMaterial;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,7 +31,7 @@ public class CeramicColor implements IDesignMaterial {
 
     @Override
     public ItemStack getStack() {
-        ItemStack stack = new ItemStack(ModuleCeramic.ceramic);
+        ItemStack stack = new ItemStack(BotanyBlockRegistration.CERAMIC.get());
         stack.getOrCreateTag().putInt("Color", color.getFlowerColorAllele().getID());
         return stack;
     }
@@ -42,7 +43,7 @@ public class CeramicColor implements IDesignMaterial {
 
     @Override
     public String getDesignMaterialName() {
-        return color.getName();
+        return color.getSerializedName();
     }
 
     @Override

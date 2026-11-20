@@ -32,7 +32,9 @@ public enum BotanyMachine implements IMachineType {
 	}
 
 	public ItemStack get(final int i) {
-		return new ItemStack(ModuleMachine.blockMachine, i, this.ordinal());
+	    ItemStack stack = new ItemStack(ModuleMachine.blockMachine, i);
+	    stack.getOrCreateTag().putInt("MachineType", this.ordinal());
+	    return stack;
 	}
 
 }

@@ -3,7 +3,8 @@ package dragonshoard.binnie.botany.recipes;
 
 import dragonshoard.binnie.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.binnie.botany.items.ItemCeramicBrick;
-import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
+import dragonshoard.binnie.botany.registration.BotanyItemRegistration;
 import dragonshoard.binnie.botany.registration.BotanyRecipeRegistration;
 
 import net.minecraft.core.NonNullList;
@@ -82,10 +83,10 @@ public class CeramicTileRecipe extends CustomRecipe {
     }
 
     private boolean isValidIngredient(ItemStack stack) {
-        return stack.is(ModuleCeramic.ceramic.asItem())
-                || stack.is(ModuleCeramic.ceramicTile.asItem())
+        return stack.is(BotanyBlockRegistration.CERAMIC.get().asItem())
+                || stack.is(BotanyBlockRegistration.CERAMIC_PATTERN.get().asItem())
                 || stack.getItem() instanceof ItemCeramicBrick
-                || stack.is(ModuleCeramic.misc);
+                || stack.is(BotanyItemRegistration.CERAMIC_MISC.get());
     }
 
     @Override

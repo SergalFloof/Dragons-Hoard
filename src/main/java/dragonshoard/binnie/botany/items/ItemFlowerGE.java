@@ -219,7 +219,8 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
 
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        for (IFlowerType flowerType : BlockFlower.FLOWER.getPossibleFlowerTypes()) {
+        for (Object value : BlockFlower.FLOWER.getPossibleValues()) {
+            IFlowerType flowerType = (IFlowerType) value;
             flowerType.registerModels(item, manager, type);
         }
 

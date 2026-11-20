@@ -4,6 +4,7 @@ package dragonshoard.binnie.botany.registration;
 import dragonshoard.binnie.botany.blocks.BlockCeramic;
 import dragonshoard.binnie.botany.blocks.BlockCeramicBrick;
 import dragonshoard.binnie.botany.blocks.BlockCeramicPatterned;
+import dragonshoard.binnie.botany.blocks.BlockFlower;
 import dragonshoard.binnie.botany.blocks.BlockStainedGlass;
 import dragonshoard.binnie.core.Constants;
 
@@ -33,6 +34,9 @@ public final class BotanyBlockRegistration {
 
     public static final RegistryObject<BlockCeramicBrick> CERAMIC_BRICK =
             BLOCKS.register("ceramic_brick", BlockCeramicBrick::new);
+    
+    public static final RegistryObject<BlockFlower> FLOWER =
+            BLOCKS.register("flower", BlockFlower::new);
 
     private BotanyBlockRegistration() {
     }

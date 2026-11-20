@@ -17,6 +17,7 @@ import dragonshoard.binnie.botany.genetics.EnumFlowerType;
 import dragonshoard.binnie.botany.genetics.Flower;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.botany.modules.ModuleGardening;
+import dragonshoard.binnie.botany.registration.BotanyBlockEntityRegistration;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
@@ -69,7 +70,11 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
 
     private int matureTime;
 
-    public TileEntityFlower(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public TileEntityFlower(
+            BlockEntityType<TileEntityFlower> type,
+            BlockPos pos,
+            BlockState state
+    ) {
         super(type, pos, state);
         flower = null;
         section = 0;
@@ -78,7 +83,7 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
     }
 
     public TileEntityFlower(BlockPos pos, BlockState state) {
-        this(ModuleFlowers.TILE_FLOWER.get(), pos, state);
+        this(BotanyBlockEntityRegistration.TILE_FLOWER.get(), pos, state);
     }
 
     @Override

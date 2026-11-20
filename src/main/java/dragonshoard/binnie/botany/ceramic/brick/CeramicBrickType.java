@@ -3,6 +3,8 @@ package dragonshoard.binnie.botany.ceramic.brick;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.items.CeramicItems;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
+import dragonshoard.binnie.botany.registration.BotanyItemRegistration;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.StringRepresentable;
@@ -28,7 +30,7 @@ public enum CeramicBrickType implements StringRepresentable {
                 if (isMortar(stack)) {
                     mortars++;
                 } else {
-                    if (!stack.is(ModuleCeramic.ceramic.asItem())) {
+                    if (!stack.is(BotanyBlockRegistration.CERAMIC.get().asItem())) {
                         return ItemStack.EMPTY;
                     }
 
@@ -86,7 +88,7 @@ public enum CeramicBrickType implements StringRepresentable {
             int[] colors = {-1, -1};
 
             for (ItemStack stack : stacks) {
-                if (!stack.is(ModuleCeramic.ceramicBrick.asItem())) {
+                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -134,7 +136,7 @@ public enum CeramicBrickType implements StringRepresentable {
                 ItemStack stack = stacks.get(index);
                 int colorIndex = (index != 0 && index != 3) ? 1 : 0;
 
-                if (!stack.is(ModuleCeramic.ceramicBrick.asItem())) {
+                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -171,7 +173,7 @@ public enum CeramicBrickType implements StringRepresentable {
             int[] colors = {-1, -1};
 
             for (ItemStack stack : stacks) {
-                if (!stack.is(ModuleCeramic.ceramicBrick.asItem())) {
+                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -210,7 +212,7 @@ public enum CeramicBrickType implements StringRepresentable {
             int[] colors = {-1, -1};
 
             for (ItemStack stack : stacks) {
-                if (!stack.is(ModuleCeramic.ceramicBrick.asItem())) {
+                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -343,7 +345,7 @@ public enum CeramicBrickType implements StringRepresentable {
         for (int index = 0; index < stacks.size(); index++) {
             ItemStack stack = stacks.get(index);
 
-            if (!stack.is(ModuleCeramic.ceramicBrick.asItem())) {
+            if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
                 return ItemStack.EMPTY;
             }
 
@@ -382,7 +384,7 @@ public enum CeramicBrickType implements StringRepresentable {
     }
 
     protected boolean isMortar(ItemStack stack) {
-        return stack.is(ModuleCeramic.misc)
+        return stack.is(BotanyItemRegistration.CERAMIC_MISC.get())
                 && stack.getDamageValue() == CeramicItems.MORTAR.ordinal();
     }
 

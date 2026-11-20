@@ -3,6 +3,7 @@ package dragonshoard.binnie.botany.ceramic.brick;
 import com.google.common.base.Preconditions;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleCeramic;
+import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
 import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.nbt.CompoundTag;
@@ -66,7 +67,7 @@ public class CeramicBrickPair {
     }
 
     public ItemStack getStack(int amount) {
-        ItemStack stack = new ItemStack(ModuleCeramic.ceramicBrick, amount);
+        ItemStack stack = new ItemStack(BotanyBlockRegistration.CERAMIC_BRICK.get(), amount);
         stack.getOrCreateTag().putInt("id", ordinal());
         return stack;
     }

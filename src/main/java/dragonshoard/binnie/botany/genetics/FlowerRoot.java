@@ -419,7 +419,7 @@ public class FlowerRoot extends SpeciesRoot implements IFlowerRoot {
     ) {
         boolean placed = level.setBlock(
                 pos,
-                ModuleFlowers.flower.getDefaultState(),
+                ModuleFlowers.flower.defaultBlockState(),
                 3
         );
 
@@ -469,7 +469,7 @@ public class FlowerRoot extends SpeciesRoot implements IFlowerRoot {
         if (blockAbove.canBeReplaced()) {
             level.setBlock(
                     abovePos,
-                    ModuleFlowers.flower.getDefaultState(),
+                    ModuleFlowers.flower.defaultBlockState(),
                     3
             );
 
