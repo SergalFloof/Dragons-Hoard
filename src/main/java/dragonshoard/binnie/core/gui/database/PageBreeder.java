@@ -3,7 +3,7 @@ package dragonshoard.binnie.core.gui.database;
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.page.ControlPage;
 import dragonshoard.binnie.core.gui.minecraft.Window;

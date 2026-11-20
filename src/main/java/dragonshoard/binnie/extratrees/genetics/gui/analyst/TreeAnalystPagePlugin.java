@@ -5,7 +5,7 @@ import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.ITitledWidget;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.TimeUtil;

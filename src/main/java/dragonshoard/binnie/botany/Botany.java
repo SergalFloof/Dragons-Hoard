@@ -15,14 +15,12 @@ import dragonshoard.binnie.core.modules.BlankModuleContainer;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;
-import dragonshoard.binnie.core.proxy.IProxyCore;
-
 import dragonshoard.binnie.genetics.api.GeneticsApi;
 import dragonshoard.binnie.genetics.api.acclimatiser.IAcclimatiserManager;
 import dragonshoard.binnie.genetics.api.analyst.IAnalystManager;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
-
+import dragonshoard.forestry.core.proxy.IProxyCore;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 

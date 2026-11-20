@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.gui.minecraft.control;
 
 import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import net.minecraftforge.fml.relauncher.Side;

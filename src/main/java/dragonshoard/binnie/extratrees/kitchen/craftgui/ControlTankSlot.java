@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.minecraft.Window;

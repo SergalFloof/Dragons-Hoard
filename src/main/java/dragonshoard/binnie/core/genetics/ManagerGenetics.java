@@ -3,13 +3,14 @@ package dragonshoard.binnie.core.genetics;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.ManagerBase;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.genetics.IItemAnalysable;
+
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Iterables;
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.genetics.IItemAnalysable;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleFloat;

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.gui;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.database.DatabaseTab;
 import dragonshoard.binnie.core.gui.database.PageSpecies;

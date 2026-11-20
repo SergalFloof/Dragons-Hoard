@@ -3,7 +3,7 @@ package dragonshoard.binnie.core.gui;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.ITopLevelWidget;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.api.gui.IWidgetAttribute;
 import dragonshoard.binnie.core.api.gui.RenderStage;
 import dragonshoard.binnie.core.api.gui.events.Event;

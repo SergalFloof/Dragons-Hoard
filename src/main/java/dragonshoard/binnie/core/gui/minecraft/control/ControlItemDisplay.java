@@ -3,7 +3,7 @@ package dragonshoard.binnie.core.gui.minecraft.control;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;

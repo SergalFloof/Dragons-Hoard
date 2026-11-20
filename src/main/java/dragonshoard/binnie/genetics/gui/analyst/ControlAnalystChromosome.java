@@ -2,7 +2,7 @@ package dragonshoard.binnie.genetics.gui.analyst;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.ITooltip;

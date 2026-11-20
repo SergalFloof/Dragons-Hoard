@@ -9,7 +9,7 @@ import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IBorder;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.ITexture;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.resource.stylesheet.IStyleSheet;
 import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;

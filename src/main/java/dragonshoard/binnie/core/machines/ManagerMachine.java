@@ -4,10 +4,9 @@ import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.ManagerBase;
 import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
 import dragonshoard.binnie.core.machines.render.RenderTESRMachine;
-import dragonshoard.binnie.core.proxy.IBinnieProxy;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-
+import dragonshoard.forestry.core.proxy.IBinnieProxy;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.gui.events;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.api.gui.events.Event;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.api.gui.events.OnEventHandler;

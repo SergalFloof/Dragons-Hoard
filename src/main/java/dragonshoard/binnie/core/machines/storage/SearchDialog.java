@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.machines.storage;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.ControlCheckbox;
 import dragonshoard.binnie.core.gui.controls.ControlTextEdit;

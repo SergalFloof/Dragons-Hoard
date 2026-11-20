@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import dragonshoard.binnie.core.AbstractMod;
 

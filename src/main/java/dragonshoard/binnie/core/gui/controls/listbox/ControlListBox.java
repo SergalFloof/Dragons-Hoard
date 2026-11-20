@@ -1,10 +1,10 @@
 package dragonshoard.binnie.core.gui.controls.listbox;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.controls.scroll.ControlScrollableContent;
 import dragonshoard.binnie.core.gui.events.EventKey;
 import dragonshoard.binnie.core.util.IValidator;
+import dragonshoard.forestry.api.core.gui.IWidget;
 
 import java.util.Collection;
 

@@ -4,7 +4,7 @@ import com.mojang.authlib.GameProfile;
 
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.gui.controls.ControlTextEdit;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;

@@ -1,7 +1,7 @@
 package dragonshoard.binnie.design.gui;
 
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.ITooltip;

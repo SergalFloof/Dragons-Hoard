@@ -4,7 +4,7 @@ import dragonshoard.binnie.botany.Botany;
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
 import dragonshoard.binnie.botany.modules.ModuleFlowers;
 import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.binnie.core.gui.controls.page.ControlPage;
 import dragonshoard.binnie.core.gui.database.DatabaseConstants;

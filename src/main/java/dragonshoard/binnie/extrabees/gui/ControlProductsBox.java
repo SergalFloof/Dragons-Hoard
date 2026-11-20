@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extrabees.gui;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;

@@ -4,9 +4,8 @@ package dragonshoard.binnie.core.genetics;
 import com.google.common.base.Preconditions;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.genetics.IGene;
-
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.genetics.IGene;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;

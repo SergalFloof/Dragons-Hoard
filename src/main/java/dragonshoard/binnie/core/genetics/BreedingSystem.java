@@ -4,12 +4,12 @@ package dragonshoard.binnie.core.genetics;
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.resource.BinnieSprite;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.collect.ListMultiMap;
 
 import dragonshoard.forestry.api.core.ForestryEvent;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleBoolean;

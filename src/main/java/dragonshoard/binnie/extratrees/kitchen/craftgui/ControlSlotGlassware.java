@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotBase;
 import dragonshoard.binnie.extratrees.alcohol.GlasswareType;

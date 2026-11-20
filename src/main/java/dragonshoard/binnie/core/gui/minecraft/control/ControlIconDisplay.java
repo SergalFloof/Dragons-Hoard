@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.gui.minecraft.control;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.gui.IBinnieSprite;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;

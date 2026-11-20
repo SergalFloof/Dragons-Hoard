@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.gui.geometry;
 
 import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
 

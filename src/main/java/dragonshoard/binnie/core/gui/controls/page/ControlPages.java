@@ -1,10 +1,10 @@
 package dragonshoard.binnie.core.gui.controls.page;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.controls.core.IControlValues;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.forestry.api.core.gui.IWidget;
 
 import java.util.ArrayList;
 import java.util.Collection;

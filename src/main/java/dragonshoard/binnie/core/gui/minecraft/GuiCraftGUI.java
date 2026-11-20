@@ -4,7 +4,7 @@ package dragonshoard.binnie.core.gui.minecraft;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.KeyBindings;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.events.EventKey;

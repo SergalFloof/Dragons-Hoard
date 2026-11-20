@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.integration.jei;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.minecraft.GuiCraftGUI;
 
 import mezz.jei.api.IModPlugin;

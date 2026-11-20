@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.controls.core;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
-
 import javax.annotation.Nullable;
+
+import dragonshoard.forestry.api.core.gui.IWidget;
 
 public interface IControlValue<T> extends IWidget {
 	@Nullable

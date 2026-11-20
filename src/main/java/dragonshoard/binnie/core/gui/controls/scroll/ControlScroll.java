@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.gui.controls.scroll;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.forestry.api.core.gui.IWidget;
 
 public class ControlScroll extends Control {
 	private final IControlScrollable scrollWidget;

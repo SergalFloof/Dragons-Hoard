@@ -3,7 +3,7 @@ package dragonshoard.binnie.extrabees.genetics.gui.analyst;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.ITitledWidget;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.ControlFluidDisplay;
 import dragonshoard.binnie.core.gui.controls.ControlText;

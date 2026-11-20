@@ -1,8 +1,9 @@
 package dragonshoard.binnie.core.gui.controls.tab;
 
-import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.IWidget;
-import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
+
+import dragonshoard.forestry.api.core.gui.Alignment;
+import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;

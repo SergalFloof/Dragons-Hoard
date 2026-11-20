@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.gui.controls.button;
 
-import dragonshoard.binnie.core.api.gui.IWidget;
+
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.ControlText;
@@ -9,6 +9,7 @@ import dragonshoard.binnie.core.gui.events.EventButtonClicked;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

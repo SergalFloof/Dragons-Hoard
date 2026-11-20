@@ -5,7 +5,7 @@ import dragonshoard.binnie.core.liquid.FluidType;
 import dragonshoard.binnie.core.network.BinnieCorePacketID;
 import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.MessageUpdate;
-
+import dragonshoard.forestry.core.proxy.IBinnieProxy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;

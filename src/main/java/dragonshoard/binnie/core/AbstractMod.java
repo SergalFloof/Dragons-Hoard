@@ -5,7 +5,7 @@ import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;
 import dragonshoard.binnie.core.network.IPacketProvider;
-import dragonshoard.binnie.core.proxy.IProxyCore;
+import dragonshoard.forestry.core.proxy.IProxyCore;
 
 import com.google.common.base.Preconditions;
 

@@ -2,7 +2,7 @@ package dragonshoard.binnie.extratrees.gui.database;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.binnie.core.gui.controls.page.ControlPage;
 import dragonshoard.binnie.core.gui.database.ControlItemStackOption;
