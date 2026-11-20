@@ -351,8 +351,8 @@ private void commonSetup(FMLCommonSetupEvent event) {
                         BlockRegistration.BEE_COMBS_1.get(),
                         RenderType.cutout()
                 );
-                Proxies.render.initRendering();
-				Proxies.render.registerModels();
+                Proxies.common.initRendering();
+				Proxies.common.registerModels();
 				MenuScreens.register(MenuRegistry.FARM.get(), GuiFarm::new);
 				MenuScreens.<ContainerAlveary, GuiAlveary>register(
 						MenuRegistry.ALVEARY.get(),

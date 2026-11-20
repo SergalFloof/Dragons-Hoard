@@ -79,7 +79,7 @@ public class ModelDecorativeLeaves extends ModelBlockCached<BlockDecorativeLeave
 
         return new Key(
                 leavesBlock.getTreeType(stack.getDamageValue()),
-                Proxies.render.fancyGraphicsEnabled()
+                Proxies.common.fancyGraphicsEnabled()
         );
     }
 
@@ -96,7 +96,7 @@ public class ModelDecorativeLeaves extends ModelBlockCached<BlockDecorativeLeave
 
         return new Key(
                 state.getValue(leavesBlock.getVariant()),
-                Proxies.render.fancyGraphicsEnabled()
+                Proxies.common.fancyGraphicsEnabled()
         );
     }
 

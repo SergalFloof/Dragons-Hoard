@@ -28,7 +28,7 @@ import dragonshoard.binnie.core.util.MigrationUtil;
 import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.modules.IModuleContainer;
-import dragonshoard.forestry.core.proxy.IBinnieProxy;
+import dragonshoard.forestry.core.proxy.IProxy;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
@@ -227,7 +227,7 @@ public final class BinnieCore extends AbstractMod {
 	}
 
 	@Override
-	public IBinnieProxy getProxy() {
+	public IProxy getProxy() {
 		return proxy;
 	}
 

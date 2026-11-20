@@ -41,7 +41,7 @@ public enum BlockTypeFactoryTesr implements IBlockTypeTesr {
                 false
         );
 		machineProperties.setBlockEntityType(blockEntityType);
-		Proxies.render.setRenderDefaultMachine(machineProperties, Constants.TEXTURE_PATH_BLOCKS + "/" + name + "_");
+		Proxies.common.setRenderDefaultMachine(machineProperties, Constants.TEXTURE_PATH_BLOCKS + "/" + name + "_");
 		this.machineProperties = machineProperties;
 	}
 
@@ -53,7 +53,7 @@ public enum BlockTypeFactoryTesr implements IBlockTypeTesr {
                 false
         );
 		machineProperties.setBlockEntityType(blockEntityType);
-		Proxies.render.setRenderMill(machineProperties, renderMillTexture);
+		Proxies.common.setRenderMill(machineProperties, renderMillTexture);
 		this.machineProperties = machineProperties;
 	}
 

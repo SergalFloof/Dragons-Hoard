@@ -80,7 +80,7 @@ public class ModelDefaultLeaves extends ModelBlockCached<BlockDefaultLeaves, Mod
 
         return new Key(
                 leavesBlock.getTreeType(stack.getDamageValue()),
-                Proxies.render.fancyGraphicsEnabled()
+                Proxies.common.fancyGraphicsEnabled()
         );
     }
 
@@ -101,7 +101,7 @@ public class ModelDefaultLeaves extends ModelBlockCached<BlockDefaultLeaves, Mod
 
         return new Key(
                 treeDefinition,
-                Proxies.render.fancyGraphicsEnabled()
+                Proxies.common.fancyGraphicsEnabled()
         );
     }
 

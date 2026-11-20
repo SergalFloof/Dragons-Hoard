@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.proxy;
 
-import dragonshoard.binnie.core.proxy.BinnieModProxy;
+import dragonshoard.forestry.core.proxy.ModProxy;
 import net.minecraft.block.Block;
 
-public class Proxy extends BinnieModProxy implements IExtraTreeProxy {
+public class Proxy extends ModProxy implements IExtraTreeProxy {
 	@Override
 	public void setCustomStateMapper(String name, Block block) {
 

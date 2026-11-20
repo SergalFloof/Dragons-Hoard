@@ -20,7 +20,7 @@ public enum BlockTypeCoreTesr implements IBlockTypeTesr {
                 false
         );
 		machineProperties.setBlockEntityType(blockEntityType);
-		Proxies.render.setRendererAnalyzer(machineProperties);
+		Proxies.common.setRendererAnalyzer(machineProperties);
 		return machineProperties;
 	}
 

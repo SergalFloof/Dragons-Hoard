@@ -1,6 +1,6 @@
 package dragonshoard.binnie.botany.proxy;
 
-import dragonshoard.binnie.core.proxy.BinnieModProxy;
+import dragonshoard.forestry.core.proxy.ModProxy;
 
-public class Proxy extends BinnieModProxy implements IBotanyProxy {
+public class Proxy extends ModProxy implements IBotanyProxy {
 }

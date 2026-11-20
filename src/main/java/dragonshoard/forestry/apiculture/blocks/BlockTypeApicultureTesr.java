@@ -41,7 +41,7 @@ public enum BlockTypeApicultureTesr implements IBlockTypeTesr {
         );
 
         properties.setBlockEntityType(blockEntityType);
-        Proxies.render.setRenderChest(properties, textureName);
+        Proxies.common.setRenderChest(properties, textureName);
         this.machineProperties = properties;
     }
 

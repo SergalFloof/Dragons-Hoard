@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.proxy;
+package dragonshoard.forestry.core.proxy;
 
 import javax.annotation.Nullable;
 
@@ -8,7 +8,6 @@ import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.packet.MessageBase;
-import dragonshoard.forestry.core.proxy.IBinnieModProxy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -17,12 +16,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.network.PacketDistributor;
 
-public class BinnieModProxy implements IBinnieModProxy {
+public class ModProxy implements IModProxy {
 
     @Nullable
     private AbstractMod mod;
 
-    public BinnieModProxy() {
+    public ModProxy() {
     }
 
     private AbstractMod getMod() {

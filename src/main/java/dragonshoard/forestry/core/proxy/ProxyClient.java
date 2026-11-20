@@ -1,41 +1,121 @@
-
 package dragonshoard.forestry.core.proxy;
 
 import java.io.File;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.function.Function;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
+import javax.annotation.Nullable;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.MinecraftForge;
-
+import dragonshoard.binnie.core.liquid.FluidType;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
+import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
+import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
+import dragonshoard.forestry.arboriculture.genetics.TreeGenome;
 import dragonshoard.forestry.core.ClimateHandlerClient;
 import dragonshoard.forestry.core.TickHandlerCoreClient;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.items.EnumContainerType;
+import dragonshoard.forestry.core.items.FluidHandlerItemForestry;
+import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.multiblock.MultiblockClientTickHandler;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandlerClient;
+import dragonshoard.forestry.core.render.RenderAnalyzer;
+import dragonshoard.forestry.core.render.RenderEscritoire;
+import dragonshoard.forestry.core.render.RenderMachine;
+import dragonshoard.forestry.core.render.RenderMill;
+import dragonshoard.forestry.core.render.RenderNaturalistChest;
 import dragonshoard.forestry.core.render.TextureManagerForestry;
-import dragonshoard.forestry.core.worldgen.WorldGenerator;
+import dragonshoard.forestry.core.tiles.TileAnalyzer;
+import dragonshoard.forestry.core.tiles.TileBase;
+import dragonshoard.forestry.core.tiles.TileEscritoire;
+import dragonshoard.forestry.core.tiles.TileForestry;
+import dragonshoard.forestry.core.tiles.TileMill;
+import dragonshoard.forestry.core.tiles.TileNaturalistChest;
+import dragonshoard.forestry.core.utils.FactoryDiagnostics;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.storage.items.ItemBackpack;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ItemModelShaper;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fml.common.Mod;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)
+@Mod.EventBusSubscriber(
+        modid = Constants.MOD_ID,
+        bus = Mod.EventBusSubscriber.Bus.MOD,
+        value = Dist.CLIENT
+)
 public class ProxyClient extends ProxyCommon {
 
-	@Override
-	public void registerTickHandlers() {
-	    super.registerTickHandlers();
+    /*
+     * Binnie model handling is being kept separate for now.
+     * It will be merged with Forestry's ModelManager later.
+     */
+    public static final ModelManager binnieModelManager =
+            new ModelManager(Constants.MOD_ID);
 
-	    MinecraftForge.EVENT_BUS.register(new TickHandlerCoreClient());
-	    MinecraftForge.EVENT_BUS.register(new MultiblockClientTickHandler());
-	}
+    private static final Set<ResourceLocation> pendingSprites =
+            new HashSet<>();
+
+    public static ModelManager getBinnieModelManager() {
+        return binnieModelManager;
+    }
+
+    private static Minecraft getMinecraft() {
+        return Minecraft.getInstance();
+    }
+
+    private static ItemModelShaper getItemModelShaper() {
+        return getMinecraft()
+                .getItemRenderer()
+                .getItemModelShaper();
+    }
+
+    // ---------------------------------------------------------------------
+    // General client setup
+    // ---------------------------------------------------------------------
+
+    @Override
+    public void registerTickHandlers() {
+        super.registerTickHandlers();
+
+        MinecraftForge.EVENT_BUS.register(new TickHandlerCoreClient());
+        MinecraftForge.EVENT_BUS.register(new MultiblockClientTickHandler());
+    }
 
     @Override
     public void registerEventHandlers() {
@@ -44,39 +124,814 @@ public class ProxyClient extends ProxyCommon {
     }
 
     @Override
-    public void registerBlock(Block block) {
+    public Block registerBlock(Block block) {
         ModelManager.getInstance().registerBlockClient(block);
         TextureManagerForestry.getInstance().registerBlock(block);
+
+        binnieModelManager.registerBlockClient(block);
+
+        return super.registerBlock(block);
     }
 
     @Override
-    public void registerItem(Item item) {
+    public Item registerItem(Item item) {
         ModelManager.getInstance().registerItemClient(item);
         TextureManagerForestry.getInstance().registerItem(item);
 
+        binnieModelManager.registerItemClient(item);
+
         if (item instanceof ItemBackpack) {
-            ItemProperties.register(
+            net.minecraft.client.renderer.item.ItemProperties.register(
                     item,
                     new ResourceLocation(Constants.MOD_ID, "backpack_mode"),
                     (stack, level, entity, seed) ->
                             ItemBackpack.getMode(stack).ordinal()
             );
         }
+
+        return super.registerItem(item);
     }
 
     @Override
     public File getForestryRoot() {
-        return Minecraft.getInstance().gameDirectory;
+        return getMinecraft().gameDirectory;
     }
 
     @Override
     public double getBlockReachDistance(Player player) {
-        Minecraft minecraft = Minecraft.getInstance();
+        Minecraft minecraft = getMinecraft();
 
         if (player instanceof LocalPlayer && minecraft.gameMode != null) {
             return minecraft.gameMode.getPickRange();
         }
 
         return 4.0D;
+    }
+
+    // ---------------------------------------------------------------------
+    // Rendering setup
+    // ---------------------------------------------------------------------
+
+    @Override
+    public boolean fancyGraphicsEnabled() {
+        return getMinecraft().options.graphicsMode().get().getId() > 0;
+    }
+
+    @Override
+    public void initRendering() {
+        /*
+         * The old standalone Forestry GUI texture atlas is no longer
+         * loaded manually. GUI sprites are handled through Minecraft's
+         * texture atlas lifecycle.
+         */
+        TextureManagerForestry.initDefaultSprites();
+        TextureManagerForestry.getInstance().registerSprites();
+
+        // Forestry saplings use crossed planes with transparent pixels.
+        ItemBlockRenderTypes.setRenderLayer(
+                BlockRegistration.SAPLING_GE.get(),
+                RenderType.cutout()
+        );
+    }
+
+    @Override
+    public void setRenderDefaultMachine(
+            MachinePropertiesTesr<? extends TileBase> machineProperties,
+            String gfxBase
+    ) {
+        setRenderer(
+                machineProperties,
+                context -> new RenderMachine(context, gfxBase)
+        );
+    }
+
+    @Override
+    public void setRenderMill(
+            MachinePropertiesTesr<? extends TileMill> machineProperties,
+            String gfxBase
+    ) {
+        setRenderer(
+                machineProperties,
+                context -> new RenderMill(context, gfxBase)
+        );
+    }
+
+    @Override
+    public void setRenderMill(
+            MachinePropertiesTesr<? extends TileMill> machineProperties,
+            String gfxBase,
+            byte charges
+    ) {
+        setRenderer(
+                machineProperties,
+                context -> new RenderMill(context, gfxBase, charges)
+        );
+    }
+
+    @Override
+    public void setRenderEscritoire(
+            MachinePropertiesTesr<? extends TileEscritoire> machineProperties
+    ) {
+        setRenderer(machineProperties, RenderEscritoire::new);
+    }
+
+    @Override
+    public void setRendererAnalyzer(
+            MachinePropertiesTesr<? extends TileAnalyzer> machineProperties
+    ) {
+        setRenderer(
+                machineProperties,
+                context -> new RenderAnalyzer(
+                        context,
+                        "textures/block/analyzer_"
+                )
+        );
+    }
+
+    @Override
+    public void setRenderChest(
+            MachinePropertiesTesr<? extends TileNaturalistChest> machineProperties,
+            String textureName
+    ) {
+        setRenderer(
+                machineProperties,
+                context -> new RenderNaturalistChest(context, textureName)
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Model registration
+    // ---------------------------------------------------------------------
+
+    @Override
+    public void registerModels() {
+        super.registerModels();
+        binnieModelManager.registerModels();
+
+        ModelManager.getInstance().registerModels();
+
+        // Deferred-registered resource storage block items.
+        ModelManager.getInstance().registerItemModel(
+                BlockRegistration.RESOURCE_STORAGE_APATITE.get().asItem(),
+                0,
+                "resource_storage_apatite"
+        );
+        ModelManager.getInstance().registerItemModel(
+                BlockRegistration.RESOURCE_STORAGE_COPPER.get().asItem(),
+                0,
+                "resource_storage_copper"
+        );
+        ModelManager.getInstance().registerItemModel(
+                BlockRegistration.RESOURCE_STORAGE_TIN.get().asItem(),
+                0,
+                "resource_storage_tin"
+        );
+        ModelManager.getInstance().registerItemModel(
+                BlockRegistration.RESOURCE_STORAGE_BRONZE.get().asItem(),
+                0,
+                "resource_storage_bronze"
+        );
+
+        // Food items and core machine block items.
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.HONEYED_SLICE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.AMBROSIA.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.HONEY_POT.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.PORTABLE_ALYZER.get(), 0
+        );
+
+        ModelManager.getInstance().registerItemModel(
+                BlockRegistration.ANALYZER.get().asItem(), 0
+        );
+
+        /*
+         * Escritoire inventory model registration remains disabled,
+         * matching the current working setup.
+         */
+        /*
+        ModelManager.getInstance().registerItemModel(
+                BlockRegistration.ESCRITOIRE.get().asItem(), 0
+        );
+        */
+
+        // Bee genetics items.
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.BEE_QUEEN_GE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.BEE_DRONE_GE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.BEE_PRINCESS_GE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.BEE_LARVAE_GE.get(), 0
+        );
+
+        // Butterfly genetics items.
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.BUTTERFLY_GE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.SERUM_GE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.CATERPILLAR_GE.get(), 0
+        );
+        ModelManager.getInstance().registerItemModel(
+                ItemRegistration.COCOON_GE.get(), 0
+        );
+
+        // Fluid containers.
+        Item fluidCan = ItemRegistration.CAN.get();
+        Item waxCapsule = ItemRegistration.CAPSULE.get();
+        Item refractoryCapsule = ItemRegistration.REFRACTORY.get();
+
+        ModelManager.getInstance().registerItemModel(
+                fluidCan, 0, "liquids/can_empty"
+        );
+        ModelManager.getInstance().registerItemModel(
+                waxCapsule, 0, "liquids/capsule_empty"
+        );
+        ModelManager.getInstance().registerItemModel(
+                refractoryCapsule, 0, "liquids/refractory_empty"
+        );
+
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                fluidCan,
+                new ResourceLocation(Constants.MOD_ID, "filled"),
+                (stack, level, entity, seed) ->
+                        new FluidHandlerItemForestry(
+                                stack,
+                                EnumContainerType.CAN
+                        ).getFluidInTank(0).isEmpty() ? 0.0F : 1.0F
+        );
+
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                waxCapsule,
+                new ResourceLocation(Constants.MOD_ID, "filled"),
+                (stack, level, entity, seed) ->
+                        new FluidHandlerItemForestry(
+                                stack,
+                                EnumContainerType.CAPSULE
+                        ).getFluidInTank(0).isEmpty() ? 0.0F : 1.0F
+        );
+
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                refractoryCapsule,
+                new ResourceLocation(Constants.MOD_ID, "filled"),
+                (stack, level, entity, seed) ->
+                        new FluidHandlerItemForestry(
+                                stack,
+                                EnumContainerType.REFRACTORY
+                        ).getFluidInTank(0).isEmpty() ? 0.0F : 1.0F
+        );
+
+        // Cocoon growth-stage predicate.
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                ItemRegistration.COCOON_GE.get(),
+                new ResourceLocation(Constants.MOD_ID, "cocoon"),
+                (stack, level, entity, seed) ->
+                        dragonshoard.forestry.lepidopterology.items
+                                .ItemButterflyGE.getAge(stack) / 3.0F
+        );
+
+        // Tree germlings and pollen.
+        Item saplingItem = ItemRegistration.SAPLING.get();
+        Item pollenItem = ItemRegistration.POLLEN_FERTILE.get();
+
+        ModelManager.getInstance().registerItemModel(saplingItem, 0);
+        ModelManager.getInstance().registerItemModel(
+                pollenItem, 0, "pollen"
+        );
+
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                saplingItem,
+                new ResourceLocation(Constants.MOD_ID, "tree"),
+                (stack, level, entity, seed) -> {
+                    if (!TreeManager.treeRoot.isMember(stack)) {
+                        return 1.0F / TreeDefinition.VALUES.length;
+                    }
+
+                    IAlleleTreeSpecies species = TreeGenome.getSpecies(stack);
+
+                    for (int i = 0; i < TreeDefinition.VALUES.length; i++) {
+                        if (TreeDefinition.VALUES[i]
+                                .getUID()
+                                .equals(species.getUID())) {
+                            return (i + 1.0F) / TreeDefinition.VALUES.length;
+                        }
+                    }
+
+                    return 1.0F / TreeDefinition.VALUES.length;
+                }
+        );
+
+        // Honeycomb damage predicate.
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                ItemRegistration.BEE_COMBS.get(),
+                new ResourceLocation(Constants.MOD_ID, "comb"),
+                (stack, level, entity, seed) ->
+                        stack.getDamageValue()
+        );
+
+        // Hive variant predicate.
+        var hiveItem = BlockRegistration.BEEHIVES.get().asItem();
+
+        ModelManager.getInstance().registerItemModel(hiveItem, 0);
+
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                hiveItem,
+                new ResourceLocation(Constants.MOD_ID, "hive"),
+                (stack, level, entity, seed) -> {
+                    CompoundTag stateTag =
+                            stack.getTagElement("BlockStateTag");
+
+                    if (stateTag == null) {
+                        return 0.0F;
+                    }
+
+                    String hiveName = stateTag.getString("hive");
+
+                    for (HiveType hive : HiveType.VALUES) {
+                        if (hive.getSerializedName().equals(hiveName)) {
+                            return (float) hive.ordinal();
+                        }
+                    }
+
+                    return 0.0F;
+                }
+        );
+
+        // Pipette filled-state predicate.
+        net.minecraft.client.renderer.item.ItemProperties.register(
+                ItemRegistration.PIPETTE.get(),
+                new ResourceLocation(Constants.MOD_ID, "filled"),
+                (stack, level, entity, seed) ->
+                        FluidUtil.getFluidContained(stack)
+                                .filter(fluid -> !fluid.isEmpty())
+                                .map(fluid -> 1.0F)
+                                .orElse(0.0F)
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Model and renderer event handlers
+    // ---------------------------------------------------------------------
+
+    @Override
+    public void registerItemAndBlockColors() {
+        /*
+         * Color handlers are registered through RegisterColorHandlersEvent.
+         * See the event handlers below.
+         */
+    }
+
+    @SubscribeEvent
+    public static void registerAdditionalModels(
+            ModelEvent.RegisterAdditional event
+    ) {
+        event.register(new ModelResourceLocation(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        "liquids/can_empty"
+                ),
+                "inventory"
+        ));
+
+        event.register(new ModelResourceLocation(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        "liquids/capsule_empty"
+                ),
+                "inventory"
+        ));
+
+        event.register(new ModelResourceLocation(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        "liquids/refractory_empty"
+                ),
+                "inventory"
+        ));
+
+        event.register(new ResourceLocation(
+                Constants.MOD_ID,
+                "item/can"
+        ));
+        event.register(new ResourceLocation(
+                Constants.MOD_ID,
+                "item/capsule"
+        ));
+        event.register(new ResourceLocation(
+                Constants.MOD_ID,
+                "item/refractory"
+        ));
+    }
+
+    @SubscribeEvent
+    public static void onBakeModels(
+            ModelEvent.ModifyBakingResult event
+    ) {
+        ModelManager.getInstance().onBakeModels(event);
+    }
+
+    @SubscribeEvent
+    public static void registerNaturalistChestLayer(
+            EntityRenderersEvent.RegisterLayerDefinitions event
+    ) {
+        event.registerLayerDefinition(
+                RenderNaturalistChest.LAYER_LOCATION,
+                RenderNaturalistChest::createLayer
+        );
+    }
+
+    @SubscribeEvent
+    public static void registerBlockEntityRenderers(
+            EntityRenderersEvent.RegisterRenderers event
+    ) {
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.ANALYZER.get(),
+                context -> new RenderAnalyzer(
+                        context,
+                        "textures/block/analyzer_"
+                )
+        );
+
+        /*
+         * Escritoire renderer registration remains commented out,
+         * matching the existing setup.
+         */
+        /*
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.ESCRITOIRE.get(),
+                RenderEscritoire::new
+        );
+        */
+
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.APIARIST_CHEST.get(),
+                context -> new RenderNaturalistChest(
+                        context,
+                        "apiaristchest"
+                )
+        );
+
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.ARBORIST_CHEST.get(),
+                context -> new RenderNaturalistChest(
+                        context,
+                        "arbchest"
+                )
+        );
+
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.LEPIDOPTERIST_CHEST.get(),
+                context -> new RenderNaturalistChest(
+                        context,
+                        "lepichest"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: bottler"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.BOTTLER.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/bottler_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: carpenter"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.CARPENTER.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/carpenter_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: centrifuge"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.CENTRIFUGE.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/centrifuge_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: fermenter"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.FERMENTER.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/fermenter_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: moistener"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.MOISTENER.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/moistener_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: squeezer"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.SQUEEZER.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/squeezer_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: still"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.STILL.get(),
+                context -> new RenderMachine(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/still_"
+                )
+        );
+
+        FactoryDiagnostics.log(
+                "Registering factory renderer: rainmaker"
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityRegistration.RAINMAKER.get(),
+                context -> new RenderMill(
+                        context,
+                        Constants.TEXTURE_PATH_BLOCKS + "/rainmaker_"
+                )
+        );
+    }
+
+    @SubscribeEvent
+    public static void registerBlockColors(
+            RegisterColorHandlersEvent.Block event
+    ) {
+        for (var blockEntry : BlockRegistration.BLOCKS.getEntries()) {
+            Block block = blockEntry.get();
+
+            if (block instanceof IColoredBlock coloredBlock) {
+                event.register(
+                        (state, level, pos, tintIndex) ->
+                                coloredBlock.colorMultiplier(
+                                        state,
+                                        level,
+                                        pos,
+                                        tintIndex
+                                ),
+                        block
+                );
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerItemColors(
+            RegisterColorHandlersEvent.Item event
+    ) {
+        for (var itemEntry : ItemRegistration.ITEMS.getEntries()) {
+            Item item = itemEntry.get();
+
+            if (item instanceof IColoredItem coloredItem) {
+                event.register(
+                        coloredItem::getColorFromItemstack,
+                        item
+                );
+            }
+        }
+
+        for (var blockEntry : BlockRegistration.BLOCKS.getEntries()) {
+            Block block = blockEntry.get();
+
+            if (block instanceof BlockHoneyComb honeyComb) {
+                event.register(
+                        honeyComb::getColorFromItemstack,
+                        block.asItem()
+                );
+            } else if (block.asItem() instanceof IColoredItem coloredItem) {
+                event.register(
+                        coloredItem::getColorFromItemstack,
+                        block.asItem()
+                );
+            }
+        }
+
+        registerFluidContainerColor(
+                event,
+                ItemRegistration.CAN.get(),
+                EnumContainerType.CAN
+        );
+
+        registerFluidContainerColor(
+                event,
+                ItemRegistration.CAPSULE.get(),
+                EnumContainerType.CAPSULE
+        );
+
+        registerFluidContainerColor(
+                event,
+                ItemRegistration.REFRACTORY.get(),
+                EnumContainerType.REFRACTORY
+        );
+    }
+
+    private static void registerFluidContainerColor(
+            RegisterColorHandlersEvent.Item event,
+            Item item,
+            EnumContainerType containerType
+    ) {
+        event.register((stack, tintIndex) -> {
+            if (tintIndex != 1) {
+                return 0xFFFFFF;
+            }
+
+            var fluidStack = new FluidHandlerItemForestry(
+                    stack,
+                    containerType
+            ).getFluidInTank(0);
+
+            Fluids fluid = Fluids.getFluidDefinition(fluidStack);
+
+            if (fluid != null) {
+                return fluid.getParticleColor().getRGB();
+            }
+
+            ResourceLocation fluidId =
+                    net.minecraftforge.registries.ForgeRegistries.FLUIDS
+                            .getKey(fluidStack.getFluid());
+
+            if (fluidId == null) {
+                return 0xFFFFFF;
+            }
+
+            return switch (fluidId.toString()) {
+                case "minecraft:water" -> 0x3F76E4;
+                case "minecraft:lava" -> 0xFF6A00;
+                default -> 0xFFFFFF;
+            };
+        }, item);
+    }
+
+    // ---------------------------------------------------------------------
+    // Binnie compatibility and client-side proxy methods
+    // ---------------------------------------------------------------------
+
+    public static Set<ResourceLocation> getPendingSprites() {
+        return Set.copyOf(pendingSprites);
+    }
+
+    public void registerModel(
+            Item item,
+            int meta,
+            ModelResourceLocation modelResourceLocation
+    ) {
+        getItemModelShaper().register(item, modelResourceLocation);
+    }
+
+    @Override
+    public void reloadSprites() {
+        ModelManager.reloadSprites();
+    }
+
+    @Override
+    public void bindTexture(ResourceLocation location) {
+        getMinecraft()
+                .getTextureManager()
+                .bindForSetup(location);
+    }
+
+    @Override
+    public boolean checkTexture(ResourceLocation location) {
+        return getMinecraft()
+                .getResourceManager()
+                .getResource(location)
+                .isPresent();
+    }
+
+    @Override
+    @Nullable
+    public Level getWorld() {
+        return getMinecraft().level;
+    }
+
+    @Override
+    public Minecraft getMinecraftInstance() {
+        return getMinecraft();
+    }
+
+    @Override
+    public boolean isClient() {
+        return true;
+    }
+
+    @Override
+    public boolean isServer() {
+        return false;
+    }
+
+    @Override
+    public File getDirectory() {
+        return getMinecraft().gameDirectory;
+    }
+
+    @Override
+    public <T extends BlockEntity> void registerTileEntity(
+            Class<? extends T> tile,
+            ResourceLocation location,
+            ClientSupplier<BlockEntityRenderer<T>> rendererSupplier
+    ) {
+        super.registerTileEntity(tile, location, rendererSupplier);
+    }
+
+    @Override
+    public TextureAtlasSprite getTextureAtlasSprite(
+            ResourceLocation location
+    ) {
+        return getMinecraft()
+                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                .apply(location);
+    }
+
+    @Override
+    @Nullable
+    public Player getPlayer() {
+        return getMinecraft().player;
+    }
+
+    @Override
+    public void preInit() {
+        /*
+         * Client reload listeners are registered through
+         * RegisterClientReloadListenersEvent.
+         */
+    }
+
+    @Override
+    public void init() {
+        super.init();
+    }
+
+    @Override
+    public void registerFluidStateMapper(
+            Block block,
+            FluidType fluid
+    ) {
+        // Handled by modern model resources and registration events.
+    }
+
+    @Override
+    public void registerFluidStateMapper(
+            Block block,
+            Fluids fluid
+    ) {
+        /*
+         * The old StateMapperBase, ItemMeshDefinition and ModelBakery
+         * registration APIs were removed.
+         *
+         * Fluid block and item models are now defined through blockstate
+         * and item model JSON resources.
+         */
+    }
+
+    // ---------------------------------------------------------------------
+    // Renderer helper
+    // ---------------------------------------------------------------------
+
+    @SuppressWarnings("unchecked")
+    private static <T extends TileForestry> void setRenderer(
+            MachinePropertiesTesr<T> machineProperties,
+            Function<
+                    BlockEntityRendererProvider.Context,
+                    ? extends BlockEntityRenderer<? super T>
+            > rendererFactory
+    ) {
+        machineProperties.setRenderer(context ->
+                (BlockEntityRenderer<T>) rendererFactory.apply(context)
+        );
     }
 }

@@ -10,10 +10,7 @@ public final class Proxies {
             () -> ProxyCommon::new
     );
 
-    public static ProxyRender render = DistExecutor.safeRunForDist(
-            () -> ProxyRenderClient::new,
-            () -> ProxyRender::new
-    );
+    
 
     private Proxies() {
     }

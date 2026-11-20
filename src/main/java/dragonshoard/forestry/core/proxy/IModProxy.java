@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
 
-public interface IBinnieModProxy extends IProxyCore {
+public interface IModProxy extends IProxyCore {
 	void openGui(final IBinnieGUID p0, final Player p1, final BlockPos pos);
 
 	void sendToAll(final MessageBase p0);

@@ -84,7 +84,7 @@ public class ModelDefaultLeavesFruit extends ModelBlockCached<BlockDefaultLeaves
 
         return new Key(
                 leavesBlock.getTreeType(stack.getDamageValue()).definition,
-                Proxies.render.fancyGraphicsEnabled()
+                Proxies.common.fancyGraphicsEnabled()
         );
     }
 
@@ -106,7 +106,7 @@ public class ModelDefaultLeavesFruit extends ModelBlockCached<BlockDefaultLeaves
 
         return new Key(
                 leafVariant.definition,
-                Proxies.render.fancyGraphicsEnabled()
+                Proxies.common.fancyGraphicsEnabled()
         );
     }
 

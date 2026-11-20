@@ -94,7 +94,7 @@ public class ModelLeaves extends ModelBlockCached<BlockForestryLeaves, ModelLeav
             tree = TreeRoot.treeTemplates.get(0);
         }
 
-        boolean fancy = Proxies.render.fancyGraphicsEnabled();
+        boolean fancy = Proxies.common.fancyGraphicsEnabled();
         IAlleleTreeSpecies species = tree.getGenome().getPrimary();
 
         ResourceLocation leafLocation = species
@@ -113,7 +113,7 @@ public class ModelLeaves extends ModelBlockCached<BlockForestryLeaves, ModelLeav
 
     @Override
     protected Key getWorldKey(BlockState state, ModelData extraData) {
-        boolean fancy = Proxies.render.fancyGraphicsEnabled();
+        boolean fancy = Proxies.common.fancyGraphicsEnabled();
         IAlleleTreeSpecies species = extraData.get(TileLeaves.MODEL_SPECIES);
 
         if (species == null) {

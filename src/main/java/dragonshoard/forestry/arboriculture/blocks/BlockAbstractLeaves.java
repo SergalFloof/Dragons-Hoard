@@ -57,9 +57,9 @@ public abstract class BlockAbstractLeaves extends Block
                 .strength(0.2F)
                 .sound(SoundType.GRASS)
                 .isSuffocating((state, level, pos) ->
-                        !Proxies.render.fancyGraphicsEnabled())
+                        !Proxies.common.fancyGraphicsEnabled())
                 .isViewBlocking((state, level, pos) ->
-                        !Proxies.render.fancyGraphicsEnabled())
+                        !Proxies.common.fancyGraphicsEnabled())
                 .randomTicks());
 
         registerDefaultState(defaultBlockState()
@@ -232,7 +232,7 @@ public abstract class BlockAbstractLeaves extends Block
             BlockGetter world,
             BlockPos pos) {
 
-        if (Proxies.render.fancyGraphicsEnabled()) {
+        if (Proxies.common.fancyGraphicsEnabled()) {
             return Shapes.empty();
         }
 
@@ -254,7 +254,7 @@ public abstract class BlockAbstractLeaves extends Block
             Direction direction) {
 
         return adjacentState.is(this)
-                && !Proxies.render.fancyGraphicsEnabled();
+                && !Proxies.common.fancyGraphicsEnabled();
     }
     /* FIRE PROPERTIES */
 

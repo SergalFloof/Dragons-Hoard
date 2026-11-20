@@ -42,7 +42,7 @@ public enum BlockTypeLepidopterologyTesr implements IBlockTypeTesr {
         );
 
         properties.setBlockEntityType(blockEntityType);
-        Proxies.render.setRenderChest(properties, renderName);
+        Proxies.common.setRenderChest(properties, renderName);
         this.machineProperties = properties;
     }
 

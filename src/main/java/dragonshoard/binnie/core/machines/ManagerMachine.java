@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
 import dragonshoard.binnie.core.machines.render.RenderTESRMachine;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.proxy.IBinnieProxy;
+import dragonshoard.forestry.core.proxy.IProxy;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
@@ -132,7 +132,7 @@ public class ManagerMachine extends ManagerBase {
         BinnieCore.getBinnieProxy().registerTileEntity(
                 TileEntityTESRMachine.class,
                 new ResourceLocation("binniecore", "tile.machine.tesr"),
-                new IBinnieProxy.ClientSupplier<BlockEntityRenderer<TileEntityTESRMachine>>() {
+                new IProxy.ClientSupplier<BlockEntityRenderer<TileEntityTESRMachine>>() {
                     @OnlyIn(Dist.CLIENT)
                     @Override
                     public BlockEntityRenderer<TileEntityTESRMachine> get() {

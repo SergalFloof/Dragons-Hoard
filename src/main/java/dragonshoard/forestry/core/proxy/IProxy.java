@@ -17,7 +17,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.io.File;
 import java.util.function.Supplier;
 
-public interface IBinnieProxy extends IProxyCore {
+public interface IProxy extends IProxyCore {
 
     boolean isClient();
 

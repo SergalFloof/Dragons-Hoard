@@ -154,7 +154,7 @@ public class ModuleCore extends BlankForestryModule {
 
         ForestryModEnvWarningCallable.register();
 
-        Proxies.render.initRendering();
+        Proxies.common.initRendering();
     }
 
     @Nullable
