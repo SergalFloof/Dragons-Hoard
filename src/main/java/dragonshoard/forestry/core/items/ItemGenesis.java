@@ -1,9 +1,9 @@
-package dragonshoard.binnie.core.item;
+package dragonshoard.forestry.core.items;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.api.gui.IGuiItem;
-import dragonshoard.binnie.core.gui.BinnieCoreGUI;
 
+import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.forestry.api.core.gui.IGuiItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;

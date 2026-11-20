@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.item;
+package dragonshoard.forestry.core.items;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.gui.BinnieCoreGUI;

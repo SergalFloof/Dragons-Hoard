@@ -4,7 +4,6 @@ import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.genetics.ManagerGenetics;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.core.Control;
@@ -27,7 +26,7 @@ import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
-
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;

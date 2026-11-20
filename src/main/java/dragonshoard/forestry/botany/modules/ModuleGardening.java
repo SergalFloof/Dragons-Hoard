@@ -3,7 +3,6 @@ package dragonshoard.forestry.botany.modules;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.item.ItemMisc;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.util.OreDictionaryUtil;
@@ -26,6 +25,7 @@ import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.botany.items.ItemWeed;
 import dragonshoard.forestry.botany.tile.TileCeramic;
 import dragonshoard.forestry.botany.tile.TileCeramicBrick;
+import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import net.minecraft.core.BlockPos;

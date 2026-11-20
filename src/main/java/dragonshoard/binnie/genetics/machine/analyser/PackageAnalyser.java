@@ -1,6 +1,5 @@
 package dragonshoard.binnie.genetics.machine.analyser;
 
-import dragonshoard.binnie.core.genetics.ManagerGenetics;
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.TileEntityTESRMachine;
@@ -15,6 +14,7 @@ import dragonshoard.binnie.genetics.item.GeneticsItems;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.binnie.genetics.machine.GeneticMachine;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

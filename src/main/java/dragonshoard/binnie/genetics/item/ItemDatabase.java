@@ -1,12 +1,12 @@
 package dragonshoard.binnie.genetics.item;
 
 import dragonshoard.binnie.core.api.gui.IGuiItem;
-import dragonshoard.binnie.core.item.ItemCore;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.CreativeTabGenetics;
 import dragonshoard.binnie.genetics.Genetics;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.items.ItemCore;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;

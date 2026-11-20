@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.item.IItemMiscProvider;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.core.items.IItemMiscProvider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

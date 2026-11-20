@@ -1,7 +1,7 @@
 package dragonshoard.binnie.genetics.item;
 
-import dragonshoard.binnie.core.item.IItemMiscProvider;
 import dragonshoard.binnie.genetics.modules.ModuleCore;
+import dragonshoard.forestry.core.items.IItemMiscProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;

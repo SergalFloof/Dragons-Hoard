@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.item;
+package dragonshoard.forestry.core.items;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
