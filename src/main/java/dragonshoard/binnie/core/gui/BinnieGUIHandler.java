@@ -1,53 +1,58 @@
+
 package dragonshoard.binnie.core.gui;
 
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.common.network.IGuiHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
-public final class BinnieGUIHandler implements IGuiHandler {
-	private final IBinnieGUID[] guiIds;
+public final class BinnieGUIHandler {
 
-	public BinnieGUIHandler(final IBinnieGUID[] guiIds) {
-		this.guiIds = guiIds;
-	}
+    private final IBinnieGUID[] guiIds;
 
-	@Override
-	@Nullable
-	public final Object getServerGuiElement(final int id, final EntityPlayer player, final World world, final int x, final int y, final int z) {
-		Window window = this.getWindow(id, player, world, x, y, z, Side.SERVER);
-		if (window == null) {
-			return null;
-		}
-		window.initialiseServer();
-		return window.getContainer();
-	}
+    public BinnieGUIHandler(final IBinnieGUID[] guiIds) {
+        this.guiIds = guiIds;
+    }
 
-	@Override
-	@Nullable
-	@SideOnly(Side.CLIENT)
-	public final Object getClientGuiElement(final int id, final EntityPlayer player, final World world, final int x, final int y, final int z) {
-		if (!world.isRemote) {
-			return this.getServerGuiElement(id, player, world, x, y, z);
-		}
-		Window window = this.getWindow(id, player, world, x, y, z, Side.CLIENT);
-		if (window == null) {
-			return null;
-		}
-		return window.getGui();
-	}
+    /**
+     * Finds and creates the requested GUI window.
+     *
+     * @param id GUI ordinal
+     * @param player Player opening the GUI
+     * @param world World containing the GUI
+     * @param x X coordinate
+     * @param y Y coordinate
+     * @param z Z coordinate
+     * @param side Logical side creating the window
+     * @return The requested window, or null if no matching GUI exists
+     */
+    @Nullable
+    public Window getWindow(
+            final int id,
+            final Player player,
+            final Level world,
+            final int x,
+            final int y,
+            final int z,
+            final Dist side
+    ) {
+        for (final IBinnieGUID guid : this.guiIds) {
+            if (guid.ordinal() == id) {
+                return guid.getWindow(
+                        player,
+                        world,
+                        x,
+                        y,
+                        z,
+                        side
+                );
+            }
+        }
 
-	@Nullable
-	public Window getWindow(final int id, final EntityPlayer player, final World world, final int x, final int y, final int z, final Side side) {
-		for (IBinnieGUID guid : guiIds) {
-			if (guid.ordinal() == id) {
-				return guid.getWindow(player, world, x, y, z, side);
-			}
-		}
-		return null;
-	}
+        return null;
+    }
 }

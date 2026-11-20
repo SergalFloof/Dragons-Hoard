@@ -1,14 +1,24 @@
+
 package dragonshoard.binnie.core.gui;
 
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.network.IOrdinaled;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
 public interface IBinnieGUID extends IOrdinaled {
-	@Nullable
-	Window getWindow(EntityPlayer player, World world, int x, int y, int z, Side side);
+
+    @Nullable
+    Window getWindow(
+            Player player,
+            Level world,
+            int x,
+            int y,
+            int z,
+            Dist side
+    );
 }

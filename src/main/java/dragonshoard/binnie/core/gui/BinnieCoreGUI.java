@@ -1,48 +1,62 @@
+
 package dragonshoard.binnie.core.gui;
 
 import dragonshoard.binnie.core.gui.fieldkit.WindowFieldKit;
 import dragonshoard.binnie.core.gui.genesis.WindowGenesis;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.machines.storage.WindowCompartment;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
 public enum BinnieCoreGUI implements IBinnieGUID {
-	COMPARTMENT,
-	FIELD_KIT,
-	GENESIS;
+    COMPARTMENT,
+    FIELD_KIT,
+    GENESIS;
 
-	public Window getWindow(final EntityPlayer player, @Nullable final IInventory object, final Side side) {
-		switch (this) {
-			case COMPARTMENT: {
-				return new WindowCompartment(player, object, side);
-			}
-			case FIELD_KIT: {
-				return new WindowFieldKit(player, null, side);
-			}
-			case GENESIS: {
-				return new WindowGenesis(player, null, side);
-			}
-			default: {
-				throw new IllegalArgumentException("Unknown GUI type: " + this);
-			}
-		}
-	}
+    public Window getWindow(
+            final Player player,
+            @Nullable final Container inventory,
+            final Dist side
+    ) {
+        return switch (this) {
+            case COMPARTMENT ->
+                    new WindowCompartment(player, inventory, side);
 
-	@Override
-	public Window getWindow(final EntityPlayer player, final World world, final int x, final int y, final int z, final Side side) {
-		final TileEntity tileEntity = world.getTileEntity(new BlockPos(x, y, z));
-		IInventory object = null;
-		if (tileEntity instanceof IInventory) {
-			object = (IInventory) tileEntity;
-		}
+            case FIELD_KIT ->
+                    new WindowFieldKit(player, null, side);
 
-		return this.getWindow(player, object, side);
-	}
+            case GENESIS ->
+                    new WindowGenesis(player, null, side);
+        };
+    }
+
+    @Override
+    @Nullable
+    public Window getWindow(
+            final Player player,
+            final Level world,
+            final int x,
+            final int y,
+            final int z,
+            final Dist side
+    ) {
+        final BlockEntity blockEntity =
+                world.getBlockEntity(new BlockPos(x, y, z));
+
+        Container inventory = null;
+
+        if (blockEntity instanceof Container container) {
+            inventory = container;
+        }
+
+        return this.getWindow(player, inventory, side);
+    }
 }

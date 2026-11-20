@@ -1,9 +1,9 @@
+
 package dragonshoard.binnie.core.gui.renderer;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.gui.Alignment;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IBorder;
@@ -15,21 +15,72 @@ import dragonshoard.binnie.core.gui.resource.stylesheet.IStyleSheet;
 import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 @OnlyIn(Dist.CLIENT)
 public class TextureRenderer {
 
     private IStyleSheet styleSheet;
 
+    /**
+     * Returns the GuiGraphics instance for the current GUI render pass.
+     */
+    private static GuiGraphics getGraphics() {
+        return Objects.requireNonNull(
+                RenderUtil.getGuiGraphics(),
+                "TextureRenderer was called outside an active GUI render pass."
+        );
+    }
+
+    /**
+     * Draws a section of a texture using the 1.20.1 GuiGraphics API.
+     *
+     * The original Binnie textures use a 256x256 texture sheet.
+     */
+    private static void blit(
+            ResourceLocation texture,
+            int x,
+            int y,
+            int u,
+            int v,
+            int width,
+            int height
+    ) {
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+
+        getGraphics().blit(
+                texture,
+                x,
+                y,
+                0,
+                (float) u,
+                (float) v,
+                width,
+                height,
+                256,
+                256
+        );
+    }
+
+    /**
+     * Renders a padded texture.
+     *
+     * The corners retain their original dimensions.
+     * The edges and center are tiled to fill the target area.
+     */
     private static void renderTexturePadded(
-            net.minecraft.resources.ResourceLocation textureLocation,
+            ResourceLocation textureLocation,
             final IArea area,
             final IArea texture,
             final IBorder padding
@@ -41,67 +92,86 @@ public class TextureRenderer {
 
         final int posX = area.pos().xPos();
         final int posY = area.pos().yPos();
+
         final int width = area.size().xPos();
         final int height = area.size().yPos();
 
-        final int textureWidth = texture.width();
-        final int textureHeight = texture.height();
+        final int textWidth = texture.width();
+        final int textHeight = texture.height();
+
         final int u = texture.xPos();
         final int v = texture.yPos();
 
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+
         if (borderTop + borderBottom > height) {
             borderTop = height / 2;
-            borderBottom = height / 2;
+            borderBottom = height - borderTop;
         }
 
         if (borderLeft + borderRight > width) {
             borderLeft = width / 2;
-            borderRight = width / 2;
+            borderRight = width - borderLeft;
         }
 
-        GuiGraphics graphics = getGraphics();
+        // Top-left corner
+        blit(
+                textureLocation,
+                posX,
+                posY,
+                u,
+                v,
+                borderLeft,
+                borderTop
+        );
 
-        // Four corners
-        graphics.blit(posX, posY, u, v, borderLeft, borderTop);
-
-        graphics.blit(
+        // Top-right corner
+        blit(
+                textureLocation,
                 posX + width - borderRight,
                 posY,
-                u + textureWidth - borderRight,
+                u + textWidth - borderRight,
                 v,
                 borderRight,
                 borderTop
         );
 
-        graphics.blit(
+        // Bottom-left corner
+        blit(
+                textureLocation,
                 posX,
                 posY + height - borderBottom,
                 u,
-                v + textureHeight - borderBottom,
+                v + textHeight - borderBottom,
                 borderLeft,
                 borderBottom
         );
 
-        graphics.blit(
+        // Bottom-right corner
+        blit(
+                textureLocation,
                 posX + width - borderRight,
                 posY + height - borderBottom,
-                u + textureWidth - borderRight,
-                v + textureHeight - borderBottom,
+                u + textWidth - borderRight,
+                v + textHeight - borderBottom,
                 borderRight,
                 borderBottom
         );
 
-        // Top, bottom, and center sections
+        // Top and bottom edges, including the center area.
         int texturingWidth;
 
-        for (int currentXPos = borderLeft;
-             currentXPos < width - borderRight;
-             currentXPos += texturingWidth) {
-
+        for (
+                int currentXPos = borderLeft;
+                currentXPos < width - borderRight;
+                currentXPos += texturingWidth
+        ) {
             final int distanceXRemaining =
                     width - borderRight - currentXPos;
 
-            texturingWidth = textureWidth - borderLeft - borderRight;
+            texturingWidth = textWidth - borderLeft - borderRight;
 
             if (texturingWidth > distanceXRemaining) {
                 texturingWidth = distanceXRemaining;
@@ -111,7 +181,9 @@ public class TextureRenderer {
                 break;
             }
 
-            graphics.blit(
+            // Top edge
+            blit(
+                    textureLocation,
                     posX + currentXPos,
                     posY,
                     u + borderLeft,
@@ -120,26 +192,29 @@ public class TextureRenderer {
                     borderTop
             );
 
-            graphics.blit(
+            // Bottom edge
+            blit(
+                    textureLocation,
                     posX + currentXPos,
                     posY + height - borderBottom,
                     u + borderLeft,
-                    v + textureHeight - borderBottom,
+                    v + textHeight - borderBottom,
                     texturingWidth,
                     borderBottom
             );
 
+            // Center area
             int texturingHeight;
 
-            for (int currentYPos = borderTop;
-                 currentYPos < height - borderBottom;
-                 currentYPos += texturingHeight) {
-
+            for (
+                    int currentYPos = borderTop;
+                    currentYPos < height - borderBottom;
+                    currentYPos += texturingHeight
+            ) {
                 final int distanceYRemaining =
                         height - borderBottom - currentYPos;
 
-                texturingHeight =
-                        textureHeight - borderTop - borderBottom;
+                texturingHeight = textHeight - borderTop - borderBottom;
 
                 if (texturingHeight > distanceYRemaining) {
                     texturingHeight = distanceYRemaining;
@@ -149,7 +224,8 @@ public class TextureRenderer {
                     break;
                 }
 
-                graphics.blit(
+                blit(
+                        textureLocation,
                         posX + currentXPos,
                         posY + currentYPos,
                         u + borderLeft,
@@ -160,67 +236,59 @@ public class TextureRenderer {
             }
         }
 
-        // Left and right sections
-        int texturingHeight;
+        // Left and right edges.
+        int texturingHeight2;
 
-        for (int currentYPos = borderTop;
-             currentYPos < height - borderBottom;
-             currentYPos += texturingHeight) {
+        for (
+                int currentYPos2 = borderTop;
+                currentYPos2 < height - borderBottom;
+                currentYPos2 += texturingHeight2
+        ) {
+            final int distanceYRemaining2 =
+                    height - borderBottom - currentYPos2;
 
-            final int distanceYRemaining =
-                    height - borderBottom - currentYPos;
+            texturingHeight2 = textHeight - borderTop - borderBottom;
 
-            texturingHeight =
-                    textureHeight - borderTop - borderBottom;
-
-            if (texturingHeight > distanceYRemaining) {
-                texturingHeight = distanceYRemaining;
+            if (texturingHeight2 > distanceYRemaining2) {
+                texturingHeight2 = distanceYRemaining2;
             }
 
-            if (texturingHeight <= 0) {
+            if (texturingHeight2 <= 0) {
                 break;
             }
 
-            graphics.blit(
+            // Left edge
+            blit(
+                    textureLocation,
                     posX,
-                    posY + currentYPos,
+                    posY + currentYPos2,
                     u,
                     v + borderTop,
                     borderLeft,
-                    texturingHeight
+                    texturingHeight2
             );
 
-            graphics.blit(
+            // Right edge
+            blit(
+                    textureLocation,
                     posX + width - borderRight,
-                    posY + currentYPos,
-                    u + textureWidth - borderRight,
+                    posY + currentYPos2,
+                    u + textWidth - borderRight,
                     v + borderTop,
                     borderRight,
-                    texturingHeight
+                    texturingHeight2
             );
         }
     }
 
-    private static GuiGraphics getGraphics() {
-        GuiGraphics graphics = RenderUtil.getGuiGraphics();
-
-        if (graphics == null) {
-            throw new IllegalStateException(
-                    "TextureRenderer was called outside an active GUI render pass."
-            );
-        }
-
-        return graphics;
-    }
-
-    public void setStyleSheet(final IStyleSheet styleSheet) {
+    public void setStyleSheet(IStyleSheet styleSheet) {
         this.styleSheet = styleSheet;
     }
 
     public final void preRender(
             final IWidget widget,
-            final int guiWidth,
-            final int guiHeight
+            int guiWidth,
+            int guiHeight
     ) {
         GuiGraphics graphics = getGraphics();
         PoseStack poseStack = graphics.pose();
@@ -244,14 +312,12 @@ public class TextureRenderer {
             final IPoint pos = cropRelative.getAbsolutePosition();
             final IArea cropZone = widget.getCroppedZone();
 
-            this.limitArea(
-                    new Area(
-                            pos.add(cropZone.pos()),
-                            cropZone.size()
-                    ),
-                    guiWidth,
-                    guiHeight
+            final IArea scissorArea = new Area(
+                    pos.add(cropZone.pos()),
+                    cropZone.size()
             );
+
+            this.limitArea(scissorArea, guiWidth, guiHeight);
         }
 
         RenderSystem.disableDepthTest();
@@ -264,7 +330,13 @@ public class TextureRenderer {
 
         RenderSystem.enableDepthTest();
         getGraphics().pose().popPose();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+        RenderSystem.setShaderColor(
+                1.0F,
+                1.0F,
+                1.0F,
+                1.0F
+        );
     }
 
     public ITexture getTexture(final Object key) {
@@ -281,7 +353,8 @@ public class TextureRenderer {
 
     public void setTexture(@Nullable final ITexture texture) {
         if (texture != null) {
-            BinnieCore.getBinnieProxy().bindTexture(
+            RenderSystem.setShaderTexture(
+                    0,
                     texture.getResourceLocation()
             );
         }
@@ -309,7 +382,8 @@ public class TextureRenderer {
         final IArea textureArea =
                 texture.getArea().outset(texture.getBorder());
 
-        getGraphics().blit(
+        blit(
+                texture.getResourceLocation(),
                 point.xPos(),
                 point.yPos(),
                 textureArea.pos().xPos(),
@@ -339,12 +413,14 @@ public class TextureRenderer {
         final IArea targetArea =
                 area.outset(texture.getBorder());
 
-        if (textureArea.width() == targetArea.width()
-                && textureArea.height() == targetArea.height()) {
-
+        if (
+                textureArea.width() == targetArea.width()
+                        && textureArea.height() == targetArea.height()
+        ) {
             final IPoint position = targetArea.pos();
 
-            getGraphics().blit(
+            blit(
+                    texture.getResourceLocation(),
                     position.xPos(),
                     position.yPos(),
                     textureArea.pos().xPos(),
@@ -354,6 +430,7 @@ public class TextureRenderer {
             );
         } else {
             renderTexturePadded(
+                    texture.getResourceLocation(),
                     targetArea,
                     textureArea,
                     texture.getTotalPadding()
@@ -363,19 +440,31 @@ public class TextureRenderer {
 
     public void limitArea(
             final IArea area,
-            final int guiWidth,
-            final int guiHeight
+            int guiWidth,
+            int guiHeight
     ) {
+        int x = area.pos().xPos();
+        int y = area.pos().yPos();
+
+        int width = area.size().xPos();
+        int height = area.size().yPos();
+
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+
         getGraphics().enableScissor(
-                area.pos().xPos(),
-                area.pos().yPos(),
-                area.pos().xPos() + area.size().xPos(),
-                area.pos().yPos() + area.size().yPos()
+                x,
+                y,
+                x + width,
+                y + height
         );
     }
 
     public int textHeight(final String text, final int width) {
-        return Minecraft.getInstance().font.split(
+        Font font = Minecraft.getInstance().font;
+
+        return font.split(
                 Component.literal(text),
                 width
         ).size() * RenderUtil.getTextHeight();
@@ -390,63 +479,46 @@ public class TextureRenderer {
         final float clampedPercentage =
                 Math.max(0.0F, Math.min(1.0F, percentage));
 
-        final int dist =
-                (direction == Alignment.TOP || direction == Alignment.BOTTOM)
-                        ? Math.round(clampedPercentage * texture.height())
-                        : Math.round(clampedPercentage * texture.width());
+        final int dist;
 
-        final int dim =
-                (direction == Alignment.TOP || direction == Alignment.BOTTOM)
-                        ? texture.height()
-                        : texture.width();
+        final int dim;
+
+        if (
+                direction == Alignment.TOP
+                        || direction == Alignment.BOTTOM
+        ) {
+            dist = Math.round(clampedPercentage * texture.height());
+            dim = texture.height();
+        } else {
+            dist = Math.round(clampedPercentage * texture.width());
+            dim = texture.width();
+        }
 
         int x = area.pos().xPos();
         int y = area.pos().yPos();
-        int w = area.size().xPos();
-        int h = area.size().yPos();
+
+        int width = area.size().xPos();
+        int height = area.size().yPos();
 
         switch (direction) {
-            case TOP -> h = Math.round(h * clampedPercentage);
+            case TOP -> height *= clampedPercentage;
 
             case RIGHT -> {
-                x += Math.round((1.0F - clampedPercentage) * w);
-                w = Math.round(w * clampedPercentage);
+                x += (1.0F - clampedPercentage) * width;
+                width *= clampedPercentage;
             }
 
-            case LEFT -> w = Math.round(w * clampedPercentage);
+            case LEFT -> width *= clampedPercentage;
 
             case BOTTOM -> {
-                y += h - Math.round(clampedPercentage * h);
-                h = Math.round(h * clampedPercentage);
+                y += height - (int) (clampedPercentage * height);
+                height *= clampedPercentage;
             }
         }
 
         this.texture(
                 texture.crop(direction, dim - dist),
-                new Area(x, y, w, h)
-        );
-    }
-    
-    private static void blit(
-            net.minecraft.resources.ResourceLocation texture,
-            int x,
-            int y,
-            int u,
-            int v,
-            int width,
-            int height
-    ) {
-        getGraphics().blit(
-                texture,
-                x,
-                y,
-                0,
-                (float) u,
-                (float) v,
-                width,
-                height,
-                256,
-                256
+                new Area(x, y, width, height)
         );
     }
 }
