@@ -4,7 +4,7 @@ import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.Mods;
 import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.util.ModuleUtils;
+import dragonshoard.forestry.core.utils.ModuleUtils;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.api.CarpentryManager;
