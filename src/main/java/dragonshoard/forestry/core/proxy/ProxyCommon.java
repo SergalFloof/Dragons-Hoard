@@ -3,8 +3,7 @@ package dragonshoard.forestry.core.proxy;
 
 import java.io.File;
 
-import dragonshoard.binnie.core.AbstractMod;
-
+import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.TickHandlerCoreServer;
 import dragonshoard.forestry.core.multiblock.MultiblockServerTickHandler;
 import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;

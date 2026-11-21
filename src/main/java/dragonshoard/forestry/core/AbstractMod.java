@@ -1,6 +1,7 @@
 
-package dragonshoard.binnie.core;
+package dragonshoard.forestry.core;
 
+import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;

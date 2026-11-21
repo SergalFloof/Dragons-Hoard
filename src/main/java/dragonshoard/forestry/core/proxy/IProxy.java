@@ -1,7 +1,5 @@
 package dragonshoard.forestry.core.proxy;
 
-import dragonshoard.binnie.core.AbstractMod;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.BlockPos;
@@ -16,6 +14,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.io.File;
 import java.util.function.Supplier;
+
+import dragonshoard.forestry.core.AbstractMod;
 
 public interface IProxy extends IProxyCore {
 

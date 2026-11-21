@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.resource;
 
-import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.gui.IBinnieSprite;
+import dragonshoard.forestry.core.AbstractMod;
 
 import com.google.common.base.Preconditions;
 

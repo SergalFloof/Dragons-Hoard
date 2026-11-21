@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.core.proxy;
 
-import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 
 import net.minecraft.world.item.BlockItem;

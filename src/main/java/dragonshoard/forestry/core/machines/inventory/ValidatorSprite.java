@@ -1,8 +1,8 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.AbstractMod;
 
 import java.util.ArrayList;
 import java.util.List;

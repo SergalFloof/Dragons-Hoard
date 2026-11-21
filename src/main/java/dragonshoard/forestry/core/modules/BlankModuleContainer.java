@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.modules;
 
-import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.core.AbstractMod;
 
 public abstract class BlankModuleContainer extends AbstractMod {
 

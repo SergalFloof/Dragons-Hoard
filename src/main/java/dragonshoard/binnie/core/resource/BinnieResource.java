@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.resource;
 
-import dragonshoard.binnie.core.AbstractMod;
+import dragonshoard.forestry.core.AbstractMod;
 import net.minecraft.resources.ResourceLocation;
 
 

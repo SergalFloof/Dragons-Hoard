@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.resource;
 
-import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.AbstractMod;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
