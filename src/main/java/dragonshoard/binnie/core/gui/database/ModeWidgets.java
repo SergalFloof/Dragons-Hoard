@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.gui.controls.page.ControlPage;
 import dragonshoard.binnie.core.gui.controls.page.ControlPages;
 import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 
 public final class ModeWidgets {
 	public ControlPage<IDatabaseMode> getModePage() {

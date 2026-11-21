@@ -11,7 +11,7 @@ import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.genetics.core.GeneticsTexture;
 import dragonshoard.binnie.genetics.genetics.Engineering;

@@ -7,7 +7,7 @@ import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.ContainerCraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;

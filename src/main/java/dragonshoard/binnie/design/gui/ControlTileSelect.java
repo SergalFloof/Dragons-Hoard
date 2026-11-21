@@ -14,7 +14,7 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.controls.scroll.IControlScrollable;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.design.EnumDesign;

@@ -2,8 +2,8 @@ package dragonshoard.binnie.extratrees.integration.jei.distillery;
 
 import dragonshoard.binnie.core.api.gui.Alignment;
 import dragonshoard.binnie.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.binnie.extratrees.integration.jei.ExtraTreesJeiPlugin;

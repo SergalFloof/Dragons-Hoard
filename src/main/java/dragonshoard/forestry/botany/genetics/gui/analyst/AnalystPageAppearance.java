@@ -11,7 +11,7 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlIconDisplay;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;

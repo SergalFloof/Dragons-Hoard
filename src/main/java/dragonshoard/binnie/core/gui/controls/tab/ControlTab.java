@@ -9,7 +9,7 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlTabIcon;
 import dragonshoard.forestry.api.core.gui.Alignment;

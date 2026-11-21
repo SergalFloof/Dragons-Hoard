@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.integration.jei.distillery;
 
 import dragonshoard.binnie.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.extratrees.machines.distillery.window.ControlDistilleryProgress;
 import mezz.jei.api.ingredients.IIngredients;
 import mezz.jei.api.recipe.IRecipeWrapper;

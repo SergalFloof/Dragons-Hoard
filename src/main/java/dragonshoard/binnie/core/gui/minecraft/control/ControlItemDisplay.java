@@ -9,7 +9,7 @@ import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

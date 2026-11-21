@@ -7,7 +7,7 @@ import dragonshoard.binnie.core.api.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.api.analyst.AnalystConstants;

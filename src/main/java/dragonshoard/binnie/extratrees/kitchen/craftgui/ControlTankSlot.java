@@ -2,7 +2,7 @@ package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.fml.relauncher.Side;

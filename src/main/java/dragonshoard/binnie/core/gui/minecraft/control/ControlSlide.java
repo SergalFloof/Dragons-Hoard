@@ -13,9 +13,9 @@ import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Border;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Border;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import net.minecraft.client.gui.GuiGraphics;
 

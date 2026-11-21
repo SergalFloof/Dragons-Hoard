@@ -12,7 +12,7 @@ import dragonshoard.binnie.core.gui.TopLevelWidget;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.events.EventWidget;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlHelp;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlInfo;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlPowerSystem;

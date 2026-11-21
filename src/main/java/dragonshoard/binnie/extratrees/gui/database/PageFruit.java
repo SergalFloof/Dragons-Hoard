@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.gui.database.ControlSpeciesBox;
 import dragonshoard.binnie.core.gui.database.DatabaseTab;
 import dragonshoard.binnie.core.gui.database.PageAbstract;
 import dragonshoard.binnie.core.gui.database.WindowAbstractDatabase;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.util.I18N;

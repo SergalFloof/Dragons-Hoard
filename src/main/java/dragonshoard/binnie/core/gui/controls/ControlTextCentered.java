@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.controls;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 
 public class ControlTextCentered extends ControlText {

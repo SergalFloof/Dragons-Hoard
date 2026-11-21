@@ -8,7 +8,7 @@ import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.ControlToleranceBar;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;

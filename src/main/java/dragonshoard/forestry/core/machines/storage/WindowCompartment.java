@@ -17,7 +17,7 @@ import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.events.EventTextEdit;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.EnumColor;
 import dragonshoard.binnie.core.gui.minecraft.IWindowAffectsShiftClick;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;

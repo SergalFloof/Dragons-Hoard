@@ -3,16 +3,14 @@ package dragonshoard.binnie.core.gui.minecraft;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
-import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.KeyBindings;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.events.EventKey;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.geometry.Point;
-import dragonshoard.binnie.core.util.EmptyHelper;
-import dragonshoard.binnie.core.util.Log;
-
+import dragonshoard.forestry.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -106,7 +104,12 @@ public class GuiCraftGUI extends AbstractContainerScreen<net.minecraft.world.inv
 
         this.renderBackground(graphics);
 
-        this.window.render(this.width, this.height);
+        RenderUtil.setGuiGraphics(graphics);
+        try {
+            this.window.render(this.width, this.height);
+        } finally {
+            RenderUtil.clearGuiGraphics();
+        }
 
         this.draggedItem = this.minecraft.player == null
             ? ItemStack.EMPTY

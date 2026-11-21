@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;

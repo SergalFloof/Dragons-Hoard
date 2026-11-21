@@ -2,7 +2,7 @@ package dragonshoard.binnie.genetics.machine.splicer;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

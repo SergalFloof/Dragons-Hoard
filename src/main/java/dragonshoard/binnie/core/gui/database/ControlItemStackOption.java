@@ -5,7 +5,7 @@ import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlTextOption;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 
 import net.minecraft.world.item.ItemStack;

@@ -4,8 +4,8 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.events.EventWidget;
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Point;
 
 import javax.annotation.Nullable;
 

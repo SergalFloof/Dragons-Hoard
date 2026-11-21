@@ -11,8 +11,8 @@ import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.api.gui.events.OnEventHandler;
 import dragonshoard.binnie.core.gui.events.EventHandler;
 import dragonshoard.binnie.core.gui.events.EventWidget;
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

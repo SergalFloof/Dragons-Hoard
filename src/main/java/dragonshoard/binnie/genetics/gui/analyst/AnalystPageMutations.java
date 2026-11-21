@@ -9,7 +9,7 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.EnumColor;
 import dragonshoard.binnie.core.gui.minecraft.Window;

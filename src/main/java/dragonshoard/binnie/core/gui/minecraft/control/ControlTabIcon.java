@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.gui.minecraft.control;
 
 import dragonshoard.binnie.core.gui.controls.tab.ControlTab;
 import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.genetics.IItemStackRepresentitive;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;

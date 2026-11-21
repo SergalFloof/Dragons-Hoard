@@ -1,8 +1,8 @@
 package dragonshoard.forestry.core.gui.resource.textures;
 
 
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Border;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Border;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IBorder;
 import dragonshoard.forestry.api.core.gui.IForestryTexture;

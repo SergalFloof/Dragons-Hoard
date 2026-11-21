@@ -5,7 +5,7 @@ import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
 import dragonshoard.binnie.core.gui.controls.ControlText;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;

@@ -5,8 +5,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IPoint;
-import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

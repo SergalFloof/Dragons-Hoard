@@ -12,7 +12,7 @@ import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.resource.stylesheet.IStyleSheet;
 import dragonshoard.forestry.core.gui.resource.stylesheet.StyleSheetManager;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;

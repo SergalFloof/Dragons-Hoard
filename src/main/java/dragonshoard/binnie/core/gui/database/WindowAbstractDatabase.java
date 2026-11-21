@@ -16,7 +16,7 @@ import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
 import dragonshoard.binnie.core.gui.events.EventTextEdit;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlHelp;

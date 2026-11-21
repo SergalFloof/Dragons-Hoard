@@ -13,7 +13,7 @@ import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.binnie.core.gui.controls.scroll.ControlScrollBar;
 import dragonshoard.binnie.core.gui.controls.scroll.ControlScrollableContent;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.binnie.core.gui.window.Panel;

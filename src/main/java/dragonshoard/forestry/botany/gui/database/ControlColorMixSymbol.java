@@ -10,7 +10,7 @@ import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.database.DatabaseConstants;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.IColorMix;
 import net.minecraft.client.gui.screens.Screen;

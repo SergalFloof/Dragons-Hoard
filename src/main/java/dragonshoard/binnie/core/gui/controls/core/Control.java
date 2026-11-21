@@ -7,7 +7,7 @@ import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.ITooltipHelp;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.Widget;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 
 import net.minecraft.world.item.TooltipFlag;

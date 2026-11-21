@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.api.gui.ITopLevelWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.events.EventWidget;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 
 import net.minecraft.client.Minecraft;
 

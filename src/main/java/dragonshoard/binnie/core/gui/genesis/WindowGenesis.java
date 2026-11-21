@@ -12,7 +12,7 @@ import dragonshoard.binnie.core.gui.controls.listbox.ControlTextOption;
 import dragonshoard.binnie.core.gui.controls.tab.ControlTabBar;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.events.EventValueChanged;
-import dragonshoard.binnie.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;

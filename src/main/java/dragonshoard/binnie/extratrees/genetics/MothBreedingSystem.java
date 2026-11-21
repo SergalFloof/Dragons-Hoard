@@ -4,7 +4,7 @@ import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.ITexture;
-import dragonshoard.binnie.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.ExtraTrees;
