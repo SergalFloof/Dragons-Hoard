@@ -29,7 +29,7 @@ import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
 import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.machines.power.PowerSystem;
 import dragonshoard.binnie.core.network.packet.MessageCraftGUI;
-import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IBinnieTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 

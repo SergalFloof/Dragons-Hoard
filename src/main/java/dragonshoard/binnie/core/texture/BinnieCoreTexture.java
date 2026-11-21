@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.texture;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IBinnieTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 

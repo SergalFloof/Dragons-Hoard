@@ -5,7 +5,7 @@ import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
-import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IBinnieTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 import dragonshoard.binnie.genetics.Genetics;

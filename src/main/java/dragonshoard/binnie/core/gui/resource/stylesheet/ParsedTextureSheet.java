@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.gui.resource.stylesheet;
 
-import dragonshoard.binnie.core.resource.BinnieResource;
+import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IBinnieTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 import net.minecraftforge.fml.relauncher.Side;
