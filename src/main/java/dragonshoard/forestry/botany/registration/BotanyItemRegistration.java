@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.botany.registration;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.design.items.ItemDesign;
 import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.items.CeramicItems;

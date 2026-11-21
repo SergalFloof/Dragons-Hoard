@@ -2,7 +2,7 @@
 package dragonshoard.forestry.botany.registration;
 
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.blocks.BlockCeramic;
 import dragonshoard.forestry.botany.blocks.BlockCeramicBrick;
 import dragonshoard.forestry.botany.blocks.BlockCeramicPatterned;

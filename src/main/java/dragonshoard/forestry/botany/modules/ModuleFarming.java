@@ -1,7 +1,7 @@
 package dragonshoard.forestry.botany.modules;
 
 ;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;

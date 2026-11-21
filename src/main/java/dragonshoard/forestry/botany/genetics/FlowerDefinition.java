@@ -3,7 +3,7 @@ package dragonshoard.forestry.botany.genetics;
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.botany.BotanyAPI;

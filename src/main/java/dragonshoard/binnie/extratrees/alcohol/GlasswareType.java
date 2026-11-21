@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.alcohol;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;

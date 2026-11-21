@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.machines.hatchery.window;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotArray;

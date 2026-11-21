@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.machines.errors;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.util.I18N;
 
 import javax.annotation.Nullable;

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.wood;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.wood.planks.ExtraTreePlanks;
 import dragonshoard.binnie.extratrees.wood.planks.ForestryPlanks;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;

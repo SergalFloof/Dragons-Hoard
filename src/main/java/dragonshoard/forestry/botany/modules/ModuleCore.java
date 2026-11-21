@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.modules;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;

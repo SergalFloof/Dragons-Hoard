@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;

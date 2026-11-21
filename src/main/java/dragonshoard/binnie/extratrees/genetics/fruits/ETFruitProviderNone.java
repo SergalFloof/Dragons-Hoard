@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.genetics.fruits;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;

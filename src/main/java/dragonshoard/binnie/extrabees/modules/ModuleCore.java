@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.modules;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeesFlowers;

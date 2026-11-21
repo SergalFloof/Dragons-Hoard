@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.blocks.property.PropertyETType;
 import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;

@@ -2,7 +2,7 @@
 package dragonshoard.forestry.botany.registration;
 
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.recipes.CeramicTileRecipe;
 import dragonshoard.forestry.botany.recipes.PigmentRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;

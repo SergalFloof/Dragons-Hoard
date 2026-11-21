@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.proxy;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extrabees.items.IItemModelProvider;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import com.google.common.base.Preconditions;

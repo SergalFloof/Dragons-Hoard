@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.genetics.gui.database;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.gui.database.DatabaseTab;
 import dragonshoard.binnie.core.gui.database.PageBranchOverview;
 import dragonshoard.binnie.core.gui.database.PageBranchSpecies;

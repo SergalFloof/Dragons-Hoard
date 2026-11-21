@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.blocks.wood;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.blocks.property.PropertyETWoodType;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
 import dragonshoard.binnie.extratrees.wood.WoodManager;

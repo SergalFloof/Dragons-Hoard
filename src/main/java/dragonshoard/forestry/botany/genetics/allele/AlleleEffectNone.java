@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.genetics.allele;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerEffect;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.genetics.IEffectData;

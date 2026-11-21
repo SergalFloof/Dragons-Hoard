@@ -1,7 +1,7 @@
 package dragonshoard.forestry.botany.genetics;
 
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;

@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.machines.storage;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.IInitializable;
 import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.util.RecipeUtil;

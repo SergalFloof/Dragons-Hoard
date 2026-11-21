@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.proxy;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.models.ModelManager;
 
 import net.minecraft.world.level.block.Block;

@@ -4,7 +4,7 @@ package dragonshoard.forestry.botany;
 
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;

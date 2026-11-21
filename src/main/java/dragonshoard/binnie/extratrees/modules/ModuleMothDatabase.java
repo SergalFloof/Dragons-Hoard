@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.modules;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.items.ItemMothDatabase;

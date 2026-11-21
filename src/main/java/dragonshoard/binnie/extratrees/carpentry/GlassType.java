@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.carpentry;
 
 import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import net.minecraft.block.Block;

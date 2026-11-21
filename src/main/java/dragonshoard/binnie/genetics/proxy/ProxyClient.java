@@ -1,6 +1,6 @@
 package dragonshoard.binnie.genetics.proxy;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.models.ModelManager;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;

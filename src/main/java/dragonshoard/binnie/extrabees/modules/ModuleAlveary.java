@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extrabees.modules;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.Mods;
 import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.modules.BlankModule;

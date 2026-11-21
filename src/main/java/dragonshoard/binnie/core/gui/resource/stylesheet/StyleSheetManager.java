@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.gui.resource.stylesheet;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
 

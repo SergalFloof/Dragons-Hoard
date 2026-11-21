@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.blocks.decor;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
 import net.minecraft.init.Blocks;

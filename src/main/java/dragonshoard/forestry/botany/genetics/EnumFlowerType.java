@@ -1,7 +1,7 @@
 package dragonshoard.forestry.botany.genetics;
 
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
 import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.core.IModelManager;

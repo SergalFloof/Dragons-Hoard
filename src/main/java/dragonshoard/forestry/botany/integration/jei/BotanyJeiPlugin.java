@@ -1,7 +1,7 @@
 package dragonshoard.forestry.botany.integration.jei;
 
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.botany.genetics.Flower;

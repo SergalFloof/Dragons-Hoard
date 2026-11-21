@@ -37,7 +37,7 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.arboriculture.ModuleArboriculture;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.blocks.property.PropertyETTypeFruit;
 import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 

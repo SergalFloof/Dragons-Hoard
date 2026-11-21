@@ -2,7 +2,7 @@
 package dragonshoard.forestry.botany.registration;
 
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.tile.TileCeramic;
 import dragonshoard.forestry.botany.tile.TileCeramicBrick;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;

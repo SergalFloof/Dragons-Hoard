@@ -2,7 +2,7 @@ package dragonshoard.binnie.extratrees;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.machines.errors.ErrorStateRegistry;

@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.blocks.properties;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
 import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.genetics.AlleleManager;

@@ -1,7 +1,7 @@
 package dragonshoard.binnie.genetics.modules;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.Mods;
 import dragonshoard.binnie.core.liquid.FluidContainerType;
 import dragonshoard.binnie.core.modules.BlankModule;

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.genetics;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.Mods;
 import dragonshoard.binnie.core.genetics.AlleleHelper;
 import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;

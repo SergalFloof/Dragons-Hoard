@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.modules;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.design.DesignHelper;
 import dragonshoard.binnie.design.api.IDesignSystem;

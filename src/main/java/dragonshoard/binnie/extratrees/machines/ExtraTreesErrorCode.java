@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.machines;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.EnumErrorType;
 import dragonshoard.binnie.core.machines.errors.IErrorStateDefinition;

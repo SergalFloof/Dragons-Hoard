@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.items.types;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.Mods;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.RecipeUtil;

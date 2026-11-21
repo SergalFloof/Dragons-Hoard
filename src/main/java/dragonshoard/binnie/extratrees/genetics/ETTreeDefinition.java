@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.genetics;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.gen.BinnieWorldGenTree;
 import dragonshoard.binnie.extratrees.gen.WorldGenAlder;
 import dragonshoard.binnie.extratrees.gen.WorldGenApple;

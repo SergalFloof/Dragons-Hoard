@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.proxy;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.models.ModelManager;
 import dragonshoard.binnie.extratrees.blocks.BlockETDecorativeLeaves;
 import dragonshoard.binnie.extratrees.blocks.BlockETDefaultLeaves;

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.design;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
 import dragonshoard.binnie.design.api.DesignAPI;

@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.machines;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.MachineComponent;

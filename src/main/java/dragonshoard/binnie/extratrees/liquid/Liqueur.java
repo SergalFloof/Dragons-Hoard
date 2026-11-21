@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.liquid;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.liquid.FluidContainerType;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.alcohol.CocktailLiquid;
