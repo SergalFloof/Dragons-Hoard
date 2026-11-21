@@ -1,6 +1,6 @@
 package dragonshoard.binnie.genetics.config;
 
-import dragonshoard.binnie.core.config.ConfigFile;
+import dragonshoard.forestry.core.config.ConfigFile;
 import dragonshoard.binnie.core.util.I18N;
 import net.minecraftforge.common.config.Configuration;
 
