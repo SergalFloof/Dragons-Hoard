@@ -18,7 +18,7 @@ public class ForestrySprite extends ForestryResource implements IBinnieSprite {
 
     public ForestrySprite(String modId, ResourceType type, String path) {
         super(modId, type, path);
-        TextureManagerForestry.getInstance().registerSpriteResource(this);
+        ForestryResourceManager.getInstance().registerSprite(this);
     }
 
     @OnlyIn(Dist.CLIENT)

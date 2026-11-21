@@ -1,12 +1,12 @@
 package dragonshoard.binnie.core.gui.resource.textures;
 
-import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.IBorder;
-import dragonshoard.binnie.core.api.gui.ITexture;
+
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
-
+import dragonshoard.forestry.api.core.gui.Alignment;
+import dragonshoard.forestry.api.core.gui.IBorder;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
+import dragonshoard.forestry.api.core.gui.ITexture;
 import net.minecraft.resources.ResourceLocation;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -17,18 +17,18 @@ public class Texture implements ITexture {
     private final Area area;
     private final Border padding;
     private final Border border;
-    private final IBinnieTexture binnieTexture;
+    private final IForestryTexture texture;
 
     public Texture(
             final Area area,
             final Border padding,
             final Border border,
-            final IBinnieTexture binnieTexture
+            final IForestryTexture binnieTexture
     ) {
         this.area = new Area(area);
         this.padding = new Border(padding);
         this.border = new Border(border);
-        this.binnieTexture = binnieTexture;
+        this.texture = binnieTexture;
     }
 
     @Override
@@ -44,7 +44,7 @@ public class Texture implements ITexture {
     @Override
     @OnlyIn(Dist.CLIENT)
     public ResourceLocation getResourceLocation() {
-        return this.binnieTexture.getTexture().getResourceLocation();
+        return this.texture.getTexture().getResourceLocation();
     }
 
     @Override
@@ -73,7 +73,7 @@ public class Texture implements ITexture {
                 this.area,
                 this.padding,
                 this.border,
-                this.binnieTexture
+                this.texture
         );
 
         if (crop.getBottom() > 0) {

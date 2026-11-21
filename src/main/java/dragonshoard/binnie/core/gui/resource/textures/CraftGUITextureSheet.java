@@ -1,41 +1,45 @@
 package dragonshoard.binnie.core.gui.resource.textures;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.resource.BinnieResource;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
-import dragonshoard.binnie.core.resource.ResourceType;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
 import javax.annotation.Nullable;
 
-public enum CraftGUITextureSheet implements IBinnieTexture {
-	CONTROLS("controls"),
-	PANEL("panels"),
-	SLOTS("slots");
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
+import dragonshoard.forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.render.ResourceType;
 
-	private final String name;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	@SideOnly(Side.CLIENT)
-	@Nullable
-	private BinnieResource resource;
+public enum CraftGUITextureSheet implements IForestryTexture {
+    CONTROLS("controls"),
+    PANEL("panels"),
+    SLOTS("slots");
 
-	CraftGUITextureSheet(final String name) {
-		this.name = name;
-	}
+    private final String name;
 
-	@Override
-	public String toString() {
-		return this.name;
-	}
+    @Nullable
+    private ForestryResource resource;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public BinnieResource getTexture() {
-		if (resource == null) {
-			resource = Binnie.RESOURCE.getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "craftgui-" + name);
-		}
-		return resource;
-	}
+    CraftGUITextureSheet(final String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return this.name;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public ForestryResource getTexture() {
+        if (this.resource == null) {
+            this.resource = new ForestryResource(
+                    Constants.CORE_MOD_ID,
+                    ResourceType.GUI,
+                    "craftgui-" + this.name + ".png"
+            );
+        }
+
+        return this.resource;
+    }
 }
