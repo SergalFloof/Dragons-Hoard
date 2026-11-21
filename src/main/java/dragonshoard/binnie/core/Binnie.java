@@ -1,9 +1,9 @@
 package dragonshoard.binnie.core;
 
 import dragonshoard.binnie.core.config.ManagerConfig;
-import dragonshoard.binnie.core.liquid.ManagerLiquid;
 import dragonshoard.binnie.core.machines.ManagerMachine;
 import dragonshoard.binnie.core.resource.ManagerResource;
+import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 
 import java.util.ArrayList;

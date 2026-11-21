@@ -3,14 +3,13 @@ package dragonshoard.forestry.botany.modules;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.liquid.ManagerLiquid;
 import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
-
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.core.fluids.ManagerLiquid;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;

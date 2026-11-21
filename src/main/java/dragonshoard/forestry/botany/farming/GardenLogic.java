@@ -350,7 +350,7 @@ public class GardenLogic extends FarmLogic {
             IFarmHousing housing
     ) {
         FluidStack water = Binnie.LIQUID.getFluidStack(
-                dragonshoard.binnie.core.liquid.ManagerLiquid.WATER,
+                dragonshoard.forestry.core.fluids.ManagerLiquid.WATER,
                 1000
         );
 

@@ -7,9 +7,7 @@ import javax.annotation.Nullable;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
-
-import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.liquid.FluidContainerType;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.utils.Translator;
 
@@ -35,13 +33,13 @@ public class FluidType {
     private BinnieFluid registeredFluid;
 
     public FluidType(String identifier, String unlocalizedName, int color) {
-        this.identifier = Constants.CORE_MOD_ID + "." + identifier;
+        this.identifier = Constants.MOD_ID + "." + identifier;
         this.unlocalizedName = unlocalizedName.toLowerCase();
         this.color = color;
         this.containerColor = color;
 
         ResourceLocation texture =
-                new ResourceLocation(Constants.CORE_MOD_ID, "blocks/liquids/blank");
+                new ResourceLocation(Constants.MOD_ID, "blocks/liquids/blank");
 
         this.textureFlowing = texture;
         this.textureStill = texture;
@@ -165,7 +163,7 @@ public class FluidType {
         return registeredFluid.getFluid();
     }
 
-    void setRegisteredFluid(BinnieFluid fluid) {
+    public void setRegisteredFluid(BinnieFluid fluid) {
         this.registeredFluid = fluid;
     }
 

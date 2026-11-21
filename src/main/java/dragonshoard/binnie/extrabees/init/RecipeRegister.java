@@ -2,7 +2,6 @@ package dragonshoard.binnie.extrabees.init;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.liquid.ManagerLiquid;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
@@ -12,6 +11,7 @@ import dragonshoard.binnie.extrabees.items.types.ExtraBeeItems;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;

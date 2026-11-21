@@ -6,6 +6,8 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 import java.io.File;
 import java.util.Set;
 
+import dragonshoard.forestry.core.modules.IConfigHandler;
+
 public interface IModuleContainer {
 
     /**

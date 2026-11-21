@@ -8,6 +8,7 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 
 import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.registration.FluidRegistration;
 
 public class FluidHandlerItemForestry extends FluidHandlerItemStack.Consumable {
 
@@ -26,14 +27,17 @@ public class FluidHandlerItemForestry extends FluidHandlerItemStack.Consumable {
             return false;
         }
 
-        switch (containerType) {
-            case CAPSULE:
-                return fluidStack.getFluid()
+        if (containerType == EnumContainerType.CAPSULE
+                && fluidStack.getFluid()
                         .getFluidType()
-                        .getTemperature(fluidStack) < 310.15;
-            default:
-                return true;
+                        .getTemperature(fluidStack) >= 310.15) {
+            return false;
         }
+
+        dragonshoard.forestry.core.fluids.FluidType binnieType =
+                FluidRegistration.getBinnieFluidType(fluidStack.getFluid());
+
+        return binnieType == null || binnieType.canPlaceIn(containerType);
     }
 
     @Override

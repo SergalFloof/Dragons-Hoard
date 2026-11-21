@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.config;
 
-import dragonshoard.binnie.core.modules.IConfigHandler;
-import dragonshoard.binnie.core.modules.ModuleContainer;
+import dragonshoard.forestry.core.modules.IConfigHandler;
+import dragonshoard.forestry.core.modules.ModuleContainer;
 import net.minecraftforge.common.config.Configuration;
 
 import java.io.File;

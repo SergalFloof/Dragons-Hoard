@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.liquid;
+package dragonshoard.forestry.core.fluids;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -8,9 +8,6 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.forestry.core.fluids.BinnieFluid;
-import dragonshoard.forestry.core.fluids.FluidType;
-import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -150,7 +147,7 @@ public class ManagerLiquid {
 
         references.block = blocks.register(
                 registryName,
-                () -> new BlockBinnieFluid(
+                () -> new BlockForestryFluid(
                         references.source,
                         BlockBehaviour.Properties.of()
                                 .noCollission()

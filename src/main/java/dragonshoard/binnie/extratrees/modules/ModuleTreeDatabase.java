@@ -2,14 +2,14 @@ package dragonshoard.binnie.extratrees.modules;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.liquid.ManagerLiquid;
 import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.items.ItemArboristDatabase;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.ICarpenterManager;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.core.fluids.ManagerLiquid;
+import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;

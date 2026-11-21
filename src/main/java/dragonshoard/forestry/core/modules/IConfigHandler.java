@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.modules;
+package dragonshoard.forestry.core.modules;
 
 public interface IConfigHandler {
 
