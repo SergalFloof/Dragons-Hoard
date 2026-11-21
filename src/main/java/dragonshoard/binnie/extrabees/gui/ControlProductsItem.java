@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extrabees.gui;
 
-import dragonshoard.binnie.core.gui.controls.ControlText;
-import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlOption;
 import dragonshoard.binnie.core.gui.database.DatabaseConstants;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
+import dragonshoard.forestry.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.util.I18N;

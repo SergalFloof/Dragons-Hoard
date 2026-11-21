@@ -1,7 +1,7 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
 import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;

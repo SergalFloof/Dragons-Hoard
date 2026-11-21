@@ -1,10 +1,10 @@
 package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.ControlText;
-import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 
 public class PageSpeciesResultant extends PageSpecies {
 	private final ControlText title;

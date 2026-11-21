@@ -2,11 +2,11 @@ package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.TimeUtil;
 import dragonshoard.binnie.genetics.api.analyst.AnalystConstants;

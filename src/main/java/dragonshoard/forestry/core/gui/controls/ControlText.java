@@ -1,7 +1,8 @@
-package dragonshoard.binnie.core.gui.controls;
+package dragonshoard.forestry.core.gui.controls;
 
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IPoint;
+
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.controls.core.Control;

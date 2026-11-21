@@ -2,8 +2,8 @@ package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.controls.ControlText;
-import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
+import dragonshoard.forestry.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;

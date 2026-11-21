@@ -2,10 +2,10 @@ package dragonshoard.forestry.botany.genetics.gui.analyst;
 
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.TimeUtil;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;

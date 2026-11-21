@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.api.gui.ITexture;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextEdit;
 import dragonshoard.binnie.core.gui.controls.button.ControlButton;
 import dragonshoard.binnie.core.gui.controls.core.Control;

@@ -2,7 +2,7 @@ package dragonshoard.binnie.extrabees.machines.mutator.window;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.Window;

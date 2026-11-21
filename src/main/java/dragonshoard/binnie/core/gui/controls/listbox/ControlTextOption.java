@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.controls.listbox;
 
-import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.events.EventWidget;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.forestry.core.gui.controls.ControlText;
 
 public class ControlTextOption<T> extends ControlOption<T> {
 	protected ControlText textWidget;

@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extratrees.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.database.ControlSpeciesBox;
 import dragonshoard.binnie.core.gui.database.DatabaseTab;
 import dragonshoard.binnie.core.gui.database.PageAbstract;
 import dragonshoard.binnie.core.gui.database.WindowAbstractDatabase;
+import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.Window;

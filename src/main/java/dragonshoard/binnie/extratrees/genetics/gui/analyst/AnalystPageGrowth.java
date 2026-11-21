@@ -5,7 +5,6 @@ import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.TimeUtil;
@@ -15,6 +14,7 @@ import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import net.minecraft.util.text.TextFormatting;
 
 public class AnalystPageGrowth extends Control implements ITitledWidget {

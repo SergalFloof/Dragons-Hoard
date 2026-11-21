@@ -3,7 +3,7 @@ package dragonshoard.binnie.core.gui.controls.button;
 
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.events.EventButtonClicked;
 import dragonshoard.binnie.core.gui.events.EventMouse;
