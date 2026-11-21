@@ -3,9 +3,10 @@ package dragonshoard.forestry.botany.ceramic.brick;
 import com.google.common.base.Preconditions;
 
 
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -80,7 +81,7 @@ public class CeramicBrickPair {
             name += " & " + colorSecond.getFlowerColorAllele().getColorName();
         }
 
-        return I18N.localise("botany.ceramic.type." + type.getId() + ".name", name);
+        return Translator.translateToLocal("botany.ceramic.type." + type.getId() + ".name", name);
     }
 
     public int ordinal() {

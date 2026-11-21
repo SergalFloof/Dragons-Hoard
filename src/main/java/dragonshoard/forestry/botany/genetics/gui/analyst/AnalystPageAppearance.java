@@ -7,12 +7,13 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
 import dragonshoard.forestry.botany.gui.database.ControlColorDisplay;
 import dragonshoard.forestry.botany.models.FlowerSpriteManager;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlIconDisplay;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.util.I18N;
+
 
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
@@ -38,21 +39,21 @@ public class AnalystPageAppearance extends Control implements ITitledWidget {
         ControlColorDisplay primary = new ControlColorDisplay(
             this, getWidth() / 2 - 28, y, genome.getPrimaryColor()
         );
-        primary.addTooltip(I18N.localise(
+        primary.addTooltip(Translator.translateToLocal(
             AnalystConstants.APPEARANCE_KEY + ".primary"
         ));
 
         ControlColorDisplay secondary = new ControlColorDisplay(
             this, getWidth() / 2 - 8, y, genome.getSecondaryColor()
         );
-        secondary.addTooltip(I18N.localise(
+        secondary.addTooltip(Translator.translateToLocal(
             AnalystConstants.APPEARANCE_KEY + ".secondary"
         ));
 
         ControlColorDisplay stem = new ControlColorDisplay(
             this, getWidth() / 2 + 12, y, genome.getStemColor()
         );
-        stem.addTooltip(I18N.localise(
+        stem.addTooltip(Translator.translateToLocal(
             AnalystConstants.APPEARANCE_KEY + ".stem"
         ));
 
@@ -67,7 +68,7 @@ public class AnalystPageAppearance extends Control implements ITitledWidget {
 
     @Override
     public String getTitle() {
-        return I18N.localise(AnalystConstants.APPEARANCE_KEY + ".title");
+        return Translator.translateToLocal(AnalystConstants.APPEARANCE_KEY + ".title");
     }
 
     private static class FlowerIconDisplay extends ControlIconDisplay {

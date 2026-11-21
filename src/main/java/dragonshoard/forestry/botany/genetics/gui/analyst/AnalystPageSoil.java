@@ -11,7 +11,6 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
@@ -21,6 +20,7 @@ import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
 import dragonshoard.forestry.core.genetics.Tolerance;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 
@@ -54,7 +54,7 @@ public class AnalystPageSoil extends Control implements ITitledWidget {
         new ControlText(
             this,
             new Area(4, y, getWidth() - 8, 14),
-            I18N.localise(AnalystConstants.SOIL_KEY + ".tolerance.moisture"),
+            Translator.translateToLocal(AnalystConstants.SOIL_KEY + ".tolerance.moisture"),
             TextJustification.MIDDLE_CENTER
         ).setColor(getColor());
 
@@ -67,7 +67,7 @@ public class AnalystPageSoil extends Control implements ITitledWidget {
         new ControlText(
             this,
             new Area(4, y, getWidth() - 8, 14),
-            I18N.localise(AnalystConstants.SOIL_KEY + ".tolerance.ph"),
+            Translator.translateToLocal(AnalystConstants.SOIL_KEY + ".tolerance.ph"),
             TextJustification.MIDDLE_CENTER
         ).setColor(getColor());
 
@@ -80,7 +80,7 @@ public class AnalystPageSoil extends Control implements ITitledWidget {
         new ControlText(
             this,
             new Area(4, y, getWidth() - 8, 14),
-            I18N.localise(AnalystConstants.SOIL_KEY + ".recommended"),
+            Translator.translateToLocal(AnalystConstants.SOIL_KEY + ".recommended"),
             TextJustification.MIDDLE_CENTER
         ).setColor(getColor());
 
@@ -161,7 +161,7 @@ public class AnalystPageSoil extends Control implements ITitledWidget {
         new ControlText(
             this,
             new Area(4, y, getWidth() - 8, 14),
-            I18N.localise(AnalystConstants.SOIL_KEY + ".other"),
+            Translator.translateToLocal(AnalystConstants.SOIL_KEY + ".other"),
             TextJustification.MIDDLE_CENTER
         ).setColor(getColor());
 
@@ -231,7 +231,7 @@ public class AnalystPageSoil extends Control implements ITitledWidget {
 
     @Override
     public String getTitle() {
-        return I18N.localise(AnalystConstants.SOIL_KEY + ".title");
+        return Translator.translateToLocal(AnalystConstants.SOIL_KEY + ".title");
     }
 
     private static class MoistureBar extends ControlToleranceBar<EnumMoisture> {

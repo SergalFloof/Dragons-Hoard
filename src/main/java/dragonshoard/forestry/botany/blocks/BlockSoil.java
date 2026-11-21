@@ -1,7 +1,6 @@
 package dragonshoard.forestry.botany.blocks;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
@@ -12,14 +11,11 @@ import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -153,7 +149,7 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
         }
 
         return ChatFormatting.GRAY
-            + I18N.localise("botany.ph")
+            + Translator.translateToLocal("botany.ph")
             + ": "
             + EnumHelper.getLocalisedName(acidity, withColor);
     }
@@ -170,7 +166,7 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
         }
 
         return ChatFormatting.GRAY
-            + I18N.localise("botany.moisture")
+            + Translator.translateToLocal("botany.moisture")
             + ": "
             + EnumHelper.getLocalisedName(moisture, withColor);
     }

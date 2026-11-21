@@ -1,7 +1,6 @@
 package dragonshoard.forestry.botany.blocks;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
@@ -10,6 +9,7 @@ import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.IBlockMetadata;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -137,7 +137,7 @@ public class BlockStainedGlass extends BlockMetadata
             TileEntityMetadata.getItemDamage(itemStack)
         );
 
-        return I18N.localise(
+        return Translator.translateToLocal(
             "botany.pigmented.glass.name",
             EnumHelper.getLocalisedName(color, false)
         );

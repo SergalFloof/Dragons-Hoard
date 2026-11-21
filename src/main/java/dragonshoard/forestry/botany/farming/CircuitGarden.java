@@ -5,7 +5,7 @@ import com.google.common.base.Preconditions;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
@@ -14,6 +14,7 @@ import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.core.circuits.Circuit;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 
@@ -52,15 +53,15 @@ public class CircuitGarden extends Circuit {
                 isManual,
                 fertilised,
                 icon,
-                I18N.localise(getUnlocalizedName())
+                Translator.translateToLocal(getUnlocalizedName())
         );
 
-        String info = I18N.localise("botany.moisture")
+        String info = Translator.translateToLocal("botany.moisture")
                 + ": " + EnumHelper.getLocalisedName(moisture, true)
                 + ChatFormatting.GRAY + ", ";
 
         if (ph != null) {
-            info += I18N.localise("botany.ph")
+            info += Translator.translateToLocal("botany.ph")
                     + ": " + EnumHelper.getLocalisedName(ph, true)
                     + ChatFormatting.GRAY + ", ";
         }
@@ -70,11 +71,11 @@ public class CircuitGarden extends Circuit {
                 : "for.dragonshoard.binnie.circuit.garden.unfertilized";
 
         info += (fertilised ? ChatFormatting.GREEN : ChatFormatting.RED)
-                + I18N.localise(fertilizedKey)
+                + Translator.translateToLocal(fertilizedKey)
                 + ChatFormatting.GRAY;
 
         addTooltipString(
-                I18N.localise(
+        		Translator.translateToLocal(
                         "for.dragonshoard.binnie.circuit.garden.info",
                         info
                 )
