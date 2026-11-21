@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
