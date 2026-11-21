@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.gui.resource.stylesheet;
+package dragonshoard.forestry.core.gui.resource.stylesheet;
 
 import dragonshoard.forestry.api.core.gui.IForestryTexture;
 import dragonshoard.forestry.core.render.ForestryResource;

@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.gui.resource.textures;
+package dragonshoard.forestry.core.gui.resource.textures;
 
 
 import dragonshoard.binnie.core.gui.geometry.Area;

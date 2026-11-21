@@ -3,12 +3,12 @@ package dragonshoard.binnie.core.gui.controls;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

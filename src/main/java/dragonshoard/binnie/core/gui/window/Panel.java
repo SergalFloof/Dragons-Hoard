@@ -2,10 +2,10 @@ package dragonshoard.binnie.core.gui.window;
 
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

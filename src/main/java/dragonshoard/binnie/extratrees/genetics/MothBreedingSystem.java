@@ -5,7 +5,6 @@ import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.ITexture;
 import dragonshoard.binnie.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.ExtraTrees;
@@ -25,6 +24,7 @@ import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.Tolerance;
+import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 

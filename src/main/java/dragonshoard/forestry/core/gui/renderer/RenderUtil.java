@@ -1,21 +1,17 @@
-package dragonshoard.binnie.core.gui.renderer;
+package dragonshoard.forestry.core.gui.renderer;
 
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
-import dragonshoard.forestry.api.core.ForestryAPI;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.Material;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;

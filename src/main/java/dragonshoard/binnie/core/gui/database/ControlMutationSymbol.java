@@ -9,13 +9,12 @@ import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITextureSheet;
-import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
-import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
-
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITextureSheet;
+import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
+import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraftforge.api.distmarker.Dist;

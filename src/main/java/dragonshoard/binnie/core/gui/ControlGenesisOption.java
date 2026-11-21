@@ -4,8 +4,8 @@ import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
 import dragonshoard.binnie.core.gui.controls.listbox.ControlOption;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.genetics.Gene;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

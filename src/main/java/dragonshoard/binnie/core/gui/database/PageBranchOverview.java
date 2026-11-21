@@ -3,10 +3,9 @@ package dragonshoard.binnie.core.gui.database;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextCentered;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IClassification;
-
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import net.minecraft.ChatFormatting;
 
 import net.minecraftforge.api.distmarker.Dist;

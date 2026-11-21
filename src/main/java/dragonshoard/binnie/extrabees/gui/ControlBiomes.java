@@ -1,13 +1,13 @@
 package dragonshoard.binnie.extrabees.gui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBee;

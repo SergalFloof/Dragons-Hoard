@@ -2,9 +2,9 @@ package dragonshoard.binnie.genetics.gui.punnett;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IForestryTexture;
 import dragonshoard.binnie.core.resource.ResourceType;

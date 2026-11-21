@@ -5,6 +5,8 @@ import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.binnie.core.gui.Attribute;
@@ -15,8 +17,6 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftTooltip;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.util.I18N;
 
 import net.minecraft.ChatFormatting;

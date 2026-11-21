@@ -2,13 +2,13 @@ package dragonshoard.binnie.core.gui.controls;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.genetics.Tolerance;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.api.core.EnumTemperature;
 
 import net.minecraft.ChatFormatting;

@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.gui.geometry;
 
-import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.IBorder;
+import dragonshoard.forestry.api.core.gui.Alignment;
+import dragonshoard.forestry.api.core.gui.IBorder;
 
 public class Border implements IBorder {
 	public static final Border ZERO = new Border(0);

@@ -1,6 +1,7 @@
 package dragonshoard.binnie.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
@@ -11,7 +12,6 @@ import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.CustomSlot;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftTooltip;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraftforge.api.distmarker.Dist;

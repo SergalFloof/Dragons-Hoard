@@ -1,11 +1,11 @@
 package dragonshoard.binnie.genetics.gui.analyst;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.util.ITooltipFlag;

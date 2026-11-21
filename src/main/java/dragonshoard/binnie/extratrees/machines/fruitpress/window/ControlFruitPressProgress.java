@@ -1,6 +1,9 @@
 package dragonshoard.binnie.extratrees.machines.fruitpress.window;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
+import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.events.EventMouse;
@@ -8,9 +11,6 @@ import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.ContainerCraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
-import dragonshoard.binnie.core.gui.resource.textures.Texture;
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.binnie.extratrees.machines.fruitpress.FruitPressMachine;
 import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;

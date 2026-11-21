@@ -1,13 +1,13 @@
 package dragonshoard.binnie.genetics.gui.analyst;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.scroll.ControlScrollBar;
 import dragonshoard.binnie.core.gui.controls.scroll.ControlScrollableContent;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.gui.window.Panel;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

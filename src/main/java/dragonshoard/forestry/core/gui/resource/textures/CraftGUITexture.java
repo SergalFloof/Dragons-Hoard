@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.gui.resource.textures;
+package dragonshoard.forestry.core.gui.resource.textures;
 
 public enum CraftGUITexture {
 	WINDOW("window"),

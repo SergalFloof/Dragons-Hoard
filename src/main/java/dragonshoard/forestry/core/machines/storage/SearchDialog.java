@@ -1,6 +1,8 @@
 package dragonshoard.forestry.core.machines.storage;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.ControlCheckbox;
 import dragonshoard.binnie.core.gui.controls.ControlTextEdit;
@@ -12,9 +14,6 @@ import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Dialog;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BlockItem;

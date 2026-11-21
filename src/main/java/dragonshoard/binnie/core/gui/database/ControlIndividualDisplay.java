@@ -12,14 +12,13 @@ import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.util.I18N;
 
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
-
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.TooltipFlag;
 

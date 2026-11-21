@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.geometry;
 
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IBorder;
-import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.IBorder;
+import dragonshoard.forestry.api.core.gui.IPoint;
 
 public final class Area implements IArea {
 	private IPoint pos;
