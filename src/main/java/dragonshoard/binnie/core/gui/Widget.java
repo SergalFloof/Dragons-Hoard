@@ -1,16 +1,17 @@
 package dragonshoard.binnie.core.gui;
 
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.ITopLevelWidget;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.ITopLevelWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.api.gui.IWidgetAttribute;
-import dragonshoard.binnie.core.api.gui.RenderStage;
-import dragonshoard.binnie.core.api.gui.events.Event;
-import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.api.gui.events.OnEventHandler;
+import dragonshoard.forestry.api.core.gui.IWidgetAttribute;
+import dragonshoard.forestry.api.core.gui.RenderStage;
+import dragonshoard.forestry.api.core.gui.events.Event;
+import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
+import dragonshoard.forestry.api.core.gui.events.OnEventHandler;
 import dragonshoard.binnie.core.gui.events.EventHandler;
 import dragonshoard.binnie.core.gui.events.EventWidget;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import net.minecraftforge.fml.relauncher.Side;

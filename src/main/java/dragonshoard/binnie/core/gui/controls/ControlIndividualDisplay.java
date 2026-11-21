@@ -3,13 +3,12 @@ package dragonshoard.binnie.core.gui.controls;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.ITooltip;
-import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IIndividual;
-
+import dragonshoard.forestry.core.gui.ITooltip;
+import dragonshoard.forestry.core.gui.Tooltip;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 

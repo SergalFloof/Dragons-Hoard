@@ -1,9 +1,9 @@
 package dragonshoard.binnie.core.gui.database;
 
-import dragonshoard.binnie.core.gui.ITooltipHelp;
-import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.AbstractMod;
+import dragonshoard.forestry.core.gui.ITooltipHelp;
+import dragonshoard.forestry.core.gui.Tooltip;
 import net.minecraft.world.item.TooltipFlag;
 
 public class DatabaseTab implements ITooltipHelp {

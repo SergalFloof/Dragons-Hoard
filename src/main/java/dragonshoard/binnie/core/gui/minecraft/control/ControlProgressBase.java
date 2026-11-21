@@ -6,7 +6,7 @@ import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.core.machines.power.ProcessInfo;
 import dragonshoard.forestry.core.gui.Attribute;
-import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.util.I18N;

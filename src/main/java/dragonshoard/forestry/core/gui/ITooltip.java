@@ -1,12 +1,11 @@
-package dragonshoard.binnie.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.world.item.TooltipFlag;
-
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public interface ITooltipHelp {
+public interface ITooltip {
 
     @OnlyIn(Dist.CLIENT)
-    void getHelpTooltip(Tooltip tooltip, TooltipFlag tooltipFlag);
+    void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag);
 }

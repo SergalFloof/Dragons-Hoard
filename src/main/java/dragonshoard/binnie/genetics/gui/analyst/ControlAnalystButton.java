@@ -6,7 +6,7 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import net.minecraft.client.renderer.GlStateManager;

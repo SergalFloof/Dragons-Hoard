@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;

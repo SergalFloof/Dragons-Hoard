@@ -3,8 +3,8 @@ package dragonshoard.binnie.core.gui.controls.tab;
 
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.ITooltip;
-import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.forestry.core.gui.ITooltip;
+import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;
 import dragonshoard.binnie.core.gui.events.EventMouse;

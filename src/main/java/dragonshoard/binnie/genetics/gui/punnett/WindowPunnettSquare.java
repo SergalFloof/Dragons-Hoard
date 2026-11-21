@@ -7,7 +7,7 @@ import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IForestryTexture;
-import dragonshoard.binnie.core.resource.ResourceType;
+import dragonshoard.forestry.core.render.ResourceType;
 import dragonshoard.binnie.genetics.Genetics;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

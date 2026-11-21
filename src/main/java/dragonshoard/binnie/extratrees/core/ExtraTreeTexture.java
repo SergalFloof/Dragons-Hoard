@@ -3,7 +3,7 @@ package dragonshoard.binnie.extratrees.core;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.binnie.core.resource.IForestryTexture;
-import dragonshoard.binnie.core.resource.ResourceType;
+import dragonshoard.forestry.core.render.ResourceType;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

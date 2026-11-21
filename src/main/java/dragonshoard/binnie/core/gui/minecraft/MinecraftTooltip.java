@@ -1,7 +1,6 @@
 package dragonshoard.binnie.core.gui.minecraft;
 
-import dragonshoard.binnie.core.gui.Tooltip;
-
+import dragonshoard.forestry.core.gui.Tooltip;
 import net.minecraft.ChatFormatting;
 
 public class MinecraftTooltip extends Tooltip {

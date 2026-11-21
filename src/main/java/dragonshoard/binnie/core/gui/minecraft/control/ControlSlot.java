@@ -9,7 +9,7 @@ import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.inventory.MachineSide;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.Tooltip;
+import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;

@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.gui.minecraft.control;
 
-import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftTooltip;
+import dragonshoard.forestry.core.gui.Tooltip;
 
 public enum EnumHighlighting {
 	ERROR,
