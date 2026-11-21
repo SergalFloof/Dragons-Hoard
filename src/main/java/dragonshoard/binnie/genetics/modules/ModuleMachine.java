@@ -1,9 +1,9 @@
 package dragonshoard.binnie.genetics.modules;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.MachineGroup;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
 import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.binnie.genetics.CreativeTabGenetics;

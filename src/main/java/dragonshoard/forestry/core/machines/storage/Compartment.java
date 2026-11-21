@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.machines.storage;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.machines.IMachineType;
+import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.world.item.ItemStack;

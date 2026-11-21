@@ -2,7 +2,6 @@ package dragonshoard.forestry.core.machines;
 
 import com.google.common.base.Preconditions;
 
-import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import net.minecraft.core.BlockPos;

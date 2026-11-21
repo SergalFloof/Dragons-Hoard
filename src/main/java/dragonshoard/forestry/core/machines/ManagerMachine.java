@@ -1,10 +1,6 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.forestry.core.machines.MachineComponent;
-import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
-import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
 import dragonshoard.forestry.core.machines.render.RenderTESRMachine;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;

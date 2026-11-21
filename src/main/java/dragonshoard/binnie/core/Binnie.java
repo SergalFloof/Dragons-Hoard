@@ -1,10 +1,10 @@
 package dragonshoard.binnie.core;
 
 
-import dragonshoard.binnie.core.machines.ManagerMachine;
 import dragonshoard.binnie.core.resource.ManagerResource;
 import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.machines.ManagerMachine;
 
 import java.util.ArrayList;
 import java.util.List;

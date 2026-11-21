@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.machines;
 
-import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.binnie.extrabees.machines.frame.AlvearyFrame;
@@ -11,6 +10,7 @@ import dragonshoard.binnie.extrabees.machines.rainshield.AlvearyRainShield;
 import dragonshoard.binnie.extrabees.machines.stimulator.AlvearyStimulator;
 import dragonshoard.binnie.extrabees.machines.transmission.AlvearyTransmission;
 import dragonshoard.binnie.extrabees.modules.ModuleAlveary;
+import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.MachinePackage;

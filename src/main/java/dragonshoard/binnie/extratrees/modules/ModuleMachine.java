@@ -2,8 +2,8 @@ package dragonshoard.binnie.extratrees.modules;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.MachineGroup;
 import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.binnie.extratrees.ExtraTrees;

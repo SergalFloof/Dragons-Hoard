@@ -1,8 +1,8 @@
 package dragonshoard.binnie.design.gui;
 
-import dragonshoard.binnie.core.machines.ManagerMachine;
 import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.binnie.design.api.IDesignerType;
+import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 

@@ -1,12 +1,12 @@
 package dragonshoard.binnie.extratrees.machines;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.component.IInteraction;
-import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.brewery.BreweryMachine;

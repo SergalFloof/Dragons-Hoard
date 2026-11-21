@@ -1,8 +1,8 @@
 package dragonshoard.binnie.genetics.machine;
 
-import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.genetics.machine.splicer.PackageSplicer;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
+import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.item.ItemStack;
 

@@ -4,7 +4,7 @@ package dragonshoard.forestry.botany.modules;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.BlockMachine;
 import dragonshoard.forestry.core.machines.ItemMachine;
-import dragonshoard.binnie.core.machines.MachineGroup;
+import dragonshoard.forestry.core.machines.MachineGroup;
 import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.binnie.core.util.RecipeUtil;
 

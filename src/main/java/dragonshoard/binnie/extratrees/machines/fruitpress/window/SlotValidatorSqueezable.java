@@ -1,8 +1,8 @@
 package dragonshoard.binnie.extratrees.machines.fruitpress.window;
 
-import dragonshoard.binnie.core.machines.ManagerMachine;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
+import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 

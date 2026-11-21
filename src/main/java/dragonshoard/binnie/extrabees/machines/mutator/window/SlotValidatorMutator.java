@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extrabees.machines.mutator.window;
 
-import dragonshoard.binnie.core.machines.ManagerMachine;
 import dragonshoard.binnie.extrabees.utils.AlvearyMutationHandler;
+import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 

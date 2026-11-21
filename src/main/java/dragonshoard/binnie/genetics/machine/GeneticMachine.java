@@ -1,11 +1,11 @@
 package dragonshoard.binnie.genetics.machine;
 
-import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.genetics.machine.inoculator.PackageInoculator;
 import dragonshoard.binnie.genetics.machine.isolator.PackageIsolator;
 import dragonshoard.binnie.genetics.machine.polymeriser.PackagePolymeriser;
 import dragonshoard.binnie.genetics.machine.sequencer.PackageSequencer;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
+import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.item.ItemStack;
