@@ -1,6 +1,8 @@
 package dragonshoard.binnie.core.machines.errors;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.errors.EnumErrorType;
+import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
 import dragonshoard.binnie.core.util.I18N;
 
 import javax.annotation.Nullable;

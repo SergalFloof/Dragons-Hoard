@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.errors;
+package dragonshoard.forestry.core.machines.errors;
 
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;

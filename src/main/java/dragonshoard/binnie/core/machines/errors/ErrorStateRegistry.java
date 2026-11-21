@@ -3,6 +3,8 @@ package dragonshoard.binnie.core.machines.errors;
 import java.util.HashMap;
 import java.util.Map;
 
+import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
+
 public class ErrorStateRegistry {
 	private static final Map<String, IErrorStateDefinition> states = new HashMap<>();
 

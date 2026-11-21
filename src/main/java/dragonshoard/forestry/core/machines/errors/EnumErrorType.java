@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.errors;
+package dragonshoard.forestry.core.machines.errors;
 
 public enum EnumErrorType {
 	NONE,
