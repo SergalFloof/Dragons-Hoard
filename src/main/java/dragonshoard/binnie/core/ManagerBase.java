@@ -1,6 +1,8 @@
 package dragonshoard.binnie.core;
 
-public abstract class ManagerBase implements IInitializable {
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
+
+public abstract class ManagerBase implements IModuleLifecycle {
 
     protected ManagerBase() {
         Binnie.MANAGERS.add(this);

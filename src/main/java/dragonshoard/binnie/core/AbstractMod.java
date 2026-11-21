@@ -5,6 +5,7 @@ import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;
 import dragonshoard.binnie.core.network.IPacketProvider;
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 
 import com.google.common.base.Preconditions;
@@ -20,9 +21,9 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractMod implements IPacketProvider, IInitializable {
+public abstract class AbstractMod implements IPacketProvider, IModuleLifecycle {
 
-    protected final List<IInitializable> modules;
+    protected final List<IModuleLifecycle> modules;
 
     @Nullable
     private SimpleChannel wrapper;
@@ -78,7 +79,7 @@ public abstract class AbstractMod implements IPacketProvider, IInitializable {
     public void init() {
         getProxy().init();
 
-        for (IInitializable module : modules) {
+        for (IModuleLifecycle module : modules) {
             module.init();
         }
 
@@ -89,12 +90,12 @@ public abstract class AbstractMod implements IPacketProvider, IInitializable {
     public void postInit() {
         getProxy().postInit();
 
-        for (IInitializable module : modules) {
+        for (IModuleLifecycle module : modules) {
             module.postInit();
         }
     }
 
-    protected final void addModule(final IInitializable init) {
+    protected final void addModule(final IModuleLifecycle init) {
         modules.add(init);
         MinecraftForge.EVENT_BUS.register(init);
     }
@@ -119,7 +120,7 @@ public abstract class AbstractMod implements IPacketProvider, IInitializable {
 
         getProxy().preInit();
 
-        for (IInitializable module : modules) {
+        for (IModuleLifecycle module : modules) {
             module.preInit();
         }
 
@@ -136,7 +137,7 @@ public abstract class AbstractMod implements IPacketProvider, IInitializable {
     }
 
     private void onLoadComplete(final FMLLoadCompleteEvent event) {
-        for (IInitializable module : modules) {
+        for (IModuleLifecycle module : modules) {
             module.postInit();
         }
     }

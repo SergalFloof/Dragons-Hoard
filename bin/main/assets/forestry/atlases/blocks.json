@@ -14,6 +14,31 @@
       "type": "directory",
       "source": "block/farm",
       "prefix": "block/farm/"
+    },
+{
+      "type": "minecraft:directory",
+      "source": "items",
+      "prefix": "items/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "blocks",
+      "prefix": "blocks/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "gui",
+      "prefix": "gui/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "fx",
+      "prefix": "fx/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "entities",
+      "prefix": "entities/"
     }
   ]
 }
