@@ -10,7 +10,7 @@ public class AlleleETFruit extends AlleleCategorized implements IAlleleFruit {
 	private final IFruitProvider provider;
 
 	public AlleleETFruit(String name, IFruitProvider provider) {
-		super(dragonshoard.binnie.core.Constants.EXTRA_TREES_MOD_ID, "fruit", name, true);
+		super(dragonshoard.forestry.core.Constants.EXTRA_TREES_MOD_ID, "fruit", name, true);
 		this.provider = provider;
 	}
 

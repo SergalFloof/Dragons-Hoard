@@ -19,6 +19,7 @@ import dragonshoard.binnie.core.util.MigrationUtil;
 import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.modules.IModuleContainer;
+import dragonshoard.forestry.core.Constants;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.items.ItemFieldKit;
 import dragonshoard.forestry.core.items.ItemGenesis;

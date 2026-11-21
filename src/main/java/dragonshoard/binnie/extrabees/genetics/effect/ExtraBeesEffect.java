@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.genetics.effect;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeesFlowers;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
@@ -12,6 +11,7 @@ import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.render.ParticleRender;
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;

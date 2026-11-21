@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.circuit;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extrabees.utils.BeeModifierLogic;
 import dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier;
@@ -8,6 +7,7 @@ import dragonshoard.binnie.extrabees.utils.EnumBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
+import dragonshoard.forestry.core.ModId;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

@@ -1,8 +1,7 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.ModId;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

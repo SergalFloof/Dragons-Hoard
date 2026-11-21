@@ -1,7 +1,6 @@
 package dragonshoard.forestry.core.machines.errors;
 
-import dragonshoard.binnie.core.ModId;
-
+import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.machines.inventory.Validator;
 import dragonshoard.forestry.core.utils.Translator;
 

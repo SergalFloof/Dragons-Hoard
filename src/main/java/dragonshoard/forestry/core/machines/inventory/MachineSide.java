@@ -1,8 +1,7 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.ModId;
 import net.minecraft.core.Direction;
 
 import java.util.ArrayList;

@@ -1,7 +1,6 @@
 package dragonshoard.binnie.extratrees.genetics;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
 import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.ITexture;
@@ -22,6 +21,7 @@ import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
 import dragonshoard.forestry.api.lepidopterology.ILepidopteristTracker;
+import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.Tolerance;

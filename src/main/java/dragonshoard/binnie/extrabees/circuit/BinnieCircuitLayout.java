@@ -1,10 +1,10 @@
 package dragonshoard.binnie.extrabees.circuit;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.circuits.ICircuitSocketType;
+import dragonshoard.forestry.core.ModId;
 
 public class BinnieCircuitLayout implements ICircuitLayout {
 

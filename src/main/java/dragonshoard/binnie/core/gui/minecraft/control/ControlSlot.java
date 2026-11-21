@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.minecraft.control;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.inventory.MachineSide;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;

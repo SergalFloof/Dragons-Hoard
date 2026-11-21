@@ -1,6 +1,5 @@
 package dragonshoard.binnie.genetics.item;
 
-import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.api.genetics.IGene;
 import dragonshoard.binnie.core.api.genetics.IItemAnalysable;
 import dragonshoard.binnie.core.util.I18N;
@@ -22,6 +21,7 @@ import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
+import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.items.ItemCore;
 import net.minecraft.client.util.ITooltipFlag;

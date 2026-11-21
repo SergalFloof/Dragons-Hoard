@@ -1,13 +1,13 @@
 package dragonshoard.binnie.genetics.machine.lab;
 
+import static dragonshoard.forestry.core.Constants.GENETICS_MOD_ID;
+
 import dragonshoard.binnie.genetics.machine.GeneticMachine;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
-
-import static dragonshoard.binnie.core.Constants.GENETICS_MOD_ID;
 
 public class PackageLabMachine extends GeneticMachine.PackageGeneticBase {
 	public PackageLabMachine() {

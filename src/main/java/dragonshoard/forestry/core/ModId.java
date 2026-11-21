@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core;
+package dragonshoard.forestry.core;
 
 public enum ModId {
 	CORE(Constants.CORE_MOD_ID),
