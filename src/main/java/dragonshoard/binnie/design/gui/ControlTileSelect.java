@@ -1,6 +1,7 @@
 package dragonshoard.binnie.design.gui;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.CraftGUI;
@@ -15,7 +16,6 @@ import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import dragonshoard.binnie.core.machines.TileEntityMachine;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.design.EnumDesign;
 import dragonshoard.binnie.design.api.DesignAPI;

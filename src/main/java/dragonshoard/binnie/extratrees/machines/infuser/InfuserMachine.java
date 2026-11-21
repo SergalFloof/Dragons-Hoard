@@ -2,13 +2,13 @@ package dragonshoard.binnie.extratrees.machines.infuser;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.TileEntityMachine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.tileentity.TileEntity;
 
 public class InfuserMachine extends ExtraTreeMachine.PackageExtraTreeMachine implements IMachineInformation {

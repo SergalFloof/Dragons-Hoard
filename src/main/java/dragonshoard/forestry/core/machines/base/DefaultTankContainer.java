@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.base;
+package dragonshoard.forestry.core.machines.base;
 
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.core.machines.power.ITankMachine;

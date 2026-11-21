@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.machines.brewery;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.TileEntityMachine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;

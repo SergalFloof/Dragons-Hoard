@@ -5,7 +5,6 @@ import com.google.common.base.Preconditions;
 import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.MachineGroup;
-import dragonshoard.binnie.core.machines.TileEntityMachine;
 import dragonshoard.binnie.core.machines.component.IRender;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import net.minecraft.core.BlockPos;
