@@ -2,7 +2,7 @@
 package dragonshoard.forestry.core.genetics;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.ManagerBase;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 
 
 import com.google.common.base.Preconditions;
@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
-public class ManagerGenetics extends ManagerBase {
+public class ManagerGenetics extends ForestryManagerBase {
 
     private final Map<ISpeciesRoot, IBreedingSystem> BREEDING_SYSTEMS;
     private final List<IChromosomeType> invalidChromosomeTypes;

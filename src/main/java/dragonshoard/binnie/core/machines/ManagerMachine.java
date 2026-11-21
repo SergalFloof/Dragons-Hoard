@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.machines;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.ManagerBase;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.binnie.core.machines.inventory.ValidatorSprite;
 import dragonshoard.binnie.core.machines.render.RenderTESRMachine;
 import dragonshoard.forestry.api.core.INbtReadable;
@@ -20,7 +20,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-public class ManagerMachine extends ManagerBase {
+public class ManagerMachine extends ForestryManagerBase {
 
     private static ValidatorSprite spriteBee;
     private static ValidatorSprite spriteFrame;
