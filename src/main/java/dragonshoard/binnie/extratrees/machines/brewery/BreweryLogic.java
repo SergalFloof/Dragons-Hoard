@@ -2,7 +2,6 @@ package dragonshoard.binnie.extratrees.machines.brewery;
 
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
-import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.core.util.I18N;
@@ -10,6 +9,7 @@ import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryCrafting;
 import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.network.INetwork;
 
 import com.google.common.base.Preconditions;
 import net.minecraft.entity.player.EntityPlayer;

@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.network;
+package dragonshoard.forestry.core.machines.network;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;

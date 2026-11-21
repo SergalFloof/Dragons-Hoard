@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.component;
+package dragonshoard.forestry.core.machines.component;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

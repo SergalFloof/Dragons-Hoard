@@ -1,7 +1,6 @@
 package dragonshoard.binnie.extrabees.machines;
 
 import dragonshoard.binnie.core.machines.IMachineType;
-import dragonshoard.binnie.core.machines.component.IInteraction;
 import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.binnie.extrabees.machines.frame.AlvearyFrame;
@@ -15,6 +14,7 @@ import dragonshoard.binnie.extrabees.modules.ModuleAlveary;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.MachinePackage;
+import dragonshoard.forestry.core.machines.component.IInteraction;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

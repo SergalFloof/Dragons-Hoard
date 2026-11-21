@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.machines.stimulator;
 
-import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.extrabees.circuit.StimulatorCircuit;
 import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -10,6 +9,7 @@ import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitBoard;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.network.INetwork;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;

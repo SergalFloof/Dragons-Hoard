@@ -3,9 +3,6 @@ package dragonshoard.forestry.core.machines;
 import com.google.common.base.Preconditions;
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.machines.component.IInteraction;
-import dragonshoard.binnie.core.machines.component.IRender;
-import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.network.BinnieCorePacketID;
 import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.MessageBase;
@@ -14,6 +11,9 @@ import dragonshoard.binnie.core.network.packet.PacketPayload;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.core.machines.component.IInteraction;
+import dragonshoard.forestry.core.machines.component.IRender;
+import dragonshoard.forestry.core.machines.network.INetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

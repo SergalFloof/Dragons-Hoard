@@ -5,7 +5,6 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.gui.minecraft.control.EnumHighlighting;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
-import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.machines.power.IPoweredMachine;
 import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.core.machines.power.ITankMachine;
@@ -16,6 +15,7 @@ import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import dragonshoard.binnie.core.machines.transfer.TransferResult;
 import dragonshoard.binnie.core.network.packet.MessageContainerUpdate;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.network.INetwork;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Sets;

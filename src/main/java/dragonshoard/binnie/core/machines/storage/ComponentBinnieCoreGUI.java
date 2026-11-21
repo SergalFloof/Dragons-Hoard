@@ -2,9 +2,9 @@ package dragonshoard.binnie.core.machines.storage;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.gui.BinnieCoreGUI;
-import dragonshoard.binnie.core.machines.component.IInteraction;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineComponent;
+import dragonshoard.forestry.core.machines.component.IInteraction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;

@@ -1,11 +1,11 @@
 package dragonshoard.forestry.botany.machines;
 
 
-import dragonshoard.binnie.core.machines.component.IInteraction;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.gui.BotanyGUI;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineComponent;
+import dragonshoard.forestry.core.machines.component.IInteraction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
