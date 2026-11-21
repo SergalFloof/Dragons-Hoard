@@ -2,7 +2,9 @@
 package dragonshoard.forestry.core.render;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -14,6 +16,8 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
@@ -37,6 +41,9 @@ public class TextureManagerForestry implements ITextureManager {
 
     private static final TextureManagerForestry INSTANCE =
             new TextureManagerForestry();
+    
+    private final Map<ResourceLocation, ForestrySprite> resourceSprites =
+            new LinkedHashMap<>();
 
     private final List<ISpriteRegister> spriteRegisters = new ArrayList<>();
 
@@ -145,6 +152,33 @@ public class TextureManagerForestry implements ITextureManager {
 
         for (ISpriteRegister spriteRegister : spriteRegisters) {
             spriteRegister.registerSprites(this);
+        }
+    }
+    
+    /**
+     * Adds a resource sprite to the block atlas registration list.
+     */
+    public void registerSpriteResource(ForestrySprite sprite) {
+        resourceSprites.put(sprite, sprite);
+    }
+
+
+    /**
+     * Resolves resource sprites after the block atlas has been stitched.
+     */
+    @SubscribeEvent
+    public static void onTextureStitchPost(TextureStitchEvent.Post event) {
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+            return;
+        }
+
+        TextureAtlas atlas = event.getAtlas();
+
+        for (Map.Entry<ResourceLocation, ForestrySprite> entry :
+                INSTANCE.resourceSprites.entrySet()) {
+            entry.getValue().setSprite(
+                    atlas.getSprite(entry.getKey())
+            );
         }
     }
 
