@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.binnie.core.gui.window.Panel;
 

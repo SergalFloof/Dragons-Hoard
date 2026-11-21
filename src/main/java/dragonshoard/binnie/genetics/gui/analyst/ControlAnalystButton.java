@@ -4,7 +4,7 @@ import dragonshoard.binnie.core.api.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
-import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;

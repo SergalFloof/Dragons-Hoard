@@ -9,7 +9,7 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.power.IProcess;
-import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;

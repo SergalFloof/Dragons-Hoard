@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.gui.controls.listbox;
 
-import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.controls.core.IControlValue;

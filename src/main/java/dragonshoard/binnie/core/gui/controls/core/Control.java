@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.gui.controls.core;
 
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.ITooltipHelp;
 import dragonshoard.binnie.core.gui.Tooltip;

@@ -4,7 +4,7 @@ import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.gui.Alignment;
 import dragonshoard.binnie.core.api.gui.ITexture;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.gui.Attribute;
+import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextEdit;
