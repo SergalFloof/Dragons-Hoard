@@ -3,7 +3,7 @@ package dragonshoard.forestry.core.texture;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.core.gui.IForestryTexture;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ResourceType;

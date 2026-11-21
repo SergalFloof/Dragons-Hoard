@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.modules;
 
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.modules.IForestryModule;
 import dragonshoard.forestry.api.modules.IModuleContainer;

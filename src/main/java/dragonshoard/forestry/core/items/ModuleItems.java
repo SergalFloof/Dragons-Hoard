@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.items;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.core.IInitializable;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import net.minecraft.world.item.ItemStack;
