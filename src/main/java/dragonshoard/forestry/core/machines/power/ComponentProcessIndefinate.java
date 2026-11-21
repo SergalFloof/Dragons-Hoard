@@ -1,10 +1,10 @@
 package dragonshoard.forestry.core.machines.power;
 
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
-import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
+import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import net.minecraft.nbt.CompoundTag;
 

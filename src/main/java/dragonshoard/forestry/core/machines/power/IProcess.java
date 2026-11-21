@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines.power;
 
-import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
+import dragonshoard.forestry.core.machines.errors.IErrorStateSource;
 
 public interface IProcess extends IErrorStateSource {
 	float getEnergyPerTick();

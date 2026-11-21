@@ -1,12 +1,12 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
-import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.genetics.config.ConfigurationMain;
 import dragonshoard.binnie.genetics.genetics.GeneTracker;
 import dragonshoard.binnie.genetics.genetics.SequencerItem;
 import dragonshoard.binnie.genetics.item.GeneticsItems;
 import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcess;
 import dragonshoard.forestry.core.machines.power.IProcess;
 

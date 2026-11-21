@@ -1,12 +1,12 @@
 package dragonshoard.binnie.extratrees.machines.distillery;
 
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
-import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.binnie.extratrees.machines.distillery.recipes.DistilleryRecipeManager;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
+import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;

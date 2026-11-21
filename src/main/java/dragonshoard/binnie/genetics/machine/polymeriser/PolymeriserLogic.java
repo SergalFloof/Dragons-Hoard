@@ -1,11 +1,11 @@
 package dragonshoard.binnie.genetics.machine.polymeriser;
 
-import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.config.ConfigurationMain;
 import dragonshoard.binnie.genetics.genetics.Engineering;
 import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
 

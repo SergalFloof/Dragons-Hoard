@@ -1,7 +1,5 @@
 package dragonshoard.binnie.design.gui;
 
-import dragonshoard.binnie.core.machines.errors.ErrorState;
-import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
 import dragonshoard.binnie.design.Design;
 import dragonshoard.binnie.design.EnumDesign;
 import dragonshoard.binnie.design.api.IDesign;
@@ -10,6 +8,8 @@ import dragonshoard.binnie.design.api.IDesignerType;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.component.ComponentRecipe;
 import dragonshoard.forestry.core.machines.component.IComponentRecipe;
+import dragonshoard.forestry.core.machines.errors.ErrorState;
+import dragonshoard.forestry.core.machines.errors.IErrorStateSource;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;

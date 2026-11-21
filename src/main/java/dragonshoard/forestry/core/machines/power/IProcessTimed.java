@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines.power;
 
-import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
+import dragonshoard.forestry.core.machines.errors.IErrorStateSource;
 
 interface IProcessTimed extends IProcess, IErrorStateSource {
 	int getProcessLength();
