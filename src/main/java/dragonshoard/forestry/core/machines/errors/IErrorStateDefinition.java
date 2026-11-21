@@ -1,8 +1,9 @@
 package dragonshoard.forestry.core.machines.errors;
 
 import dragonshoard.binnie.core.ModId;
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.core.machines.inventory.Validator;
+import dragonshoard.forestry.core.utils.Translator;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -31,7 +32,7 @@ public interface IErrorStateDefinition {
 			} else {
 				validationString = validatorStrings.toString();
 			}
-			return I18N.localise(ModId.CORE, "errors.missing.validated.slot.desc", validationString);
+			return Translator.translateToLocal(ModId.CORE, "errors.missing.validated.slot.desc", validationString);
 		}
 	}
 

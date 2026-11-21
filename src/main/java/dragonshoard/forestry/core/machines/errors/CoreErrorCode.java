@@ -1,9 +1,7 @@
-package dragonshoard.binnie.core.machines.errors;
+package dragonshoard.forestry.core.machines.errors;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.machines.errors.EnumErrorType;
-import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 
 import javax.annotation.Nullable;
 
@@ -37,11 +35,11 @@ public enum CoreErrorCode implements IErrorStateDefinition {
 	}
 
 	public String getDescription() {
-		return I18N.localise("binniecore.errors." + name + ".desc");
+		return Translator.translateToLocal("binniecore.errors." + name + ".desc");
 	}
 
 	public String getName() {
-		return I18N.localise("binniecore.errors." + name + ".name");
+		return Translator.translateToLocal("binniecore.errors." + name + ".name");
 	}
 
 	@Override

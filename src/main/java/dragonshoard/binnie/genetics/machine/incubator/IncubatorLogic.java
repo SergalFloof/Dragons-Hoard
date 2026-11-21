@@ -1,11 +1,11 @@
 package dragonshoard.binnie.genetics.machine.incubator;
 
-import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import dragonshoard.binnie.core.machines.transfer.TransferResult;
 import dragonshoard.binnie.genetics.config.ConfigurationMain;
 import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessIndefinate;
 import dragonshoard.forestry.core.machines.power.IProcess;
