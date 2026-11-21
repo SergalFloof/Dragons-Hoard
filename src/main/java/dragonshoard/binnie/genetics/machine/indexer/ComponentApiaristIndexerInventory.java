@@ -1,8 +1,8 @@
 package dragonshoard.binnie.genetics.machine.indexer;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.SetList;
 import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;

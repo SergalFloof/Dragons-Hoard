@@ -3,12 +3,12 @@ package dragonshoard.binnie.core.gui.minecraft.control;
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.api.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.IChargedSlots;
 import dragonshoard.binnie.core.util.I18N;
 

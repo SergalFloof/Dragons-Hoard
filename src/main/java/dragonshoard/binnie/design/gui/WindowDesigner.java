@@ -1,6 +1,7 @@
 package dragonshoard.binnie.design.gui;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.controls.ControlTextEdit;
@@ -15,7 +16,6 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlErrorState;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.gui.window.Panel;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.design.api.IDesignerType;
 

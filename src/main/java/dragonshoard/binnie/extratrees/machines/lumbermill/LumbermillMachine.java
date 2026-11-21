@@ -1,7 +1,6 @@
 package dragonshoard.binnie.extratrees.machines.lumbermill;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
@@ -12,6 +11,7 @@ import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import dragonshoard.binnie.extratrees.machines.lumbermill.window.SlotValidatorLog;
 import dragonshoard.forestry.core.fluids.ManagerLiquid;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.tileentity.TileEntity;
 

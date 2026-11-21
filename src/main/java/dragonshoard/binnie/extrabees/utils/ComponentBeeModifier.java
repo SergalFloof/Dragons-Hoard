@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extrabees.utils;
 
-import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.MachineComponent;
 
 import javax.annotation.Nullable;
 

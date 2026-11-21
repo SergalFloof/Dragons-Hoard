@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.machines.render;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.TileEntityTESRMachine;
 import dragonshoard.binnie.core.machines.component.IRender;
+import dragonshoard.forestry.core.machines.Machine;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 

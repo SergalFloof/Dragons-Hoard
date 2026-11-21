@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.machines.power;
 
-import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.IMachine;
 
 public class ComponentProcessSetCost extends ComponentProcess {
 	private final int processLength;

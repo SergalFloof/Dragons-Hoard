@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
 import com.mojang.authlib.GameProfile;
 

@@ -1,12 +1,11 @@
 package dragonshoard.binnie.core.machines.power;
 
-import dragonshoard.binnie.core.machines.IMachine;
-import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.MachineComponent;
 import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;

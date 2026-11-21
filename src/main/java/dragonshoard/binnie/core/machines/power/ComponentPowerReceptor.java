@@ -1,11 +1,11 @@
 package dragonshoard.binnie.core.machines.power;
 
-import dragonshoard.binnie.core.machines.IMachine;
-import dragonshoard.binnie.core.machines.MachineComponent;
-
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.LinkedList;
+
+import dragonshoard.forestry.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.MachineComponent;
 
 public class ComponentPowerReceptor extends MachineComponent implements IPoweredMachine {
 

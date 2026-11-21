@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.machines.frame;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.extrabees.machines.TileExtraBeeAlveary;
 import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
 import dragonshoard.binnie.extrabees.utils.Utils;
@@ -12,6 +11,7 @@ import dragonshoard.forestry.api.apiculture.IBeeRoot;
 import dragonshoard.forestry.api.apiculture.IHiveFrame;
 import dragonshoard.forestry.api.multiblock.IAlvearyController;
 import dragonshoard.forestry.api.multiblock.IMultiblockLogicAlveary;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 

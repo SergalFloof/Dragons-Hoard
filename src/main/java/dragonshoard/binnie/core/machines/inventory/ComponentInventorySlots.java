@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.machines.inventory;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.binnie.core.util.NBTUtil;
 
 import net.minecraft.core.BlockPos;

@@ -1,10 +1,10 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.machines.IMachine;
-import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.component.IRender;
 import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.MachineComponent;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;

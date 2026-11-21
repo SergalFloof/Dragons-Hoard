@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extrabees.machines.mutator;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
 import dragonshoard.binnie.extrabees.machines.mutator.window.SlotValidatorMutator;
+import dragonshoard.forestry.core.machines.Machine;
 
 public class AlvearyMutator extends ExtraBeeMachines.AlvearyPackage implements IMachineInformation {
 	public static final int SLOT_MUTATOR = 0;

@@ -1,12 +1,12 @@
 package dragonshoard.binnie.extratrees.machines.fruitpress;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraftforge.fluids.FluidStack;
 
 public class FruitPressLogic extends ComponentProcessSetCost implements IProcess {

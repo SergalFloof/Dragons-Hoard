@@ -1,9 +1,8 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.machines.MachineUtil;
 import net.minecraft.world.Container;
 import net.minecraft.nbt.CompoundTag;
 

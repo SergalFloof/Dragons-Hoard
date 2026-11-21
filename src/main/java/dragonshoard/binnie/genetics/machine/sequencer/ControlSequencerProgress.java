@@ -1,6 +1,8 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.geometry.Area;
@@ -9,8 +11,6 @@ import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
 import dragonshoard.binnie.core.gui.window.Panel;
-import dragonshoard.binnie.core.machines.IMachine;
-import dragonshoard.binnie.core.machines.Machine;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 

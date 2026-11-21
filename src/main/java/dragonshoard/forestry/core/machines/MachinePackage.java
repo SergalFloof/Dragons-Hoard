@@ -2,7 +2,6 @@ package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.MachineGroup;
 
 

@@ -1,7 +1,6 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.component.IInteraction;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.IInventorySlots;

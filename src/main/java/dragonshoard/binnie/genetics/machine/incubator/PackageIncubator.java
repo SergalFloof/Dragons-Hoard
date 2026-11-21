@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.machine.incubator;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
@@ -9,6 +8,7 @@ import dragonshoard.binnie.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.binnie.genetics.machine.GeneticMachine;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.tileentity.TileEntity;
 

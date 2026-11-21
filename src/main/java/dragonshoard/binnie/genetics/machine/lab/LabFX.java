@@ -1,8 +1,8 @@
 package dragonshoard.binnie.genetics.machine.lab;
 
-import dragonshoard.binnie.core.machines.IMachine;
-import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.component.IRender;
+import dragonshoard.forestry.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.utils.EntityItemRenderer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;

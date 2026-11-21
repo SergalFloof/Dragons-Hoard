@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.machine.splicer;
 
 import dragonshoard.binnie.core.api.genetics.IGene;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.power.ComponentProcess;
 import dragonshoard.binnie.core.machines.power.IProcess;
@@ -13,6 +12,7 @@ import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;

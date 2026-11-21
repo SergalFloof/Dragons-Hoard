@@ -1,9 +1,9 @@
 package dragonshoard.binnie.genetics.machine.lab;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.TileEntityTESRMachine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.genetics.machine.GeneticMachine;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 

@@ -1,9 +1,8 @@
 package dragonshoard.binnie.core.gui.minecraft;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
-
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;

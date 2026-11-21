@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.machines.hatchery;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import dragonshoard.binnie.extrabees.machines.TileExtraBeeAlveary;
 import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
@@ -10,6 +9,7 @@ import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

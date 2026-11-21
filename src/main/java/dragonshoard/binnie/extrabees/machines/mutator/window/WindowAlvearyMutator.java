@@ -1,6 +1,7 @@
 package dragonshoard.binnie.extrabees.machines.mutator.window;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.binnie.core.gui.controls.ControlText;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.TextJustification;
@@ -8,7 +9,6 @@ import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.extrabees.utils.AlvearyMutationHandler;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

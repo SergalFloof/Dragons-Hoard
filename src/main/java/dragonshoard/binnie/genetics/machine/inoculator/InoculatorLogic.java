@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.machine.inoculator;
 
 import dragonshoard.binnie.core.api.genetics.IGene;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.power.ComponentProcess;
 import dragonshoard.binnie.core.machines.power.IProcess;
@@ -14,6 +13,7 @@ import dragonshoard.binnie.genetics.machine.splicer.Splicer;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IGenome;
 import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
 import net.minecraft.item.ItemStack;
 

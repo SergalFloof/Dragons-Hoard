@@ -1,9 +1,8 @@
 package dragonshoard.binnie.core.machines.inventory;
 
-import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.MachineComponent;
 import dragonshoard.binnie.core.machines.network.INetwork;
-
+import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.MachineComponent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.entity.player.Player;

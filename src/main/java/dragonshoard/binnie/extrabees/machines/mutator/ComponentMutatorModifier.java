@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extrabees.machines.mutator;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.extrabees.utils.AlvearyMutationHandler;
 import dragonshoard.binnie.extrabees.utils.ComponentBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.item.ItemStack;
 
 public class ComponentMutatorModifier extends ComponentBeeModifier implements IBeeModifier, IBeeListener {

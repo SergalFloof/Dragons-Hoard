@@ -1,6 +1,7 @@
 package dragonshoard.binnie.core.machines;
 
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;

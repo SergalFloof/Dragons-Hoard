@@ -1,7 +1,5 @@
 package dragonshoard.binnie.extrabees.machines;
 
-import dragonshoard.binnie.core.machines.IMachine;
-
 import com.mojang.authlib.GameProfile;
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
@@ -12,6 +10,7 @@ import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockController;
 import dragonshoard.forestry.api.multiblock.IMultiblockLogicAlveary;
 import dragonshoard.forestry.api.multiblock.MultiblockManager;
+import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;

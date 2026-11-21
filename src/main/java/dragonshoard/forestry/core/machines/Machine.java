@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
 import com.google.common.base.Preconditions;
 import com.mojang.authlib.GameProfile;
@@ -14,9 +14,6 @@ import dragonshoard.binnie.core.network.packet.PacketPayload;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.MachineUtil;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

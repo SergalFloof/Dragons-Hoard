@@ -2,6 +2,7 @@ package dragonshoard.binnie.extratrees.machines.distillery.window;
 
 import dragonshoard.binnie.core.api.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.binnie.core.gui.geometry.Area;
@@ -11,7 +12,6 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
 import net.minecraft.client.renderer.GlStateManager;

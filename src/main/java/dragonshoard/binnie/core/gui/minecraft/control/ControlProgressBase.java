@@ -2,11 +2,11 @@ package dragonshoard.binnie.core.gui.minecraft.control;
 
 import dragonshoard.binnie.core.ModId;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.binnie.core.gui.Attribute;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.core.machines.power.ProcessInfo;
 import dragonshoard.binnie.core.util.I18N;

@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.base;
 
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.core.machines.power.IPoweredMachine;
@@ -8,7 +7,7 @@ import dragonshoard.binnie.core.machines.power.ITankMachine;
 import dragonshoard.binnie.core.machines.power.PowerInfo;
 import dragonshoard.binnie.core.machines.power.PowerInterface;
 import dragonshoard.binnie.core.machines.power.TankInfo;
-
+import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;

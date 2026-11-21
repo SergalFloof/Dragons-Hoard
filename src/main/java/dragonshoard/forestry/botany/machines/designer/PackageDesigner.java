@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.machines.designer;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.Machine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.design.gui.ComponentDesignerRecipe;

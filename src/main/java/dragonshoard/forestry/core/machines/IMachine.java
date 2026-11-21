@@ -1,12 +1,9 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import javax.annotation.Nullable;
-
-import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.MachineUtil;
 
 import java.util.Collection;
 
