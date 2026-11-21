@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.machine.genepool;
 
 import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.MachineUtil;
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.inventory.IChargedSlots;
@@ -13,6 +12,7 @@ import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.machines.MachineUtil;
 import net.minecraft.item.ItemStack;
 
 public class GenepoolLogic extends ComponentProcessSetCost implements IProcess {

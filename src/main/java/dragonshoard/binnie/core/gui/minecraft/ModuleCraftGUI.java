@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.minecraft;
 
-import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
 
-public class ModuleCraftGUI implements IInitializable {
+public class ModuleCraftGUI implements IModuleLifecycle {
 	@Override
 	public void preInit() {
 		for (final GUIIcon icon : GUIIcon.values()) {

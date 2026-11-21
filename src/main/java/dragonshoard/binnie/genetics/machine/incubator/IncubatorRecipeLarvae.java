@@ -1,11 +1,11 @@
 package dragonshoard.binnie.genetics.machine.incubator;
 
 import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.machines.MachineUtil;
 import dragonshoard.binnie.genetics.item.GeneticLiquid;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.core.machines.MachineUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 

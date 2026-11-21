@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.machines.storage;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.util.RecipeUtil;
 
@@ -10,7 +10,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-public class ModuleStorage implements IInitializable {
+public class ModuleStorage implements IModuleLifecycle {
 
     @Override
     public void preInit() {

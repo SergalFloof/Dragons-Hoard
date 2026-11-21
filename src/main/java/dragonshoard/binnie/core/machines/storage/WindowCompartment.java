@@ -33,9 +33,8 @@ import dragonshoard.binnie.core.gui.window.Panel;
 import dragonshoard.binnie.core.gui.window.WindowMachine;
 import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.MachinePackage;
 import dragonshoard.binnie.core.machines.transfer.TransferRequest;
-
+import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

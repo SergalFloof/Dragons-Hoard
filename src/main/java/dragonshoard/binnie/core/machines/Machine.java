@@ -14,7 +14,8 @@ import dragonshoard.binnie.core.network.packet.PacketPayload;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-
+import dragonshoard.forestry.core.machines.MachinePackage;
+import dragonshoard.forestry.core.machines.MachineUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.kitchen;
 
 import dragonshoard.binnie.core.machines.IMachineType;
-import dragonshoard.binnie.core.machines.MachinePackage;
 import dragonshoard.binnie.core.machines.TileEntityMachine;
 import dragonshoard.binnie.extratrees.modules.ModuleKitchen;
+import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

@@ -2,13 +2,13 @@ package dragonshoard.forestry.core.items;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-public class ModuleItems implements IInitializable {
+public class ModuleItems implements IModuleLifecycle {
 
     @Override
     public void preInit() {

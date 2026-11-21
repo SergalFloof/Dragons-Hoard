@@ -2,7 +2,7 @@
 package dragonshoard.forestry.core.proxy;
 
 import dragonshoard.binnie.core.AbstractMod;
-import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
  * Each module owns its own proxy instance so registrations and
  * network operations retain the correct mod context.
  */
-public interface IProxyCore extends IInitializable {
+public interface IProxyCore extends IModuleLifecycle {
 
     void setMod(AbstractMod mod);
 

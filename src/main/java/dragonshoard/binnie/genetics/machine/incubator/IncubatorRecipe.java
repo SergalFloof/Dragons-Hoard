@@ -1,8 +1,8 @@
 package dragonshoard.binnie.genetics.machine.incubator;
 
-import dragonshoard.binnie.core.machines.MachineUtil;
 import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import dragonshoard.binnie.core.machines.transfer.TransferResult;
+import dragonshoard.forestry.core.machines.MachineUtil;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;

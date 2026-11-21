@@ -1,10 +1,11 @@
 package dragonshoard.binnie.genetics.machine.incubator;
 
-import dragonshoard.binnie.core.machines.MachineUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
+
+import dragonshoard.forestry.core.machines.MachineUtil;
 
 public interface IIncubatorRecipe {
 	boolean isInputLiquid(@Nullable FluidStack fluid);

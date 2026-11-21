@@ -2,7 +2,6 @@ package dragonshoard.binnie.extratrees.machines.designer;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.core.machines.Machine;
-import dragonshoard.binnie.core.machines.MachinePackage;
 import dragonshoard.binnie.core.machines.TileEntityMachine;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.design.api.IDesignerType;
@@ -12,6 +11,7 @@ import dragonshoard.binnie.design.gui.SlotValidatorDesignAdhesive;
 import dragonshoard.binnie.design.gui.SlotValidatorDesignMaterial;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.tileentity.TileEntity;
 
 public final class PackageDesigner extends MachinePackage implements IMachineInformation {

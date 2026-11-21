@@ -1,6 +1,5 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -14,7 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 
 import java.util.List;
 
@@ -84,7 +83,7 @@ public class ItemMachine extends BlockItem {
             tooltip.add(Component.literal(
                     net.minecraft.ChatFormatting.ITALIC
                             + "<"
-                            + I18N.localise("for.gui.tooltip.tmi")
+                            + Translator.translateToLocal("for.gui.tooltip.tmi")
                             + ">"
             ));
         }

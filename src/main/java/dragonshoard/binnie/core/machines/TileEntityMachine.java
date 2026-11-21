@@ -8,7 +8,8 @@ import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.PacketPayload;
-
+import dragonshoard.forestry.core.machines.BlockMachine;
+import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;

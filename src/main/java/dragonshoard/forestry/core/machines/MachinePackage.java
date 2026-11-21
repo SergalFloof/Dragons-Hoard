@@ -1,7 +1,10 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.binnie.core.machines.Machine;
+import dragonshoard.binnie.core.machines.MachineGroup;
+
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,7 +31,7 @@ public abstract class MachinePackage {
     public abstract BlockEntity createTileEntity();
 
     public final String getDisplayName() {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 this.group.getMod().getModId()
                         + '.'
                         + this.group.getShortUID()
@@ -62,7 +65,7 @@ public abstract class MachinePackage {
     }
 
     public final String getInformation() {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 this.group.getMod().getModId()
                         + '.'
                         + this.group.getShortUID()

@@ -1,13 +1,13 @@
 package dragonshoard.binnie.genetics.machine;
 
 import dragonshoard.binnie.core.machines.IMachineType;
-import dragonshoard.binnie.core.machines.MachinePackage;
 import dragonshoard.binnie.genetics.machine.acclimatiser.PackageAcclimatiser;
 import dragonshoard.binnie.genetics.machine.analyser.PackageAnalyser;
 import dragonshoard.binnie.genetics.machine.genepool.PackageGenepool;
 import dragonshoard.binnie.genetics.machine.incubator.PackageIncubator;
 import dragonshoard.binnie.genetics.machine.lab.PackageLabMachine;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
+import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.item.ItemStack;
 
 import java.util.function.Supplier;

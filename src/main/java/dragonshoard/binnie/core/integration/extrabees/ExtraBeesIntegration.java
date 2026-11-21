@@ -1,6 +1,6 @@
 package dragonshoard.binnie.core.integration.extrabees;
 
-import dragonshoard.binnie.core.IInitializable;
+import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -14,7 +14,7 @@ import net.minecraftforge.fml.ModList;
 
 import javax.annotation.Nullable;
 
-public class ExtraBeesIntegration implements IInitializable {
+public class ExtraBeesIntegration implements IModuleLifecycle {
 
     private static final boolean loaded;
 

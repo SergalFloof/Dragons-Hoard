@@ -1,5 +1,6 @@
-package dragonshoard.binnie.core.machines;
+package dragonshoard.forestry.core.machines;
 
+import dragonshoard.binnie.core.machines.IMachine;
 import dragonshoard.binnie.core.machines.inventory.IChargedSlots;
 import dragonshoard.binnie.core.machines.power.IPoweredMachine;
 import dragonshoard.binnie.core.machines.power.IProcess;

@@ -3,6 +3,9 @@ package dragonshoard.binnie.core.machines;
 import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.machines.BlockMachine;
+import dragonshoard.forestry.core.machines.ItemMachine;
+import dragonshoard.forestry.core.machines.MachinePackage;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
