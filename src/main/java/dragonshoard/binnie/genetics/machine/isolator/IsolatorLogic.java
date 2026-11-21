@@ -2,8 +2,6 @@ package dragonshoard.binnie.genetics.machine.isolator;
 
 import dragonshoard.binnie.core.machines.errors.ErrorState;
 import dragonshoard.binnie.core.machines.inventory.IChargedSlots;
-import dragonshoard.binnie.core.machines.power.ComponentProcessSetCost;
-import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.genetics.config.ConfigurationMain;
 import dragonshoard.binnie.genetics.item.ItemSequence;
 import dragonshoard.binnie.genetics.machine.GeneticsErrorCode;
@@ -16,6 +14,8 @@ import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
+import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
+import dragonshoard.forestry.core.machines.power.IProcess;
 import net.minecraft.item.ItemStack;
 
 import java.util.Random;

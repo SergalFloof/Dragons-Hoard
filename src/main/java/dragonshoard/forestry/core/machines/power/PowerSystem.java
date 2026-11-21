@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.power;
+package dragonshoard.forestry.core.machines.power;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;

@@ -1,8 +1,8 @@
 package dragonshoard.forestry.core.machines.base;
 
-import dragonshoard.binnie.core.machines.power.IPoweredMachine;
-import dragonshoard.binnie.core.machines.power.PowerInfo;
-import dragonshoard.binnie.core.machines.power.PowerInterface;
+import dragonshoard.forestry.core.machines.power.IPoweredMachine;
+import dragonshoard.forestry.core.machines.power.PowerInfo;
+import dragonshoard.forestry.core.machines.power.PowerInterface;
 
 public class DefaultPower implements IPoweredMachine {
 

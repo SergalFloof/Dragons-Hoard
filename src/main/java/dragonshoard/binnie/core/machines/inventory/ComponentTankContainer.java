@@ -1,10 +1,10 @@
 package dragonshoard.binnie.core.machines.inventory;
 
-import dragonshoard.binnie.core.machines.power.ITankMachine;
-import dragonshoard.binnie.core.machines.power.TankInfo;
 import dragonshoard.binnie.core.util.NBTUtil;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
+import dragonshoard.forestry.core.machines.power.ITankMachine;
+import dragonshoard.forestry.core.machines.power.TankInfo;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;

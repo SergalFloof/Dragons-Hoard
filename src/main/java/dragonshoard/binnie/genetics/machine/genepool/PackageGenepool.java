@@ -8,7 +8,6 @@ import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.core.machines.inventory.TankSlot;
-import dragonshoard.binnie.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.item.GeneticsItems;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
@@ -17,6 +16,7 @@ import dragonshoard.binnie.genetics.machine.GeneticMachine;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
+import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import net.minecraft.tileentity.TileEntity;
 
 public class PackageGenepool extends GeneticMachine.PackageGeneticBase implements IMachineInformation {

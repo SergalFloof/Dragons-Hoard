@@ -2,9 +2,9 @@ package dragonshoard.binnie.extratrees.machines.infuser;
 
 import dragonshoard.binnie.core.machines.errors.CoreErrorCode;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
-import dragonshoard.binnie.core.machines.power.ComponentProcessSetCost;
-import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
+import dragonshoard.forestry.core.machines.power.IProcess;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 

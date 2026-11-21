@@ -5,12 +5,12 @@ import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventoryTransfer;
 import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
-import dragonshoard.binnie.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import dragonshoard.binnie.extratrees.machines.fruitpress.window.SlotValidatorSqueezable;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
+import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import net.minecraft.tileentity.TileEntity;
 
 public class FruitPressMachine extends ExtraTreeMachine.PackageExtraTreeMachine implements IMachineInformation {

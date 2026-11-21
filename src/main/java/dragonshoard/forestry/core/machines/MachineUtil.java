@@ -1,10 +1,10 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.binnie.core.machines.inventory.IChargedSlots;
-import dragonshoard.binnie.core.machines.power.IPoweredMachine;
-import dragonshoard.binnie.core.machines.power.IProcess;
-import dragonshoard.binnie.core.machines.power.ITankMachine;
-import dragonshoard.binnie.core.machines.power.PowerSystem;
+import dragonshoard.forestry.core.machines.power.IPoweredMachine;
+import dragonshoard.forestry.core.machines.power.IProcess;
+import dragonshoard.forestry.core.machines.power.ITankMachine;
+import dragonshoard.forestry.core.machines.power.PowerSystem;
 import dragonshoard.forestry.core.utils.datastructures.ItemStackSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;

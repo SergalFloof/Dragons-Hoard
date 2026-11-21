@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.power;
+package dragonshoard.forestry.core.machines.power;
 
 import dragonshoard.binnie.core.machines.errors.IErrorStateSource;
 

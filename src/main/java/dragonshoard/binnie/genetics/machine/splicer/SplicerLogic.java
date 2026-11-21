@@ -2,8 +2,6 @@ package dragonshoard.binnie.genetics.machine.splicer;
 
 import dragonshoard.binnie.core.api.genetics.IGene;
 import dragonshoard.binnie.core.machines.errors.ErrorState;
-import dragonshoard.binnie.core.machines.power.ComponentProcess;
-import dragonshoard.binnie.core.machines.power.IProcess;
 import dragonshoard.binnie.genetics.api.IItemSerum;
 import dragonshoard.binnie.genetics.config.ConfigurationMain;
 import dragonshoard.binnie.genetics.genetics.Engineering;
@@ -13,6 +11,8 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.power.ComponentProcess;
+import dragonshoard.forestry.core.machines.power.IProcess;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;

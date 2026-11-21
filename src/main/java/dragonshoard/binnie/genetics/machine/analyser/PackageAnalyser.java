@@ -7,7 +7,6 @@ import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.core.machines.inventory.ComponentInventoryTransfer;
 import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.core.machines.inventory.SlotValidator;
-import dragonshoard.binnie.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.item.GeneticsItems;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
@@ -15,6 +14,7 @@ import dragonshoard.binnie.genetics.machine.GeneticMachine;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 

@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.power;
+package dragonshoard.forestry.core.machines.power;
 
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
