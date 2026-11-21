@@ -6,7 +6,7 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.gui.Attribute;
-import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import net.minecraftforge.fml.relauncher.Side;

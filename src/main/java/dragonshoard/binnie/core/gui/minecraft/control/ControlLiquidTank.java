@@ -11,7 +11,7 @@ import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.TankInfo;
 import dragonshoard.binnie.core.gui.Attribute;
-import dragonshoard.binnie.core.gui.CraftGUI;
+import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.ITooltip;
 import dragonshoard.binnie.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.controls.core.Control;
