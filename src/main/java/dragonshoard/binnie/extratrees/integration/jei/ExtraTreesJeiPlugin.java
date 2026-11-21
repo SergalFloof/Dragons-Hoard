@@ -2,7 +2,6 @@ package dragonshoard.binnie.extratrees.integration.jei;
 
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.integration.jei.Drawables;
-import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
 import dragonshoard.binnie.extratrees.integration.jei.brewery.BreweryRecipeCategory;
@@ -19,6 +18,7 @@ import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
 import dragonshoard.binnie.extratrees.modules.ModuleWood;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import mezz.jei.api.IGuiHelper;
 import mezz.jei.api.IJeiHelpers;
 import mezz.jei.api.IModPlugin;

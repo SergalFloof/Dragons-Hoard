@@ -2,11 +2,11 @@ package dragonshoard.forestry.botany.integration.jei;
 
 
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.botany.genetics.Flower;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;

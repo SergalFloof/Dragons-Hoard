@@ -2,7 +2,6 @@ package dragonshoard.binnie.extratrees.modules;
 
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.binnie.design.DesignHelper;
 import dragonshoard.binnie.design.api.IDesignSystem;
 import dragonshoard.binnie.design.blocks.DesignBlock;
@@ -14,6 +13,7 @@ import dragonshoard.binnie.extratrees.blocks.BlockCarpentryPanel;
 import dragonshoard.binnie.extratrees.blocks.BlockStainedDesign;
 import dragonshoard.binnie.extratrees.carpentry.CarpentryInterface;
 import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import net.minecraftforge.common.MinecraftForge;
 
 @ForestryModule(moduleID = ExtraTreesModuleUIDs.CARPENTRY, containerID = Constants.EXTRA_TREES_MOD_ID, name = "Carpentry", unlocalizedDescription = "extratrees.module.carpentry")

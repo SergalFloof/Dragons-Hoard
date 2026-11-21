@@ -3,10 +3,10 @@ package dragonshoard.forestry.botany.machines;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.machines.IMachineType;
 import dragonshoard.binnie.core.machines.MachinePackage;
-import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.botany.machines.designer.PackageDesigner;
 import dragonshoard.forestry.botany.modules.ModuleMachine;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.botany.machines.designer.Tileworker;
 
 import net.minecraft.world.item.ItemStack;

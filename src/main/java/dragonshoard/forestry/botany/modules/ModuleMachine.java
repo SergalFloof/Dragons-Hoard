@@ -6,12 +6,12 @@ import dragonshoard.binnie.core.machines.BlockMachine;
 import dragonshoard.binnie.core.machines.ItemMachine;
 import dragonshoard.binnie.core.machines.MachineGroup;
 import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.util.RecipeUtil;
 
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.machines.BotanyMachine;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import net.minecraft.resources.ResourceLocation;

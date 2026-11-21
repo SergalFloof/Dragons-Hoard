@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.modules;
+package dragonshoard.forestry.core.modules;
 
 import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.forestry.api.core.ForestryAPI;

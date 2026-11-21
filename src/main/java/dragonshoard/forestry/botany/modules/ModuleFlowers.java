@@ -4,7 +4,6 @@ package dragonshoard.forestry.botany.modules;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.modules.BotanyModuleUIDs;
 import dragonshoard.binnie.core.util.RecipeUtil;
 import dragonshoard.binnie.core.util.TileUtil;
 
@@ -34,6 +33,7 @@ import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.storage.BackpackDefinition;
 
