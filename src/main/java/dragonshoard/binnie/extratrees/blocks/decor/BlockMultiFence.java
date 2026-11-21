@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extratrees.blocks.decor;
 
-import dragonshoard.binnie.core.models.DefaultStateMapper;
 import dragonshoard.binnie.core.models.ModelManager;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.models.ModelMultiFence;
@@ -17,6 +16,7 @@ import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
 import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.DefaultStateMapper;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;

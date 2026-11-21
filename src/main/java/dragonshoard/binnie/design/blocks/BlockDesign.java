@@ -1,6 +1,5 @@
 package dragonshoard.binnie.design.blocks;
 
-import dragonshoard.binnie.core.models.DefaultStateMapper;
 import dragonshoard.binnie.core.models.ModelManager;
 import dragonshoard.binnie.core.util.TileUtil;
 import dragonshoard.binnie.design.Design;
@@ -20,6 +19,7 @@ import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
 import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
 import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.DefaultStateMapper;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
