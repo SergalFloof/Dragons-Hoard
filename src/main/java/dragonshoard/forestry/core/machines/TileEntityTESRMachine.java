@@ -1,7 +1,4 @@
-package dragonshoard.binnie.core.machines;
-
-import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
+package dragonshoard.forestry.core.machines;
 
 public class TileEntityTESRMachine extends TileEntityMachine {
 	public TileEntityTESRMachine() {

@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.machine.inoculator;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.TileEntityTESRMachine;
 import dragonshoard.binnie.genetics.api.IItemSerum;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.genetics.Engineering;
@@ -12,6 +11,7 @@ import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
+import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventoryTransfer;
 import dragonshoard.forestry.core.machines.inventory.ComponentTankContainer;
