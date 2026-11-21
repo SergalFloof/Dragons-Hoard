@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.storage;
+package dragonshoard.forestry.core.machines.storage;
 
 import dragonshoard.binnie.core.gui.minecraft.EnumColor;
 import dragonshoard.forestry.api.core.INbtWritable;
