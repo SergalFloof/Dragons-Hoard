@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.gui.resource.textures;
 
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
-import dragonshoard.binnie.core.resource.IForestryTexture;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
 
 import net.minecraft.resources.ResourceLocation;
 

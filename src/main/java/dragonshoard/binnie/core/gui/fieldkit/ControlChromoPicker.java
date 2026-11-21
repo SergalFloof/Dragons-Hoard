@@ -11,7 +11,7 @@ import dragonshoard.binnie.core.gui.events.EventWidget;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
-import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 
 import net.minecraft.world.item.TooltipFlag;
@@ -38,12 +38,12 @@ public class ControlChromoPicker extends Control implements ITooltip {
 
         this.selected = new StandardTexture(
                 160, 18, 16, 16,
-                BinnieCoreTexture.GUI_PUNNETT
+                ForestryCoreTexture.GUI_PUNNETT
         );
 
         this.texture = new StandardTexture(
                 160, 34, 16, 16,
-                BinnieCoreTexture.GUI_PUNNETT
+                ForestryCoreTexture.GUI_PUNNETT
         );
 
         this.type = chromo;

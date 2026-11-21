@@ -11,7 +11,7 @@ import dragonshoard.binnie.core.gui.controls.core.Control;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
-import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
@@ -20,8 +20,8 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class ControlAnalystChromosome extends Control implements ITooltip {
-	private static final Texture HOMOZYGOUS = new StandardTexture(0, 0, 16, 22, BinnieCoreTexture.GUI_ANALYST);
-	private static final Texture HETEROZYGOUS = new StandardTexture(16, 0, 16, 22, BinnieCoreTexture.GUI_ANALYST);
+	private static final Texture HOMOZYGOUS = new StandardTexture(0, 0, 16, 22, ForestryCoreTexture.GUI_ANALYST);
+	private static final Texture HETEROZYGOUS = new StandardTexture(16, 0, 16, 22, ForestryCoreTexture.GUI_ANALYST);
 
 	private final IAllele allele0;
 	private final IAllele allele1;

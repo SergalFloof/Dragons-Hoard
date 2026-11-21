@@ -4,7 +4,7 @@ package dragonshoard.forestry.botany.genetics;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
-import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
@@ -170,7 +170,7 @@ public class FlowerBreedingSystem extends BreedingSystem {
 
 		@Override
 		public ITexture getTypeTexture() {
-			return new StandardTexture(0, 96, 96, 96, BinnieCoreTexture.GUI_BREEDING);
+			return new StandardTexture(0, 96, 96, 96, ForestryCoreTexture.GUI_BREEDING);
 		}
 	}
 }

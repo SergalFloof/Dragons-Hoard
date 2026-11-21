@@ -11,7 +11,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
-public enum BinnieCoreTexture implements IForestryTexture {
+public enum ForestryCoreTexture implements IForestryTexture {
 
     GUI_BREEDING(ResourceType.GUI, "breeding"),
     GUI_ANALYST(ResourceType.GUI, "guianalyst"),
@@ -24,7 +24,7 @@ public enum BinnieCoreTexture implements IForestryTexture {
     @Nullable
     private BinnieResource resource;
 
-    BinnieCoreTexture(final ResourceType base, final String texture) {
+    ForestryCoreTexture(final ResourceType base, final String texture) {
         this.texture = texture;
         this.type = base;
     }

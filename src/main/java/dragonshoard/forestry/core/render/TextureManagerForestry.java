@@ -161,6 +161,7 @@ public class TextureManagerForestry implements ITextureManager {
 	public void registerSpriteResource(ForestrySprite sprite) {
 		resourceSprites.put(sprite, sprite);
 	}
+	
 
 
 	/**

@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.api.gui.IPoint;
 import dragonshoard.binnie.core.api.gui.ITexture;
 import dragonshoard.binnie.core.gui.geometry.Point;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
-import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.Genetics;
 import com.mojang.authlib.GameProfile;
@@ -308,7 +308,7 @@ public class TreeBreedingSystem extends BreedingSystem implements dragonshoard.b
 
 		@Override
 		public ITexture getTypeTexture() {
-			return new StandardTexture(96, 0, 96, 96, BinnieCoreTexture.GUI_BREEDING);
+			return new StandardTexture(96, 0, 96, 96, ForestryCoreTexture.GUI_BREEDING);
 		}
 	}
 }

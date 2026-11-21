@@ -19,7 +19,7 @@ import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.binnie.core.gui.resource.textures.StandardTexture;
-import dragonshoard.binnie.core.texture.BinnieCoreTexture;
+import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -139,7 +139,7 @@ public class WindowFieldKit extends Window {
                         160,
                         96,
                         96,
-                        BinnieCoreTexture.GUI_PUNNETT
+                        ForestryCoreTexture.GUI_PUNNETT
                 )
         );
 

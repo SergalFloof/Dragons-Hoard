@@ -1,8 +1,10 @@
+
 package dragonshoard.forestry.core.texture;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.api.core.gui.ITextureResource;
+import dragonshoard.binnie.core.Constants;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ResourceType;
 
@@ -10,15 +12,13 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Texture resources shared by the Forestry and migrated Binnie systems.
+ * Texture resources shared by Forestry and the migrated Binnie systems.
  */
-public enum ForestryCoreTexture implements ITextureResource {
+public enum ForestryCoreTexture implements IForestryTexture {
 
     GUI_BREEDING(ResourceType.GUI, "breeding"),
     GUI_ANALYST(ResourceType.GUI, "guianalyst"),
     GUI_PUNNETT(ResourceType.GUI, "punnett");
-
-    private static final String RESOURCE_MOD_ID = "binniecore";
 
     private final ResourceType type;
     private final String texture;
@@ -26,7 +26,7 @@ public enum ForestryCoreTexture implements ITextureResource {
     @Nullable
     private ForestryResource resource;
 
-    ForestryCoreTexture(final ResourceType type, final String texture) {
+    ForestryCoreTexture(ResourceType type, String texture) {
         this.type = type;
         this.texture = texture;
     }
@@ -34,14 +34,14 @@ public enum ForestryCoreTexture implements ITextureResource {
     @Override
     @OnlyIn(Dist.CLIENT)
     public ForestryResource getTexture() {
-        if (this.resource == null) {
-            this.resource = new ForestryResource(
-                    RESOURCE_MOD_ID,
-                    this.type,
-                    this.texture + ".png"
+        if (resource == null) {
+            resource = new ForestryResource(
+                    Constants.CORE_MOD_ID,
+                    type,
+                    texture + ".png"
             );
         }
 
-        return this.resource;
+        return resource;
     }
 }
