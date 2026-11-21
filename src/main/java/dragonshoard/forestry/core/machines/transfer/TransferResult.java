@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.transfer;
+package dragonshoard.forestry.core.machines.transfer;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;

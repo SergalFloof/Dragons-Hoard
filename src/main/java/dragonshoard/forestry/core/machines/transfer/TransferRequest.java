@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.transfer;
+package dragonshoard.forestry.core.machines.transfer;
 
 import dragonshoard.forestry.core.machines.inventory.IInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;

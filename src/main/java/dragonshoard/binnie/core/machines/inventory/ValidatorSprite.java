@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.machines.inventory;
+package dragonshoard.binnie.core.machines.inventory;
 
 import dragonshoard.binnie.core.AbstractMod;
 import dragonshoard.binnie.core.Binnie;
