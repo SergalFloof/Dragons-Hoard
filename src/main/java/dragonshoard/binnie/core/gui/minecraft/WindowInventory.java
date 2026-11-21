@@ -1,7 +1,5 @@
 package dragonshoard.binnie.core.gui.minecraft;
 
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -9,6 +7,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
+
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 
 import java.util.ArrayList;
 import java.util.HashMap;

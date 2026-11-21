@@ -1,8 +1,5 @@
 package dragonshoard.forestry.core.machines.power;
 
-import dragonshoard.binnie.core.machines.inventory.IValidatedTankContainer;
-import dragonshoard.binnie.core.machines.inventory.TankSlot;
-
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
@@ -10,6 +7,9 @@ import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nullable;
+
+import dragonshoard.forestry.core.machines.inventory.IValidatedTankContainer;
+import dragonshoard.forestry.core.machines.inventory.TankSlot;
 
 public interface ITankMachine extends IValidatedTankContainer {
 

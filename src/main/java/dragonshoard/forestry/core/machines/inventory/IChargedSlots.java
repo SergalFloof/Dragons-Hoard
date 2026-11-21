@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.inventory;
+package dragonshoard.forestry.core.machines.inventory;
 
 public interface IChargedSlots {
 	float getCharge(int index);

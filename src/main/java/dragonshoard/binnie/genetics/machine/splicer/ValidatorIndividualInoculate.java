@@ -1,10 +1,10 @@
 package dragonshoard.binnie.genetics.machine.splicer;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 
 public class ValidatorIndividualInoculate extends SlotValidator {

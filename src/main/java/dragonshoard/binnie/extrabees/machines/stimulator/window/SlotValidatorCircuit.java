@@ -1,8 +1,8 @@
 package dragonshoard.binnie.extrabees.machines.stimulator.window;
 
 import dragonshoard.binnie.core.machines.ManagerMachine;
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorCircuit extends SlotValidator {

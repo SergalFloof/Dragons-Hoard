@@ -1,13 +1,6 @@
 package dragonshoard.binnie.genetics.machine.genepool;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.inventory.ComponentChargedSlots;
-import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
-import dragonshoard.binnie.core.machines.inventory.ComponentInventoryTransfer;
-import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
-import dragonshoard.binnie.core.machines.inventory.InventorySlot;
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
-import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.item.GeneticsItems;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
@@ -16,6 +9,13 @@ import dragonshoard.binnie.genetics.machine.GeneticMachine;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
+import dragonshoard.forestry.core.machines.inventory.ComponentChargedSlots;
+import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.forestry.core.machines.inventory.ComponentInventoryTransfer;
+import dragonshoard.forestry.core.machines.inventory.ComponentTankContainer;
+import dragonshoard.forestry.core.machines.inventory.InventorySlot;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import net.minecraft.tileentity.TileEntity;
 

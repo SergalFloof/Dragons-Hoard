@@ -1,13 +1,13 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
-import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
-import dragonshoard.binnie.core.machines.inventory.InventorySlot;
 import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.PacketPayload;
 import dragonshoard.forestry.core.machines.base.TileEntityMachineBase;
 import dragonshoard.forestry.core.machines.component.IInteraction;
+import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.forestry.core.machines.inventory.IInventorySlots;
+import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;

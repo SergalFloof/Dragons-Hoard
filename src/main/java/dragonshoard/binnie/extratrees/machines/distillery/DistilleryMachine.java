@@ -1,15 +1,15 @@
 package dragonshoard.binnie.extratrees.machines.distillery;
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
-import dragonshoard.binnie.core.machines.inventory.ComponentTankContainer;
-import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import dragonshoard.binnie.extratrees.machines.distillery.window.TankValidatorDistilleryInput;
 import dragonshoard.binnie.extratrees.machines.distillery.window.TankValidatorDistilleryOutput;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
+import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.forestry.core.machines.inventory.ComponentTankContainer;
+import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import net.minecraft.tileentity.TileEntity;
 

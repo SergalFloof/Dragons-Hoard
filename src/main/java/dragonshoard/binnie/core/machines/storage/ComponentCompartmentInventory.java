@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.machines.storage;
 
-import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.IMachine;
+import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

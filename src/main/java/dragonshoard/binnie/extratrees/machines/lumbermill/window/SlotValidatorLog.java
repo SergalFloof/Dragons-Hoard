@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.machines.lumbermill.window;
 
 import dragonshoard.binnie.core.machines.ManagerMachine;
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 

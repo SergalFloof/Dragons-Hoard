@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.machines.infuser;
 
-import dragonshoard.binnie.core.machines.inventory.TankValidator;
+import dragonshoard.forestry.core.machines.inventory.TankValidator;
 import net.minecraftforge.fluids.FluidStack;
 
 public class TankValidatorInfuserOutput extends TankValidator {

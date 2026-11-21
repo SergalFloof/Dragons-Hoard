@@ -1,7 +1,6 @@
 package dragonshoard.forestry.core.machines.base;
 
-import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
-
+import dragonshoard.forestry.core.machines.inventory.IInventoryMachine;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;

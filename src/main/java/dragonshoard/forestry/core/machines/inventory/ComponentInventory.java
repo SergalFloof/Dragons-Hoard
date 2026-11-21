@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.inventory;
+package dragonshoard.forestry.core.machines.inventory;
 
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;

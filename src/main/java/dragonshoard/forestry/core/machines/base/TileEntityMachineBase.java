@@ -1,8 +1,8 @@
 package dragonshoard.forestry.core.machines.base;
 
-import dragonshoard.binnie.core.machines.inventory.IInventoryMachine;
-import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.inventory.IInventoryMachine;
+import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.power.IPoweredMachine;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.PowerInfo;

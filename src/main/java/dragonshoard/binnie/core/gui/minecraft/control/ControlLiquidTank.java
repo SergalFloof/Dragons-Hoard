@@ -4,6 +4,8 @@ import dragonshoard.binnie.core.ModId;
 import dragonshoard.binnie.core.api.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.inventory.MachineSide;
+import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.TankInfo;
 import dragonshoard.binnie.core.gui.Attribute;
@@ -19,8 +21,6 @@ import dragonshoard.binnie.core.gui.minecraft.MinecraftTooltip;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.renderer.RenderUtil;
 import dragonshoard.binnie.core.gui.resource.textures.CraftGUITexture;
-import dragonshoard.binnie.core.machines.inventory.MachineSide;
-import dragonshoard.binnie.core.machines.inventory.TankSlot;
 import dragonshoard.binnie.core.util.I18N;
 
 import net.minecraft.ChatFormatting;

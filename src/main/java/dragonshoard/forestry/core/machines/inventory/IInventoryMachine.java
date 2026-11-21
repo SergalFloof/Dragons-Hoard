@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.inventory;
+package dragonshoard.forestry.core.machines.inventory;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;

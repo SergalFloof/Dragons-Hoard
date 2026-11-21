@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.inventory;
+package dragonshoard.forestry.core.machines.inventory;
 
 import java.util.ArrayList;
 import java.util.Collection;

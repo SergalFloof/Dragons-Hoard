@@ -1,10 +1,10 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.genetics.SequencerItem;
 import dragonshoard.binnie.genetics.modules.ModuleCore;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorUnsequenced extends SlotValidator {

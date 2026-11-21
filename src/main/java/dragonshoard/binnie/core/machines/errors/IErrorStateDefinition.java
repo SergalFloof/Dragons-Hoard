@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.machines.errors;
 
 import dragonshoard.binnie.core.ModId;
-import dragonshoard.binnie.core.machines.inventory.Validator;
 import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.machines.inventory.Validator;
 
 import java.util.ArrayList;
 import java.util.Collection;

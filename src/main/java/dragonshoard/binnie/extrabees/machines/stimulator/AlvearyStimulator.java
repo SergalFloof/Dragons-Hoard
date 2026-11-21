@@ -2,11 +2,11 @@ package dragonshoard.binnie.extrabees.machines.stimulator;
 
 
 import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
-import dragonshoard.binnie.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
 import dragonshoard.binnie.extrabees.machines.stimulator.window.SlotValidatorCircuit;
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 
 public class AlvearyStimulator extends ExtraBeeMachines.AlvearyPackage implements IMachineInformation {

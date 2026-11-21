@@ -2,12 +2,11 @@ package dragonshoard.binnie.core.machines.errors;
 
 import dragonshoard.binnie.core.gui.minecraft.ContainerCraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.CustomSlot;
-import dragonshoard.binnie.core.machines.inventory.InventorySlot;
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
-import dragonshoard.binnie.core.machines.inventory.Validator;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-
+import dragonshoard.forestry.core.machines.inventory.InventorySlot;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.core.machines.inventory.Validator;
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 

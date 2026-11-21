@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extrabees.machines.hatchery.window;
 
 import dragonshoard.binnie.core.machines.ManagerMachine;
-import dragonshoard.binnie.core.machines.inventory.SlotValidator;
 import dragonshoard.binnie.extrabees.utils.Utils;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorLarvae extends SlotValidator {

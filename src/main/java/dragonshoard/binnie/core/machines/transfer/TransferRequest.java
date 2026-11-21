@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.machines.transfer;
 
-import dragonshoard.binnie.core.machines.inventory.IInventorySlots;
-import dragonshoard.binnie.core.machines.inventory.InventorySlot;
+import dragonshoard.forestry.core.machines.inventory.IInventorySlots;
+import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
