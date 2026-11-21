@@ -1,14 +1,14 @@
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.core.liquid.AlcoholEffect;
-import dragonshoard.binnie.core.liquid.DrinkManager;
-import dragonshoard.binnie.core.liquid.IDrinkLiquid;
 import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
 import dragonshoard.binnie.extratrees.alcohol.drink.FluidHandlerItemGlassware;
 import dragonshoard.binnie.extratrees.liquid.Alcohol;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.core.fluids.AlcoholEffect;
+import dragonshoard.forestry.core.fluids.DrinkManager;
+import dragonshoard.forestry.core.fluids.IDrinkLiquid;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;

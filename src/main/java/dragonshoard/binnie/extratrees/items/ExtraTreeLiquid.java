@@ -2,9 +2,9 @@ package dragonshoard.binnie.extratrees.items;
 
 import dragonshoard.binnie.core.Constants;
 import dragonshoard.binnie.core.liquid.FluidContainerType;
-import dragonshoard.binnie.core.liquid.FluidType;
-import dragonshoard.binnie.core.liquid.ILiquidDefinition;
 import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.forestry.core.fluids.FluidType;
+import dragonshoard.forestry.core.fluids.ILiquidDefinition;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 

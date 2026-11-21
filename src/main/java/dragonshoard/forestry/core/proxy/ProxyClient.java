@@ -7,7 +7,6 @@ import java.util.function.Function;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.liquid.FluidType;
 import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -19,6 +18,7 @@ import dragonshoard.forestry.core.TickHandlerCoreClient;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.FluidType;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.FluidHandlerItemForestry;

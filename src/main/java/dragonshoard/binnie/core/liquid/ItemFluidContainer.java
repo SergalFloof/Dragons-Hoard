@@ -3,7 +3,10 @@ package dragonshoard.binnie.core.liquid;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-
+import dragonshoard.forestry.core.fluids.AlcoholEffect;
+import dragonshoard.forestry.core.fluids.DrinkManager;
+import dragonshoard.forestry.core.fluids.FluidType;
+import dragonshoard.forestry.core.fluids.IDrinkLiquid;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;

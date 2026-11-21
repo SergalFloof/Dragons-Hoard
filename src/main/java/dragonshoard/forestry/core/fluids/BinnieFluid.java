@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.liquid;
+package dragonshoard.forestry.core.fluids;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.LiquidBlock;

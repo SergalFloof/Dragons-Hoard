@@ -8,7 +8,9 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 import dragonshoard.binnie.core.Constants;
-
+import dragonshoard.forestry.core.fluids.BinnieFluid;
+import dragonshoard.forestry.core.fluids.FluidType;
+import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;

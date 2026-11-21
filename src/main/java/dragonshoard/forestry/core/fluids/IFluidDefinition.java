@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.liquid;
+package dragonshoard.forestry.core.fluids;
 
 import net.minecraftforge.fluids.FluidStack;
 

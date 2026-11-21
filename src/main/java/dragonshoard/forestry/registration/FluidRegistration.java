@@ -289,7 +289,8 @@ public final class FluidRegistration {
                             BlockBehaviour.Properties.of()
                                     .noCollission()
                                     .strength(100.0F)
-                                    .replaceable(),
+                                    .replaceable()
+                                    .randomTicks(),
                             this.flammable,
                             this.flammability));
 

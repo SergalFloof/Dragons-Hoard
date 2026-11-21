@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.alcohol.drink;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.liquid.IDrinkLiquid;
+import dragonshoard.forestry.core.fluids.IDrinkLiquid;
 import net.minecraftforge.fluids.FluidStack;
 
 public class DrinkLiquid implements IDrinkLiquid {

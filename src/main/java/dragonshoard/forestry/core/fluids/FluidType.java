@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.liquid;
+package dragonshoard.forestry.core.fluids;
 
 import java.awt.Color;
 import java.util.function.Predicate;
@@ -9,7 +9,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 
 import dragonshoard.binnie.core.Constants;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.binnie.core.liquid.FluidContainerType;
+import dragonshoard.forestry.core.items.EnumContainerType;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class FluidType {
 
@@ -23,8 +25,8 @@ public class FluidType {
     private String unlocalizedName;
     private final String identifier;
 
-    private Predicate<FluidContainerType> showHandler = container -> true;
-    private Predicate<FluidContainerType> placeHandler = container -> true;
+    private Predicate<EnumContainerType> showHandler = container -> true;
+    private Predicate<EnumContainerType> placeHandler = container -> true;
 
     private boolean flammable;
     private int flammability;
@@ -124,7 +126,7 @@ public class FluidType {
     }
 
     public String getDisplayName() {
-        return I18N.localise(unlocalizedName);
+        return Translator.translateToLocal(unlocalizedName);
     }
 
     public String getTranslationKey() {
@@ -167,21 +169,23 @@ public class FluidType {
         this.registeredFluid = fluid;
     }
 
-    public FluidType setPlaceHandler(Predicate<FluidContainerType> handler) {
+    public FluidType setPlaceHandler(
+            Predicate<EnumContainerType> handler) {
         this.placeHandler = handler;
         return this;
     }
 
-    public FluidType setShowHandler(Predicate<FluidContainerType> handler) {
+    public FluidType setShowHandler(
+            Predicate<EnumContainerType> handler) {
         this.showHandler = handler;
         return this;
     }
 
-    public boolean canPlaceIn(FluidContainerType container) {
+    public boolean canPlaceIn(EnumContainerType container) {
         return placeHandler.test(container);
     }
 
-    public boolean showInCreative(FluidContainerType container) {
+    public boolean showInCreative(EnumContainerType container) {
         return showHandler.test(container);
     }
 

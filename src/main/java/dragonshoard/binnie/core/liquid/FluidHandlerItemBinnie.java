@@ -1,5 +1,6 @@
 package dragonshoard.binnie.core.liquid;
 
+import dragonshoard.forestry.core.fluids.BinnieFluid;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;

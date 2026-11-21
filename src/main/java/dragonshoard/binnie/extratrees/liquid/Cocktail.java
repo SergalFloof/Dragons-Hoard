@@ -1,10 +1,10 @@
 package dragonshoard.binnie.extratrees.liquid;
 
-import dragonshoard.binnie.core.liquid.DrinkManager;
 import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
 import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredient;
 import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredientProvider;
 import dragonshoard.binnie.extratrees.alcohol.drink.DrinkLiquid;
+import dragonshoard.forestry.core.fluids.DrinkManager;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
