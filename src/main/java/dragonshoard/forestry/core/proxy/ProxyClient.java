@@ -26,6 +26,7 @@ import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.multiblock.MultiblockClientTickHandler;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandlerClient;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.render.RenderAnalyzer;
 import dragonshoard.forestry.core.render.RenderEscritoire;
 import dragonshoard.forestry.core.render.RenderMachine;
@@ -177,22 +178,28 @@ public class ProxyClient extends ProxyCommon {
         return getMinecraft().options.graphicsMode().get().getId() > 0;
     }
 
-    @Override
-    public void initRendering() {
-        /*
-         * The old standalone Forestry GUI texture atlas is no longer
-         * loaded manually. GUI sprites are handled through Minecraft's
-         * texture atlas lifecycle.
-         */
-        TextureManagerForestry.initDefaultSprites();
-        TextureManagerForestry.getInstance().registerSprites();
 
-        // Forestry saplings use crossed planes with transparent pixels.
-        ItemBlockRenderTypes.setRenderLayer(
-                BlockRegistration.SAPLING_GE.get(),
-                RenderType.cutout()
-        );
-    }
+@Override
+public void initRendering() {
+    /*
+     * Forward registered Forestry resource sprites
+     * to the texture manager before atlas stitching.
+     */
+    ForestryResourceManager.getInstance().registerSprites();
+
+    /*
+     * Initialize Forestry's default GUI sprites.
+     */
+    TextureManagerForestry.initDefaultSprites();
+    TextureManagerForestry.getInstance().registerSprites();
+
+    // Forestry saplings use crossed planes with transparent pixels.
+    ItemBlockRenderTypes.setRenderLayer(
+            BlockRegistration.SAPLING_GE.get(),
+            RenderType.cutout()
+    );
+}
+
 
     @Override
     public void setRenderDefaultMachine(
