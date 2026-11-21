@@ -2,7 +2,7 @@ package dragonshoard.binnie.core.gui.resource.textures;
 
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.IForestryTexture;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -16,7 +16,7 @@ public class StandardTexture extends Texture {
             final int v,
             final int w,
             final int h,
-            final IBinnieTexture textureFile
+            final IForestryTexture textureFile
     ) {
         this(u, v, w, h, 0, textureFile);
     }
@@ -27,7 +27,7 @@ public class StandardTexture extends Texture {
             final int w,
             final int h,
             final int padding,
-            final IBinnieTexture textureFile
+            final IForestryTexture textureFile
     ) {
         super(
                 new Area(u, v, w, h),

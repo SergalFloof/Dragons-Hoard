@@ -30,7 +30,7 @@ import dragonshoard.binnie.core.machines.network.INetwork;
 import dragonshoard.binnie.core.machines.power.PowerSystem;
 import dragonshoard.binnie.core.network.packet.MessageCraftGUI;
 import dragonshoard.forestry.core.render.ForestryResource;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.IForestryTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 
 import com.google.common.base.Preconditions;
@@ -213,7 +213,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 
     protected abstract String getBackgroundTextureName();
 
-    public IBinnieTexture getBackgroundTextureFile(final int index) {
+    public IForestryTexture getBackgroundTextureFile(final int index) {
         return new BackgroundTexture(this, index);
     }
 
@@ -458,7 +458,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
         return this.bgText2;
     }
 
-    private static class BackgroundTexture implements IBinnieTexture {
+    private static class BackgroundTexture implements IForestryTexture {
 
         private final int index;
         private final Window window;

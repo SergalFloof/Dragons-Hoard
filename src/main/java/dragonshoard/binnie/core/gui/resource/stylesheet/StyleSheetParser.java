@@ -3,8 +3,8 @@ package dragonshoard.binnie.core.gui.resource.stylesheet;
 import dragonshoard.binnie.core.gui.geometry.Area;
 import dragonshoard.binnie.core.gui.geometry.Border;
 import dragonshoard.binnie.core.gui.resource.textures.Texture;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
-import dragonshoard.binnie.core.util.Log;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
+
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -133,7 +133,7 @@ public class StyleSheetParser {
                 final String sheet = getString(sheetJson, SHEET_KEY);
                 final JsonArray uvArray = getJsonArray(sheetJson, UV_KEY);
 
-                final IBinnieTexture textureSheet = textureSheets.get(sheet);
+                final IForestryTexture textureSheet = textureSheets.get(sheet);
 
                 if (textureSheet == null) {
                     throw new JsonParseException(

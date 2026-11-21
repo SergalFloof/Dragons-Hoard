@@ -2,7 +2,7 @@ package dragonshoard.binnie.extratrees.core;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestryResource;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.IForestryTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import net.minecraftforge.fml.relauncher.Side;
@@ -10,7 +10,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-public enum ExtraTreeTexture implements IBinnieTexture {
+public enum ExtraTreeTexture implements IForestryTexture {
 	GUI(ResourceType.GUI, "gui");
 
 	private final String texture;

@@ -4,7 +4,7 @@ import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ResourceType;
 import dragonshoard.binnie.core.resource.BinnieSprite;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.IForestryTexture;
 
 import dragonshoard.binnie.genetics.Genetics;
 import net.minecraftforge.fml.relauncher.Side;
@@ -12,7 +12,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-public enum GeneticsTexture implements IBinnieTexture {
+public enum GeneticsTexture implements IForestryTexture {
 	GUI_PROCESS(ResourceType.GUI, "process"),
 	GUI_PROCESS_2(ResourceType.GUI, "process2"),
 	GUI_PROCESS_3(ResourceType.GUI, "process3"),

@@ -3,7 +3,7 @@ package dragonshoard.binnie.core.texture;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.render.ForestryResource;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.IForestryTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -11,7 +11,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
-public enum BinnieCoreTexture implements IBinnieTexture {
+public enum BinnieCoreTexture implements IForestryTexture {
 
     GUI_BREEDING(ResourceType.GUI, "breeding"),
     GUI_ANALYST(ResourceType.GUI, "guianalyst"),

@@ -6,7 +6,7 @@ import dragonshoard.binnie.core.gui.CraftGUI;
 import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.forestry.core.render.ForestryResource;
-import dragonshoard.binnie.core.resource.IBinnieTexture;
+import dragonshoard.binnie.core.resource.IForestryTexture;
 import dragonshoard.binnie.core.resource.ResourceType;
 import dragonshoard.binnie.genetics.Genetics;
 import net.minecraft.entity.player.EntityPlayer;
@@ -42,7 +42,7 @@ public class WindowPunnettSquare extends Window {
 		CraftGUI.RENDER.setStyleSheet(StyleSheetManager.getSheet(StyleSheetManager.PUNNETT_SHEET));
 	}
 
-	private static class GuiTexture implements IBinnieTexture {
+	private static class GuiTexture implements IForestryTexture {
 
 		@SideOnly(Side.CLIENT)
 		@Nullable
