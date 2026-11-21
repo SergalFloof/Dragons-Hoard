@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.machines.storage;
+package dragonshoard.forestry.core.machines.storage;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.api.gui.Alignment;
@@ -35,8 +35,6 @@ import dragonshoard.binnie.core.machines.transfer.TransferRequest;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.storage.CompartmentTab;
-import dragonshoard.forestry.core.machines.storage.ComponentCompartmentInventory;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

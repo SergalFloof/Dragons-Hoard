@@ -1,8 +1,9 @@
 package dragonshoard.forestry.core.machines.inventory;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.binnie.core.ModId;
-import dragonshoard.binnie.core.util.I18N;
+
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -62,7 +63,7 @@ public class TankSlot extends BaseSlot<FluidStack> {
         Validator<FluidStack> validator = getValidator();
 
         if (validator != null) {
-            return I18N.localise(
+            return Translator.translateToLocal(
                     ModId.CORE,
                     "gui.tank.validated",
                     validator.getTooltip()
@@ -73,6 +74,6 @@ public class TankSlot extends BaseSlot<FluidStack> {
             return "";
         }
 
-        return I18N.localise(this.unlocLocation);
+        return Translator.translateToLocal(this.unlocLocation);
     }
 }

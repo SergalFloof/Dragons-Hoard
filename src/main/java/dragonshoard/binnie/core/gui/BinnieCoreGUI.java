@@ -4,8 +4,7 @@ package dragonshoard.binnie.core.gui;
 import dragonshoard.binnie.core.gui.fieldkit.WindowFieldKit;
 import dragonshoard.binnie.core.gui.genesis.WindowGenesis;
 import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.machines.storage.WindowCompartment;
-
+import dragonshoard.forestry.core.machines.storage.WindowCompartment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

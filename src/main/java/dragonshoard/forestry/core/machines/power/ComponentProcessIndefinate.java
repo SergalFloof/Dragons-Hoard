@@ -1,11 +1,12 @@
 package dragonshoard.forestry.core.machines.power;
 
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;
@@ -128,7 +129,7 @@ public abstract class ComponentProcessIndefinate extends MachineComponent
 
     @Override
     public String getTooltip() {
-        return I18N.localise("binniecore.machine.tooltips.processing");
+        return Translator.translateToLocal("binniecore.machine.tooltips.processing");
     }
 
     @Override
