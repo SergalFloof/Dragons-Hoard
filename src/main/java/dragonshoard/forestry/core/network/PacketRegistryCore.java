@@ -3,7 +3,7 @@ package dragonshoard.forestry.core.network;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.forestry.botany.network.PacketFieldKit;
 import dragonshoard.forestry.climatology.network.packets.PacketSelectClimateTargeted;
 import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
 import dragonshoard.forestry.core.network.packets.PacketChipsetClick;
@@ -92,5 +92,7 @@ public class PacketRegistryCore implements IPacketRegistry {
                 new PacketClimatePlayer.Handler());
         PacketIdClient.CONTAINER_UPDATE.setPacketHandler(
                 new PacketContainerUpdate.Handler());
+        PacketIdClient.FIELD_KIT.setPacketHandler(
+                new PacketFieldKit.Handler());
     }
 }
