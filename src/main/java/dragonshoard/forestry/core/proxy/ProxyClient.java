@@ -86,8 +86,8 @@ public class ProxyClient extends ProxyCommon {
      * Binnie model handling is being kept separate for now.
      * It will be merged with Forestry's ModelManager later.
      */
-    public static final ModelManager binnieModelManager =
-            new ModelManager(Constants.MOD_ID);
+	public static final ModelManager binnieModelManager =
+	        ModelManager.getInstance();
 
     private static final Set<ResourceLocation> pendingSprites =
             new HashSet<>();
@@ -901,14 +901,6 @@ public void initRendering() {
     @Override
     public void init() {
         super.init();
-    }
-
-    @Override
-    public void registerFluidStateMapper(
-            Block block,
-            FluidType fluid
-    ) {
-        // Handled by modern model resources and registration events.
     }
 
     @Override

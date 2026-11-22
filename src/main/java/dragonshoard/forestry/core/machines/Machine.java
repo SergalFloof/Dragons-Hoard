@@ -3,12 +3,6 @@ package dragonshoard.forestry.core.machines;
 import com.google.common.base.Preconditions;
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.network.BinnieCorePacketID;
-import dragonshoard.binnie.core.network.INetworkedEntity;
-import dragonshoard.binnie.core.network.packet.MessageBase;
-import dragonshoard.binnie.core.network.packet.MessageSyncTile;
-import dragonshoard.binnie.core.network.packet.PacketPayload;
-
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.core.machines.component.IInteraction;
@@ -18,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -36,8 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Machine implements INetworkedEntity,
-        INbtReadable,
+public class Machine implements INbtReadable,
         INbtWritable,
         INetwork.TilePacketSync,
         IMachine,
@@ -183,24 +175,6 @@ public class Machine implements INetworkedEntity,
         return this.tile;
     }
 
-    @Override
-    public void writeToPacket(final PacketPayload payload) {
-        for (final MachineComponent component : this.getComponents()) {
-            if (component instanceof INetworkedEntity networkedEntity) {
-                networkedEntity.writeToPacket(payload);
-            }
-        }
-    }
-
-    @Override
-    public void readFromPacket(final PacketPayload payload) {
-        for (final MachineComponent component : this.getComponents()) {
-            if (component instanceof INetworkedEntity networkedEntity) {
-                networkedEntity.readFromPacket(payload);
-            }
-        }
-    }
-
     public void onRightClick(
             Level level,
             BlockPos pos,
@@ -329,22 +303,6 @@ public class Machine implements INetworkedEntity,
     @Override
     public void setOwner(final GameProfile owner) {
         this.owner = owner;
-    }
-
-    @Nullable
-    public MessageBase getRefreshPacket() {
-        CompoundTag nbt = new CompoundTag();
-        this.syncToNBT(nbt);
-
-        if (nbt.isEmpty()) {
-            return null;
-        }
-
-        return new MessageSyncTile(
-                BinnieCorePacketID.TILE_DESCRIPTION_SYNC.ordinal(),
-                this.getTileEntity(),
-                nbt
-        );
     }
 
     @Override

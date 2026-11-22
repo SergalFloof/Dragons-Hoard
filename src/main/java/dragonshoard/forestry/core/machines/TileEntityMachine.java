@@ -1,8 +1,6 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.binnie.core.network.INetworkedEntity;
-import dragonshoard.binnie.core.network.packet.PacketPayload;
 import dragonshoard.forestry.core.machines.base.TileEntityMachineBase;
 import dragonshoard.forestry.core.machines.component.IInteraction;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
@@ -18,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 public class TileEntityMachine extends TileEntityMachineBase
-        implements INetworkedEntity, IInventorySlots {
+implements IInventorySlots {
 
     @Nullable
     private Machine machine;
@@ -67,20 +65,6 @@ public class TileEntityMachine extends TileEntityMachineBase
     public void tickMachine() {
         if (machine != null) {
             machine.onUpdate();
-        }
-    }
-
-    @Override
-    public void writeToPacket(PacketPayload payload) {
-        if (machine != null) {
-            machine.writeToPacket(payload);
-        }
-    }
-
-    @Override
-    public void readFromPacket(PacketPayload payload) {
-        if (machine != null) {
-            machine.readFromPacket(payload);
         }
     }
 
