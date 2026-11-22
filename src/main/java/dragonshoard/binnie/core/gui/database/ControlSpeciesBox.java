@@ -2,11 +2,12 @@ package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
-import dragonshoard.binnie.core.gui.minecraft.Window;
+
 import com.mojang.authlib.GameProfile;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

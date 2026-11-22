@@ -9,7 +9,7 @@ import dragonshoard.forestry.core.gui.resource.textures.CraftGUITextureSheet;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.controls.core.Control;
+import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

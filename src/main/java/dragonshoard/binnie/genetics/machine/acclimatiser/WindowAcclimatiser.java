@@ -1,18 +1,18 @@
 package dragonshoard.binnie.genetics.machine.acclimatiser;
 
 import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlEnergyBar;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlErrorState;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlProgress;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotArray;
-import dragonshoard.binnie.core.gui.window.WindowMachine;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.genetics.Genetics;
 import dragonshoard.binnie.genetics.core.GeneticsTexture;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlProgress;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotArray;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
+import dragonshoard.forestry.core.gui.window.WindowMachine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraftforge.fml.relauncher.Side;

@@ -1,7 +1,7 @@
 package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.page.ControlPage;
+import dragonshoard.forestry.core.gui.controls.page.ControlPage;
 
 public abstract class PageAbstract<T> extends ControlPage<DatabaseTab> {
 	public PageAbstract(final IWidget parent, final DatabaseTab tab) {

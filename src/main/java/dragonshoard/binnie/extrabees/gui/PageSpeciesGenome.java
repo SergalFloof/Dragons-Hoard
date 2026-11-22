@@ -8,7 +8,7 @@ import dragonshoard.binnie.core.gui.database.PageSpecies;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBee;

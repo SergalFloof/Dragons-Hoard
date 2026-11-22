@@ -1,11 +1,11 @@
 package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlOption;
-import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlOption;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 
 import javax.annotation.Nullable;
 

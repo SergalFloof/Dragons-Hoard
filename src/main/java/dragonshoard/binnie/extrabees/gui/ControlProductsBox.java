@@ -2,11 +2,11 @@ package dragonshoard.binnie.extrabees.gui;
 
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;

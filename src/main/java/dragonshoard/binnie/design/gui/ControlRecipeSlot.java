@@ -1,12 +1,12 @@
 package dragonshoard.binnie.design.gui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotBase;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.component.IComponentRecipe;
 import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlSlotBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;

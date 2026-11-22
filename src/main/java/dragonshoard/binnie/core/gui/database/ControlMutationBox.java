@@ -2,10 +2,10 @@ package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlListBox;
-import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 
 import javax.annotation.Nullable;
 import java.util.List;

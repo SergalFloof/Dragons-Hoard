@@ -1,9 +1,9 @@
 package dragonshoard.binnie.genetics.machine.acclimatiser;
 
-import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.binnie.genetics.machine.GeneticMachine;
+import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;

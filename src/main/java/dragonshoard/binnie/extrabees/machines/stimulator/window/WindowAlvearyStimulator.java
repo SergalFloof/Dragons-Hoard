@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extrabees.machines.stimulator.window;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlEnergyBar;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extrabees.machines.stimulator.AlvearyStimulator;
 import net.minecraft.entity.player.EntityPlayer;

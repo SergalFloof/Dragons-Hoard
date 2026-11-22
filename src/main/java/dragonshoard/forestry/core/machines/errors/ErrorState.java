@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.machines.errors;
 
-import dragonshoard.binnie.core.gui.minecraft.ContainerCraftGUI;
-import dragonshoard.binnie.core.gui.minecraft.CustomSlot;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
+import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.CustomSlot;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.machines.inventory.Validator;

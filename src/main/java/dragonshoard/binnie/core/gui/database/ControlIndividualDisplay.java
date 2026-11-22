@@ -10,8 +10,8 @@ import dragonshoard.forestry.core.gui.ITooltip;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.binnie.core.util.I18N;
 
 import dragonshoard.forestry.api.genetics.IAllele;

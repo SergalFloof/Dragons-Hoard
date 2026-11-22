@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extrabees.machines.hatchery;
 
-import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
 import dragonshoard.binnie.extrabees.machines.hatchery.window.SlotValidatorLarvae;
+import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;

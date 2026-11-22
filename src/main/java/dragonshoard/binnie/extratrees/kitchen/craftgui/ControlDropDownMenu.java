@@ -2,8 +2,8 @@ package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
-import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
-import dragonshoard.binnie.core.gui.window.Panel;
+import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
+import dragonshoard.forestry.core.gui.window.Panel;
 
 public class ControlDropDownMenu extends Panel {
 	public boolean stayOpenOnChildClick;

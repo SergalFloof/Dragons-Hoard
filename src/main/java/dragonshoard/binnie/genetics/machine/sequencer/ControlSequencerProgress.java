@@ -6,11 +6,11 @@ import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.TextJustification;
-import dragonshoard.binnie.core.gui.minecraft.MinecraftGUI;
-import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlProgressBase;
-import dragonshoard.binnie.core.gui.window.Panel;
+import dragonshoard.forestry.core.gui.geometry.TextJustification;
+import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlProgressBase;
+import dragonshoard.forestry.core.gui.window.Panel;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 

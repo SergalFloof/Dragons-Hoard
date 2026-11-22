@@ -2,12 +2,11 @@ package dragonshoard.binnie.core.gui.database;
 
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlTextOption;
-import dragonshoard.binnie.core.gui.geometry.CraftGUIUtil;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlTextOption;
+import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlItemDisplay;
-
+import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;

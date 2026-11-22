@@ -6,7 +6,7 @@ import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 

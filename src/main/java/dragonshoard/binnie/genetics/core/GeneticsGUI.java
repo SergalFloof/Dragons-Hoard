@@ -1,7 +1,6 @@
 package dragonshoard.binnie.genetics.core;
 
 import dragonshoard.binnie.core.gui.IBinnieGUID;
-import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.genetics.gui.analyst.WindowAnalyst;
 import dragonshoard.binnie.genetics.gui.punnett.WindowPunnettSquare;
 import dragonshoard.binnie.genetics.machine.acclimatiser.WindowAcclimatiser;
@@ -15,6 +14,7 @@ import dragonshoard.binnie.genetics.machine.isolator.WindowIsolator;
 import dragonshoard.binnie.genetics.machine.polymeriser.WindowPolymeriser;
 import dragonshoard.binnie.genetics.machine.sequencer.WindowSequencer;
 import dragonshoard.binnie.genetics.machine.splicer.WindowSplicer;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;

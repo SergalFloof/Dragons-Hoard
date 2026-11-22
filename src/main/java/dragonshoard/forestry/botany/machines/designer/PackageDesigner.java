@@ -1,11 +1,11 @@
 package dragonshoard.forestry.botany.machines.designer;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
-import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.design.gui.ComponentDesignerRecipe;
 import dragonshoard.binnie.design.gui.DesignerSlots;
 import dragonshoard.binnie.design.gui.SlotValidatorDesignAdhesive;

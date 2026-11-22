@@ -1,12 +1,12 @@
 package dragonshoard.binnie.genetics.machine.analyser;
 
-import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.genetics.core.GeneticsGUI;
 import dragonshoard.binnie.genetics.item.GeneticsItems;
 import dragonshoard.binnie.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.binnie.genetics.machine.GeneticMachine;
 import dragonshoard.binnie.genetics.modules.ModuleMachine;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentChargedSlots;

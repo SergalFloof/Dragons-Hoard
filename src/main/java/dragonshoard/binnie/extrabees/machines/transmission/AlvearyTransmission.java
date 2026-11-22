@@ -1,8 +1,8 @@
 package dragonshoard.binnie.extrabees.machines.transmission;
 
 
-import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.extrabees.machines.ExtraBeeMachines;
+import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 

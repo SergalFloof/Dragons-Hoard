@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extratrees.machines.designer;
 
-import dragonshoard.binnie.core.gui.minecraft.IMachineInformation;
 import dragonshoard.binnie.design.api.IDesignerType;
 import dragonshoard.binnie.design.gui.ComponentDesignerRecipe;
 import dragonshoard.binnie.design.gui.DesignerSlots;
@@ -8,6 +7,7 @@ import dragonshoard.binnie.design.gui.SlotValidatorDesignAdhesive;
 import dragonshoard.binnie.design.gui.SlotValidatorDesignMaterial;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.core.machines.TileEntityMachine;

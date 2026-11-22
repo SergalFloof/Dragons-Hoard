@@ -5,11 +5,11 @@ import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.binnie.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.controls.core.IControlValue;
+import dragonshoard.forestry.core.gui.controls.core.Control;
+import dragonshoard.forestry.core.gui.controls.core.IControlValue;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

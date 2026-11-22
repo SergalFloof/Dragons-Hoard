@@ -1,8 +1,8 @@
 package dragonshoard.binnie.extratrees.kitchen.craftgui;
 
-import dragonshoard.binnie.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.machines.Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

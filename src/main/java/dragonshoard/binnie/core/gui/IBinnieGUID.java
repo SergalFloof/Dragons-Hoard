@@ -1,9 +1,8 @@
 
 package dragonshoard.binnie.core.gui;
 
-import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.network.IOrdinaled;
-
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;

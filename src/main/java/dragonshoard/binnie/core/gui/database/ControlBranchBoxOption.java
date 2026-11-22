@@ -1,8 +1,8 @@
 package dragonshoard.binnie.core.gui.database;
 
-import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlTextOption;
 import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlTextOption;
 
 class ControlBranchBoxOption extends ControlTextOption<IClassification> {
 	public ControlBranchBoxOption(final ControlList<IClassification> controlList, final IClassification option, final int y) {

@@ -2,9 +2,9 @@ package dragonshoard.forestry.botany.gui;
 
 
 import dragonshoard.binnie.core.gui.IBinnieGUID;
-import dragonshoard.binnie.core.gui.minecraft.Window;
 import dragonshoard.binnie.design.gui.WindowDesigner;
 import dragonshoard.forestry.botany.gui.database.WindowBotanistDatabase;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;

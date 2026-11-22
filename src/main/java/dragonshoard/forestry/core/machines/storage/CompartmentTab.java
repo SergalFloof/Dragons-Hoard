@@ -1,8 +1,7 @@
 package dragonshoard.forestry.core.machines.storage;
 
-import dragonshoard.binnie.core.gui.minecraft.EnumColor;
 import dragonshoard.forestry.api.core.INbtWritable;
-
+import dragonshoard.forestry.core.gui.minecraft.EnumColor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;

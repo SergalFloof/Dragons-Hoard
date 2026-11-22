@@ -1,8 +1,7 @@
 package dragonshoard.binnie.core.integration.jei;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.minecraft.GuiCraftGUI;
-
+import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IClickableIngredientFactory;

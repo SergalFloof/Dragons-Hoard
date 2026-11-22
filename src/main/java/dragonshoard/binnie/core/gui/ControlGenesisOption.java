@@ -1,9 +1,9 @@
 package dragonshoard.binnie.core.gui;
 
-import dragonshoard.binnie.core.gui.controls.listbox.ControlList;
-import dragonshoard.binnie.core.gui.controls.listbox.ControlOption;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
+import dragonshoard.forestry.core.gui.controls.listbox.ControlOption;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.binnie.core.gui.geometry.TextJustification;
+import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import net.minecraftforge.fml.relauncher.Side;
