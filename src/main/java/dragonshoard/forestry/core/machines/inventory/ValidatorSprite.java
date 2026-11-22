@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
