@@ -8,6 +8,8 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.ITooltip;
 import dragonshoard.forestry.core.gui.Tooltip;
+import dragonshoard.forestry.core.gui.database.DatabaseConstants;
+import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;

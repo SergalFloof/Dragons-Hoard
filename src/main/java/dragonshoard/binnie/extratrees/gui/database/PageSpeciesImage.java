@@ -2,11 +2,11 @@ package dragonshoard.binnie.extratrees.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.gui.database.ControlIndividualDisplay;
-import dragonshoard.binnie.core.gui.database.DatabaseTab;
 import dragonshoard.binnie.core.gui.database.EnumDiscoveryState;
-import dragonshoard.binnie.core.gui.database.PageSpecies;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
+import dragonshoard.forestry.core.gui.database.DatabaseTab;
+import dragonshoard.forestry.core.gui.database.PageSpecies;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.forestry.core.gui.window.Panel;
 

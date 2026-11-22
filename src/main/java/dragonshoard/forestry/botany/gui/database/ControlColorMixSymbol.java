@@ -9,7 +9,7 @@ import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.database.DatabaseConstants;
+import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.IColorMix;

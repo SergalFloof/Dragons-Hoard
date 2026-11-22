@@ -2,12 +2,12 @@ package dragonshoard.forestry.botany.gui.database;
 
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.database.DatabaseConstants;
-import dragonshoard.binnie.core.gui.database.DatabaseTab;
-import dragonshoard.binnie.core.gui.database.PageSpecies;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
+import dragonshoard.forestry.core.gui.database.DatabaseConstants;
+import dragonshoard.forestry.core.gui.database.DatabaseTab;
+import dragonshoard.forestry.core.gui.database.PageSpecies;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
