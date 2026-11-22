@@ -13,8 +13,8 @@ import dragonshoard.forestry.core.gui.events.EventHandler;
 import dragonshoard.forestry.core.gui.events.EventWidget;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -332,7 +332,7 @@ public class Widget implements IWidget {
 
 	/* RENDERING*/
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public final void render(int guiWidth, int guiHeight) {
 		if (!isVisible()) {
 			return;
@@ -352,7 +352,7 @@ public class Widget implements IWidget {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRender(final RenderStage stage, int guiWidth, int guiHeight) {
 		if (stage == RenderStage.PRE_CHILDREN) {
 			this.onRenderBackground(guiWidth, guiHeight);
@@ -368,21 +368,21 @@ public class Widget implements IWidget {
 	/**
 	 * Called before the children of this widget are rendered.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 	}
 
 	/**
 	 * Called after the children of this widget are rendered.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderForeground(int guiWidth, int guiHeight) {
 	}
 
 	/**
 	 * Called after the siblings of this widget are rendered.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderOverlay() {
 	}
 
@@ -424,7 +424,7 @@ public class Widget implements IWidget {
 	/**
 	 * Called if this widget get updated on the client side.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onUpdateClient() {
 	}
 
@@ -432,7 +432,7 @@ public class Widget implements IWidget {
 	 * Called to update this widget on the client side.
 	 */
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public final void updateClient() {
 		if (!this.isVisible()) {
 			return;
@@ -452,7 +452,7 @@ public class Widget implements IWidget {
 		this.getTopParent().widgetDeleted(this);
 	}
 
-	//TODO: Why not use "this" ?
+	
 	public IWidget getWidget() {
 		return this;
 	}
