@@ -1,18 +1,12 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
-import dragonshoard.forestry.core.machines.render.RenderTESRMachine;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.proxy.IProxy;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+
 
 import javax.annotation.Nullable;
 import java.util.Collections;
@@ -123,28 +117,6 @@ public class ManagerMachine extends ForestryManagerBase {
         );
     }
 
-    @Override
-    public void postInit() {
-    	Proxies.common.registerTileEntity(
-                TileEntityMachine.class,
-                new ResourceLocation("binniecore", "tile.machine")
-        );
-
-    	Proxies.common.registerTileEntity(
-                TileEntityTESRMachine.class,
-                new ResourceLocation("binniecore", "tile.machine.tesr"),
-                new IProxy.ClientSupplier<BlockEntityRenderer<TileEntityTESRMachine>>() {
-                    @OnlyIn(Dist.CLIENT)
-                    @Override
-                    public BlockEntityRenderer<TileEntityTESRMachine> get() {
-                        return new RenderTESRMachine(
-                                net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context
-                                        .class.cast(null)
-                        );
-                    }
-                }
-        );
-    }
 
     @Nullable
     public Class<?>[] getComponentInterfaces(
