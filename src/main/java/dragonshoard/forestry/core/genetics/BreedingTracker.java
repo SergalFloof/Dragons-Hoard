@@ -49,9 +49,12 @@ public abstract class BreedingTracker extends SavedData implements IBreedingTrac
 
     public static <T extends BreedingTracker> T getClientTracker(
             String key,
+            Class<T> trackerType,
             Supplier<T> factory
     ) {
-        return (T) CLIENT_TRACKERS.computeIfAbsent(key, ignored -> factory.get());
+        return trackerType.cast(
+                CLIENT_TRACKERS.computeIfAbsent(key, ignored -> factory.get())
+        );
     }
 
     public static final String TYPE_KEY = "TYPE";

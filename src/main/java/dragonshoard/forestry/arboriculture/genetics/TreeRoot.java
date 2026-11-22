@@ -387,6 +387,7 @@ public class TreeRoot extends SpeciesRoot implements ITreeRoot {
         } else {
             tracker = dragonshoard.forestry.core.genetics.BreedingTracker.getClientTracker(
                     filename,
+                    ArboristTracker.class,
                     () -> new ArboristTracker(filename)
             );
         }

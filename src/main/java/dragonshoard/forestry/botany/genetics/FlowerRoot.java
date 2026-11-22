@@ -349,6 +349,7 @@ public class FlowerRoot extends SpeciesRoot implements IFlowerRoot {
         } else {
             tracker = BreedingTracker.getClientTracker(
                     filename,
+                    BotanistTracker.class,
                     () -> new BotanistTracker(filename)
             );
         }

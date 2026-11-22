@@ -426,6 +426,7 @@ public class BeeRoot extends SpeciesRoot implements IBeeRoot {
         } else {
             tracker = dragonshoard.forestry.core.genetics.BreedingTracker.getClientTracker(
                     filename,
+                    ApiaristTracker.class,
                     () -> new ApiaristTracker(filename)
             );
         }
