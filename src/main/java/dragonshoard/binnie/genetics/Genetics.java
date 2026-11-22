@@ -88,11 +88,11 @@ public class Genetics extends BlankModuleContainer {
 		proxy.registerItem(new ItemPunnettSquare());
 		super.preInit(evt);
 
-		GeneticsTexture.dnaIcon = dragonshoard.binnie.RESOURCE.getItemSprite(Genetics.instance, "dna");
-		Sequencer.fxSeqA = dragonshoard.binnie.RESOURCE.getBlockSprite(Genetics.instance, "fx/sequencer.a");
-		Sequencer.fxSeqG = dragonshoard.binnie.RESOURCE.getBlockSprite(Genetics.instance, "fx/sequencer.g");
-		Sequencer.fxSeqT = dragonshoard.binnie.RESOURCE.getBlockSprite(Genetics.instance, "fx/sequencer.t");
-		Sequencer.fxSeqC = dragonshoard.binnie.RESOURCE.getBlockSprite(Genetics.instance, "fx/sequencer.c");
+		GeneticsTexture.dnaIcon = ForestryResourceManager.getInstance().getItemSprite(Genetics.instance, "dna");
+		Sequencer.fxSeqA = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.a");
+		Sequencer.fxSeqG = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.g");
+		Sequencer.fxSeqT = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.t");
+		Sequencer.fxSeqC = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.c");
 
 		AnalystManager analystManager = new AnalystManager();
 		Genetics.analystManager = GeneticsApi.analystManager = analystManager;

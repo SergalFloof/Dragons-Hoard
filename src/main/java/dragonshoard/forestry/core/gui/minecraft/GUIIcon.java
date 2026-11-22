@@ -2,7 +2,8 @@ package dragonshoard.forestry.core.gui.minecraft;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.render.ForestrySprite;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 
 public enum GUIIcon {
 	ARROW_UP("arrow-up"),
@@ -19,17 +20,17 @@ public enum GUIIcon {
 	ARROW_LEFT_UP("arrow-leftup");
 
 	private final String path;
-	private BinnieSprite icon;
+	private ForestrySprite icon;
 
 	GUIIcon(final String path) {
 		this.path = path;
 	}
 
 	public void register() {
-		this.icon = Binnie.RESOURCE.getItemSprite(BinnieCore.getInstance(), "gui/" + this.path);
+		this.icon = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/" + this.path);
 	}
 
-	public BinnieSprite getIcon() {
+	public ForestrySprite getIcon() {
 		return this.icon;
 	}
 }

@@ -37,8 +37,8 @@ import java.util.TreeSet;
 public class BeeBreedingSystem extends BreedingSystem {
 
 	public BeeBreedingSystem() {
-		this.iconUndiscovered = dragonshoard.binnie.RESOURCE.getUndiscoveredBeeSprite();
-		this.iconDiscovered = dragonshoard.binnie.RESOURCE.getDiscoveredBeeSprite();
+		this.iconUndiscovered = ForestryResourceManager.getInstance().getUndiscoveredBeeSprite();
+		this.iconDiscovered = ForestryResourceManager.getInstance().getDiscoveredBeeSprite();
 	}
 
 	@Override

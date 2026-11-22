@@ -59,8 +59,8 @@ public class TreeBreedingSystem extends BreedingSystem implements dragonshoard.b
 		this.discoveredFruits = new UniqueItemStackSet();
 		this.discoveredWoods = new UniqueItemStackSet();
 		this.discoveredPlanks = new UniqueItemStackSet();
-		this.iconUndiscovered = dragonshoard.binnie.RESOURCE.getItemSprite(Genetics.instance, "icon/undiscovered_tree");
-		this.iconDiscovered = dragonshoard.binnie.RESOURCE.getItemSprite(Genetics.instance, "icon/discovered_tree");
+		this.iconUndiscovered = ForestryResourceManager.getInstance().getItemSprite(Genetics.instance, "icon/undiscovered_tree");
+		this.iconDiscovered = ForestryResourceManager.getInstance().getItemSprite(Genetics.instance, "icon/discovered_tree");
 	}
 
 	@Override

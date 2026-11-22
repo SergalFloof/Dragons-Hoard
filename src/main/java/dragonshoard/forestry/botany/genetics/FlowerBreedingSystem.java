@@ -4,6 +4,7 @@ package dragonshoard.forestry.botany.genetics;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
@@ -26,6 +27,7 @@ import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.Tolerance;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -35,8 +37,8 @@ import java.util.TreeSet;
 
 public class FlowerBreedingSystem extends BreedingSystem {
 	public FlowerBreedingSystem() {
-		iconUndiscovered = Binnie.RESOURCE.getUndiscoveredBeeSprite();
-		iconDiscovered = Binnie.RESOURCE.getDiscoveredBeeSprite();
+		iconUndiscovered = ForestryResourceManager.getInstance().getUndiscoveredBeeSprite();
+		iconDiscovered = ForestryResourceManager.getInstance().getDiscoveredBeeSprite();
 	}
 
 	@Override
@@ -63,16 +65,16 @@ public class FlowerBreedingSystem extends BreedingSystem {
 	public String getAlleleName(IChromosomeType chromosome, IAllele allele) {
 		if (chromosome == EnumFlowerChromosome.FERTILITY) {
 			if (allele.getUID().contains("Low")) {
-				return I18N.localise("binniecore.allele.fertility.low");
+				return Translator.translateToLocal("binniecore.allele.fertility.low");
 			}
 			if (allele.getUID().contains("Normal")) {
-				return I18N.localise("binniecore.allele.fertility.normal");
+				return Translator.translateToLocal("binniecore.allele.fertility.normal");
 			}
 			if (allele.getUID().contains("High")) {
-				return I18N.localise("binniecore.allele.fertility.high");
+				return Translator.translateToLocal("binniecore.allele.fertility.high");
 			}
 			if (allele.getUID().contains("Maximum")) {
-				return I18N.localise("binniecore.allele.fertility.maximum");
+				return Translator.translateToLocal("binniecore.allele.fertility.maximum");
 			}
 		}
 		return super.getAlleleName(chromosome, allele);

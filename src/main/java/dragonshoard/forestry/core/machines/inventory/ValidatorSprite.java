@@ -1,8 +1,9 @@
 package dragonshoard.forestry.core.machines.inventory;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.core.AbstractMod;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +20,8 @@ public class ValidatorSprite {
 	public ValidatorSprite(final String modId, final String pathInput, final String pathOutput) {
 		this.spritesInput = new ArrayList<>();
 		this.spritesOutput = new ArrayList<>();
-		this.spritesInput.add(Binnie.RESOURCE.getItemSprite(modId, pathInput));
-		this.spritesOutput.add(Binnie.RESOURCE.getItemSprite(modId, pathOutput));
+		this.spritesInput.add(ForestryResourceManager.getInstance().getItemSprite(modId, pathInput));
+		this.spritesOutput.add(ForestryResourceManager.getInstance().getItemSprite(modId, pathOutput));
 	}
 
 	public BinnieSprite getSprite(final boolean input) {

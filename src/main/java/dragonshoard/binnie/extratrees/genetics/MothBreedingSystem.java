@@ -34,8 +34,8 @@ import java.util.TreeSet;
 
 public class MothBreedingSystem extends BreedingSystem {
 	public MothBreedingSystem() {
-		this.iconUndiscovered = dragonshoard.binnie.RESOURCE.getItemSprite(ExtraTrees.instance, "icon/undiscovered_moth");
-		this.iconDiscovered = dragonshoard.binnie.RESOURCE.getItemSprite(ExtraTrees.instance, "icon/discovered_moth");
+		this.iconUndiscovered = ForestryResourceManager.getInstance().getItemSprite(ExtraTrees.instance, "icon/undiscovered_moth");
+		this.iconDiscovered = ForestryResourceManager.getInstance().getItemSprite(ExtraTrees.instance, "icon/discovered_moth");
 	}
 
 	@Override

@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.gui.minecraft;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -30,6 +31,7 @@ import dragonshoard.forestry.core.machines.inventory.IInventoryMachine;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.PowerSystem;
 import dragonshoard.forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.binnie.core.resource.IForestryTexture;
 import dragonshoard.forestry.core.render.ResourceType;
 
@@ -506,8 +508,8 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 
         @Override
         @OnlyIn(Dist.CLIENT)
-        public BinnieResource getTexture() {
-            return Binnie.RESOURCE.getPNG(
+        public ForestryResource getTexture() {
+            return ForestryResourceManager.getInstance().getPNG(
                     this.window.getModId(),
                     ResourceType.GUI,
                     this.window.getBackgroundTextureName()

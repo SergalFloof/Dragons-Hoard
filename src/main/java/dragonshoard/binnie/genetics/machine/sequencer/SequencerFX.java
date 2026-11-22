@@ -1,7 +1,7 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;

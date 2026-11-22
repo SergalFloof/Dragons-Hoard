@@ -29,7 +29,7 @@ public enum ExtraTreeTexture implements IForestryTexture {
 	@SideOnly(Side.CLIENT)
 	public BinnieResource getTexture() {
 		if (resource == null) {
-			resource = dragonshoard.binnie.RESOURCE.getPNG(ExtraTrees.instance, this.type, this.texture);
+			resource = ForestryResourceManager.getInstance().getPNG(ExtraTrees.instance, this.type, this.texture);
 		}
 		return resource;
 	}

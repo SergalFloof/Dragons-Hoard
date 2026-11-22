@@ -52,7 +52,7 @@ public class WindowPunnettSquare extends Window {
 		@SideOnly(Side.CLIENT)
 		public BinnieResource getTexture() {
 			if (resource == null) {
-				resource = dragonshoard.binnie.RESOURCE.getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "punnett");
+				resource = ForestryResourceManager.getInstance().getPNG(Constants.CORE_MOD_ID, ResourceType.GUI, "punnett");
 			}
 			return resource;
 		}

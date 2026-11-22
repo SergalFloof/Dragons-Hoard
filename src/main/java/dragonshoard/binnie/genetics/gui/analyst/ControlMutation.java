@@ -5,7 +5,7 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.EnumColor;
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;

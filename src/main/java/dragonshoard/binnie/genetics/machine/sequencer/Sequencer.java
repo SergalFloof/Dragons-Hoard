@@ -1,6 +1,6 @@
 package dragonshoard.binnie.genetics.machine.sequencer;
 
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.render.ForestrySprite;
 
 public class Sequencer {
 	public static final int SLOT_DYE = 0;

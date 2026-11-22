@@ -3,8 +3,8 @@ package dragonshoard.forestry.core.genetics;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.forestry.core.render.ForestrySprite;
 
 
 import dragonshoard.forestry.api.core.ForestryEvent;
@@ -54,8 +54,8 @@ public abstract class BreedingSystem implements IBreedingSystem {
     private int totalBranchCount;
     private int discoveredBranchCount;
 
-    protected BinnieSprite iconUndiscovered;
-    protected BinnieSprite iconDiscovered;
+    protected ForestrySprite iconUndiscovered;
+    protected ForestrySprite iconDiscovered;
 
     protected List<IAlleleSpecies> allActiveSpecies;
     protected String currentEpithet;
@@ -640,9 +640,8 @@ public abstract class BreedingSystem implements IBreedingSystem {
 
     @Override
     public final Collection<IChromosomeType> getActiveKaryotype() {
-        return Binnie.GENETICS.getActiveChromosomes(
-                this.getSpeciesRoot()
-        );
+    	return ForestryManagerBase.getManager(ManagerGenetics.class)
+    	        .getActiveChromosomes(this.getSpeciesRoot());
     }
 
     @Override

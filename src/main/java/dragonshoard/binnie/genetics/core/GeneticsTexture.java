@@ -2,8 +2,9 @@ package dragonshoard.binnie.genetics.core;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.render.ResourceType;
-import dragonshoard.binnie.core.resource.BinnieSprite;
+import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.binnie.core.resource.IForestryTexture;
 
 import dragonshoard.binnie.genetics.Genetics;
@@ -36,7 +37,7 @@ public enum GeneticsTexture implements IForestryTexture {
 	@SideOnly(Side.CLIENT)
 	public ForestryResource getTexture() {
 		if (resource == null) {
-			resource = Binnie.RESOURCE.getPNG(Genetics.instance, type, texture);
+			resource = ForestryResourceManager.getInstance().getPNG(Genetics.instance, type, texture);
 		}
 		return resource;
 	}
