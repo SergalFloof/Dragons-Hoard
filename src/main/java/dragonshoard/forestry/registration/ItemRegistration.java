@@ -38,6 +38,7 @@ import dragonshoard.forestry.core.items.ItemFluidContainerForestry;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.items.ItemForestryTool;
 import dragonshoard.forestry.core.items.ItemFruit;
+import dragonshoard.forestry.core.items.ItemGenesis;
 import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.core.items.ItemPipette;
 import dragonshoard.forestry.core.items.ItemScoop;
@@ -127,6 +128,9 @@ public final class ItemRegistration {
     
     public static final RegistryObject<Item> FIELD_KIT =
             register("field_kit", ItemFieldKit::new);
+    
+    public static final RegistryObject<Item> GENESIS =
+            register("genesis", ItemGenesis::new);
 
     /* Machine casings */
 
