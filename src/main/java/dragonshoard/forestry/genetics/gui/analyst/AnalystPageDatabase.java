@@ -1,237 +1,378 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.ITitledWidget;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.ControlIndividualDisplay;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;
 import dragonshoard.forestry.core.gui.controls.core.Control;
-import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollBar;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
-import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
-import dragonshoard.forestry.api.genetics.IAlleleSpecies;
-import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.gui.window.Panel;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.core.utils.Translator;
+
+import net.minecraft.ChatFormatting;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Objects;
+import java.util.Locale;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class AnalystPageDatabase extends Control implements ITitledWidget {
-	private final ControlScrollableContent scroll;
-	private final boolean master;
 
-	public AnalystPageDatabase(IWidget parent, IArea area, IBreedingSystem system, boolean master) {
-		super(parent, area);
-		this.master = master;
-		setColor(getColor(system));
-		int y = 4;
-		new ControlTextCentered(this, y, TextFormatting.UNDERLINE + getTitle()).setColor(getColor());
-		y += 16;
-		new SpeciesSearch(this, y, system);
-		y += 22;
-		new Panel(this, 3, y - 1, getWidth() - 6, getHeight() - y - 8 + 2, MinecraftGUI.PanelType.TAB_OUTLINE).setColor(getColor());
-		boolean textView = false;
-		Collection<IAlleleSpecies> options = getSpecies(system);
-		for (IAlleleSpecies species : options) {
-			String height = system.getAlleleName(EnumTreeChromosome.HEIGHT, system.getIndividual(species.getUID()).getGenome().getActiveAllele(EnumTreeChromosome.HEIGHT));
-			String fertility = system.getAlleleName(EnumTreeChromosome.FERTILITY, system.getIndividual(species.getUID()).getGenome().getActiveAllele(EnumTreeChromosome.FERTILITY));
-			String yield = system.getAlleleName(EnumTreeChromosome.YIELD, system.getIndividual(species.getUID()).getGenome().getActiveAllele(EnumTreeChromosome.YIELD));
-			String sappiness = system.getAlleleName(EnumTreeChromosome.SAPPINESS, system.getIndividual(species.getUID()).getGenome().getActiveAllele(EnumTreeChromosome.SAPPINESS));
-			String maturation = system.getAlleleName(EnumTreeChromosome.MATURATION, system.getIndividual(species.getUID()).getGenome().getActiveAllele(EnumTreeChromosome.MATURATION));
-		}
-		if (textView) {
-			scroll = new Scroll(this, y, options);
-		} else {
-			scroll = new ControlScrollableContent(this, 4, y, getWidth() - 8, getHeight() - y - 8, 0);
-			scroll.setScrollableContent(getItemScrollList(system, options));
-		}
-		new DatabaseScrollBar(this);
-	}
+    private final ControlScrollableContent scroll;
+    private final boolean master;
 
-	private static int getColor(IBreedingSystem system) {
-		int cOfSystem = system.getColour();
-		int cr = (0xFF0000 & cOfSystem) >> 16;
-		int cg = (0xFF00 & cOfSystem) >> 8;
-		int cb = 0xFF & cOfSystem;
-		float brightness = 0.1f * cb / 255.0f + 0.35f * cr / 255.0f + 0.55f * cg / 255.0f;
-		brightness = 0.3f / brightness;
-		if (brightness > 1.0f) {
-			brightness = 1.0f;
-		}
-		return (int) (cr * brightness) * 65536 + (int) (cg * brightness) * 256 + (int) (cb * brightness);
-	}
+    public AnalystPageDatabase(
+            IWidget parent,
+            IArea area,
+            IBreedingSystem system,
+            boolean master) {
 
-	private IWidget getItemScrollList(IBreedingSystem system, Collection<IAlleleSpecies> options) {
-		return new ItemScrollList(this, options, system);
-	}
+        super(parent, area);
 
-	@Override
-	public String getTitle() {
-		return Translator.translateToLocal("genetics.gui.analyst.registry.title");
-	}
+        this.master = master;
+        setColor(getColor(system));
 
-	private Collection<IAlleleSpecies> getSpecies(IBreedingSystem system) {
-		Collection<IAlleleSpecies> species = new ArrayList<>(master ? system.getAllSpecies() : system.getDiscoveredSpecies(getWindow().getWorld(), getWindow().getPlayer().getGameProfile()));
-		return species;
-	}
+        int y = 4;
 
-	private static class Scroll extends ControlListBox<IAlleleSpecies> {
-		public Scroll(AnalystPageDatabase analystPageDatabase, int y, Collection<IAlleleSpecies> options) {
-			super(analystPageDatabase, 4, y, analystPageDatabase.getWidth() - 8, analystPageDatabase.getHeight() - y - 8 - 20, 0);
-			setOptions(options);
-		}
+        new ControlTextCentered(
+                this,
+                y,
+                ChatFormatting.UNDERLINE + getTitle()
+        ).setColor(getColor());
 
-		@Override
-		public IWidget createOption(IAlleleSpecies v, int y) {
-			return new ScrollOption(this, y, v);
-		}
+        y += 16;
 
-		private static class ScrollOption extends Control {
-			private final IAlleleSpecies v;
-			private final IAlleleSpecies value;
+        new SpeciesSearch(this, y, system);
 
-			public ScrollOption(Scroll scroll, int y, IAlleleSpecies v) {
-				super(scroll.getContent(), 0, y, scroll.getWidth(), 12);
-				this.v = v;
-				value = v;
-			}
+        y += 22;
 
-			@Override
-			@SideOnly(Side.CLIENT)
-			public void onRenderBackground(int guiWidth, int guiHeight) {
-				RenderUtil.drawText(getArea(), TextJustification.MIDDLE_CENTER, value.getAlleleName(), 16777215);
-			}
-		}
-	}
+        new Panel(
+                this,
+                3,
+                y - 1,
+                getWidth() - 6,
+                getHeight() - y - 8 + 2,
+                MinecraftGUI.PanelType.TAB_OUTLINE
+        ).setColor(getColor());
 
-	private static class SpeciesSearch extends ControlTextEdit {
-		private final IBreedingSystem system;
-		private final AnalystPageDatabase analystPageDatabase;
+        Collection<IAlleleSpecies> options = getSpecies(system);
 
-		public SpeciesSearch(AnalystPageDatabase analystPageDatabase, int y, IBreedingSystem system) {
-			super(analystPageDatabase, 20, y, analystPageDatabase.getWidth() - 40, 16);
-			this.system = system;
-			this.analystPageDatabase = analystPageDatabase;
-		}
+        scroll = new ControlScrollableContent(
+                this,
+                4,
+                y,
+                getWidth() - 8,
+                getHeight() - y - 8,
+                0
+        );
 
-		@Override
-		public void onTextEdit(String value) {
-			Collection<IAlleleSpecies> options = new ArrayList<>();
-			analystPageDatabase.getSpecies(system);
-			for (IAlleleSpecies species : analystPageDatabase.getSpecies(system)) {
-				if (value == null || Objects.equals(value, "") || species.getAlleleName().toLowerCase().contains(value.toLowerCase())) {
-					options.add(species);
-				}
-			}
-			analystPageDatabase.scroll.deleteAllChildren();
-			analystPageDatabase.scroll.setScrollableContent(analystPageDatabase.getItemScrollList(system, options));
-		}
+        scroll.setScrollableContent(getItemScrollList(system, options));
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onRenderBackground(int guiWidth, int guiHeight) {
-			RenderUtil.setColour(5592405);
-			CraftGUI.RENDER.texture(CraftGUITexture.TAB_SOLID, getArea().inset(1));
-			RenderUtil.setColour(analystPageDatabase.getColor());
-			CraftGUI.RENDER.texture(CraftGUITexture.TAB_OUTLINE, getArea());
-			renderTextField();
-		}
-	}
+        new DatabaseScrollBar(this);
+    }
 
-	private static class DatabaseScrollBar extends ControlScrollBar {
-		private final AnalystPageDatabase analystPageDatabase;
+    private static int getColor(IBreedingSystem system) {
+        int systemColor = system.getColour();
 
-		public DatabaseScrollBar(AnalystPageDatabase analystPageDatabase) {
-			super(analystPageDatabase, analystPageDatabase.scroll.getXPos() + analystPageDatabase.scroll.getWidth() - 6, analystPageDatabase.scroll.getYPos() + 3, 3, analystPageDatabase.scroll.getHeight() - 6, analystPageDatabase.scroll);
-			this.analystPageDatabase = analystPageDatabase;
-		}
+        int red = (systemColor & 0xFF0000) >> 16;
+        int green = (systemColor & 0xFF00) >> 8;
+        int blue = systemColor & 0xFF;
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onRenderBackground(int guiWidth, int guiHeight) {
-			if (!isEnabled()) {
-				return;
-			}
-			RenderUtil.drawGradientRect(getArea(), 1140850688 + analystPageDatabase.getColor(), 1140850688 + analystPageDatabase.getColor());
-			RenderUtil.drawSolidRect(getRenderArea(), analystPageDatabase.getColor());
-		}
-	}
+        float brightness =
+                0.1f * blue / 255.0f
+                + 0.35f * red / 255.0f
+                + 0.55f * green / 255.0f;
 
-	private static class ItemScrollList extends Control {
-		private final Collection<IAlleleSpecies> options;
-		private final IBreedingSystem system;
-		private final AnalystPageDatabase analystPageDatabase;
+        brightness = 0.3f / brightness;
 
-		public ItemScrollList(final AnalystPageDatabase analystPageDatabase, Collection<IAlleleSpecies> options, IBreedingSystem system) {
-			super(analystPageDatabase.scroll, 0, 0, analystPageDatabase.scroll.getWidth(), analystPageDatabase.scroll.getHeight());
-			this.options = options;
-			this.system = system;
-			this.analystPageDatabase = analystPageDatabase;
+        if (brightness > 1.0f) {
+            brightness = 1.0f;
+        }
 
-			int maxBiomePerLine = (getWidth() - 4 + 2) / 18;
-			int biomeListX = -6 + (getWidth() - (maxBiomePerLine * 18 - 2)) / 2;
-			int dx = 0;
-			int dy = 0;
-			for (IAlleleSpecies species : options) {
-				IIndividual ind = system.getSpeciesRoot().templateAsIndividual(system.getSpeciesRoot().getTemplate(species));
-				new SpeciesIndividualDisplay(this, biomeListX, dx, dy, ind, species);
-				dx += 18;
-				if (dx >= 18 * maxBiomePerLine) {
-					dx = 0;
-					dy += 18;
-				}
-			}
-			setSize(new Point(getWidth(), 4 + dy + 18));
-		}
+        return (int) (red * brightness) * 65536
+                + (int) (green * brightness) * 256
+                + (int) (blue * brightness);
+    }
 
-		private static class SpeciesIndividualDisplay extends ControlIndividualDisplay {
-			private final IIndividual ind;
-			private final IAlleleSpecies species;
-			private final ItemScrollList itemScrollList;
+    private IWidget getItemScrollList(
+            IBreedingSystem system,
+            Collection<IAlleleSpecies> options) {
 
-			public SpeciesIndividualDisplay(ItemScrollList itemScrollList, int biomeListX, int dx, int dy, IIndividual ind, IAlleleSpecies species) {
-				super(itemScrollList, biomeListX + dx, 2 + dy, ind);
-				this.ind = ind;
-				this.species = species;
-				this.itemScrollList = itemScrollList;
+        return new ItemScrollList(this, options, system);
+    }
 
-				addSelfEventHandler(EventMouse.Down.class, event -> {
-					WindowAnalyst window = (WindowAnalyst) itemScrollList.analystPageDatabase.getTopParent();
-					window.setIndividual(ind);
-				});
-			}
+    @Override
+    public String getTitle() {
+        return Translator.translateToLocal(
+                "genetics.gui.analyst.registry.title"
+        );
+    }
 
-			@Override
-			@SideOnly(Side.CLIENT)
-			public void onRenderBackground(int guiWidth, int guiHeight) {
-				WindowAnalyst window = (WindowAnalyst) itemScrollList.analystPageDatabase.getTopParent();
-				if (window.getIndividual() != null && window.getIndividual().getGenome().getPrimary() == species) {
-					RenderUtil.setColour(15658734);
-					CraftGUI.RENDER.texture(CraftGUITexture.TAB_SOLID, getArea().outset(1));
-					RenderUtil.setColour(itemScrollList.analystPageDatabase.getColor());
-					CraftGUI.RENDER.texture(CraftGUITexture.TAB_OUTLINE, getArea().outset(1));
-				} else if (calculateIsMouseOver()) {
-					RenderUtil.setColour(15658734);
-					CraftGUI.RENDER.texture(CraftGUITexture.TAB_SOLID, getArea().outset(1));
-				}
-				super.onRenderBackground(guiWidth, guiHeight);
-			}
-		}
-	}
+    private Collection<IAlleleSpecies> getSpecies(IBreedingSystem system) {
+        return new ArrayList<>(
+                master
+                        ? system.getAllSpecies()
+                        : system.getDiscoveredSpecies(
+                                getWindow().getWorld(),
+                                getWindow().getPlayer().getGameProfile()
+                        )
+        );
+    }
+
+    private static class SpeciesSearch extends ControlTextEdit {
+
+        private final IBreedingSystem system;
+        private final AnalystPageDatabase analystPageDatabase;
+
+        public SpeciesSearch(
+                AnalystPageDatabase analystPageDatabase,
+                int y,
+                IBreedingSystem system) {
+
+            super(
+                    analystPageDatabase,
+                    20,
+                    y,
+                    analystPageDatabase.getWidth() - 40,
+                    16
+            );
+
+            this.system = system;
+            this.analystPageDatabase = analystPageDatabase;
+        }
+
+        @Override
+        public void onTextEdit(String value) {
+            Collection<IAlleleSpecies> options = new ArrayList<>();
+
+            String search = value == null
+                    ? ""
+                    : value.toLowerCase(Locale.ROOT);
+
+            for (IAlleleSpecies species : analystPageDatabase.getSpecies(system)) {
+                if (search.isEmpty()
+                        || species.getAlleleName()
+                                .toLowerCase(Locale.ROOT)
+                                .contains(search)) {
+
+                    options.add(species);
+                }
+            }
+
+            analystPageDatabase.scroll.deleteAllChildren();
+
+            analystPageDatabase.scroll.setScrollableContent(
+                    analystPageDatabase.getItemScrollList(system, options)
+            );
+        }
+
+        @Override
+        public void onRenderBackground(int guiWidth, int guiHeight) {
+            RenderUtil.setColour(5592405);
+
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.TAB_SOLID,
+                    getArea().inset(1)
+            );
+
+            RenderUtil.setColour(analystPageDatabase.getColor());
+
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.TAB_OUTLINE,
+                    getArea()
+            );
+
+            renderTextField();
+        }
+    }
+
+    private static class DatabaseScrollBar extends ControlScrollBar {
+
+        private final AnalystPageDatabase analystPageDatabase;
+
+        public DatabaseScrollBar(AnalystPageDatabase analystPageDatabase) {
+            super(
+                    analystPageDatabase,
+                    analystPageDatabase.scroll.getXPos()
+                            + analystPageDatabase.scroll.getWidth() - 6,
+                    analystPageDatabase.scroll.getYPos() + 3,
+                    3,
+                    analystPageDatabase.scroll.getHeight() - 6,
+                    analystPageDatabase.scroll
+            );
+
+            this.analystPageDatabase = analystPageDatabase;
+        }
+
+        @Override
+        public void onRenderBackground(int guiWidth, int guiHeight) {
+            if (!isEnabled()) {
+                return;
+            }
+
+            RenderUtil.drawGradientRect(
+                    getArea(),
+                    1140850688 + analystPageDatabase.getColor(),
+                    1140850688 + analystPageDatabase.getColor()
+            );
+
+            RenderUtil.drawSolidRect(
+                    getRenderArea(),
+                    analystPageDatabase.getColor()
+            );
+        }
+    }
+
+    private static class ItemScrollList extends Control {
+
+        private final Collection<IAlleleSpecies> options;
+        private final IBreedingSystem system;
+        private final AnalystPageDatabase analystPageDatabase;
+
+        public ItemScrollList(
+                AnalystPageDatabase analystPageDatabase,
+                Collection<IAlleleSpecies> options,
+                IBreedingSystem system) {
+
+            super(
+                    analystPageDatabase.scroll,
+                    0,
+                    0,
+                    analystPageDatabase.scroll.getWidth(),
+                    analystPageDatabase.scroll.getHeight()
+            );
+
+            this.options = options;
+            this.system = system;
+            this.analystPageDatabase = analystPageDatabase;
+
+            int maxSpeciesPerLine = (getWidth() - 4 + 2) / 18;
+            int speciesListX =
+                    -6 + (getWidth() - (maxSpeciesPerLine * 18 - 2)) / 2;
+
+            int dx = 0;
+            int dy = 0;
+
+            for (IAlleleSpecies species : options) {
+                IIndividual individual =
+                        system.getSpeciesRoot().templateAsIndividual(
+                                system.getSpeciesRoot().getTemplate(species)
+                        );
+
+                new SpeciesIndividualDisplay(
+                        this,
+                        speciesListX,
+                        dx,
+                        dy,
+                        individual,
+                        species
+                );
+
+                dx += 18;
+
+                if (dx >= 18 * maxSpeciesPerLine) {
+                    dx = 0;
+                    dy += 18;
+                }
+            }
+
+            setSize(new Point(getWidth(), 4 + dy + 18));
+        }
+
+        private static class SpeciesIndividualDisplay
+                extends ControlIndividualDisplay {
+
+            private final IIndividual individual;
+            private final IAlleleSpecies species;
+            private final ItemScrollList itemScrollList;
+
+            public SpeciesIndividualDisplay(
+                    ItemScrollList itemScrollList,
+                    int speciesListX,
+                    int dx,
+                    int dy,
+                    IIndividual individual,
+                    IAlleleSpecies species) {
+
+                super(
+                        itemScrollList,
+                        speciesListX + dx,
+                        2 + dy,
+                        individual
+                );
+
+                this.individual = individual;
+                this.species = species;
+                this.itemScrollList = itemScrollList;
+
+                addSelfEventHandler(EventMouse.Down.class, event -> {
+                    if (event.getButton() != 0) {
+                        return;
+                    }
+
+                    WindowAnalyst window =
+                            (WindowAnalyst) itemScrollList
+                                    .analystPageDatabase
+                                    .getTopParent();
+
+                    window.setIndividual(individual);
+                });
+            }
+
+            @Override
+            public void onRenderBackground(int guiWidth, int guiHeight) {
+                WindowAnalyst window =
+                        (WindowAnalyst) itemScrollList
+                                .analystPageDatabase
+                                .getTopParent();
+
+                if (window.getIndividual() != null
+                        && window.getIndividual().getGenome().getPrimary()
+                                == species) {
+
+                    RenderUtil.setColour(15658734);
+
+                    CraftGUI.RENDER.texture(
+                            CraftGUITexture.TAB_SOLID,
+                            getArea().outset(1)
+                    );
+
+                    RenderUtil.setColour(
+                            itemScrollList.analystPageDatabase.getColor()
+                    );
+
+                    CraftGUI.RENDER.texture(
+                            CraftGUITexture.TAB_OUTLINE,
+                            getArea().outset(1)
+                    );
+
+                } else if (calculateIsMouseOver()) {
+
+                    RenderUtil.setColour(15658734);
+
+                    CraftGUI.RENDER.texture(
+                            CraftGUITexture.TAB_SOLID,
+                            getArea().outset(1)
+                    );
+                }
+
+                super.onRenderBackground(guiWidth, guiHeight);
+            }
+        }
+    }
 }

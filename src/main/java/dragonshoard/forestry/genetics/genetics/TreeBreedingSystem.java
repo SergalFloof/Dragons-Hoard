@@ -1,14 +1,8 @@
+
 package dragonshoard.forestry.genetics.genetics;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
-import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.ITexture;
-import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.binnie.core.util.I18N;
-
 import com.mojang.authlib.GameProfile;
+
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
@@ -18,6 +12,9 @@ import dragonshoard.forestry.api.arboriculture.IFruitProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.arboriculture.ITreeMutation;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.core.genetics.IFieldKitPlugin;
+import dragonshoard.forestry.api.core.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -28,14 +25,21 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
+import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
 import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
+import dragonshoard.forestry.core.texture.ForestryCoreTexture;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.genetics.Genetics;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -47,269 +51,354 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class TreeBreedingSystem extends BreedingSystem implements dragonshoard.binnie.genetics.api.ITreeBreedingSystem {
-	private final UniqueItemStackSet allFruits;
-	private final UniqueItemStackSet allWoods;
-	private final UniqueItemStackSet discoveredPlanks;
-	private final UniqueItemStackSet discoveredFruits;
-	private final UniqueItemStackSet discoveredWoods;
+public class TreeBreedingSystem extends BreedingSystem implements ITreeBreedingSystem {
 
-	public TreeBreedingSystem() {
-		this.allFruits = new UniqueItemStackSet();
-		this.allWoods = new UniqueItemStackSet();
-		this.discoveredFruits = new UniqueItemStackSet();
-		this.discoveredWoods = new UniqueItemStackSet();
-		this.discoveredPlanks = new UniqueItemStackSet();
-		this.iconUndiscovered = ForestryResourceManager.getInstance().getItemSprite(Genetics.instance, "icon/undiscovered_tree");
-		this.iconDiscovered = ForestryResourceManager.getInstance().getItemSprite(Genetics.instance, "icon/discovered_tree");
-	}
+    private final UniqueItemStackSet allFruits;
+    private final UniqueItemStackSet allWoods;
+    private final UniqueItemStackSet discoveredPlanks;
+    private final UniqueItemStackSet discoveredFruits;
+    private final UniqueItemStackSet discoveredWoods;
 
-	@Override
-	public float getChance(final IMutation mutation, final EntityPlayer player, final IAlleleSpecies firstSpecies, final IAlleleSpecies secondSpecies) {
-		ISpeciesRoot speciesRoot = this.getSpeciesRoot();
-		final ITreeGenome genome0 = (ITreeGenome) speciesRoot.templateAsGenome(speciesRoot.getTemplate(firstSpecies));
-		final ITreeGenome genome2 = (ITreeGenome) speciesRoot.templateAsGenome(speciesRoot.getTemplate(secondSpecies));
-		return ((ITreeMutation) mutation).getChance(player.world, player.getPosition(), (IAlleleTreeSpecies) firstSpecies, (IAlleleTreeSpecies) secondSpecies, genome0, genome2);
-	}
+    public TreeBreedingSystem() {
+        this.allFruits = new UniqueItemStackSet();
+        this.allWoods = new UniqueItemStackSet();
+        this.discoveredFruits = new UniqueItemStackSet();
+        this.discoveredWoods = new UniqueItemStackSet();
+        this.discoveredPlanks = new UniqueItemStackSet();
 
-	@Override
-	public ISpeciesRoot getSpeciesRoot() {
-		return TreeManager.treeRoot;
-	}
+        this.iconUndiscovered = ForestryResourceManager.getInstance()
+                .getItemSprite(Genetics.instance, "icon/undiscovered_tree");
+        this.iconDiscovered = ForestryResourceManager.getInstance()
+                .getItemSprite(Genetics.instance, "icon/discovered_tree");
+    }
 
-	@Override
-	public int getColour() {
-		return 53006;
-	}
+    @Override
+    public float getChance(
+            IMutation mutation,
+            Player player,
+            IAlleleSpecies firstSpecies,
+            IAlleleSpecies secondSpecies
+    ) {
+        ISpeciesRoot speciesRoot = getSpeciesRoot();
 
-	@Override
-	public Class<? extends IBreedingTracker> getTrackerClass() {
-		return IArboristTracker.class;
-	}
+        ITreeGenome genome0 = (ITreeGenome) speciesRoot.templateAsGenome(
+                speciesRoot.getTemplate(firstSpecies)
+        );
+        ITreeGenome genome1 = (ITreeGenome) speciesRoot.templateAsGenome(
+                speciesRoot.getTemplate(secondSpecies)
+        );
 
-	@Override
-	public String getAlleleName(final IChromosomeType chromosome, final IAllele allele) {
-		if (chromosome == EnumTreeChromosome.GIRTH) {
-			final IAlleleInteger alleleInteger = (IAlleleInteger) allele;
-			return alleleInteger.getValue() + "x" + alleleInteger.getValue();
-		}
-		if (chromosome == EnumTreeChromosome.FRUITS && allele.getUID().contains(".")) {
-			final IFruitProvider provider = ((IAlleleFruit) allele).getProvider();
-			return (provider.getProducts().isEmpty()) ? Translator.translateToLocal("binniecore.allele.none") : provider.getProducts().keySet().iterator().next().getDisplayName();
-		}
-		return super.getAlleleName(chromosome, allele);
-	}
+        return ((ITreeMutation) mutation).getChance(
+                player.level(),
+                player.blockPosition(),
+                (IAlleleTreeSpecies) firstSpecies,
+                (IAlleleTreeSpecies) secondSpecies,
+                genome0,
+                genome1
+        );
+    }
 
-	@Override
-	public void onSyncBreedingTracker(final IBreedingTracker tracker) {
-		this.discoveredFruits.clear();
-		this.discoveredWoods.clear();
-		for (final IAlleleSpecies species : this.getDiscoveredSpecies(tracker)) {
-			final IAlleleTreeSpecies tSpecies = (IAlleleTreeSpecies) species;
-			final ITreeGenome genome = (ITreeGenome) this.getSpeciesRoot().templateAsGenome(this.getSpeciesRoot().getTemplate(tSpecies));
+    @Override
+    public ISpeciesRoot getSpeciesRoot() {
+        return TreeManager.treeRoot;
+    }
 
-			IAlleleTreeSpecies treeSpecies = genome.getPrimary();
-			final ItemStack wood = treeSpecies.getWoodProvider().getWoodStack();
-			if (!wood.isEmpty()) {
-				this.discoveredWoods.add(wood);
-			}
+    @Override
+    public int getColour() {
+        return 53006;
+    }
 
-			/*for (final ItemStack wood : tSpecies.getRoot().templateAsIndividual(getSpeciesRoot().getTemplate(tSpecies.getUID())).getProduceList()) {
-				this.discoveredWoods.add(wood);
-			}*/
-			this.discoveredFruits.addAll(genome.getFruitProvider().getProducts().keySet());
-		}
-	}
+    @Override
+    public Class<? extends IBreedingTracker> getTrackerClass() {
+        return IArboristTracker.class;
+    }
 
-	@Override
-	public final void calculateArrays() {
-		super.calculateArrays();
-		for (final IAlleleSpecies species : this.allActiveSpecies) {
-			final IAlleleTreeSpecies tSpecies = (IAlleleTreeSpecies) species;
-			final ITreeGenome genome = (ITreeGenome) this.getSpeciesRoot().templateAsGenome(this.getSpeciesRoot().getTemplate(tSpecies));
+    @Override
+    public String getAlleleName(IChromosomeType chromosome, IAllele allele) {
+        if (chromosome == EnumTreeChromosome.GIRTH) {
+            IAlleleInteger alleleInteger = (IAlleleInteger) allele;
+            return alleleInteger.getValue() + "x" + alleleInteger.getValue();
+        }
 
-			IAlleleTreeSpecies treeSpecies = genome.getPrimary();
-			final ItemStack wood = treeSpecies.getWoodProvider().getWoodStack();
-			if (!wood.isEmpty()) {
-				this.allWoods.add(wood);
-			}
+        if (chromosome == EnumTreeChromosome.FRUITS
+                && allele.getUID().contains(".")) {
+            IFruitProvider provider = ((IAlleleFruit) allele).getProvider();
 
-			/*for (final ItemStack wood : tSpecies.getRoot().templateAsIndividual(getSpeciesRoot().getTemplate(tSpecies.getUID())).getProduceList()) {
-				this.allWoods.add(wood);
-			}*/
-			this.allFruits.addAll(genome.getFruitProvider().getProducts().keySet());
-		}
-	}
+            return provider.getProducts().isEmpty()
+                    ? Translator.translateToLocal("binniecore.allele.none")
+                    : provider.getProducts().keySet().iterator().next()
+                            .getHoverName().getString();
+        }
 
-	@Override
-	public Collection<IAlleleSpecies> getTreesThatBearFruit(final ItemStack fruit, final boolean master, final World world, final GameProfile player) {
-		final Collection<IAlleleSpecies> set = master ? this.getAllSpecies() : this.getDiscoveredSpecies(world, player);
-		final List<IAlleleSpecies> found = new ArrayList<>();
-		for (final IAlleleSpecies species : set) {
-			final IAlleleTreeSpecies tSpecies = (IAlleleTreeSpecies) species;
-			final ITreeGenome genome = (ITreeGenome) this.getSpeciesRoot().templateAsGenome(this.getSpeciesRoot().getTemplate(tSpecies));
-			for (final ItemStack fruit2 : genome.getFruitProvider().getProducts().keySet()) {
-				if (fruit2.isItemEqual(fruit)) {
-					found.add(species);
-				}
-			}
-		}
-		return found;
-	}
+        return super.getAlleleName(chromosome, allele);
+    }
 
-	@Override
-	public Collection<IAlleleSpecies> getTreesThatCanBearFruit(final ItemStack fruit, final boolean master, final World world, final GameProfile player) {
-		final Collection<IAlleleSpecies> set = master ? this.getAllSpecies() : this.getDiscoveredSpecies(world, player);
-		final List<IAlleleSpecies> found = new ArrayList<>();
-		final Set<IFruitFamily> providers = new HashSet<>();
-		for (final IAlleleSpecies species : set) {
-			final IAlleleTreeSpecies tSpecies = (IAlleleTreeSpecies) species;
-			final ITreeGenome genome = (ITreeGenome) this.getSpeciesRoot().templateAsGenome(this.getSpeciesRoot().getTemplate(tSpecies));
-			for (final ItemStack fruit2 : genome.getFruitProvider().getProducts().keySet()) {
-				if (fruit2.isItemEqual(fruit)) {
-					providers.add(genome.getFruitProvider().getFamily());
-				}
-			}
-		}
-		for (final IAlleleSpecies species : set) {
-			final IAlleleTreeSpecies tSpecies = (IAlleleTreeSpecies) species;
-			for (final IFruitFamily family : providers) {
-				if (tSpecies.getSuitableFruit().contains(family)) {
-					found.add(species);
-					break;
-				}
-			}
-		}
-		return found;
-	}
+    @Override
+    public void onSyncBreedingTracker(IBreedingTracker tracker) {
+        this.discoveredFruits.clear();
+        this.discoveredWoods.clear();
 
-	@Override
-	public Collection<IAlleleSpecies> getTreesThatHaveWood(final ItemStack wood, final boolean master, final World world, final GameProfile player) {
-		final Collection<IAlleleSpecies> set = master ? this.getAllSpecies() : this.getDiscoveredSpecies(world, player);
-		final List<IAlleleSpecies> found = new ArrayList<>();
-		for (final IAlleleSpecies species : set) {
-			IAlleleTreeSpecies tSpecies = (IAlleleTreeSpecies) species;
-			ITreeGenome genome = TreeManager.treeRoot.templateAsGenome(TreeManager.treeRoot.getTemplate(tSpecies));
-			IAlleleTreeSpecies treeSpecies = genome.getPrimary();
-			final ItemStack woodStack = treeSpecies.getWoodProvider().getWoodStack();
+        for (IAlleleSpecies species : getDiscoveredSpecies(tracker)) {
+            IAlleleTreeSpecies treeSpecies = (IAlleleTreeSpecies) species;
+            ITreeGenome genome = (ITreeGenome) getSpeciesRoot().templateAsGenome(
+                    getSpeciesRoot().getTemplate(treeSpecies)
+            );
 
-			if (woodStack.isItemEqual(wood)) {
-				found.add(species);
-			}
-		}
-		return found;
-	}
+            IAlleleTreeSpecies primarySpecies = genome.getPrimary();
+            ItemStack wood = primarySpecies.getWoodProvider().getWoodStack();
 
-	@Override
-	public boolean isDNAManipulable(final ItemStack member) {
-		ISpeciesType type = this.getSpeciesRoot().getType(member);
-		return isDNAManipulable(type);
-	}
+            if (!wood.isEmpty()) {
+                this.discoveredWoods.add(wood);
+            }
 
-	@Override
-	public boolean isDNAManipulable(@Nullable ISpeciesType type) {
-		return type == EnumGermlingType.POLLEN;
-	}
+            this.discoveredFruits.addAll(
+                    genome.getFruitProvider().getProducts().keySet()
+            );
+        }
+    }
 
-	@Override
-	@Nullable
-	public IIndividual getConversion(final ItemStack stack) {
-		/*for (final Map.Entry<ItemStack, IIndividual> entry : TreeManager.treeRoot.getIndividualTemplates()) {
-			if (ItemStack.areItemStacksEqual(stack, entry.getKey())) {
-				return entry.getValue();
-			}
-		}*/
-		return TreeManager.treeRoot.getMember(stack);
-	}
+    @Override
+    public final void calculateArrays() {
+        super.calculateArrays();
 
-	@Override
-	public ISpeciesType[] getActiveTypes() {
-		return new ISpeciesType[]{EnumGermlingType.SAPLING, EnumGermlingType.POLLEN};
-	}
+        for (IAlleleSpecies species : this.allActiveSpecies) {
+            IAlleleTreeSpecies treeSpecies = (IAlleleTreeSpecies) species;
+            ITreeGenome genome = (ITreeGenome) getSpeciesRoot().templateAsGenome(
+                    getSpeciesRoot().getTemplate(treeSpecies)
+            );
 
-	@Override
-	public void addExtraAlleles(final IChromosomeType chromosome, final TreeSet<IAllele> alleles) {
-		switch ((EnumTreeChromosome) chromosome) {
-			case FERTILITY: {
-				for (final ForestryAllele.Saplings a : ForestryAllele.Saplings.values()) {
-					alleles.add(a.getAllele());
-				}
-				break;
-			}
-			case GIRTH: {
-				for (final ForestryAllele.Int a2 : ForestryAllele.Int.values()) {
-					alleles.add(a2.getAllele());
-				}
-				break;
-			}
-			case HEIGHT: {
-				for (final ForestryAllele.TreeHeight a3 : ForestryAllele.TreeHeight.values()) {
-					alleles.add(a3.getAllele());
-				}
-				break;
-			}
-			case MATURATION: {
-				for (final ForestryAllele.Maturation a4 : ForestryAllele.Maturation.values()) {
-					alleles.add(a4.getAllele());
-				}
-				break;
-			}
-			case SAPPINESS: {
-				for (final ForestryAllele.Sappiness a5 : ForestryAllele.Sappiness.values()) {
-					alleles.add(a5.getAllele());
-				}
-				break;
-			}
-			case YIELD: {
-				for (final ForestryAllele.Yield a7 : ForestryAllele.Yield.values()) {
-					alleles.add(a7.getAllele());
-				}
-				break;
-			}
-			case FIREPROOF: {
-				for (final ForestryAllele.Bool a8 : ForestryAllele.Bool.values()) {
-					alleles.add(a8.getAllele());
-				}
-				break;
-			}
-		}
-	}
+            IAlleleTreeSpecies primarySpecies = genome.getPrimary();
+            ItemStack wood = primarySpecies.getWoodProvider().getWoodStack();
 
-	@Override
-	public IFieldKitPlugin getFieldKitPlugin() {
-		return new FieldKitPlugin();
-	}
+            if (!wood.isEmpty()) {
+                this.allWoods.add(wood);
+            }
 
-	@Override
-	public Set<ItemStack> getAllFruits() {
-		return allFruits;
-	}
+            this.allFruits.addAll(
+                    genome.getFruitProvider().getProducts().keySet()
+            );
+        }
+    }
 
-	@Override
-	public Set<ItemStack> getAllWoods() {
-		return allWoods;
-	}
+    @Override
+    public Collection<IAlleleSpecies> getTreesThatBearFruit(
+            ItemStack fruit,
+            boolean master,
+            Level level,
+            GameProfile player
+    ) {
+        Collection<IAlleleSpecies> speciesSet = master
+                ? getAllSpecies()
+                : getDiscoveredSpecies(level, player);
 
-	private static class FieldKitPlugin implements IFieldKitPlugin {
-		@Override
-		public Map<IChromosomeType, IPoint> getChromosomePickerPositions() {
-			Map<IChromosomeType, IPoint> positions = new HashMap<>();
-			positions.put(EnumTreeChromosome.SPECIES, new Point(48, 48));
-			positions.put(EnumTreeChromosome.HEIGHT, new Point(43, 84));
-			positions.put(EnumTreeChromosome.FERTILITY, new Point(25, 63));
-			positions.put(EnumTreeChromosome.FRUITS, new Point(72, 57));
-			positions.put(EnumTreeChromosome.YIELD, new Point(21, 43));
-			positions.put(EnumTreeChromosome.SAPPINESS, new Point(15, 17));
-			positions.put(EnumTreeChromosome.EFFECT, new Point(67, 15));
-			positions.put(EnumTreeChromosome.MATURATION, new Point(70, 34));
-			positions.put(EnumTreeChromosome.GIRTH, new Point(45, 67));
-			positions.put(EnumTreeChromosome.FIREPROOF, new Point(5, 70));
-			return positions;
-		}
+        List<IAlleleSpecies> found = new ArrayList<>();
 
-		@Override
-		public ITexture getTypeTexture() {
-			return new StandardTexture(96, 0, 96, 96, ForestryCoreTexture.GUI_BREEDING);
-		}
-	}
+        for (IAlleleSpecies species : speciesSet) {
+            IAlleleTreeSpecies treeSpecies = (IAlleleTreeSpecies) species;
+            ITreeGenome genome = (ITreeGenome) getSpeciesRoot().templateAsGenome(
+                    getSpeciesRoot().getTemplate(treeSpecies)
+            );
+
+            for (ItemStack fruitStack : genome.getFruitProvider().getProducts().keySet()) {
+                if (ItemStack.isSameItem(fruitStack, fruit)) {
+                    found.add(species);
+                }
+            }
+        }
+
+        return found;
+    }
+
+    @Override
+    public Collection<IAlleleSpecies> getTreesThatCanBearFruit(
+            ItemStack fruit,
+            boolean master,
+            Level level,
+            GameProfile player
+    ) {
+        Collection<IAlleleSpecies> speciesSet = master
+                ? getAllSpecies()
+                : getDiscoveredSpecies(level, player);
+
+        List<IAlleleSpecies> found = new ArrayList<>();
+        Set<IFruitFamily> providers = new HashSet<>();
+
+        for (IAlleleSpecies species : speciesSet) {
+            IAlleleTreeSpecies treeSpecies = (IAlleleTreeSpecies) species;
+            ITreeGenome genome = (ITreeGenome) getSpeciesRoot().templateAsGenome(
+                    getSpeciesRoot().getTemplate(treeSpecies)
+            );
+
+            for (ItemStack fruitStack : genome.getFruitProvider().getProducts().keySet()) {
+                if (ItemStack.isSameItem(fruitStack, fruit)) {
+                    providers.add(genome.getFruitProvider().getFamily());
+                }
+            }
+        }
+
+        for (IAlleleSpecies species : speciesSet) {
+            IAlleleTreeSpecies treeSpecies = (IAlleleTreeSpecies) species;
+
+            for (IFruitFamily family : providers) {
+                if (treeSpecies.getSuitableFruit().contains(family)) {
+                    found.add(species);
+                    break;
+                }
+            }
+        }
+
+        return found;
+    }
+
+    @Override
+    public Collection<IAlleleSpecies> getTreesThatHaveWood(
+            ItemStack wood,
+            boolean master,
+            Level level,
+            GameProfile player
+    ) {
+        Collection<IAlleleSpecies> speciesSet = master
+                ? getAllSpecies()
+                : getDiscoveredSpecies(level, player);
+
+        List<IAlleleSpecies> found = new ArrayList<>();
+
+        for (IAlleleSpecies species : speciesSet) {
+            IAlleleTreeSpecies treeSpecies = (IAlleleTreeSpecies) species;
+            ITreeGenome genome = TreeManager.treeRoot.templateAsGenome(
+                    TreeManager.treeRoot.getTemplate(treeSpecies)
+            );
+
+            IAlleleTreeSpecies primarySpecies = genome.getPrimary();
+            ItemStack woodStack = primarySpecies.getWoodProvider().getWoodStack();
+
+            if (ItemStack.isSameItem(woodStack, wood)) {
+                found.add(species);
+            }
+        }
+
+        return found;
+    }
+
+    @Override
+    public boolean isDNAManipulable(ItemStack member) {
+        ISpeciesType type = getSpeciesRoot().getType(member);
+        return isDNAManipulable(type);
+    }
+
+    @Override
+    public boolean isDNAManipulable(@Nullable ISpeciesType type) {
+        return type == EnumGermlingType.POLLEN;
+    }
+
+    @Override
+    @Nullable
+    public IIndividual getConversion(ItemStack stack) {
+        return TreeManager.treeRoot.getMember(stack);
+    }
+
+    @Override
+    public ISpeciesType[] getActiveTypes() {
+        return new ISpeciesType[]{
+                EnumGermlingType.SAPLING,
+                EnumGermlingType.POLLEN
+        };
+    }
+
+    @Override
+    public void addExtraAlleles(
+            IChromosomeType chromosome,
+            TreeSet<IAllele> alleles
+    ) {
+        switch ((EnumTreeChromosome) chromosome) {
+            case FERTILITY:
+                for (ForestryAllele.Saplings allele : ForestryAllele.Saplings.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+
+            case GIRTH:
+                for (ForestryAllele.Int allele : ForestryAllele.Int.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+
+            case HEIGHT:
+                for (ForestryAllele.TreeHeight allele : ForestryAllele.TreeHeight.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+
+            case MATURATION:
+                for (ForestryAllele.Maturation allele : ForestryAllele.Maturation.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+
+            case SAPPINESS:
+                for (ForestryAllele.Sappiness allele : ForestryAllele.Sappiness.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+
+            case YIELD:
+                for (ForestryAllele.Yield allele : ForestryAllele.Yield.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+
+            case FIREPROOF:
+                for (ForestryAllele.Bool allele : ForestryAllele.Bool.values()) {
+                    alleles.add(allele.getAllele());
+                }
+                break;
+        }
+    }
+
+    @Override
+    public IFieldKitPlugin getFieldKitPlugin() {
+        return new FieldKitPlugin();
+    }
+
+    @Override
+    public Set<ItemStack> getAllFruits() {
+        return allFruits;
+    }
+
+    @Override
+    public Set<ItemStack> getAllWoods() {
+        return allWoods;
+    }
+
+    private static class FieldKitPlugin implements IFieldKitPlugin {
+
+        @Override
+        public Map<IChromosomeType, IPoint> getChromosomePickerPositions() {
+            Map<IChromosomeType, IPoint> positions = new HashMap<>();
+
+            positions.put(EnumTreeChromosome.SPECIES, new Point(48, 48));
+            positions.put(EnumTreeChromosome.HEIGHT, new Point(43, 84));
+            positions.put(EnumTreeChromosome.FERTILITY, new Point(25, 63));
+            positions.put(EnumTreeChromosome.FRUITS, new Point(72, 57));
+            positions.put(EnumTreeChromosome.YIELD, new Point(21, 43));
+            positions.put(EnumTreeChromosome.SAPPINESS, new Point(15, 17));
+            positions.put(EnumTreeChromosome.EFFECT, new Point(67, 15));
+            positions.put(EnumTreeChromosome.MATURATION, new Point(70, 34));
+            positions.put(EnumTreeChromosome.GIRTH, new Point(45, 67));
+            positions.put(EnumTreeChromosome.FIREPROOF, new Point(5, 70));
+
+            return positions;
+        }
+
+        @Override
+        public ITexture getTypeTexture() {
+            return new StandardTexture(
+                    96,
+                    0,
+                    96,
+                    96,
+                    ForestryCoreTexture.GUI_BREEDING
+            );
+        }
+    }
 }

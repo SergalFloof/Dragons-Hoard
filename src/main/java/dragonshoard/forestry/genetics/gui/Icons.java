@@ -1,9 +1,10 @@
 package dragonshoard.forestry.genetics.gui;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystIcons;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.render.ForestrySprite;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystIcons;
+
 
 public final class Icons implements IAnalystIcons {
 	private final ForestrySprite iconNight = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.night");

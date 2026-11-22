@@ -2,8 +2,8 @@ package dragonshoard.forestry.genetics.item;
 
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

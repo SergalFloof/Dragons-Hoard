@@ -1,124 +1,176 @@
+
 package dragonshoard.forestry.genetics.genetics;
 
-import dragonshoard.binnie.core.api.genetics.IGene;
-import dragonshoard.binnie.core.network.packet.MessageNBT;
-
 import com.mojang.authlib.GameProfile;
+
+import dragonshoard.forestry.api.core.genetics.IGene;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.Gene;
-import dragonshoard.forestry.genetics.Genetics;
-import dragonshoard.forestry.genetics.core.GeneticsPacket;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NBTTagString;
-import net.minecraft.world.World;
-import net.minecraft.world.storage.WorldSavedData;
+import dragonshoard.forestry.core.network.packets.PacketGeneTrackerSync;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 
-public class GeneTracker extends WorldSavedData {
-	private final ArrayList<IGene> discoveredGenes;
+public class GeneTracker extends SavedData {
 
-	@Nullable
-	private GameProfile username;
+    private final ArrayList<IGene> discoveredGenes;
 
-	public GeneTracker(String s, @Nullable GameProfile username) {
-		super(s);
-		discoveredGenes = new ArrayList<>();
-		this.username = username;
-	}
+    @Nullable
+    private GameProfile username;
 
-	public GeneTracker(String s) {
-		this(s, null);
-	}
+    public GeneTracker(String name, @Nullable GameProfile username) {
+        super();
+        discoveredGenes = new ArrayList<>();
+        this.username = username;
+    }
 
-	protected static GeneTracker getCommonTracker(EntityPlayer player) {
-		return getTracker(player.world, null);
-	}
+    public GeneTracker(String name) {
+        this(name, null);
+    }
 
-	public static GeneTracker getTracker(World world, @Nullable GameProfile player) {
-		String filename = "GeneTracker." + ((player == null) ? "common" : player.getId());
-		GeneTracker tracker = (GeneTracker) world.loadData(GeneTracker.class, filename);
-		if (tracker == null) {
-			tracker = new GeneTracker(filename, player);
-			world.setData(filename, tracker);
-		} else {
-			tracker.username = player;
-		}
-		return tracker;
-	}
+    @Nullable
+    protected static GeneTracker getCommonTracker(Player player) {
+        return getTracker(player.level(), null);
+    }
 
-	public void synchToPlayer(EntityPlayer player) {
-		NBTTagCompound nbttagcompound = new NBTTagCompound();
-		writeToNBT(nbttagcompound);
-		Genetics.proxy.sendToPlayer(new MessageNBT(GeneticsPacket.GENE_TRACKER_SYNC.ordinal(), nbttagcompound), player);
-	}
+    public static GeneTracker getTracker(Level world, @Nullable GameProfile player) {
+        String filename = "GeneTracker."
+                + (player == null ? "common" : player.getId());
 
-	@Override
-	public void readFromNBT(NBTTagCompound nbt) {
-		for (ISpeciesRoot root : AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
-			if (!nbt.hasKey(root.getUID())) {
-				continue;
-			}
+        return world.getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(
+                        () -> new GeneTracker(filename, player),
+                        nbt -> load(nbt, player)
+                ),
+                filename
+        );
+    }
 
-			NBTTagCompound nbtRoot = nbt.getCompoundTag(root.getUID());
-			for (IChromosomeType chromo : root.getKaryotype()) {
-				if (!nbtRoot.hasKey(String.valueOf(chromo.ordinal()))) {
-					continue;
-				}
+    private static GeneTracker load(
+            CompoundTag nbt,
+            @Nullable GameProfile player
+    ) {
+        GeneTracker tracker = new GeneTracker("GeneTracker", player);
+        tracker.readFromNBT(nbt);
+        return tracker;
+    }
 
-				NBTTagList nbtChromo = nbtRoot.getTagList(String.valueOf(chromo.ordinal()), 8);
-				for (int i = 0; i < nbtChromo.tagCount(); ++i) {
-					String uid = nbtChromo.getStringTagAt(i);
-					IAllele allele = AlleleManager.alleleRegistry.getAllele(uid);
-					if (allele == null) {
-						continue;
-					}
+    public void synchToPlayer(Player player) {
+        if (!(player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
 
-					Gene gene = new Gene(allele, chromo, root);
-					if (!discoveredGenes.contains(gene)) {
-						discoveredGenes.add(gene);
-					}
-				}
-			}
-		}
-	}
+        CompoundTag nbt = new CompoundTag();
+        writeToNBT(nbt);
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-		for (ISpeciesRoot root : AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
-			NBTTagCompound nbtRoot = new NBTTagCompound();
-			for (IChromosomeType chromo : root.getKaryotype()) {
-				NBTTagList nbtChromo = new NBTTagList();
-				for (IGene gene : discoveredGenes) {
-					if (gene.getSpeciesRoot() == root && gene.getChromosome() == chromo) {
-						nbtChromo.appendTag(new NBTTagString(gene.getAllele().getUID()));
-					}
-				}
-				nbtRoot.setTag(String.valueOf(chromo.ordinal()), nbtChromo);
-			}
-			nbt.setTag(root.getUID(), nbtRoot);
-		}
-		return nbt;
-	}
+        NetworkUtil.sendToPlayer(
+                new PacketGeneTrackerSync(nbt),
+                serverPlayer
+        );
+    }
 
-	public void registerGene(IGene iGene) {
-		if (!discoveredGenes.contains(iGene)) {
-			discoveredGenes.add(iGene);
-		}
-		markDirty();
-	}
+    public void readFromNBT(CompoundTag nbt) {
+        for (ISpeciesRoot root :
+                AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
 
-	public int getGenesSequenced() {
-		return discoveredGenes.size();
-	}
+            if (!nbt.contains(root.getUID(), Tag.TAG_COMPOUND)) {
+                continue;
+            }
 
-	public boolean isSequenced(Gene gene) {
-		return discoveredGenes.contains(gene);
-	}
+            CompoundTag nbtRoot = nbt.getCompound(root.getUID());
+
+            for (IChromosomeType chromosome : root.getKaryotype()) {
+                String chromosomeKey = String.valueOf(chromosome.ordinal());
+
+                if (!nbtRoot.contains(chromosomeKey, Tag.TAG_LIST)) {
+                    continue;
+                }
+
+                ListTag nbtChromosome = nbtRoot.getList(
+                        chromosomeKey,
+                        Tag.TAG_STRING
+                );
+
+                for (int i = 0; i < nbtChromosome.size(); i++) {
+                    String uid = nbtChromosome.getString(i);
+                    IAllele allele =
+                            AlleleManager.alleleRegistry.getAllele(uid);
+
+                    if (allele == null) {
+                        continue;
+                    }
+
+                    Gene gene = new Gene(allele, chromosome, root);
+
+                    if (!discoveredGenes.contains(gene)) {
+                        discoveredGenes.add(gene);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag nbt) {
+        writeToNBT(nbt);
+        return nbt;
+    }
+
+    public CompoundTag writeToNBT(CompoundTag nbt) {
+        for (ISpeciesRoot root :
+                AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
+
+            CompoundTag nbtRoot = new CompoundTag();
+
+            for (IChromosomeType chromosome : root.getKaryotype()) {
+                ListTag nbtChromosome = new ListTag();
+
+                for (IGene gene : discoveredGenes) {
+                    if (gene.getSpeciesRoot() == root
+                            && gene.getChromosome() == chromosome) {
+                        nbtChromosome.add(
+                                StringTag.valueOf(gene.getAllele().getUID())
+                        );
+                    }
+                }
+
+                nbtRoot.put(
+                        String.valueOf(chromosome.ordinal()),
+                        nbtChromosome
+                );
+            }
+
+            nbt.put(root.getUID(), nbtRoot);
+        }
+
+        return nbt;
+    }
+
+    public void registerGene(IGene gene) {
+        if (!discoveredGenes.contains(gene)) {
+            discoveredGenes.add(gene);
+            setDirty();
+        }
+    }
+
+    public int getGenesSequenced() {
+        return discoveredGenes.size();
+    }
+
+    public boolean isSequenced(Gene gene) {
+        return discoveredGenes.contains(gene);
+    }
 }

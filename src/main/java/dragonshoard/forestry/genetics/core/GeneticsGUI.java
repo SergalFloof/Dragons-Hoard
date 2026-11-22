@@ -1,3 +1,4 @@
+
 package dragonshoard.forestry.genetics.core;
 
 import dragonshoard.forestry.core.gui.IBinnieGUID;
@@ -15,54 +16,75 @@ import dragonshoard.forestry.genetics.machine.isolator.WindowIsolator;
 import dragonshoard.forestry.genetics.machine.polymeriser.WindowPolymeriser;
 import dragonshoard.forestry.genetics.machine.sequencer.WindowSequencer;
 import dragonshoard.forestry.genetics.machine.splicer.WindowSplicer;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
 public enum GeneticsGUI implements IBinnieGUID {
-	GENEPOOL(WindowGenepool::new),
-	ISOLATOR(WindowIsolator::new),
-	SEQUENCER(WindowSequencer::new),
-	POLYMERISER(WindowPolymeriser::new),
-	INOCULATOR(WindowInoculator::new),
-	GENE_BANK(WindowGeneBank::new),
-	ANALYSER(WindowAnalyser::new),
-	INCUBATOR(WindowIncubator::new),
-	DATABASE(WindowGeneBank::new),
-	DATABASE_MASTER(WindowGeneBankMaster::new),
-	ACCLIMATISER(WindowAcclimatiser::new),
-	SPLICER(WindowSplicer::new),
-	ANALYST(WindowAnalyst.create(false, false)),
-	REGISTRY(WindowAnalyst.create(true, false)),
-	MASTER_REGISTRY(WindowAnalyst.create(true, true)),
-	PUNNETT_SQUARE(WindowPunnettSquare::create);
 
-	private final WindowFactory windowFactory;
+    GENEPOOL(WindowGenepool::new),
+    ISOLATOR(WindowIsolator::new),
+    SEQUENCER(WindowSequencer::new),
+    POLYMERISER(WindowPolymeriser::new),
+    INOCULATOR(WindowInoculator::new),
+    GENE_BANK(WindowGeneBank::new),
+    ANALYSER(WindowAnalyser::new),
+    INCUBATOR(WindowIncubator::new),
+    DATABASE(WindowGeneBank::new),
+    DATABASE_MASTER(WindowGeneBankMaster::new),
+    ACCLIMATISER(WindowAcclimatiser::new),
+    SPLICER(WindowSplicer::new),
+    ANALYST(WindowAnalyst.create(false, false)),
+    REGISTRY(WindowAnalyst.create(true, false)),
+    MASTER_REGISTRY(WindowAnalyst.create(true, true)),
+    PUNNETT_SQUARE(WindowPunnettSquare::create);
 
-	GeneticsGUI(WindowFactory windowFactory) {
-		this.windowFactory = windowFactory;
-	}
+    private final WindowFactory windowFactory;
 
-	public Window getWindow(EntityPlayer player, @Nullable IInventory object, Side side) {
-		return windowFactory.create(player, object, side);
-	}
+    GeneticsGUI(WindowFactory windowFactory) {
+        this.windowFactory = windowFactory;
+    }
 
-	@Override
-	public Window getWindow(EntityPlayer player, World world, int x, int y, int z, Side side) {
-		TileEntity tileEntity = world.getTileEntity(new BlockPos(x, y, z));
-		IInventory object = null;
-		if (tileEntity instanceof IInventory) {
-			object = (IInventory) tileEntity;
-		}
-		return getWindow(player, object, side);
-	}
+    @Nullable
+    public Window getWindow(
+            Player player,
+            @Nullable Container inventory,
+            Dist side
+    ) {
+        return windowFactory.create(player, inventory, side);
+    }
 
-	public interface WindowFactory {
-		Window create(EntityPlayer player, @Nullable IInventory inventory, Side side);
-	}
+    @Override
+    @Nullable
+    public Window getWindow(
+            Player player,
+            Level world,
+            int x,
+            int y,
+            int z,
+            Dist side
+    ) {
+        BlockPos pos = new BlockPos(x, y, z);
+        var blockEntity = world.getBlockEntity(pos);
+
+        Container inventory = blockEntity instanceof Container container
+                ? container
+                : null;
+
+        return getWindow(player, inventory, side);
+    }
+
+    public interface WindowFactory {
+        Window create(
+                Player player,
+                @Nullable Container inventory,
+                Dist side
+        );
+    }
 }

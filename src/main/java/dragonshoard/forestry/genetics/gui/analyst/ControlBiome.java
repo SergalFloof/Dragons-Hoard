@@ -1,72 +1,123 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
+import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.ITooltip;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.world.biome.Biome;
-import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.biome.Biome;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class ControlBiome extends Control implements ITooltip {
-	private final Biome biome;
-	private String iconCategory;
 
-	public ControlBiome(IWidget parent, int x, int y, int w, int h, Biome biome) {
-		super(parent, x, y, w, h);
-		iconCategory = "plains";
-		this.biome = biome;
-	}
+    private final Biome biome;
+    private String iconCategory;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.MOUNTAIN) || BiomeDictionary.hasType(biome, BiomeDictionary.Type.HILLS)) {
-			iconCategory = "hills";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SANDY)) {
-			iconCategory = "desert";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SNOWY)) {
-			iconCategory = "snow";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.FOREST)) {
-			iconCategory = "forest";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SWAMP)) {
-			iconCategory = "swamp";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.JUNGLE)) {
-			iconCategory = "jungle";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.COLD) && BiomeDictionary.hasType(biome, BiomeDictionary.Type.FOREST)) {
-			iconCategory = "taiga";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.MUSHROOM)) {
-			iconCategory = "mushroom";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.OCEAN)) {
-			iconCategory = "ocean";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.NETHER)) {
-			iconCategory = "nether";
-		}
-		if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.END)) {
-			iconCategory = "end";
-		}
-		TextureAtlasSprite sprite = ForestryAPI.textureManager.getDefault("habitats/" + iconCategory);
-		RenderUtil.drawGuiSprite(Point.ZERO, sprite);
-	}
+    public ControlBiome(
+            IWidget parent,
+            int x,
+            int y,
+            int w,
+            int h,
+            Biome biome
+    ) {
+        super(parent, x, y, w, h);
+        this.iconCategory = "plains";
+        this.biome = biome;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		tooltip.add(biome.getBiomeName().replaceAll("(\\p{Ll})(\\p{Lu})", "$1 $2"));
-	}
+    private boolean hasTag(net.minecraft.tags.TagKey<Biome> tag) {
+        return ForgeRegistries.BIOMES.getHolder(biome)
+                .map(holder -> holder.is(tag))
+                .orElse(false);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        super.onRenderBackground(guiWidth, guiHeight);
+
+        if (hasTag(Tags.Biomes.IS_MOUNTAIN)
+                || hasTag(BiomeTags.IS_HILL)) {
+            iconCategory = "hills";
+        }
+
+        if (hasTag(Tags.Biomes.IS_SANDY)) {
+            iconCategory = "desert";
+        }
+
+        if (hasTag(Tags.Biomes.IS_SNOWY)) {
+            iconCategory = "snow";
+        }
+
+        if (hasTag(BiomeTags.IS_FOREST)) {
+            iconCategory = "forest";
+        }
+
+        if (hasTag(Tags.Biomes.IS_SWAMP)) {
+            iconCategory = "swamp";
+        }
+
+        if (hasTag(BiomeTags.IS_JUNGLE)) {
+            iconCategory = "jungle";
+        }
+
+        if (hasTag(Tags.Biomes.IS_COLD)
+                && hasTag(BiomeTags.IS_FOREST)) {
+            iconCategory = "taiga";
+        }
+
+        if (hasTag(Tags.Biomes.IS_MUSHROOM)) {
+            iconCategory = "mushroom";
+        }
+
+        if (hasTag(BiomeTags.IS_OCEAN)) {
+            iconCategory = "ocean";
+        }
+
+        if (hasTag(BiomeTags.IS_NETHER)) {
+            iconCategory = "nether";
+        }
+
+        if (hasTag(BiomeTags.IS_END)) {
+            iconCategory = "end";
+        }
+
+        TextureAtlasSprite sprite =
+                ForestryAPI.textureManager.getDefault(
+                        "habitats/" + iconCategory
+                );
+
+        RenderUtil.drawGuiSprite(Point.ZERO, sprite);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag) {
+        var biomeKey = ForgeRegistries.BIOMES.getKey(biome);
+
+        if (biomeKey != null) {
+            String biomeName = Component.translatable(
+                    biomeKey.toLanguageKey("biome")
+            ).getString();
+
+            tooltip.add(
+                    biomeName.replaceAll(
+                            "(\\p{Ll})(\\p{Lu})",
+                            "$1 $2"
+                    )
+            );
+        }
+    }
 }

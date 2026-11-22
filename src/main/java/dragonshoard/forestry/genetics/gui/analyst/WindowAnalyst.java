@@ -1,23 +1,22 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.ITitledWidget;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.gui.Alignment;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.gui.Widget;
-import dragonshoard.binnie.core.gui.events.EventKey;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.Log;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystPagePlugin;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.gui.Widget;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
+import dragonshoard.forestry.core.gui.events.EventKey;
+import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.InventoryType;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.WindowInventory;
@@ -26,365 +25,623 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlide;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.gui.window.Panel;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystPagePlugin;
+
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.modules.ModuleMachine;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import com.mojang.authlib.GameProfile;
+
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class WindowAnalyst extends Window {
-	@Nullable
-	private IWidget baseWidget;
-	private ControlScrollableContent leftPage;
-	private ControlScrollableContent rightPage;
-	@Nullable
-	private Control tabBar;
-	private Panel analystPanel;
-	private final List<ITitledWidget> analystPages;
-	@Nullable
-	private IArea analystPageSize;
-	private final boolean isDatabase;
-	private final boolean isMaster;
-	private final boolean lockedSearch;
-	@Nullable
-	private IIndividual current;
-	@Nullable
-	private IBreedingSystem currentSystem;
-	private Control analystNone;
-	private ControlSlide slideUpInv;
 
-	public WindowAnalyst(EntityPlayer player, @Nullable IInventory inventory, Side side, boolean database, boolean master) {
-		super(312, 230, player, inventory, side);
-		analystPages = new ArrayList<>();
-		isDatabase = database;
-		isMaster = master;
-		lockedSearch = isDatabase;
-	}
+    private static final Logger LOGGER = LogManager.getLogger();
 
-	public static GeneticsGUI.WindowFactory create(boolean database, boolean master) {
-		return (player, inventory, side) -> new WindowAnalyst(player, inventory, side, database, master);
-	}
+    @Nullable
+    private IWidget baseWidget;
 
-	@Override
-	protected String getModId() {
-		return Genetics.instance.getModId();
-	}
+    private ControlScrollableContent leftPage;
+    private ControlScrollableContent rightPage;
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "Analyst";
-	}
+    @Nullable
+    private Control tabBar;
 
-	private void setupValidators() {
-		if (!isDatabase) {
-			getWindowInventory().setValidator(0, new AnalystSlotValidator(this));
-			getWindowInventory().setValidator(1, new SlotValidator.Item(GeneticsItems.DNADye.get(1), ModuleMachine.getSpriteDye()));
-		}
-	}
+    private Panel analystPanel;
 
-	@Override
-	public void initialiseServer() {
-		for (IBreedingSystem system : dragonshoard.binnie.GENETICS.getActiveSystems()) {
-			ISpeciesRoot root = system.getSpeciesRoot();
-			if (root != null) {
-				IBreedingTracker tracker = root.getBreedingTracker(getWorld(), getUsername());
-				if (tracker != null) {
-					tracker.synchToPlayer(getPlayer());
-				}
-			}
-		}
-		//create slots
-		getWindowInventory().createSlot(0);
-		getWindowInventory().createSlot(1);
-		setupValidators();
-	}
+    private final List<ITitledWidget> analystPages;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		setTitle(isDatabase ? (isMaster ? Translator.translateToLocal("genetics.gui.registry.master.title") : Translator.translateToLocal("genetics.gui.registry.title")) : Translator.translateToLocal("genetics.gui.analyst.title"));
-		getWindowInventory().createSlot(0);
-		baseWidget = new Widget(this);
-		int x = 16;
-		int y = 28;
-		Collection<IBreedingSystem> activeSystems = dragonshoard.binnie.GENETICS.getActiveSystems();
-		if (isDatabase) {
-			for (IBreedingSystem syst : activeSystems) {
-				new ControlSystemButton(x, y, this, syst);
-				x += 22;
-			}
-		} else {
-			new ControlSlot.Builder(this, x, y + 1).assign(InventoryType.WINDOW, 0);
-			x += 22;
-			new ControlSlot.Builder(this, x, y + 1).assign(InventoryType.WINDOW, 1);
-			x += 26;
-			setupValidators();
-		}
-		tabBar = new Control(this, x, 28, getWidth() - 16 - x, 20);
-		analystPanel = new AnalystPanel(this);
-		if (!isDatabase) {
-			slideUpInv = new ControlSlide(this, (getSize().xPos() - 244) / 2, getSize().yPos() - 80 + 1, 244, 80, Alignment.BOTTOM);
-			new ControlPlayerInventory(slideUpInv, true);
-			slideUpInv.setSlide(false);
-		}
-		addEventHandler(EventKey.Down.class, event -> {
-			if (event.getKey() == 205) {
-				shiftPages(true);
-			}
-			if (event.getKey() == 203) {
-				shiftPages(false);
-			}
-		});
-		if (!isDatabase) {
-			analystNone = new AnalystNoneControl(this);
-		}
-		setIndividual(null);
+    @Nullable
+    private IArea analystPageSize;
 
-		IBreedingSystem first = dragonshoard.binnie.GENETICS.getFirstActiveSystem();
-		setSystem(first);
-	}
+    private final boolean isDatabase;
+    private final boolean isMaster;
+    private final boolean lockedSearch;
 
-	@SideOnly(Side.CLIENT)
-	public void updatePages(boolean systemChange) {
-		int oldLeft = -1;
-		int oldRight = -1;
-		if (!systemChange) {
-			oldLeft = analystPages.indexOf(leftPage.getContent());
-			oldRight = analystPages.indexOf(rightPage.getContent());
-		}
-		ITitledWidget databasePage = null;
-		if (isDatabase && !systemChange) {
-			databasePage = ((analystPages.size() > 0) ? analystPages.get(0) : null);
-		}
-		analystPages.clear();
-		setPage(leftPage, null);
-		setPage(rightPage, null);
-		createPages(databasePage);
-		tabBar.deleteAllChildren();
-		if (analystPages.size() > 0) {
-			int width = tabBar.getWidth() / analystPages.size();
-			int x = 0;
-			for (ITitledWidget page : analystPages) {
-				new ControlAnalystButton(tabBar, x, 0, width, tabBar.getHeight(), this, page);
-				x += width;
-			}
-			setPage(leftPage, analystPages.get(Math.max(oldLeft, 0)));
-			if (analystPages.size() > 1) {
-				setPage(rightPage, analystPages.get((oldRight >= 0) ? oldRight : 1));
-			}
-		}
-	}
+    @Nullable
+    private IIndividual current;
 
-	@SideOnly(Side.CLIENT)
-	private void createPages(@Nullable ITitledWidget databasePage) {
-		if (isDatabase) {
-			analystPages.add((databasePage != null) ? databasePage : new AnalystPageDatabase(analystPanel, analystPageSize, currentSystem, isMaster));
-		}
-		if (current != null) {
-			analystPages.add(new AnalystPageDescription(analystPanel, analystPageSize, current));
-			analystPages.add(new AnalystPageGenome(analystPanel, analystPageSize, true, current));
-			if (!isDatabase) {
-				analystPages.add(new AnalystPageGenome(analystPanel, analystPageSize, false, current));
-				analystPages.add(new AnalystPageKaryogram(analystPanel, analystPageSize, current));
-			}
+    @Nullable
+    private IBreedingSystem currentSystem;
 
-			createPages(current, analystPanel, analystPageSize, analystPages);
+    private Control analystNone;
+    private ControlSlide slideUpInv;
 
-			analystPages.add(new AnalystPageMutations(analystPanel, analystPageSize, current, isMaster));
-		}
-		for (ITitledWidget page : analystPages) {
-			page.hide();
-		}
-	}
+    public WindowAnalyst(
+            Player player,
+            @Nullable Container inventory,
+            Dist side,
+            boolean database,
+            boolean master
+    ) {
+        super(312, 230, player, inventory, side);
 
-	@SideOnly(Side.CLIENT)
-	private static <T extends IIndividual> void createPages(T individual, IWidget parent, IArea pageSize, List<ITitledWidget> analystPages) {
-		IAnalystPagePlugin<T> analystPageFactory = Genetics.getAnalystManager().getAnalystPagePlugin(individual);
-		if (analystPageFactory != null) {
-			analystPageFactory.addAnalystPages(individual, parent, pageSize, analystPages, Genetics.getAnalystManager());
-		} else {
-			Log.error("Could not find IAnalystPagePlugin for {}", individual.getClass());
-		}
-	}
+        analystPages = new ArrayList<>();
+        isDatabase = database;
+        isMaster = master;
+        lockedSearch = isDatabase;
+    }
 
-	public void shiftPages(boolean right) {
-		if (analystPages.size() < 2) {
-			return;
-		}
-		int leftIndex = analystPages.indexOf(leftPage.getContent());
-		int rightIndex = analystPages.indexOf(rightPage.getContent());
-		if (right && rightIndex + 1 >= analystPages.size()) {
-			return;
-		}
-		if (!lockedSearch && !right && leftIndex <= 0) {
-			return;
-		}
-		if (!lockedSearch && !right && rightIndex <= 1) {
-			return;
-		}
-		int newRightIndex = rightIndex + (right ? 1 : -1);
-		int newLeftIndex = lockedSearch ? 0 : (newRightIndex - 1);
-		float oldRightPercent = 0;
-		float oldLeftPercent = 0;
-		if (newLeftIndex == rightIndex) {
-			oldRightPercent = rightPage.getPercentageIndex();
-		}
-		if (newRightIndex == leftIndex) {
-			oldLeftPercent = leftPage.getPercentageIndex();
-		}
-		setPage(leftPage, null);
-		setPage(rightPage, null);
-		setPage(leftPage, analystPages.get(newLeftIndex));
-		setPage(rightPage, analystPages.get(newRightIndex));
-		analystPages.get(newLeftIndex).show();
-		if (oldRightPercent != 0) {
-			leftPage.setPercentageIndex(oldRightPercent);
-		}
-		if (oldLeftPercent != 0) {
-			rightPage.setPercentageIndex(oldLeftPercent);
-		}
-	}
+    public static GeneticsGUI.WindowFactory create(
+            boolean database,
+            boolean master
+    ) {
+        return (player, inventory, side) ->
+                new WindowAnalyst(player, inventory, side, database, master);
+    }
 
-	public void setPage(ControlScrollableContent side, @Nullable IWidget page) {
-		Control existingPage = (Control) side.getContent();
-		if (existingPage != null) {
-			existingPage.hide();
-			side.setScrollableContent(null);
-		}
-		if (page != null) {
-			page.show();
-			side.setScrollableContent(page);
-			side.setPercentageIndex(0);
-			page.setPosition(side.getPosition().add(1, 1));
-		}
-	}
+    @Override
+    protected String getModId() {
+        return Genetics.instance.getModId();
+    }
 
-	@Override
-	public void onWindowInventoryChanged() {
-		super.onWindowInventoryChanged();
-		WindowInventory inv = getWindowInventory();
-		ItemStack stack = inv.getStackInSlot(0);
-		if (!stack.isEmpty() && !ManagerGenetics.isAnalysed(stack)) {
-			inv.setInventorySlotContents(0, ManagerGenetics.analyse(stack, getWorld(), getUsername()));
-			inv.decrStackSize(1, 1);
-		}
+    @Override
+    protected String getBackgroundTextureName() {
+        return "Analyst";
+    }
 
-		if (isClient()) {
-			//noinspection MethodCallSideOnly
-			setStack(stack);
-		}
-	}
+    private ManagerGenetics getGeneticsManager() {
+        return ForestryManagerBase.getManager(ManagerGenetics.class);
+    }
 
-	@SideOnly(Side.CLIENT)
-	public void setStack(ItemStack stack) {
-		IIndividual ind = AlleleManager.alleleRegistry.getIndividual(stack);
-		setIndividual(ind);
-	}
+    private void setupValidators() {
+        if (!isDatabase) {
+            getWindowInventory().setValidator(
+                    0,
+                    new AnalystSlotValidator(this)
+            );
 
-	public IIndividual getIndividual() {
-		return current;
-	}
+            getWindowInventory().setValidator(
+                    1,
+                    new SlotValidator.Item(
+                            GeneticsItems.DNADye.get(1),
+                            ModuleMachine.getSpriteDye()
+                    )
+            );
+        }
+    }
 
-	@SideOnly(Side.CLIENT)
-	public void setIndividual(@Nullable IIndividual ind) {
-		if (!isDatabase) {
-			if (ind == null) {
-				analystNone.show();
-				slideUpInv.hide();
-			} else {
-				analystNone.hide();
-				slideUpInv.show();
-			}
-		}
-		if (ind != current && (ind == null || current == null || !ind.isGeneticEqual(current))) {
-			current = ind;
-			boolean systemChange = current != null && ind.getGenome().getSpeciesRoot() != getSystem().getSpeciesRoot();
-			if (systemChange) {
-				currentSystem = dragonshoard.binnie.GENETICS.getSystem(ind.getGenome().getSpeciesRoot());
-			}
-			updatePages(systemChange);
-		}
-	}
+    @Override
+    public void initialiseServer() {
+        Collection<IBreedingSystem> activeSystems =
+                getGeneticsManager().getActiveSystems();
 
-	public IBreedingSystem getSystem() {
-		return currentSystem;
-	}
+        for (IBreedingSystem system : activeSystems) {
+            ISpeciesRoot root = system.getSpeciesRoot();
 
-	@SideOnly(Side.CLIENT)
-	public void setSystem(IBreedingSystem system) {
-		if (system == currentSystem) {
-			return;
-		}
-		currentSystem = system;
-		current = null;
-		updatePages(true);
-	}
+            if (root != null) {
+                IBreedingTracker tracker =
+                        root.getBreedingTracker(getWorld(), getUsername());
 
-	public ControlScrollableContent getLeftPage() {
-		return leftPage;
-	}
+                if (tracker != null) {
+                    tracker.synchToPlayer(getPlayer());
+                }
+            }
+        }
 
-	public void setLeftPage(ControlScrollableContent leftPage) {
-		this.leftPage = leftPage;
-	}
+        getWindowInventory().createSlot(0);
+        getWindowInventory().createSlot(1);
 
-	public ControlScrollableContent getRightPage() {
-		return rightPage;
-	}
+        setupValidators();
+    }
 
-	public void setRightPage(ControlScrollableContent rightPage) {
-		this.rightPage = rightPage;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void initialiseClient() {
+        setTitle(
+                isDatabase
+                        ? (isMaster
+                                ? Translator.translateToLocal(
+                                        "genetics.gui.registry.master.title"
+                                )
+                                : Translator.translateToLocal(
+                                        "genetics.gui.registry.title"
+                                ))
+                        : Translator.translateToLocal(
+                                "genetics.gui.analyst.title"
+                        )
+        );
 
-	public void setAnalystPageSize(IArea analystPageSize) {
-		this.analystPageSize = analystPageSize;
-	}
+        getWindowInventory().createSlot(0);
 
-	public List<ITitledWidget> getAnalystPages() {
-		return analystPages;
-	}
+        baseWidget = new Widget(this);
 
-	public boolean isDatabase() {
-		return isDatabase;
-	}
+        int x = 16;
+        int y = 28;
 
-	private static class AnalystSlotValidator extends SlotValidator.Individual {
-		private final WindowAnalyst windowAnalyst;
+        Collection<IBreedingSystem> activeSystems =
+                getGeneticsManager().getActiveSystems();
 
-		public AnalystSlotValidator(WindowAnalyst windowAnalyst) {
-			this.windowAnalyst = windowAnalyst;
-		}
+        if (isDatabase) {
+            for (IBreedingSystem system : activeSystems) {
+                new ControlSystemButton(x, y, this, system);
+                x += 22;
+            }
+        } else {
+            new ControlSlot.Builder(this, x, y + 1)
+                    .assign(InventoryType.WINDOW, 0);
 
-		@Override
-		public boolean isValid(ItemStack itemStack) {
-			if (ManagerGenetics.isAnalysed(itemStack)) {
-				return true;
-			}
-			if (ManagerGenetics.isAnalysable(itemStack)) {
-				WindowInventory windowInventory = windowAnalyst.getWindowInventory();
-				return !windowInventory.getStackInSlot(1).isEmpty();
-			}
-			return false;
-		}
-	}
+            x += 22;
 
-	@SideOnly(Side.CLIENT)
-	private static class AnalystNoneControl extends Control {
-		public AnalystNoneControl(WindowAnalyst windowAnalyst) {
-			super(windowAnalyst.analystPanel, 0, 0, windowAnalyst.analystPanel.getWidth(), windowAnalyst.analystPanel.getHeight());
+            new ControlSlot.Builder(this, x, y + 1)
+                    .assign(InventoryType.WINDOW, 1);
 
-			new ControlTextCentered(this, 20, Translator.translateToLocal("genetics.gui.analyst.desc")).setColor(4473924);
-			new ControlPlayerInventory(this);
-		}
-	}
+            x += 26;
+
+            setupValidators();
+        }
+
+        tabBar = new Control(
+                this,
+                x,
+                28,
+                getWidth() - 16 - x,
+                20
+        );
+
+        analystPanel = new AnalystPanel(this);
+
+        if (!isDatabase) {
+            slideUpInv = new ControlSlide(
+                    this,
+                    (getSize().xPos() - 244) / 2,
+                    getSize().yPos() - 80 + 1,
+                    244,
+                    80,
+                    Alignment.BOTTOM
+            );
+
+            new ControlPlayerInventory(slideUpInv, true);
+            slideUpInv.setSlide(false);
+        }
+
+        addEventHandler(EventKey.Down.class, event -> {
+            if (event.getKey() == 205) {
+                shiftPages(true);
+            }
+
+            if (event.getKey() == 203) {
+                shiftPages(false);
+            }
+        });
+
+        if (!isDatabase) {
+            analystNone = new AnalystNoneControl(this);
+        }
+
+        setIndividual(null);
+
+        IBreedingSystem first = getGeneticsManager().getFirstActiveSystem();
+        setSystem(first);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void updatePages(boolean systemChange) {
+        int oldLeft = -1;
+        int oldRight = -1;
+
+        if (!systemChange) {
+            oldLeft = analystPages.indexOf(leftPage.getContent());
+            oldRight = analystPages.indexOf(rightPage.getContent());
+        }
+
+        ITitledWidget databasePage = null;
+
+        if (isDatabase && !systemChange) {
+            databasePage = analystPages.isEmpty()
+                    ? null
+                    : analystPages.get(0);
+        }
+
+        analystPages.clear();
+
+        setPage(leftPage, null);
+        setPage(rightPage, null);
+
+        createPages(databasePage);
+
+        tabBar.deleteAllChildren();
+
+        if (!analystPages.isEmpty()) {
+            int width = tabBar.getWidth() / analystPages.size();
+            int x = 0;
+
+            for (ITitledWidget page : analystPages) {
+                new ControlAnalystButton(
+                        tabBar,
+                        x,
+                        0,
+                        width,
+                        tabBar.getHeight(),
+                        this,
+                        page
+                );
+
+                x += width;
+            }
+
+            setPage(leftPage, analystPages.get(Math.max(oldLeft, 0)));
+
+            if (analystPages.size() > 1) {
+                setPage(
+                        rightPage,
+                        analystPages.get(oldRight >= 0 ? oldRight : 1)
+                );
+            }
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private void createPages(@Nullable ITitledWidget databasePage) {
+        if (isDatabase) {
+            analystPages.add(
+                    databasePage != null
+                            ? databasePage
+                            : new AnalystPageDatabase(
+                                    analystPanel,
+                                    analystPageSize,
+                                    currentSystem,
+                                    isMaster
+                            )
+            );
+        }
+
+        if (current != null) {
+            analystPages.add(
+                    new AnalystPageDescription(
+                            analystPanel,
+                            analystPageSize,
+                            current
+                    )
+            );
+
+            analystPages.add(
+                    new AnalystPageGenome(
+                            analystPanel,
+                            analystPageSize,
+                            true,
+                            current
+                    )
+            );
+
+            if (!isDatabase) {
+                analystPages.add(
+                        new AnalystPageGenome(
+                                analystPanel,
+                                analystPageSize,
+                                false,
+                                current
+                        )
+                );
+
+                analystPages.add(
+                        new AnalystPageKaryogram(
+                                analystPanel,
+                                analystPageSize,
+                                current
+                        )
+                );
+            }
+
+            createPages(
+                    current,
+                    analystPanel,
+                    analystPageSize,
+                    analystPages
+            );
+
+            analystPages.add(
+                    new AnalystPageMutations(
+                            analystPanel,
+                            analystPageSize,
+                            current,
+                            isMaster
+                    )
+            );
+        }
+
+        for (ITitledWidget page : analystPages) {
+            page.hide();
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static <T extends IIndividual> void createPages(
+            T individual,
+            IWidget parent,
+            IArea pageSize,
+            List<ITitledWidget> analystPages
+    ) {
+        IAnalystPagePlugin<T> analystPageFactory =
+                Genetics.getAnalystManager()
+                        .getAnalystPagePlugin(individual);
+
+        if (analystPageFactory != null) {
+            analystPageFactory.addAnalystPages(
+                    individual,
+                    parent,
+                    pageSize,
+                    analystPages,
+                    Genetics.getAnalystManager()
+            );
+        } else {
+            LOGGER.error(
+                    "Could not find IAnalystPagePlugin for {}",
+                    individual.getClass()
+            );
+        }
+    }
+
+    public void shiftPages(boolean right) {
+        if (analystPages.size() < 2) {
+            return;
+        }
+
+        int leftIndex = analystPages.indexOf(leftPage.getContent());
+        int rightIndex = analystPages.indexOf(rightPage.getContent());
+
+        if (right && rightIndex + 1 >= analystPages.size()) {
+            return;
+        }
+
+        if (!lockedSearch && !right && leftIndex <= 0) {
+            return;
+        }
+
+        if (!lockedSearch && !right && rightIndex <= 1) {
+            return;
+        }
+
+        int newRightIndex = rightIndex + (right ? 1 : -1);
+        int newLeftIndex = lockedSearch ? 0 : newRightIndex - 1;
+
+        float oldRightPercent = 0;
+        float oldLeftPercent = 0;
+
+        if (newLeftIndex == rightIndex) {
+            oldRightPercent = rightPage.getPercentageIndex();
+        }
+
+        if (newRightIndex == leftIndex) {
+            oldLeftPercent = leftPage.getPercentageIndex();
+        }
+
+        setPage(leftPage, null);
+        setPage(rightPage, null);
+
+        setPage(leftPage, analystPages.get(newLeftIndex));
+        setPage(rightPage, analystPages.get(newRightIndex));
+
+        analystPages.get(newLeftIndex).show();
+
+        if (oldRightPercent != 0) {
+            leftPage.setPercentageIndex(oldRightPercent);
+        }
+
+        if (oldLeftPercent != 0) {
+            rightPage.setPercentageIndex(oldLeftPercent);
+        }
+    }
+
+    public void setPage(
+            ControlScrollableContent side,
+            @Nullable IWidget page
+    ) {
+        IWidget existingPage = side.getContent();
+
+        if (existingPage != null) {
+            existingPage.hide();
+            side.setScrollableContent(null);
+        }
+
+        if (page != null) {
+            page.show();
+
+            side.setScrollableContent(page);
+            side.setPercentageIndex(0);
+            page.setPosition(side.getPosition().add(1, 1));
+        }
+    }
+
+    @Override
+    public void onWindowInventoryChanged() {
+        super.onWindowInventoryChanged();
+
+        WindowInventory inventory = getWindowInventory();
+        ItemStack stack = inventory.getItem(0);
+
+        if (!stack.isEmpty() && !ManagerGenetics.isAnalysed(stack)) {
+            inventory.setItem(
+                    0,
+                    ManagerGenetics.analyse(
+                            stack,
+                            getWorld(),
+                            getUsername()
+                    )
+            );
+
+            inventory.removeItem(1, 1);
+        }
+
+        if (isClient()) {
+            setStack(stack);
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void setStack(ItemStack stack) {
+        IIndividual individual =
+                AlleleManager.alleleRegistry.getIndividual(stack);
+
+        setIndividual(individual);
+    }
+
+    @Nullable
+    public IIndividual getIndividual() {
+        return current;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void setIndividual(@Nullable IIndividual individual) {
+        if (!isDatabase) {
+            if (individual == null) {
+                analystNone.show();
+                slideUpInv.hide();
+            } else {
+                analystNone.hide();
+                slideUpInv.show();
+            }
+        }
+
+        if (individual != current
+                && (individual == null
+                        || current == null
+                        || !individual.isGeneticEqual(current))) {
+
+            current = individual;
+
+            boolean systemChange = current != null
+                    && current.getGenome().getSpeciesRoot()
+                            != getSystem().getSpeciesRoot();
+
+            if (systemChange) {
+                currentSystem = getGeneticsManager().getSystem(
+                        individual.getGenome().getSpeciesRoot()
+                );
+            }
+
+            updatePages(systemChange);
+        }
+    }
+
+    @Nullable
+    public IBreedingSystem getSystem() {
+        return currentSystem;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void setSystem(IBreedingSystem system) {
+        if (system == currentSystem) {
+            return;
+        }
+
+        currentSystem = system;
+        current = null;
+
+        updatePages(true);
+    }
+
+    public ControlScrollableContent getLeftPage() {
+        return leftPage;
+    }
+
+    public void setLeftPage(ControlScrollableContent leftPage) {
+        this.leftPage = leftPage;
+    }
+
+    public ControlScrollableContent getRightPage() {
+        return rightPage;
+    }
+
+    public void setRightPage(ControlScrollableContent rightPage) {
+        this.rightPage = rightPage;
+    }
+
+    public void setAnalystPageSize(IArea analystPageSize) {
+        this.analystPageSize = analystPageSize;
+    }
+
+    public List<ITitledWidget> getAnalystPages() {
+        return analystPages;
+    }
+
+    public boolean isDatabase() {
+        return isDatabase;
+    }
+
+    private static class AnalystSlotValidator extends SlotValidator.Individual {
+
+        private final WindowAnalyst windowAnalyst;
+
+        public AnalystSlotValidator(WindowAnalyst windowAnalyst) {
+            this.windowAnalyst = windowAnalyst;
+        }
+
+        @Override
+        public boolean isValid(ItemStack itemStack) {
+            if (ManagerGenetics.isAnalysed(itemStack)) {
+                return true;
+            }
+
+            if (ManagerGenetics.isAnalysable(itemStack)) {
+                WindowInventory inventory =
+                        windowAnalyst.getWindowInventory();
+
+                return !inventory.getItem(1).isEmpty();
+            }
+
+            return false;
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static class AnalystNoneControl extends Control {
+
+        public AnalystNoneControl(WindowAnalyst windowAnalyst) {
+            super(
+                    windowAnalyst.analystPanel,
+                    0,
+                    0,
+                    windowAnalyst.analystPanel.getWidth(),
+                    windowAnalyst.analystPanel.getHeight()
+            );
+
+            new ControlTextCentered(
+                    this,
+                    20,
+                    Translator.translateToLocal(
+                            "genetics.gui.analyst.desc"
+                    )
+            ).setColor(4473924);
+
+            new ControlPlayerInventory(this);
+        }
+    }
 }

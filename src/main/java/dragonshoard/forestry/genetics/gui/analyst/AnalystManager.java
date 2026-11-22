@@ -1,25 +1,27 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.ITitledWidget;
+;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystIcons;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystPagePlugin;
+import dragonshoard.forestry.api.genetics.analyst.IBehaviourPlugin;
+import dragonshoard.forestry.api.genetics.analyst.IBiologyPlugin;
+import dragonshoard.forestry.api.genetics.analyst.IClimatePlugin;
+import dragonshoard.forestry.api.genetics.analyst.IProducePlugin;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.utils.FluidStackUtil;
 import dragonshoard.forestry.core.utils.datastructures.UniqueFluidStackSet;
 import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.genetics.Genetics;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystIcons;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystManager;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystPagePlugin;
-import dragonshoard.forestry.genetics.api.analyst.IBehaviourPlugin;
-import dragonshoard.forestry.genetics.api.analyst.IBiologyPlugin;
-import dragonshoard.forestry.genetics.api.analyst.IClimatePlugin;
-import dragonshoard.forestry.genetics.api.analyst.IProducePlugin;
+
 import dragonshoard.forestry.genetics.gui.analyst.tree.AnalystPageClimate;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.NonNullList;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fml.relauncher.Side;

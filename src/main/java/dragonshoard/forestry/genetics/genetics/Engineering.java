@@ -1,88 +1,104 @@
+
 package dragonshoard.forestry.genetics.genetics;
 
-import dragonshoard.binnie.core.api.genetics.IGene;
-import dragonshoard.forestry.genetics.api.IItemChargeable;
-import dragonshoard.forestry.genetics.api.IItemSerum;
+import dragonshoard.forestry.api.core.genetics.IGene;
+import dragonshoard.forestry.api.genetics.IItemChargeable;
+import dragonshoard.forestry.api.genetics.IItemSerum;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemSerum;
 import dragonshoard.forestry.genetics.item.ItemSerumArray;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 
 public class Engineering {
-	public static boolean isGeneAcceptor(ItemStack stack) {
-		if (stack.isEmpty()) {
-			return false;
-		}
 
-		Item item = stack.getItem();
-		if (item instanceof IItemSerum) {
-			return ((IItemSerum) item).getCharges(stack) == 0;
-		}
+    public static boolean isGeneAcceptor(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
 
-		int metadata = stack.getMetadata();
-		return item == ModuleCore.itemGenetics
-			&& (metadata == GeneticsItems.EMPTY_SERUM.ordinal() || metadata == GeneticsItems.EMPTY_GENOME.ordinal());
-	}
+        Item item = stack.getItem();
 
-	public static boolean canAcceptGene(ItemStack stack, IGene gene) {
-		Item item = stack.getItem();
-		if (item instanceof ItemSerum) {
-			return true;
-		}
-		if (item instanceof IItemSerum) {
-			return ((IItemSerum) item).getSpeciesRoot(stack) == gene.getSpeciesRoot();
-		}
-		return isGeneAcceptor(stack);
-	}
+        if (item instanceof IItemSerum) {
+            return ((IItemSerum) item).getCharges(stack) == 0;
+        }
 
-	@Nullable
-	public static IGene getGene(ItemStack stack, int chromosome) {
-		Item item = stack.getItem();
-		if (item instanceof IItemSerum) {
-			return ((IItemSerum) item).getGene(stack, chromosome);
-		}
-		return null;
-	}
+        int metadata = stack.getDamageValue();
 
-	public static ItemStack addGene(ItemStack stack, IGene gene) {
-		Item item = stack.getItem();
-		int metadata = stack.getMetadata();
-		if (item instanceof IItemSerum) {
-			((IItemSerum) item).addGene(stack, gene);
-		}
+        return item == ModuleCore.itemGenetics
+            && (metadata == GeneticsItems.EMPTY_SERUM.ordinal()
+            || metadata == GeneticsItems.EMPTY_GENOME.ordinal());
+    }
 
-		if (item == ModuleCore.itemGenetics) {
-			if (metadata == GeneticsItems.EMPTY_SERUM.ordinal()) {
-				return ItemSerum.create(gene);
-			} else if (metadata == GeneticsItems.EMPTY_GENOME.ordinal()) {
-				return ItemSerumArray.create(gene);
-			}
-		}
-		return stack;
-	}
+    public static boolean canAcceptGene(ItemStack stack, IGene gene) {
+        Item item = stack.getItem();
 
-	public static IGene[] getGenes(ItemStack serum) {
-		if (!serum.isEmpty()) {
-			Item item = serum.getItem();
-			if (item instanceof IItemSerum) {
-				return ((IItemSerum) item).getGenes(serum);
-			}
+        if (item instanceof ItemSerum) {
+            return true;
+        }
 
-			if (item == ModuleCore.itemSequencer) {
-				SequencerItem sequencerItem = SequencerItem.create(serum);
-				if (sequencerItem != null) {
-					return new IGene[]{sequencerItem.getGene()};
-				}
-			}
-		}
-		return new IGene[0];
-	}
+        if (item instanceof IItemSerum) {
+            return ((IItemSerum) item).getSpeciesRoot(stack) == gene.getSpeciesRoot();
+        }
 
-	public static int getCharges(ItemStack serum) {
-		return ((IItemChargeable) serum.getItem()).getCharges(serum);
-	}
+        return isGeneAcceptor(stack);
+    }
+
+    @Nullable
+    public static IGene getGene(ItemStack stack, int chromosome) {
+        Item item = stack.getItem();
+
+        if (item instanceof IItemSerum) {
+            return ((IItemSerum) item).getGene(stack, chromosome);
+        }
+
+        return null;
+    }
+
+    public static ItemStack addGene(ItemStack stack, IGene gene) {
+        Item item = stack.getItem();
+        int metadata = stack.getDamageValue();
+
+        if (item instanceof IItemSerum) {
+            ((IItemSerum) item).addGene(stack, gene);
+        }
+
+        if (item == ModuleCore.itemGenetics) {
+            if (metadata == GeneticsItems.EMPTY_SERUM.ordinal()) {
+                return ItemSerum.create(gene);
+            } else if (metadata == GeneticsItems.EMPTY_GENOME.ordinal()) {
+                return ItemSerumArray.create(gene);
+            }
+        }
+
+        return stack;
+    }
+
+    public static IGene[] getGenes(ItemStack serum) {
+        if (!serum.isEmpty()) {
+            Item item = serum.getItem();
+
+            if (item instanceof IItemSerum) {
+                return ((IItemSerum) item).getGenes(serum);
+            }
+
+            if (item == ModuleCore.itemSequencer) {
+                SequencerItem sequencerItem = SequencerItem.create(serum);
+
+                if (sequencerItem != null) {
+                    return new IGene[]{sequencerItem.getGene()};
+                }
+            }
+        }
+
+        return new IGene[0];
+    }
+
+    public static int getCharges(ItemStack serum) {
+        return ((IItemChargeable) serum.getItem()).getCharges(serum);
+    }
 }

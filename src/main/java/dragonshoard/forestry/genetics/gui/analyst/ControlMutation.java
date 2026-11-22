@@ -1,6 +1,7 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;

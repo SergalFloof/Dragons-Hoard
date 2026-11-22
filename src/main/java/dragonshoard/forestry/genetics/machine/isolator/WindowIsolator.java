@@ -1,7 +1,7 @@
+
 package dragonshoard.forestry.genetics.machine.isolator;
 
-import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
@@ -15,63 +15,91 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotCharge;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.gui.window.WindowMachine;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import javax.annotation.Nullable;
 
 public class WindowIsolator extends WindowMachine {
-	private static final Texture PROGRESS_BASE = new StandardTexture(0, 218, 142, 17, GeneticsTexture.GUI_PROCESS_3);
-	private static final Texture PROGRESS = new StandardTexture(0, 201, 142, 17, GeneticsTexture.GUI_PROCESS_3);
 
-	public WindowIsolator(final EntityPlayer player, final IInventory inventory, final Side side) {
-		super(330, 208, player, inventory, side);
-	}
+    private static final Texture PROGRESS_BASE =
+            new StandardTexture(0, 218, 142, 17, GeneticsTexture.GUI_PROCESS_3);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		super.initialiseClient();
-		int x = 16;
-		final int y = 32;
-		new ControlLiquidTank(this, x, y, Isolator.TANK_ETHANOL);
-		x += 26;
-		new ControlSlotArray.Builder(this, x, y + 3, 1, 3).create(Isolator.SLOT_RESERVE);
-		x += 20;
-		new ControlIconDisplay(this, x, y + 3 + 1, GUIIcon.ARROW_RIGHT.getIcon().getResourceLocation());
-		x += 18;
-		new ControlSlot.Builder(this, x, y + 3).assign(5);
-		new ControlSlot.Builder(this, x, y + 36 + 3).assign(0);
-		new ControlSlotCharge(this, x + 18 + 2, y + 36 + 3, 0).setColor(15722671);
-		x += 18;
-		new ControlProgress(this, x, y + 3, PROGRESS_BASE, PROGRESS, Alignment.LEFT);
-		x += 142;
-		new ControlSlot.Builder(this, x, y + 3).assign(6);
-		new ControlSlot.Builder(this, x, y + 3 + 36).assign(1);
-		new ControlIconDisplay(this, x + 1, y + 3 + 19, GUIIcon.ARROW_UP.getIcon().getResourceLocation());
-		x += 20;
-		new ControlIconDisplay(this, x, y + 3 + 1, GUIIcon.ARROW_RIGHT.getIcon().getResourceLocation());
-		x += 18;
-		new ControlSlotArray.Builder(this, x, y + 3, 2, 3).create(Isolator.SLOT_FINISHED);
-		new ControlEnergyBar(this, 260, 130, 16, 60, Alignment.BOTTOM);
-		new ControlErrorState(this, 153, 81);
-		new ControlPlayerInventory(this);
-	}
+    private static final Texture PROGRESS =
+            new StandardTexture(0, 201, 142, 17, GeneticsTexture.GUI_PROCESS_3);
 
-	@Override
-	public String getTitle() {
-		return Translator.translateToLocal("genetics.machine.isolator");
-	}
+    public WindowIsolator(Player player, @Nullable Container inventory, Dist side) {
+        super(330, 208, player, inventory, side);
+    }
 
-	@Override
-	protected String getModId() {
-		return Genetics.instance.getModId();
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void initialiseClient() {
+        super.initialiseClient();
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "isolator";
-	}
+        int x = 16;
+        final int y = 32;
+
+        new ControlLiquidTank(this, x, y, Isolator.TANK_ETHANOL);
+        x += 26;
+
+        new ControlSlotArray.Builder(this, x, y + 3, 1, 3)
+                .create(Isolator.SLOT_RESERVE);
+        x += 20;
+
+        new ControlIconDisplay(this, x, y + 3 + 1,
+                GUIIcon.ARROW_RIGHT.getIcon().getResourceLocation());
+        x += 18;
+
+        new ControlSlot.Builder(this, x, y + 3).assign(5);
+        new ControlSlot.Builder(this, x, y + 36 + 3).assign(0);
+
+        new ControlSlotCharge(this, x + 18 + 2, y + 36 + 3, 0)
+                .setColor(15722671);
+
+        x += 18;
+
+        new ControlProgress(this, x, y + 3, PROGRESS_BASE, PROGRESS, Alignment.LEFT);
+        x += 142;
+
+        new ControlSlot.Builder(this, x, y + 3).assign(6);
+        new ControlSlot.Builder(this, x, y + 3 + 36).assign(1);
+
+        new ControlIconDisplay(this, x + 1, y + 3 + 19,
+                GUIIcon.ARROW_UP.getIcon().getResourceLocation());
+        x += 20;
+
+        new ControlIconDisplay(this, x, y + 3 + 1,
+                GUIIcon.ARROW_RIGHT.getIcon().getResourceLocation());
+        x += 18;
+
+        new ControlSlotArray.Builder(this, x, y + 3, 2, 3)
+                .create(Isolator.SLOT_FINISHED);
+
+        new ControlEnergyBar(this, 260, 130, 16, 60, Alignment.BOTTOM);
+        new ControlErrorState(this, 153, 81);
+        new ControlPlayerInventory(this);
+    }
+
+    @Override
+    public String getTitle() {
+        return Translator.translateToLocal("genetics.machine.isolator");
+    }
+
+    @Override
+    protected String getModId() {
+        return Genetics.instance.getModId();
+    }
+
+    @Override
+    protected String getBackgroundTextureName() {
+        return "isolator";
+    }
 }
