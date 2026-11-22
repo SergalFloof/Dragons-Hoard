@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
-import dragonshoard.binnie.core.Binnie;
+
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
@@ -27,6 +27,7 @@ import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -274,8 +275,10 @@ public class WindowFieldKit extends Window {
             return;
         }
 
-        final IBreedingSystem system =
-                Binnie.GENETICS.getSystem(root);
+        final ManagerGenetics genetics =
+                ForestryManagerBase.getManager(ManagerGenetics.class);
+
+        final IBreedingSystem system = genetics.getSystem(root);
 
         this.chromo.setSystem(system);
 
@@ -284,7 +287,7 @@ public class WindowFieldKit extends Window {
         this.info.clear();
 
         for (final IChromosomeType type : root.getKaryotype()) {
-            if (Binnie.GENETICS.isInvalidChromosome(type)) {
+        	if (genetics.isInvalidChromosome(type)) {
                 continue;
             }
 

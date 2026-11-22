@@ -16,4 +16,18 @@ public abstract class ForestryManagerBase implements IModuleLifecycle {
     public static List<ForestryManagerBase> getManagers() {
         return Collections.unmodifiableList(MANAGERS);
     }
+    
+    public static <T extends ForestryManagerBase> T getManager(
+            final Class<T> managerClass
+    ) {
+        for (final ForestryManagerBase manager : MANAGERS) {
+            if (managerClass.isInstance(manager)) {
+                return managerClass.cast(manager);
+            }
+        }
+
+        throw new IllegalStateException(
+                "No manager registered: " + managerClass.getName()
+        );
+    }
 }
