@@ -3,9 +3,6 @@ package dragonshoard.forestry.botany.blocks;
 
 import com.mojang.authlib.GameProfile;
 
-
-
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.core.network.packet.MessageNBT;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
@@ -21,7 +18,7 @@ import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 import dragonshoard.forestry.botany.tile.FlowerRenderInfo;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
-
+import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -116,7 +113,7 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
         ItemStack heldItem = player.getMainHandItem();
 
         if (heldItem.isEmpty()
-                || heldItem.getItem() != BinnieCore.getFieldKit()
+        		|| heldItem.getItem() != ItemRegistration.FIELD_KIT.get()
                 || !player.isShiftKeyDown()) {
             return InteractionResult.PASS;
         }
