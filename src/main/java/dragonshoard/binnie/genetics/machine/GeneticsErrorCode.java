@@ -76,14 +76,14 @@ public enum GeneticsErrorCode implements IErrorStateDefinition {
 	}
 
 	public String getDescription() {
-		return I18N.localise("genetics.errors." + name + ".desc");
+		return Translator.translateToLocal("genetics.errors." + name + ".desc");
 	}
 
 	public String getName() {
 		if (parent != null) {
 			return parent.getName();
 		}
-		return I18N.localise("genetics.errors." + name + ".name");
+		return Translator.translateToLocal("genetics.errors." + name + ".name");
 	}
 
 	@Override

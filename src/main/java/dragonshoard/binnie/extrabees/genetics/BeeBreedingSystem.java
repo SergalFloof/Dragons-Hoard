@@ -72,16 +72,16 @@ public class BeeBreedingSystem extends BreedingSystem {
 	public String getAlleleName(final IChromosomeType chromosome, final IAllele allele) {
 		if (chromosome == EnumBeeChromosome.FERTILITY) {
 			if (allele.getUID().contains("Low")) {
-				return I18N.localise("binniecore.allele.fertility.low");
+				return Translator.translateToLocal("binniecore.allele.fertility.low");
 			}
 			if (allele.getUID().contains("Normal")) {
-				return I18N.localise("binniecore.allele.fertility.normal");
+				return Translator.translateToLocal("binniecore.allele.fertility.normal");
 			}
 			if (allele.getUID().contains("High")) {
-				return I18N.localise("binniecore.allele.fertility.high");
+				return Translator.translateToLocal("binniecore.allele.fertility.high");
 			}
 			if (allele.getUID().contains("Maximum")) {
-				return I18N.localise("binniecore.allele.fertility.maximum");
+				return Translator.translateToLocal("binniecore.allele.fertility.maximum");
 			}
 		}
 		return super.getAlleleName(chromosome, allele);

@@ -24,6 +24,6 @@ public class AnalystPageSpecimen extends Control implements ITitledWidget {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.SPECIMEN_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.SPECIMEN_KEY + ".title");
 	}
 }

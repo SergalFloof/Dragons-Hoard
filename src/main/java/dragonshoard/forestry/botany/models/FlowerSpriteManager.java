@@ -1,6 +1,5 @@
 package dragonshoard.forestry.botany.models;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.botany.Botany;

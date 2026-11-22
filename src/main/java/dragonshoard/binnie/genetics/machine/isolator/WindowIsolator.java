@@ -62,7 +62,7 @@ public class WindowIsolator extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.isolator");
+		return Translator.translateToLocal("genetics.machine.isolator");
 	}
 
 	@Override

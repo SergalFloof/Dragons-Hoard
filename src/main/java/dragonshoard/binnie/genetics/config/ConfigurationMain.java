@@ -38,30 +38,30 @@ public class ConfigurationMain implements IConfigurable {
 	public void configure(Configuration config) {
 		config.addCustomCategoryComment(MACHINES, "Energy and time settings for machines");
 
-		acclimatiserEnergy = config.getInt("acclimatiserEnergy", MACHINES, acclimatiserEnergy, 0, 10, I18N.localise("genetics.config.acclimatiser.energy"));
+		acclimatiserEnergy = config.getInt("acclimatiserEnergy", MACHINES, acclimatiserEnergy, 0, 10, Translator.translateToLocal("genetics.config.acclimatiser.energy"));
 
-		analyserEnergy = config.getInt("analyserEnergy", MACHINES, analyserEnergy, 0, 50000, I18N.localise("genetics.config.analyser.energy"));
-		analyserTime = config.getInt("analyserTime", MACHINES, analyserTime, 0, 1500, I18N.localise("genetics.config.analyser.time"));
+		analyserEnergy = config.getInt("analyserEnergy", MACHINES, analyserEnergy, 0, 50000, Translator.translateToLocal("genetics.config.analyser.energy"));
+		analyserTime = config.getInt("analyserTime", MACHINES, analyserTime, 0, 1500, Translator.translateToLocal("genetics.config.analyser.time"));
 
-		genepoolEnergy = config.getInt("genepoolEnergy", MACHINES, genepoolEnergy, 0, 50000, I18N.localise("genetics.config.genepool.energy"));
-		genepoolTime = config.getInt("genepoolTime", MACHINES, genepoolTime, 0, 1500, I18N.localise("genetics.config.genepool.time"));
+		genepoolEnergy = config.getInt("genepoolEnergy", MACHINES, genepoolEnergy, 0, 50000, Translator.translateToLocal("genetics.config.genepool.energy"));
+		genepoolTime = config.getInt("genepoolTime", MACHINES, genepoolTime, 0, 1500, Translator.translateToLocal("genetics.config.genepool.time"));
 
-		incubatorEnergy = config.getInt("incubatorEnergy", MACHINES, incubatorEnergy, 0, 10, I18N.localise("genetics.config.incubator.energy"));
+		incubatorEnergy = config.getInt("incubatorEnergy", MACHINES, incubatorEnergy, 0, 10, Translator.translateToLocal("genetics.config.incubator.energy"));
 
-		inoculatorEnergy = config.getInt("inoculatorEnergy", MACHINES, inoculatorEnergy, 0, 100000, I18N.localise("genetics.config.inoculator.energy"));
-		inoculatorTime = config.getInt("inoculatorTime", MACHINES, inoculatorTime, 0, 20000, I18N.localise("genetics.config.inoculator.time"));
+		inoculatorEnergy = config.getInt("inoculatorEnergy", MACHINES, inoculatorEnergy, 0, 100000, Translator.translateToLocal("genetics.config.inoculator.energy"));
+		inoculatorTime = config.getInt("inoculatorTime", MACHINES, inoculatorTime, 0, 20000, Translator.translateToLocal("genetics.config.inoculator.time"));
 
-		isolatorEnergy = config.getInt("isolatorEnergy", MACHINES, isolatorEnergy, 0, 400000, I18N.localise("genetics.config.isolator.energy"));
-		isolatorTime = config.getInt("isolatorTime", MACHINES, isolatorTime, 0, 10000, I18N.localise("genetics.config.isolator.time"));
+		isolatorEnergy = config.getInt("isolatorEnergy", MACHINES, isolatorEnergy, 0, 400000, Translator.translateToLocal("genetics.config.isolator.energy"));
+		isolatorTime = config.getInt("isolatorTime", MACHINES, isolatorTime, 0, 10000, Translator.translateToLocal("genetics.config.isolator.time"));
 
-		polymeriserEnergy = config.getInt("polymeriserEnergy", MACHINES, polymeriserEnergy, 0, 200000, I18N.localise("genetics.config.polymeriser.energy"));
-		polymeriserTime = config.getInt("polymeriserTime", MACHINES, polymeriserTime, 0, 5000, I18N.localise("genetics.config.polymeriser.time"));
+		polymeriserEnergy = config.getInt("polymeriserEnergy", MACHINES, polymeriserEnergy, 0, 200000, Translator.translateToLocal("genetics.config.polymeriser.energy"));
+		polymeriserTime = config.getInt("polymeriserTime", MACHINES, polymeriserTime, 0, 5000, Translator.translateToLocal("genetics.config.polymeriser.time"));
 
-		sequencerEnergyMultiplier = config.getInt("sequencerEnergyMultiplier", MACHINES, sequencerEnergyMultiplier, 0, 40, I18N.localise("genetics.config.sequencer.energy"));
-		sequencerTimeMultiplier = config.getInt("sequencerTimeMultiplier", MACHINES, sequencerTimeMultiplier, 0, 40000, I18N.localise("genetics.config.sequencer.time"));
+		sequencerEnergyMultiplier = config.getInt("sequencerEnergyMultiplier", MACHINES, sequencerEnergyMultiplier, 0, 40, Translator.translateToLocal("genetics.config.sequencer.energy"));
+		sequencerTimeMultiplier = config.getInt("sequencerTimeMultiplier", MACHINES, sequencerTimeMultiplier, 0, 40000, Translator.translateToLocal("genetics.config.sequencer.time"));
 
-		splicerEnergy = config.getInt("splicerEnergy", MACHINES, splicerEnergy, 0, 30000000, I18N.localise("genetics.config.splicer.energy"));
-		splicerTime = config.getInt("splicerTime", MACHINES, splicerTime, 0, 500, I18N.localise("genetics.config.splicer.time"));
+		splicerEnergy = config.getInt("splicerEnergy", MACHINES, splicerEnergy, 0, 30000000, Translator.translateToLocal("genetics.config.splicer.energy"));
+		splicerTime = config.getInt("splicerTime", MACHINES, splicerTime, 0, 500, Translator.translateToLocal("genetics.config.splicer.time"));
 
 	}
 

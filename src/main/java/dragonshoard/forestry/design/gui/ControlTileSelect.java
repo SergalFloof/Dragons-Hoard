@@ -1,9 +1,13 @@
-package dragonshoard.binnie.design.gui;
+package dragonshoard.forestry.design.gui;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
+import dragonshoard.forestry.design.EnumDesign;
+import dragonshoard.forestry.design.api.DesignAPI;
+import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.design.api.IDesignCategory;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -17,10 +21,6 @@ import dragonshoard.binnie.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.EnumDesign;
-import dragonshoard.binnie.design.api.DesignAPI;
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.api.IDesignCategory;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemStack;
@@ -147,7 +147,7 @@ public class ControlTileSelect extends Control implements IControlValue<IDesign>
 
 		@Override
 		public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-			tooltip.add(I18N.localise(new ResourceLocation(Constants.DESIGN_MOD_ID, "gui.designer.pattern"), this.getValue().getName()));
+			tooltip.add(Translator.translateToLocal(new ResourceLocation(Constants.DESIGN_MOD_ID, "gui.designer.pattern"), this.getValue().getName()));
 		}
 
 		@Override

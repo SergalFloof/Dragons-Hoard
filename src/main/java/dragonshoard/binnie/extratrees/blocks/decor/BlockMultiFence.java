@@ -171,7 +171,7 @@ public class BlockMultiFence extends BlockFence implements IBlockMetadata, IStat
 		boolean twoTypes = typeFirst != typeSecond;
 		FenceType fenceType = this.getDescription(meta).getFenceType();
 
-		return I18N.localise("extratrees.block.multifence" + (twoTypes ? "2" : "") + ".grammar",
+		return Translator.translateToLocal("extratrees.block.multifence" + (twoTypes ? "2" : "") + ".grammar",
 			fenceType.getPrefix(),
 			typeFirst.getDesignMaterialName(),
 			typeSecond.getDesignMaterialName());

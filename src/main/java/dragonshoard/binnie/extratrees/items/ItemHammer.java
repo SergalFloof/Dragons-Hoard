@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.items;
 
 import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.api.IToolHammer;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.design.api.IToolHammer;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -32,7 +32,7 @@ public class ItemHammer extends Item implements IToolHammer, IItemModelRegister 
 
 	@Override
 	public String getItemStackDisplayName(ItemStack itemStack) {
-		return I18N.localise("extratrees.item.hammer." + (isDurableHammer ? "master.name" : "name"));
+		return Translator.translateToLocal("extratrees.item.hammer." + (isDurableHammer ? "master.name" : "name"));
 	}
 
 	@Override

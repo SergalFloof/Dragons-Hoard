@@ -12,6 +12,6 @@ public enum EnumBeeModifier {
 	GENETIC_DECAY;
 
 	public String getName() {
-		return I18N.localise(ModId.EXTRA_BEES, "beemodifier." + this.name().toLowerCase());
+		return Translator.translateToLocal(ModId.EXTRA_BEES, "beemodifier." + this.name().toLowerCase());
 	}
 }

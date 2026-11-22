@@ -63,24 +63,24 @@ public class MothBreedingSystem extends BreedingSystem {
 		if (chromosome == EnumButterflyChromosome.METABOLISM) {
 			final int metabolism = ((IAlleleInteger) allele).getValue();
 			if (metabolism >= 19) {
-				return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.highest");
+				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.highest");
 			}
 			if (metabolism >= 16) {
-				return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.higher");
+				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.higher");
 			}
 			if (metabolism >= 13) {
-				return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.high");
+				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.high");
 			}
 			if (metabolism >= 10) {
-				return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.normal");
+				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.normal");
 			}
 			if (metabolism >= 7) {
-				return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.slow");
+				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.slow");
 			}
 			if (metabolism >= 4) {
-				return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.slower");
+				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.slower");
 			}
-			return I18N.localise(ModId.EXTRA_TREES, "allele.metabolism.slowest");
+			return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.slowest");
 		} else {
 			if (chromosome == EnumButterflyChromosome.FERTILITY) {
 				final int metabolism = ((IAlleleInteger) allele).getValue();

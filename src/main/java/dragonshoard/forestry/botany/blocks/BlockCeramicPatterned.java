@@ -1,31 +1,44 @@
 package dragonshoard.forestry.botany.blocks;
 
-import dragonshoard.binnie.botany.api.genetics.EnumFlowerColor;
-import dragonshoard.binnie.botany.ceramic.CeramicColor;
-import dragonshoard.binnie.botany.ceramic.CeramicDesignSystem;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.DesignHelper;
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.blocks.BlockDesign;
-import dragonshoard.binnie.design.blocks.DesignBlock;
-import net.minecraft.block.material.Material;
+
+import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
+import dragonshoard.forestry.api.design.IDesign;
+import dragonshoard.forestry.botany.ceramic.CeramicColor;
+import dragonshoard.forestry.botany.ceramic.CeramicDesignSystem;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.blocks.BlockDesign;
+import dragonshoard.forestry.design.blocks.DesignBlock;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class BlockCeramicPatterned extends BlockDesign {
-	public BlockCeramicPatterned() {
-		super(CeramicDesignSystem.instance, Material.ROCK);
-		setHardness(1.0f);
-		setResistance(5.0f);
-		setRegistryName("ceramicPattern");
-	}
 
-	@Override
-	public ItemStack getCreativeStack(IDesign design) {
-		return DesignHelper.getItemStack(this, CeramicColor.get(EnumFlowerColor.White), CeramicColor.get(EnumFlowerColor.Black), design);
-	}
+    public BlockCeramicPatterned() {
+        super(
+                CeramicDesignSystem.instance,
+                BlockBehaviour.Properties.of()
+                        .strength(1.0F, 5.0F)
+                        .sound(SoundType.STONE)
+        );
+    }
 
-	@Override
-	public String getBlockName(DesignBlock design) {
-		return I18N.localise("botany.ceramic.block.name", design.getDesign().getName());
-	}
+    @Override
+    public ItemStack getCreativeStack(IDesign design) {
+        return DesignHelper.getItemStack(
+                this,
+                CeramicColor.get(EnumFlowerColor.White),
+                CeramicColor.get(EnumFlowerColor.Black),
+                design
+        );
+    }
+
+    @Override
+    public String getBlockName(DesignBlock design) {
+        return Translator.translateToLocalFormatted(
+                "botany.ceramic.block.name",
+                design.getDesign().getName()
+        );
+    }
 }

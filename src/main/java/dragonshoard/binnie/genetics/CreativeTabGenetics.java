@@ -23,7 +23,7 @@ public class CreativeTabGenetics extends CreativeTabs {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public String getTabLabel() {
-		return I18N.localise("genetics.tab.genetics");
+		return Translator.translateToLocal("genetics.tab.genetics");
 	}
 
 	@Override

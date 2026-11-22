@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.machines.transfer.TransferRequest;
-import dragonshoard.binnie.core.machines.transfer.TransferResult;
+import dragonshoard.forestry.core.machines.transfer.TransferRequest;
+import dragonshoard.forestry.core.machines.transfer.TransferResult;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import net.minecraft.core.NonNullList;

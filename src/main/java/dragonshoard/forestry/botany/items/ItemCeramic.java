@@ -27,7 +27,7 @@ public class ItemCeramic extends BlockItem implements IColoredItem {
         EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
 
         return Component.literal(
-        		Translator.translateToLocal(
+        		Translator.translateToLocalFormatted(
                 "botany.ceramic.name",
                 Translator.translateToLocal("botany.color." + color.getSerializedName())
             )

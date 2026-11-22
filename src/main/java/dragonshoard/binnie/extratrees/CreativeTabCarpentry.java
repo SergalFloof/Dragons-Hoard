@@ -23,7 +23,7 @@ public class CreativeTabCarpentry extends CreativeTabs {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public String getTabLabel() {
-		return I18N.localise("extratrees.tab.carpentry");
+		return Translator.translateToLocal("extratrees.tab.carpentry");
 	}
 
 	@Override

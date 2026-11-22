@@ -1,11 +1,11 @@
-package dragonshoard.binnie.design;
+package dragonshoard.forestry.design;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
-import dragonshoard.binnie.design.api.DesignAPI;
-import dragonshoard.binnie.design.api.IDesignManager;
-import dragonshoard.binnie.design.gui.DesignErrorCode;
+import dragonshoard.forestry.design.api.DesignAPI;
+import dragonshoard.forestry.design.api.IDesignManager;
+import dragonshoard.forestry.design.gui.DesignErrorCode;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;

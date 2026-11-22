@@ -117,7 +117,7 @@ public enum ExtraTreePlanks implements IPlankType, IFenceProvider, IStringSerial
 
 	@Override
 	public String getDesignMaterialName() {
-		return I18N.localise("extratrees.block.planks." + this.toString().toLowerCase());
+		return Translator.translateToLocal("extratrees.block.planks." + this.toString().toLowerCase());
 	}
 
 	public String getPlankTextureName() {
@@ -126,7 +126,7 @@ public enum ExtraTreePlanks implements IPlankType, IFenceProvider, IStringSerial
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extratrees.block.planks." + this.toString().toLowerCase() + ".desc");
+		return Translator.translateToLocal("extratrees.block.planks." + this.toString().toLowerCase() + ".desc");
 	}
 
 	@Override

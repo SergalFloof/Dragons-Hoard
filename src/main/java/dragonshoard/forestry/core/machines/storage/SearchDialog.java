@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.gui.controls.ControlCheckbox;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
-import dragonshoard.binnie.core.gui.events.EventTextEdit;
+import dragonshoard.forestry.core.gui.events.EventTextEdit;
 import dragonshoard.forestry.core.gui.geometry.Border;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Dialog;
@@ -20,7 +20,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.HashMap;

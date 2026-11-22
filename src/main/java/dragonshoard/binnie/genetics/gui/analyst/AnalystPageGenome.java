@@ -59,7 +59,7 @@ public class AnalystPageGenome extends Control implements ITitledWidget {
 		} else {
 			stateKey += ".inactive";
 		}
-		return I18N.localise(AnalystConstants.GENOME_KEY + ".title", I18N.localise(stateKey));
+		return Translator.translateToLocal(AnalystConstants.GENOME_KEY + ".title", Translator.translateToLocal(stateKey));
 	}
 
 	private static class Scaled extends Control {

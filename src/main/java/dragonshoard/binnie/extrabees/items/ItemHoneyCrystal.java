@@ -47,10 +47,10 @@ public class ItemHoneyCrystal extends Item implements IElectricItem, IItemHudInf
 		if (Mods.IC2.active()) {
 			double charge = ElectricItem.manager.getCharge(stack);
 			if (charge <= 0.0F) {
-				return I18N.localise("extrabees.item.honeycrystal.empty");
+				return Translator.translateToLocal("extrabees.item.honeycrystal.empty");
 			}
 		}
-		return I18N.localise("extrabees.item.honeycrystal");
+		return Translator.translateToLocal("extrabees.item.honeycrystal");
 	}
 
 	@Override

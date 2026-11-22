@@ -1,4 +1,4 @@
-package dragonshoard.binnie.design.gui;
+package dragonshoard.forestry.design.gui;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
@@ -34,14 +34,14 @@ public enum DesignErrorCode implements IErrorStateDefinition {
 	}
 
 	public String getDescription() {
-		return I18N.localise(new ResourceLocation(Constants.DESIGN_MOD_ID, "errors." + name + ".desc"));
+		return Translator.translateToLocal(new ResourceLocation(Constants.DESIGN_MOD_ID, "errors." + name + ".desc"));
 	}
 
 	public String getName() {
 		if (parent != null) {
 			return parent.getName();
 		}
-		return I18N.localise(new ResourceLocation(Constants.DESIGN_MOD_ID, "errors." + name + ".name"));
+		return Translator.translateToLocal(new ResourceLocation(Constants.DESIGN_MOD_ID, "errors." + name + ".name"));
 	}
 
 	@Override

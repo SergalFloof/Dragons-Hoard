@@ -43,7 +43,7 @@ public class AnalystPageFruit extends Control implements ITitledWidget {
 		y += 12;
 		IBreedingSystem treeSystem = dragonshoard.binnie.GENETICS.getSystem(TreeManager.treeRoot);
 		String yieldAlleleName = treeSystem.getAlleleName(EnumTreeChromosome.YIELD, ind.getGenome().getActiveAllele(EnumTreeChromosome.YIELD));
-		new ControlTextCentered(this, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.FRUIT_KEY + ".yield") + ": " + yieldAlleleName).setColor(getColor());
+		new ControlTextCentered(this, y, TextFormatting.ITALIC + Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".yield") + ": " + yieldAlleleName).setColor(getColor());
 		y += 20;
 		Collection<ItemStack> products = new UniqueItemStackSet();
 		Collection<ItemStack> specialties = new UniqueItemStackSet();
@@ -61,7 +61,7 @@ public class AnalystPageFruit extends Control implements ITitledWidget {
 			throw new RuntimeException(e);
 		}
 		if (products.size() > 0) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.FRUIT_KEY + ".natural")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".natural")).setColor(getColor());
 			y += 10;
 			int w = products.size() * 18 - 2;
 			int i = 0;
@@ -73,7 +73,7 @@ public class AnalystPageFruit extends Control implements ITitledWidget {
 			y += 26;
 		}
 		if (specialties.size() > 0) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.FRUIT_KEY + ".specialty")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".specialty")).setColor(getColor());
 			y += 10;
 			int w = products.size() * 18 - 2;
 			int i = 0;
@@ -90,14 +90,14 @@ public class AnalystPageFruit extends Control implements ITitledWidget {
 		Collection<ItemStack> refinedProducts = new UniqueItemStackSet();
 		refinedProducts.addAll(analystManager.getAllProductsAndFluids(allProducts));
 		if (refinedProducts.size() > 0) {
-			y = analystManager.drawRefined(this, I18N.localise(AnalystConstants.FRUIT_KEY + ".refined"), y, refinedProducts);
+			y = analystManager.drawRefined(this, Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".refined"), y, refinedProducts);
 			y += 8;
 		}
 		if (products.size() == 0 && specialties.size() == 0) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.FRUIT_KEY + ".noFruits")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".noFruits")).setColor(getColor());
 			y += 28;
 		}
-		new ControlTextCentered(this, y, I18N.localise(AnalystConstants.FRUIT_KEY + ".possible")).setColor(getColor());
+		new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".possible")).setColor(getColor());
 		y += 12;
 		Collection<IAllele> fruitAlleles = dragonshoard.binnie.GENETICS.getChromosomeMap(TreeManager.treeRoot).get(EnumTreeChromosome.FRUITS);
 		for (IFruitFamily fam : ind.getGenome().getPrimary().getSuitableFruit()) {
@@ -131,6 +131,6 @@ public class AnalystPageFruit extends Control implements ITitledWidget {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.FRUIT_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.FRUIT_KEY + ".title");
 	}
 }

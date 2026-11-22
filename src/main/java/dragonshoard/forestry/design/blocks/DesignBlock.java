@@ -1,12 +1,4 @@
-package dragonshoard.binnie.design.blocks;
-
-import dragonshoard.binnie.design.DesignHelper;
-import dragonshoard.binnie.design.EnumDesign;
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.api.IDesignMaterial;
-import dragonshoard.binnie.design.api.IDesignSystem;
-import dragonshoard.binnie.design.api.ILayout;
-import dragonshoard.binnie.design.api.IToolHammer;
+package dragonshoard.forestry.design.blocks;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -19,6 +11,14 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.EnumDesign;
+import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.design.api.IDesignMaterial;
+import dragonshoard.forestry.design.api.IDesignSystem;
+import dragonshoard.forestry.design.api.ILayout;
+import dragonshoard.forestry.design.api.IToolHammer;
 
 public class DesignBlock {
 

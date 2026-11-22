@@ -1,8 +1,8 @@
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.design.api.IToolHammer;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.design.api.IToolHammer;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;

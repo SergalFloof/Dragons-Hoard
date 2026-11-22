@@ -22,6 +22,6 @@ public class ValidatorAcclimatiserItem extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("genetics.machine.lab_machine.acclimatiser.tooltips.slots.acclimatising");
+		return Translator.translateToLocal("genetics.machine.lab_machine.acclimatiser.tooltips.slots.acclimatising");
 	}
 }

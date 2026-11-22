@@ -45,9 +45,9 @@ public class PageSpeciesTreeGenome extends PageSpecies {
 	//TODO: unused ?
 	/*public static String tolerated(final boolean t) {
 		if (t) {
-			return I18N.localise("binniecore.gui.tolerated");
+			return Translator.translateToLocal("binniecore.gui.tolerated");
 		}
-		return I18N.localise("binniecore.gui.nottolerated");
+		return Translator.translateToLocal("binniecore.gui.nottolerated");
 	}*/
 
 	@Override
@@ -75,7 +75,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
 		final IBreedingSystem syst = dragonshoard.binnie.GENETICS.getSystem(TreeManager.treeRoot);
 		new ControlText(contents, new Area(w2, y, w3, th), treeSpecies.getPlantType().toString(), TextJustification.MIDDLE_LEFT);
 		y += th;
-		new ControlText(contents, new Area(0, y, w2, th), I18N.localise("binniecore.gui.temperature.short") + " : ", TextJustification.MIDDLE_RIGHT);
+		new ControlText(contents, new Area(0, y, w2, th), Translator.translateToLocal("binniecore.gui.temperature.short") + " : ", TextJustification.MIDDLE_RIGHT);
 		new ControlText(contents, new Area(w2, y, w3, th), treeSpecies.getTemperature().getName(), TextJustification.MIDDLE_LEFT);
 		y += th;
 		Minecraft minecraft = Minecraft.getMinecraft();
@@ -84,7 +84,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
 		ILeafSpriteProvider spriteProvider = treeSpecies.getLeafSpriteProvider();
 		TextureAtlasSprite leaf = map.getAtlasSprite(spriteProvider.getSprite(false, false).toString());
 		int leafColour = spriteProvider.getColor(false);
-		new ControlText(contents, new Area(0, y, w2, th2), I18N.localise("extratrees.gui.database.leaves") + " : ", TextJustification.MIDDLE_RIGHT);
+		new ControlText(contents, new Area(0, y, w2, th2), Translator.translateToLocal("extratrees.gui.database.leaves") + " : ", TextJustification.MIDDLE_RIGHT);
 		new ControlBlockIconDisplay(contents, w2, y, leaf).setColor(leafColour);
 
 		IFruitProvider fruitProvider = genome.getFruitProvider();
@@ -99,7 +99,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
 		Map<ItemStack, Float> products = fruitProvider.getProducts();
 		ItemStack log = treeSpecies.getWoodProvider().getWoodStack();
 		if (log.isEmpty()) {
-			new ControlText(contents, new Area(0, y, w2, th2), I18N.localise("extratrees.gui.database.log") + " : ", TextJustification.MIDDLE_RIGHT);
+			new ControlText(contents, new Area(0, y, w2, th2), Translator.translateToLocal("extratrees.gui.database.log") + " : ", TextJustification.MIDDLE_RIGHT);
 			final ControlItemDisplay display = new ControlItemDisplay(contents, w2, y);
 			display.setItemStack(log);
 			display.setTooltip();

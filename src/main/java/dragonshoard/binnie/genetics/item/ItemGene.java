@@ -31,11 +31,11 @@ public abstract class ItemGene extends ItemCore implements IColoredItem {
 	public void addInformation(ItemStack itemstack, @Nullable World worldIn, List<String> list, ITooltipFlag flagIn) {
 		int damage = itemstack.getMaxDamage() - itemstack.getItemDamage();
 		if (damage == 0) {
-			list.add(I18N.localise("genetics.item.gene.empty"));
+			list.add(Translator.translateToLocal("genetics.item.gene.empty"));
 		} else if (damage == 1) {
-			list.add("1 " + I18N.localise("genetics.item.gene.charge"));
+			list.add("1 " + Translator.translateToLocal("genetics.item.gene.charge"));
 		} else {
-			list.add(damage + " " + I18N.localise("genetics.item.gene.charges"));
+			list.add(damage + " " + Translator.translateToLocal("genetics.item.gene.charges"));
 		}
 		IGeneItem gene = this.getGeneItem(itemstack);
 		if (gene != null) {

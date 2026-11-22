@@ -89,7 +89,7 @@ public enum EnumHoneyDrop implements IEBEnumItem {
 
 	@Override
 	public String getName(final ItemStack itemStack) {
-		return I18N.localise("extrabees.item.honeydrop." + this.name().toLowerCase());
+		return Translator.translateToLocal("extrabees.item.honeydrop." + this.name().toLowerCase());
 	}
 
 	public int getSpriteColour(int renderPass) {

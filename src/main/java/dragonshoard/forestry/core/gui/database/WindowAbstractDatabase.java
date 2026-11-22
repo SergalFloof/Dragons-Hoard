@@ -21,8 +21,7 @@ import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlHelp;
 import dragonshoard.forestry.core.gui.window.Panel;
-import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IClassification;
@@ -397,7 +396,7 @@ public abstract class WindowAbstractDatabase extends Window {
 
         @Override
         public String getName() {
-            return I18N.localise(
+            return Translator.translateToLocal(
                     DatabaseConstants.MODE_KEY
                             + '.'
                             + this.name().toLowerCase()

@@ -62,7 +62,7 @@ public class WindowInoculator extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.inoculator");
+		return Translator.translateToLocal("genetics.machine.inoculator");
 	}
 
 	@Override

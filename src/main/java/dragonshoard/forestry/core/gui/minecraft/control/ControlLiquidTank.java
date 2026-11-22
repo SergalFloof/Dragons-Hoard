@@ -286,8 +286,8 @@ public class ControlLiquidTank extends Control implements ITooltip {
             NumberFormat numberFormat = Translator.getNumberFormat();
 
             tooltip.add(
-            		Translator.translateToLocal(
-                            ModId.CORE,
+            		Translator.translateToLocalFormatted(
+                            ModId.CORE +
                             "gui.tank.capacity",
                             numberFormat.format(this.getTankCapacity())
                     )
@@ -299,8 +299,8 @@ public class ControlLiquidTank extends Control implements ITooltip {
                 if (!inputSides.isEmpty()) {
                     tooltip.add(
                             ChatFormatting.GRAY
-                                    + Translator.translateToLocal(
-                                            ModId.CORE,
+                                    + Translator.translateToLocalFormatted(
+                                            ModId.CORE +
                                             "gui.side.insert",
                                             MachineSide.asString(inputSides)
                                     )
@@ -312,8 +312,8 @@ public class ControlLiquidTank extends Control implements ITooltip {
                 if (!outputSides.isEmpty()) {
                     tooltip.add(
                             ChatFormatting.GRAY
-                                    + Translator.translateToLocal(
-                                            ModId.CORE,
+                                    + Translator.translateToLocalFormatted(
+                                            ModId.CORE +
                                             "gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
@@ -324,7 +324,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                            ModId.CORE,
+                                            ModId.CORE +
                                             "gui.tank.output"
                                     )
                     );
@@ -354,8 +354,8 @@ public class ControlLiquidTank extends Control implements ITooltip {
             String percentFull = percentFormat.format(percentage);
 
             tooltip.add(
-            		Translator.translateToLocal(
-                            ModId.CORE,
+            		Translator.translateToLocalFormatted(
+                            ModId.CORE +
                             "gui.tank.percent.full",
                             percentFull
                     )
@@ -366,8 +366,8 @@ public class ControlLiquidTank extends Control implements ITooltip {
             );
 
             tooltip.add(
-            		Translator.translateToLocal(
-                            ModId.CORE,
+            		Translator.translateToLocalFormatted(
+                            ModId.CORE +
                             "gui.tank.amount",
                             tankAmount
                     )

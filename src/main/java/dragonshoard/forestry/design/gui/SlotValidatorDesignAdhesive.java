@@ -1,8 +1,8 @@
-package dragonshoard.binnie.design.gui;
+package dragonshoard.forestry.design.gui;
 
-import dragonshoard.binnie.design.Design;
-import dragonshoard.binnie.design.api.IDesignerType;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.design.Design;
+import dragonshoard.forestry.design.api.IDesignerType;
 import net.minecraft.item.ItemStack;
 
 public class SlotValidatorDesignAdhesive extends SlotValidator {

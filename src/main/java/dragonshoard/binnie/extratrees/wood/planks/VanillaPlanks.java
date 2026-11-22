@@ -32,12 +32,12 @@ public enum VanillaPlanks implements IPlankType {
 
 	@Override
 	public String getDesignMaterialName() {
-		return I18N.localise("extratrees.block.planks.vanilla." + this.toString().toLowerCase());
+		return Translator.translateToLocal("extratrees.block.planks.vanilla." + this.toString().toLowerCase());
 	}
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extratrees.block.planks.vanilla." + this.toString().toLowerCase() + ".desc");
+		return Translator.translateToLocal("extratrees.block.planks.vanilla." + this.toString().toLowerCase() + ".desc");
 	}
 
 	public String getPlankTextureName() {

@@ -415,7 +415,7 @@ public enum Food implements IItemMiscProvider {
 
 	@Override
 	public String getDisplayName(final ItemStack stack) {
-		return I18N.localise("extratrees.item.food." + this.name().toLowerCase());
+		return Translator.translateToLocal("extratrees.item.food." + this.name().toLowerCase());
 	}
 
 	@Override

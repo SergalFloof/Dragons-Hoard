@@ -34,17 +34,17 @@ public class PageSpeciesGenome extends PageSpecies {
 
 	public PageSpeciesGenome(IWidget parent, DatabaseTab tab) {
 		super(parent, tab);
-		title = new ControlTextCentered(this, 8, I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".title"));
-		new ControlText(this, new Area(0, 32, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".speed"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 44, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".lifespan"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 56, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".fertility"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 68, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".flowering"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 80, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".territory"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 97, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".behavior"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 109, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".sunlight"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 121, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".rain"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 138, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".flower"), TextJustification.TOP_RIGHT);
-		new ControlText(this, new Area(0, 155, 68, 30), I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".effect"), TextJustification.TOP_RIGHT);
+		title = new ControlTextCentered(this, 8, Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".title"));
+		new ControlText(this, new Area(0, 32, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".speed"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 44, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".lifespan"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 56, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".fertility"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 68, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".flowering"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 80, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".territory"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 97, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".behavior"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 109, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".sunlight"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 121, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".rain"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 138, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".flower"), TextJustification.TOP_RIGHT);
+		new ControlText(this, new Area(0, 155, 68, 30), Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".effect"), TextJustification.TOP_RIGHT);
 		int x = 72;
 		speedText = new ControlText(this, new Area(x, 32, 72, 30), "", TextJustification.TOP_LEFT);
 		lifespanText = new ControlText(this, new Area(x, 44, 72, 30), "", TextJustification.TOP_LEFT);
@@ -135,7 +135,7 @@ public class PageSpeciesGenome extends PageSpecies {
 
 	public static String tolerated(boolean t) {
 		if (t) {
-			return I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".tolerated");
+			return Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".tolerated");
 		}
 		return AlleleHelper.toDisplay(EnumTolerance.NONE);
 	}
@@ -151,23 +151,23 @@ public class PageSpeciesGenome extends PageSpecies {
 		IBee bee = BeeManager.beeRoot.getBee(genome);
 		speedText.setValue(rateSpeed(genome.getSpeed()));
 		lifespanText.setValue(rateLifespan(genome.getLifespan()));
-		fertilityText.setValue(I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".children", genome.getFertility()));
+		fertilityText.setValue(Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".children", genome.getFertility()));
 		floweringText.setValue(rateFlowering(genome.getFlowering()));
 		Vec3i area = genome.getTerritory();
 		territoryText.setValue(area.getX() + "x" + area.getY() + 'x' + area.getZ());
-		String behavior = I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".daytime");
+		String behavior = Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".daytime");
 		if (genome.getPrimary().isNocturnal()) {
-			behavior = I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".nighttime");
+			behavior = Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".nighttime");
 		}
 		if (genome.getNeverSleeps()) {
-			behavior = I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".allDay");
+			behavior = Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".allDay");
 		}
 
 		nocturnalText.setValue(behavior);
 		if (genome.getCaveDwelling()) {
-			caveDwellingText.setValue(I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".notNeeded"));
+			caveDwellingText.setValue(Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".notNeeded"));
 		} else {
-			caveDwellingText.setValue(I18N.localise(DatabaseConstants.BEE_GENOME_KEY + ".required"));
+			caveDwellingText.setValue(Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".required"));
 		}
 
 		tolerantFlyerText.setValue(tolerated(genome.getToleratesRain()));

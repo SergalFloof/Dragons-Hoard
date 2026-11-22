@@ -47,7 +47,7 @@ public enum PacketID implements IPacketID {
         String info = "";
 
         if (data.isEmpty()) {
-            info = I18N.localise("botany.flowers.species.not.discover");
+            info = Translator.translateToLocal("botany.flowers.species.not.discover");
         } else {
             IAlleleFlowerSpecies primary =
                     (IAlleleFlowerSpecies) AlleleManager.alleleRegistry
@@ -69,14 +69,14 @@ public enum PacketID implements IPacketID {
                 return;
             }
 
-            info += I18N.localise("botany.flowers.fielkit.a");
+            info += Translator.translateToLocal("botany.flowers.fielkit.a");
 
             if (age < 0.25F && age != 0.0F) {
-                info += " " + I18N.localise("botany.flowers.fielkit.young");
+                info += " " + Translator.translateToLocal("botany.flowers.fielkit.young");
             } else if (age < 0.75F && age != 0.0F) {
-                info += " " + I18N.localise("botany.flowers.fielkit.mature");
+                info += " " + Translator.translateToLocal("botany.flowers.fielkit.mature");
             } else if (age >= 0.75F) {
-                info += " " + I18N.localise("botany.flowers.fielkit.old");
+                info += " " + Translator.translateToLocal("botany.flowers.fielkit.old");
             }
 
             if (color1 == color2) {
@@ -94,15 +94,15 @@ public enum PacketID implements IPacketID {
                         + "-"
                         + secondary.getAlleleName()
                         + " "
-                        + I18N.localise("botany.flowers.species.hybrid");
+                        + Translator.translateToLocal("botany.flowers.species.hybrid");
             }
 
             if (age == 0.0F) {
-                info += " " + I18N.localise("botany.flowers.species.germling");
+                info += " " + Translator.translateToLocal("botany.flowers.species.germling");
             }
 
             if (data.getBoolean("Wilting")) {
-                info += ". " + I18N.localise("botany.flowers.species.wilting");
+                info += ". " + Translator.translateToLocal("botany.flowers.species.wilting");
             }
         }
 

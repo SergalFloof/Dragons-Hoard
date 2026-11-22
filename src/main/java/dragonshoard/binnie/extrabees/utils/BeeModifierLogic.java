@@ -67,7 +67,7 @@ public class BeeModifierLogic {
 				limit = 0f;
 			}
 			final String formatKey = limit >= 1.0f ? "bee.modifier.format.max" : "bee.modifier.format.min";
-			final String valueString = I18N.localise(formatKey, multiplier, limit);
+			final String valueString = Translator.translateToLocal(formatKey, multiplier, limit);
 			tooltip.add(modifierName + ": " + valueString);
 		}
 	}

@@ -50,7 +50,7 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 		new ControlTextCentered(this, y, TextFormatting.UNDERLINE + getTitle()).setColor(getColor());
 
 		y += 12;
-		new ControlTextCentered(this, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.PRODUCTS_KEY + ".rate") + ": " + ExtraBees.beeBreedingSystem.getAlleleName(EnumBeeChromosome.SPEED, ind.getGenome().getActiveAllele(EnumBeeChromosome.SPEED))).setColor(getColor());
+		new ControlTextCentered(this, y, TextFormatting.ITALIC + Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".rate") + ": " + ExtraBees.beeBreedingSystem.getAlleleName(EnumBeeChromosome.SPEED, ind.getGenome().getActiveAllele(EnumBeeChromosome.SPEED))).setColor(getColor());
 
 		y += 20;
 		Collection<ItemStack> refinedProducts = new UniqueItemStackSet();
@@ -61,7 +61,7 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 		products.putAll(genome.getSecondary().getProductChances());
 
 		if (!products.isEmpty()) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.PRODUCTS_KEY + ".natural")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".natural")).setColor(getColor());
 			y += 12;
 			for (Map.Entry<ItemStack, Float> entry : products.entrySet()) {
 				if (!productList.add(entry.getKey())) {
@@ -76,7 +76,7 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 
 		products = genome.getPrimary().getSpecialtyChances();
 		if (!products.isEmpty()) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.PRODUCTS_KEY + ".specialty")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".specialty")).setColor(getColor());
 			y += 12;
 			for (Map.Entry<ItemStack, Float> entry : products.entrySet()) {
 				refinedProducts.addAll(analystManager.getAllProducts(entry.getKey()));
@@ -86,7 +86,7 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 			y += 12;
 		}
 
-		new ControlTextCentered(this, y, I18N.localise(AnalystConstants.PRODUCTS_KEY + ".refined")).setColor(getColor());
+		new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".refined")).setColor(getColor());
 
 		y += 12;
 		Collection<ItemStack> level2Products = new UniqueItemStackSet();
@@ -147,12 +147,12 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 		CraftGUIUtil.moveWidget(textWidget, new Point(12, 0));
 		item.setItemStack(key);
 		int time = (int) (ModuleApiculture.ticksPerBeeWorkCycle * 100.0 / (speed * value));
-		textWidget.setValue(I18N.localise(AnalystConstants.PRODUCTS_KEY + ".every") + ' ' + TimeUtil.getTimeString(time));
+		textWidget.setValue(Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".every") + ' ' + TimeUtil.getTimeString(time));
 	}
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.PRODUCTS_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".title");
 	}
 
 	private static class BeeProductItem extends ControlItemDisplay {
@@ -170,7 +170,7 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 			NonNullList<ItemStack> centrifugeProducts = NonNullList.create();
 			ForestryRecipeUtil.getCentrifugeOutputs(key, centrifugeProducts);
 			if (!centrifugeProducts.isEmpty()) {
-				tooltip.add(I18N.localise(AnalystConstants.PRODUCTS_KEY + ".centrifuges") + ": ");
+				tooltip.add(Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".centrifuges") + ": ");
 				for (ItemStack prod : centrifugeProducts) {
 					NBTTagCompound nbt = new NBTTagCompound();
 					prod.writeToNBT(nbt);
@@ -180,7 +180,7 @@ public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 			NonNullList<ItemStack> squeezerProducts = NonNullList.create();
 			ForestryRecipeUtil.getSqueezerOutputs(key, squeezerProducts);
 			if (!squeezerProducts.isEmpty()) {
-				tooltip.add(I18N.localise(AnalystConstants.PRODUCTS_KEY + ".squeezes") + ": ");
+				tooltip.add(Translator.translateToLocal(AnalystConstants.PRODUCTS_KEY + ".squeezes") + ": ");
 				for (ItemStack prod2 : squeezerProducts) {
 					NBTTagCompound nbt2 = new NBTTagCompound();
 					prod2.writeToNBT(nbt2);

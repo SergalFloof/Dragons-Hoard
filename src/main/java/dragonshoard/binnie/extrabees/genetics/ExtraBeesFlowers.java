@@ -69,7 +69,7 @@ public enum ExtraBeesFlowers implements IFlowerProvider, IAlleleFlowers {
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extrabees.flowers." + this.name().toLowerCase() + ".name");
+		return Translator.translateToLocal("extrabees.flowers." + this.name().toLowerCase() + ".name");
 	}
 
 	public void register() {

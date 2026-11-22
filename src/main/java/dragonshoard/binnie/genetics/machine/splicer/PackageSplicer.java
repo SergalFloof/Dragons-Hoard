@@ -89,7 +89,7 @@ public class PackageSplicer extends AdvGeneticMachine.PackageAdvGeneticBase impl
 
 		@Override
 		public String getTooltip() {
-			return I18N.localise("genetics.machine.adv_machine.splicer.tooltips.slots.serum");
+			return Translator.translateToLocal("genetics.machine.adv_machine.splicer.tooltips.slots.serum");
 		}
 	}
 }

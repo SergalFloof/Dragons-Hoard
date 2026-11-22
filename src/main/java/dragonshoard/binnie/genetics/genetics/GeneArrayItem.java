@@ -67,7 +67,7 @@ public class GeneArrayItem implements INbtReadable, INbtWritable, IGeneItem {
 		} else {
 			list.add(totalList.get(0));
 			list.add(totalList.get(1));
-			list.add((totalList.size() - 2) + " " + I18N.localise("genetics.item.gene.more.genes"));
+			list.add((totalList.size() - 2) + " " + Translator.translateToLocal("genetics.item.gene.more.genes"));
 		}
 	}
 

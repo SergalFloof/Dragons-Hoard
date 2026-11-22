@@ -109,7 +109,7 @@ public class ItemHiveFrame extends Item implements IHiveFrame, IBeeModifier, IIt
 		super.addInformation(stack, worldIn, tooltip, flagIn);
 		this.frame.addInformation(stack, tooltip, flagIn);
 		if (!stack.isItemDamaged()) {
-			tooltip.add(I18N.localise("item.for.durability", stack.getMaxDamage()));
+			tooltip.add(Translator.translateToLocal("item.for.durability", stack.getMaxDamage()));
 		}
 	}
 

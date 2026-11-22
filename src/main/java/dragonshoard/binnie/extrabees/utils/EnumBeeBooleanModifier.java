@@ -10,6 +10,6 @@ public enum EnumBeeBooleanModifier {
 	HELLISH;
 
 	public String getName() {
-		return I18N.localise(ModId.EXTRA_BEES, "beebooleanmodifier." + this.name().toLowerCase());
+		return Translator.translateToLocal(ModId.EXTRA_BEES, "beebooleanmodifier." + this.name().toLowerCase());
 	}
 }

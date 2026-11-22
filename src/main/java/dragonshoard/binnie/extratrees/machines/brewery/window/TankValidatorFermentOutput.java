@@ -13,6 +13,6 @@ public class TankValidatorFermentOutput extends TankValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise(WindowBrewery.LANG_KEY + ".tooltips.tank.fermented");
+		return Translator.translateToLocal(WindowBrewery.LANG_KEY + ".tooltips.tank.fermented");
 	}
 }

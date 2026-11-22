@@ -30,6 +30,6 @@ public class AnalystPageBiology<T extends IIndividual> extends Control implement
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.BIOLOGY_KEY + "");
+		return Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + "");
 	}
 }

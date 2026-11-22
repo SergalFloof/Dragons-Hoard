@@ -24,12 +24,12 @@ public class BinnieCircuitLayout implements ICircuitLayout {
 
 	@Override
 	public String getName() {
-		return I18N.localise(ModId.EXTRA_BEES, "circuit.layout." + uid.toLowerCase());
+		return Translator.translateToLocal(ModId.EXTRA_BEES, "circuit.layout." + uid.toLowerCase());
 	}
 
 	@Override
 	public String getUsage() {
-		return I18N.localise(ModId.EXTRA_BEES, "circuit.layout." + uid.toLowerCase() + ".usage");
+		return Translator.translateToLocal(ModId.EXTRA_BEES, "circuit.layout." + uid.toLowerCase() + ".usage");
 	}
 
 	@Override

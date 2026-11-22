@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -97,9 +97,11 @@ public class InventorySlot extends BaseSlot<ItemStack> {
         SlotValidator validator = getValidator();
 
         if (validator != null) {
-            return I18N.localise(
-                    ModId.CORE,
-                    "gui.slot.validated",
+            return Translator.translateToLocalFormatted(
+                    new ResourceLocation(
+                            ModId.CORE.getDomain(),
+                            "gui.slot.validated"
+                    ),
                     validator.getTooltip()
             );
         }
@@ -108,7 +110,7 @@ public class InventorySlot extends BaseSlot<ItemStack> {
             return "";
         }
 
-        return I18N.localise(this.unlocLocation);
+        return Translator.translateToLocal(this.unlocLocation);
     }
 
     public enum Type {

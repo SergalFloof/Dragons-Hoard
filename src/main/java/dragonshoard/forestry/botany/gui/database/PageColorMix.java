@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageAbstract;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.botany.genetics.IColorMix;
 import dragonshoard.forestry.api.botany.genetics.IFlowerColor;
 
@@ -21,7 +21,7 @@ public class PageColorMix extends PageAbstract<IFlowerColor> {
 
 	public PageColorMix(IWidget parent, DatabaseTab tab) {
 		super(parent, tab);
-		title = new ControlTextCentered(this, 8, I18N.localise(DatabaseConstants.BOTANY_PAGES_KEY + ".color_further.title"));
+		title = new ControlTextCentered(this, 8, Translator.translateToLocal(DatabaseConstants.BOTANY_PAGES_KEY + ".color_further.title"));
 		list = new ControlColorMixBox(this, 4, 20, 136, 152, ControlColorMixBox.Type.FURTHER);
 	}
 

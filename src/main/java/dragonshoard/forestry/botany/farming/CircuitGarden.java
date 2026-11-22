@@ -75,7 +75,7 @@ public class CircuitGarden extends Circuit {
                 + ChatFormatting.GRAY;
 
         addTooltipString(
-        		Translator.translateToLocal(
+        		Translator.translateToLocalFormatted(
                         "for.dragonshoard.binnie.circuit.garden.info",
                         info
                 )

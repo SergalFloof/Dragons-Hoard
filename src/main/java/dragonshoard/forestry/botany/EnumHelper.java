@@ -1,13 +1,13 @@
 
 package dragonshoard.forestry.botany;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.IBotanyColored;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
 public class EnumHelper {
@@ -16,8 +16,8 @@ public class EnumHelper {
             final IBotanyColored enumClass,
             boolean withColor
     ) {
-        String localisedName = I18N.localise(
-                ModId.BOTANY,
+        String localisedName = Translator.translateToLocal(
+                ModId.BOTANY +
                 getKeyGroup(enumClass) + '.' + enumClass.getSerializedName()
         );
 

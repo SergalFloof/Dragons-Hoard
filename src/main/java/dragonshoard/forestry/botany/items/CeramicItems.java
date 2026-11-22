@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -28,7 +28,7 @@ public enum CeramicItems implements IItemMiscProvider {
 
 	@Override
 	public String getDisplayName(ItemStack stack) {
-		return I18N.localise("item.botany." + name + ".name");
+		return Translator.translateToLocal("item.botany." + name + ".name");
 	}
 
 	@Override

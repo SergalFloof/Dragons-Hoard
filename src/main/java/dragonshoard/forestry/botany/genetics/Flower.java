@@ -2,7 +2,6 @@ package dragonshoard.forestry.botany.genetics;
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
 import dragonshoard.forestry.api.botany.genetics.IColorMix;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
@@ -13,7 +12,7 @@ import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.Individual;
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -76,14 +75,14 @@ public class Flower extends Individual implements IFlower {
         IAlleleFlowerSpecies secondary = genome.getSecondary();
 
         if (!isPureBred(EnumFlowerChromosome.SPECIES)) {
-            list.add(ChatFormatting.BLUE + I18N.localise(
+            list.add(ChatFormatting.BLUE + Translator.translateToLocalFormatted(
                     "for.flowers.hybrid",
                     primary.getAlleleName(),
                     secondary.getAlleleName()
             ));
         }
 
-        list.add(ChatFormatting.GOLD + I18N.localise(
+        list.add(ChatFormatting.GOLD + Translator.translateToLocalFormatted(
                 "item.botany.flower.age",
                 getAge()
         ));

@@ -1,4 +1,4 @@
-package dragonshoard.binnie.design.gui;
+package dragonshoard.forestry.design.gui;
 
 public abstract class DesignerSlots {
 	public static final int ADHESIVE_SLOT = 0;

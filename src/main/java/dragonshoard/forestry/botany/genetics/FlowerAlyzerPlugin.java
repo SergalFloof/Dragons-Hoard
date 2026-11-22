@@ -3,9 +3,9 @@ package dragonshoard.forestry.botany.genetics;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
@@ -100,7 +100,7 @@ public class FlowerAlyzerPlugin implements IAlyzerPlugin {
         drawLine(
                 gui,
                 COLUMN_0,
-                I18N.localise(String.format(
+                Translator.translateToLocal(String.format(
                         "%s.flowers.chromosome.%s.short",
                         Constants.BOTANY_MOD_ID,
                         chromosome.getName()
@@ -111,7 +111,7 @@ public class FlowerAlyzerPlugin implements IAlyzerPlugin {
         drawLine(
                 gui,
                 COLUMN_1,
-                I18N.localise(
+                Translator.translateToLocal(
                         flower.getGenome().getActiveAllele(chromosome).getUnlocalizedName()
                 ),
                 0xEEEEEE
@@ -120,7 +120,7 @@ public class FlowerAlyzerPlugin implements IAlyzerPlugin {
         drawLine(
                 gui,
                 COLUMN_2,
-                I18N.localise(
+                Translator.translateToLocal(
                         flower.getGenome().getInactiveAllele(chromosome).getUnlocalizedName()
                 ),
                 0xEEEEEE

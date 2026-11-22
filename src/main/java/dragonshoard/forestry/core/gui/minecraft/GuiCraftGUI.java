@@ -11,16 +11,14 @@ import dragonshoard.forestry.core.gui.KeyBindings;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.utils.Log;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 import org.lwjgl.glfw.GLFW;
@@ -202,7 +200,7 @@ public class GuiCraftGUI extends AbstractContainerScreen<net.minecraft.world.inv
             if (textLine.contains(Tooltip.NBT_SEPARATOR)) {
                 textLineWidth = 12 + font.width(
                     PATTERN_NBT_CONTENT.matcher(textLine)
-                        .replaceAll(EmptyHelper.EMPTY_STRING)
+                        .replaceAll("")
                 );
             }
 
@@ -315,7 +313,7 @@ public class GuiCraftGUI extends AbstractContainerScreen<net.minecraft.world.inv
                     if (textLine.contains(Tooltip.NBT_SEPARATOR)) {
                         lineWidth = 12 + font.width(
                             PATTERN_NBT_CONTENT.matcher(textLine)
-                                .replaceAll(EmptyHelper.EMPTY_STRING)
+                                .replaceAll("")
                         );
                     }
 
@@ -462,7 +460,7 @@ public class GuiCraftGUI extends AbstractContainerScreen<net.minecraft.world.inv
                 );
 
                 line = "   " + PATTERN_NBT_CONTENT.matcher(line)
-                    .replaceAll(EmptyHelper.EMPTY_STRING);
+                    .replaceAll("");
             }
 
             graphics.drawString(

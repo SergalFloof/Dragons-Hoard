@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.carpentry;
 
-import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.binnie.extratrees.api.ICarpentryInterface;
+import dragonshoard.forestry.design.api.IDesignMaterial;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;

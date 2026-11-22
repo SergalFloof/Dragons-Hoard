@@ -2,15 +2,12 @@ package dragonshoard.forestry.core.machines.inventory;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.IMachine;
-import dragonshoard.binnie.core.util.NBTUtil;
-
+import dragonshoard.forestry.core.utils.NBTUtilForestry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -144,7 +141,7 @@ public class ComponentInventorySlots extends ComponentInventory
     public void readFromNBT(CompoundTag compound) {
         super.readFromNBT(compound);
 
-        NBTUtil.readFromList(compound, INVENTORY_KEY, slotNBT -> {
+        NBTUtilForestry.readFromList(compound, INVENTORY_KEY, slotNBT -> {
             int index = slotNBT.getInt(INDEX_KEY);
             InventorySlot slot = getInternalSlot(index);
             slot.readFromNBT(slotNBT);
@@ -157,7 +154,7 @@ public class ComponentInventorySlots extends ComponentInventory
     public CompoundTag writeToNBT(CompoundTag compound) {
         compound = super.writeToNBT(compound);
 
-        NBTUtil.writeToList(compound, INVENTORY_KEY, inventory, (index, slot) -> {
+        NBTUtilForestry.writeToList(compound, INVENTORY_KEY, inventory, (index, slot) -> {
             CompoundTag slotTag = new CompoundTag();
             slotTag.putInt(INDEX_KEY, index);
             slot.writeToNBT(slotTag);

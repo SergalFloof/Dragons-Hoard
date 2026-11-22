@@ -46,6 +46,6 @@ public class AnalystPageKaryogram extends Control implements ITitledWidget {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.KARYOGRAM_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.KARYOGRAM_KEY + ".title");
 	}
 }

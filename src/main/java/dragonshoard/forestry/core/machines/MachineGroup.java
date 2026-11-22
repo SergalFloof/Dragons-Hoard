@@ -43,11 +43,12 @@ public class MachineGroup {
     }
 
     private void createPackages(final IMachineType[] types) {
-        for (final IMachineType type : types) {
+        for (int i = 0; i < types.length; i++) {
+            IMachineType type = types[i];
             MachinePackage pack = type.getSupplier().get();
 
             if (pack != null) {
-                pack.assignMetadata(type.ordinal());
+                pack.assignMetadata(i);
                 pack.setActive(true);
                 this.addPackage(pack);
             }

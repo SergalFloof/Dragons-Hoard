@@ -94,7 +94,7 @@ public class TreeBreedingSystem extends BreedingSystem implements dragonshoard.b
 		}
 		if (chromosome == EnumTreeChromosome.FRUITS && allele.getUID().contains(".")) {
 			final IFruitProvider provider = ((IAlleleFruit) allele).getProvider();
-			return (provider.getProducts().isEmpty()) ? I18N.localise("binniecore.allele.none") : provider.getProducts().keySet().iterator().next().getDisplayName();
+			return (provider.getProducts().isEmpty()) ? Translator.translateToLocal("binniecore.allele.none") : provider.getProducts().keySet().iterator().next().getDisplayName();
 		}
 		return super.getAlleleName(chromosome, allele);
 	}

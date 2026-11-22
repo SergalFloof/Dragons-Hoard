@@ -72,7 +72,7 @@ public class ItemHops extends Item implements net.minecraftforge.common.IPlantab
 
 	@Override
 	public String getItemStackDisplayName(ItemStack itemStack) {
-		return I18N.localise("extratrees.item.hops.name");
+		return Translator.translateToLocal("extratrees.item.hops.name");
 	}
 
 	@Override

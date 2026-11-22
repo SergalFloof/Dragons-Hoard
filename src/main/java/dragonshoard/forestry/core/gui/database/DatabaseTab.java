@@ -34,10 +34,11 @@ public class DatabaseTab implements ITooltipHelp {
             final Tooltip tooltip,
             final TooltipFlag tooltipFlag
     ) {
-        tooltip.add(
-                Translator.localiseOrBlank(
-                        this.modId + ".gui.database.tab." + this.unloc + ".help"
-                )
-        );
+    	String helpKey = this.modId + ".gui.database.tab." + this.unloc + ".help";
+
+    	if (Translator.canTranslateToLocal(helpKey)) {
+    	    tooltip.add(Translator.translateToLocal(helpKey));
+    	
+        }
     }
 }

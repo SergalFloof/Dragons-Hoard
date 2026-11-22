@@ -4,6 +4,7 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITextureSheet;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;
@@ -11,7 +12,6 @@ import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.IColorMix;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -52,7 +52,7 @@ public class ControlColorMixSymbol extends Control implements ITooltip {
     public void getTooltip(Tooltip tooltip, TooltipFlag tooltipFlag) {
         if (type == 1) {
             float chance = value.getChance();
-            tooltip.add(I18N.localise(
+            tooltip.add(Translator.translateToLocalFormatted(
                     DatabaseConstants.BOTANY_CONTROL_KEY + ".color_mix_symbol.chance",
                     chance
             ));

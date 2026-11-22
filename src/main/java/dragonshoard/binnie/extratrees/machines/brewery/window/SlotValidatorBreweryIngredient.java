@@ -18,6 +18,6 @@ public class SlotValidatorBreweryIngredient extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise(WindowBrewery.LANG_KEY + ".tooltips.slot.ingredient");
+		return Translator.translateToLocal(WindowBrewery.LANG_KEY + ".tooltips.slot.ingredient");
 	}
 }

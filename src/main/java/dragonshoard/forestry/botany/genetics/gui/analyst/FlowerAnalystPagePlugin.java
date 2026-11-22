@@ -6,8 +6,8 @@ import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.TimeUtil;
+import dragonshoard.forestry.core.utils.TimeUtil;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
@@ -78,7 +78,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
             new ControlTextCentered(
                     parent,
                     y,
-                    I18N.localise(
+                    Translator.translateToLocalFormatted(
                             AnalystConstants.BIOLOGY_KEY + ".mothSpawn",
                             TimeUtil.getTimeString(butterflySpawn)
                     )
@@ -117,7 +117,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
             new ControlTextCentered(
                     parent,
                     y,
-                    I18N.localise(AnalystConstants.BIOLOGY_KEY + ".averageLifespan")
+                    Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".averageLifespan")
             ).setColor(parent.getColor());
 
             y += 12;
@@ -133,7 +133,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
             new ControlTextCentered(
                     parent,
                     y,
-                    I18N.localise(AnalystConstants.BIOLOGY_KEY + ".seedDispersal")
+                    Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".seedDispersal")
             ).setColor(parent.getColor());
 
             y += 12;
@@ -142,7 +142,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
                     parent,
                     y,
                     ChatFormatting.ITALIC
-                            + I18N.localise(
+                            + Translator.translateToLocalFormatted(
                                     AnalystConstants.BIOLOGY_KEY + ".perLifetime",
                                     (int) (floweringLifespan / dispersalTime)
                             )
@@ -153,7 +153,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
             new ControlTextCentered(
                     parent,
                     y,
-                    I18N.localise(AnalystConstants.BIOLOGY_KEY + ".pollination")
+                    Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".pollination")
             ).setColor(parent.getColor());
 
             y += 12;
@@ -162,7 +162,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
                     parent,
                     y,
                     ChatFormatting.ITALIC
-                            + I18N.localise(
+                            + Translator.translateToLocalFormatted(
                                     AnalystConstants.BIOLOGY_KEY + ".perLifetime",
                                     (int) (floweringLifespan / pollinateTime)
                             )

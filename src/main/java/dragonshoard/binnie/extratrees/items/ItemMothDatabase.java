@@ -44,7 +44,7 @@ public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiIt
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if (isMaster(stack)) {
-			tooltip.add(TextFormatting.DARK_PURPLE + I18N.localise("extratrees.item.database.lepi.master.tooltip"));
+			tooltip.add(TextFormatting.DARK_PURPLE + Translator.translateToLocal("extratrees.item.database.lepi.master.tooltip"));
 		}
 	}
 
@@ -77,7 +77,7 @@ public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiIt
 
 	@Override
 	public String getItemStackDisplayName(ItemStack itemStack) {
-		return I18N.localise("extratrees.item.database.lepi." + (isMaster(itemStack) ? "master.name" : "name"));
+		return Translator.translateToLocal("extratrees.item.database.lepi." + (isMaster(itemStack) ? "master.name" : "name"));
 	}
 
 	protected boolean isMaster(ItemStack itemStack) {

@@ -73,7 +73,7 @@ public enum EnumPropolis implements IEBEnumItem {
 
 	@Override
 	public String getName(final ItemStack itemStack) {
-		return I18N.localise("extrabees.item.propolis." + this.name().toLowerCase());
+		return Translator.translateToLocal("extrabees.item.propolis." + this.name().toLowerCase());
 	}
 
 }

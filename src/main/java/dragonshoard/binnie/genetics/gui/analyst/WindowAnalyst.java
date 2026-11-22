@@ -112,7 +112,7 @@ public class WindowAnalyst extends Window {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void initialiseClient() {
-		setTitle(isDatabase ? (isMaster ? I18N.localise("genetics.gui.registry.master.title") : I18N.localise("genetics.gui.registry.title")) : I18N.localise("genetics.gui.analyst.title"));
+		setTitle(isDatabase ? (isMaster ? Translator.translateToLocal("genetics.gui.registry.master.title") : Translator.translateToLocal("genetics.gui.registry.title")) : Translator.translateToLocal("genetics.gui.analyst.title"));
 		getWindowInventory().createSlot(0);
 		baseWidget = new Widget(this);
 		int x = 16;
@@ -383,7 +383,7 @@ public class WindowAnalyst extends Window {
 		public AnalystNoneControl(WindowAnalyst windowAnalyst) {
 			super(windowAnalyst.analystPanel, 0, 0, windowAnalyst.analystPanel.getWidth(), windowAnalyst.analystPanel.getHeight());
 
-			new ControlTextCentered(this, 20, I18N.localise("genetics.gui.analyst.desc")).setColor(4473924);
+			new ControlTextCentered(this, 20, Translator.translateToLocal("genetics.gui.analyst.desc")).setColor(4473924);
 			new ControlPlayerInventory(this);
 		}
 	}

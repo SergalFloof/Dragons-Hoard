@@ -55,7 +55,7 @@ public class WindowPolymeriser extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.polymeriser");
+		return Translator.translateToLocal("genetics.machine.polymeriser");
 	}
 
 	@Override

@@ -18,6 +18,6 @@ public class SlotValidatorSqueezable extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("extratrees.machine.press.tooltips.fruit");
+		return Translator.translateToLocal("extratrees.machine.press.tooltips.fruit");
 	}
 }

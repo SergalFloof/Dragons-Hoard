@@ -1,11 +1,11 @@
 package dragonshoard.forestry.core.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -40,7 +40,7 @@ public class PageBranchOverview extends PageBranch {
     public void onValueChanged(final IClassification branch) {
         this.branchName.setValue(
                 ChatFormatting.UNDERLINE
-                        + I18N.localise(
+                        + Translator.translateToLocalFormatted(
                                 DatabaseConstants.BRANCH_KEY + ".name",
                                 branch.getName()
                         )
@@ -48,14 +48,14 @@ public class PageBranchOverview extends PageBranch {
 
         this.branchScientific.setValue(
                 ChatFormatting.ITALIC
-                        + I18N.localise(
+                        + Translator.translateToLocalFormatted(
                                 DatabaseConstants.BRANCH_KEY + ".apidae",
                                 branch.getScientific()
                         )
         );
 
         this.branchAuthority.setValue(
-                I18N.localise(
+        		Translator.translateToLocalFormatted(
                         DatabaseConstants.BRANCH_KEY + ".discoveredBy",
                         ChatFormatting.BOLD
                                 + branch.getMemberSpecies()[0].getAuthority()
@@ -71,7 +71,7 @@ public class PageBranchOverview extends PageBranch {
         String desc = branch.getDescription();
 
         if (desc == null || Objects.equals(desc, "") || desc.contains("for.")) {
-            desc = I18N.localise(
+            desc = Translator.translateToLocal(
                     DatabaseConstants.BRANCH_KEY + ".noDesc"
             );
         }

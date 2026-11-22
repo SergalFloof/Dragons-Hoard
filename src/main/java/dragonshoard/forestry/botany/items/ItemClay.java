@@ -32,7 +32,7 @@ public class ItemClay extends ItemBotany implements IColoredItem {
         EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
 
         return Component.literal(
-        		Translator.translateToLocal(
+        		Translator.translateToLocalFormatted(
                 "item.botany.clay.name",
                 color.getFlowerColorAllele().getColorName()
             )

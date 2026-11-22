@@ -289,8 +289,8 @@ public class ControlSlot extends ControlSlotBase {
                 if (!inputSides.isEmpty()) {
                     tooltip.add(
                             ChatFormatting.GRAY
-                                    + Translator.translateToLocal(
-                                            ModId.CORE,
+                                    + Translator.translateToLocalFormatted(
+                                            ModId.CORE +
                                             "gui.side.insert",
                                             MachineSide.asString(inputSides)
                                     )
@@ -303,8 +303,8 @@ public class ControlSlot extends ControlSlotBase {
                 if (!outputSides.isEmpty()) {
                     tooltip.add(
                             ChatFormatting.GRAY
-                                    + Translator.translateToLocal(
-                                            ModId.CORE,
+                                    + Translator.translateToLocalFormatted(
+                                            ModId.CORE +
                                             "gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
@@ -315,7 +315,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                            ModId.CORE,
+                                            ModId.CORE +
                                             "gui.slot.pickup.only"
                                     )
                     );
@@ -337,7 +337,7 @@ public class ControlSlot extends ControlSlotBase {
             if (tooltipFlag.isAdvanced()) {
                 tooltip.add(
                 		Translator.translateToLocal(
-                                ModId.CORE,
+                                ModId.CORE +
                                 "gui.slot.player.inventory"
                         )
                 );

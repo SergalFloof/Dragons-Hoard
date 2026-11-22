@@ -1,10 +1,11 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.util.NBTUtil;
+
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.TankInfo;
+import dragonshoard.forestry.core.utils.NBTUtilForestry;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -102,7 +103,7 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     public void readFromNBT(CompoundTag compound) {
         super.readFromNBT(compound);
 
-        NBTUtil.readFromList(compound, TANKS_KEY, tankNBT -> {
+        NBTUtilForestry.readFromList(compound, TANKS_KEY, tankNBT -> {
             int index = tankNBT.getInt(TANK_INDEX_KEY);
             TankSlot tank = this.tanks.get(index);
 
@@ -116,7 +117,7 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     public CompoundTag writeToNBT(CompoundTag compound) {
         compound = super.writeToNBT(compound);
 
-        NBTUtil.writeToList(compound, TANKS_KEY, tanks, (index, tank) -> {
+        NBTUtilForestry.writeToList(compound, TANKS_KEY, tanks, (index, tank) -> {
             CompoundTag tankNBT = new CompoundTag();
             tankNBT.putInt(TANK_INDEX_KEY, index);
             tank.writeToNBT(tankNBT);

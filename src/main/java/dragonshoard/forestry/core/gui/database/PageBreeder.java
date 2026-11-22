@@ -7,8 +7,7 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
 public class PageBreeder extends ControlPage<DatabaseTab> {
@@ -46,7 +45,7 @@ public class PageBreeder extends ControlPage<DatabaseTab> {
                 ChatFormatting.UNDERLINE
                         + system.getDescriptor()
                         + ' '
-                        + I18N.localise(
+                        + Translator.translateToLocal(
                                 DatabaseConstants.BREEDER_KEY + ".profile"
                         )
         );
@@ -58,7 +57,7 @@ public class PageBreeder extends ControlPage<DatabaseTab> {
                         + "/"
                         + system.getTotalSpeciesCount()
                         + ' '
-                        + I18N.localise(
+                        + Translator.translateToLocal(
                                 DatabaseConstants.BREEDER_KEY + ".species"
                         )
         );
@@ -80,7 +79,7 @@ public class PageBreeder extends ControlPage<DatabaseTab> {
                         + "/"
                         + system.getTotalBranchCount()
                         + ' '
-                        + I18N.localise(
+                        + Translator.translateToLocal(
                                 DatabaseConstants.BREEDER_KEY + ".branches"
                         )
         );
@@ -103,7 +102,7 @@ public class PageBreeder extends ControlPage<DatabaseTab> {
                             + "/"
                             + system.getTotalSecretCount()
                             + ' '
-                            + I18N.localise(
+                            + Translator.translateToLocal(
                                     DatabaseConstants.BREEDER_KEY
                                             + ".species.secret"
                             )

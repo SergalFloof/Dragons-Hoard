@@ -42,17 +42,17 @@ public class AnalystPageClimate<T extends IIndividual> extends Control implement
 		int y = 4;
 		new ControlTextCentered(this, y, TextFormatting.UNDERLINE + getTitle()).setColor(getColor());
 		y += 16;
-		new ControlText(this, new Area(4, y, getWidth() - 8, 14), I18N.localise(AnalystConstants.CLIMATE_KEY + ".temp"), TextJustification.MIDDLE_CENTER).setColor(getColor());
+		new ControlText(this, new Area(4, y, getWidth() - 8, 14), Translator.translateToLocal(AnalystConstants.CLIMATE_KEY + ".temp"), TextJustification.MIDDLE_CENTER).setColor(getColor());
 		y += 12;
 		createTemperatureBar(this, (getWidth() - 100) / 2, y, 100, 10, temp, tempTol);
 		y += 16;
 		if (plugin.showHumiditySection()) {
-			new ControlText(this, new Area(4, y, getWidth() - 8, 14), I18N.localise(AnalystConstants.CLIMATE_KEY + ".hum"), TextJustification.MIDDLE_CENTER).setColor(getColor());
+			new ControlText(this, new Area(4, y, getWidth() - 8, 14), Translator.translateToLocal(AnalystConstants.CLIMATE_KEY + ".hum"), TextJustification.MIDDLE_CENTER).setColor(getColor());
 			y += 12;
 			createHumidity(this, (getWidth() - 100) / 2, y, 100, 10, humid, humidTol);
 			y += 16;
 		}
-		new ControlText(this, new Area(4, y, getWidth() - 8, 14), I18N.localise(AnalystConstants.CLIMATE_KEY + ".biomes"), TextJustification.MIDDLE_CENTER).setColor(getColor());
+		new ControlText(this, new Area(4, y, getWidth() - 8, 14), Translator.translateToLocal(AnalystConstants.CLIMATE_KEY + ".biomes"), TextJustification.MIDDLE_CENTER).setColor(getColor());
 		y += 12;
 		List<Biome> biomes = new ArrayList<>();
 		for (Biome biome : ForgeRegistries.BIOMES.getValuesCollection()) { //TODO check
@@ -96,7 +96,7 @@ public class AnalystPageClimate<T extends IIndividual> extends Control implement
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.CLIMATE_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.CLIMATE_KEY + ".title");
 	}
 
 	private static class TemperatureBar extends ControlToleranceBar<EnumTemperature> {

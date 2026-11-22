@@ -45,14 +45,14 @@ public enum ExtraTreesErrorCode implements IErrorStateDefinition {
 	}
 
 	public String getDescription() {
-		return I18N.localise("extratrees.errors." + name + ".desc");
+		return Translator.translateToLocal("extratrees.errors." + name + ".desc");
 	}
 
 	public String getName() {
 		if (parent != null) {
 			return parent.getName();
 		}
-		return I18N.localise("extratrees.errors." + name + ".name");
+		return Translator.translateToLocal("extratrees.errors." + name + ".name");
 	}
 
 	@Override

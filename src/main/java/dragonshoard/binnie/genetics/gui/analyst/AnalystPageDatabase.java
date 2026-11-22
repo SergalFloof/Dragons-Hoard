@@ -83,7 +83,7 @@ public class AnalystPageDatabase extends Control implements ITitledWidget {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.gui.analyst.registry.title");
+		return Translator.translateToLocal("genetics.gui.analyst.registry.title");
 	}
 
 	private Collection<IAlleleSpecies> getSpecies(IBreedingSystem system) {

@@ -1,8 +1,8 @@
 package dragonshoard.forestry.botany.genetics;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
+import dragonshoard.forestry.core.utils.Translator;
 
 import java.awt.Color;
 
@@ -72,6 +72,6 @@ public class AlleleFlowerColor implements IAlleleFlowerColor {
 
 	@Override
 	public String getColorName() {
-		return I18N.localise("botany.color." + getAlleleName());
+		return Translator.translateToLocal("botany.color." + getAlleleName());
 	}
 }

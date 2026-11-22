@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -31,13 +31,13 @@ public enum BotanyItems implements IItemMiscProvider {
     @OnlyIn(Dist.CLIENT)
     public void addInformation(List<String> tooltip) {
         if (this == MORTAR) {
-            tooltip.add(I18N.localise("item.botany.mortar.tooltip"));
+            tooltip.add(Translator.translateToLocal("item.botany.mortar.tooltip"));
         }
     }
 
     @Override
     public String getDisplayName(ItemStack stack) {
-        return I18N.localise("item.botany." + name + ".name");
+        return Translator.translateToLocal("item.botany." + name + ".name");
     }
 
     @Override

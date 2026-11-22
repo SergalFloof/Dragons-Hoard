@@ -112,10 +112,10 @@ public class ItemSerumArray extends ItemGene implements IItemSerum {
 			ISpeciesRoot speciesRoot = geneItem.getSpeciesRoot();
 			if (speciesRoot != null) {
 				IBreedingSystem system = dragonshoard.binnie.GENETICS.getSystem(speciesRoot);
-				return system.getDescriptor() + ' ' + I18N.localise("genetics.item.gene.serum.array");
+				return system.getDescriptor() + ' ' + Translator.translateToLocal("genetics.item.gene.serum.array");
 			}
 		}
-		return I18N.localise("genetics.item.gene.serum.array.corrupted");
+		return Translator.translateToLocal("genetics.item.gene.serum.array.corrupted");
 	}
 
 	@Override

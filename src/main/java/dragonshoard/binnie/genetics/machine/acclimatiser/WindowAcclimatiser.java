@@ -46,7 +46,7 @@ public class WindowAcclimatiser extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.lab_machine.acclimatiser");
+		return Translator.translateToLocal("genetics.machine.lab_machine.acclimatiser");
 	}
 
 	@Override

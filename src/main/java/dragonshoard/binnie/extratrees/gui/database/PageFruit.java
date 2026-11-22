@@ -31,7 +31,7 @@ public class PageFruit extends PageAbstract<ItemStack> {
 	public void onValueChanged(final ItemStack species) {
 		this.deleteAllChildren();
 		final WindowAbstractDatabase database = Window.get(this);
-		new ControlText(this, new Area(0, 0, this.getSize().xPos(), 24), I18N.localise("extratrees.gui.database.tab.fruit." + (this.treesThatBearFruit ? "natural" : "potential")), TextJustification.MIDDLE_CENTER);
+		new ControlText(this, new Area(0, 0, this.getSize().xPos(), 24), Translator.translateToLocal("extratrees.gui.database.tab.fruit." + (this.treesThatBearFruit ? "natural" : "potential")), TextJustification.MIDDLE_CENTER);
 		ITreeBreedingSystem breedingSystem = (ITreeBreedingSystem) database.getBreedingSystem();
 		final Collection<IAlleleSpecies> trees;
 		if (this.treesThatBearFruit) {

@@ -13,7 +13,7 @@ public enum ExtraBiomesPlank /*implements IPlankType*/ {
 
 	@Override
 	public String getDisplayName() {
-		return I18N.localise("extratrees.block.planks.ebxl." + this.toString().toLowerCase());
+		return Translator.translateToLocal("extratrees.block.planks.ebxl." + this.toString().toLowerCase());
 	}
 
 
@@ -24,7 +24,7 @@ public enum ExtraBiomesPlank /*implements IPlankType*/ {
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extratrees.block.planks.ebxl." + this.toString().toLowerCase() + ".desc");
+		return Translator.translateToLocal("extratrees.block.planks.ebxl." + this.toString().toLowerCase() + ".desc");
 	}
 
 	@Override

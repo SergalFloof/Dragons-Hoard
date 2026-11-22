@@ -56,7 +56,7 @@ public class WindowGenepool extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.lab_machine.genepool");
+		return Translator.translateToLocal("genetics.machine.lab_machine.genepool");
 	}
 
 	@Override

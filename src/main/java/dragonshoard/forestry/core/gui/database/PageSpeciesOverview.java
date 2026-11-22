@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 
 import net.minecraft.ChatFormatting;
@@ -88,14 +88,14 @@ public class PageSpeciesOverview extends PageSpecies {
         );
 
         this.controlAuthority.setValue(
-                I18N.localise(DatabaseConstants.KEY + ".discovered")
+        		Translator.translateToLocal(DatabaseConstants.KEY + ".discovered")
                         + ": "
                         + ChatFormatting.BOLD
                         + species.getAuthority()
         );
 
         this.controlComplexity.setValue(
-                I18N.localise(DatabaseConstants.KEY + ".overview.complexity")
+        		Translator.translateToLocal(DatabaseConstants.KEY + ".overview.complexity")
                         + ": "
                         + species.getComplexity()
         );
@@ -112,7 +112,7 @@ public class PageSpeciesOverview extends PageSpecies {
                 || desc.contains(".desc")) {
 
             descBody.append(
-                    I18N.localise(DatabaseConstants.KEY + ".no.description")
+            		Translator.translateToLocal(DatabaseConstants.KEY + ".no.description")
             );
         } else {
             final String[] descStrings = desc.split("\\|");

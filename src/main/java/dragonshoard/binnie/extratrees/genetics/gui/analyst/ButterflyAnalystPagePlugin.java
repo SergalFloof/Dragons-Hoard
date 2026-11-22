@@ -54,44 +54,44 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
 			IAnalystIcons icons = analystManager.getIcons();
 			if (butterfly.getGenome().getNocturnal()) {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconAllDay())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".allDay"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".allDay"));
 			} else if (butterfly.getGenome().getPrimary().isNocturnal()) {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconNight())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".night"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".night"));
 			} else {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconDaytime())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".day"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".day"));
 			}
 
 			if (!butterfly.getGenome().getTolerantFlyer()) {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 24, y, icons.getIconNoRain())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".notRain"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".notRain"));
 			} else {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 24, y, icons.getIconRain())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".rain"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".rain"));
 			}
 
 			if (butterfly.getGenome().getFireResist()) {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 48, y, icons.getIconNoFire())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".nonflammable"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".nonflammable"));
 			} else {
 				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 48, y, icons.getIconFire())
-					.addTooltip(I18N.localise(AnalystConstants.BIOLOGY_KEY + ".flammable"));
+					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".flammable"));
 			}
 			y += 30;
 
 			int fertility = butterfly.getGenome().getFertility();
 			if (fertility > 1) {
-				new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".fertility.moths", fertility))
+				new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".fertility.moths", fertility))
 					.setColor(parent.getColor());
 			} else {
-				new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".fertility.moth"))
+				new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".fertility.moth"))
 					.setColor(parent.getColor());
 			}
 
 			y += 32;
 			float caterpillarMatureTime = Constants.SPAWN_KOEF * Math.round(butterfly.getGenome().getLifespan() / (butterfly.getGenome().getFertility() * 2));
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".caterpillarGestation"))
+			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".caterpillarGestation"))
 				.setColor(parent.getColor());
 
 			y += 12;
@@ -100,11 +100,11 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
 
 			y += 22;
 			int speed = (int) (20.0f * butterfly.getGenome().getSpeed());
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BIOLOGY_KEY + ".flightSpeed"))
+			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".flightSpeed"))
 				.setColor(parent.getColor());
 
 			y += 12;
-			new ControlTextCentered(parent, y, TextFormatting.BOLD + I18N.localise(AnalystConstants.BIOLOGY_KEY + ".blocksPerSec", speed))
+			new ControlTextCentered(parent, y, TextFormatting.BOLD + Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".blocksPerSec", speed))
 				.setColor(parent.getColor());
 			y += 22;
 			return y;
@@ -117,23 +117,23 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
 		public int addBehaviourPages(IButterfly individual, IWidget parent, int y) {
 			IButterflyGenome genome = individual.getGenome();
 			String metabolismAlleleName = ExtraTrees.mothBreedingSystem.getAlleleName(EnumButterflyChromosome.METABOLISM, genome.getActiveAllele(EnumButterflyChromosome.METABOLISM));
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BEHAVIOUR_KEY + ".metabolism", metabolismAlleleName))
+			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".metabolism", metabolismAlleleName))
 				.setColor(parent.getColor());
 			y += 20;
 
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BEHAVIOUR_KEY + ".pollinatesNearby") + '\n' + genome.getFlowerProvider().getDescription())
+			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".pollinatesNearby") + '\n' + genome.getFlowerProvider().getDescription())
 				.setColor(parent.getColor());
 			y += 20;
 
-			new ControlTextCentered(parent, y, I18N.localise(AnalystConstants.BEHAVIOUR_KEY + ".everyTime", TimeUtil.getTimeString(1500)))
+			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".everyTime", TimeUtil.getTimeString(1500)))
 				.setColor(parent.getColor());
 			y += 22;
 
 			IAlleleButterflyEffect effect2 = genome.getEffect();
 			if (!effect2.getUID().contains("None")) {
-				String effectDesc2 = I18N.localiseOrBlank("binniecore.allele." + effect2.getUID() + ".desc");
+				String effectDesc2 = Translator.translateToLocalOrBlank("binniecore.allele." + effect2.getUID() + ".desc");
 				String loc2 = effectDesc2.isEmpty()
-					? I18N.localise(AnalystConstants.BEHAVIOUR_KEY + ".effect", effect2.getAlleleName())
+					? Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".effect", effect2.getAlleleName())
 					: effectDesc2;
 
 				new ControlText(parent, new Area(4, y, parent.getWidth() - 8, 0), loc2, TextJustification.TOP_CENTER)

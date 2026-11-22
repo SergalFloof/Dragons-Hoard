@@ -31,7 +31,10 @@ public interface IErrorStateDefinition {
 			} else {
 				validationString = validatorStrings.toString();
 			}
-			return Translator.translateToLocal(ModId.CORE, "errors.missing.validated.slot.desc", validationString);
+			return Translator.translateToLocalFormatted(
+			        ModId.CORE + "errors.missing.validated.slot.desc",
+			        validationString
+			);
 		}
 	}
 

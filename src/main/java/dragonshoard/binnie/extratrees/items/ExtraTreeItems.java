@@ -41,7 +41,7 @@ public enum ExtraTreeItems implements IItemMiscProvider {
 
 	@Override
 	public String getDisplayName(final ItemStack stack) {
-		return I18N.localise("extratrees.item." + name + ".name");
+		return Translator.translateToLocal("extratrees.item." + name + ".name");
 	}
 
 	@Override

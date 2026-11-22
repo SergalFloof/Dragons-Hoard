@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extratrees.blocks;
 
 import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.DesignHelper;
-import dragonshoard.binnie.design.blocks.DesignBlock;
 import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.blocks.DesignBlock;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
@@ -62,7 +62,7 @@ public class BlockCarpentryPanel extends BlockCarpentry {
 	@Override
 	public String getDisplayName(final ItemStack itemStack) {
 		final DesignBlock block = DesignHelper.getDesignBlock(this.getDesignSystem(), TileEntityMetadata.getItemDamage(itemStack));
-		return I18N.localise("extratrees.block.woodenpanel.name", block.getDesign().getName());
+		return Translator.translateToLocal("extratrees.block.woodenpanel.name", block.getDesign().getName());
 	}
 
 	@Override

@@ -1,15 +1,15 @@
 package dragonshoard.binnie.extratrees.machines.designer;
 
 import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.DesignHelper;
-import dragonshoard.binnie.design.EnumDesign;
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.api.IDesignMaterial;
-import dragonshoard.binnie.design.api.IDesignSystem;
-import dragonshoard.binnie.design.api.IDesignerType;
-import dragonshoard.binnie.design.blocks.BlockDesign;
 import dragonshoard.binnie.extratrees.carpentry.DesignSystem;
 import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.EnumDesign;
+import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.design.api.IDesignMaterial;
+import dragonshoard.forestry.design.api.IDesignSystem;
+import dragonshoard.forestry.design.api.IDesignerType;
+import dragonshoard.forestry.design.blocks.BlockDesign;
 import net.minecraft.item.ItemStack;
 
 public enum DesignerType implements IDesignerType {
@@ -70,13 +70,13 @@ public enum DesignerType implements IDesignerType {
 	public String getMaterialTooltip() {
 		switch (this) {
 			case GlassWorker: {
-				return I18N.localise("extratrees.machine.designer.material.glass");
+				return Translator.translateToLocal("extratrees.machine.designer.material.glass");
 			}
 			case Panelworker: {
-				return I18N.localise("extratrees.machine.designer.material.panel");
+				return Translator.translateToLocal("extratrees.machine.designer.material.panel");
 			}
 			case Woodworker: {
-				return I18N.localise("extratrees.machine.designer.material.wood");
+				return Translator.translateToLocal("extratrees.machine.designer.material.wood");
 			}
 			default: {
 				return "";

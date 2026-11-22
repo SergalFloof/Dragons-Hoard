@@ -44,7 +44,7 @@ public class CocktailLiquid implements ICocktailLiquid {
 		if (ratio > 1) {
 			unlocalized = "extratrees.cocktail.liquids.tooltip";
 		}
-		return I18N.localise(unlocalized, ratio, definition.getDisplayName());
+		return Translator.translateToLocal(unlocalized, ratio, definition.getDisplayName());
 	}
 
 	@Override

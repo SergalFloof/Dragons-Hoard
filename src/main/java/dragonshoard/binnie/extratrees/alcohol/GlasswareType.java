@@ -62,9 +62,9 @@ public enum GlasswareType {
 
 	public String getName(@Nullable String liquid) {
 		if (liquid == null) {
-			return I18N.localise("extratrees.item.glassware." + name);
+			return Translator.translateToLocal("extratrees.item.glassware." + name);
 		}
-		return I18N.localise("extratrees.item.glassware." + name + ".usage", liquid);
+		return Translator.translateToLocal("extratrees.item.glassware." + name + ".usage", liquid);
 	}
 
 	public int getCapacity() {

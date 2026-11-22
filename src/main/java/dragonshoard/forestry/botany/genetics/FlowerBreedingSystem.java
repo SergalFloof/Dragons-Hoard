@@ -1,11 +1,9 @@
 package dragonshoard.forestry.botany.genetics;
 
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;

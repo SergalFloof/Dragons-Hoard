@@ -17,9 +17,9 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.design.api.IDesignMaterial;
 import dragonshoard.binnie.core.gui.database.ControlItemStackOption;
 import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.genetics.api.ITreeBreedingSystem;
@@ -99,7 +99,7 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
 
 		@Override
 		public String getName() {
-			return I18N.localise("extratrees.gui.database.mode." + this.name().toLowerCase());
+			return Translator.translateToLocal("extratrees.gui.database.mode." + this.name().toLowerCase());
 		}
 	}
 

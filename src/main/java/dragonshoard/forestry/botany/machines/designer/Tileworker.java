@@ -1,16 +1,16 @@
 package dragonshoard.forestry.botany.machines.designer;
 
 
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.DesignHelper;
-import dragonshoard.binnie.design.EnumDesign;
-import dragonshoard.binnie.design.blocks.BlockDesign;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.botany.ceramic.CeramicDesignSystem;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.EnumDesign;
+import dragonshoard.forestry.design.blocks.BlockDesign;
 import net.minecraft.world.item.ItemStack;
 
 public class Tileworker implements IDesignerType {
@@ -44,7 +44,7 @@ public class Tileworker implements IDesignerType {
 
 	@Override
 	public String getMaterialTooltip() {
-		return I18N.localise("botany.machine.designer.material.tile");
+		return Translator.translateToLocal("botany.machine.designer.material.tile");
 	}
 
 	@Override

@@ -28,11 +28,11 @@ public class ControlProductsItem extends ControlOption<ControlProductsBox.Produc
 		DecimalFormat df = new DecimalFormat("#.0");
 
 		if (hours > 1) {
-			textWidget.setValue(I18N.localise(DatabaseConstants.BEE_CONTROL_KEY + ".time.hours", df.format(hours)));
+			textWidget.setValue(Translator.translateToLocal(DatabaseConstants.BEE_CONTROL_KEY + ".time.hours", df.format(hours)));
 		} else if (minutes > 1) {
-			textWidget.setValue(I18N.localise(DatabaseConstants.BEE_CONTROL_KEY + ".time.min", df.format(minutes)));
+			textWidget.setValue(Translator.translateToLocal(DatabaseConstants.BEE_CONTROL_KEY + ".time.min", df.format(minutes)));
 		} else {
-			textWidget.setValue(I18N.localise(DatabaseConstants.BEE_CONTROL_KEY + ".time.sec", df.format(seconds)));
+			textWidget.setValue(Translator.translateToLocal(DatabaseConstants.BEE_CONTROL_KEY + ".time.sec", df.format(seconds)));
 		}
 	}
 }

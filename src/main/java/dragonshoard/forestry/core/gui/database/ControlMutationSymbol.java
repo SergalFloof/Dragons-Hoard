@@ -118,7 +118,7 @@ class ControlMutationSymbol extends Control implements ITooltip {
         );
 
         tooltip.add(
-        		Translator.translateToLocal(
+        		Translator.translateToLocalFormatted(
                         DatabaseConstants.CONTROL_KEY + ".chance",
                         chance
                 )

@@ -61,10 +61,10 @@ public enum AlvearySimulatorCircuitType implements IBeeModifier {
 			if (mod != 1.0f) {
 				if (mod > 1.0f) {
 					value = (int) ((mod - 1.0f) * 100.0f);
-					localizedString = I18N.localise(ModId.EXTRA_BEES, CIRCUIT_TYPE_KEY + ".inc", modifier.getName(), value);
+					localizedString = Translator.translateToLocal(ModId.EXTRA_BEES, CIRCUIT_TYPE_KEY + ".inc", modifier.getName(), value);
 				} else {
 					value = (int) ((1.0f - mod) * 100.0f);
-					localizedString = I18N.localise(ModId.EXTRA_BEES, CIRCUIT_TYPE_KEY + ".dec", modifier.getName(), value);
+					localizedString = Translator.translateToLocal(ModId.EXTRA_BEES, CIRCUIT_TYPE_KEY + ".dec", modifier.getName(), value);
 				}
 				circuit.addTooltip(localizedString);
 			}

@@ -2,7 +2,6 @@
 package dragonshoard.forestry.botany.registration;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.design.items.ItemDesign;
 import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.items.ItemCeramic;
@@ -11,6 +10,7 @@ import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemPigment;
 import dragonshoard.forestry.botany.items.ItemStainedGlass;
 import dragonshoard.forestry.core.items.ItemMisc;
+import dragonshoard.forestry.design.items.ItemDesign;
 import net.minecraft.world.item.Item;
 
 import net.minecraftforge.eventbus.api.IEventBus;

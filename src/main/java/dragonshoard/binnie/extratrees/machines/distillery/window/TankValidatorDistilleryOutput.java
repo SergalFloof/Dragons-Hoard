@@ -13,6 +13,6 @@ public class TankValidatorDistilleryOutput extends TankValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("extratrees.machine.distillery.tooltips.tank.distilled");
+		return Translator.translateToLocal("extratrees.machine.distillery.tooltips.tank.distilled");
 	}
 }

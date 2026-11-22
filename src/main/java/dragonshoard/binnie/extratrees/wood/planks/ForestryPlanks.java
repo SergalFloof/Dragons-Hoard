@@ -60,12 +60,12 @@ public enum ForestryPlanks implements IPlankType, IFenceProvider {
 
 	@Override
 	public String getDesignMaterialName() {
-		return I18N.localise("extratrees.block.planks.dragonshoard.forestry." + this.toString().toLowerCase());
+		return Translator.translateToLocal("extratrees.block.planks.dragonshoard.forestry." + this.toString().toLowerCase());
 	}
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extratrees.block.planks.dragonshoard.forestry." + this.toString().toLowerCase() + ".desc");
+		return Translator.translateToLocal("extratrees.block.planks.dragonshoard.forestry." + this.toString().toLowerCase() + ".desc");
 	}
 
 	@SideOnly(Side.CLIENT)

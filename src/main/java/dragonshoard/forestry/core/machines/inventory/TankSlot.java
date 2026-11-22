@@ -61,8 +61,8 @@ public class TankSlot extends BaseSlot<FluidStack> {
         Validator<FluidStack> validator = getValidator();
 
         if (validator != null) {
-            return Translator.translateToLocal(
-                    ModId.CORE,
+            return Translator.translateToLocalFormatted(
+                    ModId.CORE +
                     "gui.tank.validated",
                     validator.getTooltip()
             );

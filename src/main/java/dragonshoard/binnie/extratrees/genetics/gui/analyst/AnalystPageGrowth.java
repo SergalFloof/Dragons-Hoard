@@ -28,19 +28,19 @@ public class AnalystPageGrowth extends Control implements ITitledWidget {
 		if (ind instanceof ITree) {
 			ITree tree = (ITree) ind;
 			int mat = tree.getGenome().getMaturationTime();
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.GROWTH_KEY + ".mature")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.GROWTH_KEY + ".mature")).setColor(getColor());
 			y += 12;
 			new ControlTextCentered(this, y, TextFormatting.BOLD + TimeUtil.getTimeString(Math.round(1373.3999f * mat))).setColor(getColor());
 			y += 22;
 			IBreedingSystem treeSystem = dragonshoard.binnie.GENETICS.getSystem(TreeManager.treeRoot);
-			new ControlTextCentered(this, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.GROWTH_KEY + ".height") + ": " + treeSystem.getAlleleName(EnumTreeChromosome.HEIGHT, ind.getGenome().getActiveAllele(EnumTreeChromosome.HEIGHT))).setColor(getColor());
+			new ControlTextCentered(this, y, TextFormatting.ITALIC + Translator.translateToLocal(AnalystConstants.GROWTH_KEY + ".height") + ": " + treeSystem.getAlleleName(EnumTreeChromosome.HEIGHT, ind.getGenome().getActiveAllele(EnumTreeChromosome.HEIGHT))).setColor(getColor());
 			y += 12;
-			new ControlTextCentered(this, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.GROWTH_KEY + ".girth") + ": " + treeSystem.getAlleleName(EnumTreeChromosome.GIRTH, ind.getGenome().getActiveAllele(EnumTreeChromosome.GIRTH))).setColor(getColor());
+			new ControlTextCentered(this, y, TextFormatting.ITALIC + Translator.translateToLocal(AnalystConstants.GROWTH_KEY + ".girth") + ": " + treeSystem.getAlleleName(EnumTreeChromosome.GIRTH, ind.getGenome().getActiveAllele(EnumTreeChromosome.GIRTH))).setColor(getColor());
 		}
 	}
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.GROWTH_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.GROWTH_KEY + ".title");
 	}
 }

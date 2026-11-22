@@ -149,7 +149,7 @@ public class ItemInsulatedTube extends ItemCore implements IColoredItem {
         int damage = stack.getDamageValue();
 
         return Component.literal(
-        		Translator.translateToLocal(
+        		Translator.translateToLocalFormatted(
                 "item.botany.insulated_tube.name",
                 EnumTubeMaterial.get(damage).getDisplayName(),
                 EnumTubeInsulate.get(damage).getDisplayName()

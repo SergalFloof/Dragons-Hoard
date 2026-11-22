@@ -1,8 +1,6 @@
 package dragonshoard.forestry.botany.ceramic;
 
 
-import dragonshoard.binnie.design.EnumPattern;
-
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.design.DesignAPI;
 import dragonshoard.forestry.api.design.IDesignMaterial;
@@ -11,6 +9,7 @@ import dragonshoard.forestry.api.design.IPattern;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.design.EnumPattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

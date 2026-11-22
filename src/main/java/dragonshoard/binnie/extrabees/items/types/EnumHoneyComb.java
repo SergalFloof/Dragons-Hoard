@@ -665,7 +665,7 @@ public enum EnumHoneyComb implements IEBEnumItem {
 
 	@Override
 	public String getName(final ItemStack itemStack) {
-		return I18N.localise("extrabees.item.comb." + this.name().toLowerCase());
+		return Translator.translateToLocal("extrabees.item.comb." + this.name().toLowerCase());
 	}
 
 	public boolean addProduct(@Nullable Item item, final Float chance) {

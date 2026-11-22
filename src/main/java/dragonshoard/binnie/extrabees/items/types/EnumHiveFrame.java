@@ -168,7 +168,7 @@ public enum EnumHiveFrame implements IHiveFrame, IBeeModifier {
 	}
 
 	public String getName() {
-		return I18N.localise("extrabees.item.frame." + this.toString().toLowerCase() + ".name");
+		return Translator.translateToLocal("extrabees.item.frame." + this.toString().toLowerCase() + ".name");
 	}
 
 	@Override

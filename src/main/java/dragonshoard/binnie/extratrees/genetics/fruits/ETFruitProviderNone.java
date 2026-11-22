@@ -58,7 +58,7 @@ public class ETFruitProviderNone implements IFruitProvider {
 
 	@Override
 	public String getDescription() {
-		return I18N.localise("extratrees.fruits." + name);
+		return Translator.translateToLocal("extratrees.fruits." + name);
 	}
 
 	public String getName() {

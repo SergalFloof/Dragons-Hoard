@@ -59,7 +59,7 @@ public class WindowSplicer extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.adv_machine.splicer");
+		return Translator.translateToLocal("genetics.machine.adv_machine.splicer");
 	}
 
 	@Override

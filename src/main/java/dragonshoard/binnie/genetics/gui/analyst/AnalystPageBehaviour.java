@@ -27,6 +27,6 @@ public class AnalystPageBehaviour<T extends IIndividual> extends Control impleme
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.BEHAVIOUR_KEY + "");
+		return Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + "");
 	}
 }

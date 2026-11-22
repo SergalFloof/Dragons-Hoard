@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.wood.planks;
 
-import dragonshoard.binnie.design.api.IDesignMaterial;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
+import dragonshoard.forestry.design.api.IDesignMaterial;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraftforge.fml.relauncher.Side;

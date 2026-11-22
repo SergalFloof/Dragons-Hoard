@@ -23,6 +23,6 @@ public class SlotValidatorUnsequenced extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("genetics.machine.sequencer.tooltips.slots.unsequenced.dna");
+		return Translator.translateToLocal("genetics.machine.sequencer.tooltips.slots.unsequenced.dna");
 	}
 }

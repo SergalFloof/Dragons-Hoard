@@ -73,8 +73,8 @@ public class ControlSlotCharge extends Control {
         String chargePercent = percentFormat.format(this.getCharge());
 
         tooltip.add(
-        		Translator.translateToLocal(
-                        ModId.CORE,
+        		Translator.translateToLocalFormatted(
+                        ModId.CORE +
                         "gui.charge.remaining.percent",
                         chargePercent
                 )

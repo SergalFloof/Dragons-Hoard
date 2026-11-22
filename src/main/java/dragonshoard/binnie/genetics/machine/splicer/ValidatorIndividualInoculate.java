@@ -20,6 +20,6 @@ public class ValidatorIndividualInoculate extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("genetics.machine.adv_machine.splicer.tooltips.slots.individual");
+		return Translator.translateToLocal("genetics.machine.adv_machine.splicer.tooltips.slots.individual");
 	}
 }

@@ -48,21 +48,21 @@ public class AnalystPageMutations extends Control implements ITitledWidget {
 		if (ind instanceof IBee) {
 			ItemStack hive = getHive(speciesCurrent);
 			if (speciesCurrent == ForestryAllele.BeeSpecies.Valiant.getAllele()) {
-				new ControlTextCentered(this, y, I18N.localise(AnalystConstants.MUTATIONS_KEY + ".bee.natural")).setColor(getColor());
+				new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".bee.natural")).setColor(getColor());
 				y += 10;
-				new ControlTextCentered(this, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.MUTATIONS_KEY + ".bee.hive")).setColor(getColor());
+				new ControlTextCentered(this, y, TextFormatting.ITALIC + Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".bee.hive")).setColor(getColor());
 				y += 22;
 			} else if (speciesCurrent == ForestryAllele.BeeSpecies.Monastic.getAllele()) {
-				new ControlTextCentered(this, y, I18N.localise(AnalystConstants.MUTATIONS_KEY + ".bee.natural")).setColor(getColor());
+				new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".bee.natural")).setColor(getColor());
 				y += 10;
-				new ControlTextCentered(this, y, TextFormatting.ITALIC + I18N.localise(AnalystConstants.MUTATIONS_KEY + ".bee.villager")).setColor(getColor());
+				new ControlTextCentered(this, y, TextFormatting.ITALIC + Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".bee.villager")).setColor(getColor());
 				y += 22;
 			} else if (!hive.isEmpty()) {
-				new ControlTextCentered(this, y, I18N.localise(AnalystConstants.MUTATIONS_KEY + ".bee.natural")).setColor(getColor());
+				new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".bee.natural")).setColor(getColor());
 				y += 10;
 				ControlItemDisplay display = new ControlItemDisplay(this, (getWidth() - 16) / 2, y);
 				if (speciesCurrent == ForestryAllele.BeeSpecies.Steadfast.getAllele()) {
-					display.addTooltip(I18N.localise(AnalystConstants.MUTATIONS_KEY + ".bee.dungeon"));
+					display.addTooltip(Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".bee.dungeon"));
 				} else {
 					display.setTooltip();
 				}
@@ -76,7 +76,7 @@ public class AnalystPageMutations extends Control implements ITitledWidget {
 			if (resultant.size() == 1) {
 				ox = (getWidth() - 44) / 2;
 			}
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.MUTATIONS_KEY + ".resultant")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".resultant")).setColor(getColor());
 			y += 10;
 			for (IMutation mutation : resultant) {
 				float specificChance = getSpecificChance(ind, mutation, system);
@@ -101,7 +101,7 @@ public class AnalystPageMutations extends Control implements ITitledWidget {
 			if (further.size() == 1) {
 				ox = (getWidth() - 44) / 2;
 			}
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.MUTATIONS_KEY + ".further")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".further")).setColor(getColor());
 			y += 10;
 			for (IMutation mutation : further) {
 				IAllele speciesComb = mutation.getPartner(speciesCurrent);
@@ -134,7 +134,7 @@ public class AnalystPageMutations extends Control implements ITitledWidget {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.MUTATIONS_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".title");
 	}
 
 	protected EnumColor getMutationColour(float percent) {
@@ -194,13 +194,13 @@ public class AnalystPageMutations extends Control implements ITitledWidget {
 		public ControlUnknownMutation(IWidget parent, int x, int y, int w, int h) {
 			super(parent, x, y, w, h);
 			addAttribute(Attribute.MOUSE_OVER);
-			addTooltip(I18N.localise(AnalystConstants.MUTATIONS_KEY + ".unknown.tooltip"));
+			addTooltip(Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".unknown.tooltip"));
 		}
 
 		@Override
 		@SideOnly(Side.CLIENT)
 		public void onRenderBackground(int guiWidth, int guiHeight) {
-			RenderUtil.drawText(getArea(), TextJustification.MIDDLE_CENTER, I18N.localise(AnalystConstants.MUTATIONS_KEY + ".unknown"), 11184810);
+			RenderUtil.drawText(getArea(), TextJustification.MIDDLE_CENTER, Translator.translateToLocal(AnalystConstants.MUTATIONS_KEY + ".unknown"), 11184810);
 		}
 	}
 }

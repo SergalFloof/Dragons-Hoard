@@ -2,7 +2,7 @@ package dragonshoard.forestry.core.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.events.EventValueChanged;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
@@ -24,7 +24,7 @@ public class PageBranchSpecies extends PageBranch {
         this.pageBranchSpeciesTitle = new ControlTextCentered(
                 this,
                 8,
-                I18N.localise(DatabaseConstants.SPECIES_KEY)
+                Translator.translateToLocal(DatabaseConstants.SPECIES_KEY)
         );
 
         this.pageBranchSpeciesSpeciesList = new ControlSpeciesBox(

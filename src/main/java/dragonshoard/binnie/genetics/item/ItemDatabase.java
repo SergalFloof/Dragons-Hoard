@@ -52,7 +52,7 @@ public class ItemDatabase extends ItemCore implements IGuiItem {
 
 	@Override
 	public String getItemStackDisplayName(ItemStack itemStack) {
-		return I18N.localise("genetics." + (isMaster(itemStack) ? "item.database.master.name" : "item.database.name"));
+		return Translator.translateToLocal("genetics." + (isMaster(itemStack) ? "item.database.master.name" : "item.database.name"));
 	}
 
 	protected boolean isMaster(ItemStack itemStack) {

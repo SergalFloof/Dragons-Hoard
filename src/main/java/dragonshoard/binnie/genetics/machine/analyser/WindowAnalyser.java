@@ -58,7 +58,7 @@ public class WindowAnalyser extends WindowMachine {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise("genetics.machine.lab_machine.analyser");
+		return Translator.translateToLocal("genetics.machine.lab_machine.analyser");
 	}
 
 	@Override

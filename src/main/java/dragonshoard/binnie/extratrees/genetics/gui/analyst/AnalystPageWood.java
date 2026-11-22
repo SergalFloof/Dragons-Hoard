@@ -34,9 +34,9 @@ public class AnalystPageWood extends Control implements ITitledWidget {
 		new ControlTextCentered(this, y, TextFormatting.UNDERLINE + getTitle()).setColor(getColor());
 		y += 12;
 		if (((IAlleleBoolean) ind.getGenome().getActiveAllele(EnumTreeChromosome.FIREPROOF)).getValue()) {
-			new ControlIconDisplay(this, (getWidth() - 16) / 2, y, analystManager.getIcons().getIconNoFire()).addTooltip(I18N.localise(AnalystConstants.WOOD_KEY + ".fireproof"));
+			new ControlIconDisplay(this, (getWidth() - 16) / 2, y, analystManager.getIcons().getIconNoFire()).addTooltip(Translator.translateToLocal(AnalystConstants.WOOD_KEY + ".fireproof"));
 		} else {
-			new ControlIconDisplay(this, (getWidth() - 16) / 2, y, analystManager.getIcons().getIconFire()).addTooltip(I18N.localise(AnalystConstants.WOOD_KEY + ".flammable"));
+			new ControlIconDisplay(this, (getWidth() - 16) / 2, y, analystManager.getIcons().getIconFire()).addTooltip(Translator.translateToLocal(AnalystConstants.WOOD_KEY + ".flammable"));
 		}
 		y += 30;
 		Collection<ItemStack> products = new UniqueItemStackSet();
@@ -49,7 +49,7 @@ public class AnalystPageWood extends Control implements ITitledWidget {
 		//Why ?
 		//products.addAll(ind.getGenome().getFruitProvider().getProducts().keySet());
 		if (products.size() > 0) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.WOOD_KEY + ".logs")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.WOOD_KEY + ".logs")).setColor(getColor());
 			y += 10;
 			int w = products.size() * 18 - 2;
 			int i = 0;
@@ -66,11 +66,11 @@ public class AnalystPageWood extends Control implements ITitledWidget {
 		Collection<ItemStack> refinedProducts = new UniqueItemStackSet();
 		refinedProducts.addAll(analystManager.getAllProductsAndFluids(allProducts));
 		if (refinedProducts.size() > 0) {
-			y = analystManager.drawRefined(this, I18N.localise(AnalystConstants.WOOD_KEY + ".refined"), y, refinedProducts);
+			y = analystManager.drawRefined(this, Translator.translateToLocal(AnalystConstants.WOOD_KEY + ".refined"), y, refinedProducts);
 			y += 8;
 		}
 		if (products.size() == 0) {
-			new ControlTextCentered(this, y, I18N.localise(AnalystConstants.WOOD_KEY + ".noFruits")).setColor(getColor());
+			new ControlTextCentered(this, y, Translator.translateToLocal(AnalystConstants.WOOD_KEY + ".noFruits")).setColor(getColor());
 			y += 28;
 		}
 		setSize(new Point(getWidth(), y + 8));
@@ -78,6 +78,6 @@ public class AnalystPageWood extends Control implements ITitledWidget {
 
 	@Override
 	public String getTitle() {
-		return I18N.localise(AnalystConstants.WOOD_KEY + ".title");
+		return Translator.translateToLocal(AnalystConstants.WOOD_KEY + ".title");
 	}
 }

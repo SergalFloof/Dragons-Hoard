@@ -18,6 +18,6 @@ public class SlotValidatorUnfilledSerum extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("genetics.machine.polymeriser.tooltips.slots.unfilled");
+		return Translator.translateToLocal("genetics.machine.polymeriser.tooltips.slots.unfilled");
 	}
 }

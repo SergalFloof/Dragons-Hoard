@@ -20,7 +20,7 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -128,7 +128,7 @@ public class WindowBotanistDatabase extends WindowAbstractDatabase {
 
         @Override
         public String getName() {
-            return I18N.localise(
+            return Translator.translateToLocal(
                     DatabaseConstants.BOTANY_TAB_KEY + '.' + name().toLowerCase()
             );
         }

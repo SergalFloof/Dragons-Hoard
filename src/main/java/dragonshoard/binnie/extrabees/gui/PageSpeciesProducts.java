@@ -18,9 +18,9 @@ public class PageSpeciesProducts extends PageSpecies {
 
 	public PageSpeciesProducts(IWidget parent, DatabaseTab tab) {
 		super(parent, tab);
-		title = new ControlTextCentered(this, 8, I18N.localise(DatabaseConstants.BEE_PRODUCTS_KEY + ".products"));
+		title = new ControlTextCentered(this, 8, Translator.translateToLocal(DatabaseConstants.BEE_PRODUCTS_KEY + ".products"));
 		productsBox = new ControlProductsBox(this, 4, 20, 136, 48, ControlProductsBox.Type.PRODUCTS);
-		title2 = new ControlTextCentered(this, 68, I18N.localise(DatabaseConstants.BEE_PRODUCTS_KEY + ".specialties"));
+		title2 = new ControlTextCentered(this, 68, Translator.translateToLocal(DatabaseConstants.BEE_PRODUCTS_KEY + ".specialties"));
 		specialitiesBox = new ControlProductsBox(this, 4, 80, 136, 48, ControlProductsBox.Type.SPECIALTIES);
 	}
 

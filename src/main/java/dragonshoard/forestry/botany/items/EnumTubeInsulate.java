@@ -1,7 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
-import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
@@ -32,7 +31,7 @@ public enum EnumTubeInsulate {
 	}
 
 	public String getDisplayName() {
-		return I18N.localise("botany.tube.insulate." + uid + ".name");
+		return Translator.translateToLocal("botany.tube.insulate." + uid + ".name");
 	}
 
 	public String getUid() {

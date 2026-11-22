@@ -36,7 +36,7 @@ public class ItemPigment extends Item implements IItemModelRegister, IColoredIte
         EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
 
         return Component.literal(
-        		Translator.translateToLocal(
+        		Translator.translateToLocalFormatted(
                 "item.botany.pigment.name",
                 color.getFlowerColorAllele().getColorName()
             )

@@ -12,7 +12,7 @@ import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
@@ -51,7 +51,7 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
         new ControlText(
                 this,
                 new Area(0, 4, width, 16),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".title"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".title"),
                 TextJustification.MIDDLE_CENTER
         );
 
@@ -68,7 +68,7 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
 
         new ControlText(contents,
                 new Area(0, y, labelWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".temp"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".temp"),
                 TextJustification.MIDDLE_RIGHT);
         new ControlText(contents,
                 new Area(labelWidth, y, valueWidth, textHeight),
@@ -78,7 +78,7 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
         y += textHeight;
         new ControlText(contents,
                 new Area(0, y, labelWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".moist"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".moist"),
                 TextJustification.MIDDLE_RIGHT);
         new ControlText(contents,
                 new Area(labelWidth, y, valueWidth, textHeight),
@@ -88,7 +88,7 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
         y += textHeight;
         new ControlText(contents,
                 new Area(0, y, labelWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".ph"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".ph"),
                 TextJustification.MIDDLE_RIGHT);
         new ControlText(contents,
                 new Area(labelWidth, y, valueWidth, textHeight),
@@ -98,7 +98,7 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
         y += textHeight;
         new ControlText(contents,
                 new Area(0, y, labelWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".fertility"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".fertility"),
                 TextJustification.MIDDLE_RIGHT);
         new ControlText(contents,
                 new Area(labelWidth, y, valueWidth, textHeight),
@@ -111,17 +111,17 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
 
         new ControlText(contents,
                 new Area(0, y, labelWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".lifespan"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".lifespan"),
                 TextJustification.MIDDLE_RIGHT);
         new ControlText(contents,
                 new Area(labelWidth, y, valueWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".lifespan.value", lifespanValue),
+                Translator.translateToLocalFormatted(DatabaseConstants.BOTANY_GENOME_KEY + ".lifespan.value", lifespanValue),
                 TextJustification.MIDDLE_LEFT);
 
         y += textHeight;
         new ControlText(contents,
                 new Area(0, y, labelWidth, textHeight),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".nectar"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".nectar"),
                 TextJustification.MIDDLE_RIGHT);
         new ControlText(contents,
                 new Area(labelWidth, y, valueWidth, textHeight),
@@ -156,7 +156,7 @@ public class PageSpeciesFlowerGenome extends PageSpecies {
         new ControlText(
                 contents,
                 new Area(0, y - (numberOfLines - 1) * 18, labelWidth, 4 + 18 * numberOfLines),
-                I18N.localise(DatabaseConstants.BOTANY_GENOME_KEY + ".varieties"),
+                Translator.translateToLocal(DatabaseConstants.BOTANY_GENOME_KEY + ".varieties"),
                 TextJustification.MIDDLE_RIGHT
         );
 

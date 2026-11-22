@@ -1,12 +1,7 @@
-package dragonshoard.binnie.design.blocks;
+package dragonshoard.forestry.design.blocks;
 
 import dragonshoard.binnie.core.models.ModelManager;
 import dragonshoard.binnie.core.util.TileUtil;
-import dragonshoard.binnie.design.Design;
-import dragonshoard.binnie.design.DesignHelper;
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.api.IDesignSystem;
-import dragonshoard.binnie.design.api.IToolHammer;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.ISpriteRegister;
@@ -21,6 +16,11 @@ import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
 import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.DefaultStateMapper;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
+import dragonshoard.forestry.design.Design;
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.design.api.IDesignSystem;
+import dragonshoard.forestry.design.api.IToolHammer;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.BlockStateContainer;

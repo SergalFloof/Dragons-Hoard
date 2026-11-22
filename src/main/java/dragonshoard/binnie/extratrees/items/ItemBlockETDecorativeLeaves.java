@@ -25,7 +25,7 @@ public class ItemBlockETDecorativeLeaves extends ItemBlockForestry<BlockETDecora
 		BlockETDecorativeLeaves block = getBlock();
 		ETTreeDefinition treeDefinition = block.getTreeType(meta);
 		if (treeDefinition == null || treeDefinition.getGenome() == null) {
-			return I18N.localise(ModId.EXTRA_TREES, "grammar.leaves.type");
+			return Translator.translateToLocal(ModId.EXTRA_TREES, "grammar.leaves.type");
 		}
 
 		String unlocalizedSpeciesName = treeDefinition.getGenome().getPrimary().getUnlocalizedName();

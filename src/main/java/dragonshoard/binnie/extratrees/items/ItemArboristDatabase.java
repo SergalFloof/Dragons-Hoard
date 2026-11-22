@@ -44,7 +44,7 @@ public class ItemArboristDatabase extends Item implements IItemModelRegister, IG
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if (isMaster(stack)) {
-			tooltip.add(TextFormatting.DARK_PURPLE + I18N.localise("extratrees.item.database.arborist.master.tooltip"));
+			tooltip.add(TextFormatting.DARK_PURPLE + Translator.translateToLocal("extratrees.item.database.arborist.master.tooltip"));
 		}
 	}
 
@@ -76,7 +76,7 @@ public class ItemArboristDatabase extends Item implements IItemModelRegister, IG
 
 	@Override
 	public String getItemStackDisplayName(ItemStack itemStack) {
-		return I18N.localise("extratrees.item.database.arborist." + (isMaster(itemStack) ? "master.name" : "name"));
+		return Translator.translateToLocal("extratrees.item.database.arborist." + (isMaster(itemStack) ? "master.name" : "name"));
 	}
 
 	protected boolean isMaster(ItemStack itemStack) {

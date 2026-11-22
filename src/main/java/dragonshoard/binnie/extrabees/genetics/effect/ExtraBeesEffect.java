@@ -471,7 +471,7 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
 
 	@Override
 	public String getName() {
-		return I18N.localise(ModId.EXTRA_BEES, "effect." + this.name().toLowerCase() + ".name");
+		return Translator.translateToLocal(ModId.EXTRA_BEES, "effect." + this.name().toLowerCase() + ".name");
 	}
 
 	@Override

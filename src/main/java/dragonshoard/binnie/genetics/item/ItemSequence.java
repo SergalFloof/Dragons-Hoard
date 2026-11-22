@@ -59,30 +59,30 @@ public class ItemSequence extends ItemCore implements IItemAnalysable, IItemChar
 	public String getItemStackDisplayName(ItemStack itemstack) {
 		GeneItem gene = GeneItem.create(itemstack);
 		if (gene == null) {
-			return I18N.localise("genetics.item.sequence.corrupted.name");
+			return Translator.translateToLocal("genetics.item.sequence.corrupted.name");
 		} else {
-			return gene.getBreedingSystem().getDescriptor() + ' ' + I18N.localise("genetics.item.sequence.name");
+			return gene.getBreedingSystem().getDescriptor() + ' ' + Translator.translateToLocal("genetics.item.sequence.name");
 		}
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack itemStack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add(I18N.localise("genetics.item.sequence." + (5 - itemStack.getItemDamage() % 6)));
+		tooltip.add(Translator.translateToLocal("genetics.item.sequence." + (5 - itemStack.getItemDamage() % 6)));
 		SequencerItem gene = SequencerItem.create(itemStack);
 		if (gene != null) {
 			if (gene.isAnalysed()) {
 				gene.getInfo(tooltip);
 			} else {
-				tooltip.add('<' + I18N.localise(ModId.GENETICS, "item.sequence.unknown") + '>');
+				tooltip.add('<' + Translator.translateToLocal(ModId.GENETICS, "item.sequence.unknown") + '>');
 			}
 			int seq = gene.getSequenced();
 			if (seq == 0) {
-				tooltip.add(I18N.localise(ModId.GENETICS, "item.sequence.unsequenced"));
+				tooltip.add(Translator.translateToLocal(ModId.GENETICS, "item.sequence.unsequenced"));
 			} else if (seq < 100) {
-				tooltip.add(I18N.localise(ModId.GENETICS, "item.sequence.partially", I18N.getPercentFormat().format(seq / 100.0)));
+				tooltip.add(Translator.translateToLocal(ModId.GENETICS, "item.sequence.partially", I18N.getPercentFormat().format(seq / 100.0)));
 			} else {
-				tooltip.add(I18N.localise(ModId.GENETICS, "item.sequence.sequenced"));
+				tooltip.add(Translator.translateToLocal(ModId.GENETICS, "item.sequence.sequenced"));
 			}
 		}
 	}

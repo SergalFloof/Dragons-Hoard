@@ -44,21 +44,21 @@ public class FenceType {
 	public String getPrefix() {
 		String prefix = "";
 		if (size == 1) {
-			prefix += I18N.localise("extratrees.multifence.full.type");
+			prefix += Translator.translateToLocal("extratrees.multifence.full.type");
 		} else if (size == 2) {
-			prefix += I18N.localise("extratrees.multifence.low.type");
+			prefix += Translator.translateToLocal("extratrees.multifence.low.type");
 		}
 		if (solid) {
 			if (!prefix.isEmpty()) {
 				prefix += " ";
 			}
-			prefix += I18N.localise("extratrees.multifence.solid.type");
+			prefix += Translator.translateToLocal("extratrees.multifence.solid.type");
 		}
 		if (embossed) {
 			if (!prefix.isEmpty()) {
 				prefix += " ";
 			}
-			prefix += I18N.localise("extratrees.multifence.embedded.type");
+			prefix += Translator.translateToLocal("extratrees.multifence.embedded.type");
 		}
 		if (!prefix.isEmpty()) {
 			prefix += " ";

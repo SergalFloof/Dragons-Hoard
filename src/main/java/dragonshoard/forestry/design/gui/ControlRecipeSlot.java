@@ -1,4 +1,4 @@
-package dragonshoard.binnie.design.gui;
+package dragonshoard.forestry.design.gui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.minecraft.Window;

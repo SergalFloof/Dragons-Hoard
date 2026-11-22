@@ -81,7 +81,7 @@ public class CeramicBrickPair {
             name += " & " + colorSecond.getFlowerColorAllele().getColorName();
         }
 
-        return Translator.translateToLocal("botany.ceramic.type." + type.getId() + ".name", name);
+        return Translator.translateToLocalFormatted("botany.ceramic.type." + type.getId() + ".name", name);
     }
 
     public int ordinal() {

@@ -1,10 +1,10 @@
-package dragonshoard.binnie.design;
+package dragonshoard.forestry.design;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.design.api.IDesignCategory;
+import dragonshoard.forestry.design.api.ILayout;
 import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.api.IDesignCategory;
-import dragonshoard.binnie.design.api.ILayout;
 import net.minecraft.util.ResourceLocation;
 
 import java.util.ArrayList;
@@ -391,7 +391,7 @@ public enum EnumDesign implements IDesign {
 
 	@Override
 	public String getName() {
-		return I18N.localise(new ResourceLocation(Constants.DESIGN_MOD_ID, "pattern." + this.name));
+		return Translator.translateToLocal(new ResourceLocation(Constants.DESIGN_MOD_ID, "pattern." + this.name));
 	}
 
 	public void setName(final String name) {

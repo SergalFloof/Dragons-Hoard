@@ -1,9 +1,4 @@
-package dragonshoard.binnie.design;
-
-import dragonshoard.binnie.design.api.IDesign;
-import dragonshoard.binnie.design.api.IDesignCategory;
-import dragonshoard.binnie.design.api.IDesignManager;
-import dragonshoard.binnie.design.api.IDesignSystem;
+package dragonshoard.forestry.design;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -11,6 +6,11 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.design.api.IDesignCategory;
+import dragonshoard.forestry.design.api.IDesignManager;
+import dragonshoard.forestry.design.api.IDesignSystem;
 
 public final class DesignerManager implements IDesignManager {
 	private static final Map<Integer, IDesign> designMap = new LinkedHashMap<>();

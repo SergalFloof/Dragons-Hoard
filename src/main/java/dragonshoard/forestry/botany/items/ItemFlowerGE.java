@@ -137,14 +137,14 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
         String colorInfo;
 
         if (!primaryColor.equals(secondaryColor)) {
-            colorInfo = Translator.translateToLocal(
+            colorInfo = Translator.translateToLocalFormatted(
                 "item.botany.grammar.flower.secondary",
                 primaryColor,
                 secondaryColor,
                 stemColor
             );
         } else {
-            colorInfo = Translator.translateToLocal(
+            colorInfo = Translator.translateToLocalFormatted(
                 "item.botany.grammar.flower",
                 primaryColor,
                 stemColor
