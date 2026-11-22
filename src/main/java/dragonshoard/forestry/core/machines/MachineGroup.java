@@ -1,7 +1,6 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.AbstractMod;
 
 import javax.annotation.Nullable;
@@ -90,10 +89,4 @@ public class MachineGroup {
         return this.mod;
     }
 
-    /**
-     * Returns the Binnie proxy for this machine group's mod.
-     */
-    public BinnieCore getBinnieCore() {
-        return BinnieCore.getInstance();
-    }
 }
