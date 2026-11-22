@@ -1,6 +1,7 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
-import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
@@ -21,6 +22,10 @@ public class SlotValidatorIndividual extends SlotValidator {
 
 	@Override
 	public boolean isValid(ItemStack value) {
-		return AlleleManager.alleleRegistry.isIndividual(value) || Binnie.GENETICS.getConversion(value) != null;
+	    final ManagerGenetics genetics =
+	            ForestryManagerBase.getManager(ManagerGenetics.class);
+
+	    return AlleleManager.alleleRegistry.isIndividual(value)
+	            || genetics.getConversion(value) != null;
 	}
 }

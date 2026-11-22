@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.core.genetics;
 
-import dragonshoard.binnie.core.Binnie;
+
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 
 
@@ -51,12 +51,19 @@ public class ManagerGenetics extends ForestryManagerBase {
     }
 
     public static boolean isAnalysable(final ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+
         final IIndividual individual =
                 AlleleManager.alleleRegistry.getIndividual(stack);
 
+        final ManagerGenetics genetics =
+                ForestryManagerBase.getManager(ManagerGenetics.class);
+
         return individual != null
                 || stack.getItem() instanceof IItemAnalysable
-                || Binnie.GENETICS.getConversion(stack) != null;
+                || genetics.getConversion(stack) != null;
     }
 
     public static boolean isAnalysed(final ItemStack stack) {
@@ -81,8 +88,11 @@ public class ManagerGenetics extends ForestryManagerBase {
             final GameProfile username
     ) {
         if (!stack.isEmpty()) {
+            final ManagerGenetics genetics =
+                    ForestryManagerBase.getManager(ManagerGenetics.class);
+
             ItemStack conversion =
-                    Binnie.GENETICS.getConversionStack(stack).copy();
+                    genetics.getConversionStack(stack).copy();
 
             if (!conversion.isEmpty()) {
                 conversion.setCount(stack.getCount());
