@@ -4,6 +4,7 @@ import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.utils.RecipeUtil;
+import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -12,8 +13,6 @@ public class ModuleItems implements IModuleLifecycle {
 
     @Override
     public void preInit() {
-        BinnieCore.setFieldKit(new ItemFieldKit());
-        BinnieCore.getBinnieProxy().registerItem(BinnieCore.getFieldKit());
 
         BinnieCore.setGenesis(new ItemGenesis());
         BinnieCore.getBinnieProxy().registerItem(BinnieCore.getGenesis());
@@ -27,7 +26,7 @@ public class ModuleItems implements IModuleLifecycle {
     public void postInit() {
         RecipeUtil recipeUtil = new RecipeUtil(Constants.CORE_MOD_ID);
 
-        ItemStack fieldKit = new ItemStack(BinnieCore.getFieldKit());
+        ItemStack fieldKit = new ItemStack(ItemRegistration.FIELD_KIT.get());
         fieldKit.setDamageValue(63);
 
         recipeUtil.addRecipe(
