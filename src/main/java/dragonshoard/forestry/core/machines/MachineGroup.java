@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines;
 
-import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.AbstractMod;
 
@@ -33,7 +33,8 @@ public class MachineGroup {
 
         createPackages(types);
 
-        Binnie.MACHINE.registerMachineGroup(this);
+        ForestryManagerBase.getManager(ManagerMachine.class)
+        .registerMachineGroup(this);
 
         this.block = new BlockMachine(this, blockName);
 

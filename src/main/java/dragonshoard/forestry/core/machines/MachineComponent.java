@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines;
 
-import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import net.minecraft.world.Container;
@@ -36,8 +36,11 @@ public class MachineComponent implements INbtReadable, INbtWritable {
     }
 
     public Class<?>[] getComponentInterfaces() {
+        ManagerMachine manager =
+                ForestryManagerBase.getManager(ManagerMachine.class);
+
         Class<?>[] componentInterfaces =
-                Binnie.MACHINE.getComponentInterfaces(this.getClass());
+                manager.getComponentInterfaces(this.getClass());
 
         if (componentInterfaces == null) {
             return new Class<?>[0];

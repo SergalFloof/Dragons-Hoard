@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines;
 
-import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.binnie.core.network.INetworkedEntity;
 import dragonshoard.binnie.core.network.packet.PacketPayload;
 import dragonshoard.forestry.core.machines.base.TileEntityMachineBase;
@@ -52,7 +52,9 @@ public class TileEntityMachine extends TileEntityMachineBase
         String name = tag.getString("name");
         String group = tag.getString("group");
 
-        MachinePackage pack = Binnie.MACHINE.getPackage(group, name);
+        MachinePackage pack =
+                ForestryManagerBase.getManager(ManagerMachine.class)
+                        .getPackage(group, name);
 
         if (pack != null) {
             setMachine(pack);
