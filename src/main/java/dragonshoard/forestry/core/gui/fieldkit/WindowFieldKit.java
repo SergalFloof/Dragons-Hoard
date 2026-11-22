@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.gui.fieldkit;
 
 
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -87,7 +88,7 @@ public class WindowFieldKit extends Window {
 
     @Override
     protected String getModId() {
-        return BinnieCore.getInstance().getModId();
+        return Constants.CORE_MOD_ID;
     }
 
     @Override
