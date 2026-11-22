@@ -1,7 +1,8 @@
 package dragonshoard.forestry.core.gui.genesis;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -62,7 +63,7 @@ public class WindowGenesis extends Window {
 
     @Override
     protected String getModId() {
-        return BinnieCore.getInstance().getModId();
+        return Constants.CORE_MOD_ID;
     }
 
     @Override
@@ -80,10 +81,9 @@ public class WindowGenesis extends Window {
         final ControlTabBar<IBreedingSystem> tabSystems =
                 new GenesisTabSystems(this);
 
-        this.root = Binnie.GENETICS
-                .getActiveSystems()
-                .iterator()
-                .next()
+        this.root = ForestryManagerBase
+                .getManager(ManagerGenetics.class)
+                .getFirstActiveSystem()
                 .getSpeciesRoot();
 
         this.template = this.root.getDefaultTemplate();
@@ -135,8 +135,11 @@ public class WindowGenesis extends Window {
                         return;
                     }
 
+                    final ManagerGenetics genetics =
+                            ForestryManagerBase.getManager(ManagerGenetics.class);
+
                     final Map<IChromosomeType, List<IAllele>> map =
-                            Binnie.GENETICS.getChromosomeMap(this.root);
+                            genetics.getChromosomeMap(this.root);
 
                     final List<Gene> options = new ArrayList<>();
 
@@ -200,9 +203,11 @@ public class WindowGenesis extends Window {
     ) {
         final List<Gene> genes = new ArrayList<>();
 
+        final ManagerGenetics genetics =
+                ForestryManagerBase.getManager(ManagerGenetics.class);
+
         final IChromosomeType[] chromosomeTypes =
-                Binnie.GENETICS
-                        .getChromosomeMap(this.root)
+                genetics.getChromosomeMap(this.root)
                         .keySet()
                         .toArray(new IChromosomeType[0]);
 
@@ -240,8 +245,10 @@ public class WindowGenesis extends Window {
 
         int i = 0;
 
-        final IBreedingSystem system =
-                Binnie.GENETICS.getSystem(this.root);
+        final ManagerGenetics genetics =
+                ForestryManagerBase.getManager(ManagerGenetics.class);
+
+        final IBreedingSystem system = genetics.getSystem(this.root);
 
         for (final ISpeciesType type : system.getActiveTypes()) {
             final IIndividual individual =
@@ -327,7 +334,8 @@ public class WindowGenesis extends Window {
                     23,
                     100,
                     Alignment.LEFT,
-                    Binnie.GENETICS.getActiveSystems(),
+                    ForestryManagerBase.getManager(ManagerGenetics.class)
+                    .getActiveSystems(),
                     GenesisTabIcon::new
             );
         }
