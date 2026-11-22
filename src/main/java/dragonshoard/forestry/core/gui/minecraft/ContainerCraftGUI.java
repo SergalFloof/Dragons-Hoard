@@ -1,9 +1,10 @@
 package dragonshoard.forestry.core.gui.minecraft;
 
-import dragonshoard.binnie.core.BinnieCore;
+
 import dragonshoard.forestry.core.machines.transfer.TransferRequest;
 import dragonshoard.forestry.core.machines.transfer.TransferResult;
-import dragonshoard.binnie.core.network.packet.MessageContainerUpdate;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.gui.IGuiActionReceiver;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.gui.minecraft.control.EnumHighlighting;
 import dragonshoard.forestry.core.machines.Machine;
@@ -16,6 +17,7 @@ import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.PowerInfo;
 import dragonshoard.forestry.core.machines.power.ProcessInfo;
 import dragonshoard.forestry.core.machines.power.TankInfo;
+import dragonshoard.forestry.core.network.packets.PacketContainerUpdate;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Sets;
@@ -43,7 +45,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class ContainerCraftGUI extends AbstractContainerMenu {
+public class ContainerCraftGUI extends AbstractContainerMenu
+implements IGuiActionReceiver {
 
     private final Set<ServerPlayer> crafters = Sets.newConcurrentHashSet();
 
@@ -93,6 +96,11 @@ public class ContainerCraftGUI extends AbstractContainerMenu {
         }
 
         this.broadcastChanges();
+    }
+    
+    @Override
+    public void receiveGuiAction(Player player, CompoundTag action) {
+        this.receiveNBTServer(player, action);
     }
 
     @Override
@@ -399,10 +407,10 @@ public class ContainerCraftGUI extends AbstractContainerMenu {
 
             if (lastSent == null || !lastSent.equals(tag)) {
                 for (final ServerPlayer player : this.crafters) {
-                    BinnieCore.getBinnieProxy().sendToPlayer(
-                            new MessageContainerUpdate(tag),
-                            player
-                    );
+                	NetworkUtil.sendToPlayer(
+                	        new PacketContainerUpdate(this, tag),
+                	        player
+                	);
                 }
 
                 sentThisTime.put(entry.getKey(), tag.copy());

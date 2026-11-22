@@ -1,7 +1,6 @@
 package dragonshoard.forestry.core.gui.minecraft;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -20,7 +19,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlPowerSystem;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlUser;
 import dragonshoard.forestry.core.gui.minecraft.control.EnumHighlighting;
-import dragonshoard.binnie.core.network.packet.MessageCraftGUI;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
@@ -33,6 +31,8 @@ import dragonshoard.forestry.core.machines.power.PowerSystem;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.api.core.gui.IForestryTexture;
 import dragonshoard.forestry.core.render.ResourceType;
+import dragonshoard.forestry.core.utils.NetworkUtil;
+import dragonshoard.forestry.core.network.packets.PacketGuiAction;
 
 import com.google.common.base.Preconditions;
 import com.mojang.authlib.GameProfile;
@@ -430,8 +430,9 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
     ) {
         action.putString("type", name);
 
-        final MessageCraftGUI packet = new MessageCraftGUI(action);
-        BinnieCore.getBinnieProxy().sendToServer(packet);
+        NetworkUtil.sendToServer(
+                new PacketGuiAction(this.player.containerMenu, action)
+        );
     }
 
     @Override

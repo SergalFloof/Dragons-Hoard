@@ -61,6 +61,7 @@ public enum PacketIdClient implements IPacketId {
 
     // Sorting
     GUI_UPDATE_FILTER,
+    CONTAINER_UPDATE,
 
     // JEI
     RECIPE_TRANSFER_UPDATE;

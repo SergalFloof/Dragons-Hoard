@@ -29,6 +29,7 @@ import dragonshoard.forestry.core.network.packets.PacketSocketUpdate;
 import dragonshoard.forestry.core.network.packets.PacketSolderingIronClick;
 import dragonshoard.forestry.core.network.packets.PacketTankLevelUpdate;
 import dragonshoard.forestry.core.network.packets.PacketTileStream;
+import dragonshoard.forestry.core.network.packets.PacketContainerUpdate;
 
 public class PacketRegistryCore implements IPacketRegistry {
 
@@ -89,5 +90,7 @@ public class PacketRegistryCore implements IPacketRegistry {
                 new PacketClimateListenerUpdateEntity.Handler());
         PacketIdClient.CLIMATE_PLAYER.setPacketHandler(
                 new PacketClimatePlayer.Handler());
+        PacketIdClient.CONTAINER_UPDATE.setPacketHandler(
+                new PacketContainerUpdate.Handler());
     }
 }
