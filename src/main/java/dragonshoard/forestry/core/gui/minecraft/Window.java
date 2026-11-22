@@ -45,6 +45,9 @@ import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.world.inventory.MenuType;
+
+import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
@@ -53,7 +56,28 @@ import java.util.Deque;
 
 public abstract class Window extends TopLevelWidget implements INetwork.ReceiveGuiNBT {
 
-    private final Dist side;
+	private static final ThreadLocal<MenuContext> MENU_CONTEXT =
+	        new ThreadLocal<>();
+
+	private record MenuContext(MenuType<?> menuType, int containerId) {
+	}
+
+	public static <T extends Window> T createWithMenu(
+	        final MenuType<?> menuType,
+	        final int containerId,
+	        final Supplier<T> factory
+	) {
+	    MENU_CONTEXT.set(new MenuContext(menuType, containerId));
+
+	    try {
+	        return factory.get();
+	    } finally {
+	        MENU_CONTEXT.remove();
+	    }
+	}
+	
+	
+	private final Dist side;
 
     protected int titleButtonLeft;
     protected int titleButtonRight;
@@ -97,7 +121,19 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
         this.player = player;
         this.entityInventory = inventory;
 
-        this.container = new ContainerCraftGUI(this);
+        final MenuContext menuContext = MENU_CONTEXT.get();
+
+        if (menuContext == null) {
+            throw new IllegalStateException(
+                    "Window created without a registered menu context."
+            );
+        }
+
+        this.container = new ContainerCraftGUI(
+                menuContext.menuType(),
+                menuContext.containerId(),
+                this
+        );
         this.windowInventory = new WindowInventory(this);
 
         if (side == Dist.CLIENT) {
