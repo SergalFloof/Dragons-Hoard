@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.gui.database.PageAbstract;
+import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.events.EventTextEdit;
 import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;

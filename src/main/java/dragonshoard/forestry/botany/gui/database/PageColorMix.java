@@ -7,7 +7,7 @@ import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
-import dragonshoard.binnie.core.gui.database.PageAbstract;
+import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.IColorMix;
 import dragonshoard.forestry.api.botany.genetics.IFlowerColor;

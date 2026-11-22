@@ -3,7 +3,7 @@ package dragonshoard.binnie.extratrees.gui.database;
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.database.PageAbstract;
+import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.database.ControlSpeciesBox;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;

@@ -7,7 +7,7 @@ import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
-import dragonshoard.binnie.core.gui.database.PageAbstract;
+import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;

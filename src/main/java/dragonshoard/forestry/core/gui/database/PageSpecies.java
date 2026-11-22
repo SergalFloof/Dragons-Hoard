@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.gui.database;
 
-import dragonshoard.binnie.core.gui.database.PageAbstract;
+import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 
