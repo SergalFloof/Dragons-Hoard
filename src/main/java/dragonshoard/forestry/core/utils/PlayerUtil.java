@@ -55,8 +55,12 @@ public abstract class PlayerUtil {
             return null;
         }
 
-        Player player = level.getPlayerByUUID(
-                profile.getId() != null ? profile.getId() : EMPTY_UUID);
+        Player player = null;
+
+        UUID profileId = profile.getId();
+        if (profileId != null && !profileId.equals(EMPTY_UUID)) {
+            player = level.getPlayerByUUID(profileId);
+        }
 
         if (player == null) {
             player = level.players().stream()
