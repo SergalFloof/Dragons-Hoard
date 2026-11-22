@@ -3,7 +3,6 @@ package dragonshoard.forestry.botany.blocks;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.network.packet.MessageNBT;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
@@ -13,12 +12,16 @@ import dragonshoard.forestry.botany.blocks.properties.PropertyFlower;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.genetics.EnumFlowerType;
 import dragonshoard.forestry.botany.genetics.FlowerDefinition;
-import dragonshoard.forestry.botany.network.PacketID;
+import dragonshoard.forestry.botany.network.PacketFieldKit;
 import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 import dragonshoard.forestry.botany.tile.FlowerRenderInfo;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
+
+
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -145,8 +148,8 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
         info.putBoolean("Wilting", flower.isWilted());
         info.putBoolean("Flowered", flower.hasFlowered());
 
-        Botany.proxy.sendToPlayer(
-                new MessageNBT(PacketID.FIELDKIT.ordinal(), info),
+        NetworkUtil.sendToPlayer(
+                new PacketFieldKit(info),
                 player
         );
 

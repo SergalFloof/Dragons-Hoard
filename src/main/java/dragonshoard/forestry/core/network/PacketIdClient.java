@@ -48,11 +48,6 @@ public enum PacketIdClient implements IPacketId {
     // Arboriculture
     RIPENING_UPDATE,
 
-    // Mail
-    TRADING_ADDRESS_RESPONSE,
-    LETTER_INFO_RESPONSE,
-    POBOX_INFO_RESPONSE,
-
     // Climate
     UPDATE_CLIMATE,
     CLIMATE_LISTENER_UPDATE,
@@ -64,7 +59,10 @@ public enum PacketIdClient implements IPacketId {
     CONTAINER_UPDATE,
 
     // JEI
-    RECIPE_TRANSFER_UPDATE;
+    RECIPE_TRANSFER_UPDATE,
+    
+    //botney
+    FIELD_KIT;
 
     public static final PacketIdClient[] VALUES = values();
 
