@@ -9,7 +9,7 @@ import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.binnie.genetics.api.ITreeBreedingSystem;
+import dragonshoard.forestry.genetics.api.ITreeBreedingSystem;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;

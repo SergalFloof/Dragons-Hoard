@@ -3,7 +3,7 @@ package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
 import dragonshoard.binnie.extratrees.machines.distillery.recipes.DistilleryRecipeManager;
 import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
-import dragonshoard.binnie.genetics.api.analyst.IProducePlugin;
+import dragonshoard.forestry.genetics.api.analyst.IProducePlugin;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.fluids.FluidStack;

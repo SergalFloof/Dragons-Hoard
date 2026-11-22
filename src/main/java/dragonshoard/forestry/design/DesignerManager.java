@@ -7,10 +7,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import dragonshoard.forestry.design.api.IDesign;
-import dragonshoard.forestry.design.api.IDesignCategory;
-import dragonshoard.forestry.design.api.IDesignManager;
-import dragonshoard.forestry.design.api.IDesignSystem;
+import dragonshoard.forestry.api.design.IDesign;
+import dragonshoard.forestry.api.design.IDesignCategory;
+import dragonshoard.forestry.api.design.IDesignManager;
+import dragonshoard.forestry.api.design.IDesignSystem;
+
+
 
 public final class DesignerManager implements IDesignManager {
 	private static final Map<Integer, IDesign> designMap = new LinkedHashMap<>();

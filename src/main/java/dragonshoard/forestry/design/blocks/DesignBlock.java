@@ -14,11 +14,11 @@ import javax.annotation.Nullable;
 
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.EnumDesign;
-import dragonshoard.forestry.design.api.IDesign;
-import dragonshoard.forestry.design.api.IDesignMaterial;
-import dragonshoard.forestry.design.api.IDesignSystem;
-import dragonshoard.forestry.design.api.ILayout;
-import dragonshoard.forestry.design.api.IToolHammer;
+import dragonshoard.forestry.api.design.IDesign;
+import dragonshoard.forestry.api.design.IDesignMaterial;
+import dragonshoard.forestry.api.design.IDesignSystem;
+import dragonshoard.forestry.api.design.ILayout;
+import dragonshoard.forestry.api.design.IToolHammer;
 
 public class DesignBlock {
 

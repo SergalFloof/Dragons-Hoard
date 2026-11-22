@@ -3,34 +3,53 @@ package dragonshoard.forestry.design.gui;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotBase;
+import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.component.IComponentRecipe;
-import dragonshoard.binnie.core.gui.events.EventMouse;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 
 public class ControlRecipeSlot extends ControlSlotBase {
-	public ControlRecipeSlot(final IWidget parent, final int x, final int y) {
-		super(parent, x, y, 50);
-		this.addSelfEventHandler(EventMouse.Down.class, event -> {
-			final TileEntity tile = (TileEntity) Window.get(ControlRecipeSlot.this.getWidget()).getInventory();
-			if (!(tile instanceof TileEntityMachine)) {
-				return;
-			}
-			final NBTTagCompound nbt = new NBTTagCompound();
-			Window.get(ControlRecipeSlot.this.getWidget()).sendClientAction("recipe", nbt);
-		});
-		this.setRotating();
-	}
 
-	@Override
-	public ItemStack getItemStack() {
-		final IComponentRecipe recipe = Machine.getInterface(IComponentRecipe.class, Window.get(this).getInventory());
-		if (recipe != null && recipe.isRecipe()) {
-			return recipe.getProduct();
-		}
-		return ItemStack.EMPTY;
-	}
+    public ControlRecipeSlot(
+            final IWidget parent,
+            final int x,
+            final int y
+    ) {
+        super(parent, x, y, 50);
+
+        this.addSelfEventHandler(EventMouse.Down.class, event -> {
+            final Object inventory = Window.get(
+                    ControlRecipeSlot.this.getWidget()
+            ).getInventory();
+
+            if (!(inventory instanceof TileEntityMachine)) {
+                return;
+            }
+
+            final CompoundTag nbt = new CompoundTag();
+
+            Window.get(
+                    ControlRecipeSlot.this.getWidget()
+            ).sendClientAction("recipe", nbt);
+        });
+
+        this.setRotating();
+    }
+
+    @Override
+    public ItemStack getItemStack() {
+        final IComponentRecipe recipe = Machine.getInterface(
+                IComponentRecipe.class,
+                Window.get(this).getInventory()
+        );
+
+        if (recipe != null && recipe.isRecipe()) {
+            return recipe.getProduct();
+        }
+
+        return ItemStack.EMPTY;
+    }
 }

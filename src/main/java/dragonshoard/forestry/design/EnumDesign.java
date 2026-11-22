@@ -1,11 +1,11 @@
 package dragonshoard.forestry.design;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.design.api.IDesign;
-import dragonshoard.forestry.design.api.IDesignCategory;
-import dragonshoard.forestry.design.api.ILayout;
-import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.api.design.IDesign;
+import dragonshoard.forestry.api.design.IDesignCategory;
+import dragonshoard.forestry.api.design.ILayout;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;

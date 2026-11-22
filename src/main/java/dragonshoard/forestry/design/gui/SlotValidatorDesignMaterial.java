@@ -1,27 +1,35 @@
 package dragonshoard.forestry.design.gui;
 
+import dragonshoard.forestry.api.design.IDesignMaterial;
+import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.design.api.IDesignMaterial;
-import dragonshoard.forestry.design.api.IDesignerType;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorDesignMaterial extends SlotValidator {
-	private final IDesignerType type;
 
-	public SlotValidatorDesignMaterial(final IDesignerType type) {
-		super(ManagerMachine.getSpriteBlock());
-		this.type = type;
-	}
+    private final IDesignerType type;
 
-	@Override
-	public boolean isValid(final ItemStack itemStack) {
-		final IDesignMaterial mat = this.type.getSystem().getMaterial(itemStack);
-		return !itemStack.isEmpty() && mat != null;
-	}
+    public SlotValidatorDesignMaterial(final IDesignerType type) {
+        super(ManagerMachine.getSpriteBlock());
+        this.type = type;
+    }
 
-	@Override
-	public String getTooltip() {
-		return this.type.getMaterialTooltip();
-	}
+    @Override
+    public boolean isValid(final ItemStack itemStack) {
+        if (itemStack.isEmpty()) {
+            return false;
+        }
+
+        final IDesignMaterial material =
+                this.type.getSystem().getMaterial(itemStack);
+
+        return material != null;
+    }
+
+    @Override
+    public String getTooltip() {
+        return this.type.getMaterialTooltip();
+    }
 }

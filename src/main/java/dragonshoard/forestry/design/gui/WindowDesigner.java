@@ -1,13 +1,14 @@
 package dragonshoard.forestry.design.gui;
 
+import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
+import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.design.api.IDesignerType;
-import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.gui.events.EventTextEdit;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
+import dragonshoard.forestry.core.gui.events.EventTextEdit;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
@@ -17,7 +18,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.gui.window.Panel;
-import dragonshoard.binnie.core.util.I18N;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

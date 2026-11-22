@@ -1,8 +1,8 @@
 package dragonshoard.forestry.design;
 
-import dragonshoard.forestry.design.api.IDesignSystem;
-import dragonshoard.forestry.design.api.ILayout;
-import dragonshoard.forestry.design.api.IPattern;
+import dragonshoard.forestry.api.design.IDesignSystem;
+import dragonshoard.forestry.api.design.ILayout;
+import dragonshoard.forestry.api.design.IPattern;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

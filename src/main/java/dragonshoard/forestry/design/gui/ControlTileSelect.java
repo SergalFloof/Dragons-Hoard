@@ -1,14 +1,9 @@
 package dragonshoard.forestry.design.gui;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
-import dragonshoard.forestry.design.EnumDesign;
-import dragonshoard.forestry.design.api.DesignAPI;
-import dragonshoard.forestry.design.api.IDesign;
-import dragonshoard.forestry.design.api.IDesignCategory;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.api.design.IDesign;
+import dragonshoard.forestry.api.design.IDesignCategory;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;
@@ -17,169 +12,275 @@ import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.controls.core.IControlValue;
 import dragonshoard.forestry.core.gui.controls.scroll.IControlScrollable;
-import dragonshoard.binnie.core.gui.events.EventMouse;
+import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
+import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.design.Design;
+import dragonshoard.forestry.design.EnumDesign;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 
-public class ControlTileSelect extends Control implements IControlValue<IDesign>, IControlScrollable {
-	private IDesign value;
-	private final float shownHeight;
+public class ControlTileSelect extends Control
+        implements IControlValue<IDesign>, IControlScrollable {
 
-	protected ControlTileSelect(final IWidget parent, final int x, final int y) {
-		super(parent, x, y, 102, 20 * (DesignAPI.manager.getSortedDesigns().size() / 4) + 22);
-		this.value = EnumDesign.Blank;
-		this.shownHeight = 92.0f;
-		this.refresh("");
-	}
+    private IDesign value;
+    private final float shownHeight;
 
-	@Override
-	public float getPercentageIndex() {
-		return 0.0f;
-	}
+    protected ControlTileSelect(
+            final IWidget parent,
+            final int x,
+            final int y
+    ) {
+        super(
+                parent,
+                x,
+                y,
+                102,
+                20 * (Design.getDesignManager().getSortedDesigns().size() / 4) + 22
+        );
 
-	@Override
-	public void setPercentageIndex(final float index) {
-	}
+        this.value = EnumDesign.Blank;
+        this.shownHeight = 92.0F;
 
-	@Override
-	public float getPercentageShown() {
-		return 0.0f;
-	}
+        this.refresh("");
+    }
 
-	@Override
-	public IDesign getValue() {
-		return this.value;
-	}
+    @Override
+    public float getPercentageIndex() {
+        return 0.0F;
+    }
 
-	@Override
-	public void setValue(final IDesign value) {
-		this.value = value;
-	}
+    @Override
+    public void setPercentageIndex(final float index) {
+    }
 
-	@Override
-	public void movePercentage(final float percentage) {
-	}
+    @Override
+    public float getPercentageShown() {
+        return 0.0F;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onUpdateClient() {
-		super.onUpdateClient();
-		final TileEntityMachine tile = (TileEntityMachine) Window.get(this).getInventory();
-		if (tile == null) {
-			return;
-		}
-		ComponentDesignerRecipe recipe = tile.getMachine().getComponent(ComponentDesignerRecipe.class);
-		this.setValue(recipe.getDesign());
-	}
+    @Override
+    public IDesign getValue() {
+        return this.value;
+    }
 
-	public void refresh(final String filterText) {
-		this.deleteAllChildren();
-		int cx = 2;
-		int cy = 2;
-		final Map<IDesignCategory, List<IDesign>> designs = new HashMap<>();
-		for (final IDesignCategory category : DesignAPI.manager.getAllDesignCategories()) {
-			designs.put(category, new ArrayList<>());
-			for (final IDesign tile : category.getDesigns()) {
-				if (Objects.equals(filterText, "") || tile.getName().toLowerCase().contains(filterText)) {
-					designs.get(category).add(tile);
-				}
-			}
-			if (designs.get(category).isEmpty()) {
-				designs.remove(category);
-			}
-		}
-		for (final IDesignCategory category : designs.keySet()) {
-			cx = 2;
-			new ControlText(this, new Point(cx, cy + 3), category.getName());
-			cy += 16;
-			for (final IDesign tile : designs.get(category)) {
-				if (cx > 90) {
-					cx = 2;
-					cy += 20;
-				}
-				new ControlTile(this, cx, cy, tile);
-				cx += 20;
-			}
-			cy += 20;
-		}
-		final int height = cy;
-		this.setSize(new Point(this.getSize().xPos(), height));
-	}
+    @Override
+    public void setValue(final IDesign value) {
+        this.value = value;
+    }
 
-	@Override
-	public float getMovementRange() {
-		return 0.0f;
-	}
+    @Override
+    public void movePercentage(final float percentage) {
+    }
 
-	public static class ControlTile extends Control implements IControlValue<IDesign>, ITooltip {
-		private IDesign value;
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onUpdateClient() {
+        super.onUpdateClient();
 
-		protected ControlTile(final IWidget parent, final int x, final int y, final IDesign value) {
-			super(parent, x, y, 18, 18);
-			this.value = value;
-			this.addAttribute(Attribute.MOUSE_OVER);
-			this.addSelfEventHandler(EventMouse.Down.class, event -> {
-				final TileEntityMachine tile = (TileEntityMachine) Window.get(ControlTile.this.getWidget()).getInventory();
-				if (tile == null) {
-					return;
-				}
-				// TODO: why is recipe unused here?
-				ComponentDesignerRecipe recipe = tile.getMachine().getComponent(ComponentDesignerRecipe.class);
-				final NBTTagCompound nbt = new NBTTagCompound();
-				nbt.setShort("d", (short) DesignAPI.manager.getDesignIndex(ControlTile.this.getValue()));
-				Window.get(ControlTile.this.getWidget()).sendClientAction("design", nbt);
-			});
-		}
+        final Object inventory = Window.get(this).getInventory();
 
-		@Override
-		public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-			tooltip.add(Translator.translateToLocal(new ResourceLocation(Constants.DESIGN_MOD_ID, "gui.designer.pattern"), this.getValue().getName()));
-		}
+        if (!(inventory instanceof TileEntityMachine tile)) {
+            return;
+        }
 
-		@Override
-		public IDesign getValue() {
-			return this.value;
-		}
+        final Machine machine = tile.getMachine();
 
-		@Override
-		public void setValue(final IDesign value) {
-			this.value = value;
-		}
+        if (machine == null
+                || !machine.hasComponent(ComponentDesignerRecipe.class)) {
+            return;
+        }
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onRenderBackground(int guiWidth, int guiHeight) {
-			CraftGUI.RENDER.texture(CraftGUITexture.SLOT, Point.ZERO);
-		}
+        final ComponentDesignerRecipe recipe =
+                machine.getComponent(ComponentDesignerRecipe.class);
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onRenderForeground(int guiWidth, int guiHeight) {
-			final ItemStack image = ((WindowDesigner) this.getTopParent()).getDesignerType().getDisplayStack(this.getValue());
-			RenderUtil.drawItem(new Point(1, 1), image);
-			GlStateManager.disableBlend();
-			if (((IControlValue) this.getParent()).getValue() != this.getValue()) {
-				if (Window.get(this).getMousedOverWidget() == this) {
-					RenderUtil.drawGradientRect(this.getArea().inset(1), 1157627903, 1157627903);
-				} else {
-					RenderUtil.drawGradientRect(this.getArea().inset(1), -1433892728, -1433892728);
-				}
-			}
-			GlStateManager.enableBlend();
-		}
-	}
+        this.setValue(recipe.getDesign());
+    }
+
+    public void refresh(final String filterText) {
+        this.deleteAllChildren();
+
+        int cx = 2;
+        int cy = 2;
+
+        final String filter = filterText.toLowerCase(Locale.ROOT);
+
+        final Map<IDesignCategory, List<IDesign>> designs =
+                new LinkedHashMap<>();
+
+        for (final IDesignCategory category :
+                Design.getDesignManager().getAllDesignCategories()) {
+
+            final List<IDesign> categoryDesigns = new ArrayList<>();
+
+            for (final IDesign design : category.getDesigns()) {
+                if (filter.isEmpty()
+                        || design.getName()
+                                .toLowerCase(Locale.ROOT)
+                                .contains(filter)) {
+                    categoryDesigns.add(design);
+                }
+            }
+
+            if (!categoryDesigns.isEmpty()) {
+                designs.put(category, categoryDesigns);
+            }
+        }
+
+        for (final Map.Entry<IDesignCategory, List<IDesign>> entry :
+                designs.entrySet()) {
+
+            final IDesignCategory category = entry.getKey();
+
+            cx = 2;
+
+            new ControlText(
+                    this,
+                    new Point(cx, cy + 3),
+                    category.getName()
+            );
+
+            cy += 16;
+
+            for (final IDesign design : entry.getValue()) {
+                if (cx > 90) {
+                    cx = 2;
+                    cy += 20;
+                }
+
+                new ControlTile(this, cx, cy, design);
+
+                cx += 20;
+            }
+
+            cy += 20;
+        }
+
+        this.setSize(new Point(this.getSize().xPos(), cy));
+    }
+
+    @Override
+    public float getMovementRange() {
+        return 0.0F;
+    }
+
+    public static class ControlTile extends Control
+            implements IControlValue<IDesign>, ITooltip {
+
+        private IDesign value;
+
+        protected ControlTile(
+                final IWidget parent,
+                final int x,
+                final int y,
+                final IDesign value
+        ) {
+            super(parent, x, y, 18, 18);
+
+            this.value = value;
+            this.addAttribute(Attribute.MOUSE_OVER);
+
+            this.addSelfEventHandler(EventMouse.Down.class, event -> {
+                final CompoundTag nbt = new CompoundTag();
+
+                nbt.putShort(
+                        "d",
+                        (short) Design.getDesignManager()
+                                .getDesignIndex(this.getValue())
+                );
+
+                Window.get(this.getWidget()).sendClientAction(
+                        "design",
+                        nbt
+                );
+            });
+        }
+
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public void getTooltip(
+                final Tooltip tooltip,
+                final TooltipFlag tooltipFlag
+        ) {
+            tooltip.add(
+                    Translator.translateToLocalFormatted(
+                            new ResourceLocation(
+                                    Constants.DESIGN_MOD_ID,
+                                    "gui.designer.pattern"
+                            ),
+                            this.getValue().getName()
+                    )
+            );
+        }
+
+        @Override
+        public IDesign getValue() {
+            return this.value;
+        }
+
+        @Override
+        public void setValue(final IDesign value) {
+            this.value = value;
+        }
+
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public void onRenderBackground(
+                final int guiWidth,
+                final int guiHeight
+        ) {
+            CraftGUI.RENDER.texture(
+                    CraftGUITexture.SLOT,
+                    Point.ZERO
+            );
+        }
+
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public void onRenderForeground(
+                final int guiWidth,
+                final int guiHeight
+        ) {
+            final ItemStack image = ((WindowDesigner) this.getTopParent())
+                    .getDesignerType()
+                    .getDisplayStack(this.getValue());
+
+            RenderUtil.drawItem(new Point(1, 1), image);
+
+            final IControlValue<?> parent =
+                    (IControlValue<?>) this.getParent();
+
+            if (parent.getValue() != this.getValue()) {
+                if (Window.get(this).getMousedOverWidget() == this) {
+                    RenderUtil.drawGradientRect(
+                            this.getArea().inset(1),
+                            1157627903,
+                            1157627903
+                    );
+                } else {
+                    RenderUtil.drawGradientRect(
+                            this.getArea().inset(1),
+                            -1433892728,
+                            -1433892728
+                    );
+                }
+            }
+        }
+    }
 }

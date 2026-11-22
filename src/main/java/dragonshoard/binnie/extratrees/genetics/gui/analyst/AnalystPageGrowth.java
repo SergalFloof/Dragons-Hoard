@@ -7,7 +7,6 @@ import dragonshoard.binnie.core.api.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.core.util.TimeUtil;
-import dragonshoard.binnie.genetics.api.analyst.AnalystConstants;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -15,6 +14,7 @@ import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
+import dragonshoard.forestry.genetics.api.analyst.AnalystConstants;
 import net.minecraft.util.text.TextFormatting;
 
 public class AnalystPageGrowth extends Control implements ITitledWidget {

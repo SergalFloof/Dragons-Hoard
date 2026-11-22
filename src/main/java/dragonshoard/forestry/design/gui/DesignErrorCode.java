@@ -4,8 +4,8 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.EnumErrorType;
 import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
-import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;
 

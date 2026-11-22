@@ -1,59 +1,84 @@
+
 package dragonshoard.forestry.design;
 
+import dragonshoard.forestry.api.design.DesignAPI;
+import dragonshoard.forestry.api.design.IDesignManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
-import dragonshoard.forestry.design.api.DesignAPI;
-import dragonshoard.forestry.design.api.IDesignManager;
 import dragonshoard.forestry.design.gui.DesignErrorCode;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
 
-@Mod(
-	modid = Constants.DESIGN_MOD_ID,
-	name = "Binnie's Design",
-	version = "@VERSION@",
-	acceptedMinecraftVersions = Constants.ACCEPTED_MINECRAFT_VERSIONS,
-	dependencies = "required-after:" + Constants.CORE_MOD_ID + ';'
-)
-public class Design {
-	@SuppressWarnings("NullableProblems")
-	@Mod.Instance(Constants.DESIGN_MOD_ID)
-	public static Design instance;
-	@Nullable
-	private static ValidatorSprite spritePolish;
+/**
+ * Initializes and provides access to the design system.
+ *
+ * This replaces the old Forge @Mod lifecycle with explicit initialization
+ * through Forestry's modern initialization process.
+ */
+public final class Design {
 
-	@Nullable
-	private static IDesignManager designManager;
+    @Nullable
+    private static ValidatorSprite spritePolish;
 
-	public static IDesignManager getDesignManager() {
-		Objects.requireNonNull(designManager);
-		return designManager;
-	}
+    @Nullable
+    private static IDesignManager designManager;
 
-	public static ValidatorSprite getSpritePolish() {
-		Objects.requireNonNull(spritePolish);
-		return spritePolish;
-	}
+    private static boolean initialized;
 
-	@Mod.EventHandler
-	public void preInit(FMLPreInitializationEvent event) {
-		DesignAPI.manager = designManager = new DesignerManager();
-		spritePolish = new ValidatorSprite(Constants.DESIGN_MOD_ID, "validator/polish.0", "validator/polish.1");
-		for (DesignErrorCode errorCode : DesignErrorCode.values()) {
-			ErrorStateRegistry.registerErrorState(errorCode);
-		}
-	}
+    private Design() {
+    }
 
-	@Mod.EventHandler
-	public void postInit(FMLPostInitializationEvent event) {
-		IDesignManager designManager = getDesignManager();
-		for (EnumDesign design : EnumDesign.values()) {
-			designManager.registerDesign(design.ordinal(), design);
-		}
-	}
+    public static IDesignManager getDesignManager() {
+        return Objects.requireNonNull(
+                designManager,
+                "The design manager has not been initialized."
+        );
+    }
+
+    public static ValidatorSprite getSpritePolish() {
+        return Objects.requireNonNull(
+                spritePolish,
+                "The polish validator sprite has not been initialized."
+        );
+    }
+
+    /**
+     * Initializes the design system.
+     *
+     * Must run before modules register their design systems.
+     */
+    public static synchronized void initialize() {
+        if (initialized) {
+            return;
+        }
+
+        // Create the design manager first. EnumDesign categories use it
+        // during their static initialization.
+        designManager = new DesignerManager();
+        DesignAPI.manager = designManager;
+
+        // Initialize the polish validator sprites.
+        spritePolish = new ValidatorSprite(
+                Constants.DESIGN_MOD_ID,
+                "validator/polish.0",
+                "validator/polish.1"
+        );
+
+        // Register the design-specific error states.
+        for (DesignErrorCode errorCode : DesignErrorCode.values()) {
+            ErrorStateRegistry.registerErrorState(errorCode);
+        }
+
+        // Initialize and register all available designs.
+        for (EnumDesign design : EnumDesign.values()) {
+            designManager.registerDesign(
+                    design.ordinal(),
+                    design
+            );
+        }
+
+        initialized = true;
+    }
 }

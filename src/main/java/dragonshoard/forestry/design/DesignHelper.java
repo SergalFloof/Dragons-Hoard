@@ -1,9 +1,9 @@
 package dragonshoard.forestry.design;
 
+import dragonshoard.forestry.api.design.IDesign;
+import dragonshoard.forestry.api.design.IDesignMaterial;
+import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
-import dragonshoard.forestry.design.api.IDesign;
-import dragonshoard.forestry.design.api.IDesignMaterial;
-import dragonshoard.forestry.design.api.IDesignSystem;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
 import net.minecraft.core.BlockPos;
