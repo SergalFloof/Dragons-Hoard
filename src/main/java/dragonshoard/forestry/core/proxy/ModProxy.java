@@ -5,9 +5,9 @@ import javax.annotation.Nullable;
 import com.google.common.base.Preconditions;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.packet.MessageBase;
 import dragonshoard.forestry.core.AbstractMod;
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;

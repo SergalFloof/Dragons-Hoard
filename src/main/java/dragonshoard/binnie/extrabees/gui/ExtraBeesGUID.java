@@ -1,11 +1,11 @@
 package dragonshoard.binnie.extrabees.gui;
 
-import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.extrabees.genetics.gui.database.WindowApiaristDatabase;
 import dragonshoard.binnie.extrabees.machines.frame.window.WindowAlvearyFrame;
 import dragonshoard.binnie.extrabees.machines.hatchery.window.WindowAlvearyHatchery;
 import dragonshoard.binnie.extrabees.machines.mutator.window.WindowAlvearyMutator;
 import dragonshoard.binnie.extrabees.machines.stimulator.window.WindowAlvearyStimulator;
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

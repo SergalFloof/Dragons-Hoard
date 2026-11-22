@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import dragonshoard.binnie.core.network.IOrdinaled;
 import dragonshoard.forestry.core.gui.minecraft.Window;

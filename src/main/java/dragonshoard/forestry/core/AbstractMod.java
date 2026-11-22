@@ -2,10 +2,10 @@
 package dragonshoard.forestry.core;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;
 import dragonshoard.binnie.core.network.IPacketProvider;
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 

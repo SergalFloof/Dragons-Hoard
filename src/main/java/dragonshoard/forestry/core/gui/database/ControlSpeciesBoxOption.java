@@ -2,11 +2,12 @@ package dragonshoard.forestry.core.gui.database;
 
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
+import dragonshoard.forestry.core.gui.controls.ControlIndividualDisplay;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlTextOption;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.binnie.core.gui.database.ControlIndividualDisplay;
+
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

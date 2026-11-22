@@ -8,6 +8,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 
 public final class BinnieGUIHandler {

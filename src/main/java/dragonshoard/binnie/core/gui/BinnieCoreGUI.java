@@ -1,6 +1,7 @@
 
 package dragonshoard.binnie.core.gui;
 
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.gui.fieldkit.WindowFieldKit;
 import dragonshoard.forestry.core.gui.genesis.WindowGenesis;
 import dragonshoard.forestry.core.gui.minecraft.Window;

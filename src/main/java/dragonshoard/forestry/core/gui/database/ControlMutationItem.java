@@ -1,9 +1,10 @@
 package dragonshoard.forestry.core.gui.database;
 
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.gui.database.ControlIndividualDisplay;
+
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
+import dragonshoard.forestry.core.gui.controls.ControlIndividualDisplay;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlOption;
 import dragonshoard.forestry.core.gui.minecraft.Window;

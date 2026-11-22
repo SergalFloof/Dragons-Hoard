@@ -2,9 +2,9 @@ package dragonshoard.binnie.extrabees;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.gui.BinnieGUIHandler;
-import dragonshoard.binnie.core.gui.IBinnieGUID;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.extrabees.genetics.BeeBreedingSystem;
 import dragonshoard.binnie.extrabees.genetics.gui.analyst.AnalystPagePlugin;
