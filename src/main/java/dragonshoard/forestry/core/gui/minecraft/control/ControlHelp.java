@@ -42,11 +42,11 @@ public class ControlHelp extends Control implements ITooltip {
     private void getTooltip(final Tooltip tooltip) {
         tooltip.setMaxWidth(140);
         tooltip.setType(Tooltip.Type.HELP);
-        tooltip.add(Translator.translateToLocal(ModId.CORE, "gui.help.title"));
+        tooltip.add(Translator.translateToLocal(ModId.CORE + "gui.help.title"));
         tooltip.add(
         		Translator.translateToLocal(
-                        ModId.CORE,
-                        "gui.help.desc",
+                        ModId.CORE +
+                        "gui.help.desc" +
                         KeyBindings.holdForHelpTooltips.getTranslatedKeyMessage().getString()
                 )
         );

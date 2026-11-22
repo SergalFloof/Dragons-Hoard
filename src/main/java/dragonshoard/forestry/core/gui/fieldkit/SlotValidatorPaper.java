@@ -1,8 +1,9 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -21,7 +22,7 @@ public class SlotValidatorPaper extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return I18N.localise("binniecore.gui.fieldkit.paper");
+		return Translator.translateToLocal("binniecore.gui.fieldkit.paper");
 	}
 
 }

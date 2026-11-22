@@ -18,7 +18,7 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlImage;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
@@ -113,7 +113,7 @@ public class WindowFieldKit extends Window {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initialiseClient() {
-        this.setTitle(I18N.localise("binniecore.gui.fieldkit.title"));
+        this.setTitle(Translator.translateToLocal("binniecore.gui.fieldkit.title"));
 
         CraftGUI.RENDER.setStyleSheet(
                 StyleSheetManager.getSheet(StyleSheetManager.PUNNETT_SHEET)
@@ -155,7 +155,7 @@ public class WindowFieldKit extends Window {
         new ControlText(
                 this,
                 new Point(232, 13),
-                I18N.localise("binniecore.gui.fieldkit.paper")
+                Translator.translateToLocal("binniecore.gui.fieldkit.paper")
         ).setColor(2236962);
 
         this.text = new ControlText(
@@ -298,8 +298,8 @@ public class WindowFieldKit extends Window {
                     + type.getName().toLowerCase()
                     + '.';
 
-            for (int i = 0; I18N.canLocalise(prefix + i); i++) {
-                descriptions.add(I18N.localise(prefix + i));
+            for (int i = 0; Translator.canTranslateToLocal(prefix + i); i++) {
+                descriptions.add(Translator.translateToLocal(prefix + i));
             }
 
             String description = system.getAlleleName(type, allele);
@@ -348,7 +348,7 @@ public class WindowFieldKit extends Window {
             if (!item.isEmpty() && !ManagerGenetics.isAnalysed(item)) {
                 if (inventory.getItem(PAPER_SLOT).isEmpty()) {
                     this.text.setValue(
-                            I18N.localise("binniecore.gui.fieldkit.paper.no")
+                    		Translator.translateToLocal("binniecore.gui.fieldkit.paper.no")
                     );
 
                     this.isAnalysing = false;
@@ -387,7 +387,7 @@ public class WindowFieldKit extends Window {
 
     @Override
     public String showInfoButton() {
-        return I18N.localise("binniecore.gui.fieldkit.info");
+        return Translator.translateToLocal("binniecore.gui.fieldkit.info");
     }
 
     @Override

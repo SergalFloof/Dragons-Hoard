@@ -19,7 +19,7 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlTabIcon;
 import dragonshoard.forestry.core.gui.window.Panel;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IIndividual;
@@ -75,7 +75,7 @@ public class WindowGenesis extends Window {
     public void initialiseClient() {
         new ControlPlayerInventory(this);
 
-        this.setTitle(I18N.localise("binniecore.gui.genesis.title"));
+        this.setTitle(Translator.translateToLocal("binniecore.gui.genesis.title"));
 
         final ControlTabBar<IBreedingSystem> tabSystems =
                 new GenesisTabSystems(this);
