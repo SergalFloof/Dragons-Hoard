@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.items;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.utils.RecipeUtil;
@@ -11,12 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 
 public class ModuleItems implements IModuleLifecycle {
 
-    @Override
-    public void preInit() {
-
-        BinnieCore.setGenesis(new ItemGenesis());
-        BinnieCore.getBinnieProxy().registerItem(BinnieCore.getGenesis());
-    }
 
     @Override
     public void init() {

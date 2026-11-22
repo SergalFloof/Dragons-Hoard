@@ -98,9 +98,9 @@ import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
-import dragonshoard.binnie.botany.registration.BotanyBlockRegistration;
-import dragonshoard.binnie.botany.registration.BotanyItemRegistration;
-import dragonshoard.binnie.botany.registration.BotanyBlockEntityRegistration;
+import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 
 public class Forestry {
 
