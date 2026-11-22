@@ -33,6 +33,7 @@ import dragonshoard.forestry.core.items.ItemAssemblyKit;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.core.items.ItemElectronTube;
 import dragonshoard.forestry.core.items.ItemFertilizer;
+import dragonshoard.forestry.core.items.ItemFieldKit;
 import dragonshoard.forestry.core.items.ItemFluidContainerForestry;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.items.ItemForestryTool;
@@ -123,6 +124,9 @@ public final class ItemRegistration {
 
     public static final RegistryObject<Item> SOLDERING_IRON =
             register("soldering_iron", ItemSolderingIron::new);
+    
+    public static final RegistryObject<Item> FIELD_KIT =
+            register("field_kit", ItemFieldKit::new);
 
     /* Machine casings */
 
