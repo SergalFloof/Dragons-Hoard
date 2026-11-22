@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.gui;
+package dragonshoard.forestry.core.gui;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.InputConstants;

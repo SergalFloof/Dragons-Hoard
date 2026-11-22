@@ -8,7 +8,6 @@ import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.binnie.core.gui.database.ControlIndividualDisplay;
-import dragonshoard.binnie.core.gui.database.EnumDiscoveryState;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 

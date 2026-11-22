@@ -5,9 +5,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.KeyBindings;
 import dragonshoard.forestry.core.gui.events.EventKey;
 import dragonshoard.forestry.core.gui.events.EventMouse;
+import dragonshoard.forestry.core.gui.KeyBindings;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;

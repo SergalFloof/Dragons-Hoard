@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.gui.database;
 
-import dragonshoard.binnie.core.api.gui.IArea;
+import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
 import dragonshoard.forestry.core.gui.controls.page.ControlPages;

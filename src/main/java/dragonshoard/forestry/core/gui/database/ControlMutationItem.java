@@ -1,8 +1,7 @@
 package dragonshoard.forestry.core.gui.database;
 
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.binnie.core.gui.database.ControlIndividualDisplay;
-import dragonshoard.binnie.core.gui.database.EnumDiscoveryState;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlList;

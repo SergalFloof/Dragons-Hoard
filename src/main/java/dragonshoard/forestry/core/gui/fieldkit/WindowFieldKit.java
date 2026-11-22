@@ -2,12 +2,12 @@ package dragonshoard.forestry.core.gui.fieldkit;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;

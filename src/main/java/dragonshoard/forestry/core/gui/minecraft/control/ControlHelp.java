@@ -7,11 +7,9 @@ import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;
+import dragonshoard.forestry.core.gui.KeyBindings;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
-import dragonshoard.binnie.core.gui.KeyBindings;
-
-
 import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraftforge.api.distmarker.Dist;

@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IClassification;

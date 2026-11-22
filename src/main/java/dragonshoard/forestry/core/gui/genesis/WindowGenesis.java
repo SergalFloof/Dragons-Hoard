@@ -2,12 +2,12 @@ package dragonshoard.forestry.core.gui.genesis;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.gui.events.EventMouse;
-import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
+import dragonshoard.forestry.core.gui.events.EventMouse;
+import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlGenesisOption;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlTextOption;

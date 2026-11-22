@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
-import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.ITexture;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.genetics.IFieldKitPlugin;
+import dragonshoard.forestry.api.core.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.core.Control;

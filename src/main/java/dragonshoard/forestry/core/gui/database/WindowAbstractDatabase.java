@@ -2,13 +2,13 @@ package dragonshoard.forestry.core.gui.database;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
 import dragonshoard.binnie.core.gui.database.PageAbstract;
-import dragonshoard.binnie.core.gui.events.EventTextEdit;
-import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.forestry.core.gui.events.EventTextEdit;
+import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlTextOption;
