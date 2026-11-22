@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.common.util.FakePlayer;
 
-import dragonshoard.forestry.Forestry;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketServer;
 import dragonshoard.forestry.core.network.PacketHandler;
@@ -28,15 +27,10 @@ public class NetworkUtil {
         int chunkZ = pos.getZ() >> 4;
 
         for (ServerPlayer player : serverLevel.players()) {
-            if (player.chunkPosition().x == chunkX
-                    && player.chunkPosition().z == chunkZ
-                    && serverLevel.getChunkSource().chunkMap
-                            .getPlayers(
-                                    new net.minecraft.world.level.ChunkPos(chunkX, chunkZ),
-                                    false)
-                            .contains(player)) {
-                sendToPlayer(packet, player);
-            }
+        	if (player.chunkPosition().x == chunkX
+        	        && player.chunkPosition().z == chunkZ) {
+        	    sendToPlayer(packet, player);
+        	}
         }
     }
 
