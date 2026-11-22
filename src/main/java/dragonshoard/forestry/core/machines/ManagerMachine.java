@@ -1,6 +1,7 @@
 package dragonshoard.forestry.core.machines;
 
-import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
 import dragonshoard.forestry.core.machines.render.RenderTESRMachine;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
@@ -98,25 +99,25 @@ public class ManagerMachine extends ForestryManagerBase {
     @Override
     public void preInit() {
         spriteBee = new ValidatorSprite(
-                BinnieCore.getInstance(),
+        		Constants.CORE_MOD_ID,
                 "validator/bee.0",
                 "validator/bee.1"
         );
 
         spriteFrame = new ValidatorSprite(
-                BinnieCore.getInstance(),
+        		Constants.CORE_MOD_ID,
                 "validator/frame.0",
                 "validator/frame.1"
         );
 
         spriteCircuit = new ValidatorSprite(
-                BinnieCore.getInstance(),
+        		Constants.CORE_MOD_ID,
                 "validator/circuit.0",
                 "validator/circuit.1"
         );
 
         spriteBlock = new ValidatorSprite(
-                BinnieCore.getInstance(),
+        		Constants.CORE_MOD_ID,
                 "validator/block.0",
                 "validator/block.1"
         );
@@ -124,12 +125,12 @@ public class ManagerMachine extends ForestryManagerBase {
 
     @Override
     public void postInit() {
-        BinnieCore.getBinnieProxy().registerTileEntity(
+    	Proxies.common.registerTileEntity(
                 TileEntityMachine.class,
                 new ResourceLocation("binniecore", "tile.machine")
         );
 
-        BinnieCore.getBinnieProxy().registerTileEntity(
+    	Proxies.common.registerTileEntity(
                 TileEntityTESRMachine.class,
                 new ResourceLocation("binniecore", "tile.machine.tesr"),
                 new IProxy.ClientSupplier<BlockEntityRenderer<TileEntityTESRMachine>>() {
