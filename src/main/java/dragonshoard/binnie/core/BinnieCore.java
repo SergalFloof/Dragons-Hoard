@@ -2,7 +2,7 @@ package dragonshoard.binnie.core;
 
 import dragonshoard.binnie.core.config.ConfigurationMain;
 import dragonshoard.binnie.core.config.ConfigurationMods;
-import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.binnie.core.gui.BinnieGUIHandler;
 import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
 import dragonshoard.binnie.core.liquid.FluidContainerType;

@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines.storage;
 
-import dragonshoard.binnie.core.gui.BinnieCoreGUI;
+import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.core.machines.Machine;
 
 public class StandardCompartment {
