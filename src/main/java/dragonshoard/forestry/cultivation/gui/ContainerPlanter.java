@@ -7,7 +7,6 @@ import dragonshoard.forestry.core.gui.ContainerLiquidTanks;
 import dragonshoard.forestry.core.gui.slots.SlotFiltered;
 import dragonshoard.forestry.core.gui.slots.SlotLiquidIn;
 import dragonshoard.forestry.core.gui.slots.SlotOutput;
-import dragonshoard.forestry.core.network.packets.PacketGuiUpdate;
 import dragonshoard.forestry.cultivation.inventory.InventoryPlanter;
 import dragonshoard.forestry.cultivation.tiles.TilePlanter;
 
@@ -78,11 +77,5 @@ public class ContainerPlanter extends ContainerLiquidTanks<TilePlanter> {
                 178,
                 18
         ));
-    }
-
-    @Override
-    public void broadcastChanges() {
-        super.broadcastChanges();
-        sendPacketToListeners(new PacketGuiUpdate(tile));
     }
 }

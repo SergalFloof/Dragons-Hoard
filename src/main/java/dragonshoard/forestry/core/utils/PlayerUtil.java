@@ -16,7 +16,7 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 
 public abstract class PlayerUtil {
 
-    // TODO: Use null everywhere instead of an empty UUID.
+	// TODO: Replace EMPTY_UUID with nullable UUID handling in owner serialization.
     private static final UUID EMPTY_UUID = new UUID(0, 0);
 
     public static boolean isSameGameProfile(GameProfile player1, GameProfile player2) {
