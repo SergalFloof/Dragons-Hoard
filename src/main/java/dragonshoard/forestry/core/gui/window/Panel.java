@@ -7,8 +7,8 @@ import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class Panel extends Control {
 	private final IPanelType type;
@@ -27,7 +27,7 @@ public class Panel extends Control {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		final IPanelType panelType = this.getType();
 		if (panelType instanceof MinecraftGUI.PanelType) {

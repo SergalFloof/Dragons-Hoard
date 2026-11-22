@@ -1,9 +1,10 @@
 package dragonshoard.forestry.core.gui.database;
 
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.gui.ITooltipHelp;
 import dragonshoard.forestry.core.gui.Tooltip;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.TooltipFlag;
 
 public class DatabaseTab implements ITooltipHelp {
@@ -23,7 +24,7 @@ public class DatabaseTab implements ITooltipHelp {
 
     @Override
     public String toString() {
-        return I18N.localise(
+        return Translator.translateToLocal(
                 this.modId + ".gui.database.tab." + this.unloc
         );
     }
@@ -34,7 +35,7 @@ public class DatabaseTab implements ITooltipHelp {
             final TooltipFlag tooltipFlag
     ) {
         tooltip.add(
-                I18N.localiseOrBlank(
+                Translator.localiseOrBlank(
                         this.modId + ".gui.database.tab." + this.unloc + ".help"
                 )
         );

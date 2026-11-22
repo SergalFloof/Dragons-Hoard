@@ -9,12 +9,12 @@ import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITextureSheet;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -118,7 +118,7 @@ class ControlMutationSymbol extends Control implements ITooltip {
         );
 
         tooltip.add(
-                I18N.localise(
+        		Translator.translateToLocal(
                         DatabaseConstants.CONTROL_KEY + ".chance",
                         chance
                 )

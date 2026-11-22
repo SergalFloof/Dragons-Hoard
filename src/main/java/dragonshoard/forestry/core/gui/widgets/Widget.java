@@ -3,8 +3,8 @@ package dragonshoard.forestry.core.gui.widgets;
 import javax.annotation.Nullable;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.core.gui.tooltips.IToolTipProvider;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
@@ -12,7 +12,7 @@ import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 /**
  * Basic non-ItemStack slot
  */
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public abstract class Widget implements IToolTipProvider {
 	protected final WidgetManager manager;
 	protected final int xPos;

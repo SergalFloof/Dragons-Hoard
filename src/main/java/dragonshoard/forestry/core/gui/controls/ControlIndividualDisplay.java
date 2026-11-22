@@ -3,7 +3,6 @@ package dragonshoard.forestry.core.gui.controls;
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -22,7 +21,7 @@ import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -220,12 +219,12 @@ public class ControlIndividualDisplay extends ControlItemDisplay implements IToo
                         tooltip.add(this.species.getAlleleName());
 
                 case DISCOVERED ->
-                        tooltip.add(I18N.localise(
+                        tooltip.add(Translator.translateToLocal(
                                 DatabaseConstants.DISCOVERED_KEY + ".discovered"
                         ));
 
                 case UNDISCOVERED ->
-                        tooltip.add(I18N.localise(
+                        tooltip.add(Translator.translateToLocal(
                                 DatabaseConstants.DISCOVERED_KEY + ".undiscovered"
                         ));
 
