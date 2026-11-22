@@ -1,12 +1,11 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
+
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.blocks.BlockCeramic;
 import dragonshoard.forestry.core.items.IColoredItem;
-
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -28,9 +27,9 @@ public class ItemCeramic extends BlockItem implements IColoredItem {
         EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
 
         return Component.literal(
-            I18N.localise(
+        		Translator.translateToLocal(
                 "botany.ceramic.name",
-                I18N.localise("botany.color." + color.getSerializedName())
+                Translator.translateToLocal("botany.color." + color.getSerializedName())
             )
         );
     }

@@ -5,8 +5,6 @@ import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public final class Binnie {
 

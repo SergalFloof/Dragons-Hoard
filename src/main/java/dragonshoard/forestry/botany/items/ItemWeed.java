@@ -1,8 +1,8 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.botany.blocks.PlantType;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -21,7 +21,7 @@ public class ItemWeed extends BlockItem {
         PlantType plantType = PlantType.values()[metadata];
 
         return Component.literal(
-            I18N.localise("botany.plant." + plantType.getSerializedName())
+            Translator.translateToLocal("botany.plant." + plantType.getSerializedName())
         );
     }
 }

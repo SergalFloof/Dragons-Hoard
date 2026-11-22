@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 
 public enum EnumTubeMaterial {
 	COPPER(0xe3b78e, "copper"),
@@ -31,6 +31,6 @@ public enum EnumTubeMaterial {
 	}
 
 	public String getDisplayName() {
-		return I18N.localise("botany.tube.material." + uid + ".name");
+		return Translator.translateToLocal("botany.tube.material." + uid + ".name");
 	}
 }

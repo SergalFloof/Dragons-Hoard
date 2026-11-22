@@ -1,7 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
@@ -21,7 +20,7 @@ import dragonshoard.forestry.botany.genetics.Flower;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.items.IColoredItem;
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -95,7 +94,7 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
     @Override
     public Component getName(ItemStack stack) {
         if (!stack.hasTag()) {
-            return Component.literal(I18N.localise("item.botany.flower.corrupted.name"));
+            return Component.literal(Translator.translateToLocal("item.botany.flower.corrupted.name"));
         }
 
         IIndividual individual = getIndividual(stack);
@@ -104,13 +103,13 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
             String name = individual.getDisplayName();
 
             if (!tag.isEmpty()) {
-                name += " " + I18N.localise("item.botany." + tag + ".name");
+                name += " " + Translator.translateToLocal("item.botany." + tag + ".name");
             }
 
             return Component.literal(name);
         }
 
-        return Component.literal(I18N.localise("item.botany.flower.corrupted.name"));
+        return Component.literal(Translator.translateToLocal("item.botany.flower.corrupted.name"));
     }
 
     @Override
@@ -124,7 +123,7 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
 
         if (!(individual instanceof IFlower flower)) {
             tooltip.add(Component.literal(
-                I18N.localise("item.botany.flower.destroy")
+            		Translator.translateToLocal("item.botany.flower.destroy")
             ).withStyle(ChatFormatting.DARK_RED));
             return;
         }
@@ -138,14 +137,14 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
         String colorInfo;
 
         if (!primaryColor.equals(secondaryColor)) {
-            colorInfo = I18N.localise(
+            colorInfo = Translator.translateToLocal(
                 "item.botany.grammar.flower.secondary",
                 primaryColor,
                 secondaryColor,
                 stemColor
             );
         } else {
-            colorInfo = I18N.localise(
+            colorInfo = Translator.translateToLocal(
                 "item.botany.grammar.flower",
                 primaryColor,
                 stemColor
@@ -164,12 +163,12 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
                 }
             } else {
                 tooltip.add(Component.literal(
-                    "<" + I18N.localise("for.gui.tooltip.tmi") + ">"
+                    "<" + Translator.translateToLocal("for.gui.tooltip.tmi") + ">"
                 ).withStyle(ChatFormatting.ITALIC));
             }
         } else {
             tooltip.add(Component.literal(
-                "<" + I18N.localise("for.gui.unknown") + ">"
+                "<" + Translator.translateToLocal("for.gui.unknown") + ">"
             ));
         }
     }

@@ -1,7 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.IBotanyColored;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -12,6 +11,7 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.core.BotanyCore;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -35,7 +35,7 @@ public class ItemSoilMeter extends Item implements IItemModelRegister {
             return "";
         }
 
-        return ChatFormatting.GRAY + I18N.localise("botany.ph") + ": "
+        return ChatFormatting.GRAY + Translator.translateToLocal("botany.ph") + ": "
             + EnumHelper.getLocalisedName(ph, withColor);
     }
 
@@ -46,7 +46,7 @@ public class ItemSoilMeter extends Item implements IItemModelRegister {
             return "";
         }
 
-        return ChatFormatting.GRAY + I18N.localise("botany.moisture") + ": "
+        return ChatFormatting.GRAY + Translator.translateToLocal("botany.moisture") + ": "
             + EnumHelper.getLocalisedName(moisture, withColor);
     }
 
@@ -77,14 +77,14 @@ public class ItemSoilMeter extends Item implements IItemModelRegister {
             IBlockSoil soil = (IBlockSoil) block;
 
             Component message = Component.empty()
-                .append(Component.literal(I18N.localise("botany.soil.type") + ": "))
+                .append(Component.literal(Translator.translateToLocal("botany.soil.type") + ": "))
                 .append(getColoredName(soil.getType(level, pos)))
                 .append(Component.literal(", "))
-                .append(Component.literal(I18N.localise("botany.moisture") + ": ")
+                .append(Component.literal(Translator.translateToLocal("botany.moisture") + ": ")
                     .withStyle(ChatFormatting.WHITE))
                 .append(getColoredName(soil.getMoisture(level, pos)))
                 .append(Component.literal(", "))
-                .append(Component.literal(I18N.localise("botany.ph") + ": ")
+                .append(Component.literal(Translator.translateToLocal("botany.ph") + ": ")
                     .withStyle(ChatFormatting.WHITE))
                 .append(getColoredName(soil.getPH(level, pos)));
 

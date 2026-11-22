@@ -1,12 +1,11 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.items.IColoredItem;
-
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +36,7 @@ public class ItemPigment extends Item implements IItemModelRegister, IColoredIte
         EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
 
         return Component.literal(
-            I18N.localise(
+        		Translator.translateToLocal(
                 "item.botany.pigment.name",
                 color.getFlowerColorAllele().getColorName()
             )

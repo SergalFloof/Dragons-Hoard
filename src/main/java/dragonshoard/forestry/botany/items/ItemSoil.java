@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -55,7 +55,7 @@ public class ItemSoil extends BlockItem {
 
         if (noWeed) {
             tooltip.add(
-                Component.literal(I18N.localise("botany.soil.weedkiller"))
+                Component.literal(Translator.translateToLocal("botany.soil.weedkiller"))
                     .withStyle(ChatFormatting.GREEN)
             );
         }

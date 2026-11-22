@@ -4,6 +4,7 @@ package dragonshoard.forestry.botany.items;
 import dragonshoard.forestry.api.core.gui.IGuiItem;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.gui.BotanyGUI;
+import dragonshoard.forestry.database.ModuleDatabase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -22,7 +23,7 @@ public class ItemDatabaseBotany extends ItemBotany implements IGuiItem {
 
     public static ItemStack createStack(boolean master) {
         ItemStack stack = new ItemStack(
-                dragonshoard.binnie.botany.modules.ModuleDatabase.database
+                ModuleDatabase.database
         );
 
         if (master) {

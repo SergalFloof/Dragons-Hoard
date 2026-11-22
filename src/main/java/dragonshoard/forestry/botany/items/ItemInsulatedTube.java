@@ -1,6 +1,5 @@
 package dragonshoard.forestry.botany.items;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -8,6 +7,7 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.circuits.SolderManager;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemCore;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -131,14 +131,14 @@ public class ItemInsulatedTube extends ItemCore implements IColoredItem {
             } else {
                 tooltip.add(
                     Component.literal(
-                        "<" + I18N.localise("for.gui.tooltip.tmi") + ">"
+                        "<" + Translator.translateToLocal("for.gui.tooltip.tmi") + ">"
                     ).withStyle(ChatFormatting.ITALIC)
                 );
             }
         } else {
             tooltip.add(
                 Component.literal(
-                    "<" + I18N.localise("for.gui.noeffect") + ">"
+                    "<" + Translator.translateToLocal("for.gui.noeffect") + ">"
                 )
             );
         }
@@ -149,7 +149,7 @@ public class ItemInsulatedTube extends ItemCore implements IColoredItem {
         int damage = stack.getDamageValue();
 
         return Component.literal(
-            I18N.localise(
+        		Translator.translateToLocal(
                 "item.botany.insulated_tube.name",
                 EnumTubeMaterial.get(damage).getDisplayName(),
                 EnumTubeInsulate.get(damage).getDisplayName()
