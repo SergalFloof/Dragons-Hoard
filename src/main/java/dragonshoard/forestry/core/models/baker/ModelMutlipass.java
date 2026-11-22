@@ -12,8 +12,6 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.model.data.ModelData;
 
-import javax.annotation.Nullable;
-
 @OnlyIn(Dist.CLIENT)
 public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
         extends ModelBlockCached<B, K> {
@@ -35,7 +33,8 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
 
     @Override
     protected K getWorldKey(BlockState state, ModelData extraData) {
-        return blockClass.cast(state.getBlock()).getWorldKey(state);
+        return blockClass.cast(state.getBlock())
+                .getWorldKey(state, extraData);
     }
 
     @Override

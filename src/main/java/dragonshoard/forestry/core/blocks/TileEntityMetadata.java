@@ -12,12 +12,18 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
+
 import javax.annotation.Nullable;
 
 public class TileEntityMetadata extends BlockEntity {
 
     private int meta;
     private boolean droppedBlock;
+    
+    public static final ModelProperty<Integer> DESIGN_METADATA =
+            new ModelProperty<>();
 
     public TileEntityMetadata() {
         super(null, BlockPos.ZERO, null);
@@ -115,6 +121,7 @@ public class TileEntityMetadata extends BlockEntity {
         if (this.meta != meta) {
             this.meta = meta;
             setChanged();
+            requestModelDataUpdate();
 
             if (notify && this.level != null && !this.level.isClientSide) {
                 final BlockState state = this.level.getBlockState(this.worldPosition);
@@ -146,5 +153,12 @@ public class TileEntityMetadata extends BlockEntity {
     public TileEntityMetadata(BlockPos pos, BlockState state) {
         super(null, pos, state);
         this.droppedBlock = false;
+    }
+    
+    @Override
+    public ModelData getModelData() {
+        return ModelData.builder()
+                .with(DESIGN_METADATA, this.meta)
+                .build();
     }
 }

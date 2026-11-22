@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.blocks;
 
-import net.minecraft.world.level.block.Block;
+import net.minecraftforge.client.model.data.ModelData;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,7 @@ public interface IMultipassBlock<K> {
     K getInventoryKey(ItemStack stack);
 
     @OnlyIn(Dist.CLIENT)
-    K getWorldKey(BlockState state);
+    K getWorldKey(BlockState state, ModelData extraData);
 
     /**
      * Pass -1 and facing null to retrieve the particle sprite.
