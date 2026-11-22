@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
@@ -62,10 +63,12 @@ public class ContainerCraftGUI extends AbstractContainerMenu {
 
     private int mousedOverSlotNumber;
 
-    public ContainerCraftGUI(final Window window) {
-        // The registered MenuType and container ID must be supplied by the
-        // menu-opening code when Binnie's menu registration is migrated.
-        super(null, 0);
+    public ContainerCraftGUI(
+            final MenuType<?> menuType,
+            final int containerId,
+            final Window window
+    ) {
+        super(menuType, containerId);
 
         this.syncedNBT = new HashMap<>();
         this.sentNBT = new HashMap<>();
