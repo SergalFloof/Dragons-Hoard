@@ -3,7 +3,6 @@ package dragonshoard.forestry.core.gui.controls.listbox;
 
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
