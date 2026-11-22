@@ -1,7 +1,7 @@
 package dragonshoard.binnie.genetics.integration.jei;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.integration.jei.Drawables;
+import dragonshoard.forestry.core.integration.jei.Drawables;
 import dragonshoard.binnie.genetics.api.IItemChargeable;
 import dragonshoard.binnie.genetics.integration.jei.database.DatabaseRecipeCategory;
 import dragonshoard.binnie.genetics.integration.jei.database.DatabaseRecipeMaker;

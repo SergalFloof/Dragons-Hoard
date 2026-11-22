@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.core.integration.jei;
+package dragonshoard.forestry.core.integration.jei;
 
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.gui.drawable.IDrawable;

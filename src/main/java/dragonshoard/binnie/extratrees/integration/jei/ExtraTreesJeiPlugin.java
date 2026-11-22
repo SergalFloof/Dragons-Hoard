@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extratrees.integration.jei;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.integration.jei.Drawables;
+import dragonshoard.forestry.core.integration.jei.Drawables;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
 import dragonshoard.binnie.extratrees.integration.jei.brewery.BreweryRecipeCategory;

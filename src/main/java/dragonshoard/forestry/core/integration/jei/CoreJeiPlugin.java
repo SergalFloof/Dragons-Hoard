@@ -1,4 +1,4 @@
-package dragonshoard.binnie.core.integration.jei;
+package dragonshoard.forestry.core.integration.jei;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import javax.annotation.Nullable;
+
 import java.util.Optional;
 
 @OnlyIn(Dist.CLIENT)
