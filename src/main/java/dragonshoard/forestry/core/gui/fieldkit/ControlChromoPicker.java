@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;
@@ -90,10 +89,9 @@ public class ControlChromoPicker extends Control implements ITooltip {
             final Tooltip tooltip,
             final TooltipFlag tooltipFlag
     ) {
-        tooltip.add(
-                Binnie.GENETICS
-                        .getSystem(this.parent.getRoot())
-                        .getChromosomeName(this.type)
+    	tooltip.add(
+    	        this.parent.getSystem().getChromosomeName(this.type)
+    
         );
     }
 

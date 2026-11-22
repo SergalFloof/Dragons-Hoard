@@ -12,8 +12,8 @@ import dragonshoard.forestry.core.gui.geometry.Point;
 import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -62,7 +62,7 @@ public class ControlChromosome extends Control implements IControlValue<IChromos
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		if (breedingSystem == null) {
 			return;
@@ -79,5 +79,13 @@ public class ControlChromosome extends Control implements IControlValue<IChromos
 		}
 		IFieldKitPlugin fieldKitPlugin = breedingSystem.getFieldKitPlugin();
 		return fieldKitPlugin.getTypeTexture();
+	}
+	
+	public IBreedingSystem getSystem() {
+	    Preconditions.checkState(
+	            this.breedingSystem != null,
+	            "breeding system has not been set"
+	    );
+	    return this.breedingSystem;
 	}
 }
