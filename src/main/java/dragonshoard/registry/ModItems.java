@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Map;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.cmd.cmd.ItemCustomRecord;
-import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
+import dragonshoard.music.cmd.ItemCustomRecord;
+import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;

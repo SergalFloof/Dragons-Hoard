@@ -1,4 +1,4 @@
-package dragonshoard.cmd.cmd;
+package dragonshoard.music.cmd;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

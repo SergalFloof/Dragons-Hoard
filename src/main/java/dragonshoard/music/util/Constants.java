@@ -1,4 +1,4 @@
-package dragonshoard.cmd.util;
+package dragonshoard.music.util;
 
 public interface Constants {
 

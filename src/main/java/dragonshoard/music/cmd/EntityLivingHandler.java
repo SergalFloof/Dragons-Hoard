@@ -1,4 +1,4 @@
-package dragonshoard.cmd.cmd;
+package dragonshoard.music.cmd;
 
 
 import net.minecraft.resources.ResourceLocation;
@@ -12,7 +12,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
-import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
+import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.ModItems;
 

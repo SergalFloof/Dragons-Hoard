@@ -1,5 +1,5 @@
 
-package dragonshoard.cmd.datagen;
+package dragonshoard.music.datagen;
 
 import com.mojang.logging.LogUtils;
 

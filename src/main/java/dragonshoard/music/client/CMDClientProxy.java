@@ -1,5 +1,5 @@
 
-package dragonshoard.cmd.client;
+package dragonshoard.music.client;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -17,8 +17,8 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.cmd.cmd.ItemCustomRecord;
 import dragonshoard.config.CMDConfig;
+import dragonshoard.music.cmd.ItemCustomRecord;
 import dragonshoard.registry.ModItems;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;

@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
 
-import dragonshoard.binnie.core.BinnieCore;
+
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
@@ -20,6 +20,7 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
@@ -328,7 +329,7 @@ public class WindowFieldKit extends Window {
             final ItemStack kit = this.getPlayer().getMainHandItem();
 
             if (kit.isEmpty()
-                    || !kit.is(BinnieCore.getFieldKit())) {
+            		|| !kit.is(ItemRegistration.FIELD_KIT.get())) {
                 return;
             }
 

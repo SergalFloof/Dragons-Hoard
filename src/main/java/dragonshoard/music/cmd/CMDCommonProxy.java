@@ -1,10 +1,10 @@
-package dragonshoard.cmd.cmd;
+package dragonshoard.music.cmd;
 
 import java.io.IOException;
 import java.util.List;
 
-import dragonshoard.cmd.datagen.DiscManager;
-import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
+import dragonshoard.music.datagen.DiscManager;
+import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.ModItems;
 

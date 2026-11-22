@@ -1,4 +1,4 @@
-package dragonshoard.cmd.datagen;
+package dragonshoard.music.datagen;
 
 import appeng.datagen.providers.models.AE2BlockStateProvider;
 import dragonshoard.DragonsHoard;

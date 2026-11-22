@@ -1,10 +1,10 @@
-package dragonshoard.cmd.cmd;
+package dragonshoard.music.cmd;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
 import dragonshoard.config.CMDConfig;
+import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.ModItems;
 import net.minecraft.server.level.ServerLevel;

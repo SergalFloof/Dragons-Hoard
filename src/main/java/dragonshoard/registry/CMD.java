@@ -4,11 +4,11 @@ package dragonshoard.registry;
 import java.io.IOException;
 import java.util.List;
 
-import dragonshoard.cmd.cmd.FMLPlayerEventHandler;
-import dragonshoard.cmd.cmd.ModNetwork;
-import dragonshoard.cmd.datagen.DiscManager;
-import dragonshoard.cmd.datagen.DiscManager.DiscDefinition;
 import dragonshoard.config.CMDConfig;
+import dragonshoard.music.cmd.FMLPlayerEventHandler;
+import dragonshoard.music.cmd.ModNetwork;
+import dragonshoard.music.datagen.DiscManager;
+import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -53,6 +53,6 @@ public final class CMD {
                 new FMLPlayerEventHandler()
         );
         
-        dragonshoard.cmd.client.CMDClientProxy.register(modEventBus);
+        dragonshoard.music.client.CMDClientProxy.register(modEventBus);
     }
 }
