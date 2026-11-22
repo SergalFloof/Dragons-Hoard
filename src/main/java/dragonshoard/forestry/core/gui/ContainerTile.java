@@ -21,6 +21,8 @@ import dragonshoard.forestry.core.tiles.IPowerHandler;
 import dragonshoard.forestry.core.tiles.TilePowered;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.energy.EnergyManager;
+import dragonshoard.forestry.api.core.ILocatable;
+import dragonshoard.forestry.core.network.IStreamableGui;
 
 // TODO: Add needsGuiUpdate() so only one GUI update packet is sent.
 public abstract class ContainerTile<T extends BlockEntity> extends ContainerForestry {
@@ -111,6 +113,19 @@ public abstract class ContainerTile<T extends BlockEntity> extends ContainerFore
                 sendPacketToListeners(new PacketGuiUpdate(tilePowered));
             }
         }
+    }
+    
+    protected final <G extends IStreamableGui & ILocatable> int updateGuiIfChanged(
+            G guiData,
+            int currentValue,
+            int previousValue
+    ) {
+        if (currentValue != previousValue) {
+            sendPacketToListeners(new PacketGuiUpdate(guiData));
+            return currentValue;
+        }
+
+        return previousValue;
     }
 
     public void onGuiEnergy(int energyStored) {

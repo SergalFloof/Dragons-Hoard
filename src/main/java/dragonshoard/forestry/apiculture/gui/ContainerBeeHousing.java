@@ -11,8 +11,6 @@ import dragonshoard.forestry.api.climate.IClimateListener;
 import dragonshoard.forestry.apiculture.tiles.TileBeeHousingBase;
 import dragonshoard.forestry.core.climate.ClimateRoot;
 import dragonshoard.forestry.core.gui.ContainerAnalyzerProvider;
-import dragonshoard.forestry.core.network.IForestryPacketClient;
-import dragonshoard.forestry.core.network.packets.PacketGuiUpdate;
 
 public class ContainerBeeHousing
         extends ContainerAnalyzerProvider<TileBeeHousingBase>
@@ -75,14 +73,10 @@ public class ContainerBeeHousing
     public void broadcastChanges() {
         super.broadcastChanges();
 
-        int currentBeeProgress =
-                tile.getBeekeepingLogic().getBeeProgressPercent();
-
-        if (beeProgress != currentBeeProgress) {
-            beeProgress = currentBeeProgress;
-
-            IForestryPacketClient packet = new PacketGuiUpdate(tile);
-            sendPacketToListeners(packet);
-        }
+        beeProgress = updateGuiIfChanged(
+                tile,
+                tile.getBeekeepingLogic().getBeeProgressPercent(),
+                beeProgress
+        );
     }
 }

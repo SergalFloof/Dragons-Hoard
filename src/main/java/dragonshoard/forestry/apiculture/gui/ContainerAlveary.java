@@ -11,8 +11,6 @@ import dragonshoard.forestry.api.climate.IClimateListener;
 import dragonshoard.forestry.apiculture.multiblock.TileAlveary;
 import dragonshoard.forestry.core.climate.ClimateRoot;
 import dragonshoard.forestry.core.gui.ContainerTile;
-import dragonshoard.forestry.core.network.IForestryPacketClient;
-import dragonshoard.forestry.core.network.packets.PacketGuiUpdate;
 import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ContainerAlveary extends ContainerTile<TileAlveary> {
@@ -78,14 +76,10 @@ public class ContainerAlveary extends ContainerTile<TileAlveary> {
     public void broadcastChanges() {
         super.broadcastChanges();
 
-        int currentBeeProgress =
-                tile.getBeekeepingLogic().getBeeProgressPercent();
-
-        if (beeProgress != currentBeeProgress) {
-            beeProgress = currentBeeProgress;
-
-            IForestryPacketClient packet = new PacketGuiUpdate(tile);
-            sendPacketToListeners(packet);
-        }
+        beeProgress = updateGuiIfChanged(
+                tile,
+                tile.getBeekeepingLogic().getBeeProgressPercent(),
+                beeProgress
+        );
     }
 }
