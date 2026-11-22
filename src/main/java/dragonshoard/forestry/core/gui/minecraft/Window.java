@@ -431,7 +431,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
         action.putString("type", name);
 
         NetworkUtil.sendToServer(
-                new PacketGuiAction(this.player.containerMenu, action)
+        		new PacketGuiAction(this.container, action)
         );
     }
 
