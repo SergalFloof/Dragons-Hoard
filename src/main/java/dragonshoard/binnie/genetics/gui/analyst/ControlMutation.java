@@ -48,7 +48,7 @@ public abstract class ControlMutation extends Control {
 	}
 
 	@SideOnly(Side.CLIENT)
-	protected void drawSprite(BinnieSprite sprite) {
+	protected void drawSprite(ForestrySprite sprite) {
 		RenderUtil.drawSprite(new Point(14, 0), sprite.getSprite());
 	}
 }

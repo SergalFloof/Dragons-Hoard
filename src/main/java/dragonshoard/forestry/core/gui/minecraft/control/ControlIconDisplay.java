@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.forestry.api.core.gui.IBinnieSprite;
+import dragonshoard.forestry.api.core.gui.IForestrySprite;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.controls.core.Control;
@@ -25,7 +25,7 @@ public class ControlIconDisplay extends Control {
 		this.sprite = BinnieCore.getBinnieProxy().getTextureAtlasSprite(icon);
 	}
 
-	public ControlIconDisplay(final IWidget parent, final int x, final int y, IBinnieSprite sprite) {
+	public ControlIconDisplay(final IWidget parent, final int x, final int y, IForestrySprite sprite) {
 		super(parent, x, y, 16, 16);
 		this.sprite = sprite.getSprite();
 	}

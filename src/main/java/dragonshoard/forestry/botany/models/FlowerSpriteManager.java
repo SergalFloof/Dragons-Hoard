@@ -76,19 +76,19 @@ public class FlowerSpriteManager {
 
     private static class FlowerSprites {
 
-        private final BinnieSprite[] stem;
-        private final BinnieSprite[] variant;
-        private final BinnieSprite[] petal;
-        private final BinnieSprite[] unflowered;
+        private final ForestrySprite[] stem;
+        private final ForestrySprite[] variant;
+        private final ForestrySprite[] petal;
+        private final ForestrySprite[] unflowered;
         private final int sections;
 
         public FlowerSprites(IFlowerType type) {
             sections = type.getSections();
 
-            stem = new BinnieSprite[sections];
-            petal = new BinnieSprite[sections];
-            variant = new BinnieSprite[sections];
-            unflowered = new BinnieSprite[sections];
+            stem = new ForestrySprite[sections];
+            petal = new ForestrySprite[sections];
+            variant = new ForestrySprite[sections];
+            unflowered = new ForestrySprite[sections];
 
             for (int section = 0; section < sections; ++section) {
                 String suffix = section == 0

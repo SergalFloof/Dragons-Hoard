@@ -1,35 +1,35 @@
 package dragonshoard.forestry.api.genetics.analyst;
 
-import dragonshoard.forestry.api.core.gui.IBinnieSprite;
+import dragonshoard.forestry.api.core.gui.IForestrySprite;
 
 public interface IAnalystIcons {
-	IBinnieSprite getIconNight();
+	IForestrySprite getIconNight();
 
-	IBinnieSprite getIconDaytime();
+	IForestrySprite getIconDaytime();
 
-	IBinnieSprite getIconAllDay();
+	IForestrySprite getIconAllDay();
 
-	IBinnieSprite getIconRain();
+	IForestrySprite getIconRain();
 
-	IBinnieSprite getIconNoRain();
+	IForestrySprite getIconNoRain();
 
-	IBinnieSprite getIconSky();
+	IForestrySprite getIconSky();
 
-	IBinnieSprite getIconNoSky();
+	IForestrySprite getIconNoSky();
 
-	IBinnieSprite getIconFire();
+	IForestrySprite getIconFire();
 
-	IBinnieSprite getIconNoFire();
+	IForestrySprite getIconNoFire();
 
-	IBinnieSprite getIconAdd();
+	IForestrySprite getIconAdd();
 
-	IBinnieSprite getIconArrow();
+	IForestrySprite getIconArrow();
 
-	IBinnieSprite getIconAdd0();
+	IForestrySprite getIconAdd0();
 
-	IBinnieSprite getIconArrow0();
+	IForestrySprite getIconArrow0();
 
-	IBinnieSprite getIconAdd1();
+	IForestrySprite getIconAdd1();
 
-	IBinnieSprite getIconArrow1();
+	IForestrySprite getIconArrow1();
 }

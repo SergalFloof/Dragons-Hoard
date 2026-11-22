@@ -10,8 +10,8 @@ import java.util.List;
 
 public class ValidatorSprite {
 
-	private final List<BinnieSprite> spritesInput;
-	private final List<BinnieSprite> spritesOutput;
+	private final List<ForestrySprite> spritesInput;
+	private final List<ForestrySprite> spritesOutput;
 
 	public ValidatorSprite(final AbstractMod mod, final String pathInput, final String pathOutput) {
 		this(mod.getModId(), pathInput, pathOutput);
@@ -24,7 +24,7 @@ public class ValidatorSprite {
 		this.spritesOutput.add(ForestryResourceManager.getInstance().getItemSprite(modId, pathOutput));
 	}
 
-	public BinnieSprite getSprite(final boolean input) {
+	public ForestrySprite getSprite(final boolean input) {
 		return input ? this.spritesInput.get(0) : this.spritesOutput.get(0);
 	}
 }

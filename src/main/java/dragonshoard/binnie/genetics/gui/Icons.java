@@ -6,94 +6,94 @@ import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.binnie.genetics.api.analyst.IAnalystIcons;
 
 public final class Icons implements IAnalystIcons {
-	private final BinnieSprite iconNight = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.night");
-	private final BinnieSprite iconDaytime = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.day");
-	private final BinnieSprite iconAllDay = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.allday");
-	private final BinnieSprite iconRain = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.rain");
-	private final BinnieSprite iconNoRain = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.norain");
-	private final BinnieSprite iconSky = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.sky");
-	private final BinnieSprite iconNoSky = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.nosky");
-	private final BinnieSprite iconFire = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.fire");
-	private final BinnieSprite iconNoFire = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.nofire");
-	private final BinnieSprite iconAdd = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.add");
-	private final BinnieSprite iconArrow = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow");
-	private final BinnieSprite iconAdd0 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.0");
-	private final BinnieSprite iconArrow0 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.0");
-	private final BinnieSprite iconAdd1 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.1");
-	private final BinnieSprite iconArrow1 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.1");
+	private final ForestrySprite iconNight = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.night");
+	private final ForestrySprite iconDaytime = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.day");
+	private final ForestrySprite iconAllDay = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.allday");
+	private final ForestrySprite iconRain = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.rain");
+	private final ForestrySprite iconNoRain = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.norain");
+	private final ForestrySprite iconSky = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.sky");
+	private final ForestrySprite iconNoSky = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.nosky");
+	private final ForestrySprite iconFire = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.fire");
+	private final ForestrySprite iconNoFire = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.nofire");
+	private final ForestrySprite iconAdd = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.add");
+	private final ForestrySprite iconArrow = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow");
+	private final ForestrySprite iconAdd0 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.0");
+	private final ForestrySprite iconArrow0 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.0");
+	private final ForestrySprite iconAdd1 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.add.1");
+	private final ForestrySprite iconArrow1 = ForestryResourceManager.getInstance().getItemSprite(BinnieCore.getInstance(), "gui/analyst.arrow.1");
 
 	@Override
-	public BinnieSprite getIconNight() {
+	public ForestrySprite getIconNight() {
 		return iconNight;
 	}
 
 	@Override
-	public BinnieSprite getIconDaytime() {
+	public ForestrySprite getIconDaytime() {
 		return iconDaytime;
 	}
 
 	@Override
-	public BinnieSprite getIconAllDay() {
+	public ForestrySprite getIconAllDay() {
 		return iconAllDay;
 	}
 
 	@Override
-	public BinnieSprite getIconRain() {
+	public ForestrySprite getIconRain() {
 		return iconRain;
 	}
 
 	@Override
-	public BinnieSprite getIconNoRain() {
+	public ForestrySprite getIconNoRain() {
 		return iconNoRain;
 	}
 
 	@Override
-	public BinnieSprite getIconSky() {
+	public ForestrySprite getIconSky() {
 		return iconSky;
 	}
 
 	@Override
-	public BinnieSprite getIconNoSky() {
+	public ForestrySprite getIconNoSky() {
 		return iconNoSky;
 	}
 
 	@Override
-	public BinnieSprite getIconFire() {
+	public ForestrySprite getIconFire() {
 		return iconFire;
 	}
 
 	@Override
-	public BinnieSprite getIconNoFire() {
+	public ForestrySprite getIconNoFire() {
 		return iconNoFire;
 	}
 
 	@Override
-	public BinnieSprite getIconAdd() {
+	public ForestrySprite getIconAdd() {
 		return iconAdd;
 	}
 
 	@Override
-	public BinnieSprite getIconArrow() {
+	public ForestrySprite getIconArrow() {
 		return iconArrow;
 	}
 
 	@Override
-	public BinnieSprite getIconAdd0() {
+	public ForestrySprite getIconAdd0() {
 		return iconAdd0;
 	}
 
 	@Override
-	public BinnieSprite getIconArrow0() {
+	public ForestrySprite getIconArrow0() {
 		return iconArrow0;
 	}
 
 	@Override
-	public BinnieSprite getIconAdd1() {
+	public ForestrySprite getIconAdd1() {
 		return iconAdd1;
 	}
 
 	@Override
-	public BinnieSprite getIconArrow1() {
+	public ForestrySprite getIconArrow1() {
 		return iconArrow1;
 	}
 }

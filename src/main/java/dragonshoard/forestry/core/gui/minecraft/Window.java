@@ -30,9 +30,8 @@ import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.IInventoryMachine;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.PowerSystem;
-import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
-import dragonshoard.binnie.core.resource.IForestryTexture;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
 import dragonshoard.forestry.core.render.ResourceType;
 
 import com.google.common.base.Preconditions;

@@ -8,6 +8,7 @@ import dragonshoard.forestry.core.render.ForestrySprite;
 
 
 import dragonshoard.forestry.api.core.ForestryEvent;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;

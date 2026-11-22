@@ -19,7 +19,7 @@ public enum GeneticsTexture implements IForestryTexture {
 	GUI_PROCESS_3(ResourceType.GUI, "process3"),
 	;
 
-	public static BinnieSprite dnaIcon;
+	public static ForestrySprite dnaIcon;
 
 	private final String texture;
 	private final ResourceType type;

@@ -9,9 +9,9 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import dragonshoard.forestry.api.core.gui.IBinnieSprite;
+import dragonshoard.forestry.api.core.gui.IForestrySprite;
 
-public class ForestrySprite extends ForestryResource implements IBinnieSprite {
+public class ForestrySprite extends ForestryResource implements IForestrySprite {
 
     @Nullable
     private TextureAtlasSprite sprite;
