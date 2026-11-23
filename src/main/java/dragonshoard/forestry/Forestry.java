@@ -112,30 +112,31 @@ public class Forestry {
 	@Nullable
 	private static PacketHandler packetHandler;
 
-	public Forestry(IEventBus modEventBus) {
-		instance = this;
-		
-		// Register blocks.
-		BlockRegistration.register(modEventBus);
-		BotanyBlockRegistration.register(modEventBus);
 
-		// Existing registrations.
-		VillagerRegistration.register(modEventBus);
-		EntityRegistration.register(modEventBus);
+public Forestry(IEventBus modEventBus) {
+    instance = this;
 
-		// Register items.
-		ItemRegistration.register(modEventBus);
+    // Register blocks.
+    BlockRegistration.register(modEventBus);
+    BotanyBlockRegistration.register(modEventBus);
 
-		// Botany block items and regular items will be registered here.
+    // Register villagers and entities.
+    VillagerRegistration.register(modEventBus);
+    EntityRegistration.register(modEventBus);
 
-		// Register block entities.
-		BlockEntityRegistration.register(modEventBus);
-		BotanyBlockEntityRegistration.register(modEventBus);
+    // Register items.
+    ItemRegistration.register(modEventBus);
+    BotanyItemRegistration.register(modEventBus);
 
-		// Initialize the Forestry API.
-		ForestryAPI.instance = this;
-		ForestryAPI.forestryConstants = new Constants();
-		ForestryAPI.errorStateRegistry = new ErrorStateRegistry();
+    // Register block entities.
+    BlockEntityRegistration.register(modEventBus);
+    BotanyBlockEntityRegistration.register(modEventBus);
+
+    // Initialize the Forestry API.
+    ForestryAPI.instance = this;
+    ForestryAPI.forestryConstants = new Constants();
+    ForestryAPI.errorStateRegistry = new ErrorStateRegistry();
+
 
 		ClimateManager.climateRoot =
 				ForestryAPI.climateManager = ClimateRoot.getInstance();
