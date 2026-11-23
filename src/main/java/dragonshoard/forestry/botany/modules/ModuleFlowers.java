@@ -53,6 +53,7 @@ import dragonshoard.forestry.botany.genetics.FlowerFactory;
 import dragonshoard.forestry.botany.genetics.allele.AlleleEffectNone;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -109,71 +110,88 @@ public class ModuleFlowers extends BlankForestryModule {
         );
     }
 
-    @Override
-    public void registerItemsAndBlocks() {
-        AlleleManager.alleleRegistry.registerAllele(alleleEffectNone);
 
-        FlowerColorMutations.registerFlowerColorMutations();
-        FlowerDefinition.preInitFlowers();
+@Override
+public void registerItemsAndBlocks() {
+    AlleleManager.alleleRegistry.registerAllele(alleleEffectNone);
 
-        if (ForestryAPI.moduleManager.isModuleEnabled(
-                "forestry",
-                ForestryModuleUids.BACKPACKS
-        )) {
-            IBackpackInterface backpackInterface =
-                    BackpackManager.backpackInterface;
+    FlowerColorMutations.registerFlowerColorMutations();
+    FlowerDefinition.preInitFlowers();
 
-            Predicate<ItemStack> filter =
-                    backpackInterface.createNaturalistBackpackFilter(
-                            "rootFlowers"
-                    );
+    // Register the botanist backpack when the Forestry backpacks module
+    // is enabled.
+    if (ForestryAPI.moduleManager.isModuleEnabled(
+            "forestry",
+            ForestryModuleUids.BACKPACKS
+    )) {
+        IBackpackInterface backpackInterface =
+                BackpackManager.backpackInterface;
 
-            BackpackDefinition definition = new BackpackDefinition(
-                    new Color(0xf6e83e),
-                    Color.WHITE,
-                    filter
-            );
+        Predicate<ItemStack> filter =
+                backpackInterface.createNaturalistBackpackFilter(
+                        "rootFlowers"
+                );
 
-            backpackInterface.registerBackpackDefinition(
-                    "botanist",
-                    definition
-            );
-
-            botanistBackpack =
-                    backpackInterface.createNaturalistBackpack(
-                            "botanist",
-                            BotanyCore.getFlowerRoot()
-                    );
-
-            Botany.proxy.registerItem(botanistBackpack);
-        } else {
-            botanistBackpack = null;
-        }
-
-        flower = BotanyBlockRegistration.FLOWER.get();
-
-        flowerItem = new ItemFlowerGE(
-                "itemFlower",
-                EnumFlowerStage.FLOWER,
-                ""
+        BackpackDefinition definition = new BackpackDefinition(
+                new Color(0xf6e83e),
+                Color.WHITE,
+                filter
         );
 
-        pollen = new ItemFlowerGE(
-                "pollen",
-                EnumFlowerStage.POLLEN,
-                "pollen"
+        backpackInterface.registerBackpackDefinition(
+                "botanist",
+                definition
         );
 
-        seed = new ItemFlowerGE(
-                "seed",
-                EnumFlowerStage.SEED,
-                "germling"
-        );
+        BotanyItemRegistration.register(
+                "botanist_bag",
+                () -> {
+                    Item backpack =
+                            backpackInterface.createNaturalistBackpack(
+                                    "botanist",
+                                    BotanyCore.getFlowerRoot()
+                            );
 
-        Botany.proxy.registerItem(flowerItem);
-        Botany.proxy.registerItem(pollen);
-        Botany.proxy.registerItem(seed);
+                    botanistBackpack = backpack;
+
+                    // Preserve client model registration.
+                    Botany.proxy.registerItem(backpack);
+
+                    return backpack;
+                }
+        );
+    } else {
+        botanistBackpack = null;
     }
+
+    flowerItem = new ItemFlowerGE(
+            "itemFlower",
+            EnumFlowerStage.FLOWER,
+            ""
+    );
+
+    pollen = new ItemFlowerGE(
+            "pollen",
+            EnumFlowerStage.POLLEN,
+            "pollen"
+    );
+
+    seed = new ItemFlowerGE(
+            "seed",
+            EnumFlowerStage.SEED,
+            "germling"
+    );
+
+    BotanyItemRegistration.register("itemFlower", flowerItem);
+    BotanyItemRegistration.register("pollen", pollen);
+    BotanyItemRegistration.register("seed", seed);
+
+    // Preserve client model registration.
+    Botany.proxy.registerItem(flowerItem);
+    Botany.proxy.registerItem(pollen);
+    Botany.proxy.registerItem(seed);
+}
+
 
     @Override
     public void preInit() {
@@ -188,6 +206,11 @@ public class ModuleFlowers extends BlankForestryModule {
 
     @Override
     public void doInit() {
+    	
+    	flower = BotanyBlockRegistration.FLOWER.get();
+
+    	// Preserve client-side block model registration.
+    	Botany.proxy.registerBlock(flower);
         if (!ForestryAPI.moduleManager.isModuleEnabled(
                 "forestry",
                 ForestryModuleUids.APICULTURE
