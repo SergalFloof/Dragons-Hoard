@@ -4,8 +4,8 @@ import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
 
@@ -35,7 +35,7 @@ public enum ExtraTreeItems implements IItemMiscProvider {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void addInformation(final List<String> tooltip) {
 	}
 
@@ -50,7 +50,7 @@ public enum ExtraTreeItems implements IItemMiscProvider {
 	}
 
 	@Override
-	public ItemStack get(final int i) {
-		return new ItemStack(ModuleCore.itemMisc, i, this.ordinal());
+	public ItemStack get(int i) {
+	    return ModuleCore.itemMisc.getStack(this, i);
 	}
 }

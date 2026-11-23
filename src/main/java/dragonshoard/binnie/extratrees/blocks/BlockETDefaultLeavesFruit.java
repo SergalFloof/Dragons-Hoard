@@ -43,7 +43,7 @@ public class BlockETDefaultLeavesFruit extends BlockAbstractLeaves {
      * One shared property avoids accessing an uninitialized property field
      * while Block constructs its state definition.
      */
-    private static final PropertyETTypeFruit VARIANT =
+    public static final PropertyETTypeFruit VARIANT =
             PropertyETTypeFruit.create(
                     "variant",
                     0,

@@ -3,7 +3,6 @@ package dragonshoard.forestry.core.models.baker;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
-import dragonshoard.forestry.core.models.ModelManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
@@ -18,7 +17,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 

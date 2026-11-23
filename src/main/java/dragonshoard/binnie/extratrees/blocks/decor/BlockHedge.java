@@ -2,16 +2,13 @@
 package dragonshoard.binnie.extratrees.blocks.decor;
 
 import dragonshoard.forestry.api.arboriculture.EnumLeafType;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.arboriculture.ModuleArboriculture;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.Blocks;
@@ -21,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -73,7 +71,7 @@ public class BlockHedge extends FenceBlock implements IBlockFence, IColoredBlock
     }
 
     @Override
-    protected boolean connectsTo(
+    public boolean connectsTo(
             BlockState state,
             boolean isSideSolid,
             Direction direction
@@ -114,7 +112,7 @@ public class BlockHedge extends FenceBlock implements IBlockFence, IColoredBlock
             BlockState state,
             BlockGetter level,
             BlockPos pos,
-            net.minecraft.world.level.pathfinder.PathComputationType type
+            PathComputationType type
     ) {
         return false;
     }
@@ -123,7 +121,7 @@ public class BlockHedge extends FenceBlock implements IBlockFence, IColoredBlock
     @Override
     public int colorMultiplier(
             BlockState state,
-            @Nullable BlockGetter world,
+            @Nullable BlockAndTintGetter world,
             @Nullable BlockPos pos,
             int tintIndex
     ) {

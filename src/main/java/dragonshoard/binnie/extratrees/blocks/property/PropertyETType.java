@@ -66,6 +66,6 @@ public class PropertyETType extends EnumProperty<ETTreeDefinition> {
     }
 
     public ETTreeDefinition getFirstType() {
-        return getAllowedValues().iterator().next();
+        return getPossibleValues().iterator().next();
     }
 }

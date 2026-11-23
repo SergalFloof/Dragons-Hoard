@@ -12,9 +12,9 @@ import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.core.models.ModelBlockCached;
-import dragonshoard.forestry.core.models.baker.ModelBaker;
 import dragonshoard.forestry.core.proxy.Proxies;
 
 import net.minecraft.client.Minecraft;
@@ -144,7 +144,7 @@ public class ModelDefaultETLeavesFruit
             final BlockETDefaultLeavesFruit block,
             final ModelData extraData,
             final Key key,
-            final ModelBaker baker,
+            final IModelBaker baker,
             final boolean inventory
     ) {
         final ETTreeDefinition treeDefinition = key.definition;

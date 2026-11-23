@@ -8,7 +8,6 @@ import java.util.Locale;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,13 +24,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.phys.HitResult;
 
 import net.minecraftforge.common.IPlantable;
 
@@ -341,7 +340,7 @@ public class BlockHops extends CropBlock {
     @Override
     public ItemStack getCloneItemStack(
             BlockState state,
-            BlockHitResult hit,
+            HitResult hit,
             BlockGetter level,
             BlockPos pos,
             Player player) {

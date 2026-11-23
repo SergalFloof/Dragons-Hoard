@@ -18,6 +18,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockForestryLeaves;
 import dragonshoard.forestry.arboriculture.genetics.Tree;
@@ -146,7 +147,7 @@ public class ModelLeaves extends ModelBlockCached<BlockForestryLeaves, ModelLeav
             BlockForestryLeaves block,
             ModelData extraData,
             Key key,
-            ModelBaker baker,
+            IModelBaker baker,
             boolean inventory
     ) {
         // Render the plain leaf block.

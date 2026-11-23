@@ -2380,8 +2380,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 			branch = AlleleManager.alleleRegistry.createAndRegisterClassification(IClassification.EnumClassLevel.GENUS, uid, scientific);
 		}
 		IAlleleTreeSpeciesBuilder speciesBuilder = TreeManager.treeFactory.createSpecies(getUID(), String.format(unlocalizedName, getUID()), getAuthority(), String.format(unlocalizedDesc, getUID()), isDominant(),
-			branch, getBinomial(), Constants.EXTRA_TREES_MOD_ID, leafSpriteProvider, saplingType.getGermlingModelProvider(leafColor, woodColor), woodProvider, this, new ETLeafProvider()
-		);
+				branch, getBinomial(), Constants.EXTRA_TREES_MOD_ID, leafSpriteProvider, saplingType.getGermlingModelProvider(leafColor, woodColor), woodProvider, this, new ETLeafProvider()
+				);
 		setSpeciesProperties(speciesBuilder);
 		species = speciesBuilder.build();
 		branch.addMemberSpecies(species);
@@ -2471,137 +2471,162 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 	@Override
 	public String getSerializedName() {
-	    return name().toLowerCase(Locale.ENGLISH);
+		return name().toLowerCase(Locale.ENGLISH);
 	}
 
 	// Retained for existing Extra Trees callers.
 	public String getName() {
-	    return getSerializedName();
+		return getSerializedName();
 	}
 
 	@Override
 	public boolean setLogBlock(
-	        ITreeGenome genome,
-	        Level level,
-	        BlockPos pos,
-	        Direction direction
-	) {
-	    AlleleBoolean fireproofAllele =
-	            (AlleleBoolean) genome.getActiveAllele(EnumTreeChromosome.FIREPROOF);
+			ITreeGenome genome,
+			Level level,
+			BlockPos pos,
+			Direction direction
+			) {
+		AlleleBoolean fireproofAllele =
+				(AlleleBoolean) genome.getActiveAllele(EnumTreeChromosome.FIREPROOF);
 
-	    boolean fireproof = fireproofAllele.getValue();
+		boolean fireproof = fireproofAllele.getValue();
 
-	    BlockState logBlock = TreeManager.woodAccess.getBlock(
-	            woodType,
-	            WoodBlockKind.LOG,
-	            fireproof
-	    );
+		BlockState logBlock = TreeManager.woodAccess.getBlock(
+				woodType,
+				WoodBlockKind.LOG,
+				fireproof
+				);
 
-	    if (logBlock.getBlock() instanceof RotatedPillarBlock) {
-	        logBlock = logBlock.setValue(
-	                RotatedPillarBlock.AXIS,
-	                direction.getAxis()
-	        );
-	    }
+		if (logBlock.getBlock() instanceof RotatedPillarBlock) {
+			logBlock = logBlock.setValue(
+					RotatedPillarBlock.AXIS,
+					direction.getAxis()
+					);
+		}
 
-	    return level.setBlock(pos, logBlock, 3);
+		return level.setBlock(pos, logBlock, 3);
 	}
 
 	@Override
 	public boolean setLeaves(
-	        ITreeGenome genome,
-	        Level level,
-	        @Nullable GameProfile owner,
-	        BlockPos pos
-	) {
-	    RandomSource random = level.getRandom();
+			ITreeGenome genome,
+			Level level,
+			@Nullable GameProfile owner,
+			BlockPos pos
+			) {
+		RandomSource random = level.getRandom();
 
-	    if (owner == null && genome.matchesTemplateGenome()) {
-	        IFruitProvider fruitProvider = genome.getFruitProvider();
-	        String speciesUid = genome.getPrimary().getUID();
-
-	        BlockState defaultLeaves;
-	        if (fruitProvider.isFruitLeaf(genome, level, pos)
-	                && random.nextFloat() <= fruitProvider.getFruitChance(genome, level, pos)) {
-	            defaultLeaves = BlockRegistration.getDefaultLeavesFruit(speciesUid);
-	        } else {
-	            defaultLeaves = BlockRegistration.getDefaultLeaves(speciesUid);
-	        }
-
-	        return defaultLeaves != null && level.setBlock(pos, defaultLeaves, 3);
-	    }
-
-	    boolean placed = level.setBlock(
-	            pos,
-	            BlockRegistration.LEAVES.get().defaultBlockState(),
-	            3
-	    );
-
-	    if (!placed) {
-	        return false;
-	    }
-
-	    TileLeaves tileLeaves = TileUtil.getTile(level, pos, TileLeaves.class);
-	    if (tileLeaves == null) {
-	        level.removeBlock(pos, false);
-	        return false;
-	    }
-
-	    tileLeaves.getOwnerHandler().setOwner(owner);
-	    tileLeaves.setTree(new Tree(genome));
-
-	    level.sendBlockUpdated(
-	            pos,
-	            level.getBlockState(pos),
-	            level.getBlockState(pos),
-	            3
-	    );
-
-	    return true;
-	}
-
-	@Override
-	public boolean setLeaves(ITreeGenome genome, Level level, @Nullable GameProfile owner, BlockPos pos, Random rand) {
 		if (owner == null && genome.matchesTemplateGenome()) {
 			IFruitProvider fruitProvider = genome.getFruitProvider();
 			String speciesUid = genome.getPrimary().getUID();
+
 			BlockState defaultLeaves;
-			if (fruitProvider.isFruitLeaf(genome, level, pos) && rand.nextFloat() <= fruitProvider.getFruitChance(genome, level, pos)) {
-				defaultLeaves = ModuleArboriculture.getBlocks().getDefaultLeavesFruit(speciesUid);
+			if (fruitProvider.isFruitLeaf(genome, level, pos)
+					&& random.nextFloat() <= fruitProvider.getFruitChance(genome, level, pos)) {
+				defaultLeaves = BlockRegistration.getDefaultLeavesFruit(speciesUid);
 			} else {
-				defaultLeaves = ModuleArboriculture.getBlocks().getDefaultLeaves(speciesUid);
-			}
-			return level.setBlockState(pos, defaultLeaves);
-		} else {
-			boolean placed = level.setBlockState(pos, ModuleArboriculture.getBlocks().leaves.getDefaultState());
-			if (!placed) {
-				return false;
+				defaultLeaves = BlockRegistration.getDefaultLeaves(speciesUid);
 			}
 
-			Block block = level.getBlockState(pos).getBlock();
-			if (ModuleArboriculture.getBlocks().leaves != block) {
-				level.removeBlock(pos, false);
-				return false;
-			}
-
-			TileLeaves tileLeaves = TileUtil.getTile(level, pos, TileLeaves.class);
-			if (tileLeaves == null) {
-				level.removeBlock(pos, false);
-				return false;
-			}
-
-			tileLeaves.getOwnerHandler().setOwner(owner);
-			tileLeaves.setTree(new Tree(genome));
-
-			level.sendBlockUpdated(
-			        pos,
-			        level.getBlockState(pos),
-			        level.getBlockState(pos),
-			        3
-			);
-			return true;
+			return defaultLeaves != null && level.setBlock(pos, defaultLeaves, 3);
 		}
+
+		boolean placed = level.setBlock(
+				pos,
+				BlockRegistration.LEAVES.get().defaultBlockState(),
+				3
+				);
+
+		if (!placed) {
+			return false;
+		}
+
+		TileLeaves tileLeaves = TileUtil.getTile(level, pos, TileLeaves.class);
+		if (tileLeaves == null) {
+			level.removeBlock(pos, false);
+			return false;
+		}
+
+		tileLeaves.getOwnerHandler().setOwner(owner);
+		tileLeaves.setTree(new Tree(genome));
+
+		level.sendBlockUpdated(
+				pos,
+				level.getBlockState(pos),
+				level.getBlockState(pos),
+				3
+				);
+
+		return true;
 	}
+
+
+	@Override
+	public boolean setLeaves(
+			ITreeGenome genome,
+			Level level,
+			@Nullable GameProfile owner,
+			BlockPos pos,
+			Random rand) {
+
+		if (owner == null && genome.matchesTemplateGenome()) {
+			IFruitProvider fruitProvider = genome.getFruitProvider();
+			String speciesUid = genome.getPrimary().getUID();
+
+			BlockState defaultLeaves;
+
+			if (fruitProvider.isFruitLeaf(genome, level, pos)
+					&& rand.nextFloat()
+					<= fruitProvider.getFruitChance(genome, level, pos)) {
+
+				defaultLeaves =
+						BlockRegistration.getDefaultLeavesFruit(speciesUid);
+			} else {
+				defaultLeaves =
+						BlockRegistration.getDefaultLeaves(speciesUid);
+			}
+
+			return defaultLeaves != null
+					&& level.setBlock(pos, defaultLeaves, 3);
+		}
+
+		BlockState leaves =
+				BlockRegistration.LEAVES.get().defaultBlockState();
+
+		boolean placed = level.setBlock(pos, leaves, 3);
+
+		if (!placed) {
+			return false;
+		}
+
+		Block block = level.getBlockState(pos).getBlock();
+
+		if (block != BlockRegistration.LEAVES.get()) {
+			level.removeBlock(pos, false);
+			return false;
+		}
+
+		TileLeaves tileLeaves =
+				TileUtil.getTile(level, pos, TileLeaves.class);
+
+		if (tileLeaves == null) {
+			level.removeBlock(pos, false);
+			return false;
+		}
+
+		tileLeaves.getOwnerHandler().setOwner(owner);
+		tileLeaves.setTree(new Tree(genome));
+
+		level.sendBlockUpdated(
+				pos,
+				level.getBlockState(pos),
+				level.getBlockState(pos),
+				3
+				);
+
+		return true;
+	}
+
 
 	private static class AlleleTemplate {
 		private final IAllele[] alleles;

@@ -15,10 +15,9 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelProperty;
-
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.core.models.DefaultTextureGetter;
 import dragonshoard.forestry.core.models.ModelBlockCached;
-import dragonshoard.forestry.core.models.baker.ModelBaker;
 import dragonshoard.forestry.farming.blocks.BlockFarm;
 import dragonshoard.forestry.farming.blocks.EnumFarmBlockType;
 import dragonshoard.forestry.farming.tiles.TileFarm;
@@ -140,7 +139,7 @@ public class ModelFarmBlock
             BlockFarm blockFarm,
             ModelData extraData,
             Key key,
-            ModelBaker baker,
+            IModelBaker baker,
             boolean inventory) {
 
         TextureAtlasSprite[] textures = getBaseSprites(key.texture);

@@ -17,7 +17,6 @@ import dragonshoard.forestry.core.proxy.Proxies;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.BlockAndTintGetter;
 
@@ -94,7 +92,7 @@ public abstract class BlockETDecorativeLeaves extends Block
     }
 
     public ETTreeDefinition getTreeType(int meta) {
-        int variantCount = getVariant().getAllowedValues().size();
+    	int variantCount = getVariant().getPossibleValues().size();
         int variantMeta =
                 (meta % variantCount) + blockNumber * VARIANTS_PER_BLOCK;
 
@@ -106,8 +104,8 @@ public abstract class BlockETDecorativeLeaves extends Block
     }
 
     private int damageDropped(BlockState state) {
-        return state.getValue(VARIANT).getMetadata()
-                - blockNumber * VARIANTS_PER_BLOCK;
+    	return state.getValue(getVariant()).getMetadata()
+    	        - blockNumber * VARIANTS_PER_BLOCK;
     }
 
     @Override

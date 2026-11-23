@@ -6,7 +6,7 @@ import java.util.Objects;
 import dragonshoard.binnie.extratrees.blocks.decor.BlockMultiFence;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
-
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.models.ModelBlockCached;
 import dragonshoard.forestry.core.models.ModelManager;
@@ -70,7 +70,7 @@ public class ModelMultiFence
             final BlockMultiFence block,
             final ModelData extraData,
             final Key key,
-            final dragonshoard.forestry.core.models.baker.ModelBaker baker,
+            final IModelBaker baker,
             final boolean inventory
     ) {
         final AABBModelBaker modelBaker = (AABBModelBaker) baker;
@@ -486,5 +486,10 @@ public class ModelMultiFence
                     && key.north == this.north
                     && key.south == this.south;
         }
+    }
+    
+    @Override
+    protected IModelBaker createModelBaker() {
+        return new AABBModelBaker();
     }
 }

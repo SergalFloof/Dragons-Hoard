@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.models;
 
 import com.google.common.base.Preconditions;
 
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
 import dragonshoard.forestry.core.models.baker.ModelBaker;
 import net.minecraft.client.Minecraft;
@@ -44,7 +45,7 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
     }
 
     protected BakedModel bakeModel(BlockState state, K key, B block, ModelData extraData) {
-        ModelBaker baker = new ModelBaker();
+    	IModelBaker baker = createModelBaker();
 
         bakeBlock(block, extraData, key, baker, false);
 
@@ -62,7 +63,7 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
     }
 
     protected BakedModel bakeModel(ItemStack stack, K key) {
-        ModelBaker baker = new ModelBaker();
+    	IModelBaker baker = createModelBaker();
         Block block = Block.byItem(stack.getItem());
 
         Preconditions.checkArgument(this.blockClass.isInstance(block));
@@ -169,7 +170,7 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
             B block,
             ModelData extraData,
             K key,
-            ModelBaker baker,
+            IModelBaker baker,
             boolean inventory);
 
     private class DefaultItemOverrideList extends ItemOverrides {
@@ -191,5 +192,8 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
 
             return getModel(stack, world);
         }
+    }
+    protected IModelBaker createModelBaker() {
+        return new ModelBaker();
     }
 }

@@ -1,5 +1,6 @@
 package dragonshoard.forestry.core.models.baker;
 
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.core.blocks.IMultipassBlock;
 import dragonshoard.forestry.core.models.ModelBlockCached;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -42,7 +43,7 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
             B block,
             ModelData extraData,
             K key,
-            ModelBaker baker,
+            IModelBaker baker,
             boolean inventory
     ) {
         if (key == null) {

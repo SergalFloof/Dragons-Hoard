@@ -1,205 +1,271 @@
+
 package dragonshoard.binnie.extratrees.blocks.decor;
 
-import dragonshoard.binnie.core.models.ModelManager;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.models.ModelMultiFence;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
-import dragonshoard.binnie.extratrees.wood.planks.VanillaPlanks;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
-import dragonshoard.forestry.api.core.Tabs;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.IBlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
-import dragonshoard.forestry.core.blocks.properties.UnlistedBlockAccess;
-import dragonshoard.forestry.core.blocks.properties.UnlistedBlockPos;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.models.BlockModelEntry;
-import dragonshoard.forestry.core.models.DefaultStateMapper;
-import net.minecraft.block.BlockFence;
-import net.minecraft.block.SoundType;
-import net.minecraft.block.material.MapColor;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.IProperty;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.ItemMeshDefinition;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.utils.Translator;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.common.property.ExtendedBlockState;
-import net.minecraftforge.common.property.IExtendedBlockState;
-import net.minecraftforge.common.property.IUnlistedProperty;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.HitResult;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
-public class BlockMultiFence extends BlockFence implements IBlockMetadata, IStateMapperRegister, IItemModelRegister, IBlockFence {
-	public BlockMultiFence() {
-		super(Material.WOOD, MapColor.WOOD);
-		this.setCreativeTab(Tabs.tabArboriculture);
-		this.setRegistryName("multifence");
-		this.setResistance(5.0f);
-		this.setHardness(2.0f);
-		this.setSoundType(SoundType.WOOD);
-	}
+import java.util.List;
 
-	public FenceDescription getDescription(final int meta) {
-		return WoodManager.getFenceDescription(meta);
-	}
+public class BlockMultiFence extends FenceBlock
+implements EntityBlock, IBlockMetadata, IStateMapperRegister,
+IItemModelRegister, IBlockFence {
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean eventReceived(IBlockState state, World world, BlockPos pos, int id, int param) {
-		TileEntity tileentity = world.getTileEntity(pos);
-		return tileentity != null && tileentity.receiveClientEvent(id, param);
-	}
+    public BlockMultiFence() {
+        super(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.WOOD)
+                        .strength(2.0F, 5.0F)
+                        .sound(SoundType.WOOD)
+        );
+    }
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-		BlockMetadata.getDrops(drops, this, world, pos);
-	}
+    public FenceDescription getDescription(final int meta) {
+        return WoodManager.getFenceDescription(meta);
+    }
 
-	@Override
-	public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
-		return BlockMetadata.breakBlock(this, player, world, pos);
-	}
+    /*
+     * Block entity
+     */
 
-	@Override
-	public TileEntity createNewTileEntity(final World var1, final int i) {
-		return new TileEntityMetadata();
-	}
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
+        return new TileEntityMetadata(pos, state);
+    }
 
-	@Override
-	public boolean hasTileEntity(IBlockState state) {
-		return true;
-	}
+    /*
+     * Metadata
+     */
 
-	@Override
-	public int getPlacedMeta(final ItemStack stack, final World world, final BlockPos pos, final EnumFacing clickedBlock) {
-		return TileEntityMetadata.getItemDamage(stack);
-	}
+    @Override
+    public int getPlacedMeta(
+            ItemStack stack,
+            Level level,
+            BlockPos pos,
+            Direction clickedFace
+    ) {
+        return TileEntityMetadata.getItemDamage(stack);
+    }
 
-	@Override
-	public int getDroppedMeta(IBlockState state, final int tileMeta) {
-		return tileMeta;
-	}
+    @Override
+    public int getDroppedMeta(
+            BlockState state,
+            int tileMetadata
+    ) {
+        return tileMetadata;
+    }
 
-	@Override
-	public boolean canPlaceTorchOnTop(IBlockState state, IBlockAccess world, BlockPos pos) {
-		return true;
-	}
+    @Override
+    public String getDisplayName(ItemStack itemStack) {
+        int meta = TileEntityMetadata.getItemDamage(itemStack);
 
-	@Override
-	public void breakBlock(World world, BlockPos pos, IBlockState state) {
-		super.breakBlock(world, pos, state);
-		world.removeTileEntity(pos);
-	}
+        FenceDescription description = getDescription(meta);
 
-	@Override
-	public boolean isWood(final IBlockAccess world, final BlockPos pos) {
-		return true;
-	}
+        IPlankType firstType = description.getPlankType();
+        IPlankType secondType = description.getSecondaryPlankType();
 
-	@Override
-	public int getFlammability(final IBlockAccess world, final BlockPos pos, final EnumFacing face) {
-		return 20;
-	}
+        boolean twoTypes = firstType != secondType;
 
-	@Override
-	public boolean isFlammable(final IBlockAccess world, final BlockPos pos, final EnumFacing face) {
-		return true;
-	}
+        FenceType fenceType = description.getFenceType();
 
-	@Override
-	public int getFireSpreadSpeed(final IBlockAccess world, final BlockPos pos, final EnumFacing face) {
-		return 5;
-	}
+        return Translator.translateToLocalFormatted(
+                "extratrees.block.multifence"
+                        + (twoTypes ? "2" : "")
+                        + ".grammar",
+                fenceType.getPrefix(),
+                firstType.getDesignMaterialName(),
+                secondType.getDesignMaterialName()
+        );
+    }
 
-	@Override
-	public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
-		return BlockMetadata.getPickBlock(world, pos);
-	}
+    @Override
+    public ItemStack getCloneItemStack(
+            BlockState state,
+            HitResult target,
+            BlockGetter level,
+            BlockPos pos,
+            Player player
+    ) {
+        return BlockMetadata.getPickBlock(level, pos);
+    }
 
-	@Override
-	protected BlockStateContainer createBlockState() {
-		return new ExtendedBlockState(this, new IProperty[]{NORTH, EAST, WEST, SOUTH}, new IUnlistedProperty[]{UnlistedBlockPos.POS, UnlistedBlockAccess.BLOCKACCESS});
-	}
+    @Override
+    public List<ItemStack> getDrops(
+            BlockState state,
+            LootParams.Builder builder
+    ) {
+        BlockEntity blockEntity =
+                builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 
-	@Override
-	public IBlockState getExtendedState(IBlockState state, IBlockAccess world, BlockPos pos) {
-		return ((IExtendedBlockState) state).withProperty(UnlistedBlockPos.POS, pos).withProperty(UnlistedBlockAccess.BLOCKACCESS, world);
-	}
+        if (!(blockEntity instanceof TileEntityMetadata metadata)
+                || metadata.hasDroppedBlock()) {
+            return List.of();
+        }
 
-	@Override
-	public void getSubBlocks(CreativeTabs tab, NonNullList<ItemStack> itemList) {
-		for (FenceType type : FenceType.getValues()) {
-			itemList.add(WoodManager.getFence(VanillaPlanks.SPRUCE, VanillaPlanks.BIRCH, type, 1));
-		}
-	}
+        ItemStack drop = TileEntityMetadata.getItemStack(
+                this,
+                metadata.getTileMetadata()
+        );
 
-	@SideOnly(Side.CLIENT)
-	@Nullable
-	public TextureAtlasSprite getSprite(int meta, boolean secondary) {
-		FenceDescription desc = getDescription(meta);
-		if (desc != null) {
-			IPlankType type = secondary ? desc.getSecondaryPlankType() : desc.getPlankType();
-			return type.getSprite();
-		}
-		return null;
-	}
+        return drop.isEmpty() ? List.of() : List.of(drop);
+    }
 
-	@Override
-	public String getDisplayName(ItemStack itemStack) {
-		int meta = TileEntityMetadata.getItemDamage(itemStack);
-		IPlankType typeFirst = this.getDescription(meta).getPlankType();
-		IPlankType typeSecond = this.getDescription(meta).getSecondaryPlankType();
-		boolean twoTypes = typeFirst != typeSecond;
-		FenceType fenceType = this.getDescription(meta).getFenceType();
+    /*
+     * Fence behavior
+     */
 
-		return Translator.translateToLocal("extratrees.block.multifence" + (twoTypes ? "2" : "") + ".grammar",
-			fenceType.getPrefix(),
-			typeFirst.getDesignMaterialName(),
-			typeSecond.getDesignMaterialName());
-	}
+    @Override
+    public boolean connectsTo(
+            BlockState state,
+            boolean isSideSolid,
+            Direction direction
+    ) {
+        if (state.is(this)) {
+            return true;
+        }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerStateMapper() {
-		ResourceLocation registryName = getRegistryName();
-		ModelLoader.setCustomStateMapper(this, new DefaultStateMapper(registryName));
-		ModelManager.registerCustomBlockModel(new BlockModelEntry(
-			new ModelResourceLocation(registryName, "normal"),
-			new ModelResourceLocation(registryName, "inventory"),
-			new ModelMultiFence(), this
-		));
-	}
+        if (state.getBlock() instanceof IBlockFence) {
+            return true;
+        }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, new FenceMeshDefinition());
-	}
+        if (state.getBlock() instanceof FenceBlock
+                || state.getBlock() instanceof FenceGateBlock) {
+            return true;
+        }
 
-	private class FenceMeshDefinition implements ItemMeshDefinition {
+        if (state.is(Blocks.MELON)
+                || state.is(Blocks.PUMPKIN)
+                || state.is(Blocks.CARVED_PUMPKIN)
+                || state.is(Blocks.JACK_O_LANTERN)) {
+            return false;
+        }
 
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			return new ModelResourceLocation(getRegistryName(), "inventory");
-		}
-	}
+        return isSideSolid;
+    }
+
+    /*
+     * Fire properties
+     */
+
+    @Override
+    public int getFlammability(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            Direction direction
+    ) {
+        return 20;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            Direction direction
+    ) {
+        return 5;
+    }
+
+    /*
+     * Custom model
+     */
+
+    @OnlyIn(Dist.CLIENT)
+    @Nullable
+    public TextureAtlasSprite getSprite(
+            int meta,
+            boolean secondary
+    ) {
+        FenceDescription description = getDescription(meta);
+
+        if (description == null) {
+            return null;
+        }
+
+        IPlankType plankType = secondary
+                ? description.getSecondaryPlankType()
+                : description.getPlankType();
+
+        return plankType.getSprite();
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerStateMapper() {
+        ResourceLocation registryName =
+                BuiltInRegistries.BLOCK.getKey(this);
+
+        ModelResourceLocation blockModelLocation =
+                new ModelResourceLocation(registryName, "normal");
+
+        ModelResourceLocation itemModelLocation =
+                new ModelResourceLocation(registryName, "inventory");
+
+        ModelManager.registerCustomBlockModel(
+                new BlockModelEntry(
+                        blockModelLocation,
+                        itemModelLocation,
+                        new ModelMultiFence(),
+                        this
+                )
+        );
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(
+            Item item,
+            IModelManager manager
+    ) {
+        manager.registerItemModel(
+                item,
+                0,
+                Constants.EXTRA_TREES_MOD_ID,
+                "multifence"
+        );
+    }
 }

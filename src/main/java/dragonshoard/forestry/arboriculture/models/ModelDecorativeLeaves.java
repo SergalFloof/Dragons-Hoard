@@ -20,11 +20,11 @@ import net.minecraftforge.client.model.data.ModelData;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.core.models.ModelBlockCached;
-import dragonshoard.forestry.core.models.baker.ModelBaker;
 import dragonshoard.forestry.core.proxy.Proxies;
 
 @OnlyIn(Dist.CLIENT)
@@ -111,7 +111,7 @@ public class ModelDecorativeLeaves extends ModelBlockCached<BlockDecorativeLeave
             BlockDecorativeLeaves block,
             ModelData extraData,
             Key key,
-            ModelBaker baker,
+            IModelBaker baker,
             boolean inventory
     ) {
         TreeDefinition treeDefinition = key.definition;

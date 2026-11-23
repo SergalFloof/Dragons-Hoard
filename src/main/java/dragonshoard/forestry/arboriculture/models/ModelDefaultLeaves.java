@@ -7,7 +7,6 @@ import java.util.Objects;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
@@ -21,11 +20,11 @@ import net.minecraftforge.client.model.data.ModelData;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.core.models.ModelBlockCached;
-import dragonshoard.forestry.core.models.baker.ModelBaker;
 import dragonshoard.forestry.core.proxy.Proxies;
 
 @OnlyIn(Dist.CLIENT)
@@ -116,7 +115,7 @@ public class ModelDefaultLeaves extends ModelBlockCached<BlockDefaultLeaves, Mod
             BlockDefaultLeaves block,
             ModelData extraData,
             Key key,
-            ModelBaker baker,
+            IModelBaker baker,
             boolean inventory
     ) {
         TreeDefinition treeDefinition = key.definition;
