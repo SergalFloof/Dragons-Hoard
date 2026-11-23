@@ -113,29 +113,29 @@ public class Forestry {
 	private static PacketHandler packetHandler;
 
 
-public Forestry(IEventBus modEventBus) {
-    instance = this;
+	public Forestry(IEventBus modEventBus) {
+		instance = this;
 
-    // Register blocks.
-    BlockRegistration.register(modEventBus);
-    BotanyBlockRegistration.register(modEventBus);
+		// Register blocks.
+		BlockRegistration.register(modEventBus);
+		BotanyBlockRegistration.register(modEventBus);
 
-    // Register villagers and entities.
-    VillagerRegistration.register(modEventBus);
-    EntityRegistration.register(modEventBus);
+		// Register villagers and entities.
+		VillagerRegistration.register(modEventBus);
+		EntityRegistration.register(modEventBus);
 
-    // Register items.
-    ItemRegistration.register(modEventBus);
-    BotanyItemRegistration.register(modEventBus);
+		// Register items.
+		ItemRegistration.register(modEventBus);
+		BotanyItemRegistration.register(modEventBus);
 
-    // Register block entities.
-    BlockEntityRegistration.register(modEventBus);
-    BotanyBlockEntityRegistration.register(modEventBus);
+		// Register block entities.
+		BlockEntityRegistration.register(modEventBus);
+		BotanyBlockEntityRegistration.register(modEventBus);
 
-    // Initialize the Forestry API.
-    ForestryAPI.instance = this;
-    ForestryAPI.forestryConstants = new Constants();
-    ForestryAPI.errorStateRegistry = new ErrorStateRegistry();
+		// Initialize the Forestry API.
+		ForestryAPI.instance = this;
+		ForestryAPI.forestryConstants = new Constants();
+		ForestryAPI.errorStateRegistry = new ErrorStateRegistry();
 
 
 		ClimateManager.climateRoot =
@@ -147,8 +147,8 @@ public Forestry(IEventBus modEventBus) {
 
 		// Configuration.
 		configFolder = FMLPaths.CONFIGDIR.get()
-		        .resolve(Constants.MOD_ID)
-		        .toFile();
+				.resolve(Constants.MOD_ID)
+				.toFile();
 
 		Config.registerConfigs();
 		GameMode.registerConfigs();
@@ -205,9 +205,6 @@ public Forestry(IEventBus modEventBus) {
 		}
 
 		// Only register blocks after module APIs are initialized.
-		BlockRegistration.register(modEventBus);
-		VillagerRegistration.register(modEventBus);
-		EntityRegistration.register(modEventBus);
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(ColourProperties::registerReloadListener);
@@ -220,20 +217,10 @@ public Forestry(IEventBus modEventBus) {
 				);
 
 		// Register the remaining deferred registries.
-		ItemRegistration.register(modEventBus);
-
-		BlockEntityRegistration.register(modEventBus);
 		MenuRegistry.register(modEventBus);
 		FluidRegistration.register(modEventBus);
-		
-		ItemRegistration.register(modEventBus);
-		BotanyItemRegistration.register(modEventBus);
-		
-		BlockEntityRegistration.register(modEventBus);
-		BotanyBlockEntityRegistration.register(modEventBus);
-
 		LootFunctionRegistration.register(modEventBus);
-		
+
 		CreativeTabForestry.register(modEventBus);
 
 		// Register common event handlers.
@@ -264,34 +251,34 @@ public Forestry(IEventBus modEventBus) {
 	 * stages.
 	 */
 
-private void commonSetup(FMLCommonSetupEvent event) {
-    event.enqueueWork(() -> {
-        ModuleCore.initializeRegistries();
-        ModuleFluids.initializeRegistries();
-        ModuleFood.initializeRegistries();
-        ModuleCultivation.initializeRegistries();
-        ModuleWorktable.initializeRegistries();
+	private void commonSetup(FMLCommonSetupEvent event) {
+		event.enqueueWork(() -> {
+			ModuleCore.initializeRegistries();
+			ModuleFluids.initializeRegistries();
+			ModuleFood.initializeRegistries();
+			ModuleCultivation.initializeRegistries();
+			ModuleWorktable.initializeRegistries();
 
-        dragonshoard.forestry.arboriculture.WoodAccess.getInstance()
-                .registerForestryBlocks();
+			dragonshoard.forestry.arboriculture.WoodAccess.getInstance()
+			.registerForestryBlocks();
 
-        // Initialize the active game mode before module pre-initialization.
-        String gameMode = Config.gameMode;
-        Preconditions.checkNotNull(gameMode);
+			// Initialize the active game mode before module pre-initialization.
+			String gameMode = Config.gameMode;
+			Preconditions.checkNotNull(gameMode);
 
-        ForestryAPI.activeMode = new GameMode(gameMode);
+			ForestryAPI.activeMode = new GameMode(gameMode);
 
-        InternalModuleHandler handler =
-                ModuleManager.getInternalHandler();
+			InternalModuleHandler handler =
+					ModuleManager.getInternalHandler();
 
-        handler.runPreInit(FMLEnvironment.dist);
-        handler.runInit();
+			handler.runPreInit(FMLEnvironment.dist);
+			handler.runInit();
 
-        AdvancementManager.registerTriggers();
+			AdvancementManager.registerTriggers();
 
-        Proxies.common.registerTickHandlers();
-    });
-}
+			Proxies.common.registerTickHandlers();
+		});
+	}
 
 
 	/**
@@ -301,146 +288,146 @@ private void commonSetup(FMLCommonSetupEvent event) {
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			event.enqueueWork(() -> {
 				MenuScreens.<ContainerWorktable, GuiWorktable>register(
-                        MenuRegistry.WORKTABLE.get(),
-                        GuiWorktable::new
-                );
-                MenuScreens.<ContainerEscritoire, GuiEscritoire>register(
-                        MenuRegistry.ESCRITOIRE.get(),
-                        GuiEscritoire::new
-                );
-                MenuScreens.<ContainerBottler, GuiBottler>register(
-                        MenuRegistry.BOTTLER.get(),
-                        GuiBottler::new
-                );
-                MenuScreens.<ContainerCarpenter, GuiCarpenter>register(
-                        MenuRegistry.CARPENTER.get(),
-                        GuiCarpenter::new
-                );
-                MenuScreens.<ContainerCentrifuge, GuiCentrifuge>register(
-                        MenuRegistry.CENTRIFUGE.get(),
-                        GuiCentrifuge::new
-                );
-                MenuScreens.<ContainerFabricator, GuiFabricator>register(
-                        MenuRegistry.FABRICATOR.get(),
-                        GuiFabricator::new
-                );
-                MenuScreens.<ContainerFermenter, GuiFermenter>register(
-                        MenuRegistry.FERMENTER.get(),
-                        GuiFermenter::new
-                );
-                MenuScreens.<ContainerMoistener, GuiMoistener>register(
-                        MenuRegistry.MOISTENER.get(),
-                        GuiMoistener::new
-                );
-                MenuScreens.<ContainerRaintank, GuiRaintank>register(
-                        MenuRegistry.RAINTANK.get(),
-                        GuiRaintank::new
-                );
-                MenuScreens.<ContainerSqueezer, GuiSqueezer>register(
-                        MenuRegistry.SQUEEZER.get(),
-                        GuiSqueezer::new
-                );
-                MenuScreens.<ContainerStill, GuiStill>register(
-                        MenuRegistry.STILL.get(),
-                        GuiStill::new
-                );
-                ItemBlockRenderTypes.setRenderLayer(
-                        BlockRegistration.BEE_COMBS_0.get(),
-                        RenderType.cutout()
-                );
-                ItemBlockRenderTypes.setRenderLayer(
-                        BlockRegistration.BEE_COMBS_1.get(),
-                        RenderType.cutout()
-                );
-                Proxies.common.initRendering();
+						MenuRegistry.WORKTABLE.get(),
+						GuiWorktable::new
+						);
+				MenuScreens.<ContainerEscritoire, GuiEscritoire>register(
+						MenuRegistry.ESCRITOIRE.get(),
+						GuiEscritoire::new
+						);
+				MenuScreens.<ContainerBottler, GuiBottler>register(
+						MenuRegistry.BOTTLER.get(),
+						GuiBottler::new
+						);
+				MenuScreens.<ContainerCarpenter, GuiCarpenter>register(
+						MenuRegistry.CARPENTER.get(),
+						GuiCarpenter::new
+						);
+				MenuScreens.<ContainerCentrifuge, GuiCentrifuge>register(
+						MenuRegistry.CENTRIFUGE.get(),
+						GuiCentrifuge::new
+						);
+				MenuScreens.<ContainerFabricator, GuiFabricator>register(
+						MenuRegistry.FABRICATOR.get(),
+						GuiFabricator::new
+						);
+				MenuScreens.<ContainerFermenter, GuiFermenter>register(
+						MenuRegistry.FERMENTER.get(),
+						GuiFermenter::new
+						);
+				MenuScreens.<ContainerMoistener, GuiMoistener>register(
+						MenuRegistry.MOISTENER.get(),
+						GuiMoistener::new
+						);
+				MenuScreens.<ContainerRaintank, GuiRaintank>register(
+						MenuRegistry.RAINTANK.get(),
+						GuiRaintank::new
+						);
+				MenuScreens.<ContainerSqueezer, GuiSqueezer>register(
+						MenuRegistry.SQUEEZER.get(),
+						GuiSqueezer::new
+						);
+				MenuScreens.<ContainerStill, GuiStill>register(
+						MenuRegistry.STILL.get(),
+						GuiStill::new
+						);
+				ItemBlockRenderTypes.setRenderLayer(
+						BlockRegistration.BEE_COMBS_0.get(),
+						RenderType.cutout()
+						);
+				ItemBlockRenderTypes.setRenderLayer(
+						BlockRegistration.BEE_COMBS_1.get(),
+						RenderType.cutout()
+						);
+				Proxies.common.initRendering();
 				Proxies.common.registerModels();
 				MenuScreens.register(MenuRegistry.FARM.get(), GuiFarm::new);
 				MenuScreens.<ContainerAlveary, GuiAlveary>register(
 						MenuRegistry.ALVEARY.get(),
 						GuiAlveary::new
-				);
-                MenuScreens.<ContainerBeeHousing, GuiBeeHousing<ContainerBeeHousing>>register(
-                        MenuRegistry.APIARY.get(),
-                        (menu, inventory, title) -> new GuiBeeHousing<>(
-                                menu.getTile(), menu, inventory, title,
-                                GuiBeeHousing.Icon.APIARY
-                        )
-                );
-                MenuScreens.<ContainerBeeHousing, GuiBeeHousing<ContainerBeeHousing>>register(
-                        MenuRegistry.BEE_HOUSE.get(),
-                        (menu, inventory, title) -> new GuiBeeHousing<>(
-                                menu.getTile(), menu, inventory, title,
-                                GuiBeeHousing.Icon.BEE_HOUSE
-                        )
-                );
+						);
+				MenuScreens.<ContainerBeeHousing, GuiBeeHousing<ContainerBeeHousing>>register(
+						MenuRegistry.APIARY.get(),
+						(menu, inventory, title) -> new GuiBeeHousing<>(
+								menu.getTile(), menu, inventory, title,
+								GuiBeeHousing.Icon.APIARY
+								)
+						);
+				MenuScreens.<ContainerBeeHousing, GuiBeeHousing<ContainerBeeHousing>>register(
+						MenuRegistry.BEE_HOUSE.get(),
+						(menu, inventory, title) -> new GuiBeeHousing<>(
+								menu.getTile(), menu, inventory, title,
+								GuiBeeHousing.Icon.BEE_HOUSE
+								)
+						);
 				MenuScreens.<ContainerEnginePeat, GuiEnginePeat>register(
 						MenuRegistry.PEAT_ENGINE.get(),
 						(menu, inventory, title) -> new GuiEnginePeat(menu, inventory, title)
-				);
+						);
 				MenuScreens.<ContainerEngineBiogas, GuiEngineBiogas>register(
 						MenuRegistry.BIOGAS_ENGINE.get(),
 						(menu, inventory, title) -> new GuiEngineBiogas(menu, inventory, title)
-				);
+						);
 				MenuScreens.<dragonshoard.forestry.core.gui.ContainerAnalyzer, GuiAnalyzer>register(
 						MenuRegistry.ANALYZER.get(),
 						(menu, inventory, title) -> new GuiAnalyzer(menu, inventory, title)
-				);
+						);
 				MenuScreens.<ContainerDatabase, GuiDatabase>register(
 						MenuRegistry.DATABASE.get(),
 						GuiDatabase::new
-				);
+						);
 				MenuScreens.<ContainerAlyzer, GuiAlyzer>register(
 						MenuRegistry.PORTABLE_ANALYZER.get(),
 						GuiAlyzer::new
-				);
+						);
 				MenuScreens.<ContainerSolderingIron, GuiSolderingIron>register(
 						MenuRegistry.SOLDERING_IRON.get(),
 						GuiSolderingIron::new
-				);
+						);
 
 				MenuScreens.<ContainerNaturalistInventory, GuiNaturalistInventory<ContainerNaturalistInventory>>register(
-                        MenuRegistry.NATURALIST_CHEST.get(),
-                        (menu, inventory, title) -> {
-                            FactoryDiagnostics.log(
-                                    "Naturalist chest screen factory: tile="
-                                            + menu.getTile().getClass().getName()
-                                            + ", speciesRoot="
-                                            + (menu.getTile().getSpeciesRoot() == null
-                                                    ? "null"
-                                                    : menu.getTile().getSpeciesRoot().getClass().getName())
-                                            + ", page=" + menu.getSelectedPage()
-                            );
-                            try {
-                                GuiNaturalistInventory<ContainerNaturalistInventory> screen =
-                                        new GuiNaturalistInventory<>(
-                                                menu.getTile().getSpeciesRoot(),
-                                                inventory.player,
-                                                menu,
-                                                menu.getSelectedPage(),
-                                                5
-                                        );
-                                FactoryDiagnostics.log(
-                                        "Naturalist chest screen created: "
-                                                + screen.getClass().getName()
-                                );
-                                return screen;
-                            } catch (RuntimeException | Error exception) {
-                                FactoryDiagnostics.log(
-                                        "Naturalist chest screen creation failed: "
-                                                + exception.getClass().getName()
-                                                + ": " + exception.getMessage()
-                                );
-                                throw exception;
-                            }
-                        }
-                );
-                MenuScreens.<ContainerBackpack, GuiBackpack>register(
+						MenuRegistry.NATURALIST_CHEST.get(),
+						(menu, inventory, title) -> {
+							FactoryDiagnostics.log(
+									"Naturalist chest screen factory: tile="
+											+ menu.getTile().getClass().getName()
+											+ ", speciesRoot="
+											+ (menu.getTile().getSpeciesRoot() == null
+											? "null"
+													: menu.getTile().getSpeciesRoot().getClass().getName())
+											+ ", page=" + menu.getSelectedPage()
+									);
+							try {
+								GuiNaturalistInventory<ContainerNaturalistInventory> screen =
+										new GuiNaturalistInventory<>(
+												menu.getTile().getSpeciesRoot(),
+												inventory.player,
+												menu,
+												menu.getSelectedPage(),
+												5
+												);
+								FactoryDiagnostics.log(
+										"Naturalist chest screen created: "
+												+ screen.getClass().getName()
+										);
+								return screen;
+							} catch (RuntimeException | Error exception) {
+								FactoryDiagnostics.log(
+										"Naturalist chest screen creation failed: "
+												+ exception.getClass().getName()
+												+ ": " + exception.getMessage()
+										);
+								throw exception;
+							}
+						}
+						);
+				MenuScreens.<ContainerBackpack, GuiBackpack>register(
 						MenuRegistry.BACKPACK.get(),
 						(menu, inventory, title) ->
-								menu.getItemInventory().getContainerSize() > 15
-										? new GuiBackpackT2(menu, inventory, title)
-										: new GuiBackpack(menu, inventory, title)
-				);
+						menu.getItemInventory().getContainerSize() > 15
+						? new GuiBackpackT2(menu, inventory, title)
+								: new GuiBackpack(menu, inventory, title)
+						);
 			});
 		}
 	}
