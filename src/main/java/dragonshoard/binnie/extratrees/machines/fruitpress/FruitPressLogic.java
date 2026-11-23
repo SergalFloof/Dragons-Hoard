@@ -57,13 +57,13 @@ public class FruitPressLogic extends ComponentProcessSetCost implements IProcess
 		final int newProgress = (int) this.getProgress();
 		if(this.newItem)
 		{
-			final FluidStack tank = new FluidStack(output, output.amount/25);
+			final FluidStack tank = new FluidStack(output, output.getAmount() / 25);
 			this.getUtil().fillTank(FruitPressMachine.TANK_OUTPUT, tank);
 			this.newItem = false;
 		}
 		while (this.lastProgress + 4 <= newProgress) {
 			final int change = newProgress - this.lastProgress;
-			final int amount = output.amount * change / 100;
+			final int amount = output.getAmount() * change / 100;
 			final FluidStack tank = new FluidStack(output, amount);
 			this.getUtil().fillTank(FruitPressMachine.TANK_OUTPUT, tank);
 			this.lastProgress += 4;

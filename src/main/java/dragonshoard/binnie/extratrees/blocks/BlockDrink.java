@@ -1,42 +1,19 @@
+
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.binnie.extratrees.tiles.TileEntityDrink;
-import net.minecraft.block.BlockContainer;
-import net.minecraft.block.material.Material;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.World;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
-public class BlockDrink extends BlockContainer {
-	public BlockDrink() {
-		super(Material.GLASS);
-		this.setRegistryName("drink");
-		this.setCreativeTab(CreativeTabs.TOOLS);
-	}
+public class BlockDrink extends Block {
 
-	/*@Override
-	@SideOnly(Side.CLIENT)
-	public int getRenderBlockPass() {
-		return 1;
-	}*/
-
-	@Override
-	public TileEntity createNewTileEntity(final World p_149915_1_, final int p_149915_2_) {
-		return new TileEntityDrink();
-	}
-
-	/*@Override
-	public int getRenderType() {
-		return ModuleAlcohol.drinkRendererID;
-	}
-
-	@Override
-	public boolean isNormalCube() {
-		return false;
-	}
-
-	@Override
-	public boolean isOpaqueCube() {
-		return true;
-	}*/
+    public BlockDrink() {
+        super(
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.NONE)
+                        .strength(0.3F)
+                        .sound(SoundType.GLASS)
+        );
+    }
 }

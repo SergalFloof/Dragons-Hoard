@@ -1,100 +1,150 @@
+
 package dragonshoard.binnie.extratrees.machines.lumbermill.recipes;
 
-import dragonshoard.binnie.core.util.OreDictionaryUtil;
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillManager;
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillRecipe;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
+
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
 
 public class LumbermillRecipeManager implements ILumbermillManager {
-	private static final Multimap<Item, ILumbermillRecipe> recipes = ArrayListMultimap.create();
-	private static final InventoryCrafting FAKE_CRAFT_INV = new FakeInventoryCrafting();
 
-	public static ItemStack getPlankProduct(ItemStack logStack, World world) {
-		Item logItem = logStack.getItem();
-		for (ILumbermillRecipe recipe : recipes.get(logItem)) {
-			if (recipe.getInput().isItemEqual(logStack)) {
-				return recipe.getOutput().copy();
-			}
-		}
+    private static final Multimap<Item, ILumbermillRecipe> recipes =
+            ArrayListMultimap.create();
 
-		if (OreDictionaryUtil.hasOreName(logStack, "logWood")) {
-			return getRecipeWithPlanksOutput(logStack.copy(), world);
-		}
+    private static final TransientCraftingContainer FAKE_CRAFT_INV =
+            new FakeInventoryCrafting();
 
-		return ItemStack.EMPTY;
-	}
+    public static ItemStack getPlankProduct(
+            final ItemStack logStack,
+            final Level world
+    ) {
+        if (logStack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
 
-	public static ItemStack getRecipeWithPlanksOutput(ItemStack logStack, @Nullable World world) {
-		FAKE_CRAFT_INV.clear();
-		FAKE_CRAFT_INV.setInventorySlotContents(0, logStack);
-		for (IRecipe recipe : ForgeRegistries.RECIPES.getValuesCollection()) {
-			try {
-				//noinspection ConstantConditions
-				if (recipe.matches(FAKE_CRAFT_INV, world)) {
-					ItemStack recipeOutput = recipe.getCraftingResult(FAKE_CRAFT_INV);
-					if (!recipeOutput.isEmpty()) {
-						if (OreDictionaryUtil.hasOreName(recipeOutput, "plankWood")) {
-							return recipeOutput;
-						}
-					}
-				}
-			} catch (RuntimeException | LinkageError ignored) {
+        final Item logItem = logStack.getItem();
 
-			}
-		}
-		return ItemStack.EMPTY;
-	}
+        for (final ILumbermillRecipe recipe : recipes.get(logItem)) {
+            if (ItemStack.isSameItem(recipe.getInput(), logStack)) {
+                return recipe.getOutput().copy();
+            }
+        }
 
-	@Override
-	public void addRecipe(ItemStack input, ItemStack output) {
-		Item logItem = input.getItem();
-		recipes.put(logItem, new LumbermillRecipe(input, output));
-	}
+        if (logStack.is(ItemTags.LOGS)) {
+            return getRecipeWithPlanksOutput(logStack.copy(), world);
+        }
 
-	@Override
-	public boolean addRecipe(ILumbermillRecipe recipe) {
-		Item item = recipe.getInput().getItem();
-		return recipes.put(item, recipe);
-	}
+        return ItemStack.EMPTY;
+    }
 
-	@Override
-	public boolean removeRecipe(ILumbermillRecipe recipe) {
-		Item item = recipe.getInput().getItem();
-		return recipes.get(item).remove(recipe);
-	}
+    public static ItemStack getRecipeWithPlanksOutput(
+            final ItemStack logStack,
+            @Nullable final Level world
+    ) {
+        if (world == null || logStack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
 
-	@Override
-	public Collection<ILumbermillRecipe> recipes() {
-		return recipes.values();
-	}
+        FAKE_CRAFT_INV.clearContent();
+        FAKE_CRAFT_INV.setItem(0, logStack);
 
-	private static class FakeCraftingHandler extends Container {
-		@Override
-		public void onCraftMatrixChanged(IInventory inventoryIn) {
-		}
+        final Collection<CraftingRecipe> craftingRecipes =
+                world.getRecipeManager().getRecipesFor(
+                        RecipeType.CRAFTING,
+                        FAKE_CRAFT_INV,
+                        world
+                );
 
-		@Override
-		public boolean canInteractWith(EntityPlayer playerIn) {
-			return false;
-		}
-	}
+        for (final CraftingRecipe recipe : craftingRecipes) {
+            try {
+                if (recipe.matches(FAKE_CRAFT_INV, world)) {
+                    final ItemStack recipeOutput =
+                            recipe.assemble(
+                                    FAKE_CRAFT_INV,
+                                    world.registryAccess()
+                            );
 
-	private static class FakeInventoryCrafting extends InventoryCrafting {
-		public FakeInventoryCrafting() {
-			super(new FakeCraftingHandler(), 3, 3);
-		}
-	}
+                    if (!recipeOutput.isEmpty()
+                            && recipeOutput.is(ItemTags.PLANKS)) {
+                        return recipeOutput;
+                    }
+                }
+            } catch (RuntimeException | LinkageError ignored) {
+                // Ignore recipes that cannot be evaluated by the fake inventory.
+            }
+        }
+
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public void addRecipe(
+            final ItemStack input,
+            final ItemStack output
+    ) {
+        final Item item = input.getItem();
+
+        recipes.put(
+                item,
+                new LumbermillRecipe(input, output)
+        );
+    }
+
+    @Override
+    public boolean addRecipe(final ILumbermillRecipe recipe) {
+        final Item item = recipe.getInput().getItem();
+        return recipes.put(item, recipe);
+    }
+
+    @Override
+    public boolean removeRecipe(final ILumbermillRecipe recipe) {
+        final Item item = recipe.getInput().getItem();
+        return recipes.get(item).remove(recipe);
+    }
+
+    @Override
+    public Collection<ILumbermillRecipe> recipes() {
+        return recipes.values();
+    }
+
+    private static class FakeCraftingHandler extends AbstractContainerMenu {
+
+        protected FakeCraftingHandler() {
+            super(null, -1);
+        }
+
+        @Override
+        public ItemStack quickMoveStack(
+                final Player player,
+                final int index
+        ) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(final Player player) {
+            return false;
+        }
+    }
+
+    private static class FakeInventoryCrafting extends TransientCraftingContainer {
+
+        public FakeInventoryCrafting() {
+            super(new FakeCraftingHandler(), 3, 3);
+        }
+    }
 }

@@ -1,167 +1,358 @@
+
 package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.ITitledWidget;
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.api.genetics.EnumTolerance;
+import dragonshoard.forestry.api.genetics.IAlleleTolerance;
+import dragonshoard.forestry.api.genetics.IIndividual;
+import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystIcons;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystPagePlugin;
+import dragonshoard.forestry.api.genetics.analyst.IBehaviourPlugin;
+import dragonshoard.forestry.api.genetics.analyst.IBiologyPlugin;
+import dragonshoard.forestry.api.genetics.analyst.IClimatePlugin;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflyEffect;
+import dragonshoard.forestry.api.lepidopterology.IButterfly;
+import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlIconDisplay;
-import dragonshoard.forestry.genetics.api.analyst.AnalystConstants;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystIcons;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystManager;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystPagePlugin;
-import dragonshoard.forestry.genetics.api.analyst.IBehaviourPlugin;
-import dragonshoard.forestry.genetics.api.analyst.IBiologyPlugin;
-import dragonshoard.forestry.genetics.api.analyst.IClimatePlugin;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.TimeUtil;
+import dragonshoard.forestry.core.utils.TimeUtil;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.forestry.api.genetics.EnumTolerance;
-import dragonshoard.forestry.api.genetics.IAlleleTolerance;
-import dragonshoard.forestry.api.genetics.IIndividual;
-import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
-import dragonshoard.forestry.api.lepidopterology.IAlleleButterflyEffect;
-import dragonshoard.forestry.api.lepidopterology.IButterfly;
-import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.ChatFormatting;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
 
 public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly> {
-	@Override
-	public boolean handles(IIndividual individual) {
-		return individual instanceof IButterfly;
-	}
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addAnalystPages(IButterfly individual, IWidget parent, IArea pageSize, List<ITitledWidget> analystPages, IAnalystManager analystManager) {
-		analystPages.add(analystManager.createClimatePage(parent, pageSize, individual, new ClimatePlugin()));
-		analystPages.add(new AnalystPageSpecimen(parent, pageSize, individual));
-		analystPages.add(analystManager.createBiologyPage(parent, pageSize, individual, new BiologyPlugin()));
-		analystPages.add(analystManager.createBehaviorPage(parent, pageSize, individual, new BehaviorPlugin()));
-	}
+    @Override
+    public boolean handles(IIndividual individual) {
+        return individual instanceof IButterfly;
+    }
 
-	private static class BiologyPlugin implements IBiologyPlugin<IButterfly> {
-		@Override
-		@SideOnly(Side.CLIENT)
-		public int addBiologyPages(IButterfly butterfly, IWidget parent, int y, IAnalystManager analystManager) {
-			IAnalystIcons icons = analystManager.getIcons();
-			if (butterfly.getGenome().getNocturnal()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconAllDay())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".allDay"));
-			} else if (butterfly.getGenome().getPrimary().isNocturnal()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconNight())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".night"));
-			} else {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconDaytime())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".day"));
-			}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void addAnalystPages(
+            IButterfly individual,
+            IWidget parent,
+            IArea pageSize,
+            List<ITitledWidget> analystPages,
+            IAnalystManager analystManager
+    ) {
+        analystPages.add(
+                analystManager.createClimatePage(
+                        parent, pageSize, individual, new ClimatePlugin()
+                )
+        );
 
-			if (!butterfly.getGenome().getTolerantFlyer()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 24, y, icons.getIconNoRain())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".notRain"));
-			} else {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 24, y, icons.getIconRain())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".rain"));
-			}
+        analystPages.add(
+                new AnalystPageSpecimen(parent, pageSize, individual)
+        );
 
-			if (butterfly.getGenome().getFireResist()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 48, y, icons.getIconNoFire())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".nonflammable"));
-			} else {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 48, y, icons.getIconFire())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".flammable"));
-			}
-			y += 30;
+        analystPages.add(
+                analystManager.createBiologyPage(
+                        parent, pageSize, individual, new BiologyPlugin()
+                )
+        );
 
-			int fertility = butterfly.getGenome().getFertility();
-			if (fertility > 1) {
-				new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".fertility.moths", fertility))
-					.setColor(parent.getColor());
-			} else {
-				new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".fertility.moth"))
-					.setColor(parent.getColor());
-			}
+        analystPages.add(
+                analystManager.createBehaviorPage(
+                        parent, pageSize, individual, new BehaviorPlugin()
+                )
+        );
+    }
 
-			y += 32;
-			float caterpillarMatureTime = Constants.SPAWN_KOEF * Math.round(butterfly.getGenome().getLifespan() / (butterfly.getGenome().getFertility() * 2));
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".caterpillarGestation"))
-				.setColor(parent.getColor());
+    private static class BiologyPlugin implements IBiologyPlugin<IButterfly> {
 
-			y += 12;
-			new ControlTextCentered(parent, y, TextFormatting.BOLD + TimeUtil.getMCDayString(caterpillarMatureTime))
-				.setColor(parent.getColor());
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public int addBiologyPages(
+                IButterfly butterfly,
+                IWidget parent,
+                int y,
+                IAnalystManager analystManager
+        ) {
+            IAnalystIcons icons = analystManager.getIcons();
 
-			y += 22;
-			int speed = (int) (20.0f * butterfly.getGenome().getSpeed());
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".flightSpeed"))
-				.setColor(parent.getColor());
+            if (butterfly.getGenome().getNocturnal()) {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2,
+                        y,
+                        icons.getIconAllDay()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".allDay"
+                        )
+                );
+            } else if (butterfly.getGenome().getPrimary().isNocturnal()) {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2,
+                        y,
+                        icons.getIconNight()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".night"
+                        )
+                );
+            } else {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2,
+                        y,
+                        icons.getIconDaytime()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".day"
+                        )
+                );
+            }
 
-			y += 12;
-			new ControlTextCentered(parent, y, TextFormatting.BOLD + Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".blocksPerSec", speed))
-				.setColor(parent.getColor());
-			y += 22;
-			return y;
-		}
-	}
+            if (!butterfly.getGenome().getTolerantFlyer()) {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2 + 24,
+                        y,
+                        icons.getIconNoRain()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".notRain"
+                        )
+                );
+            } else {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2 + 24,
+                        y,
+                        icons.getIconRain()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".rain"
+                        )
+                );
+            }
 
-	private static class BehaviorPlugin implements IBehaviourPlugin<IButterfly> {
+            if (butterfly.getGenome().getFireResist()) {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2 + 48,
+                        y,
+                        icons.getIconNoFire()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".nonflammable"
+                        )
+                );
+            } else {
+                new ControlIconDisplay(
+                        parent,
+                        (parent.getWidth() - 64) / 2 + 48,
+                        y,
+                        icons.getIconFire()
+                ).addTooltip(
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".flammable"
+                        )
+                );
+            }
 
-		@Override
-		public int addBehaviourPages(IButterfly individual, IWidget parent, int y) {
-			IButterflyGenome genome = individual.getGenome();
-			String metabolismAlleleName = ExtraTrees.mothBreedingSystem.getAlleleName(EnumButterflyChromosome.METABOLISM, genome.getActiveAllele(EnumButterflyChromosome.METABOLISM));
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".metabolism", metabolismAlleleName))
-				.setColor(parent.getColor());
-			y += 20;
+            y += 30;
 
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".pollinatesNearby") + '\n' + genome.getFlowerProvider().getDescription())
-				.setColor(parent.getColor());
-			y += 20;
+            int fertility = butterfly.getGenome().getFertility();
 
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".everyTime", TimeUtil.getTimeString(1500)))
-				.setColor(parent.getColor());
-			y += 22;
+            if (fertility > 1) {
+                new ControlTextCentered(
+                        parent,
+                        y,
+                        Translator.translateToLocalFormatted(
+                                AnalystConstants.BIOLOGY_KEY + ".fertility.moths",
+                                fertility
+                        )
+                ).setColor(parent.getColor());
+            } else {
+                new ControlTextCentered(
+                        parent,
+                        y,
+                        Translator.translateToLocal(
+                                AnalystConstants.BIOLOGY_KEY + ".fertility.moth"
+                        )
+                ).setColor(parent.getColor());
+            }
 
-			IAlleleButterflyEffect effect2 = genome.getEffect();
-			if (!effect2.getUID().contains("None")) {
-				String effectDesc2 = Translator.translateToLocalOrBlank("binniecore.allele." + effect2.getUID() + ".desc");
-				String loc2 = effectDesc2.isEmpty()
-					? Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".effect", effect2.getAlleleName())
-					: effectDesc2;
+            y += 32;
 
-				new ControlText(parent, new Area(4, y, parent.getWidth() - 8, 0), loc2, TextJustification.TOP_CENTER)
-					.setColor(parent.getColor());
-			}
-			return y;
-		}
-	}
+            float caterpillarMatureTime = Constants.SPAWN_KOEF
+                    * Math.round(
+                            butterfly.getGenome().getLifespan()
+                                    / (butterfly.getGenome().getFertility() * 2)
+                    );
 
-	private static class ClimatePlugin implements IClimatePlugin<IButterfly> {
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    Translator.translateToLocal(
+                            AnalystConstants.BIOLOGY_KEY + ".caterpillarGestation"
+                    )
+            ).setColor(parent.getColor());
 
-		@Override
-		public EnumTolerance getTemperatureTolerance(IButterfly butterfly) {
-			IButterflyGenome genome = butterfly.getGenome();
-			IAlleleTolerance tolerance = (IAlleleTolerance) genome.getActiveAllele(EnumButterflyChromosome.TEMPERATURE_TOLERANCE);
-			return tolerance.getValue();
-		}
+            y += 12;
 
-		@Override
-		public EnumTolerance getHumidityTolerance(IButterfly butterfly) {
-			IButterflyGenome genome = butterfly.getGenome();
-			IAlleleTolerance tolerance = (IAlleleTolerance) genome.getActiveAllele(EnumButterflyChromosome.HUMIDITY_TOLERANCE);
-			return tolerance.getValue();
-		}
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    ChatFormatting.BOLD
+                            + TimeUtil.getMCDayString(caterpillarMatureTime)
+            ).setColor(parent.getColor());
 
-		@Override
-		public boolean showHumiditySection() {
-			return true;
-		}
-	}
+            y += 22;
+
+            int speed = (int) (20.0F * butterfly.getGenome().getSpeed());
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    Translator.translateToLocal(
+                            AnalystConstants.BIOLOGY_KEY + ".flightSpeed"
+                    )
+            ).setColor(parent.getColor());
+
+            y += 12;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    ChatFormatting.BOLD
+                            + Translator.translateToLocalFormatted(
+                                    AnalystConstants.BIOLOGY_KEY + ".blocksPerSec",
+                                    speed
+                            )
+            ).setColor(parent.getColor());
+
+            y += 22;
+
+            return y;
+        }
+    }
+
+    private static class BehaviorPlugin implements IBehaviourPlugin<IButterfly> {
+
+        @Override
+        public int addBehaviourPages(
+                IButterfly individual,
+                IWidget parent,
+                int y
+        ) {
+            IButterflyGenome genome = individual.getGenome();
+
+            String metabolismAlleleName =
+                    ExtraTrees.mothBreedingSystem.getAlleleName(
+                            EnumButterflyChromosome.METABOLISM,
+                            genome.getActiveAllele(
+                                    EnumButterflyChromosome.METABOLISM
+                            )
+                    );
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    Translator.translateToLocalFormatted(
+                            AnalystConstants.BEHAVIOUR_KEY + ".metabolism",
+                            metabolismAlleleName
+                    )
+            ).setColor(parent.getColor());
+
+            y += 20;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    Translator.translateToLocal(
+                            AnalystConstants.BEHAVIOUR_KEY + ".pollinatesNearby"
+                    ) + '\n' + genome.getFlowerProvider().getDescription()
+            ).setColor(parent.getColor());
+
+            y += 20;
+
+            new ControlTextCentered(
+                    parent,
+                    y,
+                    Translator.translateToLocalFormatted(
+                            AnalystConstants.BEHAVIOUR_KEY + ".everyTime",
+                            TimeUtil.getTimeString(1500)
+                    )
+            ).setColor(parent.getColor());
+
+            y += 22;
+
+            IAlleleButterflyEffect effect = genome.getEffect();
+
+            if (!effect.getUID().contains("None")) {
+            	String effectKey = "binniecore.allele." + effect.getUID() + ".desc";
+
+            	String effectDescription = Translator.canTranslateToLocal(effectKey)
+            	        ? Translator.translateToLocal(effectKey)
+            	        : "";
+
+                String localizedEffect = effectDescription.isEmpty()
+                        ? Translator.translateToLocalFormatted(
+                                AnalystConstants.BEHAVIOUR_KEY + ".effect",
+                                effect.getAlleleName()
+                        )
+                        : effectDescription;
+
+                new ControlText(
+                        parent,
+                        new Area(4, y, parent.getWidth() - 8, 0),
+                        localizedEffect,
+                        TextJustification.TOP_CENTER
+                ).setColor(parent.getColor());
+            }
+
+            return y;
+        }
+    }
+
+    private static class ClimatePlugin implements IClimatePlugin<IButterfly> {
+
+        @Override
+        public EnumTolerance getTemperatureTolerance(IButterfly butterfly) {
+            IButterflyGenome genome = butterfly.getGenome();
+
+            IAlleleTolerance tolerance = (IAlleleTolerance)
+                    genome.getActiveAllele(
+                            EnumButterflyChromosome.TEMPERATURE_TOLERANCE
+                    );
+
+            return tolerance.getValue();
+        }
+
+        @Override
+        public EnumTolerance getHumidityTolerance(IButterfly butterfly) {
+            IButterflyGenome genome = butterfly.getGenome();
+
+            IAlleleTolerance tolerance = (IAlleleTolerance)
+                    genome.getActiveAllele(
+                            EnumButterflyChromosome.HUMIDITY_TOLERANCE
+                    );
+
+            return tolerance.getValue();
+        }
+
+        @Override
+        public boolean showHumiditySection() {
+            return true;
+        }
+    }
 }

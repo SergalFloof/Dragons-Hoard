@@ -4,7 +4,7 @@ import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.core.IControlValue;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotBase;
 import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class ControlSlotGlassware extends ControlSlotBase implements IControlValue<GlasswareType> {
 	private GlasswareType glasswareType;

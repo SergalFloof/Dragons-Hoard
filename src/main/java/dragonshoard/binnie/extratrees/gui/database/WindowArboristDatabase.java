@@ -1,10 +1,19 @@
+
 package dragonshoard.binnie.extratrees.gui.database;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.gui.IArea;
+import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.binnie.extratrees.wood.WoodManager;
+
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.api.design.IDesignMaterial;
+import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
+
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
+import dragonshoard.forestry.core.gui.database.ControlItemStackOption;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.IDatabaseMode;
 import dragonshoard.forestry.core.gui.database.ModeWidgets;
@@ -17,101 +26,208 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.forestry.design.api.IDesignMaterial;
-import dragonshoard.forestry.genetics.api.ITreeBreedingSystem;
-import dragonshoard.binnie.core.gui.database.ControlItemStackOption;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
-import dragonshoard.forestry.api.arboriculture.TreeManager;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.core.utils.Translator;
+
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class WindowArboristDatabase extends WindowAbstractDatabase {
-	public static Window create(EntityPlayer player, Side side, boolean master) {
-		return new WindowArboristDatabase(player, side, master);
-	}
 
-	private WindowArboristDatabase(EntityPlayer player, Side side, boolean master) {
-		super(player, side, master, dragonshoard.binnie.GENETICS.getSystem(TreeManager.treeRoot), 120);
-	}
+    public static Window create(Player player, Dist side, boolean master) {
+        return new WindowArboristDatabase(player, side, master);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	protected void addTabs() {
-		new PageSpeciesOverview(this.getInfoPages(Mode.SPECIES), new DatabaseTab(ExtraTrees.instance, "species.overview"));
-		new PageSpeciesTreeGenome(this.getInfoPages(Mode.SPECIES), new DatabaseTab(ExtraTrees.instance, "species.genome"));
-		new PageSpeciesClassification(this.getInfoPages(Mode.SPECIES), new DatabaseTab(ExtraTrees.instance, "species.classification"));
-		new PageSpeciesResultant(this.getInfoPages(Mode.SPECIES), new DatabaseTab(ExtraTrees.instance, "species.resultant"));
-		new PageSpeciesMutations(this.getInfoPages(Mode.SPECIES), new DatabaseTab(ExtraTrees.instance, "species.further"));
-		new PageBranchOverview(this.getInfoPages(Mode.BRANCHES), new DatabaseTab(ExtraTrees.instance, "branches.overview"));
-		new PageBranchSpecies(this.getInfoPages(Mode.BRANCHES), new DatabaseTab(ExtraTrees.instance, "branches.species"));
-		new PageBreeder(this.getInfoPages(Mode.BREEDER), this.getUsername(), new DatabaseTab(ExtraTrees.instance, "breeder"));
-		this.createMode(TreeMode.FRUIT, new ModeWidgets(TreeMode.FRUIT, this, (area, modePage) -> {
-			ControlListBox<ItemStack> controlListBox = new ModeControlListBox(modePage, area);
-			ITreeBreedingSystem breedingSystem = this.getBreedingSystem();
-			controlListBox.setOptions(breedingSystem.getAllFruits());
-			return controlListBox;
-		}));
-		this.createMode(TreeMode.WOOD, new ModeWidgets(TreeMode.WOOD, this, (area, modePage) -> {
-			ControlListBox<ItemStack> controlListBox = new ModeControlListBox(modePage, area);
-			ITreeBreedingSystem breedingSystem = this.getBreedingSystem();
-			controlListBox.setOptions(breedingSystem.getAllWoods());
-			return controlListBox;
-		}));
-		this.createMode(TreeMode.PLANKS, new ModeWidgets(TreeMode.PLANKS, this, (area, modePage) -> {
-			ControlListBox<ItemStack> controlListBox = new ModeControlListBox(modePage, area);
-			List<ItemStack> planks = WoodManager.getAllPlankTypes().stream().map(IDesignMaterial::getStack).collect(Collectors.toList());
-			controlListBox.setOptions(planks);
-			return controlListBox;
-		}));
-		new PageFruit(this.getInfoPages(TreeMode.FRUIT), new DatabaseTab(ExtraTrees.instance, "fruit.natural"), true);
-		new PageFruit(this.getInfoPages(TreeMode.FRUIT), new DatabaseTab(ExtraTrees.instance, "fruit.potential"), false);
-		new PageWood(this.getInfoPages(TreeMode.WOOD), new DatabaseTab(ExtraTrees.instance, "wood.natural"));
-		new PagePlanksOverview(this.getInfoPages(TreeMode.PLANKS), new DatabaseTab(ExtraTrees.instance, "planks.overview"));
-		new PagePlanksTrees(this.getInfoPages(TreeMode.PLANKS), new DatabaseTab(ExtraTrees.instance, "planks.natural"));
-	}
+    private WindowArboristDatabase(Player player, Dist side, boolean master) {
+        super(
+                player,
+                side,
+                master,
+                Binnie.GENETICS.getSystem(TreeManager.treeRoot),
+                120
+        );
+    }
 
-	@Override
-	protected String getModId() {
-		return ExtraTrees.instance.getModId();
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    protected void addTabs() {
+        new PageSpeciesOverview(
+                this.getInfoPages(Mode.SPECIES),
+                new DatabaseTab(ExtraTrees.instance, "species.overview")
+        );
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "TreeDatabase";
-	}
+        new PageSpeciesTreeGenome(
+                this.getInfoPages(Mode.SPECIES),
+                new DatabaseTab(ExtraTrees.instance, "species.genome")
+        );
 
-	@Override
-	public ITreeBreedingSystem getBreedingSystem() {
-		return (ITreeBreedingSystem) super.getBreedingSystem();
-	}
+        new PageSpeciesClassification(
+                this.getInfoPages(Mode.SPECIES),
+                new DatabaseTab(ExtraTrees.instance, "species.classification")
+        );
 
-	enum TreeMode implements IDatabaseMode {
-		FRUIT,
-		WOOD,
-		PLANKS;
+        new PageSpeciesResultant(
+                this.getInfoPages(Mode.SPECIES),
+                new DatabaseTab(ExtraTrees.instance, "species.resultant")
+        );
 
-		@Override
-		public String getName() {
-			return Translator.translateToLocal("extratrees.gui.database.mode." + this.name().toLowerCase());
-		}
-	}
+        new PageSpeciesMutations(
+                this.getInfoPages(Mode.SPECIES),
+                new DatabaseTab(ExtraTrees.instance, "species.further")
+        );
 
-	private static class ModeControlListBox extends ControlListBox<ItemStack> {
-		public ModeControlListBox(ControlPage<IDatabaseMode> modePage, IArea area) {
-			super(modePage, area.xPos(), area.yPos(), area.width(), area.height(), 12);
-		}
+        new PageBranchOverview(
+                this.getInfoPages(Mode.BRANCHES),
+                new DatabaseTab(ExtraTrees.instance, "branches.overview")
+        );
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public IWidget createOption(ItemStack value, int y) {
-			return new ControlItemStackOption(this.getContent(), value, y);
-		}
-	}
+        new PageBranchSpecies(
+                this.getInfoPages(Mode.BRANCHES),
+                new DatabaseTab(ExtraTrees.instance, "branches.species")
+        );
+
+        new PageBreeder(
+                this.getInfoPages(Mode.BREEDER),
+                this.getUsername(),
+                new DatabaseTab(ExtraTrees.instance, "breeder")
+        );
+
+        this.createMode(
+                TreeMode.FRUIT,
+                new ModeWidgets(TreeMode.FRUIT, this, (area, modePage) -> {
+                    ControlListBox<ItemStack> controlListBox =
+                            new ModeControlListBox(modePage, area);
+
+                    ITreeBreedingSystem breedingSystem =
+                            this.getBreedingSystem();
+
+                    controlListBox.setOptions(
+                            breedingSystem.getAllFruits()
+                    );
+
+                    return controlListBox;
+                })
+        );
+
+        this.createMode(
+                TreeMode.WOOD,
+                new ModeWidgets(TreeMode.WOOD, this, (area, modePage) -> {
+                    ControlListBox<ItemStack> controlListBox =
+                            new ModeControlListBox(modePage, area);
+
+                    ITreeBreedingSystem breedingSystem =
+                            this.getBreedingSystem();
+
+                    controlListBox.setOptions(
+                            breedingSystem.getAllWoods()
+                    );
+
+                    return controlListBox;
+                })
+        );
+
+        this.createMode(
+                TreeMode.PLANKS,
+                new ModeWidgets(TreeMode.PLANKS, this, (area, modePage) -> {
+                    ControlListBox<ItemStack> controlListBox =
+                            new ModeControlListBox(modePage, area);
+
+                    List<ItemStack> planks = WoodManager.getAllPlankTypes()
+                            .stream()
+                            .map(IDesignMaterial::getStack)
+                            .toList();
+
+                    controlListBox.setOptions(planks);
+                    return controlListBox;
+                })
+        );
+
+        new PageFruit(
+                this.getInfoPages(TreeMode.FRUIT),
+                new DatabaseTab(ExtraTrees.instance, "fruit.natural"),
+                true
+        );
+
+        new PageFruit(
+                this.getInfoPages(TreeMode.FRUIT),
+                new DatabaseTab(ExtraTrees.instance, "fruit.potential"),
+                false
+        );
+
+        new PageWood(
+                this.getInfoPages(TreeMode.WOOD),
+                new DatabaseTab(ExtraTrees.instance, "wood.natural")
+        );
+
+        new PagePlanksOverview(
+                this.getInfoPages(TreeMode.PLANKS),
+                new DatabaseTab(ExtraTrees.instance, "planks.overview")
+        );
+
+        new PagePlanksTrees(
+                this.getInfoPages(TreeMode.PLANKS),
+                new DatabaseTab(ExtraTrees.instance, "planks.natural")
+        );
+    }
+
+    @Override
+    protected String getModId() {
+        return ExtraTrees.instance.getModId();
+    }
+
+    @Override
+    protected String getBackgroundTextureName() {
+        return "TreeDatabase";
+    }
+
+    @Override
+    public ITreeBreedingSystem getBreedingSystem() {
+        return (ITreeBreedingSystem) super.getBreedingSystem();
+    }
+
+    enum TreeMode implements IDatabaseMode {
+        FRUIT,
+        WOOD,
+        PLANKS;
+
+        @Override
+        public String getName() {
+            return Translator.translateToLocal(
+                    "extratrees.gui.database.mode."
+                            + this.name().toLowerCase()
+            );
+        }
+    }
+
+    private static class ModeControlListBox
+            extends ControlListBox<ItemStack> {
+
+        public ModeControlListBox(
+                ControlPage<IDatabaseMode> modePage,
+                IArea area
+        ) {
+            super(
+                    modePage,
+                    area.xPos(),
+                    area.yPos(),
+                    area.width(),
+                    area.height(),
+                    12
+            );
+        }
+
+        @Override
+        @OnlyIn(Dist.CLIENT)
+        public IWidget createOption(ItemStack value, int y) {
+            return new ControlItemStackOption(
+                    this.getContent(),
+                    value,
+                    y
+            );
+        }
+    }
 }

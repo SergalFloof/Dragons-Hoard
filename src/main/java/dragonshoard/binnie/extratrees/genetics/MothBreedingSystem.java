@@ -1,13 +1,14 @@
 package dragonshoard.binnie.extratrees.genetics;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
-import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.ITexture;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import dragonshoard.binnie.extratrees.ExtraTrees;
+import dragonshoard.forestry.api.core.genetics.IFieldKitPlugin;
+import dragonshoard.forestry.api.core.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -25,8 +26,7 @@ import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.Tolerance;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -39,7 +39,7 @@ public class MothBreedingSystem extends BreedingSystem {
 	}
 
 	@Override
-	public float getChance(final IMutation mutation, final EntityPlayer player, final IAlleleSpecies firstSpecies, final IAlleleSpecies secondSpecies) {
+	public float getChance(final IMutation mutation, final Player player, final IAlleleSpecies firstSpecies, final IAlleleSpecies secondSpecies) {
 		return 0.0f;
 	}
 
@@ -63,24 +63,24 @@ public class MothBreedingSystem extends BreedingSystem {
 		if (chromosome == EnumButterflyChromosome.METABOLISM) {
 			final int metabolism = ((IAlleleInteger) allele).getValue();
 			if (metabolism >= 19) {
-				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.highest");
+				return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.highest");
 			}
 			if (metabolism >= 16) {
-				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.higher");
+				return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.higher");
 			}
 			if (metabolism >= 13) {
-				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.high");
+				return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.high");
 			}
 			if (metabolism >= 10) {
-				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.normal");
+				return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.normal");
 			}
 			if (metabolism >= 7) {
-				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.slow");
+				return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.slow");
 			}
 			if (metabolism >= 4) {
-				return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.slower");
+				return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.slower");
 			}
-			return Translator.translateToLocal(ModId.EXTRA_TREES, "allele.metabolism.slowest");
+			return Translator.translateToLocal(ModId.EXTRA_TREES + "allele.metabolism.slowest");
 		} else {
 			if (chromosome == EnumButterflyChromosome.FERTILITY) {
 				final int metabolism = ((IAlleleInteger) allele).getValue();

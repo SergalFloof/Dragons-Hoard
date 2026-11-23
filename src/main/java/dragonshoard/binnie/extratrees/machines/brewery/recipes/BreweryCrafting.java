@@ -1,91 +1,137 @@
+
 package dragonshoard.binnie.extratrees.machines.brewery.recipes;
 
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryCrafting;
 import dragonshoard.forestry.api.core.INbtWritable;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryCrafting;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
 
 public class BreweryCrafting implements INbtWritable, IBreweryCrafting {
-	@Nullable
-	private FluidStack inputFluid;
-	@Nullable
-	private final ItemStack[] inputGrains;
-	private final ItemStack ingredient;
-	private final ItemStack yeast;
 
-	public BreweryCrafting(@Nullable FluidStack inputFluid, ItemStack ingredient, @Nullable ItemStack[] inputGrains, ItemStack yeast) {
-		this.inputFluid = inputFluid;
-		this.inputGrains = ((inputGrains == null) ? new ItemStack[3] : inputGrains);
-		this.ingredient = ingredient;
-		this.yeast = yeast;
-	}
+    @Nullable
+    private FluidStack inputFluid;
 
-	public static BreweryCrafting create(final NBTTagCompound nbt) {
-		FluidStack inputFluid = FluidStack.loadFluidStackFromNBT(nbt.getCompoundTag("fluid"));
-		ItemStack ingredient = new ItemStack(nbt.getCompoundTag("ingr"));
-		ItemStack[] inputGrains = new ItemStack[]{
-			new ItemStack(nbt.getCompoundTag("in1")),
-			new ItemStack(nbt.getCompoundTag("in2")),
-			new ItemStack(nbt.getCompoundTag("in3"))
-		};
-		ItemStack yeast = new ItemStack(nbt.getCompoundTag("yeast"));
-		return new BreweryCrafting(inputFluid, ingredient, inputGrains, yeast);
-	}
+    private final ItemStack[] inputGrains;
+    private final ItemStack ingredient;
+    private final ItemStack yeast;
 
-	public boolean hasInputGrainsEmpty() {
-		return inputGrains == null || (isEmptyStack(inputGrains[0]) && isEmptyStack(inputGrains[1]) && isEmptyStack(inputGrains[2]));
-	}
+    public BreweryCrafting(
+            @Nullable final FluidStack inputFluid,
+            final ItemStack ingredient,
+            @Nullable final ItemStack[] inputGrains,
+            final ItemStack yeast
+    ) {
+        this.inputFluid = inputFluid;
+        this.inputGrains = new ItemStack[] {
+                getStack(inputGrains, 0),
+                getStack(inputGrains, 1),
+                getStack(inputGrains, 2)
+        };
+        this.ingredient = ingredient;
+        this.yeast = yeast;
+    }
 
-	private boolean isEmptyStack(ItemStack stack) {
-		return stack == null || stack.isEmpty();
-	}
+    public static BreweryCrafting create(final CompoundTag nbt) {
+        final FluidStack inputFluid = nbt.contains(
+                "fluid",
+                CompoundTag.TAG_COMPOUND
+        )
+                ? FluidStack.loadFluidStackFromNBT(nbt.getCompound("fluid"))
+                : null;
 
-	@Override
-	public NBTTagCompound writeToNBT(final NBTTagCompound nbt) {
-		if (this.inputFluid != null) {
-			final NBTTagCompound fluidTag = new NBTTagCompound();
-			this.inputFluid.writeToNBT(fluidTag);
-			nbt.setTag("fluid", fluidTag);
-		}
-		nbt.setTag("ingr", this.getNBT(this.ingredient));
-		nbt.setTag("in1", this.getNBT(this.inputGrains[0]));
-		nbt.setTag("in2", this.getNBT(this.inputGrains[1]));
-		nbt.setTag("in3", this.getNBT(this.inputGrains[2]));
-		nbt.setTag("yeast", this.getNBT(this.yeast));
-		return nbt;
-	}
+        final ItemStack ingredient = ItemStack.of(
+                nbt.getCompound("ingr")
+        );
 
-	private NBTTagCompound getNBT(final ItemStack ingr) {
-		if (ingr.isEmpty()) {
-			return new NBTTagCompound();
-		}
-		final NBTTagCompound nbt = new NBTTagCompound();
-		ingr.writeToNBT(nbt);
-		return nbt;
-	}
+        final ItemStack[] inputGrains = new ItemStack[] {
+                ItemStack.of(nbt.getCompound("in1")),
+                ItemStack.of(nbt.getCompound("in2")),
+                ItemStack.of(nbt.getCompound("in3"))
+        };
 
-	@Nullable
-	public FluidStack getInputFluid() {
-		return inputFluid;
-	}
+        final ItemStack yeast = ItemStack.of(
+                nbt.getCompound("yeast")
+        );
 
-	@Nullable
-	public ItemStack[] getInputGrains() {
-		return inputGrains;
-	}
+        return new BreweryCrafting(
+                inputFluid,
+                ingredient,
+                inputGrains,
+                yeast
+        );
+    }
 
-	public ItemStack getIngredient() {
-		return ingredient;
-	}
+    private static ItemStack getStack(
+            @Nullable final ItemStack[] stacks,
+            final int index
+    ) {
+        if (stacks == null || index >= stacks.length || stacks[index] == null) {
+            return ItemStack.EMPTY;
+        }
 
-	public ItemStack getYeast() {
-		return yeast;
-	}
+        return stacks[index];
+    }
 
-	public void setInputFluid(@Nullable FluidStack inputFluid) {
-		this.inputFluid = inputFluid;
-	}
+    @Override
+    public boolean hasInputGrainsEmpty() {
+        return this.inputGrains[0].isEmpty()
+                && this.inputGrains[1].isEmpty()
+                && this.inputGrains[2].isEmpty();
+    }
+
+    @Override
+    public CompoundTag writeToNBT(final CompoundTag nbt) {
+        if (this.inputFluid != null) {
+            final CompoundTag fluidTag = new CompoundTag();
+            this.inputFluid.writeToNBT(fluidTag);
+            nbt.put("fluid", fluidTag);
+        } else {
+            nbt.remove("fluid");
+        }
+
+        nbt.put("ingr", this.getNBT(this.ingredient));
+        nbt.put("in1", this.getNBT(this.inputGrains[0]));
+        nbt.put("in2", this.getNBT(this.inputGrains[1]));
+        nbt.put("in3", this.getNBT(this.inputGrains[2]));
+        nbt.put("yeast", this.getNBT(this.yeast));
+
+        return nbt;
+    }
+
+    private CompoundTag getNBT(final ItemStack stack) {
+        if (stack.isEmpty()) {
+            return new CompoundTag();
+        }
+
+        return stack.save(new CompoundTag());
+    }
+
+    @Nullable
+    @Override
+    public FluidStack getInputFluid() {
+        return this.inputFluid;
+    }
+
+    @Override
+    public ItemStack[] getInputGrains() {
+        return this.inputGrains;
+    }
+
+    @Override
+    public ItemStack getIngredient() {
+        return this.ingredient;
+    }
+
+    @Override
+    public ItemStack getYeast() {
+        return this.yeast;
+    }
+
+    public void setInputFluid(@Nullable final FluidStack inputFluid) {
+        this.inputFluid = inputFluid;
+    }
 }

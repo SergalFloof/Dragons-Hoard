@@ -1,6 +1,6 @@
+
 package dragonshoard.binnie.extratrees.blocks.wood;
 
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.wood.EnumShrubLog;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
@@ -8,307 +8,264 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
-import net.minecraft.block.Block;
-import net.minecraft.block.SoundType;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.PropertyBool;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.statemap.StateMap;
-import net.minecraft.entity.Entity;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.Mirror;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.Rotation;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
-public class BlockShrubLog extends Block implements IWoodTyped, IStateMapperRegister, IItemModelRegister {
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-	public static final PropertyBool FIREPROOF = PropertyBool.create("fireproof");
-	public static final PropertyBool NORTH = PropertyBool.create("north");
-	public static final PropertyBool EAST = PropertyBool.create("east");
-	public static final PropertyBool SOUTH = PropertyBool.create("south");
-	public static final PropertyBool WEST = PropertyBool.create("west");
-	public static final AxisAlignedBB PILLAR_AABB = new AxisAlignedBB(0.375D, 0.0D, 0.375D, 0.625D, 1D, 0.625D);
-	public static final AxisAlignedBB SOUTH_AABB = new AxisAlignedBB(0.375D, 0.0D, 0.625D, 0.625D, 1D, 1.0D);
-	public static final AxisAlignedBB WEST_AABB = new AxisAlignedBB(0.0D, 0.0D, 0.375D, 0.375D, 1D, 0.625D);
-	public static final AxisAlignedBB NORTH_AABB = new AxisAlignedBB(0.375D, 0.0D, 0.0D, 0.625D, 1D, 0.375D);
-	public static final AxisAlignedBB EAST_AABB = new AxisAlignedBB(0.625D, 0.0D, 0.375D, 1.0D, 1D, 0.625D);
-	protected static final AxisAlignedBB[] BOUNDING_BOXES = new AxisAlignedBB[]{
-		new AxisAlignedBB(0.375D, 0.0D, 0.375D, 0.625D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.375D, 0.625D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.375D, 0.625D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.375D, 0.625D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.0D, 0.625D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.0D, 0.625D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.0D, 0.625D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.0D, 0.625D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.375D, 1.0D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.375D, 1.0D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.375D, 1.0D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.375D, 1.0D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.0D, 1.0D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.375D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 0.625D),
-		new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D)
-	};
+public class BlockShrubLog extends Block
+        implements IWoodTyped, IStateMapperRegister, IItemModelRegister {
 
-	public BlockShrubLog() {
-		super(Material.WOOD);
-		this.setDefaultState(this.blockState.getBaseState()
-			.withProperty(NORTH, false)
-			.withProperty(EAST, false)
-			.withProperty(SOUTH, false)
-			.withProperty(WEST, false)
-			.withProperty(FIREPROOF, false));
-		setRegistryName(new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, "shrub_log"));
-		setTranslationKey("shrub_log");
-		setSoundType(SoundType.WOOD);
-		setHardness(EnumShrubLog.INSTANCE.getHardness());
-	}
+    public static final BooleanProperty FIREPROOF =
+            BooleanProperty.create("fireproof");
+    public static final BooleanProperty NORTH =
+            BooleanProperty.create("north");
+    public static final BooleanProperty EAST =
+            BooleanProperty.create("east");
+    public static final BooleanProperty SOUTH =
+            BooleanProperty.create("south");
+    public static final BooleanProperty WEST =
+            BooleanProperty.create("west");
 
-	private static int getBoundingBoxIdx(IBlockState state) {
-		int i = 0;
+    private static final VoxelShape PILLAR_SHAPE =
+            box(6.0D, 0.0D, 6.0D, 10.0D, 16.0D, 10.0D);
 
-		if (state.getValue(NORTH)) {
-			i |= 1 << EnumFacing.NORTH.getHorizontalIndex();
-		}
+    private static final VoxelShape NORTH_SHAPE =
+            box(6.0D, 0.0D, 0.0D, 10.0D, 16.0D, 6.0D);
+    private static final VoxelShape EAST_SHAPE =
+            box(10.0D, 0.0D, 6.0D, 16.0D, 16.0D, 10.0D);
+    private static final VoxelShape SOUTH_SHAPE =
+            box(6.0D, 0.0D, 10.0D, 10.0D, 16.0D, 16.0D);
+    private static final VoxelShape WEST_SHAPE =
+            box(0.0D, 0.0D, 6.0D, 6.0D, 16.0D, 10.0D);
 
-		if (state.getValue(EAST)) {
-			i |= 1 << EnumFacing.EAST.getHorizontalIndex();
-		}
+    public BlockShrubLog() {
+        super(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .sound(SoundType.WOOD)
+                .strength(EnumShrubLog.INSTANCE.getHardness())
+                .noOcclusion());
 
-		if (state.getValue(SOUTH)) {
-			i |= 1 << EnumFacing.SOUTH.getHorizontalIndex();
-		}
+        registerDefaultState(defaultBlockState()
+                .setValue(NORTH, false)
+                .setValue(EAST, false)
+                .setValue(SOUTH, false)
+                .setValue(WEST, false)
+                .setValue(FIREPROOF, false));
+    }
 
-		if (state.getValue(WEST)) {
-			i |= 1 << EnumFacing.WEST.getHorizontalIndex();
-		}
+    @Override
+    protected void createBlockStateDefinition(
+            StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(NORTH, EAST, SOUTH, WEST, FIREPROOF);
+    }
 
-		return i;
-	}
+    private static VoxelShape getShrubShape(BlockState state) {
+        VoxelShape shape = PILLAR_SHAPE;
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public void addCollisionBoxToList(IBlockState state, World worldIn, BlockPos pos, AxisAlignedBB entityBox, List<AxisAlignedBB> collidingBoxes, @Nullable Entity entityIn, boolean p_185477_7_) {
-		if (!p_185477_7_) {
-			state = state.getActualState(worldIn, pos);
-		}
+        if (state.getValue(NORTH)) {
+            shape = Shapes.or(shape, NORTH_SHAPE);
+        }
+        if (state.getValue(EAST)) {
+            shape = Shapes.or(shape, EAST_SHAPE);
+        }
+        if (state.getValue(SOUTH)) {
+            shape = Shapes.or(shape, SOUTH_SHAPE);
+        }
+        if (state.getValue(WEST)) {
+            shape = Shapes.or(shape, WEST_SHAPE);
+        }
 
-		addCollisionBoxToList(pos, entityBox, collidingBoxes, PILLAR_AABB);
+        return shape;
+    }
 
-		if (state.getValue(NORTH)) {
-			addCollisionBoxToList(pos, entityBox, collidingBoxes, NORTH_AABB);
-		}
+    private BlockState getConnectedState(BlockState state, BlockGetter world,
+                                         BlockPos pos) {
+        return state
+                .setValue(NORTH, canConnectTo(world, pos, Direction.NORTH))
+                .setValue(EAST, canConnectTo(world, pos, Direction.EAST))
+                .setValue(SOUTH, canConnectTo(world, pos, Direction.SOUTH))
+                .setValue(WEST, canConnectTo(world, pos, Direction.WEST));
+    }
 
-		if (state.getValue(EAST)) {
-			addCollisionBoxToList(pos, entityBox, collidingBoxes, EAST_AABB);
-		}
+    private boolean canConnectTo(BlockGetter world, BlockPos pos,
+                                 Direction direction) {
+        BlockState neighbor = world.getBlockState(pos.relative(direction));
 
-		if (state.getValue(SOUTH)) {
-			addCollisionBoxToList(pos, entityBox, collidingBoxes, SOUTH_AABB);
-		}
+        return neighbor.is(this)
+                || neighbor.is(net.minecraft.tags.BlockTags.LEAVES);
+    }
 
-		if (state.getValue(WEST)) {
-			addCollisionBoxToList(pos, entityBox, collidingBoxes, WEST_AABB);
-		}
-	}
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter world,
+                               BlockPos pos, CollisionContext context) {
+        return getShrubShape(getConnectedState(state, world, pos));
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
-		state = this.getActualState(state, source, pos);
-		return BOUNDING_BOXES[getBoundingBoxIdx(state)];
-	}
+    @Override
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter world,
+                                        BlockPos pos, CollisionContext context) {
+        return getShrubShape(getConnectedState(state, world, pos));
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isOpaqueCube(IBlockState state) {
-		return false;
-	}
+    @Override
+    public boolean skipRendering(BlockState state, BlockState adjacentState,
+                                  Direction direction) {
+        // The original shrub log always rendered its sides.
+        return false;
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isFullCube(IBlockState state) {
-		return false;
-	}
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter world,
+                                  BlockPos pos, Direction direction) {
+        if (state.getValue(FIREPROOF)) {
+            return 0;
+        }
 
-	@Override
-	public final int getFireSpreadSpeed(IBlockAccess world, BlockPos pos, EnumFacing face) {
-		IBlockState state = world.getBlockState(pos);
-		if (state.getValue(FIREPROOF)) {
-			return 0;
-		} else if (face == EnumFacing.DOWN) {
-			return 20;
-		} else if (face != EnumFacing.UP) {
-			return 10;
-		} else {
-			return 5;
-		}
-	}
+        if (direction == Direction.DOWN) {
+            return 20;
+        } else if (direction != Direction.UP) {
+            return 10;
+        }
 
-	@Override
-	public final int getFlammability(IBlockAccess world, BlockPos pos, EnumFacing face) {
-		IBlockState state = world.getBlockState(pos);
-		if (state.getValue(FIREPROOF)) {
-			return 0;
-		}
-		return 5;
-	}
+        return 5;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	@SuppressWarnings("deprecation")
-	public boolean shouldSideBeRendered(IBlockState blockState, IBlockAccess blockAccess, BlockPos pos,
-		EnumFacing side) {
-		return true;
-	}
+    @Override
+    public int getFlammability(BlockState state, BlockGetter world,
+                               BlockPos pos, Direction direction) {
+        return state.getValue(FIREPROOF) ? 0 : 5;
+    }
 
-	@Override
-	public int getMetaFromState(IBlockState state) {
-		return state.getValue(FIREPROOF) ? 1 : 0;
-	}
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state
+                .setValue(NORTH, state.getValue(getProperty(rotation.rotate(Direction.NORTH))))
+                .setValue(EAST, state.getValue(getProperty(rotation.rotate(Direction.EAST))))
+                .setValue(SOUTH, state.getValue(getProperty(rotation.rotate(Direction.SOUTH))))
+                .setValue(WEST, state.getValue(getProperty(rotation.rotate(Direction.WEST))));
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState().withProperty(FIREPROOF, meta == 1);
-	}
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state
+                .setValue(NORTH, state.getValue(getProperty(mirror.mirror(Direction.NORTH))))
+                .setValue(EAST, state.getValue(getProperty(mirror.mirror(Direction.EAST))))
+                .setValue(SOUTH, state.getValue(getProperty(mirror.mirror(Direction.SOUTH))))
+                .setValue(WEST, state.getValue(getProperty(mirror.mirror(Direction.WEST))));
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState getActualState(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
-		return state.withProperty(NORTH, canFenceConnectTo(worldIn, pos, EnumFacing.NORTH))
-			.withProperty(EAST, canFenceConnectTo(worldIn, pos, EnumFacing.EAST))
-			.withProperty(SOUTH, canFenceConnectTo(worldIn, pos, EnumFacing.SOUTH))
-			.withProperty(WEST, canFenceConnectTo(worldIn, pos, EnumFacing.WEST));
-	}
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        RandomSource random = builder.getLevel().getRandom();
 
-	private boolean canFenceConnectTo(IBlockAccess world, BlockPos pos, EnumFacing facing) {
-		IBlockState blockState = world.getBlockState(pos.offset(facing));
-		Block block = blockState.getBlock();
-		return block.isLeaves(blockState, world, pos) || block == this;
-	}
+        float chance = 0.75F;
+        int amount = 2;
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-		Random rand = world instanceof World ? ((World) world).rand : RANDOM;
-		float chance = 0.75F;
-		int amount = 2;
-		while (chance >= rand.nextFloat()) {
-			chance -= 0.25;
-			amount++;
-		}
-		drops.add(new ItemStack(Items.STICK, amount));
-	}
+        while (chance >= random.nextFloat()) {
+            chance -= 0.25F;
+            amount++;
+        }
 
-	@Override
-	public boolean isWood(IBlockAccess world, BlockPos pos) {
-		return true;
-	}
+        return Collections.singletonList(new ItemStack(Items.STICK, amount));
+    }
 
-	@Override
-	public boolean canSustainLeaves(IBlockState state, IBlockAccess world, BlockPos pos) {
-		return true;
-	}
 
-	@Override
-	public void breakBlock(World worldIn, BlockPos pos, IBlockState state) {
-		if (worldIn.isAreaLoaded(pos.add(-5, -5, -5), pos.add(5, 5, 5))) {
-			for (BlockPos blockpos : BlockPos.getAllInBox(pos.add(-4, -4, -4), pos.add(4, 4, 4))) {
-				IBlockState iblockstate = worldIn.getBlockState(blockpos);
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos,
+                         BlockState newState, boolean isMoving) {
+        if (!state.is(newState.getBlock()) && level instanceof ServerLevel serverLevel) {
+            BlockPos min = pos.offset(-5, -5, -5);
+            BlockPos max = pos.offset(5, 5, 5);
 
-				if (iblockstate.getBlock().isLeaves(iblockstate, worldIn, blockpos)) {
-					iblockstate.getBlock().beginLeavesDecay(iblockstate, worldIn, blockpos);
-				}
-			}
-		}
-	}
+            if (serverLevel.hasChunksAt(min, max)) {
+                BlockPos.betweenClosedStream(
+                        pos.offset(-4, -4, -4),
+                        pos.offset(4, 4, 4)
+                ).forEach(leafPos -> {
+                    BlockState leafState = serverLevel.getBlockState(leafPos);
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState withRotation(IBlockState state, Rotation rot) {
-		switch (rot) {
-			case CLOCKWISE_180:
-				return state.withProperty(NORTH, state.getValue(SOUTH)).withProperty(EAST, state.getValue(WEST))
-					.withProperty(SOUTH, state.getValue(NORTH)).withProperty(WEST, state.getValue(EAST));
-			case COUNTERCLOCKWISE_90:
-				return state.withProperty(NORTH, state.getValue(EAST)).withProperty(EAST, state.getValue(SOUTH))
-					.withProperty(SOUTH, state.getValue(WEST)).withProperty(WEST, state.getValue(NORTH));
-			case CLOCKWISE_90:
-				return state.withProperty(NORTH, state.getValue(WEST)).withProperty(EAST, state.getValue(NORTH))
-					.withProperty(SOUTH, state.getValue(EAST)).withProperty(WEST, state.getValue(SOUTH));
-			default:
-				return state;
-		}
-	}
+                    if (leafState.getBlock() instanceof BlockAbstractLeaves
+                            && leafState.hasProperty(
+                                    BlockAbstractLeaves.CHECK_DECAY)) {
+                        serverLevel.setBlock(
+                                leafPos,
+                                leafState.setValue(
+                                        BlockAbstractLeaves.CHECK_DECAY, true),
+                                Block.UPDATE_ALL
+                        );
+                    }
+                });
+            }
+        }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState withMirror(IBlockState state, Mirror mirrorIn) {
-		switch (mirrorIn) {
-			case LEFT_RIGHT:
-				return state.withProperty(NORTH, state.getValue(SOUTH)).withProperty(SOUTH, state.getValue(NORTH));
-			case FRONT_BACK:
-				return state.withProperty(EAST, state.getValue(WEST)).withProperty(WEST, state.getValue(EAST));
-			default:
-				return super.withMirror(state, mirrorIn);
-		}
-	}
+        super.onRemove(state, level, pos, newState, isMoving);
+    }
 
-	@Override
-	protected BlockStateContainer createBlockState() {
-		return new BlockStateContainer(this, NORTH, EAST, WEST, SOUTH, FIREPROOF);
-	}
+    @Override
+    public WoodBlockKind getBlockKind() {
+        return WoodBlockKind.LOG;
+    }
 
-	@Override
-	public WoodBlockKind getBlockKind() {
-		return WoodBlockKind.LOG;
-	}
+    @Override
+    public boolean isFireproof() {
+        // Fireproof status is stored per block state.
+        return false;
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerStateMapper() {
-		ModelLoader.setCustomStateMapper(this, new StateMap.Builder().ignore(FIREPROOF).build());
-	}
+    @Override
+    public IWoodType getWoodType(int meta) {
+        return EnumShrubLog.INSTANCE;
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0, "shrub_trunk");
-		manager.registerItemModel(item, 1, "shrub_trunk");
-	}
+    @Override
+    public Collection<? extends IWoodType> getWoodTypes() {
+        return Collections.singletonList(EnumShrubLog.INSTANCE);
+    }
 
-	//TODO: Add meta to forestry api
-	@Override
-	public boolean isFireproof() {
-		return false;
-	}
+    @Override
+    public void registerStateMapper() {
+        // Blockstate variants are handled by the modern resource system.
+    }
 
-	@Override
-	public IWoodType getWoodType(int meta) {
-		return EnumShrubLog.INSTANCE;
-	}
-
-	@Override
-	public Collection<? extends IWoodType> getWoodTypes() {
-		return Collections.singletonList(EnumShrubLog.INSTANCE);
-	}
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        // Item models are handled by the modern resource system.
+    }
+    
+    private static BooleanProperty getProperty(Direction direction) {
+        return switch (direction) {
+            case NORTH -> NORTH;
+            case EAST -> EAST;
+            case SOUTH -> SOUTH;
+            case WEST -> WEST;
+            default -> throw new IllegalArgumentException(
+                    "Unsupported direction: " + direction
+            );
+        };
+    }
 }

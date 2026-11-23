@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.integration.jei.distillery;
 
-import dragonshoard.binnie.core.api.gui.Alignment;
+import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;

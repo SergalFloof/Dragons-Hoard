@@ -1,243 +1,242 @@
+
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.extratrees.blocks.property.PropertyETType;
-import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
-import dragonshoard.forestry.api.arboriculture.IFruitProvider;
-import dragonshoard.forestry.api.arboriculture.ITreeGenome;
-import dragonshoard.forestry.api.core.IItemModelRegister;
-import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.Tabs;
-import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
-import dragonshoard.forestry.core.proxy.Proxies;
-import net.minecraft.block.Block;
-import net.minecraft.block.SoundType;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.BlockStateContainer;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.common.IShearable;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public abstract class BlockETDecorativeLeaves extends Block implements IItemModelRegister, IColoredBlock, IShearable {
-	private static final int VARIANTS_PER_BLOCK = 16;
-	private final int blockNumber;
+import javax.annotation.Nullable;
 
-	public BlockETDecorativeLeaves(int blockNumber) {
-		super(Material.LEAVES);
-		this.blockNumber = blockNumber;
-		this.setCreativeTab(Tabs.tabArboriculture);
-		this.setHardness(0.2F);
-		this.setLightOpacity(1);
-		this.setSoundType(SoundType.PLANT);
-		String name = "leaves.decorative." + blockNumber;
-		setTranslationKey(name);
-		setRegistryName(new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, name));
-	}
+import dragonshoard.binnie.extratrees.blocks.property.PropertyETType;
+import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
+import dragonshoard.forestry.api.arboriculture.IFruitProvider;
+import dragonshoard.forestry.api.arboriculture.ITreeGenome;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.proxy.Proxies;
 
-	public static List<BlockETDecorativeLeaves> create() {
-		List<BlockETDecorativeLeaves> blocks = new ArrayList<>();
-		final int blockCount = PropertyETType.getBlockCount(VARIANTS_PER_BLOCK);
-		for (int blockNumber = 0; blockNumber < blockCount; blockNumber++) {
-			final PropertyETType variant = PropertyETType.create("variant", blockNumber, VARIANTS_PER_BLOCK);
-			BlockETDecorativeLeaves block = new BlockETDecorativeLeaves(blockNumber) {
-				@Override
-				public PropertyETType getVariant() {
-					return variant;
-				}
-			};
-			blocks.add(block);
-		}
-		return blocks;
-	}
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.BlockAndTintGetter;
 
-	public int getBlockNumber() {
-		return blockNumber;
-	}
+import net.minecraftforge.common.IForgeShearable;
 
-	public abstract PropertyETType getVariant();
+public abstract class BlockETDecorativeLeaves extends Block
+        implements IColoredBlock, IForgeShearable {
 
-	@Override
-	protected BlockStateContainer createBlockState() {
-		return new BlockStateContainer(this, getVariant());
-	}
+    private static final int VARIANTS_PER_BLOCK = 16;
 
-	/**
-	 * returns a list of blocks with the same ID, but different meta (eg: wood returns 4 blocks)
-	 */
-	@Override
-	public void getSubBlocks(CreativeTabs tab, NonNullList<ItemStack> list) {
-		for (IBlockState state : getBlockState().getValidStates()) {
-			int meta = getMetaFromState(state);
-			ItemStack itemStack = new ItemStack(this, 1, meta);
-			list.add(itemStack);
-		}
-	}
+    private final int blockNumber;
 
-	/**
-	 * Called When an Entity Collided with the Block
-	 */
-	@Override
-	public void onEntityCollision(World worldIn, BlockPos pos, IBlockState state, Entity entityIn) {
-		entityIn.motionX *= 0.4D;
-		entityIn.motionZ *= 0.4D;
-	}
+    public BlockETDecorativeLeaves(int blockNumber) {
+        super(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .strength(0.2F)
+                .sound(SoundType.GRASS)
+                .isSuffocating((state, level, pos) ->
+                        !Proxies.common.fancyGraphicsEnabled())
+                .isViewBlocking((state, level, pos) ->
+                        !Proxies.common.fancyGraphicsEnabled()));
 
-	/**
-	 * Used to determine ambient occlusion and culling when rebuilding chunks for render
-	 */
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isOpaqueCube(IBlockState state) {
-		return !Proxies.render.fancyGraphicsEnabled();
-	}
+        this.blockNumber = blockNumber;
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean causesSuffocation(IBlockState state) {
-		return false;
-	}
+    public static List<BlockETDecorativeLeaves> create() {
+        List<BlockETDecorativeLeaves> blocks = new ArrayList<>();
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	@SuppressWarnings("deprecation")
-	public boolean shouldSideBeRendered(IBlockState blockState, IBlockAccess blockAccess, BlockPos pos, EnumFacing side) {
-		if (Proxies.render.fancyGraphicsEnabled() || blockAccess.getBlockState(pos.offset(side)).getBlock() != this) {
-			return super.shouldSideBeRendered(blockState, blockAccess, pos, side);
-		}
-		return false;
-	}
+        int blockCount = PropertyETType.getBlockCount(VARIANTS_PER_BLOCK);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public BlockRenderLayer getRenderLayer() {
-		return BlockRenderLayer.CUTOUT_MIPPED; // fruit overlays require CUTOUT_MIPPED, even in Fast graphics
-	}
+        for (int blockNumber = 0; blockNumber < blockCount; blockNumber++) {
+            final PropertyETType variant = PropertyETType.create(
+                    "variant",
+                    blockNumber,
+                    VARIANTS_PER_BLOCK
+            );
 
-	/* MODELS */
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		for (IBlockState state : blockState.getValidStates()) {
-			int meta = getMetaFromState(state);
-			ModelLoader.setCustomModelResourceLocation(item, meta, new ModelResourceLocation(getRegistryName(), "inventory"));
-		}
-	}
+            BlockETDecorativeLeaves block =
+                    new BlockETDecorativeLeaves(blockNumber) {
+                        @Override
+                        public PropertyETType getVariant() {
+                            return variant;
+                        }
+                    };
 
-	/**
-	 * Convert the given metadata into a BlockState for this Block
-	 */
-	@Override
-	@SuppressWarnings("deprecation")
-	public IBlockState getStateFromMeta(int meta) {
-		ETTreeDefinition type = getTreeType(meta);
-		return getDefaultState().withProperty(getVariant(), type);
-	}
+            blocks.add(block);
+        }
 
-	public ETTreeDefinition getTreeType(int meta) {
-		int variantCount = getVariant().getAllowedValues().size();
-		int variantMeta = (meta % variantCount) + blockNumber * VARIANTS_PER_BLOCK;
-		return ETTreeDefinition.byMetadata(variantMeta);
-	}
+        return blocks;
+    }
 
-	/**
-	 * Convert the BlockState into the correct metadata value
-	 */
-	@Override
-	public int getMetaFromState(IBlockState state) {
-	    /*
-		  Gets the metadata of the item this Block can drop. This method is called when the block gets destroyed. It returns
-		  the metadata of the dropped item based on the old metadata of the block.
-		 */
-		return damageDropped(state);
-	}
+    public int getBlockNumber() {
+        return blockNumber;
+    }
 
-	/**
-	 * Gets the metadata of the item this Block can drop. This method is called when the block gets destroyed. It
-	 * returns the metadata of the dropped item based on the old metadata of the block.
-	 */
-	@Override
-	public int damageDropped(IBlockState state) {
-		return state.getValue(getVariant()).getMetadata() - blockNumber * VARIANTS_PER_BLOCK;
-	}
+    public abstract PropertyETType getVariant();
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+    @Override
+    protected void createBlockStateDefinition(
+            StateDefinition.Builder<Block, BlockState> builder
+    ) {
+        builder.add(getVariant());
+    }
 
-	}
+    public ETTreeDefinition getTreeType(int meta) {
+        int variantCount = getVariant().getAllowedValues().size();
+        int variantMeta =
+                (meta % variantCount) + blockNumber * VARIANTS_PER_BLOCK;
 
-	@Override
-	public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, EntityLivingBase placer, EnumHand hand) {
-		ETTreeDefinition type = getTreeType(meta);
-		return getDefaultState().withProperty(getVariant(), type);
-	}
+        return ETTreeDefinition.byMetadata(variantMeta);
+    }
 
-	/* PROPERTIES */
-	@Override
-	public int getFlammability(IBlockAccess world, BlockPos pos, EnumFacing face) {
-		return 60;
-	}
+    public int getMetaFromState(BlockState state) {
+        return damageDropped(state);
+    }
 
-	@Override
-	public boolean isFlammable(IBlockAccess world, BlockPos pos, EnumFacing face) {
-		return true;
-	}
+    private int damageDropped(BlockState state) {
+        return state.getValue(VARIANT).getMetadata()
+                - blockNumber * VARIANTS_PER_BLOCK;
+    }
 
-	@Override
-	public int getFireSpreadSpeed(IBlockAccess world, BlockPos pos, EnumFacing face) {
-		if (face == EnumFacing.DOWN) {
-			return 20;
-		} else if (face != EnumFacing.UP) {
-			return 10;
-		} else {
-			return 5;
-		}
-	}
+    @Override
+    public BlockState getStateForPlacement(
+            net.minecraft.world.item.context.BlockPlaceContext context
+    ) {
+        int meta = TileEntityMetadata.getItemDamage(
+                context.getItemInHand()
+        );
 
-	@Override
-	public boolean isShearable(ItemStack item, IBlockAccess world, BlockPos pos) {
-		return true;
-	}
+        ETTreeDefinition type = getTreeType(meta);
 
-	@Override
-	public List<ItemStack> onSheared(ItemStack item, IBlockAccess world, BlockPos pos, int fortune) {
-		IBlockState state = world.getBlockState(pos);
-		return Collections.singletonList(new ItemStack(this, 1, damageDropped(state)));
-	}
+        return defaultBlockState().setValue(getVariant(), type);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public int colorMultiplier(IBlockState state, @Nullable IBlockAccess worldIn, @Nullable BlockPos pos, int tintIndex) {
-		ETTreeDefinition treeDefinition = state.getValue(getVariant());
+    @Override
+    public void entityInside(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Entity entity
+    ) {
+        entity.setDeltaMovement(
+                entity.getDeltaMovement().multiply(0.4D, 1.0D, 0.4D)
+        );
+    }
 
-		ITreeGenome genome = treeDefinition.getGenome();
+    @Override
+    public boolean skipRendering(
+            BlockState state,
+            BlockState adjacentState,
+            Direction direction
+    ) {
+        if (Proxies.common.fancyGraphicsEnabled()
+                || !adjacentState.is(this)) {
+            return super.skipRendering(state, adjacentState, direction);
+        }
 
-		if (tintIndex == BlockAbstractLeaves.FOLIAGE_COLOR_INDEX) {
-			return genome.getPrimary().getLeafSpriteProvider().getColor(false);
-		} else {
-			IFruitProvider fruitProvider = genome.getFruitProvider();
-			return fruitProvider.getDecorativeColor();
-		}
-	}
+        return true;
+    }
+
+    @Override
+    public int getLightBlock(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos
+    ) {
+        return 1;
+    }
+
+    @Override
+    public int getFlammability(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos,
+            Direction direction
+    ) {
+        return 60;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos,
+            Direction direction
+    ) {
+        if (direction == Direction.DOWN) {
+            return 20;
+        } else if (direction != Direction.UP) {
+            return 10;
+        }
+
+        return 5;
+    }
+
+    @Override
+    public boolean isShearable(
+            ItemStack item,
+            Level world,
+            BlockPos pos
+    ) {
+        return true;
+    }
+
+    @Override
+    public List<ItemStack> onSheared(
+            @Nullable Player player,
+            ItemStack item,
+            Level world,
+            BlockPos pos,
+            int fortune
+    ) {
+        BlockState state = world.getBlockState(pos);
+
+        ItemStack leaves = TileEntityMetadata.getItemStack(
+                this,
+                damageDropped(state)
+        );
+
+        return Collections.singletonList(leaves);
+    }
+
+    @Override
+    public List<ItemStack> getDrops(
+            BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder builder
+    ) {
+        // Decorative leaves do not produce ordinary drops.
+        return Collections.emptyList();
+    }
+
+    @Override
+    public int colorMultiplier(
+            BlockState state,
+            @Nullable BlockAndTintGetter world,
+            @Nullable BlockPos pos,
+            int tintIndex
+    ) {
+        ETTreeDefinition treeDefinition = state.getValue(getVariant());
+        ITreeGenome genome = treeDefinition.getGenome();
+
+        if (tintIndex == 0) {
+            return genome.getPrimary()
+                    .getLeafSpriteProvider()
+                    .getColor(false);
+        }
+
+        IFruitProvider fruitProvider = genome.getFruitProvider();
+        return fruitProvider.getDecorativeColor();
+    }
 }

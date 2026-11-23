@@ -1,155 +1,191 @@
+
 package dragonshoard.binnie.extratrees.machines.brewery.recipes;
 
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryManager;
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryRecipe;
-import dragonshoard.binnie.extratrees.integration.jei.brewery.BreweryRecipeWrapper;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
+
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.common.Optional;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
 public class BreweryRecipeManager implements IBreweryManager {
 
-	private static final Set<IBreweryRecipe> recipes = new HashSet<>();
+    private static final Set<IBreweryRecipe> recipes = new HashSet<>();
 
-	public static boolean isValidGrain(final ItemStack itemstack) {
-		for (final IBreweryRecipe recipe : recipes) {
-			if (recipe.isGrain(itemstack)) {
-				return true;
-			}
-		}
-		return false;
-	}
+    public static boolean isValidGrain(final ItemStack itemStack) {
+        for (final IBreweryRecipe recipe : recipes) {
+            if (recipe.isGrain(itemStack)) {
+                return true;
+            }
+        }
 
-	public static boolean isValidYeast(final ItemStack itemstack) {
-		for (final IBreweryRecipe recipe : recipes) {
-			ItemStack yeast = recipe.getYeast();
-			if (yeast.isItemEqual(itemstack)) {
-				return true;
-			}
-		}
-		return false;
-	}
+        return false;
+    }
 
-	public static void getOutput(final FluidStack stack, NonNullList<FluidStack> outputFluids) {
-		final BreweryCrafting crafting = new BreweryCrafting(stack, ItemStack.EMPTY, null, ItemStack.EMPTY);
-		for (final IBreweryRecipe recipe : recipes) {
-			FluidStack output = recipe.getOutput(crafting);
-			if (output != null) {
-				outputFluids.add(output);
-			}
-		}
-	}
+    public static boolean isValidYeast(final ItemStack itemStack) {
+        for (final IBreweryRecipe recipe : recipes) {
+            if (ItemStack.isSameItemSameTags(recipe.getYeast(), itemStack)) {
+                return true;
+            }
+        }
 
-	@Nullable
-	public static FluidStack getOutput(final BreweryCrafting crafting) {
-		if (crafting.getInputFluid() != null && !crafting.getYeast().isEmpty()) {
-			for (final IBreweryRecipe recipe : recipes) {
-				FluidStack output = recipe.getOutput(crafting);
-				if (output != null) {
-					return output;
-				}
-			}
-		}
-		return null;
-	}
+        return false;
+    }
 
-	@Nullable
-	public static IBreweryRecipe getRecipe(final BreweryCrafting crafting) {
-		if (crafting.getInputFluid() != null && !crafting.getYeast().isEmpty()) {
-			for (final IBreweryRecipe recipe : recipes) {
-				FluidStack output = recipe.getOutput(crafting);
-				if (output != null) {
-					return recipe;
-				}
-			}
-		}
-		return null;
-	}
+    public static void getOutput(
+            final FluidStack stack,
+            final NonNullList<FluidStack> outputFluids
+    ) {
+        final BreweryCrafting crafting = new BreweryCrafting(
+                stack,
+                ItemStack.EMPTY,
+                null,
+                ItemStack.EMPTY
+        );
 
-	public static boolean isValidIngredient(final ItemStack itemstack) {
-		for (final IBreweryRecipe recipe : recipes) {
-			if (recipe.isIngredient(itemstack)) {
-				return true;
-			}
-		}
-		return false;
-	}
+        for (final IBreweryRecipe recipe : recipes) {
+            final FluidStack output = recipe.getOutput(crafting);
 
-	public static boolean isValidInputLiquid(final FluidStack fluid) {
-		for (final IBreweryRecipe recipe : recipes) {
-			FluidStack input = recipe.getInput();
-			if (input.isFluidEqual(fluid)) {
-				return true;
-			}
-		}
-		return false;
-	}
+            if (output != null) {
+                outputFluids.add(output);
+            }
+        }
+    }
 
-	public static boolean isValidOutputLiquid(final FluidStack fluid) {
-		for (final IBreweryRecipe recipe : recipes) {
-			FluidStack output = recipe.getOutput();
-			if (output.isFluidEqual(fluid)) {
-				return true;
-			}
-		}
-		return false;
-	}
+    @Nullable
+    public static FluidStack getOutput(final BreweryCrafting crafting) {
+        if (crafting.getInputFluid() != null && !crafting.getYeast().isEmpty()) {
+            for (final IBreweryRecipe recipe : recipes) {
+                final FluidStack output = recipe.getOutput(crafting);
 
-	@Override
-	public void addRecipe(FluidStack input, FluidStack output) {
-		addRecipe(input, output, ExtraTreeItems.YEAST.get(1));
-	}
+                if (output != null) {
+                    return output;
+                }
+            }
+        }
 
-	@Override
-	public void addRecipe(FluidStack input, FluidStack output, ItemStack yeast) {
-		recipes.add(new BreweryRecipe(input, output, yeast));
-	}
+        return null;
+    }
 
-	@Override
-	public void addGrainRecipe(String grainOreName, FluidStack output) {
-		addGrainRecipe(grainOreName, output, null);
-	}
+    @Nullable
+    public static IBreweryRecipe getRecipe(final BreweryCrafting crafting) {
+        if (crafting.getInputFluid() != null && !crafting.getYeast().isEmpty()) {
+            for (final IBreweryRecipe recipe : recipes) {
+                if (recipe.getOutput(crafting) != null) {
+                    return recipe;
+                }
+            }
+        }
 
-	@Override
-	public void addGrainRecipe(String grainOreName, FluidStack output, @Nullable String ingredientOreName) {
-		addGrainRecipe(grainOreName, output, ingredientOreName, ExtraTreeItems.YEAST.get(1));
-	}
+        return null;
+    }
 
-	@Override
-	public void addGrainRecipe(String grainOreName, FluidStack output, @Nullable String ingredientOreName, ItemStack yeast) {
-		recipes.add(new BrewedGrainRecipe(output, grainOreName, ingredientOreName, yeast));
-	}
+    public static boolean isValidIngredient(final ItemStack itemStack) {
+        for (final IBreweryRecipe recipe : recipes) {
+            if (recipe.isIngredient(itemStack)) {
+                return true;
+            }
+        }
 
-	@Override
-	public boolean addRecipe(IBreweryRecipe recipe) {
-		return recipes.add(recipe);
-	}
+        return false;
+    }
 
-	@Override
-	public boolean removeRecipe(IBreweryRecipe recipe) {
-		return recipes.remove(recipe);
-	}
+    public static boolean isValidInputLiquid(final FluidStack fluid) {
+        for (final IBreweryRecipe recipe : recipes) {
+            if (recipe.getInput().isFluidEqual(fluid)) {
+                return true;
+            }
+        }
 
-	@Override
-	public Collection<IBreweryRecipe> recipes() {
-		return recipes;
-	}
+        return false;
+    }
 
-	@Override
-	public String toString() {
-		return "Brewery";
-	}
+    public static boolean isValidOutputLiquid(final FluidStack fluid) {
+        for (final IBreweryRecipe recipe : recipes) {
+            if (recipe.getOutput().isFluidEqual(fluid)) {
+                return true;
+            }
+        }
 
-	@Optional.Method(modid = "jei")
-	private Object getWrapper(IBreweryRecipe recipe) {
-		return new BreweryRecipeWrapper(recipe);
-	}
+        return false;
+    }
 
+    @Override
+    public void addRecipe(final FluidStack input, final FluidStack output) {
+        this.addRecipe(input, output, ExtraTreeItems.YEAST.get(1));
+    }
+
+    @Override
+    public void addRecipe(
+            final FluidStack input,
+            final FluidStack output,
+            final ItemStack yeast
+    ) {
+        recipes.add(new BreweryRecipe(input, output, yeast));
+    }
+
+    @Override
+    public void addGrainRecipe(
+            final String grainOreName,
+            final FluidStack output
+    ) {
+        this.addGrainRecipe(grainOreName, output, null);
+    }
+
+    @Override
+    public void addGrainRecipe(
+            final String grainOreName,
+            final FluidStack output,
+            @Nullable final String ingredientOreName
+    ) {
+        this.addGrainRecipe(
+                grainOreName,
+                output,
+                ingredientOreName,
+                ExtraTreeItems.YEAST.get(1)
+        );
+    }
+
+    @Override
+    public void addGrainRecipe(
+            final String grainOreName,
+            final FluidStack output,
+            @Nullable final String ingredientOreName,
+            final ItemStack yeast
+    ) {
+        recipes.add(new BrewedGrainRecipe(
+                output,
+                grainOreName,
+                ingredientOreName,
+                yeast
+        ));
+    }
+
+    @Override
+    public boolean addRecipe(final IBreweryRecipe recipe) {
+        return recipes.add(recipe);
+    }
+
+    @Override
+    public boolean removeRecipe(final IBreweryRecipe recipe) {
+        return recipes.remove(recipe);
+    }
+
+    @Override
+    public Collection<IBreweryRecipe> recipes() {
+        return Collections.unmodifiableSet(recipes);
+    }
+
+    @Override
+    public String toString() {
+        return "Brewery";
+    }
 }

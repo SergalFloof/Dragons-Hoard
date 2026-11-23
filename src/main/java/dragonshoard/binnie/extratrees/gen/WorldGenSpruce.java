@@ -1,92 +1,179 @@
+
 package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class WorldGenSpruce {
-	public static class GiantSpruce extends BinnieWorldGenTree {
-		public GiantSpruce(final ITree tree) {
-			super(tree,15,4);
-		}
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 3;
-			final float bottom = this.randBetween(3, 4);
-			final float width = this.height / this.randBetween(2.5f, 3.0f);
-			final float coneHeight = leafSpawn - bottom;
-			while (leafSpawn > bottom) {
-				float radius = 1.0f - (leafSpawn - bottom) / coneHeight;
-				radius = 0.15f + 0.85f * radius;
-				radius *= width;
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), radius, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.7f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), 0.4f * width, 1, this.leaf, false);
-		}
-	}
+    public static class GiantSpruce extends BinnieWorldGenTree {
 
-	public static class AlpineSpruce extends BinnieWorldGenTree {
-		public AlpineSpruce(final ITree tree) {
-			super(tree, 5,3);
-		}
+        public GiantSpruce(final ITree tree) {
+            super(tree, 15, 4);
+        }
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 5;
-			final float bottom = this.randBetween(2, 3);
-			final float width = this.height / this.randBetween(2.0f, 2.5f);
-			final float coneHeight = leafSpawn - bottom;
-			leafSpawn -= 2.0f;
-			while (leafSpawn > bottom) {
-				float radius = 1.0f - (leafSpawn - bottom) / coneHeight;
-				radius *= radius;
-				radius *= width;
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), radius, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.7f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), 0.4f * width, 1, this.leaf, false);
-		}
-	}
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
 
-	public static class WhiteSpruce extends BinnieWorldGenTree {
-		public WhiteSpruce(final ITree tree) {
-			super(tree, 6,2);
-		}
+            float leafSpawn = this.height + 3;
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 2;
-			final float bottom = this.randBetween(2, 3);
-			final float width = this.height / this.randBetween(2.2f, 2.5f);
-			final float coneHeight = leafSpawn - bottom;
-			while (leafSpawn > bottom) {
-				float radius = 1.0f - (leafSpawn - bottom) / coneHeight;
-				radius = (float) Math.sqrt(radius);
-				radius *= width;
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), radius, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), 0.7f * width, 1, this.leaf, false);
-		}
-	}
+            final float bottom = randBetween(3.0F, 4.0F, random);
+            final float width = this.height / randBetween(2.5F, 3.0F, random);
+            final float coneHeight = leafSpawn - bottom;
 
-	public static class BlackSpruce extends BinnieWorldGenTree {
-		public BlackSpruce(final ITree tree) {
-			super(tree,6,2);
-		}
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius = 0.15F + 0.85F * radius;
+                radius *= width;
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 2;
-			final float bottom = this.randBetween(2, 3);
-			final float width = this.height / this.randBetween(2.2f, 2.5f);
-			final float coneHeight = leafSpawn - bottom;
-			while (leafSpawn > bottom) {
-				float radius = 1.0f - (leafSpawn - bottom) / coneHeight;
-				radius = (float) Math.sqrt(radius);
-				radius *= width;
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), radius, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), 0.7f * width, 1, this.leaf, false);
-		}
-	}
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.7F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.4F * width);
+        }
+    }
+
+    public static class AlpineSpruce extends BinnieWorldGenTree {
+
+        public AlpineSpruce(final ITree tree) {
+            super(tree, 5, 3);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 5;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height / randBetween(2.0F, 2.5F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            leafSpawn -= 2.0F;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius *= radius;
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.7F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.4F * width);
+        }
+    }
+
+    public static class WhiteSpruce extends BinnieWorldGenTree {
+
+        public WhiteSpruce(final ITree tree) {
+            super(tree, 6, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 2;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height / randBetween(2.2F, 2.5F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius = (float) Math.sqrt(radius);
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.7F * width);
+        }
+    }
+
+    public static class BlackSpruce extends BinnieWorldGenTree {
+
+        public BlackSpruce(final ITree tree) {
+            super(tree, 6, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 2;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height / randBetween(2.2F, 2.5F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius = (float) Math.sqrt(radius);
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.7F * width);
+        }
+    }
+
+    private static void generateLayer(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int layerHeight,
+            int girth,
+            float radius) {
+
+        WorldGenUtils.generateCylinderFromTreeStartPos(
+                level,
+                random,
+                leaf,
+                startPos.above(layerHeight),
+                girth,
+                radius,
+                1,
+                0.0F,
+                WorldGenHelper.EnumReplaceMode.AIR
+        );
+    }
 }

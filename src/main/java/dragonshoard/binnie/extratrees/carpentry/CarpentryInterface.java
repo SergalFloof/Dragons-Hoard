@@ -1,48 +1,59 @@
+
 package dragonshoard.binnie.extratrees.carpentry;
 
-import dragonshoard.binnie.extratrees.api.ICarpentryInterface;
-import dragonshoard.forestry.design.api.IDesignMaterial;
-import net.minecraft.item.ItemStack;
-
-import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
+import dragonshoard.forestry.api.arboriculture.ICarpentryInterface;
+import dragonshoard.forestry.api.design.IDesignMaterial;
+
+import net.minecraft.world.item.ItemStack;
+
 public class CarpentryInterface implements ICarpentryInterface {
-	private static final Map<Integer, IDesignMaterial> woodMap = new LinkedHashMap<>();
 
-	@Override
-	public boolean registerCarpentryWood(final int index, final IDesignMaterial wood) {
-		return CarpentryInterface.woodMap.put(index, wood) == null;
-	}
+    private static final Map<Integer, IDesignMaterial> woodMap =
+            new LinkedHashMap<>();
 
-	@Override
-	public int getCarpentryWoodIndex(final IDesignMaterial wood) {
-		for (final Integer integer : CarpentryInterface.woodMap.keySet()) {
-			if (CarpentryInterface.woodMap.get(integer).equals(wood)) {
-				return integer;
-			}
-		}
-		return -1;
-	}
+    @Override
+    public boolean registerCarpentryWood(
+            final int index,
+            final IDesignMaterial wood
+    ) {
+        return woodMap.put(index, wood) == null;
+    }
 
-	@Override
-	public IDesignMaterial getWoodMaterial(final int index) {
-		return CarpentryInterface.woodMap.get(index);
-	}
+    @Override
+    public int getCarpentryWoodIndex(final IDesignMaterial wood) {
+        for (Map.Entry<Integer, IDesignMaterial> entry : woodMap.entrySet()) {
+            if (entry.getValue().equals(wood)) {
+                return entry.getKey();
+            }
+        }
 
+        return -1;
+    }
 
-	@Override
-	@Nullable
-	public IDesignMaterial getWoodMaterial(final ItemStack stack) {
-		for (final Map.Entry<Integer, IDesignMaterial> entry : CarpentryInterface.woodMap.entrySet()) {
-			for (boolean fireproof : new boolean[]{true, false}) {
-				final ItemStack key = entry.getValue().getStack(fireproof);
-				if (key.isItemEqual(stack)) {
-					return entry.getValue();
-				}
-			}
-		}
-		return null;
-	}
+    @Override
+    public IDesignMaterial getWoodMaterial(final int index) {
+        return woodMap.get(index);
+    }
+
+    @Override
+    @Nullable
+    public IDesignMaterial getWoodMaterial(final ItemStack stack) {
+        for (IDesignMaterial material : woodMap.values()) {
+            for (boolean fireproof : new boolean[]{true, false}) {
+                ItemStack key = material.getStack(fireproof);
+
+                if (ItemStack.isSameItem(key, stack)
+                        && ItemStack.isSameItemSameTags(key, stack)) {
+                    return material;
+                }
+            }
+        }
+
+        return null;
+    }
 }

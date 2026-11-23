@@ -1,45 +1,48 @@
+
 package dragonshoard.binnie.extratrees.kitchen;
 
 import dragonshoard.binnie.extratrees.modules.ModuleKitchen;
 import dragonshoard.forestry.core.machines.IMachineType;
+import dragonshoard.forestry.core.machines.ItemMachine;
 import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
+
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
 
 public enum KitchenMachine implements IMachineType {
-	// TODO implement
-	Worktop(() -> null),
-	Cupboard(() -> null),
-	BottleRack(dragonshoard.binnie.extratrees.kitchen.BottleRack.PackageBottleRack::new);
 
-	private final Supplier<MachinePackage> supplier;
+    // TODO implement
+    Worktop(() -> null),
+    Cupboard(() -> null),
+    BottleRack(BottleRack.PackageBottleRack::new);
 
-	KitchenMachine(final Supplier<MachinePackage> supplier) {
-		this.supplier = supplier;
-	}
+    private final Supplier<MachinePackage> supplier;
 
-	@Override
-	public Supplier<MachinePackage> getSupplier() {
-		return supplier;
-	}
+    KitchenMachine(final Supplier<MachinePackage> supplier) {
+        this.supplier = supplier;
+    }
 
-	public ItemStack get(final int i) {
-		return new ItemStack(ModuleKitchen.blockKitchen, i, this.ordinal());
-	}
+    @Override
+    public Supplier<MachinePackage> getSupplier() {
+        return this.supplier;
+    }
 
-	public abstract static class PackageKitchenMachine extends MachinePackage {
+    public ItemStack get(final int count) {
+        final ItemStack stack = new ItemStack(
+                ModuleKitchen.blockKitchen,
+                count
+        );
 
-		protected PackageKitchenMachine(final String uid) {
-			super(uid);
-		}
+        ItemMachine.setMachineType(stack, this.ordinal());
 
-		@Override
-		public TileEntity createTileEntity() {
-			return new TileEntityMachine(this);
-		}
+        return stack;
+    }
 
-	}
+    public abstract static class PackageKitchenMachine extends MachinePackage {
+
+        protected PackageKitchenMachine(final String uid) {
+            super(uid);
+        }
+    }
 }

@@ -1,91 +1,130 @@
+
 package dragonshoard.binnie.extratrees.items;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.Tabs;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
-public class ItemETFood extends ItemFood implements IItemModelRegister {
-	static final IItemMiscProvider[] items = Food.VALUES;
+public class ItemETFood extends Item implements IItemModelRegister {
 
-	public ItemETFood() {
-		super(0, 0.0f, false);
-		this.setTranslationKey("food");
-		this.setCreativeTab(Tabs.tabArboriculture);
-		this.setHasSubtypes(true);
-		setRegistryName("food");
-	}
+    static final IItemMiscProvider[] items = Food.VALUES;
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (IItemMiscProvider item : ItemETFood.items) {
-				if (item.isActive()) {
-					items.add(this.getStack(item, 1));
-				}
-			}
-		}
-	}
+    private static final int MINIMUM_USE_DURATION = 8;
 
-	private IItemMiscProvider getItem(final int damage) {
-		return (damage >= ItemETFood.items.length) ? ItemETFood.items[0] : ItemETFood.items[damage];
-	}
+    public ItemETFood() {
+        super(new Item.Properties().stacksTo(64));
+    }
 
-	public ItemStack getStack(IItemMiscProvider type, int size) {
-		return new ItemStack(this, size, type.ordinal());
-	}
+    private IItemMiscProvider getItem(int damage) {
+        if (damage < 0 || damage >= items.length) {
+            return items[0];
+        }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		IItemMiscProvider item = this.getItem(stack.getItemDamage());
-		item.addInformation(tooltip);
-	}
+        return items[damage];
+    }
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemStack) {
-		IItemMiscProvider item = this.getItem(itemStack.getItemDamage());
-		return item.getDisplayName(itemStack);
-	}
+    private Food getFood(ItemStack itemStack) {
+        int damage = TileEntityMetadata.getItemDamage(itemStack);
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		for (IItemMiscProvider provider : items) {
-			manager.registerItemModel(item, provider.ordinal(), "foods/" + provider.getModelPath());
-		}
-	}
+        if (damage < 0 || damage >= Food.VALUES.length) {
+            damage = 0;
+        }
 
-	private Food getFood(ItemStack itemStack) {
-		return Food.VALUES[itemStack.getItemDamage()];
-	}
+        return Food.VALUES[damage];
+    }
 
-	private static final int MINIMUM_USE_DURATION = 8;
+    public ItemStack getStack(IItemMiscProvider type, int size) {
+        ItemStack stack = new ItemStack(this, size);
+        TileEntityMetadata.setItemDamage(stack, type.ordinal());
+        return stack;
+    }
 
-	@Override
-	public int getMaxItemUseDuration(ItemStack stack) {
-		return MINIMUM_USE_DURATION + getFood(stack).getHealth() * 2;
-	}
+    public void addCreativeVariants(List<ItemStack> items) {
+        for (IItemMiscProvider item : ItemETFood.items) {
+            if (item.isActive()) {
+                items.add(this.getStack(item, 1));
+            }
+        }
+    }
 
-	@Override
-	public int getHealAmount(ItemStack itemStack) {
-		return getFood(itemStack).getHealth();
-	}
+    @Override
+    public Component getName(ItemStack stack) {
+        IItemMiscProvider item = this.getItem(
+                TileEntityMetadata.getItemDamage(stack)
+        );
 
-	@Override
-	public float getSaturationModifier(ItemStack itemStack) {
-		return getFood(itemStack).getHealth() / 10.0f;
-	}
+        return Component.literal(item.getDisplayName(stack));
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            net.minecraft.world.item.TooltipFlag flag
+    ) {
+        IItemMiscProvider item = this.getItem(
+                TileEntityMetadata.getItemDamage(stack)
+        );
+
+        List<String> information = new ArrayList<>();
+        item.addInformation(information);
+
+        for (String line : information) {
+            tooltip.add(Component.literal(line));
+        }
+    }
+
+    @Override
+    public FoodProperties getFoodProperties(
+            ItemStack stack,
+            @Nullable LivingEntity entity
+    ) {
+        int hunger = this.getFood(stack).getHealth();
+
+        return new FoodProperties.Builder()
+                .nutrition(hunger)
+                .saturationMod(hunger / 10.0F)
+                .build();
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return MINIMUM_USE_DURATION
+                + this.getFood(stack).getHealth() * 2;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.EAT;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        // The modern ModelManager currently supports one model per item.
+        // The individual food models will need item model overrides.
+        manager.registerItemModel(
+                item,
+                0,
+                "foods/" + Food.VALUES[0].getModelPath()
+        );
+    }
 }

@@ -1,85 +1,104 @@
+
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.core.api.gui.IGuiItem;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.Tabs;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.core.gui.IGuiItem;
 
-import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
 import java.util.List;
 
 public class ItemArboristDatabase extends Item implements IItemModelRegister, IGuiItem {
 
 	public ItemArboristDatabase() {
-		setCreativeTab(Tabs.tabArboriculture);
-		setTranslationKey("databaseTree");
-		setRegistryName("databaseTree");
-		setMaxStackSize(1);
+	    super(new Item.Properties().stacksTo(1));
 	}
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0, "arborist_database");
-		manager.registerItemModel(item, 1, "master_arborist_database");
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0, "arborist_database");
+        manager.registerItemModel(item, 1, "master_arborist_database");
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		if (isMaster(stack)) {
-			tooltip.add(TextFormatting.DARK_PURPLE + Translator.translateToLocal("extratrees.item.database.arborist.master.tooltip"));
-		}
-	}
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            Level level,
+            List<Component> tooltip,
+            net.minecraft.world.item.TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		super.getSubItems(tab, items);
-		if (this.isInCreativeTab(tab)) {
-			items.add(new ItemStack(this, 1, 1));
-		}
-	}
+        if (isMaster(stack)) {
+            tooltip.add(
+                    Component.translatable(
+                            "extratrees.item.database.arborist.master.tooltip"
+                    ).withStyle(ChatFormatting.DARK_PURPLE)
+            );
+        }
+    }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-		ItemStack itemStack = player.getHeldItem(hand);
-		openGuiOnRightClick(itemStack, world, player);
-		return new ActionResult<>(EnumActionResult.PASS, itemStack);
-	}
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack itemStack = player.getItemInHand(hand);
+        openGuiOnRightClick(itemStack, level, player);
 
-	@Override
-	public void openGuiOnRightClick(ItemStack itemStack, World world, EntityPlayer player) {
-		final ExtraTreesGUID id;
-		if (isMaster(itemStack)) {
-			id = ExtraTreesGUID.DATABASE_MASTER;
-		} else {
-			id = ExtraTreesGUID.DATABASE;
-		}
-		ExtraTrees.proxy.openGui(id, player, player.getPosition());
-	}
+        return InteractionResultHolder.sidedSuccess(
+                itemStack,
+                level.isClientSide
+        );
+    }
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemStack) {
-		return Translator.translateToLocal("extratrees.item.database.arborist." + (isMaster(itemStack) ? "master.name" : "name"));
-	}
+    @Override
+    public void openGuiOnRightClick(
+            ItemStack itemStack,
+            Level world,
+            Player player
+    ) {
+        if (world.isClientSide) {
+            return;
+        }
 
-	protected boolean isMaster(ItemStack itemStack) {
-		return itemStack.getMetadata() > 0;
-	}
+        ExtraTreesGUID id = isMaster(itemStack)
+                ? ExtraTreesGUID.DATABASE_MASTER
+                : ExtraTreesGUID.DATABASE;
+
+        ExtraTrees.proxy.openGui(
+                id,
+                player,
+                player.blockPosition()
+        );
+    }
+
+    @Override
+    public Component getName(ItemStack itemStack) {
+        return Component.translatable(
+                "extratrees.item.database.arborist."
+                        + (isMaster(itemStack) ? "master.name" : "name")
+        );
+    }
+
+    protected boolean isMaster(ItemStack itemStack) {
+        return itemStack.getDamageValue() > 0;
+    }
 }

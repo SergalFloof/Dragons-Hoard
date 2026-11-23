@@ -1,81 +1,149 @@
+
 package dragonshoard.binnie.extratrees.gen;
+
+import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
-import java.util.List;
-import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class WorldGenApple {
-	public static class OrchardApple extends BinnieWorldGenTree {
-		public OrchardApple(ITreeGenData tree) {
-			super(tree, 3, 6);
-		}
 
-		@Override
-		protected void generateLeaves() {
-			int leafSpawn = this.height;
+    private static final float BUSHINESS = 0.0F;
+    private static final EnumReplaceMode REPLACE_MODE = EnumReplaceMode.AIR;
 
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 0.5f, 1, this.leaf, false);
-			while (leafSpawn > 2) {
-				this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.5f, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0, leafSpawn,0), girth + 1, 1, this.leaf, false);
-		}
-	}
+    public static class OrchardApple extends BinnieWorldGenTree {
 
-	public static class SweetCrabapple extends BinnieWorldGenTree {
-		public SweetCrabapple(ITreeGenData tree) {
-			super(tree, 4, 4);
-		}
+        public OrchardApple(ITreeGenData tree) {
+            super(tree, 3, 6);
+        }
 
-		@Override
-		protected void generateLeaves() {
-			int leafSpawn = this.height;
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 0.5f, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.5f, 1, this.leaf, false);
-			while(leafSpawn > 3) {
-				this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 2, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 2.5f, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0, leafSpawn,0), girth + 0.5f, 1, this.leaf, false);
-		}
-	}
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos
+        ) {
+            int leafSpawn = this.height;
 
-	public static class FloweringCrabapple extends BinnieWorldGenTree {
-		public FloweringCrabapple(ITreeGenData tree) {
-			super(tree, 3, 6);
-		}
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 0.5F);
 
-		@Override
-		protected void generateLeaves() {
-			int leafSpawn = this.height;
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 0.5f, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 2, 1, this.leaf, false);
-			while(leafSpawn > 3) {
-				this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 3, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0, leafSpawn,0), girth + 1, 1, this.leaf, false);
-		}
-	}
+            while (leafSpawn > 2) {
+                generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 1.5F);
+            }
 
-	public static class PrairieCrabapple extends BinnieWorldGenTree {
-		public PrairieCrabapple(ITreeGenData tree) {
-			super(tree, 4, 4);
-		}
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn, this.girth + 1.0F);
+        }
+    }
 
-		@Override
-		protected void generateLeaves(World world, Random rand, TreeBlockTypeLeaf leaf, List<BlockPos> branchEnds, BlockPos startPos) {
-			int leafSpawn = this.height;
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 0.5f, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.5f, 1, this.leaf, false);
-			while(leafSpawn > 3) {
-				this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.85f, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.85f, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.5f, 1, this.leaf, false);
-		}
-	}
+    public static class SweetCrabapple extends BinnieWorldGenTree {
+
+        public SweetCrabapple(ITreeGenData tree) {
+            super(tree, 4, 4);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos
+        ) {
+            int leafSpawn = this.height;
+
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 0.5F);
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 1.5F);
+
+            while (leafSpawn > 3) {
+                generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 2.0F);
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 2.5F);
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn, this.girth + 0.5F);
+        }
+    }
+
+    public static class FloweringCrabapple extends BinnieWorldGenTree {
+
+        public FloweringCrabapple(ITreeGenData tree) {
+            super(tree, 3, 6);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos
+        ) {
+            int leafSpawn = this.height;
+
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 0.5F);
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 2.0F);
+
+            while (leafSpawn > 3) {
+                generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 3.0F);
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn, this.girth + 1.0F);
+        }
+    }
+
+    public static class PrairieCrabapple extends BinnieWorldGenTree {
+
+        public PrairieCrabapple(ITreeGenData tree) {
+            super(tree, 4, 4);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos
+        ) {
+            int leafSpawn = this.height;
+
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 0.5F);
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 1.5F);
+
+            while (leafSpawn > 3) {
+                generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 1.85F);
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn--, this.girth + 1.85F);
+            generateLayer(level, random, leaf, startPos, this.girth, leafSpawn, this.girth + 1.5F);
+        }
+    }
+
+    private static void generateLayer(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int girth,
+            int layerHeight,
+            float radius
+    ) {
+        WorldGenUtils.generateCylinderFromTreeStartPos(
+                level,
+                random,
+                leaf,
+                startPos.above(layerHeight),
+                girth,
+                radius,
+                1,
+                BUSHINESS,
+                REPLACE_MODE
+        );
+    }
 }

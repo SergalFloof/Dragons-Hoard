@@ -1,158 +1,185 @@
-/*******************************************************************************
- * Copyright (c) 2011-2014 SirSengir.
- * All rights reserved. This program and the accompanying materials
- * are made available under the terms of the GNU Lesser Public License v3
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl-3.0.txt
- *
- * Various Contributors including, but not limited to:
- * SirSengir (original work), CovertJaguar, Player, Binnie, MysteriousAges
- ******************************************************************************/
+
 package dragonshoard.binnie.extratrees.blocks.property;
 
 import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
-import com.google.common.base.Optional;
-import com.google.common.base.Predicate;
-import com.google.common.collect.Collections2;
-import net.minecraft.block.properties.PropertyHelper;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
+import net.minecraft.world.level.block.state.properties.Property;
+
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
-public class PropertyETTypeFruit extends PropertyHelper<PropertyETTypeFruit.LeafVariant> {
-	@Nullable
-	private static List<LeafVariant> definitions = null;
+public class PropertyETTypeFruit extends Property<PropertyETTypeFruit.LeafVariant> {
 
-	public static List<LeafVariant> getDefinitions() {
-		if (definitions == null) {
-			definitions = new ArrayList<>();
-			int metadata = 0;
-			for (ETTreeDefinition definition : ETTreeDefinition.VALUES) {
-				if (definition.hasFruitLeaves()) {
-					definitions.add(new LeafVariant(definition, metadata++));
-				}
-			}
-		}
-		return definitions;
-	}
+    private static final List<LeafVariant> DEFINITIONS = createDefinitions();
 
-	public static LeafVariant getVariant(int metadata) {
-		return getDefinitions().get(metadata);
-	}
+    private final Collection<LeafVariant> allowedValues;
+    private final Map<String, LeafVariant> nameToValue = new HashMap<>();
 
-	public static int getBlockCount(int variantsPerBlock) {
-		return (int) Math.ceil((float) getDefinitions().size() / variantsPerBlock);
-	}
+    private static List<LeafVariant> createDefinitions() {
+        List<LeafVariant> definitions = new java.util.ArrayList<>();
+        int metadata = 0;
 
-	public static PropertyETTypeFruit create(String name, int blockNumber, int variantsPerBlock) {
-		LeafPredicate filter = new LeafPredicate(blockNumber, variantsPerBlock);
-		Collection<LeafVariant> allowedValues = Collections2.filter(getDefinitions(), filter);
+        for (ETTreeDefinition definition : ETTreeDefinition.VALUES) {
+            if (definition.hasFruitLeaves()) {
+                definitions.add(new LeafVariant(definition, metadata++));
+            }
+        }
 
-		return new PropertyETTypeFruit(name, allowedValues);
-	}
+        return List.copyOf(definitions);
+    }
 
-	private final Collection<LeafVariant> allowedValues;
-	private final Map<String, LeafVariant> nameToValue = new HashMap<>();
+    public static List<LeafVariant> getDefinitions() {
+        return DEFINITIONS;
+    }
 
-	protected PropertyETTypeFruit(String name, Collection<LeafVariant> allowedValues) {
-		super(name, LeafVariant.class);
-		this.allowedValues = allowedValues;
-		for (LeafVariant t : allowedValues) {
-			String s = t.definition.getName();
+    public static LeafVariant getVariant(int metadata) {
+        if (metadata < 0 || metadata >= DEFINITIONS.size()) {
+            throw new IllegalArgumentException(
+                    "Invalid fruit leaf metadata: " + metadata
+            );
+        }
 
-			if (this.nameToValue.containsKey(s)) {
-				throw new IllegalArgumentException("Multiple values have the same name '" + s + "'");
-			}
+        return DEFINITIONS.get(metadata);
+    }
 
-			this.nameToValue.put(s, t);
-		}
-	}
+    public static int getBlockCount(int variantsPerBlock) {
+        if (variantsPerBlock <= 0) {
+            throw new IllegalArgumentException(
+                    "variantsPerBlock must be greater than zero"
+            );
+        }
 
-	@Override
-	public Collection<LeafVariant> getAllowedValues() {
-		return this.allowedValues;
-	}
+        return (int) Math.ceil(
+                (double) DEFINITIONS.size() / variantsPerBlock
+        );
+    }
 
-	@Override
-	public Optional<LeafVariant> parseValue(String value) {
-		return Optional.fromNullable(this.nameToValue.get(value));
-	}
+    public static PropertyETTypeFruit create(
+            String name,
+            int blockNumber,
+            int variantsPerBlock
+    ) {
+        if (blockNumber < 0) {
+            throw new IllegalArgumentException(
+                    "blockNumber cannot be negative"
+            );
+        }
 
-	/**
-	 * Get the name for the given value.
-	 */
-	@Override
-	public String getName(LeafVariant value) {
-		return value.definition.getName();
-	}
+        if (variantsPerBlock <= 0) {
+            throw new IllegalArgumentException(
+                    "variantsPerBlock must be greater than zero"
+            );
+        }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		} else if (o instanceof PropertyETTypeFruit && super.equals(o)) {
-			PropertyETTypeFruit property = (PropertyETTypeFruit) o;
-			return this.allowedValues.equals(property.allowedValues) && this.nameToValue.equals(property.nameToValue);
-		} else {
-			return false;
-		}
-	}
+        int minMetadata = blockNumber * variantsPerBlock;
+        int maxMetadata = minMetadata + variantsPerBlock - 1;
 
-	public LeafVariant getFirstType() {
-		return getAllowedValues().iterator().next();
-	}
+        List<LeafVariant> allowedValues = DEFINITIONS.stream()
+                .filter(variant -> variant.metadata >= minMetadata
+                        && variant.metadata <= maxMetadata)
+                .toList();
 
-	public static class LeafVariant implements Comparable<LeafVariant> {
-		public final ETTreeDefinition definition;
-		public final int metadata;
+        return new PropertyETTypeFruit(name, allowedValues);
+    }
 
-		public LeafVariant(ETTreeDefinition definition, int metadata) {
-			this.definition = definition;
-			this.metadata = metadata;
-		}
+    protected PropertyETTypeFruit(
+            String name,
+            Collection<LeafVariant> allowedValues
+    ) {
+        super(name, LeafVariant.class);
 
-		@Override
-		public int compareTo(LeafVariant o) {
-			return metadata - o.metadata;
-		}
+        if (allowedValues.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "A fruit leaf property must have at least one allowed value"
+            );
+        }
 
-		@Override
-		public boolean equals(Object o) {
-			if (this == o) {
-				return true;
-			}
-			if (o == null || getClass() != o.getClass()) {
-				return false;
-			}
-			LeafVariant that = (LeafVariant) o;
-			return metadata == that.metadata &&
-				definition == that.definition;
-		}
+        this.allowedValues = List.copyOf(allowedValues);
 
-		@Override
-		public int hashCode() {
-			return Objects.hash(definition, metadata);
-		}
-	}
+        for (LeafVariant variant : this.allowedValues) {
+            String serializedName = variant.definition.getName();
 
-	private static class LeafPredicate implements Predicate<LeafVariant> {
-		private final int minMeta;
-		private final int maxMeta;
+            if (nameToValue.putIfAbsent(serializedName, variant) != null) {
+                throw new IllegalArgumentException(
+                        "Multiple values have the same name '"
+                                + serializedName + "'"
+                );
+            }
+        }
+    }
 
-		public LeafPredicate(int blockNumber, int variantsPerBlock) {
-			this.minMeta = blockNumber * variantsPerBlock;
-			this.maxMeta = minMeta + variantsPerBlock - 1;
-		}
+    @Override
+    public Collection<LeafVariant> getPossibleValues() {
+        return allowedValues;
+    }
 
-		@Override
-		public boolean apply(@Nullable LeafVariant variant) {
-			return variant != null && variant.metadata >= minMeta && variant.metadata <= maxMeta;
-		}
-	}
+    @Override
+    public Optional<LeafVariant> getValue(String value) {
+        return Optional.ofNullable(nameToValue.get(value));
+    }
 
+    @Override
+    public String getName(LeafVariant value) {
+        return value.definition.getName();
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+
+        if (!(object instanceof PropertyETTypeFruit property)
+                || !super.equals(object)) {
+            return false;
+        }
+
+        return allowedValues.equals(property.allowedValues)
+                && nameToValue.equals(property.nameToValue);
+    }
+
+   
+
+    public LeafVariant getFirstType() {
+        return allowedValues.iterator().next();
+    }
+
+    public static class LeafVariant implements Comparable<LeafVariant> {
+
+        public final ETTreeDefinition definition;
+        public final int metadata;
+
+        public LeafVariant(ETTreeDefinition definition, int metadata) {
+            this.definition = Objects.requireNonNull(definition);
+            this.metadata = metadata;
+        }
+
+        @Override
+        public int compareTo(LeafVariant other) {
+            return Integer.compare(metadata, other.metadata);
+        }
+
+        @Override
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+
+            if (!(object instanceof LeafVariant other)) {
+                return false;
+            }
+
+            return metadata == other.metadata
+                    && definition == other.definition;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(definition, metadata);
+        }
+    }
 }

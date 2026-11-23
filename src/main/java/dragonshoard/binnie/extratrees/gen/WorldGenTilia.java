@@ -1,68 +1,157 @@
+
 package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
+import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class WorldGenTilia {
-	public static class Basswood extends BinnieWorldGenTree {
-		public Basswood(final ITree tree) {
-			super(tree,6,3);
-		}
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 1;
-			final float bottom = this.randBetween(2, 3);
-			final float width = this.height * this.randBetween(0.4f, 0.5f);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.3f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.8f * width, 1, this.leaf, false);
-			while (leafSpawn > bottom) {
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), this.randBetween(0.95f, 1.05f) * width, 1, this.leaf, false);
-			}
-			final float h4 = leafSpawn;
-			leafSpawn = h4 - 1.0f;
-			this.generateCylinder(new Vector(0.0f, h4, 0.0f), 0.7f * width, 1, this.leaf, false);
-			final float h5 = leafSpawn;
-			this.generateCylinder(new Vector(0.0f, h5, 0.0f), 0.4f * width, 1, this.leaf, false);
-		}
-	}
+    public static class Basswood extends BinnieWorldGenTree {
 
-	public static class WhiteBasswood extends BinnieWorldGenTree {
-		public WhiteBasswood(final ITree tree) {
-			super(tree,6,3);
-		}
+        public Basswood(final ITree tree) {
+            super(tree, 6, 3);
+        }
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 1;
-			final float bottom = this.randBetween(2, 3);
-			final float width = this.height * this.randBetween(0.4f, 0.5f);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.3f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.8f * width, 1, this.leaf, false);
-			while (leafSpawn > bottom) {
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), this.randBetween(0.95f, 1.05f) * width, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.7f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), 0.4f * width, 1, this.leaf, false);
-		}
-	}
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
 
-	public static class CommonLime extends BinnieWorldGenTree {
-		public CommonLime(final ITree tree) {
-			super(tree,7,4);
-		}
+            float leafSpawn = this.height + 1;
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 1;
-			final float bottom = this.randBetween(2, 3);
-			final float width = this.height * this.randBetween(0.45f, 0.55f);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.3f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.8f * width, 1, this.leaf, false);
-			while (leafSpawn > bottom) {
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), this.randBetween(0.95f, 1.05f) * width, 1, this.leaf, false);
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.7f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), 0.4f * width, 1, this.leaf, false);
-		}
-	}
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height * randBetween(0.4F, 0.5F, random);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.3F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.8F * width);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth,
+                        randBetween(0.95F, 1.05F, random) * width);
+            }
+
+            final float h4 = leafSpawn;
+            leafSpawn = h4 - 1.0F;
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) h4, this.girth, 0.7F * width);
+
+            final float h5 = leafSpawn;
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) h5, this.girth, 0.4F * width);
+        }
+    }
+
+    public static class WhiteBasswood extends BinnieWorldGenTree {
+
+        public WhiteBasswood(final ITree tree) {
+            super(tree, 6, 3);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 1;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height * randBetween(0.4F, 0.5F, random);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.3F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.8F * width);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth,
+                        randBetween(0.95F, 1.05F, random) * width);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.7F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.4F * width);
+        }
+    }
+
+    public static class CommonLime extends BinnieWorldGenTree {
+
+        public CommonLime(final ITree tree) {
+            super(tree, 7, 4);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 1;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height * randBetween(0.45F, 0.55F, random);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.3F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.8F * width);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth,
+                        randBetween(0.95F, 1.05F, random) * width);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.7F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.4F * width);
+        }
+    }
+
+    private static void generateLayer(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int layerHeight,
+            int girth,
+            float radius) {
+
+        WorldGenUtils.generateCylinderFromTreeStartPos(
+                level,
+                random,
+                leaf,
+                startPos.above(layerHeight),
+                girth,
+                radius,
+                1,
+                0.0F,
+                WorldGenHelper.EnumReplaceMode.AIR
+        );
+    }
 }

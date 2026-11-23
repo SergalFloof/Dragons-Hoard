@@ -1,49 +1,56 @@
+
 package dragonshoard.binnie.extratrees.items;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.design.api.IToolHammer;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.design.IToolHammer;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ItemSetSquare extends Item implements IToolHammer, IItemModelRegister {
-	private final EnumSetSquareMode mode;
 
-	public ItemSetSquare(final EnumSetSquareMode mode) {
-		this.mode = mode;
-		this.setCreativeTab(CreativeTabs.TOOLS);
-		this.setTranslationKey("setSquare" + mode);
-		setRegistryName("setSquare" + mode);
-		this.setMaxStackSize(1);
-	}
+    private final EnumSetSquareMode mode;
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0, "setSquare" + this.mode.ordinal());
-	}
+    public ItemSetSquare(final EnumSetSquareMode mode) {
+        super(new Item.Properties().stacksTo(1));
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack i) {
-		return "Set Square";
-	}
+        this.mode = mode;
+    }
 
-	@Override
-	public boolean isActive(final ItemStack item) {
-		return this.mode == EnumSetSquareMode.Rotate;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(
+                item,
+                0,
+                "setSquare" + this.mode.ordinal()
+        );
+    }
 
-	@Override
-	public void onHammerUsed(final ItemStack item, final EntityPlayer player) {
-	}
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal("Set Square");
+    }
 
-	public enum EnumSetSquareMode {
-		Rotate,
-		Edit,
-		Swap
-	}
+    @Override
+    public boolean isActive(final ItemStack item) {
+        return this.mode == EnumSetSquareMode.Rotate;
+    }
+
+    @Override
+    public void onHammerUsed(final ItemStack item, final Player player) {
+        // The set square does not consume durability.
+    }
+
+    public enum EnumSetSquareMode {
+        Rotate,
+        Edit,
+        Swap
+    }
 }

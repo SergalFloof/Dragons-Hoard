@@ -1,22 +1,21 @@
+
 package dragonshoard.binnie.extratrees.wood.planks;
 
 import dragonshoard.forestry.api.arboriculture.IWoodType;
-import dragonshoard.forestry.design.api.IDesignMaterial;
+import dragonshoard.forestry.api.design.IDesignMaterial;
+
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface IPlankType extends IDesignMaterial {
-	String getDescription();
 
-	IWoodType getWoodType();
+    String getDescription();
 
-	String getPlankTextureName();
+    IWoodType getWoodType();
 
-	@SideOnly(Side.CLIENT)
-	TextureAtlasSprite getSprite();
+    String getPlankTextureName();
 
-	@SideOnly(Side.CLIENT)
-	void registerSprites(TextureMap map);
+    @OnlyIn(Dist.CLIENT)
+    TextureAtlasSprite getSprite();
 }

@@ -1,115 +1,138 @@
+
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.carpentry.DesignSystem;
 import dragonshoard.binnie.extratrees.carpentry.GlassType;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
-import dragonshoard.forestry.design.api.IDesign;
+import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.SoundType;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.enchantment.EnchantmentHelper;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Enchantments;
-import net.minecraft.item.ItemStack;
-import net.minecraft.stats.StatList;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.List;
 
 import javax.annotation.Nullable;
-import java.util.Random;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 
 public class BlockStainedDesign extends BlockDesign {
-	public BlockStainedDesign() {
-		super(DesignSystem.Glass, Material.GLASS);
-		this.setSoundType(SoundType.GLASS);
-		this.setRegistryName("stainedGlass");
-		this.setHardness(0.3F);
-	}
 
-	@Override
-	public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity te, ItemStack stack) {
-		player.addStat(StatList.getBlockStats(this));
-		player.addExhaustion(0.005F);
+    public BlockStainedDesign() {
+        super(
+                DesignSystem.Glass,
+                BlockBehaviour.Properties.of()
+                        .strength(0.3F)
+                        .sound(SoundType.GLASS)
+                        .noOcclusion()
+        );
+    }
 
-		if (EnchantmentHelper.getEnchantmentLevel(Enchantments.SILK_TOUCH, stack) > 0 && te instanceof TileEntityMetadata) {
-			java.util.List<ItemStack> items = new java.util.ArrayList<>();
-			TileEntityMetadata tile = (TileEntityMetadata) te;
-			int damage = getDroppedMeta(state, tile.getTileMetadata());
-			ItemStack itemstack = TileEntityMetadata.getItemStack(this, damage);
+    /**
+     * Normal breaking does not drop stained design glass.
+     */
+    @Override
+    public List<ItemStack> getDrops(
+            BlockState state,
+            LootParams.Builder builder) {
+        return List.of();
+    }
 
-			if (!itemstack.isEmpty()) {
-				items.add(itemstack);
-			}
+    /**
+     * Silk Touch preserves the complete design metadata.
+     */
+    @Override
+    public void playerDestroy(
+            Level level,
+            Player player,
+            BlockPos pos,
+            BlockState state,
+            @Nullable BlockEntity blockEntity,
+            ItemStack tool) {
 
-			ForgeEventFactory.fireBlockHarvesting(items, worldIn, pos, state, 0, 1.0f, true, player);
-			for (ItemStack item : items) {
-				spawnAsEntity(worldIn, pos, item);
-			}
-		}
-	}
+        super.playerDestroy(
+                level,
+                player,
+                pos,
+                state,
+                blockEntity,
+                tool
+        );
 
-	@Override
-	public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+        if (level.isClientSide
+                || EnchantmentHelper.getItemEnchantmentLevel(
+                        Enchantments.SILK_TOUCH,
+                        tool
+                ) <= 0
+                || !(blockEntity instanceof TileEntityMetadata tile)) {
+            return;
+        }
 
-	}
+        int damage = getDroppedMeta(state, tile.getTileMetadata());
+        ItemStack drop = TileEntityMetadata.getItemStack(this, damage);
 
-	@Override
-	public int quantityDropped(Random random) {
-		return 0;
-	}
+        if (drop.isEmpty()) {
+            return;
+        }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isOpaqueCube(IBlockState state) {
-		return false;
-	}
+        Block.popResource(level, pos, drop);
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isFullCube(IBlockState state) {
-		return false;
-	}
+    /**
+     * Glass is transparent and should not occlude neighboring faces
+     * of the same block.
+     */
+    @Override
+    public boolean skipRendering(
+            BlockState state,
+            BlockState adjacentState,
+            Direction direction) {
+        return adjacentState.is(this);
+    }
 
-	@Override
-	public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
-		return layer == BlockRenderLayer.TRANSLUCENT;
-	}
+    /**
+     * Stained design glass uses the translucent render layer.
+     */
+    @Override
+    public void registerStateMapper() {
+        super.registerStateMapper();
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public int getRenderPasses() {
-		return 2;
-	}
+        ItemBlockRenderTypes.setRenderLayer(
+                this,
+                RenderType.translucent()
+        );
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	@SuppressWarnings("deprecation")
-	public boolean shouldSideBeRendered(IBlockState blockState, IBlockAccess blockAccess, BlockPos pos, EnumFacing side) {
-		IBlockState iblockstate = blockAccess.getBlockState(pos.offset(side));
-		Block block = iblockstate.getBlock();
-		return block != this;
-	}
+    @Override
+    public ItemStack getCreativeStack(final IDesign design) {
+        return DesignHelper.getItemStack(
+                this,
+                GlassType.get(0),
+                GlassType.get(1),
+                design
+        );
+    }
 
-	@Override
-	public ItemStack getCreativeStack(final IDesign design) {
-		return DesignHelper.getItemStack(this, GlassType.get(0), GlassType.get(1), design);
-	}
-
-	@Override
-	public String getBlockName(final DesignBlock design) {
-		return Translator.translateToLocal("extratrees.block.stainedglass.name", design.getDesign().getName());
-	}
+    @Override
+    public String getBlockName(final DesignBlock design) {
+        return Translator.translateToLocalFormatted(
+                "extratrees.block.stainedglass.name",
+                design.getDesign().getName()
+        );
+    }
 }

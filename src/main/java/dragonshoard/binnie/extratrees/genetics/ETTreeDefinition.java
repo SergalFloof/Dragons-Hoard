@@ -61,15 +61,19 @@ import dragonshoard.forestry.arboriculture.worldgen.WorldGenPlum;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockLog;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.IStringSerializable;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import dragonshoard.forestry.core.worldgen.WorldGenBase;
+import dragonshoard.forestry.registration.BlockRegistration;
+
 import org.apache.commons.lang3.StringUtils;
 
 import javax.annotation.Nullable;
@@ -78,10 +82,10 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Random;
 
-public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, ITreeGenerator {
+public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, ITreeGenerator {
 	OrchardApple("malus", "domestica", EnumLeafType.DECIDUOUS, new Color(0x09E67E), new Color(0xFF9CF3), EnumSaplingType.Default, EnumETLog.Apple, new Color(0x7B7A7B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenApple.OrchardApple(tree);
 		}
 
@@ -105,7 +109,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	SweetCrabapple("malus", "coronaria", EnumLeafType.DECIDUOUS, new Color(0x7A9953), new Color(0xFC359F), EnumSaplingType.Default, EnumETLog.Apple, new Color(0x7B7A7B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenApple.SweetCrabapple(tree);
 		}
 
@@ -131,7 +135,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	FloweringCrabapple("malus", "hopa", EnumLeafType.DECIDUOUS, new Color(0x7A9953), new Color(0xFC359F), EnumSaplingType.Default, EnumETLog.Apple, new Color(0x7B7A7B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenApple.FloweringCrabapple(tree);
 		}
 
@@ -158,7 +162,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	PrairieCrabapple("malus", "ioensis", EnumLeafType.DECIDUOUS, new Color(0x7A9953), new Color(0xFC359F), EnumSaplingType.Default, EnumETLog.Apple, new Color(0x7B7A7B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenApple.PrairieCrabapple(tree);
 		}
 
@@ -185,7 +189,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Blackthorn("prunus", "spinosa", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xFF87C7), EnumSaplingType.Fruit, EnumForestryWoodType.PLUM, new Color(0xB68661)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -212,7 +216,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	CherryPlum("prunus", "cerasifera", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xFF87C7), EnumSaplingType.Fruit, EnumForestryWoodType.PLUM, new Color(0xB68661)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -239,7 +243,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Peach("prunus", "persica", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xFF269A), EnumSaplingType.Fruit, EnumForestryWoodType.PLUM, new Color(0xB68661)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -266,7 +270,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Nectarine("prunus", "nectarina", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xFF269A), EnumSaplingType.Fruit, EnumForestryWoodType.PLUM, new Color(0xB68661)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -292,7 +296,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Apricot("prunus", "armeniaca", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xF5B8D8), EnumSaplingType.Fruit, EnumForestryWoodType.PLUM, new Color(0xB68661)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -318,7 +322,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Almond("prunus", "amygdalus", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xF584C0), EnumSaplingType.Fruit, EnumForestryWoodType.PLUM, new Color(0xB68661)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -344,7 +348,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	WildCherry("prunus", "avium", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xF7EBF6), EnumSaplingType.Fruit, EnumETLog.Cherry, new Color(0x716850)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -375,7 +379,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	SourCherry("prunus", "cerasus", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xF7EBF6), EnumSaplingType.Fruit, EnumETLog.Cherry, new Color(0x716850)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -400,7 +404,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	BlackCherry("prunus", "serotina", EnumLeafType.DECIDUOUS, new Color(0x6D8F1E), new Color(0xFAE1F8), EnumSaplingType.Fruit, EnumETLog.Cherry, new Color(0x716850)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPlum(tree);
 		}
 
@@ -428,7 +432,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Orange("citrus", "sinensis", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -455,7 +459,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Manderin("citrus", "reticulata", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -482,7 +486,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Satsuma("citrus", "unshiu", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -509,7 +513,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Tangerine("citrus", "tangerina", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -537,7 +541,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Lime("citrus", "latifolia", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -563,7 +567,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	KeyLime("citrus", "aurantifolia", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -591,7 +595,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	FingerLime("citrus", "australasica", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -618,7 +622,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Pomelo("citrus", "maxima", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -645,7 +649,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Grapefruit("citrus", "paradisi", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -673,7 +677,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Kumquat("citrus", "margarita", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -699,7 +703,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Citron("citrus", "medica", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -725,7 +729,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	BuddhaHand("citrus", "sarcodactylus", EnumLeafType.JUNGLE, new Color(0x88AF54), new Color(0xA3B850), EnumSaplingType.Fruit, EnumForestryWoodType.CITRUS, new Color(0x5B4B39)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLemon(tree);
 		}
 
@@ -750,7 +754,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Banana("musa", "sinensis", EnumLeafType.PALM, new Color(0xA1CD8E), new Color(0x44E500), EnumSaplingType.Default, EnumETLog.Banana, new Color(0x85924F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenBanana(tree);
 		}
 
@@ -770,7 +774,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	RedBanana("musa", "rubra", EnumLeafType.PALM, new Color(0xA1CD8E), new Color(0x44E500), EnumSaplingType.Default, EnumETLog.Banana, new Color(0x85924F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenBanana(tree);
 		}
 
@@ -787,7 +791,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Plantain("musa", "paradisiaca", EnumLeafType.PALM, new Color(0xA1CD8E), new Color(0x44E500), EnumSaplingType.Default, EnumETLog.Banana, new Color(0x85924F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenBanana(tree);
 		}
 
@@ -806,7 +810,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Butternut("juglans", "cinerea", EnumLeafType.DECIDUOUS, new Color(0x82B58C), new Color(0x82DD8C), EnumSaplingType.Default, EnumETLog.Butternut, new Color(0xB7ADA0)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenWalnut.Butternut(tree);
 		}
 
@@ -833,7 +837,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Rowan("sorbus", "aucuparia", EnumLeafType.DECIDUOUS, new Color(0x9EC79B), new Color(0x9EE8B2), EnumSaplingType.Default, EnumETLog.Rowan, new Color(0xB6B09B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenSorbus.Rowan(tree);
 		}
 
@@ -852,7 +856,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Hemlock("tsuga", "heterophylla", EnumLeafType.CONIFERS, new Color(0x5CAC72), new Color(0x5CD172), EnumSaplingType.Default, EnumETLog.Hemlock, new Color(0xADA39B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenConifer.WesternHemlock(tree);
 		}
 
@@ -866,7 +870,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Ash("fraxinus", "excelsior", EnumLeafType.DECIDUOUS, new Color(0x488E2B), new Color(0x48E42B), EnumSaplingType.Default, EnumETLog.Ash, new Color(0x898982)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenAsh.CommonAsh(tree);
 		}
 
@@ -886,7 +890,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Alder("alnus", "glutinosa", EnumLeafType.DECIDUOUS, new Color(0x698A33), new Color(0x69AE33), EnumSaplingType.Default, EnumETLog.Alder, new Color(0xC6C0B8)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenAlder.CommonAlder(tree);
 		}
 
@@ -905,7 +909,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Beech("fagus", "sylvatica", EnumLeafType.DECIDUOUS, new Color(0x83A04C), new Color(0x83C64C), EnumSaplingType.Default, EnumETLog.Beech, new Color(0xB2917E)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenBeech.CommonBeech(tree);
 		}
 
@@ -929,7 +933,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	CopperBeech("fagus", "purpurea", EnumLeafType.DECIDUOUS, new Color(0x801318), new Color(0xD15B4D), EnumSaplingType.Default, EnumETLog.Beech, new Color(0xB2917E)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenBeech.CopperBeech(tree);
 		}
 
@@ -952,7 +956,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Aspen("populus", "tremula", EnumLeafType.DECIDUOUS, new Color(0x8ACC37), new Color(0x8AE18F), EnumSaplingType.Default, EnumForestryWoodType.POPLAR, new Color(0x8CA687)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPoplar.Aspen(tree);
 		}
 
@@ -970,7 +974,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Yew("taxus", "baccata", EnumLeafType.CONIFERS, new Color(0x948A4D), new Color(0x94AE4D), EnumSaplingType.Default, EnumETLog.Yew, new Color(0xD1BBC1)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenConifer.Yew(tree);
 		}
 
@@ -982,7 +986,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Cypress("chamaecyparis", "lawsoniana", EnumLeafType.CONIFERS, new Color(0x89C9A7), new Color(0x89DDC6), EnumSaplingType.Poplar, EnumETLog.Cypress, new Color(0x9A8483)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenConifer.Cypress(tree);
 		}
 
@@ -996,7 +1000,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	DouglasFir("pseudotsuga", "menziesii", EnumLeafType.CONIFERS, new Color(0x99B582), new Color(0x99D1AA), EnumSaplingType.Default, EnumETLog.Fir, new Color(0x828382)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenFir.DouglasFir(tree);
 		}
 
@@ -1010,7 +1014,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Hazel("Corylus", "avellana", EnumLeafType.DECIDUOUS, new Color(0x9BB552), new Color(0x9BE152), EnumSaplingType.Default, EnumETLog.Hazel, new Color(0xAA986F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Hazel(tree);
 		}
 
@@ -1036,7 +1040,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Sycamore("ficus", "sycomorus", EnumLeafType.DECIDUOUS, new Color(0xA0A52F), new Color(0xB4D55C), EnumSaplingType.Default, EnumETLog.Fig, new Color(0x807357)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Sycamore(tree);
 		}
 
@@ -1061,7 +1065,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Whitebeam("sorbus", "aria", EnumLeafType.DECIDUOUS, new Color(0xBACE99), new Color(0x72863F), EnumSaplingType.Default, EnumETLog.Whitebeam, new Color(0x786A6D)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenSorbus.Whitebeam(tree);
 		}
 
@@ -1078,7 +1082,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Hawthorn("crataegus", "monogyna", EnumLeafType.DECIDUOUS, new Color(0x6BA84A), new Color(0x98B77B), EnumSaplingType.Default, EnumETLog.Hawthorn, new Color(0x5F5745)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Hawthorn(tree);
 		}
 
@@ -1095,7 +1099,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Pecan("carya", "illinoinensis", EnumLeafType.DECIDUOUS, new Color(0x85B674), new Color(0x2C581B), EnumSaplingType.Default, EnumETLog.Hickory, new Color(0x3E3530)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Pecan(tree);
 		}
 
@@ -1122,7 +1126,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Elm("ulmus", "procera", EnumLeafType.DECIDUOUS, new Color(0x7C9048), new Color(0x7CBE48), EnumSaplingType.Default, EnumETLog.Elm, new Color(0x848386)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Elm(tree);
 		}
 
@@ -1141,7 +1145,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Elder("sambucus", "nigra", EnumLeafType.DECIDUOUS, new Color(0xAEB873), new Color(0xE0E7BD), EnumSaplingType.Default, EnumETLog.Elder, new Color(0xD8B874)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Elder(tree);
 		}
 
@@ -1167,7 +1171,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Holly("ilex", "aquifolium", EnumLeafType.DECIDUOUS, new Color(0x254B4C), new Color(0x6E9284), EnumSaplingType.Default, EnumETLog.Holly, new Color(0xB5AA85)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenHolly.Holly(tree);
 		}
 
@@ -1186,7 +1190,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Hornbeam("carpinus", "betulus", EnumLeafType.DECIDUOUS, new Color(0x96A71B), new Color(0x96DD1B), EnumSaplingType.Default, EnumETLog.Hornbeam, new Color(0xA39276)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Hornbeam(tree);
 		}
 
@@ -1206,7 +1210,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Sallow("salix", "caprea", EnumLeafType.WILLOW, new Color(0xAEB323), new Color(0xB7EC25), EnumSaplingType.Default, EnumForestryWoodType.WILLOW, new Color(0xA19A95)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.Sallow(tree);
 		}
 
@@ -1225,7 +1229,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	AcornOak("quercus", "robur", EnumLeafType.DECIDUOUS, new Color(0x66733E), new Color(0x9EA231), EnumSaplingType.Default, EnumVanillaWoodType.OAK, new Color(0x614D30)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree3.AcornOak(tree);
 		}
 
@@ -1252,7 +1256,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Fir("abies", "alba", EnumLeafType.CONIFERS, new Color(0x6F7C20), new Color(0x6FD120), EnumSaplingType.Default, EnumETLog.Fir, new Color(0x828382)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenFir.SilverFir(tree);
 		}
 
@@ -1265,7 +1269,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Cedar("cedrus", "libani", EnumLeafType.CONIFERS, new Color(0x95A370), new Color(0x95E870), EnumSaplingType.Default, EnumETLog.Cedar, new Color(0xAD764F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenConifer.Cedar(tree);
 		}
 
@@ -1279,7 +1283,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Olive("olea", "europaea", EnumLeafType.DECIDUOUS, new Color(0x3C4834), new Color(0x3C4834), EnumSaplingType.Default, EnumETLog.Olive, new Color(0x7B706A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Olive(tree);
 		}
 
@@ -1303,7 +1307,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	RedMaple("acer", "ubrum", EnumLeafType.MAPLE, new Color(0xE82E17), new Color(0xE82E17), EnumSaplingType.Default, EnumForestryWoodType.MAPLE, new Color(0x8A8781)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenMaple.RedMaple(tree);
 		}
 
@@ -1322,7 +1326,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	BalsamFir("abies", "balsamea", EnumLeafType.CONIFERS, new Color(0x74A07C), new Color(0x74A07C), EnumSaplingType.Default, EnumETLog.Fir, new Color(0x828382)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenFir.BalsamFir(tree);
 		}
 
@@ -1335,7 +1339,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	LoblollyPine("pinus", "taeda", EnumLeafType.CONIFERS, new Color(0x6F8A47), new Color(0x6F8A47), EnumSaplingType.Default, EnumForestryWoodType.PINE, new Color(0x735649)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenConifer.LoblollyPine(tree);
 		}
 
@@ -1348,7 +1352,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Sweetgum("liquidambar", "styraciflua", EnumLeafType.DECIDUOUS, new Color(0x8B8762), new Color(0x8B8762), EnumSaplingType.Default, EnumETLog.Sweetgum, new Color(0xA1A19C)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Sweetgum(tree);
 		}
 
@@ -1367,7 +1371,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Locust("robinia", "pseudoacacia", EnumLeafType.DECIDUOUS, new Color(0x887300), new Color(0x887300), EnumSaplingType.Default, EnumETLog.Locust, new Color(0xADACBC)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Locust(tree);
 		}
 
@@ -1385,7 +1389,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Pear("pyrus", "communis", EnumLeafType.DECIDUOUS, new Color(0x5E8826), new Color(0x5E8826), EnumSaplingType.Default, EnumETLog.Pear, new Color(0xA89779)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Pear(tree);
 		}
 
@@ -1413,7 +1417,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	OsangeOrange("maclura", "pomifera", EnumLeafType.JUNGLE, new Color(0x687A50), new Color(0x687A50), EnumSaplingType.Default, EnumETLog.Maclura, new Color(0x8B5734)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.OsangeOrange(tree);
 		}
 
@@ -1438,7 +1442,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	OldFustic("maclura", "tinctoria", EnumLeafType.JUNGLE, new Color(0x687A50), new Color(0x687A50), EnumSaplingType.Default, EnumETLog.Maclura, new Color(0x8B5734)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.OldFustic(tree);
 		}
 
@@ -1455,7 +1459,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Brazilwood("caesalpinia", "echinata", EnumLeafType.JUNGLE, new Color(0x607459), new Color(0x607459), EnumSaplingType.Default, EnumETLog.Brazilwood, new Color(0x9E8068)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.Brazilwood(tree);
 		}
 
@@ -1474,7 +1478,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Logwood("haematoxylum", "campechianum", EnumLeafType.JUNGLE, new Color(0x889F6B), new Color(0x889F6B), EnumSaplingType.Default, EnumETLog.Logwood, new Color(0xF9E2D2)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.Logwood(tree);
 		}
 
@@ -1492,7 +1496,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Rosewood("dalbergia", "latifolia", EnumLeafType.JUNGLE, new Color(0x879B22), new Color(0x879B22), EnumSaplingType.Default, EnumETLog.Rosewood, new Color(0x998666)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.Rosewood(tree);
 		}
 
@@ -1509,7 +1513,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Purpleheart("peltogyne", "spp", EnumLeafType.JUNGLE, new Color(0x778F55), new Color(0x778F55), EnumSaplingType.Default, EnumETLog.Purpleheart, new Color(0x9392A2)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.Purpleheart(tree);
 		}
 
@@ -1526,7 +1530,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Iroko("milicia", "excelsa", EnumLeafType.DECIDUOUS, new Color(0xAFC86C), new Color(0xAFC86C), EnumSaplingType.Default, EnumETLog.Iroko, new Color(0x605C5B)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Iroko(tree);
 		}
 
@@ -1544,7 +1548,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Gingko("ginkgo", "biloba", EnumLeafType.JUNGLE, new Color(0x719651), new Color(0x719651), EnumSaplingType.Default, EnumETLog.Gingko, new Color(0xADAE9C)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Gingko(tree);
 		}
 
@@ -1569,7 +1573,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Brazilnut("bertholletia", "excelsa", EnumLeafType.JUNGLE, new Color(0x7C8F7B), new Color(0x7C8F7B), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.BrazilNut(tree);
 		}
 
@@ -1594,7 +1598,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	RoseGum("eucalyptus", "grandis", EnumLeafType.JUNGLE, new Color(0x9CA258), new Color(0x9CA258), EnumSaplingType.Default, EnumETLog.Eucalyptus, new Color(0xEADEDA)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenEucalyptus.RoseGum(tree);
 		}
 
@@ -1614,7 +1618,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	SwampGum("eucalyptus", "grandis", EnumLeafType.JUNGLE, new Color(0xA2C686), new Color(0xA2C686), EnumSaplingType.Default, EnumETLog.Eucalyptus2, new Color(0x867E65)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenEucalyptus.SwampGum(tree);
 		}
 
@@ -1633,7 +1637,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Box("boxus", "sempervirens", EnumLeafType.DECIDUOUS, new Color(0x72996D), new Color(0x72996D), EnumSaplingType.Default, EnumETLog.Box, new Color(0xAB6F57)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Box(tree);
 		}
 
@@ -1653,7 +1657,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Clove("syzygium", "aromaticum", EnumLeafType.DECIDUOUS, new Color(0x7A821F), new Color(0x7A821F), EnumSaplingType.Default, EnumETLog.Syzgium, new Color(0xAB6F57)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTree2.Clove(tree);
 		}
 
@@ -1680,7 +1684,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Coffee("coffea", "arabica", EnumLeafType.JUNGLE, new Color(0x6F9065), new Color(0x6F9065), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenJungle.Coffee(tree);
 		}
 
@@ -1705,7 +1709,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	MonkeyPuzzle("araucaria", "araucana", EnumLeafType.CONIFERS, new Color(0x576158), new Color(0x576158), EnumSaplingType.Default, EnumForestryWoodType.PINE, new Color(0x735649)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenConifer.MonkeyPuzzle(tree);
 		}
 
@@ -1725,7 +1729,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	RainbowGum("eucalyptus", "deglupta", EnumLeafType.JUNGLE, new Color(0xB7F025), new Color(0xB7F025), EnumSaplingType.Default, EnumETLog.Eucalyptus3, new Color(0x6CB03F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenEucalyptus.RainbowGum(tree);
 		}
 
@@ -1743,7 +1747,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	PinkIvory("berchemia", "zeyheri", EnumLeafType.DECIDUOUS, new Color(0x7C9159), new Color(0x7C9159), EnumSaplingType.Default, EnumETLog.PinkIvory, new Color(0x7F6554)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new BinnieWorldGenTree(tree, 5, 3);
 		}
 
@@ -1760,7 +1764,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Blackcurrant("ribes", "nigrum", EnumLeafType.DECIDUOUS, new Color(0xA6DA5C), new Color(0xA6DA5C), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1790,7 +1794,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Redcurrant("ribes", "rubrum", EnumLeafType.DECIDUOUS, new Color(0x74AC00), new Color(0x74AC00), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1820,7 +1824,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Blackberry("rubus", "fruticosus", EnumLeafType.DECIDUOUS, new Color(0x92C15B), new Color(0x92C15B), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1847,7 +1851,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Raspberry("rubus", "idaeus", EnumLeafType.DECIDUOUS, new Color(0x83B96E), new Color(0x83B96E), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1877,7 +1881,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Blueberry("vaccinium", "corymbosum", EnumLeafType.DECIDUOUS, new Color(0x72C750), new Color(0x72C750), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1907,7 +1911,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Cranberry("vaccinium", "oxycoccos", EnumLeafType.DECIDUOUS, new Color(0x96D179), new Color(0x96D179), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1937,7 +1941,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Juniper("juniperus", "communis", EnumLeafType.CONIFERS, new Color(0x90B149), new Color(0x90B149), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1967,7 +1971,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Gooseberry("ribes", "grossularia", EnumLeafType.DECIDUOUS, new Color(0x79BB00), new Color(0x79BB00), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -1994,7 +1998,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	GoldenRaspberry("rubus", "occidentalis", EnumLeafType.DECIDUOUS, new Color(0x83B96E), new Color(0x83B96E), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -2024,7 +2028,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Cinnamon("cinnamomum", "cassia", EnumLeafType.JUNGLE, new Color(0x738E0B), new Color(0x738E0B), EnumSaplingType.Default, EnumETLog.Cinnamon, new Color(0x86583C)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2043,7 +2047,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Coconut("cocous", "nucifera", EnumLeafType.PALM, new Color(0x649923), new Color(0x649923), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenPalm.Coconut(tree);
 		}
 
@@ -2063,7 +2067,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Cashew("anacardium", "occidentale", EnumLeafType.JUNGLE, new Color(0xABB962), new Color(0xABB962), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2086,7 +2090,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Avocado("persea", "americana", EnumLeafType.JUNGLE, new Color(0x96A375), new Color(0x96A375), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2111,7 +2115,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Nutmeg("myristica", "fragrans", EnumLeafType.JUNGLE, new Color(0x488D4C), new Color(0x488D4C), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2136,7 +2140,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Allspice("pimenta", "dioica", EnumLeafType.JUNGLE, new Color(0x7C9724), new Color(0x7C9724), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2161,7 +2165,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Chilli("capsicum", "annuum", EnumLeafType.JUNGLE, new Color(0x2A9F01), new Color(0x2A9F01), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2187,7 +2191,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	StarAnise("illicium", "verum", EnumLeafType.JUNGLE, new Color(0x7FC409), new Color(0x7FC409), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2211,7 +2215,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Mango("mangifera", "indica", EnumLeafType.JUNGLE, new Color(0x87B574), new Color(0x87B574), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenTropical.Mango(tree);
 		}
 
@@ -2240,7 +2244,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Starfruit("averrhoa", "carambola", EnumLeafType.JUNGLE, new Color(0x6DA92D), new Color(0x6DA92D), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2265,7 +2269,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	Candlenut("aleurites", "moluccana", EnumLeafType.DECIDUOUS, new Color(0x8AA36C), new Color(0x8AA36C), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenLazy.Tree(tree);
 		}
 
@@ -2291,7 +2295,7 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	},
 	DwarfHazel("Corylus", "americana", EnumLeafType.DECIDUOUS, new Color(0x9BB552), new Color(0x9BE152), EnumSaplingType.Shrub, EnumETLog.Hazel, new Color(0xAA986F)) {
 		@Override
-		public WorldGenerator getWorldGenerator(ITreeGenData tree) {
+		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
 			return new WorldGenShrub.Shrub(tree);
 		}
 
@@ -2466,62 +2470,135 @@ public enum ETTreeDefinition implements IStringSerializable, ITreeDefinition, IT
 	}
 
 	@Override
+	public String getSerializedName() {
+	    return name().toLowerCase(Locale.ENGLISH);
+	}
+
+	// Retained for existing Extra Trees callers.
 	public String getName() {
-		return name().toLowerCase(Locale.ENGLISH);
+	    return getSerializedName();
 	}
 
 	@Override
-	public boolean setLogBlock(ITreeGenome genome, World world, BlockPos pos, EnumFacing facing) {
-		AlleleBoolean fireproofAllele = (AlleleBoolean) genome.getActiveAllele(EnumTreeChromosome.FIREPROOF);
-		boolean fireproof = fireproofAllele.getValue();
-		IBlockState logBlock = TreeManager.woodAccess.getBlock(woodType, WoodBlockKind.LOG, fireproof);
+	public boolean setLogBlock(
+	        ITreeGenome genome,
+	        Level level,
+	        BlockPos pos,
+	        Direction direction
+	) {
+	    AlleleBoolean fireproofAllele =
+	            (AlleleBoolean) genome.getActiveAllele(EnumTreeChromosome.FIREPROOF);
 
-		BlockLog.EnumAxis axis = BlockLog.EnumAxis.fromFacingAxis(facing.getAxis());
-		if (logBlock.getBlock() instanceof BlockLog) {
-			logBlock = logBlock.withProperty(BlockLog.LOG_AXIS, axis);
-		}
-		return world.setBlockState(pos, logBlock);
+	    boolean fireproof = fireproofAllele.getValue();
+
+	    BlockState logBlock = TreeManager.woodAccess.getBlock(
+	            woodType,
+	            WoodBlockKind.LOG,
+	            fireproof
+	    );
+
+	    if (logBlock.getBlock() instanceof RotatedPillarBlock) {
+	        logBlock = logBlock.setValue(
+	                RotatedPillarBlock.AXIS,
+	                direction.getAxis()
+	        );
+	    }
+
+	    return level.setBlock(pos, logBlock, 3);
 	}
 
 	@Override
-	public boolean setLeaves(ITreeGenome genome, World world, @Nullable GameProfile owner, BlockPos pos) {
-		return setLeaves(genome, world, owner, pos, world.rand);
+	public boolean setLeaves(
+	        ITreeGenome genome,
+	        Level level,
+	        @Nullable GameProfile owner,
+	        BlockPos pos
+	) {
+	    RandomSource random = level.getRandom();
+
+	    if (owner == null && genome.matchesTemplateGenome()) {
+	        IFruitProvider fruitProvider = genome.getFruitProvider();
+	        String speciesUid = genome.getPrimary().getUID();
+
+	        BlockState defaultLeaves;
+	        if (fruitProvider.isFruitLeaf(genome, level, pos)
+	                && random.nextFloat() <= fruitProvider.getFruitChance(genome, level, pos)) {
+	            defaultLeaves = BlockRegistration.getDefaultLeavesFruit(speciesUid);
+	        } else {
+	            defaultLeaves = BlockRegistration.getDefaultLeaves(speciesUid);
+	        }
+
+	        return defaultLeaves != null && level.setBlock(pos, defaultLeaves, 3);
+	    }
+
+	    boolean placed = level.setBlock(
+	            pos,
+	            BlockRegistration.LEAVES.get().defaultBlockState(),
+	            3
+	    );
+
+	    if (!placed) {
+	        return false;
+	    }
+
+	    TileLeaves tileLeaves = TileUtil.getTile(level, pos, TileLeaves.class);
+	    if (tileLeaves == null) {
+	        level.removeBlock(pos, false);
+	        return false;
+	    }
+
+	    tileLeaves.getOwnerHandler().setOwner(owner);
+	    tileLeaves.setTree(new Tree(genome));
+
+	    level.sendBlockUpdated(
+	            pos,
+	            level.getBlockState(pos),
+	            level.getBlockState(pos),
+	            3
+	    );
+
+	    return true;
 	}
 
 	@Override
-	public boolean setLeaves(ITreeGenome genome, World world, @Nullable GameProfile owner, BlockPos pos, Random rand) {
+	public boolean setLeaves(ITreeGenome genome, Level level, @Nullable GameProfile owner, BlockPos pos, Random rand) {
 		if (owner == null && genome.matchesTemplateGenome()) {
 			IFruitProvider fruitProvider = genome.getFruitProvider();
 			String speciesUid = genome.getPrimary().getUID();
-			IBlockState defaultLeaves;
-			if (fruitProvider.isFruitLeaf(genome, world, pos) && rand.nextFloat() <= fruitProvider.getFruitChance(genome, world, pos)) {
+			BlockState defaultLeaves;
+			if (fruitProvider.isFruitLeaf(genome, level, pos) && rand.nextFloat() <= fruitProvider.getFruitChance(genome, level, pos)) {
 				defaultLeaves = ModuleArboriculture.getBlocks().getDefaultLeavesFruit(speciesUid);
 			} else {
 				defaultLeaves = ModuleArboriculture.getBlocks().getDefaultLeaves(speciesUid);
 			}
-			return world.setBlockState(pos, defaultLeaves);
+			return level.setBlockState(pos, defaultLeaves);
 		} else {
-			boolean placed = world.setBlockState(pos, ModuleArboriculture.getBlocks().leaves.getDefaultState());
+			boolean placed = level.setBlockState(pos, ModuleArboriculture.getBlocks().leaves.getDefaultState());
 			if (!placed) {
 				return false;
 			}
 
-			Block block = world.getBlockState(pos).getBlock();
+			Block block = level.getBlockState(pos).getBlock();
 			if (ModuleArboriculture.getBlocks().leaves != block) {
-				world.setBlockToAir(pos);
+				level.removeBlock(pos, false);
 				return false;
 			}
 
-			TileLeaves tileLeaves = TileUtil.getTile(world, pos, TileLeaves.class);
+			TileLeaves tileLeaves = TileUtil.getTile(level, pos, TileLeaves.class);
 			if (tileLeaves == null) {
-				world.setBlockToAir(pos);
+				level.removeBlock(pos, false);
 				return false;
 			}
 
 			tileLeaves.getOwnerHandler().setOwner(owner);
 			tileLeaves.setTree(new Tree(genome));
 
-			world.markBlockRangeForRenderUpdate(pos, pos);
+			level.sendBlockUpdated(
+			        pos,
+			        level.getBlockState(pos),
+			        level.getBlockState(pos),
+			        3
+			);
 			return true;
 		}
 	}

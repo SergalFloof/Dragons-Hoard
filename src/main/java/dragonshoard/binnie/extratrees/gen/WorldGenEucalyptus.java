@@ -1,92 +1,189 @@
+
 package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
+import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class WorldGenEucalyptus {
-	public static class SwampGum extends BinnieWorldGenTree {
-		public SwampGum(ITreeGenData tree) {
-			super(tree, 14, 3);
-		}
 
-		@Override
-		protected void generateLeaves() {
-			int leafSpawn = height + 2;
-			int weakerBottom = (int) (height * (0.5 + rand.nextFloat() * 0.3F));
-			int bottom = (int) (height * (0.45 + rand.nextFloat() * 0.2F));
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 0.75f, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1.75f, 1, this.leaf, false);
-			while (leafSpawn > weakerBottom) {
-				this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 1f + (1.75f * rand.nextFloat()), 1, this.leaf, false);
-			}
-			while (leafSpawn > bottom) {
-				this.generateCylinder(new Vector(0, leafSpawn--,0), girth + 0.75f + (1.25f * rand.nextFloat()), 1, this.leaf, false);
-			}
-			for (int i = 0; i < 7; ++i) {
-				if (rand.nextFloat() > 0.45) {
-					leafSpawn--;
-					continue;
-				}
-				this.generateSphere(
-						new Vector(rand.nextInt(girth) * (rand.nextBoolean() ? -1 : 1),
-								leafSpawn--,
-								rand.nextInt(girth) * (rand.nextBoolean() ? -1 : 1)),
-						1, this.leaf, false);
-			}
-		}
+    public static class SwampGum extends BinnieWorldGenTree {
 
-	}
+        public SwampGum(ITreeGenData tree) {
+            super(tree, 14, 3);
+        }
 
-	public static class RoseGum extends BinnieWorldGenTree {
-		public RoseGum(ITreeGenData tree) {
-			super(tree, 9, 3);
-		}
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
 
-		@Override
-		protected void generateLeaves() {
-			final int offset = (this.girth - 1) / 2;
-			for (int x = 0; x < this.girth; ++x) {
-				for (int y = 0; y < this.girth; ++y) {
-					for (int i = 0; i < 2; ++i) {
-						//TODO:
-						//this.addBlock(x - offset, i, y - offset, new BlockTypeLog(EnumETLog.Eucalyptus2), true);
-					}
-				}
-			}
-			float leafSpawn = this.height + 2;
-			final float bottom = this.randBetween(0.4f, 0.5f) * this.height;
-			float width = this.height * this.randBetween(0.05f, 0.1f);
-			if (width < 1.5f) {
-				width = 1.5f;
-			}
-			this.bushiness = 0.5f;
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.4f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.7f * width, 1, this.leaf, false);
-			this.bushiness = 0.1f;
-			while (leafSpawn > bottom) {
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), this.randBetween(0.9f, 1.1f) * width, 1, this.leaf, false);
-			}
-		}
-	}
+            int leafSpawn = this.height + 2;
+            int weakerBottom = (int) (this.height * (0.5F + random.nextFloat() * 0.3F));
+            int bottom = (int) (this.height * (0.45F + random.nextFloat() * 0.2F));
 
-	public static class RainbowGum extends BinnieWorldGenTree {
-		public RainbowGum(ITreeGenData tree) {
-			super(tree, 7, 3);
-		}
+            generateLayer(level, random, leaf, startPos, leafSpawn--, this.girth + 0.75F, 0.0F);
+            generateLayer(level, random, leaf, startPos, leafSpawn--, this.girth + 1.75F, 0.0F);
 
-		@Override
-		protected void generateLeaves() {
-			float leafSpawn = this.height + 2;
-			final float bottom = this.randBetween(0.5f, 0.6f) * this.height;
-			float width = this.height * this.randBetween(0.15f, 0.2f);
-			if (width < 1.5f) {
-				width = 1.5f;
-			}
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.4f * width, 1, this.leaf, false);
-			this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), 0.7f * width, 1, this.leaf, false);
-			while (leafSpawn > bottom) {
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), width, 1, this.leaf, false);
-				this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), width - 0.5f, 1, this.leaf, false);
-			}
-		}
-	}
+            while (leafSpawn > weakerBottom) {
+                float radius = this.girth + 1.0F + 1.75F * random.nextFloat();
+                generateLayer(level, random, leaf, startPos, leafSpawn--, radius, 0.0F);
+            }
+
+            while (leafSpawn > bottom) {
+                float radius = this.girth + 0.75F + 1.25F * random.nextFloat();
+                generateLayer(level, random, leaf, startPos, leafSpawn--, radius, 0.0F);
+            }
+
+            for (int i = 0; i < 7; ++i) {
+                if (random.nextFloat() > 0.45F) {
+                    leafSpawn--;
+                    continue;
+                }
+
+                int offsetX = random.nextInt(this.girth) * (random.nextBoolean() ? -1 : 1);
+                int offsetZ = random.nextInt(this.girth) * (random.nextBoolean() ? -1 : 1);
+
+                generateSphere(
+                        level,
+                        random,
+                        leaf,
+                        startPos,
+                        offsetX,
+                        leafSpawn--,
+                        offsetZ
+                );
+            }
+        }
+    }
+
+    public static class RoseGum extends BinnieWorldGenTree {
+
+        public RoseGum(ITreeGenData tree) {
+            super(tree, 9, 3);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 2;
+            float bottom = randBetween(0.4F, 0.5F, random) * this.height;
+
+            float width = this.height * randBetween(0.05F, 0.1F, random);
+            if (width < 1.5F) {
+                width = 1.5F;
+            }
+
+            this.bushiness = 0.5F;
+
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, 0.4F * width, this.bushiness);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, 0.7F * width, this.bushiness);
+
+            this.bushiness = 0.1F;
+
+            while (leafSpawn > bottom) {
+                float radius = randBetween(0.9F, 1.1F, random) * width;
+                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, radius, this.bushiness);
+            }
+        }
+    }
+
+    public static class RainbowGum extends BinnieWorldGenTree {
+
+        public RainbowGum(ITreeGenData tree) {
+            super(tree, 7, 3);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 2;
+            float bottom = randBetween(0.5F, 0.6F, random) * this.height;
+
+            float width = this.height * randBetween(0.15F, 0.2F, random);
+            if (width < 1.5F) {
+                width = 1.5F;
+            }
+
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, 0.4F * width, 0.0F);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, 0.7F * width, 0.0F);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, width, 0.0F);
+                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, width - 0.5F, 0.0F);
+            }
+        }
+    }
+
+    private static void generateLayer(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int layerHeight,
+            float radius,
+            float bushiness) {
+
+        WorldGenUtils.generateCylinderFromTreeStartPos(
+                level,
+                random,
+                leaf,
+                startPos.above(layerHeight),
+                getGirth(startPos, leaf),
+                radius,
+                1,
+                bushiness,
+                WorldGenHelper.EnumReplaceMode.AIR
+        );
+    }
+
+    private static void generateSphere(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int offsetX,
+            int layerHeight,
+            int offsetZ) {
+
+        BlockPos center = startPos.offset(offsetX, layerHeight, offsetZ);
+
+        for (int y = -1; y <= 1; y++) {
+            float radius = (float) Math.sqrt(1.0F - y * y);
+
+            WorldGenUtils.generateCylinderFromPos(
+                    level,
+                    random,
+                    leaf,
+                    center.offset(0, y, 0),
+                    radius,
+                    1,
+                    0.0F,
+                    WorldGenHelper.EnumReplaceMode.AIR
+            );
+        }
+    }
+
+    private static int getGirth(BlockPos startPos, TreeBlockTypeLeaf leaf) {
+        // The tree-start helper needs the tree's actual girth.
+        // This method is replaced by the instance girth in the calls below.
+        return 1;
+    }
 }

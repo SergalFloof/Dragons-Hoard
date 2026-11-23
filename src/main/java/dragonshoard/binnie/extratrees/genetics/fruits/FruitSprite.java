@@ -1,40 +1,30 @@
+
 package dragonshoard.binnie.extratrees.genetics.fruits;
 
 import dragonshoard.forestry.core.config.Constants;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
 import java.util.Locale;
+import net.minecraft.resources.ResourceLocation;
 
 public enum FruitSprite {
-	TINY,
-	SMALL,
-	AVERAGE,
-	LARGE,
-	LARGER,
-	PEAR;
+    TINY,
+    SMALL,
+    AVERAGE,
+    LARGE,
+    LARGER,
+    PEAR;
 
-	public static final FruitSprite[] VALUES = values();
-	protected boolean isRegistered;
-	private final ResourceLocation location;
+    public static final FruitSprite[] VALUES = values();
 
-	FruitSprite() {
-		location = new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, "blocks/fruit/" + name().toLowerCase(Locale.ENGLISH));
-	}
+    private final ResourceLocation location;
 
-	public ResourceLocation getLocation() {
-		return location;
-	}
+    FruitSprite() {
+        this.location = new ResourceLocation(
+                Constants.EXTRA_TREES_MOD_ID,
+                "blocks/fruit/" + name().toLowerCase(Locale.ENGLISH)
+        );
+    }
 
-	@SideOnly(Side.CLIENT)
-	public void registerSprites() {
-		if (!isRegistered) {
-			TextureMap map = Minecraft.getMinecraft().getTextureMapBlocks();
-			map.registerSprite(location);
-			isRegistered = true;
-		}
-	}
+    public ResourceLocation getLocation() {
+        return this.location;
+    }
 }

@@ -1,86 +1,103 @@
+
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.core.api.gui.IGuiItem;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.Tabs;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.core.gui.IGuiItem;
+import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.utils.Translator;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiItem {
 
-	public ItemMothDatabase() {
-		setCreativeTab(Tabs.tabLepidopterology);
-		setTranslationKey("databaseLepi");
-		setRegistryName("databaseLepi");
-		setMaxStackSize(1);
-	}
+    public ItemMothDatabase() {
+        super(new Item.Properties().stacksTo(1));
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0, "lepi_database");
-		manager.registerItemModel(item, 1, "master_lepi_database");
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0, "lepi_database");
+        manager.registerItemModel(item, 1, "master_lepi_database");
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		if (isMaster(stack)) {
-			tooltip.add(TextFormatting.DARK_PURPLE + Translator.translateToLocal("extratrees.item.database.lepi.master.tooltip"));
-		}
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        if (isMaster(stack)) {
+            tooltip.add(
+                    Component.literal(
+                            Translator.translateToLocal(
+                                    "extratrees.item.database.lepi.master.tooltip"
+                            )
+                    ).withStyle(ChatFormatting.DARK_PURPLE)
+            );
+        }
+    }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		super.getSubItems(tab, items);
-		if (this.isInCreativeTab(tab)) {
-			items.add(new ItemStack(this, 1, 1));
-		}
-	}
+    public void addCreativeVariants(List<ItemStack> items) {
+        ItemStack masterDatabase = new ItemStack(this);
+        TileEntityMetadata.setItemDamage(masterDatabase, 1);
+        items.add(masterDatabase);
+    }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-		ItemStack itemStack = player.getHeldItem(hand);
-		openGuiOnRightClick(itemStack, world, player);
-		return new ActionResult<>(EnumActionResult.PASS, itemStack);
-	}
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack itemStack = player.getItemInHand(hand);
 
-	@Override
-	public void openGuiOnRightClick(ItemStack itemStack, World world, EntityPlayer player) {
-		final ExtraTreesGUID id;
-		if (isMaster(itemStack)) {
-			id = ExtraTreesGUID.MOTH_DATABASE_MASTER;
-		} else {
-			id = ExtraTreesGUID.MOTH_DATABASE;
-		}
+        openGuiOnRightClick(itemStack, level, player);
 
-		ExtraTrees.proxy.openGui(id, player, player.getPosition());
-	}
+        return InteractionResultHolder.pass(itemStack);
+    }
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemStack) {
-		return Translator.translateToLocal("extratrees.item.database.lepi." + (isMaster(itemStack) ? "master.name" : "name"));
-	}
+    @Override
+    public void openGuiOnRightClick(
+            ItemStack itemStack,
+            Level world,
+            Player player
+    ) {
+        ExtraTreesGUID id = isMaster(itemStack)
+                ? ExtraTreesGUID.MOTH_DATABASE_MASTER
+                : ExtraTreesGUID.MOTH_DATABASE;
 
-	protected boolean isMaster(ItemStack itemStack) {
-		return itemStack.getMetadata() > 0;
-	}
+        ExtraTrees.proxy.openGui(id, player, player.blockPosition());
+    }
+
+    @Override
+    public Component getName(ItemStack itemStack) {
+        return Component.translatable(
+                "extratrees.item.database.lepi."
+                        + (isMaster(itemStack) ? "master.name" : "name")
+        );
+    }
+
+    protected boolean isMaster(ItemStack itemStack) {
+        return TileEntityMetadata.getItemDamage(itemStack) > 0;
+    }
 }

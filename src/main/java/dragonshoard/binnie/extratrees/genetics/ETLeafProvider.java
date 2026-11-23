@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ILeafProvider;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 

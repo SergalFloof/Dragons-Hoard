@@ -1,8 +1,10 @@
 package dragonshoard.binnie.extratrees.machines.lumbermill.recipes;
 
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillRecipe;
+
 import com.google.common.base.MoreObjects;
-import net.minecraft.item.ItemStack;
+
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.Collection;
 import java.util.Collections;

@@ -1,6 +1,6 @@
+
 package dragonshoard.binnie.extratrees.blocks.wood;
 
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
 import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -10,120 +10,134 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.api.core.Tabs;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
-import dragonshoard.forestry.arboriculture.blocks.WoodTypeStateMapper;
-import dragonshoard.forestry.arboriculture.proxy.ProxyArboricultureClient;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
-import net.minecraft.block.BlockDoor;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.core.config.Constants;
+
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.state.BlockState;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Random;
 
-public class BlockETDoor extends BlockDoor implements IWoodTyped, IItemModelRegister, IStateMapperRegister, IColoredBlock {
-	private final EnumETLog woodType;
+public class BlockETDoor extends DoorBlock
+        implements IWoodTyped, IItemModelRegister, IStateMapperRegister, IColoredBlock {
 
-	public BlockETDoor(EnumETLog woodType) {
-		super(Material.WOOD);
-		this.woodType = woodType;
+    private final EnumETLog woodType;
 
-		setHarvestLevel("axe", 0);
-		setCreativeTab(Tabs.tabArboriculture);
-		String name = "doors." + woodType;
-		setTranslationKey(name);
-		setRegistryName(name);
-	}
+    public BlockETDoor(EnumETLog woodType) {
+        super(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(woodType.getHardness())
+                .sound(net.minecraft.world.level.block.SoundType.WOOD)
+                .noOcclusion(),
+                BlockSetType.OAK);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		ModelBakery.registerItemVariants(item, new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, "door"));
-		ProxyArboricultureClient.registerWoodMeshDefinition(item, new WoodMeshDefinition());
-	}
+        this.woodType = woodType;
 
-	@SideOnly(Side.CLIENT)
-	public static class WoodMeshDefinition implements IWoodItemMeshDefinition {
+        setCreativeTab(Tabs.tabArboriculture);
+    }
 
-		@Override
-		public ModelResourceLocation getModelLocation(ItemStack stack) {
-			return new ModelResourceLocation(Constants.EXTRA_TREES_MOD_ID + ":door", "inventory");
-		}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        // Door block and item models are supplied by the resource assets.
+        // The item model should use the Extra Trees door inventory model.
+    }
 
-		@Override
-		public ResourceLocation getDefaultModelLocation(ItemStack stack) {
-			return new ResourceLocation(Constants.EXTRA_TREES_MOD_ID + ":item/door");
-		}
+    @OnlyIn(Dist.CLIENT)
+    public static class WoodMeshDefinition implements IWoodItemMeshDefinition {
 
-	}
+        @Override
+        public ModelResourceLocation getModelLocation(ItemStack stack) {
+            return new ModelResourceLocation(
+                    new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, "door"),
+                    "inventory"
+            );
+        }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerStateMapper() {
-		ProxyArboricultureClient.registerWoodStateMapper(this,
-			new WoodTypeStateMapper(this, null).addPropertyToRemove(POWERED));
-	}
+        @Override
+        public ResourceLocation getDefaultModelLocation(ItemStack stack) {
+            return new ResourceLocation(
+                    Constants.EXTRA_TREES_MOD_ID,
+                    "item/door"
+            );
+        }
+    }
 
-	@Override
-	public WoodBlockKind getBlockKind() {
-		return WoodBlockKind.DOOR;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerStateMapper() {
+        // The legacy WoodTypeStateMapper and state mapper registration
+        // are no longer used by the modern block model system.
+    }
 
-	@Override
-	public boolean isFireproof() {
-		return false;
-	}
+    @Override
+    public WoodBlockKind getBlockKind() {
+        return WoodBlockKind.DOOR;
+    }
 
-	@Override
-	public EnumETLog getWoodType(int meta) {
-		return woodType;
-	}
+    @Override
+    public boolean isFireproof() {
+        return false;
+    }
 
-	@Override
-	public Collection<EnumETLog> getWoodTypes() {
-		return Collections.singleton(woodType);
-	}
+    @Override
+    public EnumETLog getWoodType(int meta) {
+        return woodType;
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public float getBlockHardness(IBlockState blockState, World worldIn, BlockPos pos) {
-		int meta = getMetaFromState(blockState);
-		EnumETLog woodType = getWoodType(meta);
-		return woodType.getHardness();
-	}
+    @Override
+    public Collection<EnumETLog> getWoodTypes() {
+        return Collections.singleton(woodType);
+    }
 
-	/**
-	 * Get the Item that this Block should drop when harvested.
-	 */
-	@Override
-	public Item getItemDropped(IBlockState state, Random rand, int fortune) {
-		return state.getValue(HALF) == BlockDoor.EnumDoorHalf.UPPER ? Items.AIR : getItem();
-	}
+    @Override
+    public int getFlammability(BlockState state, BlockGetter level,
+                               BlockPos pos, net.minecraft.core.Direction direction) {
+        return 20;
+    }
 
-	@Override
-	public ItemStack getItem(World worldIn, BlockPos pos, IBlockState state) {
-		return new ItemStack(getItem());
-	}
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter level,
+                                  BlockPos pos, net.minecraft.core.Direction direction) {
+        return 5;
+    }
 
-	private Item getItem() {
-		return TreeManager.woodAccess.getStack(woodType, getBlockKind(), false).getItem();
-	}
+    @Override
+    public int getLightBlock(BlockState state, BlockGetter level,
+                             BlockPos pos) {
+        return 0;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public int colorMultiplier(IBlockState state, @Nullable IBlockAccess worldIn, @Nullable BlockPos pos, int tintIndex) {
-		return woodType.getPlank().getColour();
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public int colorMultiplier(BlockState state, @Nullable BlockGetter level,
+                               @Nullable BlockPos pos, int tintIndex) {
+        return woodType.getPlank().getColour();
+    }
+
+    public ItemStack getWoodItemStack() {
+        return TreeManager.woodAccess.getStack(
+                woodType,
+                getBlockKind(),
+                false
+        );
+    }
 }

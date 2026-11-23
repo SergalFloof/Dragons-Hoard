@@ -1,12 +1,14 @@
+
 package dragonshoard.binnie.extratrees.machines.brewery.recipes;
 
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryCrafting;
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryCrafting;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
 import dragonshoard.forestry.core.utils.FluidStackUtil;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
@@ -15,85 +17,99 @@ import java.util.Collections;
 import java.util.List;
 
 public class BreweryRecipe implements IBreweryRecipe {
-	private final FluidStack input;
-	private final FluidStack output;
-	private final ItemStack yeast;
 
-	public BreweryRecipe(FluidStack input, FluidStack output, ItemStack specificYeast) {
-		this.input = input;
-		this.output = output;
-		this.yeast = specificYeast;
-	}
+    private final FluidStack input;
+    private final FluidStack output;
+    private final ItemStack yeast;
 
-	@Override
-	@Nullable
-	public FluidStack getOutput(IBreweryCrafting crafting) {
-		if (!this.yeast.isItemEqual(crafting.getYeast())) {
-			return null;
-		}
-		if (!crafting.hasInputGrainsEmpty()) {
-			return null;
-		}
-		if (!crafting.getIngredient().isEmpty()) {
-			return null;
-		}
-		if (this.input.isFluidEqual(crafting.getInputFluid())) {
-			return this.output.copy();
-		}
-		return null;
-	}
+    public BreweryRecipe(
+            final FluidStack input,
+            final FluidStack output,
+            final ItemStack specificYeast
+    ) {
+        this.input = input;
+        this.output = output;
+        this.yeast = specificYeast;
+    }
 
-	@Override
-	public Collection<Object> getInputs() {
-		return ImmutableList.of(input, yeast);
-	}
+    @Override
+    @Nullable
+    public FluidStack getOutput(final IBreweryCrafting crafting) {
+        if (!ItemStack.isSameItemSameTags(
+                this.yeast,
+                crafting.getYeast()
+        )) {
+            return null;
+        }
 
-	@Override
-	public Collection<Object> getOutputs() {
-		return Collections.singleton(output);
-	}
+        if (!crafting.hasInputGrainsEmpty()) {
+            return null;
+        }
 
-	@Override
-	public FluidStack getInput() {
-		return this.input;
-	}
+        if (!crafting.getIngredient().isEmpty()) {
+            return null;
+        }
 
-	@Override
-	public FluidStack getOutput() {
-		return output;
-	}
+        final FluidStack inputFluid = crafting.getInputFluid();
 
-	@Override
-	public boolean isGrain(ItemStack itemStack) {
-		return false;
-	}
+        if (inputFluid != null && this.input.isFluidEqual(inputFluid)) {
+            return this.output.copy();
+        }
 
-	@Override
-	public List<ItemStack> getGrains() {
-		return Collections.emptyList();
-	}
+        return null;
+    }
 
-	@Override
-	public boolean isIngredient(ItemStack itemStack) {
-		return false;
-	}
+    @Override
+    public Collection<Object> getInputs() {
+        return ImmutableList.of(this.input, this.yeast);
+    }
 
-	@Override
-	public List<ItemStack> getIngredients() {
-		return Collections.emptyList();
-	}
+    @Override
+    public Collection<Object> getOutputs() {
+        return Collections.singleton(this.output);
+    }
 
-	@Override
-	public ItemStack getYeast() {
-		return yeast;
-	}
+    @Override
+    public FluidStack getInput() {
+        return this.input;
+    }
 
-	@Override
-	public String toString() {
-		return MoreObjects.toStringHelper(this)
-			.add("input", FluidStackUtil.toString(input))
-			.add("output", FluidStackUtil.toString(output))
-			.add("yeast", yeast)
-			.toString();
-	}
+    @Override
+    public FluidStack getOutput() {
+        return this.output;
+    }
+
+    @Override
+    public boolean isGrain(final ItemStack itemStack) {
+        return false;
+    }
+
+    @Override
+    public List<ItemStack> getGrains() {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public boolean isIngredient(final ItemStack itemStack) {
+        return false;
+    }
+
+    @Override
+    public List<ItemStack> getIngredients() {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public ItemStack getYeast() {
+        return this.yeast;
+    }
+
+    @Override
+    public String toString() {
+        return MoreObjects.toStringHelper(this)
+                .add("input", FluidStackUtil.toString(this.input))
+                .add("output", FluidStackUtil.toString(this.output))
+                .add("yeast", this.yeast)
+                .toString();
+    }
 }

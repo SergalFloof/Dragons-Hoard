@@ -1,116 +1,160 @@
+
 package dragonshoard.binnie.extratrees.machines.lumbermill.window;
 
-import dragonshoard.binnie.core.api.gui.IPoint;
+import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
+import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillMachine;
+import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
+import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
-import dragonshoard.forestry.core.gui.resource.textures.Texture;
-import dragonshoard.forestry.core.gui.window.Panel;
 import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlProgressBase;
-import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
-import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillMachine;
-import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
-import net.minecraft.block.Block;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
+import dragonshoard.forestry.core.gui.resource.textures.Texture;
+import dragonshoard.forestry.core.gui.window.Panel;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.ItemModelMesher;
-import net.minecraft.client.renderer.RenderItem;
-import net.minecraft.client.renderer.block.model.IBakedModel;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlLumbermillProgress extends ControlProgressBase {
-	private static final Texture SAW = new StandardTexture(0, 0, 6, 32, ExtraTreeTexture.GUI);
-	private static final Texture SAW_2 = new StandardTexture(2, 0, 4, 32, ExtraTreeTexture.GUI);
-	private float oldProgress;
-	private float animation;
 
-	protected ControlLumbermillProgress(final IWidget parent, final int x, final int y) {
-		super(parent, x, y, 66, 18);
-		this.oldProgress = 0;
-		this.animation = 0;
-		new Panel(this, 0, 0, 66, 18, MinecraftGUI.PanelType.BLACK);
-	}
+    private static final Texture SAW =
+            new StandardTexture(0, 0, 6, 32, ExtraTreeTexture.GUI);
 
-	@Override
-	public void onUpdateClient() {
-		super.onUpdateClient();
-		if (this.oldProgress != this.progress) {
-			this.oldProgress = this.progress;
-			this.animation += 5;
-		}
-	}
+    private static final Texture SAW_2 =
+            new StandardTexture(2, 0, 4, 32, ExtraTreeTexture.GUI);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderForeground(int guiWidth, int guiHeight) {
-		GlStateManager.disableLighting();
-		final int sawX = (int) (63 * this.progress);
-		CraftGUI.RENDER.texture(ControlLumbermillProgress.SAW, new Point(sawX, -8 + Math.round(6 * (float) Math.sin(this.animation))));
-		final ItemStack item = Window.get(this).getInventory().getStackInSlot(LumbermillMachine.SLOT_LOG);
-		if (item.isEmpty()) {
-			return;
-		}
-		GlStateManager.disableLighting();
-		Block block = null;
-		if (item.getItem() instanceof ItemBlock) {
-			block = ((ItemBlock) item.getItem()).getBlock();
-		}
-		if (block == null) {
-			return;
-		}
-		//TODO RENDERING
-		//final IIcon icon = block.getIcon(2, item.getItemDamage());
-		TextureAtlasSprite icon = getWoodSprite(item);
-		for (int i = 0; i < 4; ++i) {
-			//CraftGUI.Render.iconBlock(new IPoint(1 + i * 16, 1), icon);
-			RenderUtil.drawSprite(new Point(1 + i * 16, 1), icon);
-		}
-		final ItemStack result = LumbermillRecipeManager.getPlankProduct(item, Minecraft.getMinecraft().world);
-		if (result.isEmpty()) {
-			return;
-		}
-		Block block2 = null;
-		if (result.getItem() instanceof ItemBlock) {
-			block2 = ((ItemBlock) result.getItem()).getBlock();
-		}
-		if (block2 == null) {
-			return;
-		}
-		//final IIcon icon2 = block2.getIcon(2, result.getItemDamage());
-		TextureAtlasSprite sprite = getWoodSprite(result);
-		final IPoint pos = this.getAbsolutePosition();
-		CraftGUI.RENDER.limitArea(new Area(pos.add(Point.ZERO), new Point(Math.round(this.progress * 64) + 2, 18)), guiWidth, guiHeight);
-		GL11.glEnable(GL11.GL_SCISSOR_TEST);
-		for (int j = 0; j < 4; ++j) {
-			//TODO RENDERING
-			RenderUtil.drawSprite(new Point(1 + j * 16, 1), sprite);
-		}
-		GL11.glDisable(GL11.GL_SCISSOR_TEST);
-		CraftGUI.RENDER.texture(ControlLumbermillProgress.SAW, new Point(sawX, -8 + Math.round(6 * (float) Math.sin(this.animation))));
-		CraftGUI.RENDER.texture(ControlLumbermillProgress.SAW_2, new Point(sawX + 2, -8 + Math.round(6 * (float) Math.sin(this.animation))));
-	}
+    private float oldProgress;
+    private float animation;
 
-	@SideOnly(Side.CLIENT)
-	private TextureAtlasSprite getWoodSprite(ItemStack stack) {
-		Minecraft mc = Minecraft.getMinecraft();
-		RenderItem renderItem = Minecraft.getMinecraft().getRenderItem();
-		ItemModelMesher modelMesher = renderItem.getItemModelMesher();
-		IBakedModel model = modelMesher.getItemModel(stack);
-		TextureAtlasSprite sprite = model.getParticleTexture();
-		if (sprite == mc.getTextureMapBlocks().getMissingSprite()) {
-			return getWoodSprite(new ItemStack(Blocks.LOG));
-		}
-		return sprite;
-	}
+    protected ControlLumbermillProgress(
+            final IWidget parent,
+            final int x,
+            final int y
+    ) {
+        super(parent, x, y, 66, 18);
+
+        this.oldProgress = 0.0F;
+        this.animation = 0.0F;
+
+        new Panel(this, 0, 0, 66, 18, MinecraftGUI.PanelType.BLACK);
+    }
+
+    @Override
+    public void onUpdateClient() {
+        super.onUpdateClient();
+
+        if (this.oldProgress != this.progress) {
+            this.oldProgress = this.progress;
+            this.animation += 5.0F;
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderForeground(
+            final int guiWidth,
+            final int guiHeight
+    ) {
+        final int sawX = (int) (63 * this.progress);
+        final int sawY = -8 + Math.round(
+                6 * (float) Math.sin(this.animation)
+        );
+
+        CraftGUI.RENDER.texture(SAW, new Point(sawX, sawY));
+
+        final ItemStack item = Window.get(this)
+                .getInventory()
+                .getItem(LumbermillMachine.SLOT_LOG);
+
+        if (item.isEmpty() || !(item.getItem() instanceof BlockItem)) {
+            return;
+        }
+
+        final TextureAtlasSprite inputSprite = getWoodSprite(item);
+
+        for (int i = 0; i < 4; ++i) {
+            RenderUtil.drawSprite(
+                    new Point(1 + i * 16, 1),
+                    inputSprite
+            );
+        }
+
+        final Level level = Minecraft.getInstance().level;
+        final ItemStack result =
+                LumbermillRecipeManager.getPlankProduct(item, level);
+
+        if (result.isEmpty()
+                || !(result.getItem() instanceof BlockItem)) {
+            return;
+        }
+
+        final TextureAtlasSprite outputSprite = getWoodSprite(result);
+        final IPoint absolutePosition = this.getAbsolutePosition();
+
+        final GuiGraphics graphics = RenderUtil.getGuiGraphics();
+
+        if (graphics == null) {
+            return;
+        }
+
+        graphics.enableScissor(
+                (int) absolutePosition.xPos(),
+                (int) absolutePosition.yPos(),
+                (int) (absolutePosition.xPos()
+                        + Math.round(this.progress * 64) + 2),
+                (int) (absolutePosition.yPos() + 18)
+        );
+
+        for (int i = 0; i < 4; ++i) {
+            RenderUtil.drawSprite(
+                    new Point(1 + i * 16, 1),
+                    outputSprite
+            );
+        }
+
+        graphics.disableScissor();
+
+        CraftGUI.RENDER.texture(SAW, new Point(sawX, sawY));
+        CraftGUI.RENDER.texture(
+                SAW_2,
+                new Point(sawX + 2, sawY)
+        );
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private TextureAtlasSprite getWoodSprite(final ItemStack stack) {
+        final Minecraft minecraft = Minecraft.getInstance();
+
+        final BakedModel model = minecraft.getItemRenderer().getModel(
+                stack,
+                minecraft.level,
+                null,
+                0
+        );
+
+        final TextureAtlasSprite sprite = model.getParticleIcon();
+
+        if (sprite == minecraft.getTextureAtlas(
+                net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS
+        ).apply(
+                net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS
+        )) {
+            return getWoodSprite(new ItemStack(Blocks.OAK_LOG));
+        }
+
+        return sprite;
+    }
 }

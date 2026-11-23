@@ -1,62 +1,118 @@
+
 package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.world.ITreeGenData;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenerator;
+import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
-import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
-public class TreeGenBase extends WorldGenerator {
-	protected ITree tree;
-	protected ITreeGenData treeGen;
-	protected World world;
-	protected Random rand;
-	protected int startX;
-	protected int startY;
-	protected int startZ;
-	protected int girth;
-	protected int height;
-	protected final int minHeight;
-	protected final int maxHeight;
-	protected final boolean spawnPods;
-	protected final int minPodHeight;
+public class TreeGenBase extends WorldGenBase {
 
-	public TreeGenBase() {
-		this.minHeight = 4;
-		this.maxHeight = 80;
-		this.spawnPods = false;
-		this.minPodHeight = 3;
-	}
+    protected ITree tree;
+    protected ITreeGenData treeGen;
 
-	protected final int randBetween(final int a, final int b) {
-		return a + this.rand.nextInt(b - a);
-	}
+    protected Level world;
+    protected RandomSource rand;
 
-	protected final float randBetween(final float a, final float b) {
-		return a + this.rand.nextFloat() * (b - a);
-	}
+    protected int startX;
+    protected int startY;
+    protected int startZ;
 
-	@Override
-	public boolean generate(World worldIn, Random rand, BlockPos position) {
-		this.world = worldIn;
-		this.startX = position.getX();
-		this.startY = position.getY();
-		this.startZ = position.getZ();
-		this.girth = this.tree.getGirth();
-		this.height = (int) (this.randBetween(this.getHeight()[0], this.getHeight()[1]) * this.tree.getGenome().getHeight());
-		if (this.tree.canGrow(world, position, this.girth, this.height) != null) {
-			this.generate();
-			return true;
-		}
-		return false;
-	}
+    protected int girth;
+    protected int height;
 
-	protected void generate() {
-	}
+    protected final int minHeight;
+    protected final int maxHeight;
+    protected final boolean spawnPods;
+    protected final int minPodHeight;
 
-	protected int[] getHeight() {
-		return new int[]{5, 2};
-	}
+    public TreeGenBase() {
+        this.minHeight = 4;
+        this.maxHeight = 80;
+        this.spawnPods = false;
+        this.minPodHeight = 3;
+    }
+
+    public TreeGenBase(ITree tree) {
+        this();
+        this.tree = tree;
+        this.treeGen = tree;
+    }
+
+    protected final int randBetween(final int a, final int b) {
+        return a + this.rand.nextInt(b - a);
+    }
+
+    protected final float randBetween(final float a, final float b) {
+        return a + this.rand.nextFloat() * (b - a);
+    }
+
+    @Override
+    public boolean generate(
+            Level world,
+            RandomSource random,
+            BlockPos position,
+            boolean force
+    ) {
+        if (this.tree == null) {
+            return false;
+        }
+
+        this.world = world;
+        this.rand = random;
+
+        this.startX = position.getX();
+        this.startY = position.getY();
+        this.startZ = position.getZ();
+
+        this.girth = this.tree.getGirth();
+
+        int[] heightRange = this.getHeight();
+
+        if (heightRange == null || heightRange.length < 2
+                || heightRange[1] <= heightRange[0]) {
+            return false;
+        }
+
+        this.height = Math.round(
+                this.randBetween(heightRange[0], heightRange[1])
+                        * this.tree.getGenome().getHeight()
+        );
+
+        this.height = Math.max(
+                this.minHeight,
+                Math.min(this.height, this.maxHeight)
+        );
+
+        BlockPos validPos = this.tree.canGrow(
+                world,
+                position,
+                this.girth,
+                this.height
+        );
+
+        if (validPos == null) {
+            return false;
+        }
+
+        this.startX = validPos.getX();
+        this.startY = validPos.getY();
+        this.startZ = validPos.getZ();
+
+        this.generate();
+
+        return true;
+    }
+
+    protected void generate() {
+    }
+
+    protected int[] getHeight() {
+        // The original values were reversed, which caused nextInt()
+        // to receive a negative bound.
+        return new int[] { 2, 5 };
+    }
 }

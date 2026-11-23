@@ -1,3 +1,4 @@
+
 package dragonshoard.binnie.extratrees.items;
 
 import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
@@ -5,176 +6,272 @@ import dragonshoard.binnie.extratrees.alcohol.drink.FluidHandlerItemGlassware;
 import dragonshoard.binnie.extratrees.liquid.Alcohol;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.Tabs;
 import dragonshoard.forestry.core.fluids.AlcoholEffect;
 import dragonshoard.forestry.core.fluids.DrinkManager;
 import dragonshoard.forestry.core.fluids.IDrinkLiquid;
-import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.item.EnumAction;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.stats.StatList;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
+
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 import static net.minecraftforge.fluids.capability.templates.FluidHandlerItemStackSimple.FLUID_NBT_KEY;
 
-public class ItemDrink extends ItemFood implements IItemModelRegister {
-	public static final String TYPE_NBT_KEY = "glassware";
+public class ItemDrink extends Item implements IItemModelRegister {
 
-	public ItemDrink() {
-		super(0, 0.0f, false);
-		this.setCreativeTab(Tabs.tabArboriculture);
-		this.setTranslationKey("drink");
-		this.setRegistryName("drink");
-		this.setHasSubtypes(true);
-		this.setMaxStackSize(1);
-		this.setAlwaysEdible();
-	}
+    public static final String TYPE_NBT_KEY = "glassware";
 
-	public GlasswareType getGlassware(ItemStack container) {
-		NBTTagCompound nbt = container.getTagCompound();
-		if (nbt == null || !nbt.hasKey(TYPE_NBT_KEY)) {
-			return GlasswareType.BEER_MUG;
-		}
-		return GlasswareType.values()[nbt.getShort(TYPE_NBT_KEY)];
-	}
+    public ItemDrink() {
+        super(new Item.Properties().stacksTo(1));
+    }
 
-	public ItemStack getStack(final GlasswareType glass, @Nullable final FluidStack fluid, int amount) {
-		final ItemStack stack = new ItemStack(this, amount);
-		this.saveGlassware(glass, stack);
-		this.saveFluid(fluid, stack);
-		return stack;
-	}
+    public GlasswareType getGlassware(ItemStack container) {
+        CompoundTag nbt = container.getTag();
 
-	public ItemStack getStack(final GlasswareType glass, @Nullable final FluidStack fluid) {
-		return getStack(glass, fluid, 1);
-	}
+        if (nbt == null || !nbt.contains(TYPE_NBT_KEY)) {
+            return GlasswareType.BEER_MUG;
+        }
 
-	public void saveGlassware(final GlasswareType container, final ItemStack stack) {
-		NBTTagCompound nbt = stack.getTagCompound();
-		if (nbt == null) {
-			stack.setTagCompound(nbt = new NBTTagCompound());
-		}
-		nbt.setShort(TYPE_NBT_KEY, (short) container.ordinal());
-	}
+        int ordinal = nbt.getShort(TYPE_NBT_KEY);
+        GlasswareType[] types = GlasswareType.values();
 
-	public void saveFluid(@Nullable FluidStack fluid, final ItemStack stack) {
-		NBTTagCompound nbt = stack.getTagCompound();
-		if (nbt == null) {
-			stack.setTagCompound(nbt = new NBTTagCompound());
-		}
+        if (ordinal < 0 || ordinal >= types.length) {
+            return GlasswareType.BEER_MUG;
+        }
 
-		if (fluid == null) {
-			nbt.removeTag(FLUID_NBT_KEY);
-		} else {
-			IFluidHandler handler = stack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY, null);
-			handler.fill(fluid, true);
-		}
-	}
+        return types[ordinal];
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		for (GlasswareType glasswareType : GlasswareType.values()) {
-			ModelLoader.registerItemVariants(item, glasswareType.getModelLocation());
-		}
-		manager.registerItemModel(item, (ItemStack stack) -> {
-			GlasswareType glasswareType = getGlassware(stack);
-			return glasswareType.getModelLocation();
-		});
-	}
+    public ItemStack getStack(
+            GlasswareType glass,
+            @Nullable FluidStack fluid,
+            int amount
+    ) {
+        ItemStack stack = new ItemStack(this, amount);
+        saveGlassware(glass, stack);
+        saveFluid(fluid, stack);
+        return stack;
+    }
 
-	@Override
-	public ICapabilityProvider initCapabilities(ItemStack stack, @Nullable NBTTagCompound nbt) {
-		return new FluidHandlerItemGlassware(stack, getGlassware(stack));
-	}
+    public ItemStack getStack(
+            GlasswareType glass,
+            @Nullable FluidStack fluid
+    ) {
+        return getStack(glass, fluid, 1);
+    }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (final GlasswareType glasswareType : GlasswareType.values()) {
-				items.add(this.getStack(glasswareType, null));
-			}
-			items.add(this.getStack(GlasswareType.WINE, Alcohol.RedWine.get(GlasswareType.WINE.getCapacity())));
-		}
-	}
+    public void saveGlassware(
+            GlasswareType container,
+            ItemStack stack
+    ) {
+        stack.getOrCreateTag().putShort(
+                TYPE_NBT_KEY,
+                (short) container.ordinal()
+        );
+    }
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack stack) {
-		final FluidStack fluid = FluidUtil.getFluidContained(stack);
-		final IDrinkLiquid liquid = (fluid == null) ? null : DrinkManager.getLiquid(fluid.getFluid());
-		final String liquidName = (liquid == null) ? null : liquid.getName();
-		return this.getGlassware(stack).getName(liquidName);
-	}
+    public void saveFluid(
+            @Nullable FluidStack fluid,
+            ItemStack stack
+    ) {
+        CompoundTag nbt = stack.getOrCreateTag();
 
-	@Override
-	public ItemStack onItemUseFinish(ItemStack stack, World worldIn, EntityLivingBase entityLiving) {
-		final IFluidHandler handler = stack.getCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY, null);
-		if (handler != null && entityLiving instanceof EntityPlayer) {
-			EntityPlayer entityplayer = (EntityPlayer) entityLiving;
-			entityplayer.getFoodStats().addStats(this, stack);
-			worldIn.playSound(null, entityplayer.posX, entityplayer.posY, entityplayer.posZ, SoundEvents.ENTITY_GENERIC_DRINK, SoundCategory.PLAYERS, 0.5F, worldIn.rand.nextFloat() * 0.1F + 0.9F);
-			this.onFoodEaten(stack, worldIn, entityplayer);
-			entityplayer.addStat(StatList.getObjectUseStats(this));
-			handler.drain(Integer.MAX_VALUE, true);
-			if (entityplayer instanceof EntityPlayerMP) {
-				CriteriaTriggers.CONSUME_ITEM.trigger((EntityPlayerMP) entityplayer, stack);
-			}
-			return stack;
-		} else {
-			return super.onItemUseFinish(stack, worldIn, entityLiving);
-		}
-	}
+        if (fluid == null || fluid.isEmpty()) {
+            nbt.remove(FLUID_NBT_KEY);
+            return;
+        }
 
-	@Override
-	protected void onFoodEaten(ItemStack stack, World world, EntityPlayer player) {
-		super.onFoodEaten(stack, world, player);
-		final FluidStack fluid = FluidUtil.getFluidContained(stack);
-		final IDrinkLiquid liquid = (fluid == null) ? null : DrinkManager.getLiquid(fluid.getFluid());
-		float strength = (liquid == null) ? 0.0f : liquid.getABV();
-		if (strength > 0.0f) {
-			AlcoholEffect.makeDrunk(player, strength);
-		}
-	}
+        IFluidHandler handler = stack.getCapability(
+        		ForgeCapabilities.FLUID_HANDLER_ITEM,
+                null
+        ).orElse(null);
 
-	@Override
-	public EnumAction getItemUseAction(final ItemStack itemStack) {
-		if (FluidUtil.getFluidContained(itemStack) != null) {
-			return EnumAction.DRINK;
-		} else {
-			return EnumAction.NONE;
-		}
-	}
+        if (handler != null) {
+            handler.fill(
+                    fluid,
+                    IFluidHandler.FluidAction.EXECUTE
+            );
+        }
+    }
 
-	@Override
-	public int getMaxItemUseDuration(final ItemStack stack) {
-		return 16;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        for (GlasswareType glasswareType : GlasswareType.values()) {
+            manager.registerItemModel(
+                    item,
+                    0,
+                    "glassware/" + glasswareType.getName()
+            );
+        }
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-		player.setActiveHand(hand);
-		return super.onItemRightClick(world, player, hand);
-	}
+        manager.registerItemModel(item, 0);
+    }
+
+    @Override
+    public ICapabilityProvider initCapabilities(
+            ItemStack stack,
+            @Nullable CompoundTag nbt
+    ) {
+        return new FluidHandlerItemGlassware(
+                stack,
+                getGlassware(stack)
+        );
+    }
+
+
+    public void fillItemCategory(
+            CreativeModeTab tab,
+            NonNullList<ItemStack> items
+    ) {
+        // Creative variants are added through the modern creative-tab event.
+    }
+
+    public void addCreativeVariants(List<ItemStack> items)  {
+        for (GlasswareType glasswareType : GlasswareType.values()) {
+            items.add(getStack(glasswareType, null));
+        }
+
+        items.add(
+                getStack(
+                        GlasswareType.WINE,
+                        Alcohol.RedWine.get(
+                                GlasswareType.WINE.getCapacity()
+                        )
+                )
+        );
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        FluidStack fluid = FluidUtil.getFluidContained(stack).orElse(null);
+
+        IDrinkLiquid liquid = fluid == null
+                ? null
+                : DrinkManager.getLiquid(fluid.getFluid());
+
+        String liquidName = liquid == null
+                ? null
+                : liquid.getName();
+
+        return Component.literal(
+                getGlassware(stack).getName(liquidName)
+        );
+    }
+
+    @Override
+    public ItemStack finishUsingItem(
+            ItemStack stack,
+            Level level,
+            LivingEntity entity
+    ) {
+        IFluidHandler handler = stack.getCapability(
+        		ForgeCapabilities.FLUID_HANDLER_ITEM,
+                null
+        ).orElse(null);
+
+        if (handler == null || !(entity instanceof Player player)) {
+            return super.finishUsingItem(stack, level, entity);
+        }
+
+        if (!level.isClientSide) {
+            handler.drain(
+                    Integer.MAX_VALUE,
+                    IFluidHandler.FluidAction.EXECUTE
+            );
+
+            player.awardStat(Stats.ITEM_USED.get(this));
+
+            if (player instanceof ServerPlayer serverPlayer) {
+                net.minecraft.advancements.CriteriaTriggers.CONSUME_ITEM
+                        .trigger(serverPlayer, stack);
+            }
+
+            onDrinkConsumed(stack, level, player);
+        }
+
+        level.playSound(
+                null,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.GENERIC_DRINK,
+                SoundSource.PLAYERS,
+                0.5F,
+                level.random.nextFloat() * 0.1F + 0.9F
+        );
+
+        return stack;
+    }
+
+    protected void onDrinkConsumed(
+            ItemStack stack,
+            Level level,
+            Player player
+    ) {
+        FluidStack fluid = FluidUtil.getFluidContained(stack).orElse(null);
+
+        IDrinkLiquid liquid = fluid == null
+                ? null
+                : DrinkManager.getLiquid(fluid.getFluid());
+
+        float strength = liquid == null
+                ? 0.0F
+                : liquid.getABV();
+
+        if (strength > 0.0F) {
+            AlcoholEffect.makeDrunk(player, strength);
+        }
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return FluidUtil.getFluidContained(stack).isPresent()
+                ? UseAnim.DRINK
+                : UseAnim.NONE;
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return 16;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (FluidUtil.getFluidContained(stack).isEmpty()) {
+            return InteractionResultHolder.pass(stack);
+        }
+
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(stack);
+    }
 }

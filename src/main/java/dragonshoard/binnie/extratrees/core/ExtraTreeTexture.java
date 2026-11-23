@@ -1,37 +1,47 @@
+
 package dragonshoard.binnie.extratrees.core;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.forestry.core.render.ForestryResource;
-import dragonshoard.binnie.core.resource.IForestryTexture;
-import dragonshoard.forestry.core.render.ResourceType;
 import dragonshoard.binnie.extratrees.ExtraTrees;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.core.gui.IForestryTexture;
+import dragonshoard.forestry.core.render.ForestryResource;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
+import dragonshoard.forestry.core.render.ResourceType;
 
 import javax.annotation.Nullable;
 
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
 public enum ExtraTreeTexture implements IForestryTexture {
-	GUI(ResourceType.GUI, "gui");
 
-	private final String texture;
-	private final ResourceType type;
+    GUI(ResourceType.GUI, "gui");
 
-	@SideOnly(Side.CLIENT)
-	@Nullable
-	private BinnieResource resource;
+    private final String texture;
+    private final ResourceType type;
 
-	ExtraTreeTexture(final ResourceType base, final String texture) {
-		this.texture = texture;
-		this.type = base;
-	}
+    @Nullable
+    private ForestryResource resource;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public BinnieResource getTexture() {
-		if (resource == null) {
-			resource = ForestryResourceManager.getInstance().getPNG(ExtraTrees.instance, this.type, this.texture);
-		}
-		return resource;
-	}
+    ExtraTreeTexture(
+            final ResourceType type,
+            final String texture
+    ) {
+        this.texture = texture;
+        this.type = type;
+    }
 
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public ForestryResource getTexture() {
+        if (this.resource == null) {
+            this.resource = ForestryResourceManager.getInstance()
+                    .getPNG(
+                            ExtraTrees.instance,
+                            this.type,
+                            this.texture
+                    );
+        }
+
+        return this.resource;
+    }
 }

@@ -1,300 +1,260 @@
+
 package dragonshoard.binnie.extratrees.gen;
 
-import javax.annotation.Nullable;
-import java.util.Random;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
-import net.minecraft.init.Blocks;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
-import net.minecraftforge.event.terraingen.TerrainGen;
-
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.tiles.TileTreeContainer;
+import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLog;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree;
-import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper;
+import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
-import dragonshoard.binnie.extratrees.worldgen.BlockType;
-import dragonshoard.binnie.extratrees.worldgen.BlockTypeLeaf;
-import dragonshoard.binnie.extratrees.worldgen.BlockTypeLog;
-import dragonshoard.binnie.extratrees.worldgen.BlockTypeVoid;
-import dragonshoard.binnie.extratrees.worldgen.WorldGenBlockType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class BinnieWorldGenTree extends WorldGenTree {
-	protected final ITreeGenData treeGen;
-	protected World world;
-	protected Random rand;
-	protected BlockPos pos;
-	protected final int minHeight;
-	protected final int maxHeight;
-	protected int requiredHeight;
-	protected int heightVariation;
-	protected boolean spawnPods;
-	protected final int minPodHeight;
-	protected WorldGenBlockType leaf;
-	protected WorldGenBlockType wood;
-	protected final WorldGenBlockType vine;
-	protected final WorldGenBlockType air;
-	protected float bushiness;
 
-	public BinnieWorldGenTree(ITreeGenData tree, int requiredHeight, int variation) {
-		super(tree, requiredHeight, variation);
-		this.minHeight = 3;
-		this.maxHeight = 80;
-		this.requiredHeight = requiredHeight;
-		this.heightVariation = variation;
-		this.minPodHeight = 3;
-		this.vine = new BlockType(Blocks.VINE.getDefaultState());
-		this.air = new BlockTypeVoid();
-		this.bushiness = 0.0f;
-		this.spawnPods = tree.allowsFruitBlocks();
-		this.treeGen = tree;
-	}
+    protected final ITreeGenData treeGen;
 
-	protected int randBetween(final int a, final int b) {
-		return a + this.rand.nextInt(b - a);
-	}
+    protected final int minHeight;
+    protected final int maxHeight;
 
-	protected float randBetween(final float a, final float b) {
-		return a + this.rand.nextFloat() * (b - a);
-	}
+    protected int requiredHeight;
+    protected int heightVariation;
 
-	public boolean canGrow() {
-		return this.treeGen.canGrow(this.world, this.pos, this.treeGen.getGirth(), this.height) != null;
-	}
+    protected final int minPodHeight;
 
-	protected int determineGirth(final int base) {
-		return base;
-	}
+    protected float bushiness;
 
-	protected int modifyByHeight(final int val, final int min, final int max) {
-		final int determined = Math.round(val * this.treeGen.getHeightModifier());
-		return (determined < min) ? min : (Math.min(determined, max));
-	}
+    public BinnieWorldGenTree(
+            ITreeGenData tree,
+            int requiredHeight,
+            int variation
+    ) {
+        super(tree, requiredHeight, variation);
 
-	protected int determineHeight(final int required, final int variation) {
-		final int determined = Math.round((required + this.rand.nextInt(variation)) * this.treeGen.getHeightModifier());
-		return (determined < this.minHeight) ? this.minHeight : (Math.min(determined, this.maxHeight));
-	}
+        this.treeGen = tree;
+        this.minHeight = 3;
+        this.maxHeight = 80;
+        this.requiredHeight = requiredHeight;
+        this.heightVariation = variation;
+        this.minPodHeight = 3;
+        this.bushiness = 0.0F;
+    }
 
-	public WorldGenBlockType getLeaf() {
-		return leaf != null ? leaf : (leaf = new BlockTypeLeaf(null));
-	}
+    protected int randBetween(
+            final int min,
+            final int max,
+            final RandomSource random
+    ) {
+        return min + random.nextInt(max - min);
+    }
 
-	public WorldGenBlockType getLeaf(GameProfile owner)
-	{
-		return leaf = new BlockTypeLeaf(owner);
-	}
+    protected float randBetween(
+            final float min,
+            final float max,
+            final RandomSource random
+    ) {
+        return min + random.nextFloat() * (max - min);
+    }
 
-	public WorldGenBlockType getWood() {
-		return new BlockTypeLog(treeGen);
-	}
+    protected int determineGirth(final int base) {
+        return base;
+    }
 
-	@Override
-	public final boolean generate(World world, Random random, BlockPos pos, boolean force) {
-		if (!TerrainGen.saplingGrowTree(world, rand, pos)) {
-			return false;
-		}
+    protected int modifyByHeight(
+            final int value,
+            final int min,
+            final int max
+    ) {
+        final int determined = Math.round(
+                value * this.treeGen.getHeightModifier()
+        );
 
-		GameProfile owner = getOwner(world, pos);
-		this.world = world;
-		this.rand = random;
-		this.leaf = this.getLeaf(owner);
-		this.wood = this.getWood();
-		this.girth = treeGen.getGirth();
-		this.height = determineHeight(requiredHeight, heightVariation);
-		BlockPos genPos;
-		if (force) {
-			genPos = pos;
-		} else {
-			genPos = getValidGrowthPos(world, pos);
-		}
+        return Math.max(min, Math.min(determined, max));
+    }
 
-		this.pos = genPos;
+    /**
+     * Returns the position where this tree can grow.
+     */
+    @Override
+    @Nullable
+    public BlockPos getValidGrowthPos(
+            final Level level,
+            final BlockPos pos
+    ) {
+        return this.treeGen.canGrow(
+                level,
+                pos,
+                this.girth,
+                this.height
+        );
+    }
 
-		if (genPos == null || (!force && !this.canGrow())) {
-			return false;
-		}
+    /**
+     * Generates the trunk using the original Extra Trees column layout.
+     */
+    @Override
+    public Set<BlockPos> generateTrunk(
+            final Level level,
+            final RandomSource random,
+            final TreeBlockTypeLog wood,
+            final BlockPos startPos
+    ) {
+        wood.setDirection(Direction.UP);
 
-		this.preGenerate(world, random, this.pos);
+        for (int y = 0; y < this.height; y++) {
+            for (int x = 0; x < this.girth; x++) {
+                for (int z = 0; z < this.girth; z++) {
+                    wood.setBlock(
+                            level,
+                            startPos.offset(
+                                    x,
+                                    this.height - y - 1,
+                                    z
+                            )
+                    );
+                }
+            }
+        }
 
-		generateTrunk();
-		generateLeaves();
-		if(tree.allowsFruitBlocks()) {
-			generateExtras();
-		}
-		return true;
-	}
+        return Collections.emptySet();
+    }
 
-	private void generateTrunk() {
-		for(int ty = 0; ty < this.height; ++ty) {
-			for(int tx = 0; tx < girth; ++tx) {
-				for(int tz = 0; tz < girth; ++tz) {
-					this.addBlock(pos.add(tx, this.height - ty - 1, tz), wood, true);
-				}
-			}
-		}
-	}
+    /**
+     * Generates the three layered leaf cylinders used by Extra Trees.
+     */
+    @Override
+    protected void generateLeaves(
+            final Level level,
+            final RandomSource random,
+            final TreeBlockTypeLeaf leaf,
+            final List<BlockPos> branchEnds,
+            final BlockPos startPos
+    ) {
+        float width = this.height * randBetween(
+                0.35F,
+                0.4F,
+                random
+        );
 
-	@Nullable
-	private static GameProfile getOwner(World world, BlockPos pos) {
-		TileTreeContainer tile = TileUtil.getTile(world, pos, TileTreeContainer.class);
-		if (tile == null) {
-			return null;
-		}
-		return tile.getOwnerHandler().getOwner();
-	}
+        if (width < 1.2F) {
+            width = 1.55F;
+        }
 
-	protected void generateLeaves()
-	{
-		float leafSpawn = this.height;
-		float width = this.height * this.randBetween(0.35f, 0.4f);
-		if (width < 1.2) {
-			width = 1.55f;
-		}
-		this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), width - 1.0f, 1, this.leaf, false);
-		this.generateCylinder(new Vector(0.0f, leafSpawn--, 0.0f), width, 1, this.leaf, false);
-		this.generateCylinder(new Vector(0.0f, leafSpawn, 0.0f), width - 0.5f, 1, this.leaf, false);
-	}
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+                level,
+                leaf,
+                startPos.offset(0, this.height, 0),
+                this.girth,
+                width - 1.0F,
+                1,
+                EnumReplaceMode.AIR
+        );
 
-	protected void generateExtras()
-	{
-		for(int b = this.minPodHeight; b < this.height; ++b) {
-			for(EnumFacing face : EnumFacing.HORIZONTALS) {
-				BlockPos podPos = this.pos.add(face.getDirectionVec()).add(0,b,0);
-				if(this.world.isAirBlock(podPos)) {
-					this.treeGen.trySpawnFruitBlock(this.world, this.rand, this.pos.add(face.getDirectionVec()).add(0, b, 0));
-				}
-			}
-		}
-	}
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+                level,
+                leaf,
+                startPos.offset(0, this.height - 1, 0),
+                this.girth,
+                width,
+                1,
+                EnumReplaceMode.AIR
+        );
 
-	protected void generateSupportStems(final int height, final int girth, final float chance, final float maxHeight) {
-		for (int offset = 1, x = -offset; x < girth + offset; ++x) {
-			for (int z = -offset; z < girth + offset; ++z) {
-				if (x != -offset || z != -offset) {
-					if (x != girth + offset || z != girth + offset) {
-						if (x != -offset || z != girth + offset) {
-							if (x != girth + offset || z != -offset) {
-								final int stemHeight = this.rand.nextInt(Math.round(height * maxHeight));
-								if (this.rand.nextFloat() < chance) {
-									for (int i = 0; i < stemHeight; ++i) {
-										this.addWood(new BlockPos(x,i,z), true);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+        WorldGenHelper.generateCylinderFromTreeStartPos(
+                level,
+                leaf,
+                startPos.offset(0, this.height - 2, 0),
+                this.girth,
+                width - 0.5F,
+                1,
+                EnumReplaceMode.AIR
+        );
+    }
 
-	protected final void clearBlock(final int x, final int y, final int z) {
-		this.air.setBlock(this.world, this.treeGen, this.pos, this.rand);
-	}
+    /**
+     * Attempts to spawn fruit blocks around the trunk.
+     */
+    @Override
+    protected void generateExtras(
+            final Level level,
+            final RandomSource random,
+            final BlockPos startPos
+    ) {
+        if (!this.treeGen.allowsFruitBlocks()) {
+            return;
+        }
 
-	protected final void addBlock(BlockPos pos, final WorldGenBlockType type, final boolean doReplace) {
-		if (doReplace || this.world.isAirBlock(pos)) {
-			type.setBlock(this.world, this.treeGen, pos, this.rand);
-		}
-	}
+        for (int y = this.minPodHeight; y < this.height; y++) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos podPos = startPos
+                        .relative(direction)
+                        .above(y);
 
-	protected final void addWood(BlockPos pos, final boolean doReplace) {
-		this.addBlock(pos, this.wood, doReplace);
-	}
+                if (level.isEmptyBlock(podPos)) {
+                    this.treeGen.trySpawnFruitBlock(
+                            level,
+                            random,
+                            podPos
+                    );
+                }
+            }
+        }
+    }
 
-	protected final void addLeaf(BlockPos pos, final boolean doReplace) {
-		this.addBlock(pos, this.leaf, doReplace);
-	}
+    /**
+     * Generates optional support stems around the tree.
+     */
+    protected void generateSupportStems(
+            final Level level,
+            final RandomSource random,
+            final TreeBlockTypeLog wood,
+            final BlockPos startPos,
+            final int height,
+            final int girth,
+            final float chance,
+            final float maxHeight
+    ) {
+        WorldGenHelper.generateSupportStems(
+                wood,
+                level,
+                random,
+                startPos,
+                height,
+                girth,
+                chance,
+                maxHeight
+        );
+    }
 
-	protected final void addVine(BlockPos pos) {
-		this.addBlock(pos, this.vine, false);
-	}
+    /**
+     * Small helper for subclasses that need a random height value.
+     */
+    protected int getRandomStemHeight(
+            final RandomSource random,
+            final int height,
+            final float maxHeight
+    ) {
+        return random.nextInt(Math.max(1, Math.round(height * maxHeight)));
+    }
 
-	protected final void generateCuboid(final Vector start, final Vector area, final WorldGenBlockType block, final boolean doReplace) {
-		for (int x = (int) start.x; x < (int) start.x + area.x; ++x) {
-			for (int y = (int) start.y; y < (int) start.y + area.y; ++y) {
-				for (int z = (int) start.z; z < (int) start.z + area.z; ++z) {
-					this.addBlock(pos, block, doReplace);
-				}
-			}
-		}
-	}
-
-	protected final void generateCylinder(final Vector center2, final float radius, final int height, final WorldGenBlockType block, final boolean doReplace) {
-		final float centerOffset = (this.girth - 1) / 2.0f;
-		final Vector center3 = new Vector(center2.x + centerOffset, center2.y, center2.z + centerOffset);
-		final Vector start = new Vector(center3.x - radius, center3.y, center3.z - radius);
-		final Vector area = new Vector(radius * 2.0f + 1.0f, height, radius * 2.0f + 1.0f);
-		for (int x = (int) start.x; x < (int) start.x + area.x; ++x) {
-			for (int y = (int) start.y; y < (int) start.y + area.y; ++y) {
-				for (int z = (int) start.z; z < (int) start.z + area.z; ++z) {
-					if (Vector.distance(new Vector(x, y, z), new Vector(center3.x, y, center3.z)) <= radius + 0.01) {
-						if (Vector.distance(new Vector(x, y, z), new Vector(center3.x, y, center3.z)) < radius - 0.5f || this.rand.nextFloat() >= this.bushiness) {
-							this.addBlock(this.pos.add(x,y,z), block, doReplace);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	protected final void generateCircle(final Vector center, final float radius, final int width, final int height, final WorldGenBlockType block, final boolean doReplace) {
-		this.generateCircle(center, radius, width, height, block, 1.0f, doReplace);
-	}
-
-	protected final void generateCircle(final Vector center2, final float radius, final int width, final int height, final WorldGenBlockType block, final float chance, final boolean doReplace) {
-		final float centerOffset = (this.girth % 2 == 0) ? 0.5f : 0.0f;
-		final Vector center3 = new Vector(center2.x + centerOffset, center2.y, center2.z + centerOffset);
-		final Vector start = new Vector(center3.x - radius, center3.y, center3.z - radius);
-		final Vector area = new Vector(radius * 2.0f + 1.0f, height, radius * 2.0f + 1.0f);
-		for (int x = (int) start.x; x < (int) start.x + area.x; ++x) {
-			for (int y = (int) start.y; y < (int) start.y + area.y; ++y) {
-				for (int z = (int) start.z; z < (int) start.z + area.z; ++z) {
-					if (this.rand.nextFloat() <= chance) {
-						final double distance = Vector.distance(new Vector(x, y, z), new Vector(center3.x, y, center3.z));
-						if (radius - width - 0.01 < distance && distance <= radius + 0.01) {
-							this.addBlock(new BlockPos(x,y,z), block, doReplace);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	protected final void generateSphere(final Vector center2, final int radius, final WorldGenBlockType block, final boolean doReplace) {
-		final float centerOffset = (this.girth - 1) / 2.0f;
-		final Vector center3 = new Vector(center2.x + centerOffset, center2.y, center2.z + centerOffset);
-		final Vector start = new Vector(center3.x - radius, center3.y - radius, center3.z - radius);
-		final Vector area = new Vector(radius * 2 + 1, radius * 2 + 1, radius * 2 + 1);
-		for (int x = (int) start.x; x < (int) start.x + area.x; ++x) {
-			for (int y = (int) start.y; y < (int) start.y + area.y; ++y) {
-				for (int z = (int) start.z; z < (int) start.z + area.z; ++z) {
-					if (Vector.distance(new Vector(x, y, z), new Vector(center3.x, center3.y, center3.z)) <= radius + 0.01) {
-						this.addBlock(new BlockPos(x,y,z), block, doReplace);
-					}
-				}
-			}
-		}
-	}
-
-	static class Vector {
-		final float x;
-		final float y;
-		final float z;
-
-		public Vector(final float f, final float h, final float g) {
-			this.x = f;
-			this.y = h;
-			this.z = g;
-		}
-
-		public static double distance(final Vector a, final Vector b) {
-			return Math.sqrt(Math.pow(a.x - b.x, 2.0) + Math.pow(a.y - b.y, 2.0) + Math.pow(a.z - b.z, 2.0));
-		}
-	}
+    /**
+     * Small helper for subclasses that need to test a random chance.
+     */
+    protected boolean rollChance(
+            final RandomSource random,
+            final float chance
+    ) {
+        return random.nextFloat() < chance;
+    }
 }

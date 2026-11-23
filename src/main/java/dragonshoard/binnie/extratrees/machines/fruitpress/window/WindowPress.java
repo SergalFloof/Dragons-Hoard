@@ -1,9 +1,11 @@
+
 package dragonshoard.binnie.extratrees.machines.fruitpress.window;
 
-import dragonshoard.binnie.core.api.gui.Alignment;
+
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.machines.fruitpress.FruitPressLogic;
 import dragonshoard.binnie.extratrees.machines.fruitpress.FruitPressMachine;
+import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.InventoryType;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
@@ -12,62 +14,120 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlLiquidTank;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.machines.Machine;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
 public class WindowPress extends Window {
-	public WindowPress(final EntityPlayer player, final IInventory inventory, final Side side) {
-		super(194, 192, player, inventory, side);
-	}
 
-	@Nullable
-	public static Window create(final EntityPlayer player, @Nullable final IInventory inventory, final Side side) {
-		if (inventory == null) {
-			return null;
-		}
-		return new WindowPress(player, inventory, side);
-	}
+    public WindowPress(
+            final Player player,
+            final Container inventory,
+            final Dist side
+    ) {
+        super(194, 192, player, inventory, side);
+    }
 
-	@Override
-	protected String getModId() {
-		return ExtraTrees.instance.getModId();
-	}
+    @Nullable
+    public static Window create(
+            final Player player,
+            @Nullable final Container inventory,
+            final Dist side
+    ) {
+        if (inventory == null) {
+            return null;
+        }
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "Press";
-	}
+        return new WindowPress(player, inventory, side);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		this.setTitle(Machine.getMachine(this.getInventory()).getPackage().getDisplayName());
-		new ControlSlot.Builder(this, 24, 52).assign(FruitPressMachine.SLOT_FRUIT);
-		new ControlLiquidTank(this, 99, 32, FruitPressMachine.TANK_OUTPUT);
-		new ControlEnergyBar(this, 154, 32, 16, 60, Alignment.BOTTOM);
-		new ControlPlayerInventory(this);
-		new ControlErrorState(this, 128, 54);
-		new ControlFruitPressProgress(this, 62, 24);
-		((Window) this.getTopParent()).getContainer().createClientSlot(InventoryType.MACHINE, FruitPressMachine.SLOT_CURRENT);
-	}
+    @Override
+    protected String getModId() {
+        return ExtraTrees.instance.getModId();
+    }
 
-	@Override
-	public void receiveGuiNBTOnServer(final EntityPlayer player, final String name, final NBTTagCompound nbt) {
-		super.receiveGuiNBTOnServer(player, name, nbt);
-		final FruitPressLogic logic = Machine.getInterface(FruitPressLogic.class, this.getInventory());
-		if (logic != null) {
-			if (name.equals("fruitpress-click") && logic.canWork() == null && (logic.canProgress() == null || logic.canProgress().isPowerError())) {
-				logic.alterProgress(2.0f);
-			} else if (name.equals("clear-fruit")) {
-				logic.setProgress(0.0f);
-				this.getInventory().setInventorySlotContents(FruitPressMachine.SLOT_CURRENT, ItemStack.EMPTY);
-			}
-		}
-	}
+    @Override
+    protected String getBackgroundTextureName() {
+        return "Press";
+    }
+
+    @Override
+    public void initialiseClient() {
+        this.setTitle(
+                Machine.getMachine(this.getInventory())
+                        .getPackage()
+                        .getDisplayName()
+        );
+
+        new ControlSlot.Builder(this, 24, 52)
+                .assign(FruitPressMachine.SLOT_FRUIT);
+
+        new ControlLiquidTank(
+                this,
+                99,
+                32,
+                FruitPressMachine.TANK_OUTPUT
+        );
+
+        new ControlEnergyBar(
+                this,
+                154,
+                32,
+                16,
+                60,
+                Alignment.BOTTOM
+        );
+
+        new ControlPlayerInventory(this);
+        new ControlErrorState(this, 128, 54);
+
+        new ControlFruitPressProgress(this, 62, 24);
+
+        ((Window) this.getTopParent())
+                .getContainer()
+                .createClientSlot(
+                        InventoryType.MACHINE,
+                        FruitPressMachine.SLOT_CURRENT
+                );
+    }
+
+    @Override
+    public void receiveGuiNBTOnServer(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+        super.receiveGuiNBTOnServer(player, name, nbt);
+
+        final FruitPressLogic logic = Machine.getInterface(
+                FruitPressLogic.class,
+                this.getInventory()
+        );
+
+        if (logic == null) {
+            return;
+        }
+
+        if ("fruitpress-click".equals(name)
+                && logic.canWork() == null
+                && (logic.canProgress() == null
+                || logic.canProgress().isPowerError())) {
+
+            logic.alterProgress(2.0F);
+
+        } else if ("clear-fruit".equals(name)) {
+            logic.setProgress(0.0F);
+
+            this.getInventory().setItem(
+                    FruitPressMachine.SLOT_CURRENT,
+                    ItemStack.EMPTY
+            );
+        }
+    }
 }

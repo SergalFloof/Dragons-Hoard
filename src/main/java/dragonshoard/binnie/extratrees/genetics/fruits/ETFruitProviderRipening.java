@@ -1,121 +1,130 @@
+
 package dragonshoard.binnie.extratrees.genetics.fruits;
 
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.genetics.IFruitFamily;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
-import javax.annotation.Nullable;
 import java.awt.Color;
 import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 
 public class ETFruitProviderRipening extends ETFruitProviderNone {
 
-	private int ripeningPeriod;
-	private int colourCallow = 0xffffff;
-	private int diffR;
-	private int diffG;
-	private int diffB;
-	@Nullable
-	private final FruitSprite sprite;
+    private int ripeningPeriod;
+    private int colourCallow = 0xffffff;
 
-	public ETFruitProviderRipening(String name, IFruitFamily family, FruitSprite sprite) {
-		super(name, family);
-		this.sprite = sprite;
-	}
+    private int diffR;
+    private int diffG;
+    private int diffB;
 
-	public ETFruitProviderRipening setColours(Color ripe, Color callow) {
-		colourCallow = callow.getRGB();
-		int ripeRGB = ripe.getRGB();
+    @Nullable
+    private final FruitSprite sprite;
 
-		diffR = (ripeRGB >> 16 & 255) - (colourCallow >> 16 & 255);
-		diffG = (ripeRGB >> 8 & 255) - (colourCallow >> 8 & 255);
-		diffB = (ripeRGB & 255) - (colourCallow & 255);
+    public ETFruitProviderRipening(String name, IFruitFamily family, FruitSprite sprite) {
+        super(name, family);
+        this.sprite = sprite;
+    }
 
-		return this;
-	}
+    public ETFruitProviderRipening setColours(Color ripe, Color callow) {
+        this.colourCallow = callow.getRGB();
 
-	public ETFruitProviderRipening setRipeningPeriod(int period) {
-		ripeningPeriod = period;
-		return this;
-	}
+        int ripeRGB = ripe.getRGB();
 
-	private float getRipeningStage(final int ripeningTime) {
-		if (ripeningTime >= this.ripeningPeriod) {
-			return 1.0f;
-		}
-		return (float) ripeningTime / this.ripeningPeriod;
-	}
+        this.diffR = (ripeRGB >> 16 & 255) - (this.colourCallow >> 16 & 255);
+        this.diffG = (ripeRGB >> 8 & 255) - (this.colourCallow >> 8 & 255);
+        this.diffB = (ripeRGB & 255) - (this.colourCallow & 255);
 
-	@Override
-	public int getRipeningPeriod() {
-		return ripeningPeriod;
-	}
+        return this;
+    }
 
-	@Override
-	public int getColour(ITreeGenome genome, IBlockAccess world, BlockPos pos, int ripeningTime) {
-		float stage = getRipeningStage(ripeningTime);
-		return getColour(stage);
-	}
+    public ETFruitProviderRipening setRipeningPeriod(int period) {
+        this.ripeningPeriod = period;
+        return this;
+    }
 
-	@Override
-	public NonNullList<ItemStack> getFruits(ITreeGenome genome, World world, BlockPos pos, int ripeningTime) {
-		NonNullList<ItemStack> product = NonNullList.create();
-		for (Map.Entry<ItemStack, Float> entry : products.entrySet()) {
-			if (world.rand.nextFloat() <= entry.getValue()) {
-				product.add(entry.getKey().copy());
-			}
-		}
+    private float getRipeningStage(int ripeningTime) {
+        if (ripeningTime >= this.ripeningPeriod) {
+            return 1.0F;
+        }
 
-		return product;
-	}
+        return (float) ripeningTime / this.ripeningPeriod;
+    }
 
-	private int getColour(float stage) {
-		int r = (colourCallow >> 16 & 255) + (int) (diffR * stage);
-		int g = (colourCallow >> 8 & 255) + (int) (diffG * stage);
-		int b = (colourCallow & 255) + (int) (diffB * stage);
+    @Override
+    public int getRipeningPeriod() {
+        return this.ripeningPeriod;
+    }
 
-		return (r & 255) << 16 | (g & 255) << 8 | b & 255;
-	}
+    @Override
+    public int getColour(
+            ITreeGenome genome,
+            BlockGetter world,
+            BlockPos pos,
+            int ripeningTime) {
 
-	@Override
-	public boolean isFruitLeaf(ITreeGenome genome, World world, BlockPos pos) {
-		return true;
-	}
+        float stage = getRipeningStage(ripeningTime);
+        return getColour(stage);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerSprites() {
-	}
+    @Override
+    public NonNullList<ItemStack> getFruits(
+            ITreeGenome genome,
+            Level world,
+            BlockPos pos,
+            int ripeningTime) {
 
-	@Nullable
-	@Override
-	public ResourceLocation getSprite(ITreeGenome genome, IBlockAccess world, BlockPos pos, int ripeningTime) {
-		if (sprite != null) {
-			return sprite.getLocation();
-		} else {
-			return null;
-		}
-	}
+        NonNullList<ItemStack> product = NonNullList.create();
 
-	@Nullable
-	@Override
-	public ResourceLocation getDecorativeSprite() {
-		if (sprite != null) {
-			return sprite.getLocation();
-		} else {
-			return null;
-		}
-	}
+        for (Map.Entry<ItemStack, Float> entry : this.products.entrySet()) {
+            if (world.getRandom().nextFloat() <= entry.getValue()) {
+                product.add(entry.getKey().copy());
+            }
+        }
 
-	@Override
-	public int getDecorativeColor() {
-		return getColour(1.0f);
-	}
+        return product;
+    }
+
+    private int getColour(float stage) {
+        int r = (this.colourCallow >> 16 & 255) + (int) (this.diffR * stage);
+        int g = (this.colourCallow >> 8 & 255) + (int) (this.diffG * stage);
+        int b = (this.colourCallow & 255) + (int) (this.diffB * stage);
+
+        return (r & 255) << 16 | (g & 255) << 8 | b & 255;
+    }
+
+    @Override
+    public boolean isFruitLeaf(ITreeGenome genome, Level world, BlockPos pos) {
+        return true;
+    }
+
+    @Override
+    public void registerSprites() {
+    }
+
+    @Nullable
+    @Override
+    public ResourceLocation getSprite(
+            ITreeGenome genome,
+            BlockGetter world,
+            BlockPos pos,
+            int ripeningTime) {
+
+        return this.sprite != null ? this.sprite.getLocation() : null;
+    }
+
+    @Nullable
+    @Override
+    public ResourceLocation getDecorativeSprite() {
+        return this.sprite != null ? this.sprite.getLocation() : null;
+    }
+
+    @Override
+    public int getDecorativeColor() {
+        return getColour(1.0F);
+    }
 }

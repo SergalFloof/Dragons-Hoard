@@ -1,10 +1,10 @@
 package dragonshoard.binnie.extratrees.machines.brewery.window;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorBreweryIngredient extends SlotValidator {
 	public SlotValidatorBreweryIngredient() {

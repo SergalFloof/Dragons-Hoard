@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extratrees.wood;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public interface IFenceProvider {
 	ItemStack getFence();

@@ -1,127 +1,213 @@
+
 package dragonshoard.binnie.extratrees.blocks;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.DesignBlock;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class BlockCarpentryPanel extends BlockCarpentry {
-	public BlockCarpentryPanel() {
-		super("carpentryPanel");
-		this.useNeighborBrightness = true;
-		this.setLightOpacity(0);
-	}
 
-	@Override
-	public void getSubBlocks(CreativeTabs tab, NonNullList<ItemStack> itemList) {
-	}
+    private static final VoxelShape DOWN_SHAPE =
+            Block.box(0, 0, 0, 16, 1, 16);
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
-		final DesignBlock block = this.getCarpentryBlock(source, pos);
-		switch (block.getFacing()) {
-			case DOWN: {
-				return new AxisAlignedBB(0.0f, 0.0f, 0.0f, 1.0f, 0.0625f, 1.0f);
-			}
-			case EAST: {
-				return new AxisAlignedBB(0.9375f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-			}
-			case NORTH: {
-				return new AxisAlignedBB(0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0625f);
-			}
-			case SOUTH: {
-				return new AxisAlignedBB(0.0f, 0.0f, 0.9375f, 1.0f, 1.0f, 1.0f);
-			}
-			case UP: {
-				return new AxisAlignedBB(0.0f, 0.9375f, 0.0f, 1.0f, 1.0f, 1.0f);
-			}
-			case WEST: {
-				return new AxisAlignedBB(0.0f, 0.0f, 0.0f, 0.0625f, 1.0f, 1.0f);
-			}
-		}
-		return FULL_BLOCK_AABB;
-	}
+    private static final VoxelShape UP_SHAPE =
+            Block.box(0, 15, 0, 16, 16, 16);
 
-	@Override
-	public AxisAlignedBB getItemBoundingBox() {
-		return new AxisAlignedBB(0.0f, 0.0f, 0.0f, 1.0f, 0.0625f, 1.0f);
-	}
+    private static final VoxelShape NORTH_SHAPE =
+            Block.box(0, 0, 0, 16, 16, 1);
 
-	@Override
-	public String getDisplayName(final ItemStack itemStack) {
-		final DesignBlock block = DesignHelper.getDesignBlock(this.getDesignSystem(), TileEntityMetadata.getItemDamage(itemStack));
-		return Translator.translateToLocal("extratrees.block.woodenpanel.name", block.getDesign().getName());
-	}
+    private static final VoxelShape SOUTH_SHAPE =
+            Block.box(0, 0, 15, 16, 16, 16);
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isOpaqueCube(IBlockState state) {
-		return false;
-	}
+    private static final VoxelShape EAST_SHAPE =
+            Block.box(15, 0, 0, 16, 16, 16);
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isFullCube(IBlockState state) {
-		return false;
-	}
+    private static final VoxelShape WEST_SHAPE =
+            Block.box(0, 0, 0, 1, 16, 16);
 
-	@Override
-	public DesignBlock getCarpentryBlock(IBlockAccess world, BlockPos pos) {
-		return ModuleCarpentry.getCarpentryPanel(this.getDesignSystem(), TileEntityMetadata.getTileMetadata(world, pos));
-	}
+    private static final VoxelShape ITEM_SHAPE = DOWN_SHAPE;
 
-	@Override
-	public int getPlacedMeta(ItemStack item, World world, BlockPos pos, EnumFacing clickedBlock) {
-		final DesignBlock block = ModuleCarpentry.getCarpentryPanel(this.getDesignSystem(), TileEntityMetadata.getItemDamage(item));
-		EnumFacing facing = clickedBlock;
-		boolean valid = true;
-		if (!DesignHelper.isValidPanelPlacement(world, pos, facing)) {
-			valid = false;
-			for (EnumFacing direction : EnumFacing.VALUES) {
-				if (DesignHelper.isValidPanelPlacement(world, pos, direction)) {
-					facing = direction;
-					valid = true;
-					break;
-				}
-			}
-		}
-		if (!valid) {
-			return -1;
-		}
-		block.setFacing(facing);
-		return block.getBlockMetadata(this.getDesignSystem());
-	}
+    public BlockCarpentryPanel() {
+        super("carpentryPanel");
+    }
 
-	@Override
-	@SuppressWarnings("deprecation")
-	public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
-		return false;
-	}
+    @Override
+    public VoxelShape getShape(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos,
+            CollisionContext context
+    ) {
+        DesignBlock block = getCarpentryBlock(world, pos);
 
-	@Override
-	public void onNeighborChange(IBlockAccess blockAccess, BlockPos pos, BlockPos neighbor) {
-		super.onNeighborChange(blockAccess, pos, neighbor);
-		World world = (World) blockAccess;
-		final DesignBlock block = this.getCarpentryBlock(blockAccess, pos);
-		if (!DesignHelper.isValidPanelPlacement(blockAccess, pos, block.getFacing())) {
-			NonNullList<ItemStack> drops = NonNullList.create();
-			BlockMetadata.getDrops(drops, this, blockAccess, pos);
-			for (ItemStack stack : drops) {
-				spawnAsEntity(world, pos, stack);
-			}
-			world.setBlockToAir(pos);
-		}
-	}
+        return switch (block.getFacing()) {
+            case DOWN -> DOWN_SHAPE;
+            case UP -> UP_SHAPE;
+            case NORTH -> NORTH_SHAPE;
+            case SOUTH -> SOUTH_SHAPE;
+            case EAST -> EAST_SHAPE;
+            case WEST -> WEST_SHAPE;
+        };
+    }
+
+    @Override
+    public VoxelShape getCollisionShape(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos,
+            CollisionContext context
+    ) {
+        return getShape(state, world, pos, context);
+    }
+
+    @Override
+    public VoxelShape getOcclusionShape(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos
+    ) {
+        return Shapes.empty();
+    }
+
+    @Override
+    public int getLightBlock(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos
+    ) {
+        return 0;
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(
+            BlockState state,
+            BlockGetter world,
+            BlockPos pos
+    ) {
+        return true;
+    }
+
+    @Override
+    public AABB getItemBoundingBox() {
+        return new AABB(0, 0, 0, 1, 0.0625, 1);
+    }
+
+    @Override
+    public String getDisplayName(ItemStack itemStack) {
+        DesignBlock block = DesignHelper.getDesignBlock(
+                getDesignSystem(),
+                TileEntityMetadata.getItemDamage(itemStack)
+        );
+
+        return Translator.translateToLocalFormatted(
+                "extratrees.block.woodenpanel.name",
+                block.getDesign().getName()
+        );
+    }
+
+    @Override
+    public DesignBlock getCarpentryBlock(
+            BlockGetter world,
+            BlockPos pos
+    ) {
+        return ModuleCarpentry.getCarpentryPanel(
+                getDesignSystem(),
+                TileEntityMetadata.getTileMetadata(world, pos)
+        );
+    }
+
+    @Override
+    public int getPlacedMeta(
+            ItemStack item,
+            Level world,
+            BlockPos pos,
+            Direction clickedBlock
+    ) {
+        DesignBlock block = ModuleCarpentry.getCarpentryPanel(
+                getDesignSystem(),
+                TileEntityMetadata.getItemDamage(item)
+        );
+
+        Direction facing = clickedBlock;
+
+        if (!DesignHelper.isValidPanelPlacement(world, pos, facing)) {
+            facing = null;
+
+            for (Direction direction : Direction.values()) {
+                if (DesignHelper.isValidPanelPlacement(
+                        world,
+                        pos,
+                        direction
+                )) {
+                    facing = direction;
+                    break;
+                }
+            }
+        }
+
+        if (facing == null) {
+            return -1;
+        }
+
+        block.setFacing(facing);
+
+        return block.getBlockMetadata(getDesignSystem());
+    }
+
+    @Override
+    public void neighborChanged(
+            BlockState state,
+            Level world,
+            BlockPos pos,
+            Block neighborBlock,
+            BlockPos neighborPos,
+            boolean movedByPiston
+    ) {
+        super.neighborChanged(
+                state,
+                world,
+                pos,
+                neighborBlock,
+                neighborPos,
+                movedByPiston
+        );
+
+        if (world.isClientSide) {
+            return;
+        }
+
+        DesignBlock block = getCarpentryBlock(world, pos);
+
+        if (!DesignHelper.isValidPanelPlacement(
+                world,
+                pos,
+                block.getFacing()
+        )) {
+            NonNullList<ItemStack> drops = NonNullList.create();
+
+            BlockMetadata.getDrops(drops, this, world, pos);
+
+            for (ItemStack stack : drops) {
+                Block.popResource(world, pos, stack);
+            }
+
+            world.removeBlock(pos, false);
+        }
+    }
 }

@@ -1,28 +1,71 @@
+
 package dragonshoard.binnie.extratrees.blocks.property;
 
 import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
-import com.google.common.collect.Collections2;
-import com.google.common.collect.Lists;
-import net.minecraft.block.properties.PropertyEnum;
+
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 import java.util.Collection;
+import java.util.List;
 
-public class PropertyETType extends PropertyEnum<ETTreeDefinition> {
-	protected PropertyETType(String name, Class<ETTreeDefinition> valueClass, Collection<ETTreeDefinition> allowedValues) {
-		super(name, valueClass, allowedValues);
-	}
+public class PropertyETType extends EnumProperty<ETTreeDefinition> {
 
-	public static int getBlockCount(int variantsPerBlock) {
-		return (int) Math.ceil((float) ETTreeDefinition.VALUES.length / variantsPerBlock);
-	}
+    protected PropertyETType(
+            String name,
+            Class<ETTreeDefinition> valueClass,
+            Collection<ETTreeDefinition> allowedValues
+    ) {
+        super(name, valueClass, allowedValues);
+    }
 
-	public static PropertyETType create(String name, int blockNumber, int variantsPerBlock) {
-		TreeTypePredicate filter = new TreeTypePredicate(blockNumber, variantsPerBlock);
-		Collection<ETTreeDefinition> allowedValues = Collections2.filter(Lists.newArrayList(ETTreeDefinition.class.getEnumConstants()), filter);
-		return new PropertyETType(name, ETTreeDefinition.class, allowedValues);
-	}
+    public static int getBlockCount(int variantsPerBlock) {
+        if (variantsPerBlock <= 0) {
+            throw new IllegalArgumentException(
+                    "variantsPerBlock must be greater than zero"
+            );
+        }
 
-	public ETTreeDefinition getFirstType() {
-		return getAllowedValues().iterator().next();
-	}
+        return (int) Math.ceil(
+                (double) ETTreeDefinition.VALUES.length / variantsPerBlock
+        );
+    }
+
+    public static PropertyETType create(
+            String name,
+            int blockNumber,
+            int variantsPerBlock
+    ) {
+        if (blockNumber < 0) {
+            throw new IllegalArgumentException(
+                    "blockNumber cannot be negative"
+            );
+        }
+
+        if (variantsPerBlock <= 0) {
+            throw new IllegalArgumentException(
+                    "variantsPerBlock must be greater than zero"
+            );
+        }
+
+        int minMetadata = blockNumber * variantsPerBlock;
+        int maxMetadata = minMetadata + variantsPerBlock - 1;
+
+        List<ETTreeDefinition> allowedValues =
+                java.util.Arrays.stream(ETTreeDefinition.VALUES)
+                        .filter(tree -> tree.getMetadata() >= minMetadata
+                                && tree.getMetadata() <= maxMetadata)
+                        .toList();
+
+        if (allowedValues.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "No tree types available for block " + blockNumber
+            );
+        }
+
+        return new PropertyETType(name, ETTreeDefinition.class, allowedValues);
+    }
+
+    public ETTreeDefinition getFirstType() {
+        return getAllowedValues().iterator().next();
+    }
 }

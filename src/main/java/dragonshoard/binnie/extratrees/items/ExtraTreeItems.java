@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

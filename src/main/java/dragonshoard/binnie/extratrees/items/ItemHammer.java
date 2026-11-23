@@ -1,47 +1,62 @@
+
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.design.api.IToolHammer;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.design.IToolHammer;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ItemHammer extends Item implements IToolHammer, IItemModelRegister {
-	private final boolean isDurableHammer;
 
-	public ItemHammer(boolean durable) {
-		this.isDurableHammer = durable;
-		setCreativeTab(CreativeTabs.TOOLS);
-		setMaxStackSize(1);
-		setMaxDamage(durable ? 1562 : 251);
-		String name = durable ? "durable_hammer" : "hammer";
-		setTranslationKey(name);
-		setRegistryName(name);
-	}
+    private final boolean isDurableHammer;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModel(Item item, IModelManager manager) {
-		manager.registerItemModel(item, 0, isDurableHammer ? "durable_hammer" : "carpentry_hammer");
-	}
+    public ItemHammer(boolean durable) {
+        super(new Item.Properties().durability(durable ? 1562 : 251));
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemStack) {
-		return Translator.translateToLocal("extratrees.item.hammer." + (isDurableHammer ? "master.name" : "name"));
-	}
+        this.isDurableHammer = durable;
+    }
 
-	@Override
-	public boolean isActive(ItemStack itemStack) {
-		return true;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(
+                item,
+                0,
+                this.isDurableHammer ? "durable_hammer" : "carpentry_hammer"
+        );
+    }
 
-	@Override
-	public void onHammerUsed(ItemStack itemStack, EntityPlayer player) {
-		itemStack.damageItem(1, player);
-	}
+    @Override
+    public Component getName(ItemStack itemStack) {
+        return Component.translatable(
+                "extratrees.item.hammer."
+                        + (this.isDurableHammer ? "master.name" : "name")
+        );
+    }
+
+    @Override
+    public boolean isActive(ItemStack itemStack) {
+        return true;
+    }
+
+    @Override
+    public void onHammerUsed(ItemStack itemStack, Player player) {
+        EquipmentSlot slot = player.getMainHandItem() == itemStack
+                ? EquipmentSlot.MAINHAND
+                : EquipmentSlot.OFFHAND;
+
+        itemStack.hurtAndBreak(
+                1,
+                player,
+                entity -> entity.broadcastBreakEvent(slot)
+        );
+    }
 }

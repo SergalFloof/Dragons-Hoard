@@ -1,125 +1,139 @@
+
 package dragonshoard.binnie.extratrees.genetics.fruits;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.genetics.IFruitFamily;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
-import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 
 public class ETFruitProviderNone implements IFruitProvider {
-	protected final Map<ItemStack, Float> products;
-	protected final IFruitFamily family;
-	protected final String name;
-	protected static final int RIPENING_PERIOD = 2;
 
-	public ETFruitProviderNone(String name, IFruitFamily family) {
-		this.name = name;
-		this.family = family;
-		this.products = new HashMap<>();
-	}
+    protected final Map<ItemStack, Float> products;
+    protected final IFruitFamily family;
+    protected final String name;
 
-	public void addDrop(ItemStack product, float chance) {
-		this.products.put(product, chance);
-	}
+    protected static final int RIPENING_PERIOD = 2;
 
-	@Override
-	public Map<ItemStack, Float> getSpecialty() {
-		return Collections.emptyMap();
-	}
+    public ETFruitProviderNone(String name, IFruitFamily family) {
+        this.name = name;
+        this.family = family;
+        this.products = new HashMap<>();
+    }
 
-	@Override
-	public int getDecorativeColor() {
-		return 0xffffff;
-	}
+    public void addDrop(ItemStack product, float chance) {
+        this.products.put(product, chance);
+    }
 
-	@Override
-	public String getModID() {
-		return Constants.EXTRA_TREES_MOD_ID;
-	}
+    @Override
+    public Map<ItemStack, Float> getSpecialty() {
+        return Collections.emptyMap();
+    }
 
-	@Override
-	public int getColour(ITreeGenome genome, IBlockAccess world, BlockPos pos, int ripeningTime) {
-		return 0xffffff;
-	}
+    @Override
+    public int getDecorativeColor() {
+        return 0xFFFFFF;
+    }
 
-	@Override
-	public String getDescription() {
-		return Translator.translateToLocal("extratrees.fruits." + name);
-	}
+    @Override
+    public String getModID() {
+        return Constants.EXTRA_TREES_MOD_ID;
+    }
 
-	public String getName() {
-		return name;
-	}
+    @Override
+    public int getColour(ITreeGenome genome, BlockGetter world, BlockPos pos, int ripeningTime) {
+        return 0xFFFFFF;
+    }
 
-	@Override
-	public IFruitFamily getFamily() {
-		return this.family;
-	}
+    @Override
+    public String getDescription() {
+        return Translator.translateToLocal("extratrees.fruits." + name);
+    }
 
-	@Override
-	public int getRipeningPeriod() {
-		return RIPENING_PERIOD;
-	}
+    public String getName() {
+        return name;
+    }
 
-	@Override
-	public Map<ItemStack, Float> getProducts() {
-		return Collections.unmodifiableMap(products);
-	}
+    @Override
+    public IFruitFamily getFamily() {
+        return this.family;
+    }
 
-	@Override
-	public boolean isFruitLeaf(ITreeGenome genome, World world, BlockPos pos) {
-		return false;
-	}
+    @Override
+    public int getRipeningPeriod() {
+        return RIPENING_PERIOD;
+    }
 
-	@Override
-	public NonNullList<ItemStack> getFruits(ITreeGenome genome, World world, BlockPos pos, int ripeningTime) {
-		return NonNullList.create();
-	}
+    @Override
+    public Map<ItemStack, Float> getProducts() {
+        return Collections.unmodifiableMap(products);
+    }
 
-	@Nullable
-	@Override
-	public String getModelName() {
-		return null;
-	}
+    @Override
+    public boolean isFruitLeaf(ITreeGenome genome, Level world, BlockPos pos) {
+        return false;
+    }
 
-	@Nullable
-	@Override
-	public ResourceLocation getSprite(ITreeGenome genome, IBlockAccess world, BlockPos pos, int ripeningTime) {
-		return null;
-	}
+    @Override
+    public NonNullList<ItemStack> getFruits(
+            ITreeGenome genome,
+            Level world,
+            BlockPos pos,
+            int ripeningTime) {
 
-	@Nullable
-	@Override
-	public ResourceLocation getDecorativeSprite() {
-		return null;
-	}
+        return NonNullList.create();
+    }
 
-	@Override
-	public boolean requiresFruitBlocks() {
-		return false;
-	}
+    @Nullable
+    @Override
+    public String getModelName() {
+        return null;
+    }
 
-	@Override
-	public boolean trySpawnFruitBlock(ITreeGenome genome, World world, Random rand, BlockPos pos) {
-		return false;
-	}
+    @Nullable
+    @Override
+    public ResourceLocation getSprite(
+            ITreeGenome genome,
+            BlockGetter world,
+            BlockPos pos,
+            int ripeningTime) {
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerSprites() {
-	}
+        return null;
+    }
+
+    @Nullable
+    @Override
+    public ResourceLocation getDecorativeSprite() {
+        return null;
+    }
+
+    @Override
+    public boolean requiresFruitBlocks() {
+        return false;
+    }
+
+    @Override
+    public boolean trySpawnFruitBlock(
+            ITreeGenome genome,
+            Level world,
+            Random random,
+            BlockPos pos) {
+
+        return false;
+    }
+
+    @Override
+    public void registerSprites() {
+    }
 }

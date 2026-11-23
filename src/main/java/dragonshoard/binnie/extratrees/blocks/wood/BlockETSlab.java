@@ -1,62 +1,56 @@
+
 package dragonshoard.binnie.extratrees.blocks.wood;
 
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.blocks.property.PropertyETWoodType;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.forestry.arboriculture.blocks.BlockForestrySlab;
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.forestry.arboriculture.blocks.PropertyWoodType;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class BlockETSlab extends BlockForestrySlab<EnumETLog> {
-	private BlockETSlab(boolean fireproof, int blockNumber) {
-		super(fireproof, blockNumber);
-		String name = "slabs.";
-		if (fireproof) {
-			name += "fireproof.";
-		}
-		if (isDouble()) {
-			name += "double.";
-		}
-		name += blockNumber;
-		setRegistryName(new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, name));
-		setTranslationKey(name);
-	}
 
-	@Override
-	public String getTranslationKey(int meta) {
-		EnumETLog woodType = getWoodType(meta);
-		return WoodManager.getDisplayName(this, woodType);
-	}
+    private BlockETSlab(boolean fireproof, int blockNumber) {
+        super(fireproof, blockNumber);
+    }
 
-	public static List<BlockETSlab> create(boolean fireproof, final boolean doubleSlab) {
-		List<BlockETSlab> blocks = new ArrayList<>();
-		PropertyETWoodType[] variants = PropertyETWoodType.create("variant", VARIANTS_PER_BLOCK, false);
-		for (int i = 0; i < variants.length; i++) {
-			PropertyETWoodType variant = variants[i];
-			BlockETSlab block = new BlockETSlab(fireproof, i) {
-				@Override
-				public PropertyETWoodType getVariant() {
-					return variant;
-				}
+    public static List<BlockETSlab> create(boolean fireproof, boolean doubleSlab) {
+        List<BlockETSlab> blocks = new ArrayList<>();
 
-				@Override
-				public boolean isDouble() {
-					return doubleSlab;
-				}
-			};
-			blocks.add(block);
-		}
-		return blocks;
-	}
+        PropertyETWoodType[] variants =
+                PropertyETWoodType.create("variant", VARIANTS_PER_BLOCK, false);
 
-	@Override
-	public EnumETLog getWoodType(int meta) {
-		meta &= ~8; // unset the top/bottom slab bit
-		int variantCount = getVariant().getAllowedValues().size();
-		int variantMeta = (meta % variantCount) + getBlockNumber() * VARIANTS_PER_BLOCK;
-		return EnumETLog.byMetadata(variantMeta);
-	}
+        for (int i = 0; i < variants.length; i++) {
+            PropertyETWoodType variant = variants[i];
+
+            BlockETSlab block = new BlockETSlab(fireproof, i) {
+                @Override
+                public PropertyWoodType<EnumETLog> getVariant() {
+                    return variant;
+                }
+
+                @Override
+                public boolean isDouble() {
+                    return doubleSlab;
+                }
+            };
+
+            blocks.add(block);
+        }
+
+        return blocks;
+    }
+
+    @Override
+    public EnumETLog getWoodType(int meta) {
+        // Clear the legacy top/bottom slab bit.
+        meta &= ~8;
+
+        int variantCount = getVariant().getAllowedValues().size();
+        int variantMeta = (meta % variantCount)
+                + getBlockNumber() * VARIANTS_PER_BLOCK;
+
+        return EnumETLog.byMetadata(variantMeta);
+    }
 }
