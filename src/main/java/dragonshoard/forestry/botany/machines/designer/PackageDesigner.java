@@ -14,7 +14,6 @@ import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.botany.gui.BotanyGUI;
 import dragonshoard.forestry.botany.machines.ComponentBotanyGUI;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.entity.BlockEntity;
 
 public final class PackageDesigner extends MachinePackage
         implements IMachineInformation {
@@ -26,12 +25,6 @@ public final class PackageDesigner extends MachinePackage
         this.type = type;
     }
 
-    @Override
-    public BlockEntity createTileEntity() {
-        // The actual BlockEntityType, position, and state are supplied
-        // by the block's BlockEntity factory.
-        return null;
-    }
 
     @Override
     public void createMachine(final Machine machine) {

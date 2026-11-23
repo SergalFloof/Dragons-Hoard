@@ -53,9 +53,4 @@ public class PackageGenepool extends GeneticMachine.PackageGeneticBase implement
 		new GenepoolFX(machine);
 	}
 
-	@Override
-	public BlockEntity createTileEntity() {
-	    return null;
-	}
-
 }

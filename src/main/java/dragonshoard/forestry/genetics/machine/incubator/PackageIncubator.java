@@ -9,7 +9,6 @@ import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.forestry.genetics.machine.GeneticMachine;
-import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class PackageIncubator extends GeneticMachine.PackageGeneticBase implements IMachineInformation {
 	public PackageIncubator() {
@@ -35,9 +34,5 @@ public class PackageIncubator extends GeneticMachine.PackageGeneticBase implemen
 		new IncubatorLogic(machine);
 	}
 
-	@Override
-	public BlockEntity createTileEntity() {
-	    return null;
-	}
 
 }
