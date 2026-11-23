@@ -5,8 +5,6 @@ import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 
-import com.google.common.base.Preconditions;
-
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -21,7 +19,6 @@ public abstract class AbstractMod implements IModuleLifecycle {
 
     public AbstractMod() {
         this.modules = new ArrayList<>();
-        BinnieCore.registerMod(this);
         MinecraftForge.EVENT_BUS.register(this);
     }
 

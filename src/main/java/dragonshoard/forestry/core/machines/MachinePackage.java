@@ -50,7 +50,7 @@ public abstract class MachinePackage {
 
     public final String getDisplayName() {
         return Translator.translateToLocal(
-                this.group.getMod().getModId()
+                this.group.getModId()
                         + '.'
                         + this.group.getShortUID()
                         + '.'
@@ -84,7 +84,7 @@ public abstract class MachinePackage {
 
     public final String getInformation() {
         return Translator.translateToLocal(
-                this.group.getMod().getModId()
+                this.group.getModId()
                         + '.'
                         + this.group.getShortUID()
                         + '.'

@@ -1,6 +1,6 @@
+
 package dragonshoard.forestry.core.machines.storage;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.MachineGroup;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
@@ -11,23 +11,32 @@ import net.minecraft.world.level.block.Blocks;
 
 public class ModuleStorage implements IModuleLifecycle {
 
+    private static MachineGroup packageCompartment;
+
     @Override
     public void preInit() {
-        MachineGroup machineGroup = new MachineGroup(
-                BinnieCore.getInstance(),
+        packageCompartment = new MachineGroup(
+                Constants.CORE_MOD_ID,
                 "machine.storage",
                 "storage",
                 Compartment.values()
         );
+    }
 
-        BinnieCore.setPackageCompartment(machineGroup);
+    public static MachineGroup getPackageCompartment() {
+        if (packageCompartment == null) {
+            throw new IllegalStateException(
+                    "The storage machine group has not been initialized."
+            );
+        }
+
+        return packageCompartment;
     }
 
     @Override
     public void init() {
         RecipeUtil recipeUtil = new RecipeUtil(Constants.CORE_MOD_ID);
 
-        // Modern Forge tag identifiers replace the old OreDictionary names.
         String ironGear = "forge:gears/iron";
         String goldGear = "forge:gears/gold";
         String diamondGear = "forge:gems/diamond";

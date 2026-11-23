@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.storage;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +28,10 @@ enum Compartment implements IMachineType {
     }
 
     public ItemStack get(int amount) {
-        return new ItemStack(BinnieCore.getPackageCompartment().getBlock(), amount);
+        return new ItemStack(
+                ModuleStorage.getPackageCompartment().getBlock(),
+                amount
+        );
     }
 
     public abstract static class PackageCompartment extends MachinePackage {

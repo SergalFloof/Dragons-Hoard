@@ -1,9 +1,10 @@
 package dragonshoard.forestry.core.machines.storage;
 
-import dragonshoard.binnie.core.BinnieCore;
+
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.ControlText;
@@ -432,7 +433,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
     @Override
     protected String getModId() {
-        return BinnieCore.getInstance().getModId();
+        return Constants.CORE_MOD_ID;
     }
 
     @Override
