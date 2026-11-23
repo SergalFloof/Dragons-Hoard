@@ -101,6 +101,7 @@ import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
 import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 
 public class Forestry {
@@ -226,6 +227,7 @@ public class Forestry {
 		MachineRegistration.register(modEventBus);
 
 		CreativeTabForestry.register(modEventBus);
+		CreativeTabBotany.register(modEventBus);
 
 		// Register common event handlers.
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());

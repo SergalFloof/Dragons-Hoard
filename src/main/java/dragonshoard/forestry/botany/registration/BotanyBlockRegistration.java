@@ -1,6 +1,8 @@
 
 package dragonshoard.forestry.botany.registration;
 
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.blocks.BlockCeramic;
@@ -8,6 +10,8 @@ import dragonshoard.forestry.botany.blocks.BlockCeramicBrick;
 import dragonshoard.forestry.botany.blocks.BlockCeramicPatterned;
 import dragonshoard.forestry.botany.blocks.BlockFlower;
 import dragonshoard.forestry.botany.blocks.BlockStainedGlass;
+
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -34,14 +38,50 @@ public final class BotanyBlockRegistration {
 
     public static final RegistryObject<BlockCeramicBrick> CERAMIC_BRICK =
             BLOCKS.register("ceramic_brick", BlockCeramicBrick::new);
-    
+
     public static final RegistryObject<BlockFlower> FLOWER =
             BLOCKS.register("flower", BlockFlower::new);
 
     private BotanyBlockRegistration() {
     }
 
+    /**
+     * Registers a Botany block and its corresponding block item.
+     */
+    public static <B extends Block> RegistryObject<B> registerBlock(
+            String name,
+            Supplier<? extends B> blockFactory,
+            Function<B, ? extends Item> itemFactory
+    ) {
+        RegistryObject<B> block = BLOCKS.register(name, blockFactory);
+
+        BotanyItemRegistration.register(
+                name,
+                () -> itemFactory.apply(block.get())
+        );
+
+        return block;
+    }
+
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
+    }
+    
+    /**
+     * Registers an existing Botany block and its corresponding block item.
+     */
+    public static <B extends Block> B registerBlock(
+            String name,
+            B block,
+            Function<B, ? extends Item> itemFactory
+    ) {
+        BLOCKS.register(name, () -> block);
+
+        BotanyItemRegistration.register(
+                name,
+                () -> itemFactory.apply(block)
+        );
+
+        return block;
     }
 }

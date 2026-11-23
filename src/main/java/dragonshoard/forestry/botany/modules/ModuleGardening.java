@@ -43,6 +43,8 @@ import dragonshoard.forestry.botany.items.ItemSoil;
 import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.botany.items.ItemWeed;
+import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
@@ -88,61 +90,100 @@ public class ModuleGardening extends BlankForestryModule {
         );
     }
 
-    @Override
-    public void registerItemsAndBlocks() {
-        plant = new BlockPlant();
 
-        soil = new BlockSoil(EnumSoilType.SOIL, "soil", false);
-        loam = new BlockSoil(EnumSoilType.LOAM, "loam", false);
-        flowerbed = new BlockSoil(EnumSoilType.FLOWERBED, "flowerbed", false);
+@Override
+public void registerItemsAndBlocks() {
+    plant = new BlockPlant();
 
-        soilNoWeed = new BlockSoil(EnumSoilType.SOIL, "soil_no_weed", true);
-        loamNoWeed = new BlockSoil(EnumSoilType.LOAM, "loam_no_weed", true);
-        flowerbedNoWeed = new BlockSoil(
-                EnumSoilType.FLOWERBED,
-                "flowerbed_no_weed",
-                true
-        );
+    soil = new BlockSoil(EnumSoilType.SOIL, "soil", false);
+    loam = new BlockSoil(EnumSoilType.LOAM, "loam", false);
+    flowerbed = new BlockSoil(EnumSoilType.FLOWERBED, "flowerbed", false);
 
-        soilMeter = new ItemSoilMeter();
+    soilNoWeed = new BlockSoil(EnumSoilType.SOIL, "soil_no_weed", true);
+    loamNoWeed = new BlockSoil(EnumSoilType.LOAM, "loam_no_weed", true);
+    flowerbedNoWeed = new BlockSoil(
+            EnumSoilType.FLOWERBED,
+            "flowerbed_no_weed",
+            true
+    );
 
-        trowelWood = new ItemTrowel(Tiers.WOOD, "wood");
-        trowelStone = new ItemTrowel(Tiers.STONE, "stone");
-        trowelIron = new ItemTrowel(Tiers.IRON, "iron");
-        trowelDiamond = new ItemTrowel(Tiers.DIAMOND, "diamond");
-        trowelGold = new ItemTrowel(Tiers.GOLD, "gold");
+    soilMeter = new ItemSoilMeter();
 
-        misc = new ItemMisc(
-                CreativeTabBotany.INSTANCE.get(),
-                BotanyItems.values()
-        );
+    trowelWood = new ItemTrowel(Tiers.WOOD, "wood");
+    trowelStone = new ItemTrowel(Tiers.STONE, "stone");
+    trowelIron = new ItemTrowel(Tiers.IRON, "iron");
+    trowelDiamond = new ItemTrowel(Tiers.DIAMOND, "diamond");
+    trowelGold = new ItemTrowel(Tiers.GOLD, "gold");
 
-        Botany.proxy.registerBlock(plant, new ItemWeed(plant));
+    misc = new ItemMisc(
+            CreativeTabBotany.INSTANCE,
+            BotanyItems.values()
+    );
 
-        Botany.proxy.registerBlock(soil, new ItemSoil(soil));
-        Botany.proxy.registerBlock(loam, new ItemSoil(loam));
-        Botany.proxy.registerBlock(flowerbed, new ItemSoil(flowerbed));
+    // Plant block and block item.
+    BotanyBlockRegistration.registerBlock(
+            "plant",
+            plant,
+            ItemWeed::new
+    );
 
-        Botany.proxy.registerBlock(soilNoWeed, new ItemSoil(soilNoWeed));
-        Botany.proxy.registerBlock(loamNoWeed, new ItemSoil(loamNoWeed));
-        Botany.proxy.registerBlock(
-                flowerbedNoWeed,
-                new ItemSoil(flowerbedNoWeed)
-        );
+    // Soil blocks and their block items.
+    BotanyBlockRegistration.registerBlock(
+            "soil", soil, ItemSoil::new
+    );
+    BotanyBlockRegistration.registerBlock(
+            "loam", loam, ItemSoil::new
+    );
+    BotanyBlockRegistration.registerBlock(
+            "flowerbed", flowerbed, ItemSoil::new
+    );
 
-        Botany.proxy.registerItem(soilMeter);
+    BotanyBlockRegistration.registerBlock(
+            "soil_no_weed", soilNoWeed, ItemSoil::new
+    );
+    BotanyBlockRegistration.registerBlock(
+            "loam_no_weed", loamNoWeed, ItemSoil::new
+    );
+    BotanyBlockRegistration.registerBlock(
+            "flowerbed_no_weed", flowerbedNoWeed, ItemSoil::new
+    );
 
-        Botany.proxy.registerItem(trowelWood);
-        Botany.proxy.registerItem(trowelStone);
-        Botany.proxy.registerItem(trowelIron);
-        Botany.proxy.registerItem(trowelDiamond);
-        Botany.proxy.registerItem(trowelGold);
+    // Gardening items.
+    BotanyItemRegistration.register("soil_meter", soilMeter);
 
-        Botany.proxy.registerItem(misc);
+    BotanyItemRegistration.register("trowel_wood", trowelWood);
+    BotanyItemRegistration.register("trowel_stone", trowelStone);
+    BotanyItemRegistration.register("trowel_iron", trowelIron);
+    BotanyItemRegistration.register("trowel_diamond", trowelDiamond);
+    BotanyItemRegistration.register("trowel_gold", trowelGold);
 
-        // Ceramic block entities are registered centrally by
-        // BotanyBlockEntityRegistration. Do not register them here again.
-    }
+    BotanyItemRegistration.register("misc", misc);
+
+    // Keep proxy calls for client-side model registration.
+    Botany.proxy.registerBlock(plant, new ItemWeed(plant));
+
+    Botany.proxy.registerBlock(soil, new ItemSoil(soil));
+    Botany.proxy.registerBlock(loam, new ItemSoil(loam));
+    Botany.proxy.registerBlock(flowerbed, new ItemSoil(flowerbed));
+
+    Botany.proxy.registerBlock(soilNoWeed, new ItemSoil(soilNoWeed));
+    Botany.proxy.registerBlock(loamNoWeed, new ItemSoil(loamNoWeed));
+    Botany.proxy.registerBlock(
+            flowerbedNoWeed,
+            new ItemSoil(flowerbedNoWeed)
+    );
+
+    Botany.proxy.registerItem(soilMeter);
+
+    Botany.proxy.registerItem(trowelWood);
+    Botany.proxy.registerItem(trowelStone);
+    Botany.proxy.registerItem(trowelIron);
+    Botany.proxy.registerItem(trowelDiamond);
+    Botany.proxy.registerItem(trowelGold);
+
+    Botany.proxy.registerItem(misc);
+}
+
 
     @Override
     public void preInit() {

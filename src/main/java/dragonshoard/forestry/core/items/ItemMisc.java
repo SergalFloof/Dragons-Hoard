@@ -1,3 +1,4 @@
+
 package dragonshoard.forestry.core.items;
 
 import dragonshoard.forestry.api.core.IModelManager;
@@ -8,35 +9,76 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class ItemMisc extends ItemCore {
 
-    private final CreativeModeTab creativeTab;
     private final IItemMiscProvider[] items;
 
-    public ItemMisc(CreativeModeTab tab, IItemMiscProvider[] items, String name) {
+    public ItemMisc(
+            IItemMiscProvider[] items,
+            String name
+    ) {
+        super(name);
+        this.items = items;
+    }
+
+    public ItemMisc(IItemMiscProvider[] items) {
+        this(items, "misc");
+    }
+
+    /**
+     * Compatibility constructors for modules that still supply a creative tab.
+     * The tab is managed by the creative-tab registry, not by this item.
+     */
+    public ItemMisc(
+            Supplier<? extends CreativeModeTab> tab,
+            IItemMiscProvider[] items,
+            String name
+    ) {
         super(name);
         this.creativeTab = tab;
         this.items = items;
     }
 
-    public ItemMisc(CreativeModeTab tab, IItemMiscProvider[] items) {
+    public ItemMisc(
+            Supplier<? extends CreativeModeTab> tab,
+            IItemMiscProvider[] items
+    ) {
         this(tab, items, "misc");
     }
 
+    /**
+     * Compatibility constructor for existing callers that already have a tab.
+     */
+    public ItemMisc(
+            CreativeModeTab tab,
+            IItemMiscProvider[] items,
+            String name
+    ) {
+        this(() -> tab, items, name);
+    }
+
+    public ItemMisc(
+            CreativeModeTab tab,
+            IItemMiscProvider[] items
+    ) {
+        this(() -> tab, items, "misc");
+    }
 
     private IItemMiscProvider getItem(int damage) {
-        if (damage < 0 || damage >= this.items.length) {
-            return this.items[0];
+        if (damage < 0 || damage >= items.length) {
+            return items[0];
         }
 
-        return this.items[damage];
+        return items[damage];
     }
 
     public ItemStack getStack(IItemMiscProvider type, int size) {

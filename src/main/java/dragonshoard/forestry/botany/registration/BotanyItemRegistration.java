@@ -2,6 +2,9 @@
 package dragonshoard.forestry.botany.registration;
 
 import dragonshoard.forestry.core.config.Constants;
+
+import java.util.function.Supplier;
+
 import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.items.ItemCeramic;
@@ -83,5 +86,26 @@ public final class BotanyItemRegistration {
 
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
+    }
+    
+    /**
+     * Registers an item in Botany's central item registry.
+     */
+    public static <T extends Item> RegistryObject<T> register(
+            String name,
+            Supplier<? extends T> factory
+    ) {
+        return ITEMS.register(name, factory);
+    }
+    
+    /**
+     * Registers an item in Botany's central item registry.
+     */
+    public static <T extends Item> T register(
+            String name,
+            T item
+    ) {
+        ITEMS.register(name, () -> item);
+        return item;
     }
 }
