@@ -44,7 +44,6 @@ public class ItemMisc extends ItemCore {
             String name
     ) {
         super(name);
-        this.creativeTab = tab;
         this.items = items;
     }
 

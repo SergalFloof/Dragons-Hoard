@@ -170,7 +170,6 @@ public class ModuleFlowers extends BlankForestryModule {
                 "germling"
         );
 
-        Botany.proxy.registerBlock(flower);
         Botany.proxy.registerItem(flowerItem);
         Botany.proxy.registerItem(pollen);
         Botany.proxy.registerItem(seed);

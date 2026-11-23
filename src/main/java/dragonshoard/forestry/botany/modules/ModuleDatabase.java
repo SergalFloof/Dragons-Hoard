@@ -13,6 +13,7 @@ import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
@@ -41,6 +42,10 @@ public class ModuleDatabase extends BlankForestryModule {
     @Override
     public void registerItemsAndBlocks() {
         database = new ItemDatabaseBotany();
+
+        BotanyItemRegistration.register("database", database);
+
+        // Keep client model registration.
         Botany.proxy.registerItem(database);
     }
 
