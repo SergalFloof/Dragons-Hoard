@@ -1,42 +1,64 @@
+
 package dragonshoard.binnie.extrabees.items;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.binnie.extrabees.items.types.IEBItemMiscProvider;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
-import java.util.List;
 
 public class ItemMiscProduct extends ItemProduct<IEBItemMiscProvider> {
 
-	public ItemMiscProduct(CreativeTabs tab, IEBItemMiscProvider[] types) {
-		super(types);
-		setCreativeTab(tab);
-		setRegistryName("misc");
-	}
+    public ItemMiscProduct(
+            CreativeModeTab tab,
+            IEBItemMiscProvider[] types
+    ) {
+        super(types);
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		IEBItemMiscProvider provider = get(stack);
-		provider.addInformation(tooltip);
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	@SuppressWarnings("all")
-	public void registerModel(Item item, IModelManager manager) {
-		for (IEBItemMiscProvider type : types) {
-			ModelLoader.setCustomModelResourceLocation(item, type.ordinal(), new ModelResourceLocation(ExtraBees.MODID + ":misc/" + type.getModelPath(), "inventory"));
-		}
-	}
+        IEBItemMiscProvider provider = get(stack);
+
+        List<String> providerTooltip = new ArrayList<>();
+        provider.addInformation(providerTooltip);
+
+        for (String line : providerTooltip) {
+            tooltip.add(Component.literal(line));
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(Item item, IModelManager manager) {
+        for (IEBItemMiscProvider type : types) {
+            manager.registerItemModel(
+                    item,
+                    type.ordinal(),
+                    ExtraBees.MODID,
+                    "misc/" + type.getModelPath()
+            );
+        }
+    }
 }

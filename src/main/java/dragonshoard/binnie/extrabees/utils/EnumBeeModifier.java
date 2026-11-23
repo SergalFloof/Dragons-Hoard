@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extrabees.utils;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.utils.Translator;
 
 public enum EnumBeeModifier {
 	TERRITORY,
@@ -12,6 +12,6 @@ public enum EnumBeeModifier {
 	GENETIC_DECAY;
 
 	public String getName() {
-		return Translator.translateToLocal(ModId.EXTRA_BEES, "beemodifier." + this.name().toLowerCase());
+		return Translator.translateToLocal(ModId.EXTRA_BEES + "beemodifier." + this.name().toLowerCase());
 	}
 }

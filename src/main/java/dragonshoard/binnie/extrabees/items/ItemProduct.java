@@ -6,11 +6,8 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.NonNullList;
-
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -51,19 +48,6 @@ public class ItemProduct<E extends IEBEnumItem> extends Item implements IItemMod
         return Component.literal(type.getName(stack));
     }
 
-    @Override
-    public void fillItemCategory(
-            CreativeModeTab tab,
-            NonNullList<ItemStack> items
-    ) {
-        if (this.isInCreativeTab(tab)) {
-            for (E type : this.types) {
-                if (type.isActive()) {
-                    items.add(getStack(type, 1));
-                }
-            }
-        }
-    }
 
     @OnlyIn(Dist.CLIENT)
     @Override

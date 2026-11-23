@@ -1,7 +1,6 @@
 package dragonshoard.binnie.extrabees.gui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.core.gui.controls.ControlText;
@@ -9,6 +8,7 @@ import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageSpecies;
+import dragonshoard.forestry.core.utils.Translator;
 
 public class PageSpeciesProducts extends PageSpecies {
 	private final ControlText title;

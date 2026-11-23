@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.core.machines.Machine;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class ComponentMutatorModifier extends ComponentBeeModifier implements IBeeModifier, IBeeListener {
 	public ComponentMutatorModifier(final Machine machine) {

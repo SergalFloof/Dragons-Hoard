@@ -1,9 +1,14 @@
+
 package dragonshoard.binnie.extrabees.items.types;
 
+import java.util.List;
+import java.util.Locale;
+
+import javax.annotation.Nullable;
+
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.binnie.extrabees.items.ItemHiveFrame;
 import dragonshoard.binnie.extrabees.utils.BeeModifierLogic;
 import dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier;
@@ -13,176 +18,257 @@ import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.api.apiculture.IHiveFrame;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.registration.ItemRegistration;
 
-import javax.annotation.Nullable;
-import java.util.List;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
 
 public enum EnumHiveFrame implements IHiveFrame, IBeeModifier {
 
-	COCOA {
-		@Override
-		protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
-			logic.setModifier(EnumBeeModifier.LIFESPAN, 0.75f, 0.25f);
-			logic.setModifier(EnumBeeModifier.PRODUCTION, 1.5f, 5.0f);
-			recipeUtil.addRecipe("cocoa_frame", new ItemStack(EnumHiveFrame.COCOA.item),
-				" c ",
-				"cFc",
-				" c ",
-				'F', impregnatedFrame,
-				'c', new ItemStack(Items.DYE, 1, 3));
-		}
-	},
-	CAGE {
-		@Override
-		protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
-			logic.setModifier(EnumBeeModifier.TERRITORY, 0.5f, 0.1f);
-			logic.setModifier(EnumBeeModifier.LIFESPAN, 0.75f, 0.5f);
-			logic.setModifier(EnumBeeModifier.PRODUCTION, 0.75f, 0.5f);
-			recipeUtil.addShapelessRecipe("cage_frame", new ItemStack(EnumHiveFrame.CAGE.item), impregnatedFrame, Blocks.IRON_BARS);
-		}
-	},
-	SOUL(80) {
-		@Override
-		protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
-			logic.setModifier(EnumBeeModifier.MUTATION, 1.5f, 5.0f);
-			logic.setModifier(EnumBeeModifier.LIFESPAN, 0.75f, 0.5f);
-			logic.setModifier(EnumBeeModifier.PRODUCTION, 0.25f, 0.1f);
-			recipeUtil.addShapelessRecipe("soul_frame", new ItemStack(EnumHiveFrame.SOUL.item), impregnatedFrame, Blocks.SOUL_SAND);
-		}
-	},
-	CLAY {
-		@Override
-		protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
-			logic.setModifier(EnumBeeModifier.LIFESPAN, 1.5f, 5.0f);
-			logic.setModifier(EnumBeeModifier.MUTATION, 0.5f, 0.2f);
-			logic.setModifier(EnumBeeModifier.PRODUCTION, 0.75f, 0.2f);
-			recipeUtil.addRecipe("clay_frame", new ItemStack(EnumHiveFrame.CLAY.item),
-				" c ",
-				"cFc",
-				" c ",
-				'F', impregnatedFrame,
-				'c', Items.CLAY_BALL);
-		}
-	},
-	DEBUG {
-		@Override
-		protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
-			logic.setModifier(EnumBeeModifier.LIFESPAN, 1.0E-4f, 1.0E-4f);
-		}
-	};
+    COCOA {
+        @Override
+        protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+            logic.setModifier(EnumBeeModifier.LIFESPAN, 0.75f, 0.25f);
+            logic.setModifier(EnumBeeModifier.PRODUCTION, 1.5f, 5.0f);
 
-	private final Item item;
-	private final int maxDamage;
-	protected final BeeModifierLogic logic;
+            recipeUtil.addRecipe(
+                    "cocoa_frame",
+                    new ItemStack(COCOA.item),
+                    " c ",
+                    "cFc",
+                    " c ",
+                    'F', impregnatedFrame,
+                    'c', new ItemStack(Items.COCOA_BEANS)
+            );
+        }
+    },
 
-	EnumHiveFrame() {
-		this(240);
-	}
+    CAGE {
+        @Override
+        protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+            logic.setModifier(EnumBeeModifier.TERRITORY, 0.5f, 0.1f);
+            logic.setModifier(EnumBeeModifier.LIFESPAN, 0.75f, 0.5f);
+            logic.setModifier(EnumBeeModifier.PRODUCTION, 0.75f, 0.5f);
 
-	EnumHiveFrame(int maxDamage) {
-		this.maxDamage = maxDamage;
-		this.logic = new BeeModifierLogic();
-		this.item = new ItemHiveFrame(this).setRegistryName("hive_frame." + name().toLowerCase());
-	}
+            recipeUtil.addShapelessRecipe(
+                    "cage_frame",
+                    new ItemStack(CAGE.item),
+                    impregnatedFrame,
+                    new ItemStack(Blocks.IRON_BARS)
+            );
+        }
+    },
 
-	protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+    SOUL(80) {
+        @Override
+        protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+            logic.setModifier(EnumBeeModifier.MUTATION, 1.5f, 5.0f);
+            logic.setModifier(EnumBeeModifier.LIFESPAN, 0.75f, 0.5f);
+            logic.setModifier(EnumBeeModifier.PRODUCTION, 0.25f, 0.1f);
 
-	}
+            recipeUtil.addShapelessRecipe(
+                    "soul_frame",
+                    new ItemStack(SOUL.item),
+                    impregnatedFrame,
+                    new ItemStack(Blocks.SOUL_SAND)
+            );
+        }
+    },
 
-	public static void init() {
-		RecipeUtil recipeUtil = new RecipeUtil(Constants.EXTRA_BEES_MOD_ID);
-		ItemStack impregnatedFrame = Mods.dragonshoard.forestry.stack("frame_impregnated");
-		for (EnumHiveFrame frame : values()) {
-			frame.init(recipeUtil, impregnatedFrame);
-		}
-	}
+    CLAY {
+        @Override
+        protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+            logic.setModifier(EnumBeeModifier.LIFESPAN, 1.5f, 5.0f);
+            logic.setModifier(EnumBeeModifier.MUTATION, 0.5f, 0.2f);
+            logic.setModifier(EnumBeeModifier.PRODUCTION, 0.75f, 0.2f);
 
-	public int getMaxDamage() {
-		return maxDamage;
-	}
+            recipeUtil.addRecipe(
+                    "clay_frame",
+                    new ItemStack(CLAY.item),
+                    " c ",
+                    "cFc",
+                    " c ",
+                    'F', impregnatedFrame,
+                    'c', new ItemStack(Items.CLAY_BALL)
+            );
+        }
+    },
 
-	@Override
-	public ItemStack frameUsed(final IBeeHousing house, final ItemStack frame, final IBee queen, final int wear) {
-		frame.setItemDamage(frame.getItemDamage() + wear);
-		if (frame.getItemDamage() >= frame.getMaxDamage()) {
-			return ItemStack.EMPTY;
-		}
-		return frame;
-	}
+    DEBUG {
+        @Override
+        protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+            logic.setModifier(
+                    EnumBeeModifier.LIFESPAN,
+                    1.0E-4f,
+                    1.0E-4f
+            );
+        }
+    };
 
-	@Override
-	public float getTerritoryModifier(final IBeeGenome genome, final float currentModifier) {
-		return this.logic.getModifier(EnumBeeModifier.TERRITORY, currentModifier);
-	}
+    private final Item item;
+    private final int maxDamage;
+    protected final BeeModifierLogic logic;
 
-	@Override
-	public float getMutationModifier(final IBeeGenome genome, final IBeeGenome mate, final float currentModifier) {
-		return this.logic.getModifier(EnumBeeModifier.MUTATION, currentModifier);
-	}
+    EnumHiveFrame() {
+        this(240);
+    }
 
-	@Override
-	public float getLifespanModifier(final IBeeGenome genome, @Nullable final IBeeGenome mate, final float currentModifier) {
-		return this.logic.getModifier(EnumBeeModifier.LIFESPAN, currentModifier);
-	}
+    EnumHiveFrame(int maxDamage) {
+        this.maxDamage = maxDamage;
+        this.logic = new BeeModifierLogic();
+        this.item = new ItemHiveFrame(this);
+    }
 
-	@Override
-	public float getProductionModifier(final IBeeGenome genome, final float currentModifier) {
-		return this.logic.getModifier(EnumBeeModifier.PRODUCTION, currentModifier);
-	}
+    protected void init(RecipeUtil recipeUtil, ItemStack impregnatedFrame) {
+    }
 
-	@Override
-	public float getFloweringModifier(final IBeeGenome genome, final float currentModifier) {
-		return this.logic.getModifier(EnumBeeModifier.FLOWERING, currentModifier);
-	}
+    public static void init() {
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.EXTRA_BEES_MOD_ID);
 
-	@Override
-	public float getGeneticDecay(final IBeeGenome genome, final float currentModifier) {
-		return this.logic.getModifier(EnumBeeModifier.GENETIC_DECAY, currentModifier);
-	}
+        ItemStack impregnatedFrame = new ItemStack(
+                ItemRegistration.FRAME_IMPREGNATED.get()
+        );
 
-	@Override
-	public boolean isSealed() {
-		return this.logic.getModifier(EnumBeeBooleanModifier.SEALED);
-	}
+        for (EnumHiveFrame frame : values()) {
+            frame.init(recipeUtil, impregnatedFrame);
+        }
+    }
 
-	@Override
-	public boolean isSelfLighted() {
-		return this.logic.getModifier(EnumBeeBooleanModifier.SELF_LIGHTED);
-	}
+    public int getMaxDamage() {
+        return maxDamage;
+    }
 
-	@Override
-	public boolean isSunlightSimulated() {
-		return this.logic.getModifier(EnumBeeBooleanModifier.SUNLIGHT_STIMULATED);
-	}
+    @Override
+    public ItemStack frameUsed(
+            final IBeeHousing house,
+            final ItemStack frame,
+            final IBee queen,
+            final int wear
+    ) {
+        frame.setDamageValue(frame.getDamageValue() + wear);
 
-	@Override
-	public boolean isHellish() {
-		return this.logic.getModifier(EnumBeeBooleanModifier.HELLISH);
-	}
+        if (frame.getDamageValue() >= frame.getMaxDamage()) {
+            return ItemStack.EMPTY;
+        }
 
-	public String getName() {
-		return Translator.translateToLocal("extrabees.item.frame." + this.toString().toLowerCase() + ".name");
-	}
+        return frame;
+    }
 
-	@Override
-	public IBeeModifier getBeeModifier() {
-		return this;
-	}
+    @Override
+    public float getTerritoryModifier(
+            final IBeeGenome genome,
+            final float currentModifier
+    ) {
+        return logic.getModifier(
+                EnumBeeModifier.TERRITORY,
+                currentModifier
+        );
+    }
 
-	public Item getItem() {
-		return item;
-	}
+    @Override
+    public float getMutationModifier(
+            final IBeeGenome genome,
+            final IBeeGenome mate,
+            final float currentModifier
+    ) {
+        return logic.getModifier(
+                EnumBeeModifier.MUTATION,
+                currentModifier
+        );
+    }
 
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, List<String> tooltip, ITooltipFlag flagIn) {
-		this.logic.addInformation(stack, tooltip, flagIn);
-	}
+    @Override
+    public float getLifespanModifier(
+            final IBeeGenome genome,
+            @Nullable final IBeeGenome mate,
+            final float currentModifier
+    ) {
+        return logic.getModifier(
+                EnumBeeModifier.LIFESPAN,
+                currentModifier
+        );
+    }
 
+    @Override
+    public float getProductionModifier(
+            final IBeeGenome genome,
+            final float currentModifier
+    ) {
+        return logic.getModifier(
+                EnumBeeModifier.PRODUCTION,
+                currentModifier
+        );
+    }
+
+    @Override
+    public float getFloweringModifier(
+            final IBeeGenome genome,
+            final float currentModifier
+    ) {
+        return logic.getModifier(
+                EnumBeeModifier.FLOWERING,
+                currentModifier
+        );
+    }
+
+    @Override
+    public float getGeneticDecay(
+            final IBeeGenome genome,
+            final float currentModifier
+    ) {
+        return logic.getModifier(
+                EnumBeeModifier.GENETIC_DECAY,
+                currentModifier
+        );
+    }
+
+    @Override
+    public boolean isSealed() {
+        return logic.getModifier(EnumBeeBooleanModifier.SEALED);
+    }
+
+    @Override
+    public boolean isSelfLighted() {
+        return logic.getModifier(EnumBeeBooleanModifier.SELF_LIGHTED);
+    }
+
+    @Override
+    public boolean isSunlightSimulated() {
+        return logic.getModifier(
+                EnumBeeBooleanModifier.SUNLIGHT_STIMULATED
+        );
+    }
+
+    @Override
+    public boolean isHellish() {
+        return logic.getModifier(EnumBeeBooleanModifier.HELLISH);
+    }
+
+    public String getName() {
+        return Translator.translateToLocal(
+                "extrabees.item.frame."
+                        + name().toLowerCase(Locale.ROOT)
+                        + ".name"
+        );
+    }
+
+    @Override
+    public IBeeModifier getBeeModifier() {
+        return this;
+    }
+
+    public Item getItem() {
+        return item;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public void addInformation(ItemStack stack, List<Component> tooltip) {
+        this.logic.addInformation(stack, tooltip);
+    }
 }

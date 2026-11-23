@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extrabees.utils;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.utils.Translator;
 
 public enum EnumBeeBooleanModifier {
 	SEALED,
@@ -10,6 +10,6 @@ public enum EnumBeeBooleanModifier {
 	HELLISH;
 
 	public String getName() {
-		return Translator.translateToLocal(ModId.EXTRA_BEES, "beebooleanmodifier." + this.name().toLowerCase());
+		return Translator.translateToLocalFormatted(ModId.EXTRA_BEES + "beebooleanmodifier." + this.name().toLowerCase());
 	}
 }

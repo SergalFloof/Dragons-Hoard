@@ -1,69 +1,89 @@
 package dragonshoard.binnie.extrabees.worldgen;
 
 import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.oredict.OreDictionary;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import javax.annotation.Nullable;
-import java.util.HashSet;
-import java.util.Set;
 
 public class WorldGenHiveMarble implements IHiveGen {
-	private final Set<Block> validBlocks = new HashSet<>();
 
-	public WorldGenHiveMarble() {
-		//TODO config option / more ore names
-		OreDictionary.getOres("stoneMarble").stream().filter(s -> s.getItem() instanceof ItemBlock).map(s -> ((ItemBlock) s.getItem()).getBlock()).forEach(validBlocks::add);
-	}
+    private static final TagKey<Block> MARBLE_BLOCKS =
+            TagKey.create(
+                    Registries.BLOCK,
+                    new ResourceLocation("forge", "stone/marble")
+            );
 
-	@Nullable
-	@Override
-	public BlockPos getPosForHive(World world, int x, int z) {
-		//get to ground
-		BlockPos topPos = world.getHeight(new BlockPos(x, 0, z));
-		int worldHeight = topPos.getY();
-		if (topPos.getY() <= 0) {
-			return null;
-		}
+    public WorldGenHiveMarble() {
+        // TODO: Add configuration options or support additional marble tags.
+    }
 
-		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(topPos);
+    @Nullable
+    @Override
+    public BlockPos getPosForHive(Level level, int x, int z) {
+        // Find the top position at this X/Z coordinate.
+        int worldHeight = level.getHeight(
+                Heightmap.Types.WORLD_SURFACE,
+                x,
+                z
+        );
 
-		for (int i = 0; i < 10; i++) {
-			pos.setY(world.rand.nextInt(worldHeight));
+        if (worldHeight <= 0) {
+            return null;
+        }
 
-			if (isValidLocation(world, pos)) {
-				return pos;
-			}
-		}
+        BlockPos.MutableBlockPos pos =
+                new BlockPos.MutableBlockPos(x, 0, z);
 
-		return null;
-	}
+        for (int i = 0; i < 10; i++) {
+            pos.setY(level.getRandom().nextInt(worldHeight));
 
-	@Override
-	public boolean isValidLocation(World world, BlockPos pos) {
-		Block blockAtPos = world.getBlockState(pos).getBlock();
-		if (world.isAirBlock(pos) || !validBlocks.contains(blockAtPos)) {
-			return false;
-		}
+            if (isValidLocation(level, pos)) {
+                return pos.immutable();
+            }
+        }
 
-		//generate when one face is different from marble
-		int otherFace = 0;
-		for (EnumFacing face : EnumFacing.values()) {
-			if (!world.getBlockState(pos.offset(face)).getBlock().equals(blockAtPos)) {
-				otherFace++;
-			}
-		}
-		return otherFace == 1;
-	}
+        return null;
+    }
 
-	@Override
-	public boolean canReplace(IBlockState blockState, World world, BlockPos pos) {
-		Block block = blockState.getBlock();
-		return validBlocks.contains(block);
-	}
+    @Override
+    public boolean isValidLocation(Level level, BlockPos pos) {
+        BlockState blockState = level.getBlockState(pos);
+
+        if (blockState.isAir() || !blockState.is(MARBLE_BLOCKS)) {
+            return false;
+        }
+
+        // Generate when exactly one adjacent face is not marble.
+        int otherFace = 0;
+
+        for (Direction direction : Direction.values()) {
+            BlockState adjacentState = level.getBlockState(
+                    pos.relative(direction)
+            );
+
+            if (!adjacentState.is(MARBLE_BLOCKS)) {
+                otherFace++;
+            }
+        }
+
+        return otherFace == 1;
+    }
+
+    @Override
+    public boolean canReplace(
+            BlockState blockState,
+            Level level,
+            BlockPos pos
+    ) {
+        return blockState.is(MARBLE_BLOCKS);
+    }
 }

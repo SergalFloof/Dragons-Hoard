@@ -1,57 +1,69 @@
 package dragonshoard.binnie.extrabees.worldgen;
 
 import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Blocks;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import javax.annotation.Nullable;
 
 public class WorldGenHiveWater implements IHiveGen {
 
-	public WorldGenHiveWater() {
-	}
+    public WorldGenHiveWater() {
+    }
 
-	@Nullable
-	@Override
-	public BlockPos getPosForHive(World world, int x, int z) {
-		// get to the ground
-		final BlockPos topPos = world.getHeight(new BlockPos(x, 0, z));
-		int maxHeight = topPos.getY();
-		if (topPos.getY() <= 0) {
-			return null;
-		}
+    @Nullable
+    @Override
+    public BlockPos getPosForHive(Level level, int x, int z) {
+        // Find the surface height at this X/Z coordinate.
+        int maxHeight = level.getHeight(
+                Heightmap.Types.WORLD_SURFACE,
+                x,
+                z
+        );
 
-		final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(topPos);
+        if (maxHeight <= 0) {
+            return null;
+        }
 
-		for (int i = 0; i < 10; i++) {
-			pos.setY(world.rand.nextInt(maxHeight));
-			if (isValidLocation(world, pos)) {
-				return pos;
-			}
-		}
+        BlockPos.MutableBlockPos pos =
+                new BlockPos.MutableBlockPos(x, maxHeight, z);
 
-		return null;
-	}
+        for (int i = 0; i < 10; i++) {
+            pos.setY(level.getRandom().nextInt(maxHeight));
 
+            if (isValidLocation(level, pos)) {
+                return pos.immutable();
+            }
+        }
 
-	@Override
-	public boolean isValidLocation(World world, BlockPos pos) {
-		if (world.getBlockState(pos).getBlock() != Blocks.WATER) {
-			return false;
-		}
+        return null;
+    }
 
-		Material materialBelow = world.getBlockState(pos.down()).getMaterial();
-		return materialBelow == Material.SAND ||
-				materialBelow == Material.CLAY ||
-				materialBelow == Material.GROUND ||
-				materialBelow == Material.ROCK;
-	}
+    @Override
+    public boolean isValidLocation(Level level, BlockPos pos) {
+        if (!level.getBlockState(pos).is(Blocks.WATER)) {
+            return false;
+        }
 
-	@Override
-	public boolean canReplace(IBlockState blockState, World world, BlockPos pos) {
-		return world.getBlockState(pos).getBlock() == Blocks.WATER;
-	}
+        BlockState blockBelow = level.getBlockState(pos.below());
+
+        return blockBelow.is(BlockTags.SAND)
+                || blockBelow.is(Blocks.CLAY)
+                || blockBelow.is(BlockTags.DIRT)
+                || blockBelow.is(BlockTags.BASE_STONE_OVERWORLD);
+    }
+
+    @Override
+    public boolean canReplace(
+            BlockState blockState,
+            Level level,
+            BlockPos pos
+    ) {
+        return blockState.is(Blocks.WATER);
+    }
 }

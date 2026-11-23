@@ -1,7 +1,7 @@
 package dragonshoard.binnie.extrabees.proxy;
 
 import dragonshoard.forestry.core.proxy.ModProxy;
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
 
 public class ExtraBeesCommonProxy extends ModProxy {
 

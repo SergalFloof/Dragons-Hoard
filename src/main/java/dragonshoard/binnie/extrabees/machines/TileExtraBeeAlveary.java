@@ -1,6 +1,13 @@
+
 package dragonshoard.binnie.extrabees.machines;
 
+import java.util.Collection;
+import java.util.Collections;
+
+import javax.annotation.Nullable;
+
 import com.mojang.authlib.GameProfile;
+
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
@@ -12,125 +19,161 @@ import dragonshoard.forestry.api.multiblock.IMultiblockLogicAlveary;
 import dragonshoard.forestry.api.multiblock.MultiblockManager;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.math.BlockPos;
 
-import java.util.Collection;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
-public class TileExtraBeeAlveary extends TileEntityMachine implements
-	IAlvearyComponent.Active,
-	IAlvearyComponent.BeeModifier,
-	IAlvearyComponent.BeeListener {
-	private static final IBeeModifier BLANK_MODIFIER = new DefaultBeeModifier();
-	private static final IBeeListener BLANK_LISTENER = new DefaultBeeListener();
+public class TileExtraBeeAlveary extends TileEntityMachine
+        implements IAlvearyComponent.Active,
+                   IAlvearyComponent.BeeModifier,
+                   IAlvearyComponent.BeeListener {
 
-	private IMultiblockLogicAlveary structureLogic;
+    private static final IBeeModifier BLANK_MODIFIER =
+            new DefaultBeeModifier();
 
-	public TileExtraBeeAlveary() {
-		this.structureLogic = MultiblockManager.logicFactory.createAlvearyLogic();
-	}
+    private static final IBeeListener BLANK_LISTENER =
+            new DefaultBeeListener();
 
-	public TileExtraBeeAlveary(final ExtraBeeMachines.AlvearyPackage alvearyPackage) {
-		super(alvearyPackage);
-		this.structureLogic = MultiblockManager.logicFactory.createAlvearyLogic();
-	}
+    private final IMultiblockLogicAlveary structureLogic;
 
-	@Override
-	public BlockPos getCoordinates() {
-		return getPos();
-	}
+    public TileExtraBeeAlveary(
+            final BlockEntityType<?> type,
+            final BlockPos pos,
+            final BlockState state
+    ) {
+        super(type, pos, state);
+        this.structureLogic =
+                MultiblockManager.logicFactory.createAlvearyLogic();
+    }
 
-	@Override
-	public GameProfile getOwner() {
-		return getMachine().getOwner();
-	}
+    @Override
+    public BlockPos getCoordinates() {
+        return this.getBlockPos();
+    }
 
-	public Collection<IMultiblockComponent> getAlvearyBlocks() {
-		return structureLogic.getController().getComponents();
-	}
+    @Nullable
+    @Override
+    public GameProfile getOwner() {
+        IMachine machine = this.getMachine();
+        return machine == null ? null : machine.getOwner();
+    }
 
-	@Override
-	public void onMachineAssembled(IMultiblockController multiblockController, BlockPos minCoord, BlockPos maxCoord) {
-	}
+    public Collection<IMultiblockComponent> getAlvearyBlocks() {
+        IMultiblockController controller =
+                this.structureLogic.getController();
 
-	@Override
-	public void onMachineBroken() {
-	}
+        if (controller == null) {
+            return Collections.emptyList();
+        }
 
-	@Override
-	public IMultiblockLogicAlveary getMultiblockLogic() {
-		return structureLogic;
-	}
+        return controller.getComponents();
+    }
 
-	@Override
-	public void updateClient(int arg0) {
-		super.update();
-	}
+    @Override
+    public void onMachineAssembled(
+            final IMultiblockController multiblockController,
+            final BlockPos minCoord,
+            final BlockPos maxCoord
+    ) {
+    }
 
-	@Override
-	public void updateServer(int arg0) {
-		super.update();
-	}
+    @Override
+    public void onMachineBroken() {
+    }
 
-	@Override
-	public void invalidate() {
-		super.invalidate();
-		structureLogic.invalidate(world, this);
-	}
+    @Override
+    public IMultiblockLogicAlveary getMultiblockLogic() {
+        return this.structureLogic;
+    }
 
-	@Override
-	public void onChunkUnload() {
-		super.onChunkUnload();
-		structureLogic.onChunkUnload(world, this);
-	}
+    @Override
+    public void updateClient(final int tickCount) {
+    }
 
-	@Override
-	public void validate() {
-		structureLogic.validate(world, this);
-	}
+    @Override
+    public void updateServer(final int tickCount) {
+    }
 
-	@Override
-	public IBeeModifier getBeeModifier() {
-		IMachine machine = getMachine();
-		if (machine == null) {
-			return BLANK_MODIFIER;
-		}
-		IBeeModifier modifier = machine.getInterface(IBeeModifier.class);
-		if (modifier != null) {
-			return modifier;
-		}
-		return BLANK_MODIFIER;
-	}
+    @Override
+    public void onLoad() {
+        super.onLoad();
 
-	@Override
-	public IBeeListener getBeeListener() {
-		IMachine machine = getMachine();
-		if (machine == null) {
-			return BLANK_LISTENER;
-		}
-		IBeeListener listener = machine.getInterface(IBeeListener.class);
-		if (listener != null) {
-			return listener;
-		}
-		return BLANK_LISTENER;
-	}
+        Level level = this.getLevel();
+        if (level != null) {
+            this.structureLogic.validate(level, this);
+        }
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound nbtTagCompound2) {
-		NBTTagCompound nbtTagCompound = super.writeToNBT(nbtTagCompound2);
-		NBTTagCompound tag = new NBTTagCompound();
-		structureLogic.writeToNBT(tag);
-		nbtTagCompound.setTag("structureLogic", tag);
-		return nbtTagCompound;
-	}
+    @Override
+    public void setRemoved() {
+        Level level = this.getLevel();
 
-	@Override
-	public void readFromNBT(NBTTagCompound nbtTagCompound) {
-		super.readFromNBT(nbtTagCompound);
-		NBTTagCompound tag = nbtTagCompound.getCompoundTag("structureLogic");
-		if (!tag.isEmpty()) {
-			structureLogic.readFromNBT(tag);
-		}
-	}
+        if (level != null) {
+            this.structureLogic.invalidate(level, this);
+        }
 
+        super.setRemoved();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        Level level = this.getLevel();
+
+        if (level != null) {
+            this.structureLogic.onChunkUnload(level, this);
+        }
+
+        super.onChunkUnloaded();
+    }
+
+    @Override
+    public IBeeModifier getBeeModifier() {
+        IMachine machine = this.getMachine();
+
+        if (machine == null) {
+            return BLANK_MODIFIER;
+        }
+
+        IBeeModifier modifier =
+                machine.getInterface(IBeeModifier.class);
+
+        return modifier != null ? modifier : BLANK_MODIFIER;
+    }
+
+    @Override
+    public IBeeListener getBeeListener() {
+        IMachine machine = this.getMachine();
+
+        if (machine == null) {
+            return BLANK_LISTENER;
+        }
+
+        IBeeListener listener =
+                machine.getInterface(IBeeListener.class);
+
+        return listener != null ? listener : BLANK_LISTENER;
+    }
+
+    @Override
+    protected void saveAdditional(final CompoundTag tag) {
+        super.saveAdditional(tag);
+
+        CompoundTag structureTag = new CompoundTag();
+        this.structureLogic.writeToNBT(structureTag);
+        tag.put("structureLogic", structureTag);
+    }
+
+    @Override
+    public void load(final CompoundTag tag) {
+        super.load(tag);
+
+        if (tag.contains("structureLogic", CompoundTag.TAG_COMPOUND)) {
+            this.structureLogic.readFromNBT(
+                    tag.getCompound("structureLogic")
+            );
+        }
+    }
 }

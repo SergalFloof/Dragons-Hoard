@@ -1,165 +1,376 @@
+
 package dragonshoard.binnie.extrabees.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.api.gui.IArea;
-import dragonshoard.binnie.core.api.gui.ITitledWidget;
-import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.gui.CraftGUI;
-import dragonshoard.forestry.core.gui.controls.ControlText;
-import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
-import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
-import dragonshoard.forestry.core.gui.minecraft.control.ControlIconDisplay;
-import dragonshoard.forestry.genetics.api.analyst.AnalystConstants;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystIcons;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystManager;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystPagePlugin;
-import dragonshoard.forestry.genetics.api.analyst.IBehaviourPlugin;
-import dragonshoard.forestry.genetics.api.analyst.IBiologyPlugin;
-import dragonshoard.forestry.genetics.api.analyst.IClimatePlugin;
-import dragonshoard.binnie.core.util.I18N;
-import dragonshoard.binnie.core.util.TimeUtil;
-import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
-import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
-import dragonshoard.forestry.api.apiculture.IBee;
-import dragonshoard.forestry.api.apiculture.IBeeGenome;
-import dragonshoard.forestry.api.genetics.EnumTolerance;
-import dragonshoard.forestry.api.genetics.IAlleleTolerance;
-import dragonshoard.forestry.api.genetics.IIndividual;
-import dragonshoard.forestry.apiculture.ModuleApiculture;
-import net.minecraft.util.math.Vec3i;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 
-public class AnalystPagePlugin implements IAnalystPagePlugin<IBee> {
-	@Override
-	public boolean handles(IIndividual individual) {
-		return individual instanceof IBee;
-	}
+import dragonshoard.forestry.api.core.gui.IArea;
+import dragonshoard.forestry.api.core.gui.ITitledWidget;
+import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.core.gui.Tooltip;
+import dragonshoard.forestry.core.gui.controls.ControlFluidDisplay;
+import dragonshoard.forestry.core.gui.controls.ControlText;
+import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
+import dragonshoard.forestry.core.gui.controls.core.Control;
+import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
+import dragonshoard.forestry.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
+import dragonshoard.forestry.core.utils.ForestryRecipeUtil;
+import dragonshoard.forestry.core.utils.FluidStackUtil;
+import dragonshoard.forestry.core.utils.TimeUtil;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
+import dragonshoard.forestry.api.apiculture.IBee;
+import dragonshoard.forestry.api.apiculture.IBeeGenome;
+import dragonshoard.forestry.apiculture.ModuleApiculture;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addAnalystPages(IBee individual, IWidget parent, IArea pageSize, List<ITitledWidget> analystPages, IAnalystManager analystManager) {
-		analystPages.add(analystManager.createClimatePage(parent, pageSize, individual, new ClimatePlugin()));
-		analystPages.add(new AnalystPageBeeProducts(parent, pageSize, individual, analystManager));
-		analystPages.add(analystManager.createBiologyPage(parent, pageSize, individual, new BiologyPlugin()));
-		analystPages.add(analystManager.createBehaviorPage(parent, pageSize, individual, new BehaviorPlugin()));
-	}
 
-	private static class BiologyPlugin implements IBiologyPlugin<IBee> {
-		@Override
-		@SideOnly(Side.CLIENT)
-		public int addBiologyPages(IBee bee, IWidget parent, int y, IAnalystManager analystManager) {
-			IAnalystIcons icons = analystManager.getIcons();
-			if (bee.getGenome().getNeverSleeps()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconAllDay())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".allDay"));
-			} else if (bee.getGenome().getPrimary().isNocturnal()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconNight())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".night"));
-			} else {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2, y, icons.getIconDaytime())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".day"));
-			}
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
-			if (!bee.getGenome().getToleratesRain()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 24, y, icons.getIconNoRain())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".notRain"));
-			} else {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 24, y, icons.getIconRain())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".rain"));
-			}
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fluids.FluidStack;
 
-			if (bee.getGenome().getCaveDwelling()) {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 48, y, icons.getIconNoSky())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".underground"));
-			} else {
-				new ControlIconDisplay(parent, (parent.getWidth() - 64) / 2 + 48, y, icons.getIconSky())
-					.addTooltip(Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".notUnderground"));
-			}
-			y += 30;
+public class AnalystPageBeeProducts extends Control implements ITitledWidget {
 
-			int fertility = bee.getGenome().getFertility();
-			if (fertility > 1) {
-				new ControlTextCentered(parent, y, TextFormatting.BOLD + Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".fertility.drones", fertility))
-					.setColor(parent.getColor());
-			} else {
-				new ControlTextCentered(parent, y, TextFormatting.BOLD + Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".fertility.drone"))
-					.setColor(parent.getColor());
-			}
+    public AnalystPageBeeProducts(
+            IWidget parent,
+            IArea area,
+            IBee ind,
+            IAnalystManager analystManager
+    ) {
+        super(parent, area);
 
-			y += 22;
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BIOLOGY_KEY + ".averageLifespan"))
-				.setColor(parent.getColor());
+        setColor(0xcc3300);
 
-			y += 12;
-			int lifespan = bee.getGenome().getLifespan() * ModuleApiculture.ticksPerBeeWorkCycle;
-			new ControlTextCentered(parent, y, TextFormatting.BOLD + TimeUtil.getMCDayString(lifespan * (bee.getGenome().getNeverSleeps() ? 1.0f : 2.0f)))
-				.setColor(parent.getColor());
-			y += 22;
-			return y;
-		}
-	}
+        IBeeGenome genome = ind.getGenome();
+        float speed = genome.getSpeed();
 
-	private static class BehaviorPlugin implements IBehaviourPlugin<IBee> {
-		@Override
-		@SideOnly(Side.CLIENT)
-		public int addBehaviourPages(IBee bee, IWidget parent, int y) {
-			y += 8;
-			int fertility = bee.getGenome().getFlowering();
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".pollinatesNearby") + '\n' + bee.getGenome().getFlowerProvider().getDescription())
-				.setColor(parent.getColor());
-			y += 20;
+        Level level = Minecraft.getInstance().level;
 
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".everyTime", TimeUtil.getTimeString(ModuleApiculture.ticksPerBeeWorkCycle * 100 / fertility)))
-				.setColor(parent.getColor());
-			y += 22;
+        float modeSpeed = 1.0F;
+        if (level != null && BeeManager.beeRoot != null) {
+            modeSpeed = BeeManager.beeRoot
+                    .getBeekeepingMode(level)
+                    .getBeeModifier()
+                    .getProductionModifier(genome, 1.0F);
+        }
 
-			IAlleleBeeEffect effect = bee.getGenome().getEffect();
-			Vec3i t = bee.getGenome().getTerritory();
-			if (!effect.getUID().contains("None")) {
-				String effectDesc = Translator.translateToLocalOrBlank("binniecore.allele." + effect.getUID() + ".desc");
-				String loc = effectDesc.isEmpty()
-					? Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".effect", effect.getAlleleName())
-					: effectDesc;
+        int y = 4;
 
-				new ControlText(parent, new Area(4, y, parent.getWidth() - 8, 0), loc, TextJustification.TOP_CENTER)
-					.setColor(parent.getColor());
-				y += (int) (CraftGUI.RENDER.textHeight(loc, parent.getWidth() - 8) + 1.0f);
+        new ControlTextCentered(
+                this,
+                y,
+                net.minecraft.ChatFormatting.UNDERLINE + getTitle()
+        ).setColor(getColor());
 
-				new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".withinBlocks", (int) (t.getX() / 2.0f)))
-					.setColor(parent.getColor());
-				y += 22;
-			}
+        y += 12;
 
-			new ControlTextCentered(parent, y, Translator.translateToLocal(AnalystConstants.BEHAVIOUR_KEY + ".territory", t.getX(), t.getY(), t.getZ()))
-				.setColor(parent.getColor());
-			y += 22;
-			return y;
-		}
-	}
+        new ControlTextCentered(
+                this,
+                y,
+                net.minecraft.ChatFormatting.ITALIC
+                        + Translator.translateToLocal(
+                                AnalystConstants.PRODUCTS_KEY + ".rate"
+                        )
+                        + ": "
+                        + ExtraBees.beeBreedingSystem.getAlleleName(
+                                EnumBeeChromosome.SPEED,
+                                genome.getActiveAllele(EnumBeeChromosome.SPEED)
+                        )
+        ).setColor(getColor());
 
-	private static class ClimatePlugin implements IClimatePlugin<IBee> {
+        y += 20;
 
-		@Override
-		public EnumTolerance getTemperatureTolerance(IBee bee) {
-			IBeeGenome genome = bee.getGenome();
-			IAlleleTolerance tolerance = (IAlleleTolerance) genome.getActiveAllele(EnumBeeChromosome.TEMPERATURE_TOLERANCE);
-			return tolerance.getValue();
-		}
+        Collection<ItemStack> refinedProducts = new UniqueItemStackSet();
+        Collection<ItemStack> productList = new UniqueItemStackSet();
 
-		@Override
-		public EnumTolerance getHumidityTolerance(IBee bee) {
-			IBeeGenome genome = bee.getGenome();
-			IAlleleTolerance tolerance = (IAlleleTolerance) genome.getActiveAllele(EnumBeeChromosome.HUMIDITY_TOLERANCE);
-			return tolerance.getValue();
-		}
+        Map<ItemStack, Float> products = new HashMap<>();
+        products.putAll(genome.getPrimary().getProductChances());
+        products.putAll(genome.getSecondary().getProductChances());
 
-		@Override
-		public boolean showHumiditySection() {
-			return true;
-		}
-	}
+        if (!products.isEmpty()) {
+            new ControlTextCentered(
+                    this,
+                    y,
+                    Translator.translateToLocal(
+                            AnalystConstants.PRODUCTS_KEY + ".natural"
+                    )
+            ).setColor(getColor());
+
+            y += 12;
+
+            for (Map.Entry<ItemStack, Float> entry : products.entrySet()) {
+                if (!productList.add(entry.getKey())) {
+                    continue;
+                }
+
+                refinedProducts.addAll(
+                        analystManager.getAllProducts(entry.getKey())
+                );
+
+                createProductEntry(
+                        entry.getKey(),
+                        entry.getValue(),
+                        y,
+                        speed * modeSpeed
+                );
+
+                y += 18;
+            }
+
+            y += 12;
+        }
+
+        products = genome.getPrimary().getSpecialtyChances();
+
+        if (!products.isEmpty()) {
+            new ControlTextCentered(
+                    this,
+                    y,
+                    Translator.translateToLocal(
+                            AnalystConstants.PRODUCTS_KEY + ".specialty"
+                    )
+            ).setColor(getColor());
+
+            y += 12;
+
+            for (Map.Entry<ItemStack, Float> entry : products.entrySet()) {
+                refinedProducts.addAll(
+                        analystManager.getAllProducts(entry.getKey())
+                );
+
+                createProductEntry(
+                        entry.getKey(),
+                        entry.getValue(),
+                        y,
+                        speed * modeSpeed
+                );
+
+                y += 18;
+            }
+
+            y += 12;
+        }
+
+        new ControlTextCentered(
+                this,
+                y,
+                Translator.translateToLocal(
+                        AnalystConstants.PRODUCTS_KEY + ".refined"
+                )
+        ).setColor(getColor());
+
+        y += 12;
+
+        Collection<ItemStack> level2Products = new UniqueItemStackSet();
+
+        for (ItemStack stack : refinedProducts) {
+            level2Products.addAll(
+                    analystManager.getAllProducts(stack)
+            );
+        }
+
+        refinedProducts.addAll(level2Products);
+
+        level2Products = new UniqueItemStackSet();
+
+        for (ItemStack stack : refinedProducts) {
+            level2Products.addAll(
+                    analystManager.getAllProducts(stack)
+            );
+        }
+
+        refinedProducts.addAll(level2Products);
+
+        NonNullList<FluidStack> allFluids =
+                analystManager.getAllFluidsFromItems(refinedProducts);
+
+        int maxBiomePerLine = (int) (
+                (getWidth() + 2.0F - 16.0F) / 18.0F
+        );
+
+        int biomeListX = (
+                getWidth()
+                        - (
+                                Math.min(
+                                        maxBiomePerLine,
+                                        allFluids.size() + refinedProducts.size()
+                                ) * 18 - 2
+                        )
+        ) / 2;
+
+        int dx = 0;
+        int dy = 0;
+
+        for (ItemStack soilStack : refinedProducts) {
+            if (dx >= 18 * maxBiomePerLine) {
+                dx = 0;
+                dy += 18;
+            }
+
+            ControlItemDisplay display = new ControlItemDisplay(
+                    this,
+                    biomeListX + dx,
+                    y + dy
+            );
+
+            display.setItemStack(soilStack);
+            display.setTooltip();
+
+            dx += 18;
+        }
+
+        for (FluidStack fluidStack : allFluids) {
+            if (dx >= 18 * maxBiomePerLine) {
+                dx = 0;
+                dy += 18;
+            }
+
+            ItemStack container = FluidStackUtil.getContainer(fluidStack);
+
+            if (container == null) {
+                ControlFluidDisplay display = new ControlFluidDisplay(
+                        this,
+                        biomeListX + dx,
+                        y + dy
+                );
+
+                display.setFluidStack(fluidStack);
+                display.setTooltip();
+            } else {
+                ControlItemDisplay display = new ControlItemDisplay(
+                        this,
+                        biomeListX + dx,
+                        y + dy
+                );
+
+                display.setItemStack(container);
+                display.setTooltip();
+            }
+
+            dx += 18;
+        }
+
+        setSize(new Point(getWidth(), y + dy + 18 + 8));
+    }
+
+    private void createProductEntry(
+            ItemStack key,
+            Float value,
+            int y,
+            float speed
+    ) {
+        ControlItemDisplay item = new BeeProductItem(this, y, key);
+
+        item.setTooltip();
+
+        ControlText textWidget = new ControlTextCentered(this, y + 4, "");
+        textWidget.setColor(getColor());
+
+        CraftGUIUtil.moveWidget(textWidget, new Point(12, 0));
+
+        item.setItemStack(key);
+
+        int time = (int) (
+                ModuleApiculture.ticksPerBeeWorkCycle * 100.0
+                        / (speed * value)
+        );
+
+        textWidget.setValue(
+                Translator.translateToLocal(
+                        AnalystConstants.PRODUCTS_KEY + ".every"
+                )
+                        + ' '
+                        + TimeUtil.getTimeString(time)
+        );
+    }
+
+    @Override
+    public String getTitle() {
+        return Translator.translateToLocal(
+                AnalystConstants.PRODUCTS_KEY + ".title"
+        );
+    }
+
+    private static class BeeProductItem extends ControlItemDisplay {
+
+        private final ItemStack key;
+
+        public BeeProductItem(
+                AnalystPageBeeProducts analystPageBeeProducts,
+                int y,
+                ItemStack key
+        ) {
+            super(analystPageBeeProducts, 16, y);
+            this.key = key;
+        }
+
+        @OnlyIn(Dist.CLIENT)
+        @Override
+        public void getTooltip(
+                Tooltip tooltip,
+                TooltipFlag tooltipFlag
+        ) {
+            super.getTooltip(tooltip, tooltipFlag);
+
+            NonNullList<ItemStack> centrifugeProducts =
+                    NonNullList.create();
+
+            ForestryRecipeUtil.getCentrifugeOutputs(
+                    key,
+                    centrifugeProducts
+            );
+
+            if (!centrifugeProducts.isEmpty()) {
+                tooltip.add(
+                        Translator.translateToLocal(
+                                AnalystConstants.PRODUCTS_KEY + ".centrifuges"
+                        ) + ": "
+                );
+
+                for (ItemStack product : centrifugeProducts) {
+                    tooltip.add(
+                            product,
+                            product.getHoverName().getString()
+                    );
+                }
+            }
+
+            NonNullList<ItemStack> squeezerProducts =
+                    NonNullList.create();
+
+            ForestryRecipeUtil.getSqueezerOutputs(
+                    key,
+                    squeezerProducts
+            );
+
+            if (!squeezerProducts.isEmpty()) {
+                tooltip.add(
+                        Translator.translateToLocal(
+                                AnalystConstants.PRODUCTS_KEY + ".squeezes"
+                        ) + ": "
+                );
+
+                for (ItemStack product : squeezerProducts) {
+                    tooltip.add(
+                            product,
+                            product.getHoverName().getString()
+                    );
+                }
+            }
+        }
+    }
 }

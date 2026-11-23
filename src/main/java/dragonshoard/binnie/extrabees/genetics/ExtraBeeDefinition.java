@@ -9,7 +9,7 @@ import com.google.common.base.Preconditions;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.Tags;
+import net.minecraft.tags.BiomeTags;
 
 
 import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
@@ -31,10 +31,13 @@ import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
+import dragonshoard.forestry.apiculture.items.EnumPollenCluster;
+import dragonshoard.forestry.apiculture.items.ItemPollenCluster;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.IBranchDefinition;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public enum ExtraBeeDefinition implements IBeeDefinition {
 	/* BARREN BRANCH */
@@ -834,7 +837,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.DILIGENT, WATER, 10)
-				.restrictBiomeType(Tags.Biomes.IS_RIVER);
+				.restrictBiomeType(BiomeTags.IS_RIVER);
 		}
 	},
 	OCEAN(ExtraBeeBranchDefinition.AQUATIC, "mare", false, new Color(0x1d2ead), new Color(0xffdc16)) {
@@ -848,7 +851,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.DILIGENT, WATER, 10)
-				.restrictBiomeType(Tags.Biomes.IS_OCEAN);
+				.restrictBiomeType(BiomeTags.IS_OCEAN);
 		}
 	},
 	INK(ExtraBeeBranchDefinition.AQUATIC, "atramentum", true, new Color(0xe1447), new Color(0xffdc16)) {
@@ -1145,7 +1148,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.30f)
-				.addSpecialty(Mods.dragonshoard.forestry.stack("royal_jelly"), 0.25f)
+			.addSpecialty(new ItemStack(ItemRegistration.ROYAL_JELLY.get()), 0.25f)
 				.setHasEffect();
 		}
 
@@ -1189,7 +1192,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.FIENDISH, ExtraBeeDefinition.BASALT, 30)
-				.restrictBiomeType(Tags.Biomes.IS_NETHER);
+				.restrictBiomeType(BiomeTags.IS_NETHER);
 		}
 	},
 	//ANGRY,
@@ -1208,7 +1211,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.DEMONIC, ExtraBeeDefinition.TEMPERED, 20)
-				.restrictBiomeType(Tags.Biomes.IS_NETHER);
+				.restrictBiomeType(BiomeTags.IS_NETHER);
 		}
 	},
 	GLOWSTONE(ExtraBeeBranchDefinition.VOLCANIC, "glowia", true, new Color(0xe0c61b), new Color(0x9a2323)) {
@@ -1764,7 +1767,11 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.30f)
-				.addSpecialty(Mods.dragonshoard.forestry.stack("pollen"), 0.20f)
+				.addSpecialty(
+					    ((ItemPollenCluster) ItemRegistration.POLLEN.get())
+					        .get(EnumPollenCluster.NORMAL, 1),
+					    0.20f
+					)
 				.addSpecialty(EnumHoneyComb.PURPLE.get(1), 0.15f)
 				.setIsNotCounted()
 				.setHasEffect();
@@ -1974,10 +1981,10 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		registerMutation(MARBLE, BeeDefinition.COMMON, BeeDefinition.CULTIVATED, 12);
 
 		registerMutation(BeeDefinition.CULTIVATED, BASALT, BeeDefinition.SINISTER, 60)
-			.restrictBiomeType(Tags.Biomes.IS_NETHER);
+			.restrictBiomeType(BiomeTags.IS_NETHER);
 
 		registerMutation(BeeDefinition.SINISTER, BASALT, BeeDefinition.FIENDISH, 40)
-			.restrictBiomeType(Tags.Biomes.IS_NETHER);
+			.restrictBiomeType(BiomeTags.IS_NETHER);
 	}
 
 	protected boolean isSecret() {

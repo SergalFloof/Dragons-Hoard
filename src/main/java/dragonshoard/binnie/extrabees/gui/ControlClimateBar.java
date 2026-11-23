@@ -1,4 +1,8 @@
+
 package dragonshoard.binnie.extrabees.gui;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -7,6 +11,9 @@ import dragonshoard.forestry.core.gui.ITooltip;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Area;
+import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
+
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -14,146 +21,234 @@ import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAllele;
-import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.ArrayList;
-import java.util.List;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlClimateBar extends Control implements ITooltip {
-	private final int[] TEMP_COLORS = new int[]{
-		0x00fffb,
-		0x78bbff,
-		0x4fff30,
-		0xffff00,
-		0xffa200,
-		0xff0000
-	};
-	private final int[] HUMID_COLORS = new int[]{
-		0xffe7a3,
-		0x1aff00,
-		0x307cff
-	};
 
-	private final boolean isHumidity;
-	private final List<Integer> tolerated;
+    private static final int[] TEMP_COLORS = {
+            0x00fffb,
+            0x78bbff,
+            0x4fff30,
+            0xffff00,
+            0xffa200,
+            0xff0000
+    };
 
-	public ControlClimateBar(IWidget parent, int x, int y, int width, int height) {
-		this(parent, x, y, width, height, false);
-	}
+    private static final int[] HUMID_COLORS = {
+            0xffe7a3,
+            0x1aff00,
+            0x307cff
+    };
 
-	public ControlClimateBar(IWidget parent, int x, int y, int width, int height, boolean humidity) {
-		super(parent, x, y, width, height);
-		tolerated = new ArrayList<>();
-		addAttribute(Attribute.MOUSE_OVER);
-		isHumidity = humidity;
-	}
+    private final boolean isHumidity;
+    private final List<Integer> tolerated;
 
-	@Override
-	public void getTooltip(Tooltip tooltip, ITooltipFlag tooltipFlag) {
-		if (tolerated.isEmpty()) {
-			return;
-		}
+    public ControlClimateBar(
+            IWidget parent,
+            int x,
+            int y,
+            int width,
+            int height
+    ) {
+        this(parent, x, y, width, height, false);
+    }
 
-		int types = isHumidity ? 3 : 6;
-		int type = (int) ((int) (getRelativeMousePosition().xPos() - 1.0f) / ((getSize().xPos() - 2.0f) / types));
-		if (!tolerated.contains(type) || type >= types) {
-			return;
-		}
+    public ControlClimateBar(
+            IWidget parent,
+            int x,
+            int y,
+            int width,
+            int height,
+            boolean humidity
+    ) {
+        super(parent, x, y, width, height);
 
-		if (isHumidity) {
-			tooltip.add(EnumHumidity.values()[type].name);
-		} else {
-			tooltip.add(EnumTemperature.values()[type + 1].name);
-		}
-	}
+        tolerated = new ArrayList<>();
+        addAttribute(Attribute.MOUSE_OVER);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void onRenderBackground(int guiWidth, int guiHeight) {
-		CraftGUI.RENDER.texture(CraftGUITexture.ENERGY_BAR_BACK, getArea());
-		int types = isHumidity ? 3 : 6;
-		int w = (int) ((getSize().xPos() - 2.0f) / types);
-		for (int i = 0; i < types; ++i) {
-			int x = i * w;
-			if (tolerated.contains(i)) {
-				int color;
-				if (isHumidity) {
-					color = HUMID_COLORS[i];
-				} else {
-					color = TEMP_COLORS[i];
-				}
-				RenderUtil.drawSolidRect(new Area(x + 1, 1, w, getSize().yPos() - 2), color);
-			}
-		}
-		CraftGUI.RENDER.texture(CraftGUITexture.ENERGY_BAR_GLASS, getArea());
-	}
+        isHumidity = humidity;
+    }
 
-	public void setSpecies(IAlleleBeeSpecies species) {
-		tolerated.clear();
-		int main;
-		EnumTolerance tolerance;
-		IAllele[] template = BeeManager.beeRoot.getTemplate(species);
-		IBeeGenome genome = BeeManager.beeRoot.templateAsGenome(template);
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void getTooltip(
+            Tooltip tooltip,
+            TooltipFlag tooltipFlag
+    ) {
+        if (tolerated.isEmpty()) {
+            return;
+        }
 
-		if (!isHumidity) {
-			main = species.getTemperature().ordinal() - 1;
-			tolerance = genome.getToleranceTemp();
-		} else {
-			main = species.getHumidity().ordinal();
-			tolerance = genome.getToleranceHumid();
-		}
+        int types = isHumidity ? 3 : 6;
 
-		tolerated.add(main);
-		switch (tolerance) {
-			case BOTH_5:
-			case UP_5: {
-				tolerated.add(main + 5);
-			}
-			case BOTH_4:
-			case UP_4: {
-				tolerated.add(main + 4);
-			}
-			case BOTH_3:
-			case UP_3: {
-				tolerated.add(main + 3);
-			}
-			case BOTH_2:
-			case UP_2: {
-				tolerated.add(main + 2);
-			}
-			case BOTH_1:
-			case UP_1: {
-				tolerated.add(main + 1);
-				break;
-			}
-		}
+        float segmentWidth = (getSize().xPos() - 2.0F) / types;
 
-		switch (tolerance) {
-			case BOTH_5:
-			case DOWN_5: {
-				tolerated.add(main - 5);
-			}
-			case BOTH_4:
-			case DOWN_4: {
-				tolerated.add(main - 4);
-			}
-			case BOTH_3:
-			case DOWN_3: {
-				tolerated.add(main - 3);
-			}
-			case BOTH_2:
-			case DOWN_2: {
-				tolerated.add(main - 2);
-			}
-			case BOTH_1:
-			case DOWN_1: {
-				tolerated.add(main - 1);
-				break;
-			}
-		}
-	}
+        if (segmentWidth <= 0.0F) {
+            return;
+        }
+
+        int type = (int) (
+                (getRelativeMousePosition().xPos() - 1.0F)
+                        / segmentWidth
+        );
+
+        if (type < 0 || type >= types || !tolerated.contains(type)) {
+            return;
+        }
+
+        if (isHumidity) {
+            tooltip.add(EnumHumidity.values()[type].name);
+        } else {
+            tooltip.add(EnumTemperature.values()[type + 1].name);
+        }
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRenderBackground(int guiWidth, int guiHeight) {
+        CraftGUI.RENDER.texture(
+                CraftGUITexture.ENERGY_BAR_BACK,
+                getArea()
+        );
+
+        int types = isHumidity ? 3 : 6;
+        int width = (int) ((getSize().xPos() - 2.0F) / types);
+
+        for (int i = 0; i < types; ++i) {
+            if (!tolerated.contains(i)) {
+                continue;
+            }
+
+            int x = i * width;
+
+            int color = isHumidity
+                    ? HUMID_COLORS[i]
+                    : TEMP_COLORS[i];
+
+            RenderUtil.drawSolidRect(
+                    new Area(
+                            x + 1,
+                            1,
+                            width,
+                            getSize().yPos() - 2
+                    ),
+                    color
+            );
+        }
+
+        CraftGUI.RENDER.texture(
+                CraftGUITexture.ENERGY_BAR_GLASS,
+                getArea()
+        );
+    }
+
+    public void setSpecies(IAlleleBeeSpecies species) {
+        tolerated.clear();
+
+        if (species == null || BeeManager.beeRoot == null) {
+            return;
+        }
+
+        IAllele[] template = BeeManager.beeRoot.getTemplate(species);
+
+        IBeeGenome genome =
+                BeeManager.beeRoot.templateAsGenome(template);
+
+        int main;
+        EnumTolerance tolerance;
+
+        if (!isHumidity) {
+            main = species.getTemperature().ordinal() - 1;
+            tolerance = genome.getToleranceTemp();
+        } else {
+            main = species.getHumidity().ordinal();
+            tolerance = genome.getToleranceHumid();
+        }
+
+        int types = isHumidity ? 3 : 6;
+
+        if (main < 0 || main >= types) {
+            return;
+        }
+
+        tolerated.add(main);
+
+        int up = 0;
+        int down = 0;
+
+        switch (tolerance) {
+            case BOTH_5:
+                up = 5;
+                down = 5;
+                break;
+            case BOTH_4:
+                up = 4;
+                down = 4;
+                break;
+            case BOTH_3:
+                up = 3;
+                down = 3;
+                break;
+            case BOTH_2:
+                up = 2;
+                down = 2;
+                break;
+            case BOTH_1:
+                up = 1;
+                down = 1;
+                break;
+
+            case UP_5:
+                up = 5;
+                break;
+            case UP_4:
+                up = 4;
+                break;
+            case UP_3:
+                up = 3;
+                break;
+            case UP_2:
+                up = 2;
+                break;
+            case UP_1:
+                up = 1;
+                break;
+
+            case DOWN_5:
+                down = 5;
+                break;
+            case DOWN_4:
+                down = 4;
+                break;
+            case DOWN_3:
+                down = 3;
+                break;
+            case DOWN_2:
+                down = 2;
+                break;
+            case DOWN_1:
+                down = 1;
+                break;
+
+            case NONE:
+            default:
+                break;
+        }
+
+        for (int i = 1; i <= up; ++i) {
+            if (main + i < types) {
+                tolerated.add(main + i);
+            }
+        }
+
+        for (int i = 1; i <= down; ++i) {
+            if (main - i >= 0) {
+                tolerated.add(main - i);
+            }
+        }
+    }
 }

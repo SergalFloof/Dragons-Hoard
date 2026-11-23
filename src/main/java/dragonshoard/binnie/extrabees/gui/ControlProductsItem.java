@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
 
 import java.text.DecimalFormat;
 
@@ -28,11 +28,11 @@ public class ControlProductsItem extends ControlOption<ControlProductsBox.Produc
 		DecimalFormat df = new DecimalFormat("#.0");
 
 		if (hours > 1) {
-			textWidget.setValue(Translator.translateToLocal(DatabaseConstants.BEE_CONTROL_KEY + ".time.hours", df.format(hours)));
+			textWidget.setValue(Translator.translateToLocalFormatted(DatabaseConstants.BEE_CONTROL_KEY + ".time.hours", df.format(hours)));
 		} else if (minutes > 1) {
-			textWidget.setValue(Translator.translateToLocal(DatabaseConstants.BEE_CONTROL_KEY + ".time.min", df.format(minutes)));
+			textWidget.setValue(Translator.translateToLocalFormatted(DatabaseConstants.BEE_CONTROL_KEY + ".time.min", df.format(minutes)));
 		} else {
-			textWidget.setValue(Translator.translateToLocal(DatabaseConstants.BEE_CONTROL_KEY + ".time.sec", df.format(seconds)));
+			textWidget.setValue(Translator.translateToLocalFormatted(DatabaseConstants.BEE_CONTROL_KEY + ".time.sec", df.format(seconds)));
 		}
 	}
 }

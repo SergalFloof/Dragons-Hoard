@@ -4,7 +4,7 @@ import dragonshoard.binnie.extrabees.utils.Utils;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorLarvae extends SlotValidator {
 	public SlotValidatorLarvae() {

@@ -1,35 +1,68 @@
 package dragonshoard.binnie.extrabees.utils.config;
 
 import com.google.common.base.Preconditions;
-import com.google.common.collect.Sets;
-import net.minecraftforge.common.config.Configuration;
 
-import java.io.File;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
+
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class ConfigHandler {
 
-	private final Configuration config;
-	private final Set<IConfigurable> configurables;
+    private final ForgeConfigSpec.Builder builder;
+    private final Set<IConfigurable> configurables;
 
-	public ConfigHandler(File location) {
-		config = new Configuration(location);
-		configurables = Sets.newHashSet();
-	}
+    private final String configFileName;
 
-	public boolean addConfigurable(IConfigurable configurable) {
-		return configurables.add(Preconditions.checkNotNull(configurable));
-	}
+    private ForgeConfigSpec config;
+    private boolean registered;
 
-	public void reload(boolean load) {
-		if (load) {
-			config.load();
-		}
-		for (IConfigurable configurable : configurables) {
-			configurable.configure(config);
-		}
-		if (config.hasChanged()) {
-			config.save();
-		}
-	}
+    public ConfigHandler(final String configFileName) {
+        this.configFileName =
+                Preconditions.checkNotNull(configFileName);
+
+        this.builder = new ForgeConfigSpec.Builder();
+        this.configurables = new LinkedHashSet<>();
+        this.registered = false;
+    }
+
+    public boolean addConfigurable(final IConfigurable configurable) {
+        Preconditions.checkState(
+                !this.registered,
+                "Cannot add configurables after config registration"
+        );
+
+        IConfigurable checked =
+                Preconditions.checkNotNull(configurable);
+
+        if (!this.configurables.add(checked)) {
+            return false;
+        }
+
+        checked.configure(this.builder);
+        return true;
+    }
+
+    public void register() {
+        Preconditions.checkState(
+                !this.registered,
+                "Config has already been registered"
+        );
+
+        this.config = this.builder.build();
+
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                this.config,
+                this.configFileName
+        );
+
+        this.registered = true;
+    }
+
+    public ForgeConfigSpec getConfig() {
+        return this.config;
+    }
 }

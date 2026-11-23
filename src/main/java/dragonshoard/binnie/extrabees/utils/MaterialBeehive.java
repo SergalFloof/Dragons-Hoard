@@ -1,18 +1,18 @@
 package dragonshoard.binnie.extrabees.utils;
 
-import net.minecraft.block.material.MapColor;
-import net.minecraft.block.material.Material;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
-public class MaterialBeehive extends Material {
+public final class MaterialBeehive {
 
-	public MaterialBeehive() {
-		super(MapColor.STONE);
-		this.setRequiresTool();
-		this.setImmovableMobility();
-	}
+    private MaterialBeehive() {
+    }
 
-	@Override
-	public boolean isOpaque() {
-		return true;
-	}
+    public static BlockBehaviour.Properties create() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .strength(-1.0F, 3_600_000.0F)
+                .requiresCorrectToolForDrops()
+                .noLootTable();
+    }
 }

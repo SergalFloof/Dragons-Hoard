@@ -1,7 +1,6 @@
 package dragonshoard.binnie.extrabees.gui;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.binnie.core.genetics.AlleleHelper;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
@@ -9,15 +8,17 @@ import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageSpecies;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.core.Vec3i;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import net.minecraft.util.math.Vec3i;
+
 
 public class PageSpeciesGenome extends PageSpecies {
 	private final ControlText title;
@@ -151,7 +152,7 @@ public class PageSpeciesGenome extends PageSpecies {
 		IBee bee = BeeManager.beeRoot.getBee(genome);
 		speedText.setValue(rateSpeed(genome.getSpeed()));
 		lifespanText.setValue(rateLifespan(genome.getLifespan()));
-		fertilityText.setValue(Translator.translateToLocal(DatabaseConstants.BEE_GENOME_KEY + ".children", genome.getFertility()));
+		fertilityText.setValue(Translator.translateToLocalFormatted(DatabaseConstants.BEE_GENOME_KEY + ".children", genome.getFertility()));
 		floweringText.setValue(rateFlowering(genome.getFlowering()));
 		Vec3i area = genome.getTerritory();
 		territoryText.setValue(area.getX() + "x" + area.getY() + 'x' + area.getZ());

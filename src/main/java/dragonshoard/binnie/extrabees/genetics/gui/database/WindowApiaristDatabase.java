@@ -1,3 +1,4 @@
+
 package dragonshoard.binnie.extrabees.genetics.gui.database;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -11,79 +12,167 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
+
 import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.binnie.extrabees.gui.PageSpeciesClimate;
 import dragonshoard.binnie.extrabees.gui.PageSpeciesGenome;
 import dragonshoard.binnie.extrabees.gui.PageSpeciesProducts;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class WindowApiaristDatabase extends WindowAbstractDatabase {
-	public WindowApiaristDatabase(EntityPlayer player, Side side, boolean master) {
-		super(player, side, master, ExtraBees.beeBreedingSystem, 110);
-	}
 
-	public static Window create(EntityPlayer player, Side side, boolean master) {
-		return new WindowApiaristDatabase(player, side, master);
-	}
+    public WindowApiaristDatabase(
+            Player player,
+            Dist side,
+            boolean master
+    ) {
+        super(
+                player,
+                side,
+                master,
+                ExtraBees.beeBreedingSystem,
+                110
+        );
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	protected void addTabs() {
-		new PageSpeciesOverview(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.overview"));
-		new PageSpeciesClassification(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.classification"));
-		new PageSpeciesGenome(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.genome"));
-		new PageSpeciesProducts(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.products"));
-		new PageSpeciesClimate(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.climate"));
-		new PageSpeciesResultant(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.resultant"));
-		new PageSpeciesMutations(getInfoPages(Mode.SPECIES), new DatabaseTab(Constants.GENETICS_MOD_ID, "species.further"));
-		new PageBranchOverview(getInfoPages(Mode.BRANCHES), new DatabaseTab(Constants.GENETICS_MOD_ID, "branches.overview"));
-		new PageBranchSpecies(getInfoPages(Mode.BRANCHES), new DatabaseTab(Constants.GENETICS_MOD_ID, "branches.species"));
-		new PageBreeder(getInfoPages(Mode.BREEDER), getUsername(), new DatabaseTab(Constants.GENETICS_MOD_ID, "breeder"));
-	}
+    public static Window create(
+            Player player,
+            Dist side,
+            boolean master
+    ) {
+        return new WindowApiaristDatabase(player, side, master);
+    }
 
-	@Override
-	public String getModId() {
-		return ExtraBees.MODID;
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    protected void addTabs() {
+        new PageSpeciesOverview(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.overview"
+                )
+        );
 
-	@Override
-	public String getBackgroundTextureName() {
-		return "Database";
-	}
+        new PageSpeciesClassification(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.classification"
+                )
+        );
 
-	enum SpeciesTab {
-		Overview(0x00ff),
-		Genome(0xffff00),
-		Productivity(0x00ffff),
-		Climate(0xff0000),
-		ResultantMutations(0xff00ff),
-		FurtherMutations(0xff00);
+        new PageSpeciesGenome(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.genome"
+                )
+        );
 
-		private final int color;
+        new PageSpeciesProducts(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.products"
+                )
+        );
 
-		SpeciesTab(int color) {
-			this.color = color;
-		}
+        new PageSpeciesClimate(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.climate"
+                )
+        );
 
-		public int getColor() {
-			return color;
-		}
-	}
+        new PageSpeciesResultant(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.resultant"
+                )
+        );
 
-	enum BranchesTab {
-		Overview(0x0000ff),
-		Species(0xff0000);
+        new PageSpeciesMutations(
+                getInfoPages(Mode.SPECIES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "species.further"
+                )
+        );
 
-		private final int color;
+        new PageBranchOverview(
+                getInfoPages(Mode.BRANCHES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "branches.overview"
+                )
+        );
 
-		BranchesTab(int color) {
-			this.color = color;
-		}
+        new PageBranchSpecies(
+                getInfoPages(Mode.BRANCHES),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "branches.species"
+                )
+        );
 
-		public int getColor() {
-			return color;
-		}
-	}
+        new PageBreeder(
+                getInfoPages(Mode.BREEDER),
+                getUsername(),
+                new DatabaseTab(
+                        Constants.GENETICS_MOD_ID,
+                        "breeder"
+                )
+        );
+    }
+
+    @Override
+    public String getModId() {
+        return ExtraBees.MODID;
+    }
+
+    @Override
+    public String getBackgroundTextureName() {
+        return "Database";
+    }
+
+    enum SpeciesTab {
+        Overview(0x00ff),
+        Genome(0xffff00),
+        Productivity(0x00ffff),
+        Climate(0xff0000),
+        ResultantMutations(0xff00ff),
+        FurtherMutations(0xff00);
+
+        private final int color;
+
+        SpeciesTab(int color) {
+            this.color = color;
+        }
+
+        public int getColor() {
+            return color;
+        }
+    }
+
+    enum BranchesTab {
+        Overview(0x0000ff),
+        Species(0xff0000);
+
+        private final int color;
+
+        BranchesTab(int color) {
+            this.color = color;
+        }
+
+        public int getColor() {
+            return color;
+        }
+    }
 }

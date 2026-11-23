@@ -1,82 +1,94 @@
+
 package dragonshoard.binnie.extrabees.items;
 
-import dragonshoard.binnie.core.api.gui.IGuiItem;
-import dragonshoard.binnie.extrabees.ExtraBees;
-import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.Tabs;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.core.gui.IGuiItem;
+import dragonshoard.binnie.extrabees.ExtraBees;
+import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
 import java.util.List;
 
 public class ItemBeeDictionary extends Item implements IItemModelRegister, IGuiItem {
 
-	public ItemBeeDictionary() {
-		this.setCreativeTab(Tabs.tabApiculture);
-		this.setTranslationKey("dictionary");
-		this.setMaxStackSize(1);
-		setRegistryName("dictionary");
-		setHasSubtypes(true);
-	}
+    public ItemBeeDictionary() {
+        super(new Item.Properties().stacksTo(1));
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		super.addInformation(stack, worldIn, tooltip, flagIn);
-		if (stack.getItemDamage() > 0) {
-			tooltip.add("Flora-in-a-box");
-		}
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+        manager.registerItemModel(item, 1, "dictionary_master");
+    }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		super.getSubItems(tab, items);
-		if (this.isInCreativeTab(tab)) {
-			items.add(new ItemStack(this, 1, 1));
-		}
-	}
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack itemStack = player.getItemInHand(hand);
+        openGuiOnRightClick(itemStack, level, player);
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		final ItemStack itemStack = playerIn.getHeldItem(handIn);
-		openGuiOnRightClick(itemStack, worldIn, playerIn);
-		return super.onItemRightClick(worldIn, playerIn, handIn);
-	}
+        return InteractionResultHolder.sidedSuccess(
+                itemStack,
+                level.isClientSide
+        );
+    }
 
-	@Override
-	public void openGuiOnRightClick(ItemStack itemStack, World world, EntityPlayer player) {
-		final ExtraBeesGUID id = itemStack.getItemDamage() == 0 ? ExtraBeesGUID.DATABASE : ExtraBeesGUID.DATABASE_MASTER;
-		BlockPos pos = player.getPosition();
-		player.openGui(ExtraBees.instance, id.ordinal(), world, pos.getX(), pos.getY(), pos.getZ());
-	}
+    @Override
+    public void openGuiOnRightClick(
+            ItemStack itemStack,
+            Level world,
+            Player player
+    ) {
+        if (world.isClientSide) {
+            return;
+        }
 
-	@Override
-	@Nonnull
-	public String getItemStackDisplayName(@Nonnull ItemStack i) {
-		return (i.getItemDamage() == 0) ? "Apiarist Database" : "Master Apiarist Database";
-	}
+        ExtraBeesGUID id = itemStack.getDamageValue() == 0
+                ? ExtraBeesGUID.DATABASE
+                : ExtraBeesGUID.DATABASE_MASTER;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	@SuppressWarnings("all")
-	public void registerModel(Item item, IModelManager manager) {
-		ModelLoader.setCustomModelResourceLocation(this, 0, new ModelResourceLocation(getRegistryName(), "inventory"));
-		ModelLoader.setCustomModelResourceLocation(this, 1, new ModelResourceLocation(getRegistryName().toString() + "_master", "inventory"));
-	}
+        ExtraBees.proxy.openGui(
+                id,
+                player,
+                player.blockPosition()
+        );
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal(
+                stack.getDamageValue() == 0
+                        ? "Apiarist Database"
+                        : "Master Apiarist Database"
+        );
+    }
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            Level level,
+            List<Component> tooltip,
+            net.minecraft.world.item.TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
+
+        if (stack.getDamageValue() > 0) {
+            tooltip.add(Component.literal("Flora-in-a-box"));
+        }
+    }
 }

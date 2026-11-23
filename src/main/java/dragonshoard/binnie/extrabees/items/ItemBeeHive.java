@@ -1,54 +1,85 @@
+
 package dragonshoard.binnie.extrabees.items;
 
+import dragonshoard.binnie.extrabees.blocks.BlockExtraBeeHives;
 import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
-import net.minecraft.block.Block;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 
-import javax.annotation.Nonnull;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
-public class ItemBeeHive extends ItemBlock implements IItemModelProvider {
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	public ItemBeeHive(@Nonnull final Block block) {
-		super(block);
-		setRegistryName(block.getRegistryName());
-		this.setMaxDamage(0);
-		this.setHasSubtypes(true);
-		this.setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
-	}
+import java.util.List;
 
-	@Override
-	public int getMetadata(int damage) {
-		return damage;
-	}
+public class ItemBeeHive extends BlockItem implements IItemModelRegister {
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (EnumHiveType type : EnumHiveType.values()) {
-				items.add(new ItemStack(this, 1, type.getMeta()));
-			}
-		}
-	}
+    public ItemBeeHive(Block block) {
+        super(block, new Item.Properties().stacksTo(64));
+    }
 
-	@Override
-	public String getTranslationKey(ItemStack stack) {
-		EnumHiveType type = EnumHiveType.getHiveTypeForMeta(stack.getItemDamage());
-		return "extrabees.block.hive." + type.getName();
-	}
+    @Override
+    public Component getName(ItemStack stack) {
+        EnumHiveType type = getHiveType(stack);
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void registerModel(Item item) {
-		for (EnumHiveType type : EnumHiveType.values()) {
-			ModelLoader.setCustomModelResourceLocation(item, type.getMeta(), new ModelResourceLocation("extrabees:hive", "type=" + type.getName()));
-		}
-	}
+        return Component.translatable(
+                "extrabees.block.hive." + type.getSerializedName()
+        );
+    }
+
+    private EnumHiveType getHiveType(ItemStack stack) {
+        CompoundTag blockStateTag = stack.getTagElement("BlockStateTag");
+
+        if (blockStateTag != null
+                && blockStateTag.contains(BlockExtraBeeHives.HIVE_TYPE.getName())) {
+
+            String typeName = blockStateTag.getString(
+                    BlockExtraBeeHives.HIVE_TYPE.getName()
+            );
+
+            for (EnumHiveType type : EnumHiveType.values()) {
+                if (type.getSerializedName().equals(typeName)) {
+                    return type;
+                }
+            }
+        }
+
+        return EnumHiveType.ROCK;
+    }
+
+    public ItemStack get(EnumHiveType type) {
+        ItemStack stack = new ItemStack(this);
+
+        CompoundTag blockStateTag = new CompoundTag();
+        blockStateTag.putString(
+                BlockExtraBeeHives.HIVE_TYPE.getName(),
+                type.getSerializedName()
+        );
+
+        stack.getOrCreateTag().put("BlockStateTag", blockStateTag);
+
+        return stack;
+    }
+
+    /**
+     * Adds all hive variants to the supplied creative item list.
+     */
+    public void addCreativeItems(List<ItemStack> items) {
+        for (EnumHiveType type : EnumHiveType.values()) {
+            items.add(get(type));
+        }
+    }
+
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
 }

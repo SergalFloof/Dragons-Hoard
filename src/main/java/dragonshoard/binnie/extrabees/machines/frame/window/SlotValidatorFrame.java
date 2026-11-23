@@ -3,7 +3,7 @@ package dragonshoard.binnie.extrabees.machines.frame.window;
 import dragonshoard.forestry.api.apiculture.IHiveFrame;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorFrame extends SlotValidator {
 	public SlotValidatorFrame() {

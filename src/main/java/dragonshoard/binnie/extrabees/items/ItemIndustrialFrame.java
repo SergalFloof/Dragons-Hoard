@@ -1,64 +1,81 @@
+
 package dragonshoard.binnie.extrabees.items;
 
 import dragonshoard.binnie.extrabees.items.types.EnumIndustrialFrame;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.NonNullList;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class ItemIndustrialFrame extends Item {
 
-	public ItemIndustrialFrame() {
-		this.setCreativeTab(CreativeTabs.MISC);
-		this.setMaxDamage(400);
-		this.setMaxStackSize(1);
-		this.setTranslationKey("industrialFrame");
-	}
+    private static final String FRAME_TAG = "frame";
 
-	@Nullable
-	public static EnumIndustrialFrame getFrame(final ItemStack stack) {
-		NBTTagCompound tagCompound = stack.getTagCompound();
-		if (tagCompound == null || !tagCompound.hasKey("frame")) {
-			return null;
-		}
-		return EnumIndustrialFrame.values()[tagCompound.getInteger("frame")];
-	}
+    public ItemIndustrialFrame() {
+        super(new Item.Properties()
+                .durability(400)
+                .stacksTo(1));
+    }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (EnumIndustrialFrame frame : EnumIndustrialFrame.values()) {
-				ItemStack stack = new ItemStack(this);
-				NBTTagCompound nbt = new NBTTagCompound();
-				nbt.setInteger("frame", frame.ordinal());
-				stack.setTagCompound(nbt);
-				items.add(stack);
-			}
-		}
-	}
+    @Nullable
+    public static EnumIndustrialFrame getFrame(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		super.addInformation(stack, worldIn, tooltip, flagIn);
-		final EnumIndustrialFrame frame = getFrame(stack);
-		if (frame == null) {
-			tooltip.add("Invalid Contents");
-		} else {
-			tooltip.add(frame.getName());
-		}
-	}
+        if (tag == null || !tag.contains(FRAME_TAG)) {
+            return null;
+        }
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack itemStack) {
-		return "Industrial Frame";
-	}
+        int frameId = tag.getInt(FRAME_TAG);
+
+        if (frameId < 0 || frameId >= EnumIndustrialFrame.values().length) {
+            return null;
+        }
+
+        return EnumIndustrialFrame.values()[frameId];
+    }
+
+    private ItemStack createFrameStack(EnumIndustrialFrame frame) {
+        ItemStack stack = new ItemStack(this);
+
+        CompoundTag tag = new CompoundTag();
+        tag.putInt(FRAME_TAG, frame.ordinal());
+
+        stack.setTag(tag);
+
+        return stack;
+    }
+
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, level, tooltip, flag);
+
+        EnumIndustrialFrame frame = getFrame(stack);
+
+        if (frame == null) {
+            tooltip.add(Component.literal("Invalid Contents"));
+        } else {
+            tooltip.add(Component.literal(frame.getName()));
+        }
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal("Industrial Frame");
+    }
 }

@@ -1,64 +1,81 @@
 package dragonshoard.binnie.extrabees.utils;
 
+import java.util.Locale;
+
+import javax.annotation.Nullable;
+
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBeeRoot;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
-import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.item.Item;
+
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class Utils {
 
-	public static IBeeRoot getBeeRoot() {
-		return BeeManager.beeRoot;
-	}
+    public static IBeeRoot getBeeRoot() {
+        return BeeManager.beeRoot;
+    }
 
-	public static IAlleleBeeSpecies getSpecies(BeeDefinition species) {
-		return species.getGenome().getPrimary();
-	}
+    public static IAlleleBeeSpecies getSpecies(BeeDefinition species) {
+        return species.getGenome().getPrimary();
+    }
 
-	@Nullable
-	public static Item getIC2Item(String name) {
-		return getModItem("ic2", name);
-	}
+    @Nullable
+    public static Item getBotaniaItem(String name) {
+        return getModItem("botania", name);
+    }
 
-	@Nullable
-	public static Item getBotaniaItem(String name) {
-		return getModItem("botania", name);
-	}
+    @Nullable
+    public static Block getBotaniaBlock(String name) {
+        ResourceLocation key = new ResourceLocation("botania", name);
+        return ForgeRegistries.BLOCKS.getValue(key);
+    }
 
-	@Nullable
-	public static Block getBotaniaBlock(String name) {
-		ResourceLocation key = new ResourceLocation("botania", name);
-		return ForgeRegistries.BLOCKS.containsKey(key) ? ForgeRegistries.BLOCKS.getValue(key) : null;
-	}
+    @Nullable
+    private static Item getModItem(String mod, String name) {
+        ResourceLocation key = new ResourceLocation(mod, name);
+        return ForgeRegistries.ITEMS.getValue(key);
+    }
 
-	private static Item getModItem(String mod, String name) {
-		ResourceLocation key = new ResourceLocation(mod, name);
-		return ForgeRegistries.ITEMS.containsKey(key) ? ForgeRegistries.ITEMS.getValue(key) : null;
-	}
+    @Nullable
+    public static <T> T getCapability(
+            Level level,
+            BlockPos pos,
+            Capability<T> capability,
+            @Nullable Direction facing
+    ) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
 
-	@Nullable
-	public static <T> T getCapability(World world, BlockPos pos, Capability<T> capability, EnumFacing facing) {
-		TileEntity tileEntity = world.getTileEntity(pos);
-		if (tileEntity != null && tileEntity.hasCapability(capability, facing)) {
-			return tileEntity.getCapability(capability, facing);
-		}
-		return null;
-	}
+        if (blockEntity == null) {
+            return null;
+        }
 
-	public static FluidStack getFluidFromName(String name, int amount) {
-		return FluidRegistry.getFluidStack(name.toLowerCase(), amount);
-	}
+        return blockEntity.getCapability(capability, facing).orElse(null);
+    }
+
+    @Nullable
+    public static FluidStack getFluidFromName(String name, int amount) {
+        ResourceLocation key = ResourceLocation.tryParse(
+                name.toLowerCase(Locale.ROOT)
+        );
+
+        if (key == null) {
+            return null;
+        }
+
+        var fluid = ForgeRegistries.FLUIDS.getValue(key);
+
+        return fluid == null ? null : new FluidStack(fluid, amount);
+    }
 }

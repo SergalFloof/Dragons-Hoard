@@ -1,44 +1,68 @@
 package dragonshoard.binnie.extrabees.utils.config;
 
-import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 public class ConfigurationMain implements IConfigurable {
 
-	private static final String WORLDGEN = "World-Gen";
-	private static boolean canQuarryMineHives = true;
-	private static float waterHiveRate = 2.0F;
-	private static float rockHiveRate = 2.0F;
-	private static float netherHiveRate = 2.0F;
-	private static float marbleHiveRate = 2.0F;
+    private static final String WORLDGEN = "World-Gen";
 
-	public static boolean isCanQuarryMineHives() {
-		return canQuarryMineHives;
-	}
+    private static ForgeConfigSpec.BooleanValue canQuarryMineHives;
 
-	public static float getWaterHiveRate() {
-		return waterHiveRate;
-	}
+    private static ForgeConfigSpec.ConfigValue<Float> waterHiveRate;
+    private static ForgeConfigSpec.ConfigValue<Float> rockHiveRate;
+    private static ForgeConfigSpec.ConfigValue<Float> netherHiveRate;
+    private static ForgeConfigSpec.ConfigValue<Float> marbleHiveRate;
 
-	public static float getRockHiveRate() {
-		return rockHiveRate;
-	}
+    public static boolean isCanQuarryMineHives() {
+        return canQuarryMineHives == null || canQuarryMineHives.get();
+    }
 
-	public static float getNetherHiveRate() {
-		return netherHiveRate;
-	}
+    public static float getWaterHiveRate() {
+        return waterHiveRate == null ? 2.0F : waterHiveRate.get();
+    }
 
-	public static float getMarbleHiveRate() {
-		return marbleHiveRate;
-	}
+    public static float getRockHiveRate() {
+        return rockHiveRate == null ? 2.0F : rockHiveRate.get();
+    }
 
-	@Override
-	public void configure(Configuration config) {
-		canQuarryMineHives = config.getBoolean("canQuarryMineHives", Configuration.CATEGORY_GENERAL, true, "Sets whether a quarry will be able to mine hives or not.");
+    public static float getNetherHiveRate() {
+        return netherHiveRate == null ? 2.0F : netherHiveRate.get();
+    }
 
-		config.addCustomCategoryComment(WORLDGEN, "WorldGen settings for ExtraBees");
-		waterHiveRate = config.getFloat("waterHiveRate", WORLDGEN, 2, 0, 10, "Sets the worldgen spawn chance for water hives.");
-		rockHiveRate = config.getFloat("rockHiveRate", WORLDGEN, 2, 0, 10, "Sets the worldgen spawn chance for rock hives.");
-		netherHiveRate = config.getFloat("netherHiveRate", WORLDGEN, 2, 0, 10, "Sets the worldgen spawn chance for nether hives.");
-		marbleHiveRate = config.getFloat("marbleHiveRate", WORLDGEN, 2, 0, 10, "Sets the worldgen spawn chance for marble hives.");
-	}
+    public static float getMarbleHiveRate() {
+        return marbleHiveRate == null ? 2.0F : marbleHiveRate.get();
+    }
+
+    @Override
+    public void configure(ForgeConfigSpec.Builder builder) {
+
+        builder.push("general");
+
+        canQuarryMineHives = builder
+                .comment("Sets whether a quarry will be able to mine hives or not.")
+                .define("canQuarryMineHives", true);
+
+        builder.pop();
+
+        builder.push(WORLDGEN);
+        builder.comment("WorldGen settings for ExtraBees");
+
+        waterHiveRate = builder
+                .comment("Sets the worldgen spawn chance for water hives.")
+                .defineInRange("waterHiveRate", 2.0F, 0.0F, 10.0F);
+
+        rockHiveRate = builder
+                .comment("Sets the worldgen spawn chance for rock hives.")
+                .defineInRange("rockHiveRate", 2.0F, 0.0F, 10.0F);
+
+        netherHiveRate = builder
+                .comment("Sets the worldgen spawn chance for nether hives.")
+                .defineInRange("netherHiveRate", 2.0F, 0.0F, 10.0F);
+
+        marbleHiveRate = builder
+                .comment("Sets the worldgen spawn chance for marble hives.")
+                .defineInRange("marbleHiveRate", 2.0F, 0.0F, 10.0F);
+
+        builder.pop();
+    }
 }

@@ -21,17 +21,14 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.entity.projectile.SmallFireball;
-import net.minecraft.world.entity.item.FireworkRocketEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
@@ -39,7 +36,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -47,7 +43,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
@@ -704,32 +699,40 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
         }
     }
 
-    private static void applyBonemeal(Level level, BlockPos position) {
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return;
-        }
 
-        BlockState state = level.getBlockState(position);
+private static void applyBonemeal(Level level, BlockPos position) {
+    if (!(level instanceof ServerLevel serverLevel)) {
+        return;
+    }
 
-        if (state.getBlock() instanceof BonemealableBlock bonemealable
-                && bonemealable.isValidBonemealTarget(level, position, state)
-                && bonemealable.isBonemealSuccess(
-                        level,
-                        level.random,
-                        position,
-                        state
-                )) {
+    BlockState state = level.getBlockState(position);
 
-            bonemealable.performBonemeal(
-                    serverLevel,
+    if (!(state.getBlock() instanceof BonemealableBlock)) {
+        return;
+    }
+
+    BonemealableBlock bonemealable =
+            (BonemealableBlock) state.getBlock();
+
+    if (bonemealable.isValidBonemealTarget(
+            level, position, state, false)
+            && bonemealable.isBonemealSuccess(
+                    level,
                     level.random,
                     position,
-                    state
-            );
+                    state)) {
 
-            serverLevel.levelEvent(1505, position, 0);
-        }
+        bonemealable.performBonemeal(
+                serverLevel,
+                level.random,
+                position,
+                state
+        );
+
+        serverLevel.levelEvent(1505, position, 0);
     }
+}
+
 
     public static int wearsItems(Player player) {
         return BeeManager.armorApiaristHelper.wearsItems(player, "", false);

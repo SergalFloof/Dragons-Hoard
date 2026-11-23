@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.worldgen;
 
-import dragonshoard.binnie.core.util.Log;
+import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.api.apiculture.hives.HiveManager;
 
 public class ExtraBeesWorldGenerator {
