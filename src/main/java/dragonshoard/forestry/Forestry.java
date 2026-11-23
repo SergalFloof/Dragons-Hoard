@@ -15,6 +15,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import dragonshoard.binnie.extratrees.village.VillageCreationExtraTrees;
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ForestryEvent;
@@ -72,6 +73,7 @@ import dragonshoard.forestry.factory.gui.ContainerSqueezer;
 import dragonshoard.forestry.factory.gui.GuiSqueezer;
 import dragonshoard.forestry.factory.gui.ContainerStill;
 import dragonshoard.forestry.factory.gui.GuiStill;
+import dragonshoard.forestry.apiculture.VillageCreationApiculture;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
 import dragonshoard.forestry.apiculture.gui.GuiAlveary;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
@@ -220,6 +222,8 @@ public class Forestry {
 		MinecraftForge.EVENT_BUS.post(
 				new ForestryEvent.PreInit(this, null)
 				);
+		
+		
 
 		// Register the remaining deferred registries.
 		MenuRegistry.register(modEventBus);
@@ -236,7 +240,8 @@ public class Forestry {
 		// Register common event handlers.
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
-		MinecraftForge.EVENT_BUS.register(new dragonshoard.forestry.apiculture.VillageCreationApiculture());
+		MinecraftForge.EVENT_BUS.register(new VillageCreationApiculture());
+		MinecraftForge.EVENT_BUS.register(new VillageCreationExtraTrees());
 
 		Proxies.common.registerEventHandlers();
 

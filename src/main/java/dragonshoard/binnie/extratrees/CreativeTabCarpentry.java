@@ -1,34 +1,58 @@
+
 package dragonshoard.binnie.extratrees;
 
-import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.util.I18N;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.core.config.Constants;
 
-public class CreativeTabCarpentry extends CreativeTabs {
-	public static final CreativeTabs INSTANCE = new CreativeTabCarpentry();
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
-	public CreativeTabCarpentry() {
-		super("Carpentry");
-	}
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public String getTranslationKey() {
-		return getTabLabel();
-	}
+public final class CreativeTabCarpentry {
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public String getTabLabel() {
-		return Translator.translateToLocal("extratrees.tab.carpentry");
-	}
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(
+                    Registries.CREATIVE_MODE_TAB,
+                    Constants.EXTRA_TREES_MOD_ID
+            );
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public ItemStack createIcon() {
-		return new ItemStack(Mods.dragonshoard.forestry.block("carpenter"));
-	}
+    private static final ResourceLocation CARPENTER_ITEM =
+            new ResourceLocation("forestry", "carpenter");
+
+    public static final RegistryObject<CreativeModeTab> INSTANCE =
+            TABS.register("carpentry", () ->
+                    CreativeModeTab.builder()
+                            .title(Component.translatable(
+                                    "extratrees.tab.carpentry"
+                            ))
+                            .icon(() -> new ItemStack(
+                                    BuiltInRegistries.ITEM.get(CARPENTER_ITEM)
+                            ))
+                            .displayItems((parameters, output) -> {
+                                for (Item item : BuiltInRegistries.ITEM) {
+                                    ResourceLocation itemId =
+                                            BuiltInRegistries.ITEM.getKey(item);
+
+                                    if (Constants.EXTRA_TREES_MOD_ID.equals(
+                                            itemId.getNamespace())) {
+                                        output.accept(item);
+                                    }
+                                }
+                            })
+                            .build()
+            );
+
+    private CreativeTabCarpentry() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        TABS.register(modEventBus);
+    }
 }

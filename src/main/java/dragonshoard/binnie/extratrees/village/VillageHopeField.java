@@ -1,5 +1,5 @@
 package dragonshoard.binnie.extratrees.village;
-
+/*
 import dragonshoard.binnie.extratrees.blocks.BlockHops;
 import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import net.minecraft.block.Block;
@@ -167,4 +167,4 @@ public class VillageHopeField extends StructureVillagePieces.Village {
 			}
 		}
 	}
-}
+}*/

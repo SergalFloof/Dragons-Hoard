@@ -99,7 +99,7 @@ public class ItemHops extends Item implements IPlantable {
     }
 
     @Override
-    public PlantType getPlantType(LevelReader world, BlockPos pos) {
+    public PlantType getPlantType(BlockGetter world, BlockPos pos) {
         return PlantType.CROP;
     }
 
