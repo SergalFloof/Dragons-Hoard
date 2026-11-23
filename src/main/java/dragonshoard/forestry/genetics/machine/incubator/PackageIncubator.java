@@ -2,7 +2,6 @@ package dragonshoard.forestry.genetics.machine.incubator;
 
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
@@ -10,7 +9,7 @@ import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.forestry.genetics.machine.GeneticMachine;
-import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class PackageIncubator extends GeneticMachine.PackageGeneticBase implements IMachineInformation {
 	public PackageIncubator() {
@@ -37,8 +36,8 @@ public class PackageIncubator extends GeneticMachine.PackageGeneticBase implemen
 	}
 
 	@Override
-	public TileEntity createTileEntity() {
-		return new TileEntityMachine(this);
+	public BlockEntity createTileEntity() {
+	    return null;
 	}
 
 }

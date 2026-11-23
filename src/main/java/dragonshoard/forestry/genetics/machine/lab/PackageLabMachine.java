@@ -6,8 +6,12 @@ import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.genetics.machine.GeneticMachine;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
 
 public class PackageLabMachine extends GeneticMachine.PackageGeneticBase {
 	public PackageLabMachine() {
@@ -23,7 +27,16 @@ public class PackageLabMachine extends GeneticMachine.PackageGeneticBase {
 	}
 
 	@Override
-	public TileEntity createTileEntity() {
-		return new TileEntityTESRMachine(this);
+	public BlockEntity createTileEntity() {
+	    return null;
+	}
+
+	@Override
+	public BlockEntity createTileEntity(
+	        BlockEntityType<?> type,
+	        BlockPos pos,
+	        BlockState state
+	) {
+	    return new TileEntityTESRMachine(type, pos, state);
 	}
 }

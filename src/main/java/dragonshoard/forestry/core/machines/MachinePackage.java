@@ -1,9 +1,14 @@
+
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
+
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class MachinePackage {
 
@@ -24,7 +29,22 @@ public abstract class MachinePackage {
 
     public abstract void createMachine(final Machine machine);
 
+    /**
+     * Legacy factory retained for machine packages that have not yet
+     * migrated to the modern block entity registration system.
+     */
     public abstract BlockEntity createTileEntity();
+
+    /**
+     * Modern factory used by registered machine groups.
+     */
+    public BlockEntity createTileEntity(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        return new TileEntityMachine(type, pos, state);
+    }
 
     public final String getDisplayName() {
         return Translator.translateToLocal(

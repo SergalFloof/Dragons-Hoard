@@ -3,8 +3,8 @@ package dragonshoard.forestry.core.machines.storage;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.function.Supplier;
 
@@ -39,8 +39,8 @@ enum Compartment implements IMachineType {
         }
 
         @Override
-        public TileEntityMachine createTileEntity() {
-            return new TileEntityMachine(this);
+        public BlockEntity createTileEntity() {
+            return null;
         }
     }
 }
