@@ -1,54 +1,60 @@
+
 package dragonshoard.binnie.extratrees.alcohol;
 
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.forestry.core.fluids.FluidType;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraftforge.fluids.FluidStack;
 
 public class CocktailLiquid implements ICocktailLiquid {
-	private final FluidType definition;
-	private final float abv;
 
-	public CocktailLiquid(FluidType definition, float abv) {
-		this.definition = definition;
-		this.abv = abv;
-	}
+    private final FluidType definition;
+    private final float abv;
 
-	@Override
-	public FluidStack get(int amount) {
-		return definition.get(amount);
-	}
+    public CocktailLiquid(FluidType definition, float abv) {
+        this.definition = definition;
+        this.abv = abv;
+    }
 
-	@Override
-	public String getDisplayName() {
-		return definition.getDisplayName();
-	}
+    @Override
+    public FluidStack get(int amount) {
+        return definition.get(amount);
+    }
 
-	@Override
-	public String getIdentifier() {
-		return definition.getIdentifier();
-	}
+    @Override
+    public String getDisplayName() {
+        return definition.getDisplayName();
+    }
 
-	@Override
-	public int getColor() {
-		return definition.getColor();
-	}
+    @Override
+    public String getIdentifier() {
+        return definition.getIdentifier();
+    }
 
-	@Override
-	public int getTransparency() {
-		return definition.getTransparency();
-	}
+    @Override
+    public int getColor() {
+        return definition.getColor();
+    }
 
-	@Override
-	public String getTooltip(int ratio) {
-		String unlocalized = "extratrees.cocktail.liquid.tooltip";
-		if (ratio > 1) {
-			unlocalized = "extratrees.cocktail.liquids.tooltip";
-		}
-		return Translator.translateToLocal(unlocalized, ratio, definition.getDisplayName());
-	}
+    @Override
+    public int getTransparency() {
+        return definition.getTransparency();
+    }
 
-	@Override
-	public float getABV() {
-		return abv;
-	}
+    @Override
+    public String getTooltip(int ratio) {
+        String translationKey = ratio > 1
+                ? "extratrees.cocktail.liquids.tooltip"
+                : "extratrees.cocktail.liquid.tooltip";
+
+        return Translator.translateToLocalFormatted(
+                translationKey,
+                ratio,
+                definition.getDisplayName()
+        );
+    }
+
+    @Override
+    public float getABV() {
+        return abv;
+    }
 }

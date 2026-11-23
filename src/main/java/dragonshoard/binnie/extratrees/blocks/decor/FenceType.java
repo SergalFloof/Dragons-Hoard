@@ -1,8 +1,9 @@
 package dragonshoard.binnie.extratrees.blocks.decor;
 
-import dragonshoard.binnie.core.util.I18N;
-
 import javax.annotation.Nullable;
+
+import dragonshoard.forestry.core.utils.Translator;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;

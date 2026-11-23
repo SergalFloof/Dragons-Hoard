@@ -1,101 +1,131 @@
+
 package dragonshoard.binnie.extratrees.alcohol;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.util.I18N;
 import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
 
 public enum GlasswareType {
-	BEER_MUG(480, 10, 14, " # ", "   ", "   "),
-	PINT(600, 6, 20, " # ", " # ", "# #"),
-	SNIFTER(510, 14, 11, " # ", "   ", "# #"),
-	FLUTE(180, 13, 15, "# #", "# #", "# #"),
-	COCKTAIL(240, 20, 8, " # ", "# #", "# #"),
-	CORDIAL(60, 15, 7, "###", " # ", "# #"),
-	COLLINS(360, 8, 18, " # ", " # ", "   "),
-	HIGHBALL(240, 10, 14, " # ", " # ", "###"),
-	HURRICANE(450, 10, 18, "   ", "# #", " # "),
-	MARGARITA(360, 18, 9, "###", "   ", "# #"),
-	OLD_FASHIONED(240, 13, 8, " # ", "   ", "###"),
-	WINE(240, 17, 10, " # ", "# #", "   "),
-	SHOT(30, 13, 7, "###", " # ", " # "),
-	SHERRY(60, 17, 7, " # ", "# #", "###"),
-	COUPE(180, 19, 8, " # ", "# #", " # ");
 
-	public static final float SPRITE_PIXELS = 32.0F;
-	//TODO: Add to config
-	public static final int MB_PER_GLASS = 100;
+    BEER_MUG(480, 10, 14, " # ", "   ", "   "),
+    PINT(600, 6, 20, " # ", " # ", "# #"),
+    SNIFTER(510, 14, 11, " # ", "   ", "# #"),
+    FLUTE(180, 13, 15, "# #", "# #", "# #"),
+    COCKTAIL(240, 20, 8, " # ", "# #", "# #"),
+    CORDIAL(60, 15, 7, "###", " # ", "# #"),
+    COLLINS(360, 8, 18, " # ", " # ", "   "),
+    HIGHBALL(240, 10, 14, " # ", " # ", "###"),
+    HURRICANE(450, 10, 18, "   ", "# #", " # "),
+    MARGARITA(360, 18, 9, "###", "   ", "# #"),
+    OLD_FASHIONED(240, 13, 8, " # ", "   ", "###"),
+    WINE(240, 17, 10, " # ", "# #", "   "),
+    SHOT(30, 13, 7, "###", " # ", " # "),
+    SHERRY(60, 17, 7, " # ", "# #", "###"),
+    COUPE(180, 19, 8, " # ", "# #", " # ");
 
-	private final String name;
-	private final float contentBottom;
-	private final float contentHeight;
-	private final int capacity;
-	private final ModelResourceLocation modelLocation;
-	private final String[] recipe;
-	private final int recipeGlassCost;
+    public static final float SPRITE_PIXELS = 32.0F;
 
-	GlasswareType(final int capacity, final int contentBottom, final int contentHeight, String... recipe) {
-		this.capacity = capacity;
-		this.contentBottom = contentBottom / SPRITE_PIXELS;
-		this.contentHeight = contentHeight / SPRITE_PIXELS;
-		this.recipe = recipe;
-		StringBuilder builder = new StringBuilder();
-		for (String s : recipe) {
-			builder.append(s);
-		}
-		String recipeString = builder.toString();
-		String recipeGlass = recipeString.replaceAll("#", "");
-		recipeGlassCost = recipeGlass.length() * MB_PER_GLASS;
+    // TODO: Add to config.
+    public static final int MB_PER_GLASS = 100;
 
-		name = name().toLowerCase(Locale.ENGLISH).replaceAll("_", "");
-		modelLocation = new ModelResourceLocation(Constants.EXTRA_TREES_MOD_ID + ":glassware/" + name, "inventory");
-	}
+    private final String name;
+    private final float contentBottom;
+    private final float contentHeight;
+    private final int capacity;
+    private final ModelResourceLocation modelLocation;
+    private final String[] recipe;
+    private final int recipeGlassCost;
 
-	public String getName() {
-		return name;
-	}
+    GlasswareType(
+            int capacity,
+            int contentBottom,
+            int contentHeight,
+            String... recipe
+    ) {
+        this.capacity = capacity;
+        this.contentBottom = contentBottom / SPRITE_PIXELS;
+        this.contentHeight = contentHeight / SPRITE_PIXELS;
+        this.recipe = recipe;
 
-	public String getName(@Nullable String liquid) {
-		if (liquid == null) {
-			return Translator.translateToLocal("extratrees.item.glassware." + name);
-		}
-		return Translator.translateToLocal("extratrees.item.glassware." + name + ".usage", liquid);
-	}
+        StringBuilder builder = new StringBuilder();
+        for (String row : recipe) {
+            builder.append(row);
+        }
 
-	public int getCapacity() {
-		return this.capacity;
-	}
+        String recipeString = builder.toString();
+        String recipeGlass = recipeString.replace("#", "");
+        this.recipeGlassCost = recipeGlass.length() * MB_PER_GLASS;
 
-	public ModelResourceLocation getModelLocation() {
-		return modelLocation;
-	}
+        this.name = name().toLowerCase(Locale.ENGLISH).replace("_", "");
 
-	public ItemStack get(final int i) {
-		return ModuleAlcohol.drink.getStack(this, null);
-	}
+        ResourceLocation modelResource = new ResourceLocation(
+                Constants.EXTRA_TREES_MOD_ID,
+                "glassware/" + name
+        );
 
-	public float getContentBottom() {
-		return this.contentBottom;
-	}
+        this.modelLocation = new ModelResourceLocation(
+                modelResource,
+                "inventory"
+        );
+    }
 
-	public float getContentHeight() {
-		return this.contentHeight;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public int getVolume() {
-		return this.getCapacity();
-	}
+    public String getName(@Nullable String liquid) {
+        if (liquid == null) {
+            return Translator.translateToLocal(
+                    "extratrees.item.glassware." + name
+            );
+        }
 
-	public Object[] getRecipePattern(Item castingItem) {
-		return new Object[]{recipe, '#', castingItem};
-	}
+        return Translator.translateToLocalFormatted(
+                "extratrees.item.glassware." + name + ".usage",
+                liquid
+        );
+    }
 
-	public int getRecipeGlassCost() {
-		return recipeGlassCost;
-	}
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public ModelResourceLocation getModelLocation() {
+        return modelLocation;
+    }
+
+    public ItemStack get(int i) {
+        return ModuleAlcohol.drink.getStack(this, null);
+    }
+
+    public float getContentBottom() {
+        return contentBottom;
+    }
+
+    public float getContentHeight() {
+        return contentHeight;
+    }
+
+    public int getVolume() {
+        return getCapacity();
+    }
+
+    public Object[] getRecipePattern(Item castingItem) {
+        return new Object[] {
+                recipe,
+                '#',
+                castingItem
+        };
+    }
+
+    public int getRecipeGlassCost() {
+        return recipeGlassCost;
+    }
 }
