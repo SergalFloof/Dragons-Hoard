@@ -22,6 +22,7 @@ import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.gui.analyst.tree.AnalystPageClimate;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fml.relauncher.Side;
@@ -31,6 +32,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Optional;
 
 public class AnalystManager implements IAnalystManager {
 	private final Collection<IAnalystPagePlugin> analystPagePlugins = new ArrayList<>();
@@ -167,11 +169,27 @@ public class AnalystManager implements IAnalystManager {
 				dx = 0;
 				dy += 18;
 			}
-			FluidStack fluid = FluidUtil.getFluidContained(soilStack);
+			Optional<FluidStack> fluidOptional =
+			        FluidUtil.getFluidContained(soilStack);
+
+			FluidStack fluid = fluidOptional.orElse(null);
 			soilStack.setCount(1);
-			ControlItemDisplay display = new ControlItemDisplay(parent, biomeListX + dx, y + dy, soilStack, fluid == null);
+
+			ControlItemDisplay display = new ControlItemDisplay(
+			        parent,
+			        biomeListX + dx,
+			        y + dy,
+			        soilStack,
+			        fluid == null
+			);
+
 			if (fluid != null) {
-				display.addTooltip(fluid.getLocalizedName());
+				display.addTooltip(
+				        Component.translatable(
+				                fluid.getFluid().getFluidType().getDescriptionId()
+				        ).getString()
+				);
+			
 			}
 			dx += 18;
 		}

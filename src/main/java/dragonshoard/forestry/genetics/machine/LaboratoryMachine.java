@@ -31,6 +31,13 @@ public enum LaboratoryMachine implements IMachineType {
 	}
 
 	public ItemStack get(final int amount) {
-		return new ItemStack(ModuleMachine.getPackageLabMachine().getBlock(), amount, this.ordinal());
+	    ItemStack stack = new ItemStack(
+	            ModuleMachine.getPackageLabMachine().getBlock(),
+	            amount
+	    );
+
+	    stack.getOrCreateTag().putInt("MachineType", this.ordinal());
+
+	    return stack;
 	}
 }

@@ -4,8 +4,6 @@ package dragonshoard.forestry.genetics;
 import com.google.common.base.Preconditions;
 
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.network.BinniePacketHandler;
-import dragonshoard.binnie.core.network.IPacketID;
 
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
@@ -20,7 +18,6 @@ import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
-
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
 import dragonshoard.forestry.genetics.genetics.TreeBreedingSystem;
 import dragonshoard.forestry.genetics.gui.Icons;
@@ -152,16 +149,6 @@ public class Genetics extends BlankModuleContainer {
     }
 
     @Override
-    public IPacketID[] getPacketIDs() {
-        return GeneticsPacket.values();
-    }
-
-    @Override
-    public String getChannel() {
-        return "GEN";
-    }
-
-    @Override
     public IProxyCore getProxy() {
         return proxy;
     }
@@ -172,19 +159,7 @@ public class Genetics extends BlankModuleContainer {
     }
 
     @Override
-    protected Class<? extends BinniePacketHandler> getPacketHandler() {
-        return PacketHandler.class;
-    }
-
-    @Override
     public boolean isAvailable() {
         return BinnieCore.isGeneticsActive();
-    }
-
-    public static class PacketHandler extends BinniePacketHandler {
-
-        public PacketHandler() {
-            super(Genetics.instance);
-        }
     }
 }

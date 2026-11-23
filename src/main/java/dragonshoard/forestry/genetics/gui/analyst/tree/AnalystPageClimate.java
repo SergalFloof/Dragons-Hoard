@@ -142,8 +142,12 @@ public class AnalystPageClimate<T extends IIndividual> extends Control implement
 
                 if (existingKey != null
                         && biomeKey.getPath().contains(existingKey.getPath())
-                        && EnumHumidity.getFromValue(existingBiome.getDownfall())
-                                == EnumHumidity.getFromValue(biome.getDownfall())
+                        && EnumHumidity.getFromValue(
+                                existingBiome.getModifiedClimateSettings().downfall()
+                        		)
+                                == EnumHumidity.getFromValue(
+                                        biome.getModifiedClimateSettings().downfall()
+                                		)
                         && EnumTemperature.getFromBiome(existingBiome)
                                 == EnumTemperature.getFromBiome(biome)) {
                     match = true;

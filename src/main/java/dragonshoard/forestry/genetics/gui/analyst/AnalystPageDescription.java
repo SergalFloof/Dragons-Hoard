@@ -140,7 +140,7 @@ public class AnalystPageDescription extends Control implements ITitledWidget {
         ControlText descText = new ControlText(
                 this,
                 new Area(8, y, getWidth() - 16, 0),
-                descBody + ChatFormatting.RESET,
+                descBody.toString() + ChatFormatting.RESET,
                 TextJustification.TOP_CENTER
         );
 
