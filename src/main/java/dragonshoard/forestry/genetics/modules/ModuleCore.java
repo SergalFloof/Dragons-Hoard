@@ -15,6 +15,7 @@ import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemAnalyst;
 import dragonshoard.forestry.genetics.item.ItemDatabase;
 import dragonshoard.forestry.genetics.item.ItemMasterRegistry;
+import dragonshoard.forestry.genetics.item.ItemPunnettSquare;
 import dragonshoard.forestry.genetics.item.ItemRegistry;
 import dragonshoard.forestry.genetics.item.ItemSequence;
 import dragonshoard.forestry.genetics.item.ItemSerum;
@@ -50,6 +51,7 @@ public class ModuleCore extends BlankForestryModule {
     public static Item masterRegistry;
     public static ItemSerumArray itemSerumArray;
     public static Item itemGenetics;
+    public static ItemPunnettSquare itemPunnettSquare;
 
 
 @Override
@@ -88,6 +90,10 @@ public void registerItemsAndBlocks() {
     itemSequencer = new ItemSequence();
     GeneticsItemRegistration.register("sequence", itemSequencer);
     Genetics.proxy.registerItem(itemSequencer);
+    
+    itemPunnettSquare = new ItemPunnettSquare();
+    GeneticsItemRegistration.register("punnett_square", itemPunnettSquare);
+    Genetics.proxy.registerItem(itemPunnettSquare);
 
     Binnie.LIQUID.createLiquids(GeneticLiquid.values());
 }
