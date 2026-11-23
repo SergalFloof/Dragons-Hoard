@@ -2,7 +2,6 @@
 package dragonshoard.forestry.botany;
 
 
-import dragonshoard.binnie.core.util.OreDictionaryUtil;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumFertiliserType;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -17,6 +16,7 @@ import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
+import dragonshoard.forestry.core.utils.OreDictUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -343,7 +343,7 @@ public class GardeningManager implements IGardeningManager {
 
     @Override
     public boolean isWeedkiller(ItemStack heldItem) {
-        return OreDictionaryUtil.hasOreName(heldItem, "weedkiller");
+        return OreDictUtil.hasOreName(heldItem, "weedkiller");
     }
 
     @Override

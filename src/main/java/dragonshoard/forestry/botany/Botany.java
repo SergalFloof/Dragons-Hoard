@@ -2,10 +2,10 @@
 package dragonshoard.forestry.botany;
 
 import dragonshoard.binnie.core.BinnieCore;
+
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
-import dragonshoard.binnie.core.network.BinniePacketHandler;
-import dragonshoard.binnie.core.network.IPacketID;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
@@ -13,11 +13,11 @@ import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.botany.genetics.TolerancePh;
 import dragonshoard.forestry.botany.gui.BotanyGUI;
-import dragonshoard.forestry.botany.network.PacketID;
 import dragonshoard.forestry.botany.proxy.Proxy;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.core.proxy.IProxyCore;
+
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
@@ -91,18 +91,8 @@ public class Botany extends BlankModuleContainer {
     }
 
     @Override
-    public IPacketID[] getPacketIDs() {
-        return PacketID.values();
-    }
-
-    @Override
     public IProxyCore getProxy() {
         return proxy;
-    }
-
-    @Override
-    public String getChannel() {
-        return "BOT";
     }
 
     @Override
@@ -111,19 +101,7 @@ public class Botany extends BlankModuleContainer {
     }
 
     @Override
-    protected Class<? extends BinniePacketHandler> getPacketHandler() {
-        return PacketHandler.class;
-    }
-
-    @Override
     public boolean isAvailable() {
         return BinnieCore.isBotanyActive();
-    }
-
-    public static class PacketHandler extends BinniePacketHandler {
-
-        public PacketHandler() {
-            super(Botany.instance);
-        }
     }
 }

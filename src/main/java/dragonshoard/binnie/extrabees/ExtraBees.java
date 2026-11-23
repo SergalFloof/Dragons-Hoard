@@ -1,122 +1,110 @@
+
 package dragonshoard.binnie.extrabees;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.gui.BinnieGUIHandler;
-import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.extrabees.genetics.BeeBreedingSystem;
 import dragonshoard.binnie.extrabees.genetics.gui.analyst.AnalystPagePlugin;
-import dragonshoard.binnie.extrabees.gui.ExtraBeesGUID;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy;
 import dragonshoard.binnie.extrabees.utils.config.ConfigHandler;
 import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
+
 import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.genetics.GeneticsApi;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.proxy.IProxyCore;
-import dragonshoard.forestry.genetics.api.GeneticsApi;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystManager;
+
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
-import java.io.File;
-
-@Mod(
-	modid = ExtraBees.MODID,
-	name = "Binnie's Extra Bees",
-	version = "@VERSION@",
-	acceptedMinecraftVersions = Constants.ACCEPTED_MINECRAFT_VERSIONS,
-	dependencies = "required-after:" + Constants.CORE_MOD_ID
-)
+@Mod(ExtraBees.MODID)
 public class ExtraBees extends BlankModuleContainer {
 
-	public static final String MODID = "extrabees";
+    public static final String MODID = "extrabees";
 
-	@Mod.Instance(MODID)
-	public static ExtraBees instance;
+    public static ExtraBees instance;
 
-	@SidedProxy(clientSide = "dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy", serverSide = "dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy")
-	public static ExtraBeesCommonProxy proxy;
+    public static ExtraBeesCommonProxy proxy;
 
-	public static IBreedingSystem beeBreedingSystem;
+    public static IBreedingSystem beeBreedingSystem;
 
-	public ExtraBees() {
-		super();
-		MinecraftForge.EVENT_BUS.register(ModuleCore.class);
-	}
+    public static ConfigHandler configHandler;
 
-	public static ConfigHandler configHandler;
+    public ExtraBees(final IEventBus modEventBus) {
+        super();
 
-	@Mod.EventHandler
-	public void preInit(final FMLPreInitializationEvent event) {
-		super.preInit(event);
-		File configFile = new File(event.getModConfigurationDirectory(), "forestry/extrabees/main.conf");
-		configHandler = new ConfigHandler(configFile);
-		configHandler.addConfigurable(new ConfigurationMain());
+        instance = this;
 
-		NetworkRegistry.INSTANCE.registerGuiHandler(this, new BinnieGUIHandler(ExtraBeesGUID.values()));
+        proxy = DistExecutor.safeRunForDist(
+                () -> ExtraBeesClientProxy::new,
+                () -> ExtraBeesCommonProxy::new
+        );
 
-		if (BeeManager.beeRoot != null) {
-			beeBreedingSystem = new BeeBreedingSystem();
-			dragonshoard.binnie.GENETICS.registerBreedingSystem(beeBreedingSystem);
-		}
+        MinecraftForge.EVENT_BUS.register(ModuleCore.class);
 
-		IAnalystManager analystManager = GeneticsApi.analystManager;
-		if (analystManager != null) {
-			analystManager.registerAnalystPagePlugin(new AnalystPagePlugin());
-		}
-	}
+        registerLifecycle(modEventBus);
+        modEventBus.addListener(this::onExtraBeesCommonSetup);
 
-	@Mod.EventHandler
-	public void init(final FMLInitializationEvent evt) {
-		super.init(evt);
-		configHandler.reload(true);
-	}
+        configHandler = new ConfigHandler(
+                "forestry/extrabees/main.toml"
+        );
 
-	@Override
-	protected void registerModules() {
+        configHandler.addConfigurable(new ConfigurationMain());
+        configHandler.register();
+    }
 
-	}
+    private void onExtraBeesCommonSetup(
+            final FMLCommonSetupEvent event
+    ) {
+        event.enqueueWork(() -> {
+            if (BeeManager.beeRoot != null) {
+                beeBreedingSystem = new BeeBreedingSystem();
 
-	@Override
-	public boolean isAvailable() {
-		return true;
-	}
+                Binnie.GENETICS.registerBreedingSystem(
+                        beeBreedingSystem
+                );
+            }
 
-	@Override
-	public String getChannel() {
-		return "EB";
-	}
+            IAnalystManager analystManager =
+                    GeneticsApi.analystManager;
 
-	@Override
-	public IProxyCore getProxy() {
-		return proxy;
-	}
+            if (analystManager != null) {
+                analystManager.registerAnalystPagePlugin(
+                        new AnalystPagePlugin()
+                );
+            }
+        });
+    }
 
-	@Override
-	public String getModId() {
-		return Constants.EXTRA_BEES_MOD_ID;
-	}
+    @Override
+    protected void registerModules() {
+    }
 
-	@Override
-	public IBinnieGUID[] getGUIDs() {
-		return ExtraBeesGUID.values();
-	}
+    @Override
+    public boolean isAvailable() {
+        return true;
+    }
 
-	@Override
-	protected Class<? extends BinniePacketHandler> getPacketHandler() {
-		return PacketHandler.class;
-	}
+    @Override
+    public IProxyCore getProxy() {
+        return proxy;
+    }
 
-	public static class PacketHandler extends BinniePacketHandler {
-		public PacketHandler() {
-			super(ExtraBees.instance);
-		}
-	}
+    @Override
+    public String getModId() {
+        return Constants.EXTRA_BEES_MOD_ID;
+    }
+
+    @Override
+    public IBinnieGUID[] getGUIDs() {
+        return dragonshoard.binnie.extrabees.gui.ExtraBeesGUID.values();
+    }
 }

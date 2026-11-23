@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.modules;
 
-;
+
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.util.RecipeUtil;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.modules.ForestryModule;
@@ -19,18 +19,36 @@ import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+
 @ForestryModule(
     moduleID = BotanyModuleUIDs.FARMING,
     containerID = Constants.BOTANY_MOD_ID,
     name = "Farming",
     unlocalizedDescription = "botany.module.farming"
 )
-public class ModuleFarming extends BlankModule {
+public class ModuleFarming extends BlankForestryModule {
 
     public ItemInsulatedTube insulatedTube;
 
     public ModuleFarming() {
-        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.FARMING);
+        super();
+    }
+    
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        ForestryModuleUids.CORE
+                ),
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.CORE
+                )
+        );
     }
 
     @Override

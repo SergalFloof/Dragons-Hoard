@@ -7,7 +7,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -31,16 +30,6 @@ public class ItemMisc extends ItemCore {
         this(tab, items, "misc");
     }
 
-    @Override
-    public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> stacks) {
-        if (tab == this.creativeTab) {
-            for (IItemMiscProvider item : this.items) {
-                if (item.isActive()) {
-                    stacks.add(getStack(item, 1));
-                }
-            }
-        }
-    }
 
     private IItemMiscProvider getItem(int damage) {
         if (damage < 0 || damage >= this.items.length) {

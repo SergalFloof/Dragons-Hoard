@@ -16,7 +16,6 @@ import dragonshoard.forestry.core.network.IPacketRegistry;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.database.network.PacketRegistryDatabase;
-import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;

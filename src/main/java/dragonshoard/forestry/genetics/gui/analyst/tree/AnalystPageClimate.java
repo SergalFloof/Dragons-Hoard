@@ -128,7 +128,7 @@ public class AnalystPageClimate<T extends IIndividual> extends Control implement
                     )
                     || !Tolerance.canTolerate(
                             humid,
-                            EnumHumidity.getFromValue(biome.getDownfall()),
+                            EnumHumidity.getFromValue(biome.getModifiedClimateSettings().downfall()),
                             humidTol
                     )) {
                 continue;

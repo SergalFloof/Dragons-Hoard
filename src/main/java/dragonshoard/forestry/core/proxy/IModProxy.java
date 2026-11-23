@@ -1,17 +1,16 @@
+
 package dragonshoard.forestry.core.proxy;
 
-import dragonshoard.binnie.core.network.packet.MessageBase;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
-
 public interface IModProxy extends IProxyCore {
-	void openGui(final IBinnieGUID p0, final Player p1, final BlockPos pos);
 
-	void sendToAll(final MessageBase p0);
-
-	void sendToPlayer(final MessageBase p0, final Player p1);
-
-	void sendToServer(final MessageBase p0);
+    void openGui(
+            IBinnieGUID id,
+            Player player,
+            BlockPos pos
+    );
 }

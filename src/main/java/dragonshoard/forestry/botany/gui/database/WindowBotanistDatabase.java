@@ -21,6 +21,7 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;

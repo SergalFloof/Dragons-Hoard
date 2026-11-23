@@ -1,11 +1,30 @@
+
 package dragonshoard.forestry.botany.modules;
 
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
-import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.util.OreDictionaryUtil;
-import dragonshoard.binnie.core.util.RecipeUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.BonemealEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumFertiliserType;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -13,7 +32,9 @@ import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
 import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.modules.ForestryModule;
+
 import dragonshoard.forestry.botany.Botany;
+import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.core.BotanyCore;
@@ -22,31 +43,14 @@ import dragonshoard.forestry.botany.items.ItemSoil;
 import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.botany.items.ItemWeed;
-import dragonshoard.forestry.botany.tile.TileCeramic;
-import dragonshoard.forestry.botany.tile.TileCeramicBrick;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+
+import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.RecipeUtil;
+import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.registration.ItemRegistration;
-
-import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tiers;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlockEntity;
-
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.BonemealEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import java.util.Locale;
-import java.util.Map;
 
 @ForestryModule(
         moduleID = BotanyModuleUIDs.GARDENING,
@@ -54,7 +58,7 @@ import java.util.Map;
         name = "Gardening",
         unlocalizedDescription = "botany.module.gardening"
 )
-public class ModuleGardening extends BlankModule {
+public class ModuleGardening extends BlankForestryModule {
 
     public static BlockPlant plant;
 
@@ -74,8 +78,14 @@ public class ModuleGardening extends BlankModule {
     public static ItemSoilMeter soilMeter;
     public static ItemMisc misc;
 
-    public ModuleGardening() {
-        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.CORE);
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.CORE
+                )
+        );
     }
 
     @Override
@@ -88,7 +98,11 @@ public class ModuleGardening extends BlankModule {
 
         soilNoWeed = new BlockSoil(EnumSoilType.SOIL, "soil_no_weed", true);
         loamNoWeed = new BlockSoil(EnumSoilType.LOAM, "loam_no_weed", true);
-        flowerbedNoWeed = new BlockSoil(EnumSoilType.FLOWERBED, "flowerbed_no_weed", true);
+        flowerbedNoWeed = new BlockSoil(
+                EnumSoilType.FLOWERBED,
+                "flowerbed_no_weed",
+                true
+        );
 
         soilMeter = new ItemSoilMeter();
 
@@ -99,7 +113,7 @@ public class ModuleGardening extends BlankModule {
         trowelGold = new ItemTrowel(Tiers.GOLD, "gold");
 
         misc = new ItemMisc(
-                dragonshoard.forestry.botany.CreativeTabBotany.INSTANCE,
+                CreativeTabBotany.INSTANCE.get(),
                 BotanyItems.values()
         );
 
@@ -111,7 +125,10 @@ public class ModuleGardening extends BlankModule {
 
         Botany.proxy.registerBlock(soilNoWeed, new ItemSoil(soilNoWeed));
         Botany.proxy.registerBlock(loamNoWeed, new ItemSoil(loamNoWeed));
-        Botany.proxy.registerBlock(flowerbedNoWeed, new ItemSoil(flowerbedNoWeed));
+        Botany.proxy.registerBlock(
+                flowerbedNoWeed,
+                new ItemSoil(flowerbedNoWeed)
+        );
 
         Botany.proxy.registerItem(soilMeter);
 
@@ -123,15 +140,8 @@ public class ModuleGardening extends BlankModule {
 
         Botany.proxy.registerItem(misc);
 
-        BinnieCore.getBinnieProxy().registerTileEntity(
-                TileCeramic.class,
-                new ResourceLocation("botany", "tile.ceramic")
-        );
-
-        BinnieCore.getBinnieProxy().registerTileEntity(
-                TileCeramicBrick.class,
-                new ResourceLocation("botany", "tile.ceramic_brick")
-        );
+        // Ceramic block entities are registered centrally by
+        // BotanyBlockEntityRegistration. Do not register them here again.
     }
 
     @Override
@@ -141,7 +151,9 @@ public class ModuleGardening extends BlankModule {
 
     @Override
     public void doInit() {
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.BOTANY_MOD_ID);
+        RecipeUtil recipeUtil =
+                new RecipeUtil(Constants.BOTANY_MOD_ID);
+
         IGardeningManager gardening = BotanyCore.getGardening();
 
         // Trowels
@@ -271,12 +283,27 @@ public class ModuleGardening extends BlankModule {
                 2
         );
 
-        for (ItemStack stack : OreDictionaryUtil.getOres("dustSulfur")) {
-            gardening.registerFertiliser(
-                    EnumFertiliserType.ACID,
-                    stack,
-                    2
+        // Modern replacement for the old OreDictionary "dustSulfur".
+        ResourceLocation sulfurTagId =
+                ItemStackUtil.getLegacyOreTag("dustSulfur");
+
+        if (sulfurTagId != null) {
+            TagKey<Item> sulfurTag = TagKey.create(
+                    Registries.ITEM,
+                    sulfurTagId
             );
+
+            for (Item sulfurItem : ForgeRegistries.ITEMS.getValues()) {
+                ItemStack sulfurStack = new ItemStack(sulfurItem);
+
+                if (sulfurStack.is(sulfurTag)) {
+                    gardening.registerFertiliser(
+                            EnumFertiliserType.ACID,
+                            sulfurStack,
+                            2
+                    );
+                }
+            }
         }
 
         gardening.registerFertiliser(
@@ -358,7 +385,9 @@ public class ModuleGardening extends BlankModule {
                     Map<EnumFertiliserType, Map<ItemStack, Integer>> fertilisers =
                             gardening.getFertilisers();
 
-                    for (EnumFertiliserType fertiliserType : EnumFertiliserType.values()) {
+                    for (EnumFertiliserType fertiliserType :
+                            EnumFertiliserType.values()) {
+
                         Map<ItemStack, Integer> entries =
                                 fertilisers.get(fertiliserType);
 
@@ -366,19 +395,27 @@ public class ModuleGardening extends BlankModule {
                             continue;
                         }
 
-                        for (Map.Entry<ItemStack, Integer> entry : entries.entrySet()) {
+                        for (Map.Entry<ItemStack, Integer> entry :
+                                entries.entrySet()) {
+
                             ItemStack fertiliser = entry.getKey();
                             int strengthMax = entry.getValue();
 
-                            for (boolean weedkiller : new boolean[]{false, true}) {
+                            for (boolean weedkiller :
+                                    new boolean[] {false, true}) {
+
                                 int numOfBlocks = strengthMax * strengthMax;
 
-                                for (int strength = 1; strength < strengthMax; ++strength) {
+                                for (int strength = 1;
+                                        strength < strengthMax;
+                                        ++strength) {
+
                                     int endPh;
 
                                     if (fertiliserType == EnumFertiliserType.ACID) {
                                         endPh = pH - strength;
-                                    } else if (fertiliserType == EnumFertiliserType.ALKALINE) {
+                                    } else if (fertiliserType
+                                            == EnumFertiliserType.ALKALINE) {
                                         endPh = pH + strength;
                                     } else {
                                         endPh = type.ordinal() + strength;
@@ -405,16 +442,20 @@ public class ModuleGardening extends BlankModule {
                                     if (!start.isEmpty() && !end.isEmpty()) {
                                         end.setCount(numOfBlocks);
 
-                                        Object[] ingredients = new Object[numOfBlocks + 1];
+                                        Object[] ingredients =
+                                                new Object[numOfBlocks + 1];
 
                                         for (int i = 0; i < numOfBlocks; ++i) {
                                             ingredients[i] = start.copy();
                                         }
 
-                                        ingredients[numOfBlocks] = fertiliser.copy();
+                                        ingredients[numOfBlocks] =
+                                                fertiliser.copy();
 
                                         String recipeName =
-                                                fertiliserType.name().toLowerCase(Locale.ENGLISH)
+                                                fertiliserType.name().toLowerCase(
+                                                        Locale.ENGLISH
+                                                )
                                                 + "_fertiliser_moisture" + moisture
                                                 + "_ph" + pH
                                                 + "_type" + type
@@ -486,9 +527,8 @@ public class ModuleGardening extends BlankModule {
             pos = pos.below();
         }
 
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-
-        if (!(level.getBlockState(pos).getBlock() instanceof IBlockSoil soilBlock)) {
+        if (!(level.getBlockState(pos).getBlock()
+                instanceof IBlockSoil soilBlock)) {
             return;
         }
 
@@ -514,7 +554,8 @@ public class ModuleGardening extends BlankModule {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
 
-        if (!(level.getBlockState(pos).getBlock() instanceof IBlockSoil soilBlock)) {
+        if (!(level.getBlockState(pos).getBlock()
+                instanceof IBlockSoil soilBlock)) {
             return;
         }
 

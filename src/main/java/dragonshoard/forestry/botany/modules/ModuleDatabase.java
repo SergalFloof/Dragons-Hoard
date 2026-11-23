@@ -1,25 +1,41 @@
+
 package dragonshoard.forestry.botany.modules;
 
+import java.util.Set;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.forestry.api.modules.ForestryModule;
-import dragonshoard.forestry.api.recipes.RecipeManagers;
-import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
-import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-public class ModuleDatabase extends BlankModule {
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.botany.Botany;
+import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.ManagerLiquid;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+import dragonshoard.forestry.modules.BlankForestryModule;
+
+@ForestryModule(
+        moduleID = BotanyModuleUIDs.DATABASE,
+        containerID = Constants.BOTANY_MOD_ID,
+        name = "Database",
+        unlocalizedDescription = "botany.module.database"
+)
+public class ModuleDatabase extends BlankForestryModule {
 
     public static ItemDatabaseBotany database;
 
-    public ModuleDatabase() {
-        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.FLOWERS);
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.CORE
+                )
+        );
     }
 
     @Override

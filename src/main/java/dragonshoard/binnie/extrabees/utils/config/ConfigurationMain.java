@@ -8,29 +8,29 @@ public class ConfigurationMain implements IConfigurable {
 
     private static ForgeConfigSpec.BooleanValue canQuarryMineHives;
 
-    private static ForgeConfigSpec.ConfigValue<Float> waterHiveRate;
-    private static ForgeConfigSpec.ConfigValue<Float> rockHiveRate;
-    private static ForgeConfigSpec.ConfigValue<Float> netherHiveRate;
-    private static ForgeConfigSpec.ConfigValue<Float> marbleHiveRate;
+    private static ForgeConfigSpec.DoubleValue waterHiveRate;
+    private static ForgeConfigSpec.DoubleValue rockHiveRate;
+    private static ForgeConfigSpec.DoubleValue netherHiveRate;
+    private static ForgeConfigSpec.DoubleValue marbleHiveRate;
 
     public static boolean isCanQuarryMineHives() {
         return canQuarryMineHives == null || canQuarryMineHives.get();
     }
 
     public static float getWaterHiveRate() {
-        return waterHiveRate == null ? 2.0F : waterHiveRate.get();
+        return waterHiveRate == null ? 2.0F : waterHiveRate.get().floatValue();
     }
 
     public static float getRockHiveRate() {
-        return rockHiveRate == null ? 2.0F : rockHiveRate.get();
+        return rockHiveRate == null ? 2.0F : rockHiveRate.get().floatValue();
     }
 
     public static float getNetherHiveRate() {
-        return netherHiveRate == null ? 2.0F : netherHiveRate.get();
+        return netherHiveRate == null ? 2.0F : netherHiveRate.get().floatValue();
     }
 
     public static float getMarbleHiveRate() {
-        return marbleHiveRate == null ? 2.0F : marbleHiveRate.get();
+        return marbleHiveRate == null ? 2.0F : marbleHiveRate.get().floatValue();
     }
 
     @Override

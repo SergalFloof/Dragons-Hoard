@@ -1,20 +1,24 @@
+
 package dragonshoard.forestry.core.integration.jei;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
+
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IClickableIngredientFactory;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
-
 import mezz.jei.api.registration.IGuiHandlerRegistration;
+import mezz.jei.api.runtime.IClickableIngredient;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import net.minecraftforge.fluids.FluidStack;
 
 import java.util.Optional;
 
@@ -30,23 +34,28 @@ public class CoreJeiPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addGuiContainerHandler(
-            GuiCraftGUI.class,
-            new CoreGuiHandler()
+                GuiCraftGUI.class,
+                new CoreGuiHandler()
         );
     }
 
-    private static class CoreGuiHandler implements IGuiContainerHandler<GuiCraftGUI> {
+    private static class CoreGuiHandler
+            implements IGuiContainerHandler<GuiCraftGUI> {
 
         @Override
-        public Optional<?> getClickableIngredientUnderMouse(
-            IClickableIngredientFactory factory,
-            GuiCraftGUI guiContainer,
-            double mouseX,
-            double mouseY
-        ) {
+        public Optional<? extends IClickableIngredient<?>>
+                getClickableIngredientUnderMouse(
+                        IClickableIngredientFactory factory,
+                        GuiCraftGUI guiContainer,
+                        double mouseX,
+                        double mouseY
+                ) {
+
             IWidget widget = guiContainer.getWidgetUnderMouse();
 
-            if (widget == null || !widget.isVisible() || !widget.isEnabled()) {
+            if (widget == null
+                    || !widget.isVisible()
+                    || !widget.isEnabled()) {
                 return Optional.empty();
             }
 
@@ -59,13 +68,25 @@ public class CoreJeiPlugin implements IModPlugin {
             var position = widget.getAbsolutePosition();
 
             Rect2i area = new Rect2i(
-                position.xPos(),
-                position.yPos(),
-                widget.getWidth(),
-                widget.getHeight()
+                    position.xPos(),
+                    position.yPos(),
+                    widget.getWidth(),
+                    widget.getHeight()
             );
 
-            return factory.createBuilder(ingredient).buildWithArea(area);
+            if (ingredient instanceof ItemStack itemStack) {
+                return factory.createBuilder(itemStack)
+                        .buildWithArea(area);
+            }
+
+            if (ingredient instanceof FluidStack fluidStack) {
+                return factory.createBuilder(
+                        ForgeTypes.FLUID_STACK,
+                        fluidStack
+                ).buildWithArea(area);
+            }
+
+            return Optional.empty();
         }
     }
 }

@@ -118,6 +118,10 @@ public final class LegacyRecipeRegistry {
                 output.copy(),
                 ingredients));
     }
+    public static synchronized void addRecipe(Recipe<?> recipe) {
+        Objects.requireNonNull(recipe, "Recipe cannot be null");
+        RECIPES.put(recipe.getId(), recipe);
+    }
 
     public static synchronized void addSmelting(
             ItemStack input, ItemStack output, float experience) {

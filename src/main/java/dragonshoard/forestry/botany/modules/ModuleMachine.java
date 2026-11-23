@@ -5,15 +5,17 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.BlockMachine;
 import dragonshoard.forestry.core.machines.ItemMachine;
 import dragonshoard.forestry.core.machines.MachineGroup;
-import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.util.RecipeUtil;
+
+import java.util.Set;
 
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.machines.BotanyMachine;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
-
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,12 +30,26 @@ import net.minecraftforge.registries.ForgeRegistries;
         name = "Machines",
         unlocalizedDescription = "botany.module.machines"
 )
-public class ModuleMachine extends BlankModule {
+public class ModuleMachine extends BlankForestryModule {
 
     public static BlockMachine blockMachine;
 
     public ModuleMachine() {
-        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.CORE);
+        super();
+    }
+
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        ForestryModuleUids.CORE
+                ),
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.CORE
+                )
+        );
     }
 
     @Override

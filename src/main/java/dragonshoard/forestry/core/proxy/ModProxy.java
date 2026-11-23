@@ -1,20 +1,18 @@
+
 package dragonshoard.forestry.core.proxy;
 
 import javax.annotation.Nullable;
 
 import com.google.common.base.Preconditions;
 
-import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.binnie.core.network.packet.MessageBase;
 import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
+
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.network.PacketDistributor;
 
 public class ModProxy implements IModProxy {
 
@@ -25,7 +23,11 @@ public class ModProxy implements IModProxy {
     }
 
     private AbstractMod getMod() {
-        Preconditions.checkState(mod != null, "Mod has not been set");
+        Preconditions.checkState(
+                mod != null,
+                "Mod has not been set"
+        );
+
         return mod;
     }
 
@@ -47,7 +49,10 @@ public class ModProxy implements IModProxy {
     }
 
     @Override
-    public <B extends Block> void registerBlock(final B block, final BlockItem blockItem) {
+    public <B extends Block> void registerBlock(
+            final B block,
+            final BlockItem blockItem
+    ) {
         registerBlock(block);
         registerItem(blockItem);
     }
@@ -61,37 +66,30 @@ public class ModProxy implements IModProxy {
     }
 
     @Override
-    public void openGui(final IBinnieGUID id, final Player player, final BlockPos pos) {
-        BinnieCore.getBinnieProxy().openGui(getMod(), id.ordinal(), player, pos);
-    }
+    public void openGui(
+            final IBinnieGUID id,
+            final Player player,
+            final BlockPos pos
+    ) {
+        if (getMod().getProxy() instanceof IProxy proxy) {
+            proxy.openGui(
+                    getMod(),
+                    id.ordinal(),
+                    player,
+                    pos
+            );
+            return;
+        }
 
-    @Override
-    public void sendToAll(final MessageBase packet) {
-        getMod().getNetworkWrapper().send(
-            PacketDistributor.ALL.noArg(),
-            packet.GetMessage()
+        throw new IllegalStateException(
+                "The mod proxy does not support GUI opening."
         );
     }
 
-    @Override
-    public void sendToPlayer(final MessageBase packet, final Player player) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            getMod().getNetworkWrapper().send(
-                PacketDistributor.PLAYER.with(() -> serverPlayer),
-                packet.GetMessage()
-            );
-        }
-    }
-
-    @Override
-    public void sendToServer(final MessageBase packet) {
-        getMod().getNetworkWrapper().sendToServer(packet.GetMessage());
-    }
-
     public void registerModel(
-        final Item item,
-        final int meta,
-        final net.minecraft.client.resources.model.ModelResourceLocation modelResourceLocation
+            final Item item,
+            final int meta,
+            final net.minecraft.client.resources.model.ModelResourceLocation modelResourceLocation
     ) {
         // Model registration is handled by the client model system.
     }

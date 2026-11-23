@@ -1,6 +1,6 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
-;
+
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;

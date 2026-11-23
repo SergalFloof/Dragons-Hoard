@@ -1,8 +1,6 @@
 package dragonshoard.forestry.botany.proxy;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.models.ModelManager;
-
+import dragonshoard.forestry.core.models.ModelManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
 
@@ -12,8 +10,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 @OnlyIn(Dist.CLIENT)
 public class ProxyClient extends Proxy implements IBotanyProxy {
 
-    public static final ModelManager MODEL_MANAGER =
-            new ModelManager(Constants.BOTANY_MOD_ID);
+	public static final ModelManager MODEL_MANAGER =
+	        ModelManager.getInstance();
 
     @Override
     public Item registerItem(Item item) {

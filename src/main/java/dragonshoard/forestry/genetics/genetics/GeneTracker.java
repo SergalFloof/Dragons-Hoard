@@ -9,17 +9,18 @@ import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.Gene;
-import dragonshoard.forestry.core.network.packets.PacketGeneTrackerSync;
+import dragonshoard.forestry.core.network.packets.PacketGenomeTrackerSync;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -43,18 +44,23 @@ public class GeneTracker extends SavedData {
 
     @Nullable
     protected static GeneTracker getCommonTracker(Player player) {
-        return getTracker(player.level(), null);
+        if (!(player.level() instanceof ServerLevel serverLevel)) {
+            return null;
+        }
+
+        return getTracker(serverLevel, null);
     }
 
-    public static GeneTracker getTracker(Level world, @Nullable GameProfile player) {
+    public static GeneTracker getTracker(
+            ServerLevel world,
+            @Nullable GameProfile player
+    ) {
         String filename = "GeneTracker."
                 + (player == null ? "common" : player.getId());
 
         return world.getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(
-                        () -> new GeneTracker(filename, player),
-                        nbt -> load(nbt, player)
-                ),
+                nbt -> load(nbt, player),
+                () -> new GeneTracker(filename, player),
                 filename
         );
     }
@@ -77,7 +83,7 @@ public class GeneTracker extends SavedData {
         writeToNBT(nbt);
 
         NetworkUtil.sendToPlayer(
-                new PacketGeneTrackerSync(nbt),
+                new PacketGenomeTrackerSync(nbt),
                 serverPlayer
         );
     }

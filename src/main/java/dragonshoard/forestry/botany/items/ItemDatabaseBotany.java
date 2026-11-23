@@ -4,7 +4,7 @@ package dragonshoard.forestry.botany.items;
 import dragonshoard.forestry.api.core.gui.IGuiItem;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.gui.BotanyGUI;
-import dragonshoard.forestry.database.ModuleDatabase;
+import dragonshoard.forestry.botany.modules.ModuleDatabase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;

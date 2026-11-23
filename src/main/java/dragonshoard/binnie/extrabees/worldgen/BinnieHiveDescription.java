@@ -119,7 +119,7 @@ public enum BinnieHiveDescription implements IHiveDescription {
     }
 
     public String getName() {
-        return hiveType.getName();
+        return hiveType.getSerializedName();
     }
 
     @Override

@@ -1,45 +1,17 @@
+
 package dragonshoard.forestry.botany.modules;
 
+import java.awt.Color;
+import java.lang.reflect.Method;
+import java.util.Set;
+import java.util.function.Predicate;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.modules.BlankModule;
-import dragonshoard.binnie.core.util.RecipeUtil;
-import dragonshoard.binnie.core.util.TileUtil;
-
-import dragonshoard.forestry.api.apiculture.FlowerManager;
-import dragonshoard.forestry.api.botany.BotanyAPI;
-import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
-import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
-import dragonshoard.forestry.api.botany.genetics.IFlower;
-import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
-import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
-import dragonshoard.forestry.api.genetics.AlleleManager;
-import dragonshoard.forestry.api.genetics.IChromosomeType;
-import dragonshoard.forestry.api.modules.ForestryModule;
-import dragonshoard.forestry.api.storage.BackpackManager;
-import dragonshoard.forestry.api.storage.IBackpackInterface;
-import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.botany.blocks.BlockFlower;
-import dragonshoard.forestry.botany.core.BotanyCore;
-import dragonshoard.forestry.botany.genetics.FlowerBreedingSystem;
-import dragonshoard.forestry.botany.genetics.FlowerColorMutations;
-import dragonshoard.forestry.botany.genetics.FlowerDefinition;
-import dragonshoard.forestry.botany.genetics.FlowerFactory;
-import dragonshoard.forestry.botany.genetics.allele.AlleleEffectNone;
-import dragonshoard.forestry.botany.items.ItemFlowerGE;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
-import dragonshoard.forestry.botany.tile.TileEntityFlower;
-import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
-import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
-import dragonshoard.forestry.modules.ForestryModuleUids;
-import dragonshoard.forestry.storage.BackpackDefinition;
+import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -56,10 +28,42 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import javax.annotation.Nullable;
-import java.awt.Color;
-import java.lang.reflect.Method;
-import java.util.function.Predicate;
+import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.api.apiculture.FlowerManager;
+import dragonshoard.forestry.api.botany.BotanyAPI;
+import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
+import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
+import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.storage.BackpackManager;
+import dragonshoard.forestry.api.storage.IBackpackInterface;
+
+import dragonshoard.forestry.botany.Botany;
+import dragonshoard.forestry.botany.blocks.BlockFlower;
+import dragonshoard.forestry.botany.core.BotanyCore;
+import dragonshoard.forestry.botany.genetics.FlowerBreedingSystem;
+import dragonshoard.forestry.botany.genetics.FlowerColorMutations;
+import dragonshoard.forestry.botany.genetics.FlowerDefinition;
+import dragonshoard.forestry.botany.genetics.FlowerFactory;
+import dragonshoard.forestry.botany.genetics.allele.AlleleEffectNone;
+import dragonshoard.forestry.botany.items.ItemFlowerGE;
+import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.botany.tile.TileEntityFlower;
+
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+import dragonshoard.forestry.core.tiles.TileUtil;
+import dragonshoard.forestry.core.utils.RecipeUtil;
+import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.storage.BackpackDefinition;
 
 @ForestryModule(
         moduleID = BotanyModuleUIDs.FLOWERS,
@@ -67,7 +71,7 @@ import java.util.function.Predicate;
         name = "Flowers",
         unlocalizedDescription = "botany.module.flowers"
 )
-public class ModuleFlowers extends BlankModule {
+public class ModuleFlowers extends BlankForestryModule {
 
     public static final AlleleEffectNone alleleEffectNone =
             new AlleleEffectNone();
@@ -82,13 +86,24 @@ public class ModuleFlowers extends BlankModule {
 
     public static IBreedingSystem flowerBreedingSystem;
 
-    public ModuleFlowers() {
-        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.GARDENING);
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.CORE
+                ),
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.GARDENING
+                )
+        );
     }
 
     @Override
     public void setupAPI() {
         BotanyAPI.flowerFactory = new FlowerFactory();
+
         AlleleManager.alleleRegistry.registerSpeciesRoot(
                 BotanyCore.getFlowerRoot()
         );
@@ -159,9 +174,6 @@ public class ModuleFlowers extends BlankModule {
         Botany.proxy.registerItem(flowerItem);
         Botany.proxy.registerItem(pollen);
         Botany.proxy.registerItem(seed);
-
-       
-        
     }
 
     @Override
@@ -169,6 +181,7 @@ public class ModuleFlowers extends BlankModule {
         MinecraftForge.EVENT_BUS.register(this);
 
         flowerBreedingSystem = new FlowerBreedingSystem();
+
         Binnie.GENETICS.registerBreedingSystem(
                 flowerBreedingSystem
         );
@@ -362,8 +375,7 @@ public class ModuleFlowers extends BlankModule {
 
     @SubscribeEvent
     public void onBonemeal(BonemealEvent event) {
-    	Level level = event.getLevel();
-            
+        Level level = event.getLevel();
 
         TileEntityFlower flowerTile = TileUtil.getTile(
                 level,

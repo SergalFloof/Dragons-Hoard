@@ -16,6 +16,7 @@ import dragonshoard.forestry.core.models.BlankModel;
 import dragonshoard.forestry.core.models.ModelManager;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -131,7 +132,7 @@ public class ExtraBeesClientProxy extends ExtraBeesCommonProxy {
             public BakedModel resolve(
                     BakedModel originalModel,
                     ItemStack stack,
-                    @Nullable Level level,
+                    @Nullable ClientLevel level,
                     @Nullable LivingEntity entity,
                     int seed
             ) {

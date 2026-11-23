@@ -1,9 +1,13 @@
 
 package dragonshoard.forestry.botany.modules;
 
+import java.util.Set;
+
+import net.minecraft.resources.ResourceLocation;
+
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.modules.IForestryModule;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 
 @ForestryModule(
@@ -12,9 +16,15 @@ import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
         name = "Ceramic",
         unlocalizedDescription = "botany.module.ceramic"
 )
-public class ModuleCeramic extends BlankModule {
+public class ModuleCeramic implements IForestryModule {
 
-    public ModuleCeramic() {
-        super(Constants.BOTANY_MOD_ID, BotanyModuleUIDs.CORE);
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.BOTANY_MOD_ID,
+                        BotanyModuleUIDs.CORE
+                )
+        );
     }
 }
