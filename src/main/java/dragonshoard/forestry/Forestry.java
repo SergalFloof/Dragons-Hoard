@@ -38,6 +38,7 @@ import dragonshoard.forestry.core.render.ColourProperties;
 import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.cultivation.ModuleCultivation;
 import dragonshoard.forestry.food.ModuleFood;
+import dragonshoard.forestry.genetics.CreativeTabGenetics;
 import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
@@ -46,6 +47,7 @@ import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.EntityRegistration;
 import dragonshoard.forestry.registration.FluidRegistration;
+import dragonshoard.forestry.registration.GeneticsItemRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LootFunctionRegistration;
 import dragonshoard.forestry.registration.MachineRegistration;
@@ -129,6 +131,7 @@ public class Forestry {
 		// Register items.
 		ItemRegistration.register(modEventBus);
 		BotanyItemRegistration.register(modEventBus);
+		GeneticsItemRegistration.register(modEventBus);
 
 		// Register block entities.
 		BlockEntityRegistration.register(modEventBus);
@@ -228,6 +231,7 @@ public class Forestry {
 
 		CreativeTabForestry.register(modEventBus);
 		CreativeTabBotany.register(modEventBus);
+		CreativeTabGenetics.register(modEventBus);
 
 		// Register common event handlers.
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
