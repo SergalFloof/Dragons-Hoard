@@ -1,275 +1,163 @@
+
 package dragonshoard.binnie.core;
 
-import dragonshoard.binnie.core.config.ConfigurationMain;
-import dragonshoard.binnie.core.config.ConfigurationMods;
-import dragonshoard.forestry.core.gui.BinnieCoreGUI;
-import dragonshoard.binnie.core.gui.BinnieGUIHandler;
-import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
-import dragonshoard.binnie.core.liquid.FluidContainerType;
-import dragonshoard.binnie.core.liquid.ItemFluidContainer;
-import dragonshoard.binnie.core.models.ModelManager;
-import dragonshoard.binnie.core.network.BinnieCorePacketID;
-import dragonshoard.binnie.core.network.BinniePacketHandler;
-import dragonshoard.binnie.core.network.IPacketID;
-import dragonshoard.binnie.core.proxy.BinnieProxy;
-import dragonshoard.binnie.core.triggers.ModuleTrigger;
-import dragonshoard.binnie.core.util.MigrationUtil;
 import com.google.common.base.Preconditions;
+
+import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
+
 import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.api.modules.IModuleContainer;
 import dragonshoard.forestry.core.AbstractMod;
-import dragonshoard.forestry.core.Constants;
-import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.ManagerLiquid;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
-import dragonshoard.forestry.core.items.ItemFieldKit;
-import dragonshoard.forestry.core.items.ItemGenesis;
-import dragonshoard.forestry.core.items.ModuleItems;
 import dragonshoard.forestry.core.machines.MachineGroup;
+import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.machines.storage.ModuleStorage;
-import dragonshoard.forestry.core.modules.ModuleContainer;
-import dragonshoard.forestry.core.proxy.IProxy;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.event.ModelBakeEvent;
-import net.minecraftforge.client.event.TextureStitchEvent;
-import net.minecraftforge.common.MinecraftForge;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.forestry.core.proxy.IProxyCore;
+import dragonshoard.forestry.core.proxy.Proxies;
+import dragonshoard.forestry.core.items.ModuleItems;
+
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fluids.FluidRegistry;
-import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.network.NetworkRegistry;
-import net.minecraftforge.fml.common.registry.GameRegistry;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
-
-@Mod(
-	modid = Constants.CORE_MOD_ID,
-	name = "Binnie Core",
-	version = "@VERSION@",
-	acceptedMinecraftVersions = Constants.ACCEPTED_MINECRAFT_VERSIONS,
-	dependencies = "required-after:forge@[14.23.5.2816,);" +
-		"required-after:forestry@[5.8.2.367,);" +
-		"after:jei@[4.7.8,);"
-)
+@Mod(Constants.CORE_MOD_ID)
 public final class BinnieCore extends AbstractMod {
 
-	private static final List<AbstractMod> modList = new ArrayList<>();
-	@SuppressWarnings("NullableProblems")
-	@Mod.Instance(Constants.CORE_MOD_ID)
-	private static BinnieCore instance;
-	@SuppressWarnings("NullableProblems")
-	@SidedProxy(clientSide = "dragonshoard.binnie.core.proxy.BinnieProxyClient", serverSide = "dragonshoard.binnie.core.proxy.BinnieProxyServer")
-	private static BinnieProxy proxy;
-	@Nullable
-	private static MachineGroup packageCompartment;
-	@Nullable
-	private static ItemGenesis genesis;
-	@Nullable
-	private static ItemFieldKit fieldKit;
-	@Nullable
-	private static ItemFluidContainer glassBottle;
+    /*
+     * Shared managers formerly held by Binnie.java.
+     */
+    public static final ManagerGenetics GENETICS =
+            new ManagerGenetics();
 
-	public BinnieCore() {
-		FluidRegistry.enableUniversalBucket();
-		MinecraftForge.EVENT_BUS.register(this);
-	}
-	
-	public static void register(IEventBus modEventBus) {
-	    Binnie.LIQUID.register(modEventBus);
-	}
+    public static final ManagerLiquid LIQUID =
+            new ManagerLiquid();
 
-	public static MachineGroup getPackageCompartment() {
-		Preconditions.checkState(packageCompartment != null, "packageCompartment has not been init");
-		return packageCompartment;
-	}
+    public static final ManagerMachine MACHINE =
+            new ManagerMachine();
 
-	public static void setPackageCompartment(MachineGroup packageCompartment) {
-		BinnieCore.packageCompartment = packageCompartment;
-	}
+    private static BinnieCore instance;
 
-	public static ItemGenesis getGenesis() {
-		Preconditions.checkState(genesis != null, "genesis has not been init");
-		return genesis;
-	}
+    private static MachineGroup packageCompartment;
 
-	public static void setGenesis(ItemGenesis genesis) {
-		BinnieCore.genesis = genesis;
-	}
+    public BinnieCore(final IEventBus modEventBus) {
+        super();
 
-	public static ItemFieldKit getFieldKit() {
-		Preconditions.checkState(fieldKit != null, "fieldKit has not been init");
-		return fieldKit;
-	}
+        instance = this;
 
-	public static ItemFluidContainer getGlassBottle() {
-		Preconditions.checkState(glassBottle != null, "glassBottle has not been init");
-		return glassBottle;
-	}
+        registerLifecycle(modEventBus);
+    }
 
-	public static void setFieldKit(ItemFieldKit fieldKit) {
-		BinnieCore.fieldKit = fieldKit;
-	}
+    public static BinnieCore getInstance() {
+        return Preconditions.checkNotNull(instance);
+    }
 
-	public static BinnieCore getInstance() {
-		return instance;
-	}
+    public static IProxyCore getBinnieProxy() {
+        return Proxies.common;
+    }
 
-	public static BinnieProxy getBinnieProxy() {
-		return proxy;
-	}
+    public static MachineGroup getPackageCompartment() {
+        return Preconditions.checkNotNull(
+                packageCompartment,
+                "packageCompartment has not been initialized"
+        );
+    }
 
-	public static boolean isLepidopteryActive() {
-		return ForestryAPI.moduleManager.isModuleEnabled("forestry", "lepidopterology");
-	}
+    public static void setPackageCompartment(
+            final MachineGroup packageCompartment
+    ) {
+        BinnieCore.packageCompartment = packageCompartment;
+    }
 
-	public static boolean isApicultureActive() {
-		return ForestryAPI.moduleManager.isModuleEnabled("forestry", "apiculture");
-	}
+    public static boolean isLepidopteryActive() {
+        return ForestryAPI.moduleManager != null
+                && ForestryAPI.moduleManager.isModuleEnabled(
+                        "forestry",
+                        "lepidopterology"
+                );
+    }
 
-	public static boolean isBotanyActive() {
-		return ConfigurationMods.botany;
-	}
+    public static boolean isApicultureActive() {
+        return ForestryAPI.moduleManager != null
+                && ForestryAPI.moduleManager.isModuleEnabled(
+                        "forestry",
+                        "apiculture"
+                );
+    }
 
-	public static boolean isGeneticsActive() {
-		return ConfigurationMods.genetics;
-	}
+    public static boolean isBotanyActive() {
+        return Config.botany;
+    }
 
-	public static boolean isExtraBeesActive() {
-		return ExtraBeesIntegration.isLoaded() && isApicultureActive();
-	}
+    public static boolean isGeneticsActive() {
+        return Config.genetics;
+    }
 
-	public static boolean isExtraTreesActive() {
-		return ConfigurationMods.extraTrees;
-	}
+    public static boolean isExtraBeesActive() {
+        return Config.extraBees
+                && ExtraBeesIntegration.isLoaded()
+                && isApicultureActive();
+    }
 
-	static void registerMod(final AbstractMod mod) {
-		BinnieCore.modList.add(mod);
-	}
+    public static boolean isExtraTreesActive() {
+        return Config.extraTrees;
+    }
 
-	private static List<AbstractMod> getActiveMods() {
-		final List<AbstractMod> list = new ArrayList<>();
-		for (final AbstractMod mod : BinnieCore.modList) {
-			if (mod.isAvailable()) {
-				list.add(mod);
-			}
-		}
-		return list;
-	}
+    /*
+     * Attaches the Binnie liquid registries to the mod event bus.
+     * Liquid definitions must be created before this is called.
+     */
+    public static void register(final IEventBus modEventBus) {
+        LIQUID.register(modEventBus);
+    }
 
-	@Mod.EventHandler
-	public void preInit(final FMLPreInitializationEvent evt) {
-		MinecraftForge.EVENT_BUS.register(Binnie.LIQUID);
-		Binnie.CONFIGURATION.registerConfiguration(ConfigurationMods.class, this);
-		for (IModuleContainer container : ForestryAPI.moduleManager.getContainers()) {
-			if (!(container instanceof ModuleContainer)) {
-				continue;
-			}
-			((ModuleContainer) container).setupAPI();
-		}
-		for (FluidContainerType container : FluidContainerType.getBinnieContainers()) {
-			ItemFluidContainer item = new ItemFluidContainer(container);
-			getProxy().registerItem(item);
-			if (container == FluidContainerType.GLASS) {
-				glassBottle = item;
-			}
-		}
-		for (CoreErrorCode errorCode : CoreErrorCode.values()) {
-			ErrorStateRegistry.registerErrorState(errorCode);
-		}
-		MigrationUtil.RegisterFixable();
-		super.preInit(evt);
-	}
+    @Override
+    protected void registerModules() {
 
-	@Mod.EventHandler
-	public void init(final FMLInitializationEvent evt) {
-		super.init(evt);
-		for (final AbstractMod mod : getActiveMods()) {
-			NetworkRegistry.INSTANCE.registerGuiHandler(mod.getMod(), new BinnieGUIHandler(mod.getGUIDs()));
-		}
-		GameRegistry.registerTileEntity(TileEntityMetadata.class, new ResourceLocation("binniecore:tile.metadata"));
-	}
+        // Register the shared Forestry/Binnie managers.
+        for (ForestryManagerBase manager :
+                ForestryManagerBase.getManagers()) {
+            addModule(manager);
+        }
 
-	@Mod.EventHandler
-	public void postInit(final FMLPostInitializationEvent evt) {
-		super.postInit(evt);
-	}
+        // Register Binnie Core modules.
+        addModule(new ModuleCraftGUI());
+        addModule(new ModuleStorage());
+        addModule(new ModuleItems());
 
-	@Override
-	protected void registerModules() {
-		for (final ManagerBase baseManager : Binnie.MANAGERS) {
-			this.addModule(baseManager);
-		}
-		this.addModule(new ModuleCraftGUI());
-		this.addModule(new ModuleStorage());
-		this.addModule(new ModuleItems());
-		if (ExtraBeesIntegration.isLoaded()) {
-			this.addModule(new ExtraBeesIntegration());
-		}
-	}
+        if (isExtraBeesActive()) {
+            addModule(new ExtraBeesIntegration());
+        }
 
-	@Override
-	public IBinnieGUID[] getGUIDs() {
-		return BinnieCoreGUI.values();
-	}
+        // Register Binnie Core machine error definitions.
+        for (CoreErrorCode errorCode : CoreErrorCode.values()) {
+            ErrorStateRegistry.registerErrorState(errorCode);
+        }
+    }
 
-	@Override
-	public String getChannel() {
-		return "BIN";
-	}
+    @Override
+    public IBinnieGUID[] getGUIDs() {
+        return BinnieCoreGUI.values();
+    }
 
-	@Override
-	public IProxy getProxy() {
-		return proxy;
-	}
+    @Override
+    public IProxyCore getProxy() {
+        return Proxies.common;
+    }
 
-	//Module handling
+    @Override
+    public String getModId() {
+        return Constants.CORE_MOD_ID;
+    }
 
-	@Override
-	public String getModId() {
-		return Constants.CORE_MOD_ID;
-	}
-
-	@Override
-	public IPacketID[] getPacketIDs() {
-		return BinnieCorePacketID.values();
-	}
-
-	@Override
-	public Class<?>[] getConfigs() {
-		return new Class[]{ConfigurationMain.class};
-	}
-
-	@Override
-	protected Class<? extends BinniePacketHandler> getPacketHandler() {
-		return PacketHandler.class;
-	}
-
-	@Override
-	public boolean isAvailable() {
-		return true;
-	}
-
-
-	@SubscribeEvent
-	@SideOnly(Side.CLIENT)
-	public void handleModelBake(ModelBakeEvent event) {
-		ModelManager.registerCustomModels(event);
-	}
-
-	public static class PacketHandler extends BinniePacketHandler {
-		public PacketHandler() {
-			super(BinnieCore.getInstance());
-		}
-	}
+    @Override
+    public boolean isAvailable() {
+        return true;
+    }
 }
