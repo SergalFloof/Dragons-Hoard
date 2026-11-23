@@ -1,3 +1,4 @@
+
 package dragonshoard.forestry.genetics.machine.analyser;
 
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
@@ -7,48 +8,84 @@ import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.genetics.config.ConfigurationMain;
 import dragonshoard.forestry.genetics.machine.GeneticsErrorCode;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
 
 public class AnalyserLogic extends ComponentProcessSetCost implements IProcess {
-	private static final float DYE_PER_TICK = 0.002f;
 
-	public AnalyserLogic(final Machine machine) {
-		super(machine, ConfigurationMain.analyserEnergy, ConfigurationMain.analyserTime);
-	}
+    private static final float DYE_PER_TICK = 0.002f;
 
-	@Override
-	public ErrorState canWork() {
-		if (this.getUtil().isSlotEmpty(Analyser.SLOT_TARGET)) {
-			return new ErrorState(GeneticsErrorCode.ANALYSER_NO_ITEM, Analyser.SLOT_TARGET);
-		}
-		final boolean analysed = ManagerGenetics.isAnalysed(this.getUtil().getStack(Analyser.SLOT_TARGET));
-		if (analysed) {
-			return new ErrorState(GeneticsErrorCode.ANALYSER_ALREADY_ANALYSED, Analyser.SLOT_TARGET);
-		}
-		return super.canWork();
-	}
+    public AnalyserLogic(final Machine machine) {
+        super(
+                machine,
+                ConfigurationMain.analyserEnergy,
+                ConfigurationMain.analyserTime
+        );
+    }
 
-	@Override
-	public ErrorState canProgress() {
-		if (getMachine().getOwner() == null) {
-			return new ErrorState(GeneticsErrorCode.NO_OWNER, Analyser.SLOT_TARGET);
-		}
-		if (this.getUtil().getSlotCharge(Analyser.SLOT_DYE) == 0.0f) {
-			return new ErrorState(GeneticsErrorCode.ANALYSER_INSUFFICIENT_DYE, new int[]{Analyser.SLOT_DYE});
-		}
-		return super.canProgress();
-	}
+    @Override
+    public ErrorState canWork() {
+        if (this.getUtil().isSlotEmpty(Analyser.SLOT_TARGET)) {
+            return new ErrorState(
+                    GeneticsErrorCode.ANALYSER_NO_ITEM,
+                    Analyser.SLOT_TARGET
+            );
+        }
 
-	@Override
-	protected void onFinishTask() {
-		super.onFinishTask();
-		ItemStack itemStack = this.getUtil().getStack(Analyser.SLOT_TARGET);
-		itemStack = ManagerGenetics.analyse(itemStack, getMachine().getWorld(), getMachine().getOwner());
-		this.getInventory().setInventorySlotContents(Analyser.SLOT_TARGET, itemStack);
-	}
+        final boolean analysed = ManagerGenetics.isAnalysed(
+                this.getUtil().getStack(Analyser.SLOT_TARGET)
+        );
 
-	@Override
-	protected void onTickTask() {
-		this.getUtil().useCharge(Analyser.SLOT_DYE, 0.002f);
-	}
+        if (analysed) {
+            return new ErrorState(
+                    GeneticsErrorCode.ANALYSER_ALREADY_ANALYSED,
+                    Analyser.SLOT_TARGET
+            );
+        }
+
+        return super.canWork();
+    }
+
+    @Override
+    public ErrorState canProgress() {
+        if (getMachine().getOwner() == null) {
+            return new ErrorState(
+                    GeneticsErrorCode.NO_OWNER,
+                    Analyser.SLOT_TARGET
+            );
+        }
+
+        if (this.getUtil().getSlotCharge(Analyser.SLOT_DYE) == 0.0f) {
+            return new ErrorState(
+                    GeneticsErrorCode.ANALYSER_INSUFFICIENT_DYE,
+                    new int[]{Analyser.SLOT_DYE}
+            );
+        }
+
+        return super.canProgress();
+    }
+
+    @Override
+    protected void onFinishTask() {
+        super.onFinishTask();
+
+        ItemStack itemStack =
+                this.getUtil().getStack(Analyser.SLOT_TARGET);
+
+        itemStack = ManagerGenetics.analyse(
+                itemStack,
+                getMachine().getWorld(),
+                getMachine().getOwner()
+        );
+
+        this.getUtil().setStack(Analyser.SLOT_TARGET, itemStack);
+    }
+
+    @Override
+    protected void onTickTask() {
+        this.getUtil().useCharge(
+                Analyser.SLOT_DYE,
+                DYE_PER_TICK
+        );
+    }
 }

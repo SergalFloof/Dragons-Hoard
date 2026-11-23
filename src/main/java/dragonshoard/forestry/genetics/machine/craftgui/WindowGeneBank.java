@@ -1,199 +1,392 @@
+
 package dragonshoard.forestry.genetics.machine.craftgui;
 
-import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IBreedingSystem;
-import dragonshoard.binnie.core.api.gui.Alignment;
-import dragonshoard.binnie.core.api.gui.events.EventHandlerOrigin;
-import dragonshoard.binnie.core.gui.events.EventTextEdit;
-import dragonshoard.binnie.core.gui.events.EventValueChanged;
+import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
+import dragonshoard.forestry.api.core.gui.Alignment;
+import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.core.genetics.Gene;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
 import dragonshoard.forestry.core.gui.controls.tab.ControlTabBar;
+import dragonshoard.forestry.core.gui.events.EventTextEdit;
+import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlTabIcon;
 import dragonshoard.forestry.core.gui.window.Panel;
 import dragonshoard.forestry.core.gui.window.WindowMachine;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.genetics.Engineering;
 import dragonshoard.forestry.genetics.genetics.GeneTracker;
-import dragonshoard.forestry.api.genetics.IAllele;
-import dragonshoard.forestry.api.genetics.IChromosomeType;
-import dragonshoard.forestry.core.genetics.BreedingSystem;
-import dragonshoard.forestry.core.genetics.Gene;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
 public class WindowGeneBank extends WindowMachine {
-	//public static IIcon[] iconsDNA;
-	private final boolean master;
-	private ControlGeneScroll genes;
 
-	public WindowGeneBank(EntityPlayer player, IInventory inventory, Side side) {
-		this(player, inventory, side, false);
-	}
+    private final boolean master;
+    private ControlGeneScroll genes;
 
-	public WindowGeneBank(EntityPlayer player, IInventory inventory, Side side, boolean master) {
-		super(320, 224, player, inventory, side);
-		this.master = master;
-	}
+    public WindowGeneBank(
+            final Player player,
+            final Container inventory,
+            final Dist side
+    ) {
+        this(player, inventory, side, false);
+    }
 
-	@Override
-	public void receiveGuiNBTOnServer(EntityPlayer player, String name, NBTTagCompound nbt) {
-		super.receiveGuiNBTOnServer(player, name, nbt);
-		if (name.equals("gene-select")) {
-			Gene gene = new Gene(nbt.getCompoundTag("gene"));
-			ItemStack held = this.getHeldItemStack();
-			ItemStack converted = Engineering.addGene(held, gene);
-			this.getPlayer().inventory.setItemStack(converted);
-			this.getPlayer().inventory.markDirty();
-			if (this.getPlayer() instanceof EntityPlayerMP) {
-				((EntityPlayerMP) this.getPlayer()).sendContainerToPlayer(player.inventoryContainer);
-			}
-		}
-	}
+    public WindowGeneBank(
+            final Player player,
+            final Container inventory,
+            final Dist side,
+            final boolean master
+    ) {
+        super(320, 224, player, inventory, side);
+        this.master = master;
+    }
 
-	@Override
-	public void initialiseServer() {
-		GeneTracker tracker = GeneTracker.getTracker(this.getWorld(), this.getUsername());
-		if (tracker != null) {
-			tracker.synchToPlayer(this.getPlayer());
-		}
-	}
+    @Override
+    public void receiveGuiNBTOnServer(
+            final Player player,
+            final String name,
+            final CompoundTag nbt
+    ) {
+        super.receiveGuiNBTOnServer(player, name, nbt);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void initialiseClient() {
-		super.initialiseClient();
-		this.addEventHandler(EventValueChanged.class, event -> {
-			if (event.getValue() instanceof BreedingSystem) {
-				WindowGeneBank.this.genes.setValue((IBreedingSystem) event.getValue());
-			}
-		});
-		int x = 16;
-		final int y = 32;
-		new ControlPlayerInventory(this, x, y);
-		x += 124;
-		int boxX = x;
-		final int geneBoxWidth = 120;
-		new Panel(this, boxX + 24, 32, geneBoxWidth, 120, MinecraftGUI.PanelType.BLACK);
-		new Panel(this, boxX + 24 + geneBoxWidth, 32, 14, 120, MinecraftGUI.PanelType.GRAY);
-		final ControlScrollableContent<ControlGeneScroll> scroll = new ControlScrollableContent<>(this, boxX + 24 + 2, 34, geneBoxWidth + 10, 116, 12);
-		final ControlTextEdit edit = new ControlTextEdit(this, boxX + 27 + geneBoxWidth - 70, 18, 80, 12);
-		this.addEventHandler(EventTextEdit.class, EventHandlerOrigin.SELF, edit, event -> {
-			String value = event.getValue();
-			if (value == null) {
-				value = "";
-			}
-			WindowGeneBank.this.genes.setFilter(value);
-		});
-		this.genes = new ControlGeneScroll(scroll, 1, 1, geneBoxWidth, 116);
-		scroll.setScrollableContent(this.genes);
-		this.genes.setGenes(dragonshoard.binnie.GENETICS.getFirstActiveSystem());
-		final ControlTabBar<IBreedingSystem> tabBar = new GeneBankTabBar(this, boxX);
-		tabBar.setValue(dragonshoard.binnie.GENETICS.getFirstActiveSystem());
-		boxX -= 8;
-		final ControlTabBar<String> infoTabs = new ControlTabBar<>(this, boxX + 8, 160, 16, 50, Alignment.LEFT, Arrays.asList("Info", "Stats", "Ranking"));
-		final Panel panelProject = new Panel(this, boxX + 24, 160, geneBoxWidth + 20, 50, MinecraftGUI.PanelType.BLACK);
-		int totalGenes = 0;
-		int seqGenes = 0;
-		for (final IBreedingSystem system : dragonshoard.binnie.GENETICS.getActiveSystems()) {
-			final GeneTracker tracker = GeneTracker.getTracker(this.getWorld(), this.getUsername());
-			final Map<IChromosomeType, List<IAllele>> genes = dragonshoard.binnie.GENETICS.getChromosomeMap(system.getSpeciesRoot());
-			for (final Map.Entry<IChromosomeType, List<IAllele>> entry : genes.entrySet()) {
-				totalGenes += entry.getValue().size();
-				for (final IAllele allele : entry.getValue()) {
-					final Gene gene = new Gene(allele, entry.getKey(), system.getSpeciesRoot());
-					if (tracker.isSequenced(gene)) {
-						++seqGenes;
-					}
-				}
-			}
-		}
-		new ControlText(panelProject, new Point(4, 4), "§nFull Genome Project");
-		new ControlText(panelProject, new Point(4, 18), "§oSequenced §r" + seqGenes + '/' + totalGenes + " §oGenes");
-	}
+        if (!name.equals("gene-select")) {
+            return;
+        }
 
-	@Override
-	public String getTitle() {
-		return "Gene Bank";
-	}
+        Gene gene = new Gene(nbt.getCompound("gene"));
 
-	@Override
-	protected String getModId() {
-		return Genetics.instance.getModId();
-	}
+        ItemStack held = player.containerMenu.getCarried();
+        ItemStack converted = Engineering.addGene(held, gene);
 
-	@Override
-	protected String getBackgroundTextureName() {
-		return "GeneBank";
-	}
+        player.containerMenu.setCarried(converted);
+        player.containerMenu.broadcastChanges();
+    }
 
-	public boolean isMaster() {
-		return master;
-	}
+    @Override
+    public void initialiseServer() {
+        GeneTracker tracker = GeneTracker.getTracker(
+                this.getWorld(),
+                this.getUsername()
+        );
 
-	// TODO: why is this unused?
-	public static class ChromosomeType {
-		IChromosomeType chromosome;
-		IBreedingSystem system;
+        tracker.synchToPlayer(this.getPlayer());
+    }
 
-		public ChromosomeType(final IChromosomeType chromosome, final IBreedingSystem system) {
-			this.chromosome = chromosome;
-			this.system = system;
-		}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void initialiseClient() {
+        super.initialiseClient();
 
-		@Override
-		public String toString() {
-			return this.system.getChromosomeName(this.chromosome);
-		}
-	}
+        this.addEventHandler(
+                EventValueChanged.class,
+                event -> {
+                    if (event.getValue() instanceof IBreedingSystem system) {
+                        this.genes.setValue(system);
+                    }
+                }
+        );
 
-	private static class GeneBankTabBar extends ControlTabBar<IBreedingSystem> {
+        int x = 16;
+        final int y = 32;
 
-		public GeneBankTabBar(final WindowGeneBank windowGeneBank, int boxX) {
-			super(windowGeneBank, boxX, 32, 24, 120, Alignment.LEFT, dragonshoard.binnie.GENETICS.getActiveSystems(), (x, y, w, h, value) -> new GeneBankTab(windowGeneBank, x, y, w, h, value));
-		}
+        new ControlPlayerInventory(this, x, y);
+        x += 124;
 
-		private static class GeneBankTab extends ControlTabIcon<IBreedingSystem> {
-			private final WindowGeneBank windowGeneBank;
+        int boxX = x;
+        final int geneBoxWidth = 120;
 
-			public GeneBankTab(WindowGeneBank windowGeneBank, int x, int y, int w, int h, IBreedingSystem value) {
-				super(x, y, w, h, value);
-				this.windowGeneBank = windowGeneBank;
-			}
+        new Panel(
+                this,
+                boxX + 24,
+                32,
+                geneBoxWidth,
+                120,
+                MinecraftGUI.PanelType.BLACK
+        );
 
-			@Override
-			public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
-				tooltip.add(this.getValue().toString());
-				int totalGenes = 0;
-				int seqGenes = 0;
-				final GeneTracker tracker = GeneTracker.getTracker(windowGeneBank.getWorld(), windowGeneBank.getUsername());
-				final Map<IChromosomeType, List<IAllele>> genes = dragonshoard.binnie.GENETICS.getChromosomeMap(this.getValue().getSpeciesRoot());
-				for (final Map.Entry<IChromosomeType, List<IAllele>> entry : genes.entrySet()) {
-					totalGenes += entry.getValue().size();
-					for (final IAllele allele : entry.getValue()) {
-						final Gene gene = new Gene(allele, entry.getKey(), this.getValue().getSpeciesRoot());
-						if (tracker.isSequenced(gene)) {
-							++seqGenes;
-						}
-					}
-				}
-				tooltip.add(seqGenes + '/' + totalGenes + " Genes");
-			}
-		}
-	}
+        new Panel(
+                this,
+                boxX + 24 + geneBoxWidth,
+                32,
+                14,
+                120,
+                MinecraftGUI.PanelType.GRAY
+        );
+
+        final ControlScrollableContent<ControlGeneScroll> scroll =
+                new ControlScrollableContent<>(
+                        this,
+                        boxX + 24 + 2,
+                        34,
+                        geneBoxWidth + 10,
+                        116,
+                        12
+                );
+
+        final ControlTextEdit edit = new ControlTextEdit(
+                this,
+                boxX + 27 + geneBoxWidth - 70,
+                18,
+                80,
+                12
+        );
+
+        this.addEventHandler(
+                EventTextEdit.class,
+                EventHandlerOrigin.SELF,
+                edit,
+                event -> {
+                    String value = event.getValue();
+
+                    if (value == null) {
+                        value = "";
+                    }
+
+                    this.genes.setFilter(value);
+                }
+        );
+
+        this.genes = new ControlGeneScroll(
+                scroll,
+                1,
+                1,
+                geneBoxWidth,
+                116
+        );
+
+        scroll.setScrollableContent(this.genes);
+
+        ManagerGenetics genetics =
+                ForestryManagerBase.getManager(ManagerGenetics.class);
+
+        IBreedingSystem firstSystem = genetics.getFirstActiveSystem();
+
+        this.genes.setGenes(firstSystem);
+
+        final ControlTabBar<IBreedingSystem> tabBar =
+                new GeneBankTabBar(this, boxX);
+
+        tabBar.setValue(firstSystem);
+
+        boxX -= 8;
+
+        new ControlTabBar<>(
+                this,
+                boxX + 8,
+                160,
+                16,
+                50,
+                Alignment.LEFT,
+                Arrays.asList("Info", "Stats", "Ranking")
+        );
+
+        final Panel panelProject = new Panel(
+                this,
+                boxX + 24,
+                160,
+                geneBoxWidth + 20,
+                50,
+                MinecraftGUI.PanelType.BLACK
+        );
+
+        int totalGenes = 0;
+        int seqGenes = 0;
+
+        GeneTracker tracker = GeneTracker.getTracker(
+                this.getWorld(),
+                this.getUsername()
+        );
+
+        for (IBreedingSystem system : genetics.getActiveSystems()) {
+            Map<IChromosomeType, List<IAllele>> chromosomeMap =
+                    genetics.getChromosomeMap(system.getSpeciesRoot());
+
+            for (Map.Entry<IChromosomeType, List<IAllele>> entry
+                    : chromosomeMap.entrySet()) {
+
+                totalGenes += entry.getValue().size();
+
+                for (IAllele allele : entry.getValue()) {
+                    Gene gene = new Gene(
+                            allele,
+                            entry.getKey(),
+                            system.getSpeciesRoot()
+                    );
+
+                    if (tracker.isSequenced(gene)) {
+                        seqGenes++;
+                    }
+                }
+            }
+        }
+
+        new ControlText(
+                panelProject,
+                new Point(4, 4),
+                "§nFull Genome Project"
+        );
+
+        new ControlText(
+                panelProject,
+                new Point(4, 18),
+                "§oSequenced §r"
+                        + seqGenes
+                        + '/'
+                        + totalGenes
+                        + " §oGenes"
+        );
+    }
+
+    @Override
+    public String getTitle() {
+        return "Gene Bank";
+    }
+
+    @Override
+    protected String getModId() {
+        return Genetics.instance.getModId();
+    }
+
+    @Override
+    protected String getBackgroundTextureName() {
+        return "GeneBank";
+    }
+
+    public boolean isMaster() {
+        return this.master;
+    }
+
+    // TODO: why is this unused?
+    public static class ChromosomeType {
+
+        IChromosomeType chromosome;
+        IBreedingSystem system;
+
+        public ChromosomeType(
+                final IChromosomeType chromosome,
+                final IBreedingSystem system
+        ) {
+            this.chromosome = chromosome;
+            this.system = system;
+        }
+
+        @Override
+        public String toString() {
+            return this.system.getChromosomeName(this.chromosome);
+        }
+    }
+
+    private static class GeneBankTabBar
+            extends ControlTabBar<IBreedingSystem> {
+
+        public GeneBankTabBar(
+                final WindowGeneBank windowGeneBank,
+                final int boxX
+        ) {
+            super(
+                    windowGeneBank,
+                    boxX,
+                    32,
+                    24,
+                    120,
+                    Alignment.LEFT,
+                    ForestryManagerBase
+                            .getManager(ManagerGenetics.class)
+                            .getActiveSystems(),
+                    (x, y, w, h, value) ->
+                            new GeneBankTab(
+                                    windowGeneBank,
+                                    x,
+                                    y,
+                                    w,
+                                    h,
+                                    value
+                            )
+            );
+        }
+
+        private static class GeneBankTab
+                extends ControlTabIcon<IBreedingSystem> {
+
+            private final WindowGeneBank windowGeneBank;
+
+            public GeneBankTab(
+                    final WindowGeneBank windowGeneBank,
+                    final int x,
+                    final int y,
+                    final int w,
+                    final int h,
+                    final IBreedingSystem value
+            ) {
+                super(x, y, w, h, value);
+                this.windowGeneBank = windowGeneBank;
+            }
+
+            @Override
+            public void getTooltip(
+                    final Tooltip tooltip,
+                    final TooltipFlag tooltipFlag
+            ) {
+                tooltip.add(this.getValue().toString());
+
+                int totalGenes = 0;
+                int seqGenes = 0;
+
+                GeneTracker tracker = GeneTracker.getTracker(
+                        this.windowGeneBank.getWorld(),
+                        this.windowGeneBank.getUsername()
+                );
+
+                ManagerGenetics genetics =
+                        ForestryManagerBase.getManager(ManagerGenetics.class);
+
+                Map<IChromosomeType, List<IAllele>> chromosomeMap =
+                        genetics.getChromosomeMap(
+                                this.getValue().getSpeciesRoot()
+                        );
+
+                for (Map.Entry<IChromosomeType, List<IAllele>> entry
+                        : chromosomeMap.entrySet()) {
+
+                    totalGenes += entry.getValue().size();
+
+                    for (IAllele allele : entry.getValue()) {
+                        Gene gene = new Gene(
+                                allele,
+                                entry.getKey(),
+                                this.getValue().getSpeciesRoot()
+                        );
+
+                        if (tracker.isSequenced(gene)) {
+                            seqGenes++;
+                        }
+                    }
+                }
+
+                tooltip.add(seqGenes + "/" + totalGenes + " Genes");
+            }
+        }
+    }
 }

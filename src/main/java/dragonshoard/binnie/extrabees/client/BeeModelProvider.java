@@ -1,45 +1,58 @@
+
 package dragonshoard.binnie.extrabees.client;
 
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBeeModelProvider;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.client.renderer.block.model.ModelBakery;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.Locale;
 
+@OnlyIn(Dist.CLIENT)
 public class BeeModelProvider implements IBeeModelProvider {
-	public static final BeeModelProvider instance = new BeeModelProvider();
 
-	@SideOnly(Side.CLIENT)
-	private static final ModelResourceLocation[] models = new ModelResourceLocation[EnumBeeType.values().length];
+    public static final BeeModelProvider instance = new BeeModelProvider();
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void registerModels(Item item, IModelManager manager) {
-		String beeIconDir = "bees/default/";
-		EnumBeeType beeType = BeeManager.beeRoot.getType(new ItemStack(item));
-		if (beeType != null) {
-			String beeTypeNameBase = beeIconDir + beeType.toString().toLowerCase(Locale.ENGLISH);
+    private static final ModelResourceLocation[] models =
+            new ModelResourceLocation[EnumBeeType.values().length];
 
-			models[beeType.ordinal()] = getModelLocation("forestry", beeTypeNameBase);
-			ModelBakery.registerItemVariants(item, new ResourceLocation("forestry:" + beeTypeNameBase));
-		}
-	}
+    private BeeModelProvider() {
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public ModelResourceLocation getModel(EnumBeeType type) {
-		return models[type.ordinal()];
-	}
+    @Override
+    public void registerModels(
+            final Item item,
+            final IModelManager manager
+    ) {
+        String beeIconDirectory = "bees/default/";
 
-	public ModelResourceLocation getModelLocation(String modID, String identifier) {
-		return new ModelResourceLocation(modID + ':' + identifier, "inventory");
-	}
+        EnumBeeType beeType =
+                BeeManager.beeRoot.getType(new ItemStack(item));
+
+        if (beeType != null) {
+            String beeTypeName =
+                    beeIconDirectory
+                            + beeType.toString().toLowerCase(Locale.ENGLISH);
+
+            models[beeType.ordinal()] =
+                    manager.getModelLocation("forestry", beeTypeName);
+
+            manager.registerItemModel(
+                    item,
+                    0,
+                    "forestry",
+                    beeTypeName
+            );
+        }
+    }
+
+    @Override
+    public ModelResourceLocation getModel(final EnumBeeType type) {
+        return models[type.ordinal()];
+    }
 }

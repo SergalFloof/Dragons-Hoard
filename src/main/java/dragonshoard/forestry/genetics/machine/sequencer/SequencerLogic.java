@@ -1,4 +1,7 @@
+
 package dragonshoard.forestry.genetics.machine.sequencer;
+
+import com.google.common.base.Preconditions;
 
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
@@ -10,104 +13,162 @@ import dragonshoard.forestry.genetics.genetics.SequencerItem;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.machine.GeneticsErrorCode;
 
-import com.google.common.base.Preconditions;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class SequencerLogic extends ComponentProcess implements IProcess {
-	public SequencerLogic(final Machine machine) {
-		super(machine);
-	}
 
-	public static float getSequenceStrength(ItemStack stack) {
-		if (stack.isEmpty()) {
-			return 1.0f;
-		}
-		final float mult = 1.0f - stack.getItemDamage() % 6 / 5.0f;
-		return 1.0f - mult * mult * 0.75f;
-	}
+    public SequencerLogic(final Machine machine) {
+        super(machine);
+    }
 
-	@Override
-	public int getProcessLength() {
-		final ItemStack stack = this.getUtil().getStack(Sequencer.SLOT_TARGET);
-		return (int) (ConfigurationMain.sequencerTimeMultiplier * getSequenceStrength(stack));
-	}
+    public static float getSequenceStrength(final ItemStack stack) {
+        if (stack.isEmpty()) {
+            return 1.0F;
+        }
 
-	@Override
-	public int getProcessEnergy() {
-		return this.getProcessLength() * ConfigurationMain.sequencerEnergyMultiplier;
-	}
+        final float multiplier =
+                1.0F - stack.getDamageValue() % 6 / 5.0F;
 
-	@Override
-	public ErrorState canWork() {
-		if (this.getUtil().isSlotEmpty(Sequencer.SLOT_TARGET)) {
-			return new ErrorState(GeneticsErrorCode.SEQUENCER_NO_DNA, 5);
-		}
-		return super.canWork();
-	}
+        return 1.0F - multiplier * multiplier * 0.75F;
+    }
 
-	@Override
-	public ErrorState canProgress() {
-		if (this.getMachine().getOwner() == null) {
-			return new ErrorState(GeneticsErrorCode.NO_OWNER);
-		}
-		if (this.getUtil().getSlotCharge(Sequencer.SLOT_DYE) == 0.0f) {
-			return new ErrorState(GeneticsErrorCode.SEQUENCER_INSUFFICIENT_DYE, Sequencer.SLOT_DYE);
-		}
-		ItemStack stackDone = this.getUtil().getStack(Sequencer.SLOT_DONE);
-		if (!stackDone.isEmpty() && stackDone.getCount() >= 64) {
-			return new ErrorState(GeneticsErrorCode.SEQUENCER_NO_SPACE, new int[]{Sequencer.SLOT_DONE});
-		}
-		return super.canProgress();
-	}
+    @Override
+    public int getProcessLength() {
+        final ItemStack stack =
+                this.getUtil().getStack(Sequencer.SLOT_TARGET);
 
-	@Override
-	protected void onStartTask() {
-		super.onStartTask();
-		final ItemStack item = this.getUtil().getStack(Sequencer.SLOT_TARGET);
-		if (!item.isEmpty()) {
-			final SequencerItem seqItem = SequencerItem.create(item);
-			if (seqItem != null) {
-				final int seq = seqItem.getSequenced();
-				if (seq != 0) {
-					this.setProgress(seq);
-				}
-			}
-		}
-	}
+        return (int) (
+                ConfigurationMain.sequencerTimeMultiplier
+                        * getSequenceStrength(stack)
+        );
+    }
 
-	@Override
-	protected void onFinishTask() {
-		super.onFinishTask();
-		this.updateSequence();
-		ItemStack stack = this.getUtil().getStack(Sequencer.SLOT_TARGET);
-		Preconditions.checkState(!stack.isEmpty());
-		final SequencerItem seqItem = SequencerItem.create(stack);
-		Preconditions.checkState(seqItem != null);
-		GeneTracker.getTracker(this.getMachine().getWorld(), this.getMachine().getOwner()).registerGene(seqItem.getGene());
-		this.getUtil().decreaseStack(Sequencer.SLOT_TARGET, 1);
-		if (this.getUtil().getStack(Sequencer.SLOT_DONE).isEmpty()) {
-			this.getUtil().setStack(Sequencer.SLOT_DONE, GeneticsItems.EmptySequencer.get(1));
-		} else {
-			this.getUtil().decreaseStack(Sequencer.SLOT_DONE, -1);
-		}
-	}
+    @Override
+    public int getProcessEnergy() {
+        return this.getProcessLength()
+                * ConfigurationMain.sequencerEnergyMultiplier;
+    }
 
-	@Override
-	protected void onTickTask() {
-		this.updateSequence();
-		this.getUtil().useCharge(Sequencer.SLOT_DYE, 0.4f * this.getProgressPerTick() / 100.0f);
-	}
+    @Override
+    public ErrorState canWork() {
+        if (this.getUtil().isSlotEmpty(Sequencer.SLOT_TARGET)) {
+            return new ErrorState(
+                    GeneticsErrorCode.SEQUENCER_NO_DNA,
+                    5
+            );
+        }
 
-	private void updateSequence() {
-		final int prog = (int) this.getProgress();
-		final ItemStack item = this.getUtil().getStack(Sequencer.SLOT_TARGET);
-		Preconditions.checkState(!item.isEmpty());
-		final SequencerItem seqItem = SequencerItem.create(item);
-		Preconditions.checkState(seqItem != null);
-		final int seq = seqItem.getSequenced();
-		if (prog != seq) {
-			seqItem.setSequenced(prog);
-			seqItem.writeToItem(item);
-		}
-	}
+        return super.canWork();
+    }
+
+    @Override
+    public ErrorState canProgress() {
+        if (this.getMachine().getOwner() == null) {
+            return new ErrorState(GeneticsErrorCode.NO_OWNER);
+        }
+
+        if (this.getUtil().getSlotCharge(Sequencer.SLOT_DYE) == 0.0F) {
+            return new ErrorState(
+                    GeneticsErrorCode.SEQUENCER_INSUFFICIENT_DYE,
+                    Sequencer.SLOT_DYE
+            );
+        }
+
+        final ItemStack stackDone =
+                this.getUtil().getStack(Sequencer.SLOT_DONE);
+
+        if (!stackDone.isEmpty() && stackDone.getCount() >= 64) {
+            return new ErrorState(
+                    GeneticsErrorCode.SEQUENCER_NO_SPACE,
+                    new int[]{Sequencer.SLOT_DONE}
+            );
+        }
+
+        return super.canProgress();
+    }
+
+    @Override
+    protected void onStartTask() {
+        super.onStartTask();
+
+        final ItemStack item =
+                this.getUtil().getStack(Sequencer.SLOT_TARGET);
+
+        if (!item.isEmpty()) {
+            final SequencerItem sequencerItem =
+                    SequencerItem.create(item);
+
+            if (sequencerItem != null) {
+                final int sequence = sequencerItem.getSequenced();
+
+                if (sequence != 0) {
+                    this.setProgress(sequence);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void onFinishTask() {
+        super.onFinishTask();
+
+        this.updateSequence();
+
+        final ItemStack stack =
+                this.getUtil().getStack(Sequencer.SLOT_TARGET);
+
+        Preconditions.checkState(!stack.isEmpty());
+
+        final SequencerItem sequencerItem =
+                SequencerItem.create(stack);
+
+        Preconditions.checkState(sequencerItem != null);
+
+        GeneTracker.getTracker(
+                this.getMachine().getWorld(),
+                this.getMachine().getOwner()
+        ).registerGene(sequencerItem.getGene());
+
+        this.getUtil().decreaseStack(Sequencer.SLOT_TARGET, 1);
+
+        if (this.getUtil().getStack(Sequencer.SLOT_DONE).isEmpty()) {
+            this.getUtil().setStack(
+                    Sequencer.SLOT_DONE,
+                    GeneticsItems.EmptySequencer.get(1)
+            );
+        } else {
+            this.getUtil().decreaseStack(Sequencer.SLOT_DONE, -1);
+        }
+    }
+
+    @Override
+    protected void onTickTask() {
+        this.updateSequence();
+
+        this.getUtil().useCharge(
+                Sequencer.SLOT_DYE,
+                0.4F * this.getProgressPerTick() / 100.0F
+        );
+    }
+
+    private void updateSequence() {
+        final int progress = (int) this.getProgress();
+
+        final ItemStack item =
+                this.getUtil().getStack(Sequencer.SLOT_TARGET);
+
+        Preconditions.checkState(!item.isEmpty());
+
+        final SequencerItem sequencerItem =
+                SequencerItem.create(item);
+
+        Preconditions.checkState(sequencerItem != null);
+
+        final int sequence = sequencerItem.getSequenced();
+
+        if (progress != sequence) {
+            sequencerItem.setSequenced(progress);
+            sequencerItem.writeToItem(item);
+        }
+    }
 }

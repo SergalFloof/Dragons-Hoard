@@ -1,59 +1,75 @@
+
 package dragonshoard.binnie.extrabees.items;
 
 import dragonshoard.binnie.extrabees.items.types.IEBEnumItem;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.NonNullList;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ItemProduct<E extends IEBEnumItem> extends Item implements IItemModelRegister {
 
-	protected final E[] types;
+    protected final E[] types;
 
-	public ItemProduct(E[] types) {
-		this.setMaxStackSize(64);
-		this.setMaxDamage(0);
-		this.setHasSubtypes(true);
-		this.types = types;
-	}
+    public ItemProduct(E[] types) {
+        super(new Item.Properties().stacksTo(64));
+        this.types = types;
+    }
 
-	public E get(ItemStack stack) {
-		int damage = stack.getItemDamage();
-		if (damage >= 0 && damage < this.types.length) {
-			return this.types[damage];
-		}
-		return this.types[0];
-	}
+    /**
+     * Gets the subtype represented by an ItemStack.
+     */
+    public E get(ItemStack stack) {
+        int damage = stack.getDamageValue();
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemstack) {
-		E item = get(itemstack);
-		return item.getName(itemstack);
-	}
+        if (damage >= 0 && damage < this.types.length) {
+            return this.types[damage];
+        }
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			for (E type : this.types) {
-				if (type.isActive()) {
-					items.add(new ItemStack(this, 1, type.ordinal()));
-				}
-			}
-		}
-	}
+        return this.types[0];
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	@SuppressWarnings("all")
-	public void registerModel(Item item, IModelManager manager) {
-		for (E type : types) {
-			ModelLoader.setCustomModelResourceLocation(item, type.ordinal(), new ModelResourceLocation(getRegistryName(), "inventory"));
-		}
-	}
+    /**
+     * Creates an ItemStack for the specified subtype.
+     */
+    public ItemStack getStack(E type, int amount) {
+        ItemStack stack = new ItemStack(this, amount);
+        stack.setDamageValue(type.ordinal());
+        return stack;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        E type = get(stack);
+        return Component.literal(type.getName(stack));
+    }
+
+    @Override
+    public void fillItemCategory(
+            CreativeModeTab tab,
+            NonNullList<ItemStack> items
+    ) {
+        if (this.isInCreativeTab(tab)) {
+            for (E type : this.types) {
+                if (type.isActive()) {
+                    items.add(getStack(type, 1));
+                }
+            }
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        for (E type : this.types) {
+            manager.registerItemModel(item, type.ordinal());
+        }
+    }
 }

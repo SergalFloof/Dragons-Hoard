@@ -1,167 +1,190 @@
+
 package dragonshoard.forestry.genetics;
 
-import dragonshoard.binnie.core.Binnie;
+import com.google.common.base.Preconditions;
+
 import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
-import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.binnie.core.network.BinniePacketHandler;
 import dragonshoard.binnie.core.network.IPacketID;
 
-import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.genetics.GeneticsApi;
+import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
+import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
-import dragonshoard.forestry.genetics.api.GeneticsApi;
-import dragonshoard.forestry.genetics.api.acclimatiser.IAcclimatiserManager;
-import dragonshoard.forestry.genetics.api.analyst.IAnalystManager;
-import dragonshoard.forestry.genetics.config.ConfigHandler;
-import dragonshoard.forestry.genetics.config.ConfigurationMain;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
-import dragonshoard.forestry.genetics.core.GeneticsPacket;
+
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
 import dragonshoard.forestry.genetics.genetics.TreeBreedingSystem;
 import dragonshoard.forestry.genetics.gui.Icons;
 import dragonshoard.forestry.genetics.gui.analyst.AnalystManager;
 import dragonshoard.forestry.genetics.gui.analyst.GeneticsProducePlugin;
-import dragonshoard.forestry.genetics.item.ItemPunnettSquare;
 import dragonshoard.forestry.genetics.machine.GeneticsErrorCode;
 import dragonshoard.forestry.genetics.machine.acclimatiser.AcclimatiserManager;
 import dragonshoard.forestry.genetics.machine.sequencer.Sequencer;
 import dragonshoard.forestry.genetics.proxy.Proxy;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.SidedProxy;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import dragonshoard.forestry.genetics.proxy.ProxyClient;
+import dragonshoard.forestry.genetics.proxy.ProxyServer;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 import javax.annotation.Nullable;
-import java.io.File;
 
-@Mod(
-	modid = Constants.GENETICS_MOD_ID,
-	name = "Binnie's Genetics",
-	version = "@VERSION@",
-	acceptedMinecraftVersions = Constants.ACCEPTED_MINECRAFT_VERSIONS,
-	dependencies = "required-after:" + Constants.CORE_MOD_ID
-)
 public class Genetics extends BlankModuleContainer {
-	@Mod.Instance(Constants.GENETICS_MOD_ID)
-	public static Genetics instance;
-	@SidedProxy(clientSide = "dragonshoard.binnie.genetics.proxy.ProxyClient", serverSide = "dragonshoard.binnie.genetics.proxy.ProxyServer")
-	public static Proxy proxy;
-	@Nullable
-	private static IAnalystManager analystManager;
-	@Nullable
-	private static IAcclimatiserManager acclimatiserManager;
-	@Nullable
-	private static Icons icons;
 
-	public static ConfigHandler configHandler;
+    public static Genetics instance;
 
-	public static IAnalystManager getAnalystManager() {
-		Preconditions.checkNotNull(analystManager);
-		return analystManager;
-	}
+    public static Proxy proxy = DistExecutor.safeRunForDist(
+            () -> ProxyClient::new,
+            () -> ProxyServer::new
+    );
 
-	public static IAcclimatiserManager getAcclimatiserManager() {
-		Preconditions.checkNotNull(acclimatiserManager);
-		return acclimatiserManager;
-	}
+    @Nullable
+    private static IAnalystManager analystManager;
 
-	public static Icons getIcons() {
-		Preconditions.checkNotNull(icons);
-		return icons;
-	}
+    @Nullable
+    private static IAcclimatiserManager acclimatiserManager;
 
-	@Mod.EventHandler
-	public void preInit(FMLPreInitializationEvent evt) {
-		File configFile = new File(evt.getModConfigurationDirectory(), "forestry/genetics/main.conf");
-		configHandler = new ConfigHandler(configFile);
-		configHandler.addConfigurable(new ConfigurationMain());
+    @Nullable
+    private static Icons icons;
 
+    public Genetics(final IEventBus modEventBus) {
+        super();
 
-		if (TreeManager.treeRoot != null) {
-			TreeBreedingSystem treeBreedingSystem = new TreeBreedingSystem();
-			dragonshoard.binnie.GENETICS.registerBreedingSystem(treeBreedingSystem);
-		}
+        instance = this;
 
-		proxy.registerItem(new ItemPunnettSquare());
-		super.preInit(evt);
+        registerLifecycle(modEventBus);
+        modEventBus.addListener(this::onGeneticsCommonSetup);
+    }
 
-		GeneticsTexture.dnaIcon = ForestryResourceManager.getInstance().getItemSprite(Genetics.instance, "dna");
-		Sequencer.fxSeqA = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.a");
-		Sequencer.fxSeqG = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.g");
-		Sequencer.fxSeqT = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.t");
-		Sequencer.fxSeqC = ForestryResourceManager.getInstance().getBlockSprite(Genetics.instance, "fx/sequencer.c");
+    public static IAnalystManager getAnalystManager() {
+        return Preconditions.checkNotNull(analystManager);
+    }
 
-		AnalystManager analystManager = new AnalystManager();
-		Genetics.analystManager = GeneticsApi.analystManager = analystManager;
-		AcclimatiserManager acclimatiserManager = new AcclimatiserManager();
-		Genetics.acclimatiserManager = GeneticsApi.acclimatiserManager = acclimatiserManager;
+    public static IAcclimatiserManager getAcclimatiserManager() {
+        return Preconditions.checkNotNull(acclimatiserManager);
+    }
 
-		analystManager.registerProducePlugin(new GeneticsProducePlugin());
+    public static Icons getIcons() {
+        return Preconditions.checkNotNull(icons);
+    }
 
-		Genetics.icons = new Icons();
+    private void onGeneticsCommonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            if (TreeManager.treeRoot != null) {
+                TreeBreedingSystem treeBreedingSystem =
+                        new TreeBreedingSystem();
 
-		for (GeneticsErrorCode errorCode : GeneticsErrorCode.values()) {
-			ErrorStateRegistry.registerErrorState(errorCode);
-		}
-	}
+                ForestryManagerBase
+                        .getManager(ManagerGenetics.class)
+                        .registerBreedingSystem(treeBreedingSystem);
+            }
 
-	@Mod.EventHandler
-	public void init(FMLInitializationEvent evt) {
-		super.init(evt);
-		configHandler.reload(true);
-	}
+            AnalystManager analystManager = new AnalystManager();
 
-	@Mod.EventHandler
-	public void postInit(FMLPostInitializationEvent evt) {
-		super.postInit(evt);
-	}
+            Genetics.analystManager =
+                    GeneticsApi.analystManager = analystManager;
 
-	@Override
-	protected void registerModules() {
-	}
+            AcclimatiserManager acclimatiserManager =
+                    new AcclimatiserManager();
 
-	@Override
-	public IBinnieGUID[] getGUIDs() {
-		return GeneticsGUI.values();
-	}
+            Genetics.acclimatiserManager =
+                    GeneticsApi.acclimatiserManager = acclimatiserManager;
 
-	@Override
-	public IPacketID[] getPacketIDs() {
-		return GeneticsPacket.values();
-	}
+            analystManager.registerProducePlugin(
+                    new GeneticsProducePlugin()
+            );
 
-	@Override
-	public String getChannel() {
-		return "GEN";
-	}
+            Genetics.icons = new Icons();
 
-	@Override
-	public IProxyCore getProxy() {
-		return Genetics.proxy;
-	}
+            for (GeneticsErrorCode errorCode : GeneticsErrorCode.values()) {
+                ErrorStateRegistry.registerErrorState(errorCode);
+            }
 
-	@Override
-	public String getModId() {
-		return Constants.GENETICS_MOD_ID;
-	}
+            DistExecutor.unsafeRunWhenOn(
+                    Dist.CLIENT,
+                    () -> this::initializeClientResources
+            );
+        });
+    }
 
-	@Override
-	protected Class<? extends BinniePacketHandler> getPacketHandler() {
-		return PacketHandler.class;
-	}
+    @OnlyIn(Dist.CLIENT)
+    private void initializeClientResources() {
+        GeneticsTexture.dnaIcon =
+                ForestryResourceManager.getInstance()
+                        .getItemSprite(this, "dna");
 
-	@Override
-	public boolean isAvailable() {
-		return BinnieCore.isGeneticsActive();
-	}
+        Sequencer.fxSeqA =
+                ForestryResourceManager.getInstance()
+                        .getBlockSprite(this, "fx/sequencer.a");
 
-	public static class PacketHandler extends BinniePacketHandler {
-		public PacketHandler() {
-			super(Genetics.instance);
-		}
-	}
+        Sequencer.fxSeqG =
+                ForestryResourceManager.getInstance()
+                        .getBlockSprite(this, "fx/sequencer.g");
+
+        Sequencer.fxSeqT =
+                ForestryResourceManager.getInstance()
+                        .getBlockSprite(this, "fx/sequencer.t");
+
+        Sequencer.fxSeqC =
+                ForestryResourceManager.getInstance()
+                        .getBlockSprite(this, "fx/sequencer.c");
+    }
+
+    @Override
+    protected void registerModules() {
+    }
+
+    @Override
+    public IBinnieGUID[] getGUIDs() {
+        return GeneticsGUI.values();
+    }
+
+    @Override
+    public IPacketID[] getPacketIDs() {
+        return GeneticsPacket.values();
+    }
+
+    @Override
+    public String getChannel() {
+        return "GEN";
+    }
+
+    @Override
+    public IProxyCore getProxy() {
+        return proxy;
+    }
+
+    @Override
+    public String getModId() {
+        return Constants.GENETICS_MOD_ID;
+    }
+
+    @Override
+    protected Class<? extends BinniePacketHandler> getPacketHandler() {
+        return PacketHandler.class;
+    }
+
+    @Override
+    public boolean isAvailable() {
+        return BinnieCore.isGeneticsActive();
+    }
+
+    public static class PacketHandler extends BinniePacketHandler {
+
+        public PacketHandler() {
+            super(Genetics.instance);
+        }
+    }
 }

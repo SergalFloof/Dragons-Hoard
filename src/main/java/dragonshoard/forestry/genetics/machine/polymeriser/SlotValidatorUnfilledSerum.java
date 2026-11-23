@@ -1,10 +1,10 @@
 package dragonshoard.forestry.genetics.machine.polymeriser;
 
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.api.genetics.IItemChargeable;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.genetics.api.IItemChargeable;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.modules.ModuleMachine;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorUnfilledSerum extends SlotValidator {
 	public SlotValidatorUnfilledSerum() {

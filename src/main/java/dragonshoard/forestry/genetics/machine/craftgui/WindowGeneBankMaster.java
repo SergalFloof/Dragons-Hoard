@@ -1,11 +1,18 @@
+
 package dragonshoard.forestry.genetics.machine.craftgui;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraftforge.fml.relauncher.Side;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
+
+import net.minecraftforge.api.distmarker.Dist;
 
 public class WindowGeneBankMaster extends WindowGeneBank {
-	public WindowGeneBankMaster(final EntityPlayer player, final IInventory inventory, final Side side) {
-		super(player, inventory, side, true);
-	}
+
+    public WindowGeneBankMaster(
+            final Player player,
+            final Container inventory,
+            final Dist side
+    ) {
+        super(player, inventory, side, true);
+    }
 }

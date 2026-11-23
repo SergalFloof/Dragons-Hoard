@@ -1,6 +1,6 @@
 package dragonshoard.binnie.extrabees.genetics;
 
-import dragonshoard.binnie.core.genetics.AlleleHelper;
+
 import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
@@ -9,6 +9,7 @@ import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
 import dragonshoard.forestry.core.genetics.IBranchDefinition;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 
 import java.util.Arrays;

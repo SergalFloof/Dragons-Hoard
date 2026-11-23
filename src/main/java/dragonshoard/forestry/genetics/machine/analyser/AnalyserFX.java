@@ -1,99 +1,105 @@
+
 package dragonshoard.forestry.genetics.machine.analyser;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.utils.EntityItemRenderer;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.ParticleManager;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.Random;
+import com.mojang.blaze3d.vertex.PoseStack;
 
-public class AnalyserFX extends MachineComponent implements IRender.DisplayTick, IRender.Render, INetwork.TilePacketSync {
-	private final EntityItemRenderer entityItemRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-	public AnalyserFX(final IMachine machine) {
-		super(machine);
-		this.entityItemRenderer = new EntityItemRenderer();
-	}
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onDisplayTick(World world, BlockPos pos, Random rand) {
-		if (this.getUtil().getProcess().isInProgress()) {
-			final ParticleManager effectRenderer = BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer;
-			effectRenderer.addEffect(new AnalyserParticle(world, pos, rand));
-		}
-	}
+public class AnalyserFX extends MachineComponent
+        implements IRender.DisplayTick, IRender.Render,
+        INetwork.TilePacketSync {
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void renderInWorld(final double x, final double y, final double z) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final ItemStack itemstack = this.getUtil().getStack(6);
-		World world = this.getMachine().getWorld();
-		this.entityItemRenderer.renderInWorld(itemstack, world, x + 0.5f, y + 0.8f, z + 0.5f);
-	}
+    private final EntityItemRenderer entityItemRenderer;
 
-	@Override
-	public void syncToNBT(final NBTTagCompound nbt) {
-		final NBTTagCompound item = new NBTTagCompound();
-		final ItemStack stack = this.getUtil().getStack(6);
-		if (!stack.isEmpty()) {
-			stack.writeToNBT(item);
-			nbt.setTag("item", item);
-		}
-	}
+    public AnalyserFX(final IMachine machine) {
+        super(machine);
+        this.entityItemRenderer = new EntityItemRenderer();
+    }
 
-	@Override
-	public void syncFromNBT(final NBTTagCompound nbt) {
-		if (nbt.hasKey("item")) {
-			this.getUtil().setStack(6, new ItemStack(nbt.getCompoundTag("item")));
-		} else {
-			this.getUtil().setStack(6, ItemStack.EMPTY);
-		}
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void onDisplayTick(
+            final Level level,
+            final BlockPos pos,
+            final net.minecraft.util.RandomSource random
+    ) {
+        if (this.getUtil().getProcess().isInProgress()) {
+            level.addParticle(
+                    ParticleTypes.WITCH,
+                    pos.getX() + 0.5,
+                    pos.getY() + 1.3 + random.nextDouble() * 0.2,
+                    pos.getZ() + 0.5,
+                    0.05 * (random.nextDouble() - 0.5),
+                    0.0,
+                    0.05 * (random.nextDouble() - 0.5)
+            );
+        }
+    }
 
-	@Override
-	public void onInventoryUpdate() {
-		if (this.getUtil().isServer()) {
-			//TODO fix update
-			//this.getMachine().getWorld().markBlockForUpdate(this.getMachine().getTileEntity().xCoord, this.getMachine().getTileEntity().yCoord, this.getMachine().getTileEntity().zCoord);
-		}
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void renderInWorld(
+            final PoseStack poseStack,
+            final MultiBufferSource buffer,
+            final float partialTick,
+            final int packedLight,
+            final int packedOverlay
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()) {
+            return;
+        }
 
-	private static class AnalyserParticle extends Particle {
-		public AnalyserParticle(World world, BlockPos pos, Random rand) {
-			super(world, pos.getX() + 0.5, pos.getY() + 1.3 + rand.nextDouble() * 0.2, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-			this.motionX = 0.05 * (this.rand.nextDouble() - 0.5);
-			this.motionZ = 0.05 * (this.rand.nextDouble() - 0.5);
-			this.motionY = 0.0;
-			this.particleMaxAge = 25;
-			this.particleGravity = 0.05f;
-			this.canCollide = true;
-			this.setRBGColorF(0.6f, 0.0f, 1.0f);
-		}
+        final ItemStack itemStack = this.getUtil().getStack(6);
+        final Level level = this.getMachine().getWorld();
+        final BlockPos pos = this.getMachine().getTileEntity().getBlockPos();
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onUpdate() {
-			super.onUpdate();
-			this.setAlphaF((float) Math.cos(1.57 * this.particleAge / this.particleMaxAge));
-		}
+        this.entityItemRenderer.renderInWorld(
+                itemStack,
+                level,
+                pos.getX() + 0.5,
+                pos.getY() + 0.8,
+                pos.getZ() + 0.5
+        );
+    }
 
-		@Override
-		public int getFXLayer() {
-			return 0;
-		}
-	}
+    @Override
+    public void syncToNBT(final CompoundTag nbt) {
+        final ItemStack stack = this.getUtil().getStack(6);
+
+        if (!stack.isEmpty()) {
+            nbt.put("item", stack.save(new CompoundTag()));
+        }
+    }
+
+    @Override
+    public void syncFromNBT(final CompoundTag nbt) {
+        if (nbt.contains("item")) {
+            this.getUtil().setStack(
+                    6,
+                    ItemStack.of(nbt.getCompound("item"))
+            );
+        } else {
+            this.getUtil().setStack(6, ItemStack.EMPTY);
+        }
+    }
+
+    @Override
+    public void onInventoryUpdate() {
+        // The inventory update synchronization is not implemented yet.
+    }
 }

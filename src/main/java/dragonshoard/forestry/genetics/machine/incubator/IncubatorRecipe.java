@@ -1,122 +1,235 @@
+
 package dragonshoard.forestry.genetics.machine.incubator;
 
-import dragonshoard.binnie.core.machines.transfer.TransferRequest;
-import dragonshoard.binnie.core.machines.transfer.TransferResult;
 import dragonshoard.forestry.core.machines.MachineUtil;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
+
 import java.util.Random;
 
 public class IncubatorRecipe implements IIncubatorRecipe {
-	private final FluidStack input;
-	@Nullable
-	private final FluidStack output;
-	private final ItemStack itemStack;
-	private final float lossChance;
-	private final float tickChance;
-	private ItemStack outputStack;
 
-	public IncubatorRecipe(ItemStack itemStack, final FluidStack input, @Nullable final FluidStack output, final float lossChance) {
-		this(itemStack, input, output, lossChance, 1.0f);
-	}
+    private final FluidStack input;
 
-	public IncubatorRecipe(ItemStack itemStack, final FluidStack input, @Nullable final FluidStack output, final float lossChance, final float chance) {
-		this.itemStack = itemStack;
-		this.outputStack = ItemStack.EMPTY;
-		this.input = input;
-		this.output = output;
-		this.lossChance = lossChance;
-		this.tickChance = chance;
-	}
+    @Nullable
+    private final FluidStack output;
 
-	@Override
-	public float getChance() {
-		return this.tickChance;
-	}
+    private final ItemStack itemStack;
 
-	@Override
-	public float getLossChance() {
-		return lossChance;
-	}
+    private final float lossChance;
 
-	@Override
-	public boolean isInputLiquid(@Nullable final FluidStack fluid) {
-		return fluid != null && this.input.isFluidEqual(fluid);
-	}
+    private final float tickChance;
 
-	@Override
-	public boolean isInputLiquidSufficient(@Nullable final FluidStack fluid) {
-		return fluid != null && fluid.amount >= this.input.amount;
-	}
+    private ItemStack outputStack;
 
-	@Override
-	public FluidStack getInput() {
-		return input;
-	}
+    public IncubatorRecipe(
+            ItemStack itemStack,
+            final FluidStack input,
+            @Nullable final FluidStack output,
+            final float lossChance
+    ) {
+        this(itemStack, input, output, lossChance, 1.0F);
+    }
 
-	@Override
-	@Nullable
-	public FluidStack getOutput() {
-		return output;
-	}
+    public IncubatorRecipe(
+            ItemStack itemStack,
+            final FluidStack input,
+            @Nullable final FluidStack output,
+            final float lossChance,
+            final float chance
+    ) {
+        this.itemStack = itemStack;
+        this.outputStack = ItemStack.EMPTY;
+        this.input = input;
+        this.output = output;
+        this.lossChance = lossChance;
+        this.tickChance = chance;
+    }
 
-	@Override
-	public ItemStack getInputStack() {
-		return itemStack;
-	}
+    @Override
+    public float getChance() {
+        return this.tickChance;
+    }
 
-	@Override
-	public ItemStack getExpectedOutput() {
-		return outputStack;
-	}
+    @Override
+    public float getLossChance() {
+        return this.lossChance;
+    }
 
-	@Override
-	public void doTask(final MachineUtil machine) {
-		machine.drainTank(Incubator.TANK_INPUT, this.input.amount);
-		if (this.output != null) {
-			machine.fillTank(Incubator.TANK_OUTPUT, this.output);
-		}
-		this.outputStack = this.getOutputStack(machine);
-		if (!this.outputStack.isEmpty()) {
-			final ItemStack output = this.outputStack.copy();
-			final TransferRequest product = new TransferRequest(output, machine.getInventory()).setTargetSlots(Incubator.SLOT_OUTPUT).ignoreValidation();
-			product.transfer(null, true);
-		}
-		final Random rand = machine.getRandom();
-		if (rand.nextFloat() < this.lossChance) {
-			machine.decreaseStack(Incubator.SLOT_INCUBATOR, 1);
-		}
-	}
+    @Override
+    public boolean isInputLiquid(@Nullable final FluidStack fluid) {
+        return fluid != null && this.input.isFluidEqual(fluid);
+    }
 
-	public IncubatorRecipe setOutputStack(final ItemStack stack) {
-		this.outputStack = stack;
-		return this;
-	}
+    @Override
+    public boolean isInputLiquidSufficient(@Nullable final FluidStack fluid) {
+        return fluid != null && fluid.getAmount() >= this.input.getAmount();
+    }
 
-	protected ItemStack getOutputStack(final MachineUtil util) {
-		return getExpectedOutput();
-	}
+    @Override
+    public FluidStack getInput() {
+        return this.input;
+    }
 
-	@Override
-	public boolean roomForOutput(final MachineUtil machine) {
-		if (this.output != null && !machine.isTankEmpty(1)) {
-			if (!this.output.isFluidEqual(machine.getFluid(Incubator.TANK_OUTPUT))) {
-				return false;
-			}
-			if (!machine.spaceInTank(Incubator.TANK_OUTPUT, this.output.amount)) {
-				return false;
-			}
-		}
-		final ItemStack outputStack = this.getOutputStack(machine);
-		if (!outputStack.isEmpty()) {
-			final ItemStack output = outputStack.copy();
-			final TransferRequest product = new TransferRequest(output, machine.getInventory()).setTargetSlots(Incubator.SLOT_OUTPUT).ignoreValidation();
-			TransferResult transferResult = product.transfer(null, false);
-			return transferResult.isSuccess() && (transferResult.getRemaining().isEmpty() || transferResult.getRemaining().get(0).getItem() == Items.AIR);
-		}
-		return true;
-	}
+    @Override
+    @Nullable
+    public FluidStack getOutput() {
+        return this.output;
+    }
+
+    @Override
+    public ItemStack getInputStack() {
+        return this.itemStack;
+    }
+
+    @Override
+    public ItemStack getExpectedOutput() {
+        return this.outputStack;
+    }
+
+    @Override
+    public void doTask(final MachineUtil machine) {
+        machine.drainTank(
+                Incubator.TANK_INPUT,
+                this.input.getAmount()
+        );
+
+        if (this.output != null) {
+            machine.fillTank(
+                    Incubator.TANK_OUTPUT,
+                    this.output
+            );
+        }
+
+        this.outputStack = this.getOutputStack(machine);
+
+        if (!this.outputStack.isEmpty()) {
+            insertOutput(
+                    machine.getInventory(),
+                    this.outputStack.copy(),
+                    false
+            );
+        }
+
+        final Random rand = machine.getRandom();
+
+        if (rand.nextFloat() < this.lossChance) {
+            machine.decreaseStack(Incubator.SLOT_INCUBATOR, 1);
+        }
+    }
+
+    public IncubatorRecipe setOutputStack(final ItemStack stack) {
+        this.outputStack = stack;
+        return this;
+    }
+
+    protected ItemStack getOutputStack(final MachineUtil util) {
+        return this.getExpectedOutput();
+    }
+
+    @Override
+    public boolean roomForOutput(final MachineUtil machine) {
+        if (this.output != null && !machine.isTankEmpty(Incubator.TANK_OUTPUT)) {
+            FluidStack currentFluid = machine.getFluid(Incubator.TANK_OUTPUT);
+
+            if (currentFluid == null || !this.output.isFluidEqual(currentFluid)) {
+                return false;
+            }
+
+            if (!machine.spaceInTank(
+                    Incubator.TANK_OUTPUT,
+                    this.output.getAmount()
+            )) {
+                return false;
+            }
+        }
+
+        ItemStack result = this.getOutputStack(machine);
+
+        if (result.isEmpty()) {
+            return true;
+        }
+
+        ItemStack remaining = insertOutput(
+                machine.getInventory(),
+                result.copy(),
+                true
+        );
+
+        return remaining.isEmpty();
+    }
+
+    /**
+     * Inserts an output stack into the incubator's output slots.
+     *
+     * When simulate is true, the inventory is not modified.
+     * Returns any stack that could not be inserted.
+     */
+    @Nullable
+    private static ItemStack insertOutput(
+            final Container inventory,
+            final ItemStack stack,
+            final boolean simulate
+    ) {
+        if (stack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack remaining = stack.copy();
+
+        for (int slot : Incubator.SLOT_OUTPUT) {
+            if (remaining.isEmpty()) {
+                break;
+            }
+
+            ItemStack existing = inventory.getItem(slot);
+
+            if (existing.isEmpty()) {
+                int amount = Math.min(
+                        remaining.getCount(),
+                        Math.min(
+                                remaining.getMaxStackSize(),
+                                inventory.getMaxStackSize()
+                        )
+                );
+
+                if (!simulate) {
+                    ItemStack inserted = remaining.copy();
+                    inserted.setCount(amount);
+                    inventory.setItem(slot, inserted);
+                }
+
+                remaining.shrink(amount);
+            } else if (ItemStack.isSameItemSameTags(existing, remaining)) {
+                int capacity = Math.min(
+                        existing.getMaxStackSize(),
+                        inventory.getMaxStackSize()
+                ) - existing.getCount();
+
+                if (capacity <= 0) {
+                    continue;
+                }
+
+                int amount = Math.min(remaining.getCount(), capacity);
+
+                if (!simulate) {
+                    existing.grow(amount);
+                    inventory.setItem(slot, existing);
+                }
+
+                remaining.shrink(amount);
+            }
+        }
+
+        if (!simulate) {
+            inventory.setChanged();
+        }
+
+        return remaining;
+    }
 }

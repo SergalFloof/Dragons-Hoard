@@ -1,12 +1,20 @@
 package dragonshoard.binnie.extrabees.genetics;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.genetics.AlleleHelper;
+import java.awt.Color;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.Map;
+
+import com.google.common.base.Preconditions;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.common.Tags;
+
+
 import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
 import dragonshoard.binnie.extrabees.items.ItemHoneyComb;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
-import com.google.common.base.Preconditions;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -23,16 +31,10 @@ import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.IBranchDefinition;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.common.BiomeDictionary;
-
-import java.awt.Color;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.Map;
 
 public enum ExtraBeeDefinition implements IBeeDefinition {
 	/* BARREN BRANCH */
@@ -832,7 +834,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.DILIGENT, WATER, 10)
-				.restrictBiomeType(BiomeDictionary.Type.RIVER);
+				.restrictBiomeType(Tags.Biomes.IS_RIVER);
 		}
 	},
 	OCEAN(ExtraBeeBranchDefinition.AQUATIC, "mare", false, new Color(0x1d2ead), new Color(0xffdc16)) {
@@ -846,7 +848,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.DILIGENT, WATER, 10)
-				.restrictBiomeType(BiomeDictionary.Type.OCEAN);
+				.restrictBiomeType(Tags.Biomes.IS_OCEAN);
 		}
 	},
 	INK(ExtraBeeBranchDefinition.AQUATIC, "atramentum", true, new Color(0xe1447), new Color(0xffdc16)) {
@@ -854,7 +856,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(EnumHoneyComb.WATER.get(1), 0.30f)
-				.addSpecialty(new ItemStack(Items.DYE, 1, 0), 0.10f)
+				.addSpecialty(new ItemStack(Items.WHITE_DYE), 0.10f)
 				.setHumidity(EnumHumidity.DAMP);
 		}
 
@@ -940,7 +942,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.40f)
-				.addProduct(new ItemStack(Items.SUGAR, 1, 0), 0.10f);
+				.addProduct(new ItemStack(Items.SUGAR), 0.10f);
 		}
 
 		@Override
@@ -953,7 +955,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.40f)
-				.addProduct(new ItemStack(Items.SUGAR, 1, 0), 0.20f);
+				.addProduct(new ItemStack(Items.SUGAR), 0.20f);
 		}
 
 		@Override
@@ -966,7 +968,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.30f)
-				.addProduct(new ItemStack(Items.SUGAR, 1, 0), 0.10f)
+				.addProduct(new ItemStack(Items.SUGAR), 0.10f)
 				.addSpecialty(EnumHoneyComb.FRUIT.get(1), 0.10f);
 		}
 
@@ -985,7 +987,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(ItemHoneyComb.VanillaComb.HONEY.get(), 0.30f)
-				.addProduct(new ItemStack(Items.SUGAR, 1, 0), 0.15f)
+				.addProduct(new ItemStack(Items.SUGAR), 0.15f)
 				.addSpecialty(EnumHoneyComb.FRUIT.get(1), 0.20f)
 				.setHasEffect();
 		}
@@ -1187,7 +1189,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.FIENDISH, ExtraBeeDefinition.BASALT, 30)
-				.restrictBiomeType(BiomeDictionary.Type.NETHER);
+				.restrictBiomeType(Tags.Biomes.IS_NETHER);
 		}
 	},
 	//ANGRY,
@@ -1206,7 +1208,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.DEMONIC, ExtraBeeDefinition.TEMPERED, 20)
-				.restrictBiomeType(BiomeDictionary.Type.NETHER);
+				.restrictBiomeType(Tags.Biomes.IS_NETHER);
 		}
 	},
 	GLOWSTONE(ExtraBeeBranchDefinition.VOLCANIC, "glowia", true, new Color(0xe0c61b), new Color(0x9a2323)) {
@@ -1884,30 +1886,37 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 	private IBeeGenome genome;
 
 	ExtraBeeDefinition(IBranchDefinition branch, String binomial, boolean dominant, Color primary, Color secondary) {
-		String species = toString().toLowerCase(Locale.ENGLISH);
+		String speciesName = name().toLowerCase(Locale.ENGLISH);
 		String modId = Constants.EXTRA_BEES_MOD_ID;
-		String uid = modId + ".species." + species;
-		String description = modId + ".species." + species + ".desc";
-		String name = modId + ".species." + species + ".name";
+		String uid = modId + ".species." + speciesName;
+		String description = modId + ".species." + speciesName + ".desc";
+		String localizedName = modId + ".species." + speciesName + ".name";
 
 		this.branch = branch;
-		if (branch != null) {
-			this.speciesBuilder = new ExtraBeeSpecies(modId, uid, name, "Binnie", description, dominant, branch.getBranch(), binomial, primary.getRGB(), secondary.getRGB());
-		} else {
-			this.speciesBuilder = null;
-		}
+		this.speciesBuilder = branch == null ? null : new ExtraBeeSpecies(
+			modId,
+			uid,
+			localizedName,
+			"Binnie",
+			description,
+			dominant,
+			branch.getBranch(),
+			binomial,
+			primary.getRGB(),
+			secondary.getRGB()
+		);
 	}
 
 	protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-		// ignored
+		// Ignored for definitions without a species.
 	}
 
 	protected void setAlleles(IAllele[] template) {
-		// ignored
+		// Uses the branch defaults.
 	}
 
 	protected void registerMutations() {
-		// can be found in hive
+		// This species is found in a hive or has no mutations.
 	}
 
 	protected boolean isNeedRegister() {
@@ -1927,48 +1936,48 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			}
 		}
 
-		registerMutation(BeeDefinition.FOREST, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MEADOWS, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MODEST, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.TROPICAL, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MARSHY, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.WINTRY, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.ROCK, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.BASALT, ExtraBeeDefinition.WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.FOREST, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MEADOWS, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MODEST, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.TROPICAL, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MARSHY, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.WINTRY, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(ROCK, WATER, BeeDefinition.COMMON, 15);
+		registerMutation(BASALT, WATER, BeeDefinition.COMMON, 15);
 
-		registerMutation(BeeDefinition.FOREST, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MEADOWS, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MODEST, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.TROPICAL, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MARSHY, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.WINTRY, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.BASALT, ExtraBeeDefinition.ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.FOREST, ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MEADOWS, ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MODEST, ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.TROPICAL, ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MARSHY, ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.WINTRY, ROCK, BeeDefinition.COMMON, 15);
+		registerMutation(BASALT, ROCK, BeeDefinition.COMMON, 15);
 
-		registerMutation(BeeDefinition.FOREST, ExtraBeeDefinition.BASALT, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MEADOWS, ExtraBeeDefinition.BASALT, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MODEST, ExtraBeeDefinition.BASALT, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.TROPICAL, ExtraBeeDefinition.BASALT, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.MARSHY, ExtraBeeDefinition.BASALT, BeeDefinition.COMMON, 15);
-		registerMutation(BeeDefinition.WINTRY, ExtraBeeDefinition.BASALT, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.FOREST, BASALT, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MEADOWS, BASALT, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MODEST, BASALT, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.TROPICAL, BASALT, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.MARSHY, BASALT, BeeDefinition.COMMON, 15);
+		registerMutation(BeeDefinition.WINTRY, BASALT, BeeDefinition.COMMON, 15);
 
-		registerMutation(BeeDefinition.COMMON, ExtraBeeDefinition.WATER, BeeDefinition.CULTIVATED, 12);
-		registerMutation(BeeDefinition.COMMON, ExtraBeeDefinition.ROCK, BeeDefinition.CULTIVATED, 12);
-		registerMutation(BeeDefinition.COMMON, ExtraBeeDefinition.BASALT, BeeDefinition.CULTIVATED, 12);
+		registerMutation(BeeDefinition.COMMON, WATER, BeeDefinition.CULTIVATED, 12);
+		registerMutation(BeeDefinition.COMMON, ROCK, BeeDefinition.CULTIVATED, 12);
+		registerMutation(BeeDefinition.COMMON, BASALT, BeeDefinition.CULTIVATED, 12);
 
-		registerMutation(ExtraBeeDefinition.WATER, ExtraBeeDefinition.MARBLE, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.ROCK, ExtraBeeDefinition.MARBLE, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.MARBLE, BeeDefinition.FOREST, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.MARBLE, BeeDefinition.MEADOWS, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.MARBLE, BeeDefinition.MODEST, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.MARBLE, BeeDefinition.TROPICAL, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.MARBLE, BeeDefinition.MARSHY, BeeDefinition.COMMON, 15);
-		registerMutation(ExtraBeeDefinition.MARBLE, BeeDefinition.COMMON, BeeDefinition.CULTIVATED, 12);
+		registerMutation(WATER, MARBLE, BeeDefinition.COMMON, 15);
+		registerMutation(ROCK, MARBLE, BeeDefinition.COMMON, 15);
+		registerMutation(MARBLE, BeeDefinition.FOREST, BeeDefinition.COMMON, 15);
+		registerMutation(MARBLE, BeeDefinition.MEADOWS, BeeDefinition.COMMON, 15);
+		registerMutation(MARBLE, BeeDefinition.MODEST, BeeDefinition.COMMON, 15);
+		registerMutation(MARBLE, BeeDefinition.TROPICAL, BeeDefinition.COMMON, 15);
+		registerMutation(MARBLE, BeeDefinition.MARSHY, BeeDefinition.COMMON, 15);
+		registerMutation(MARBLE, BeeDefinition.COMMON, BeeDefinition.CULTIVATED, 12);
 
 		registerMutation(BeeDefinition.CULTIVATED, BASALT, BeeDefinition.SINISTER, 60)
-			.restrictBiomeType(BiomeDictionary.Type.NETHER);
+			.restrictBiomeType(Tags.Biomes.IS_NETHER);
 
 		registerMutation(BeeDefinition.SINISTER, BASALT, BeeDefinition.FIENDISH, 40)
-			.restrictBiomeType(BiomeDictionary.Type.NETHER);
+			.restrictBiomeType(Tags.Biomes.IS_NETHER);
 	}
 
 	protected boolean isSecret() {
@@ -1976,15 +1985,18 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 	}
 
 	public static void doPreInit() {
+		// Species registration is performed during doInit().
 	}
 
 	private void init() {
 		if (speciesBuilder == null) {
 			return;
 		}
+
 		if (isSecret()) {
 			speciesBuilder.setIsSecret();
 		}
+
 		setSpeciesProperties(speciesBuilder);
 		species = speciesBuilder.build();
 
@@ -1996,19 +2008,39 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		BeeManager.beeRoot.registerTemplate(template);
 	}
 
-	public IBeeMutationBuilder registerMutation(IBeeDefinition allele0, IBeeDefinition allele1, int chance) {
-		return registerMutation(allele0.getGenome().getPrimary(), allele1.getGenome().getPrimary(), getTemplate(), chance);
+	public IBeeMutationBuilder registerMutation(IBeeDefinition parent1, IBeeDefinition parent2, int chance) {
+		return registerMutation(
+			parent1.getGenome().getPrimary(),
+			parent2.getGenome().getPrimary(),
+			getTemplate(),
+			chance
+		);
 	}
 
-	public static IBeeMutationBuilder registerMutation(IBeeDefinition allele0, IBeeDefinition allele1, IBeeDefinition mutation, int chance) {
-		return registerMutation(allele0.getGenome().getPrimary(), allele1.getGenome().getPrimary(), mutation.getTemplate(), chance);
+	public static IBeeMutationBuilder registerMutation(
+		IBeeDefinition parent1,
+		IBeeDefinition parent2,
+		IBeeDefinition mutation,
+		int chance
+	) {
+		return registerMutation(
+			parent1.getGenome().getPrimary(),
+			parent2.getGenome().getPrimary(),
+			mutation.getTemplate(),
+			chance
+		);
 	}
 
-	public static IBeeMutationBuilder registerMutation(IAlleleBeeSpecies allele0, IAlleleBeeSpecies allele1, IAllele[] template, int chance) {
-		Preconditions.checkNotNull(allele0);
-		Preconditions.checkNotNull(allele1);
+	public static IBeeMutationBuilder registerMutation(
+		IAlleleBeeSpecies parent1,
+		IAlleleBeeSpecies parent2,
+		IAllele[] template,
+		int chance
+	) {
+		Preconditions.checkNotNull(parent1);
+		Preconditions.checkNotNull(parent2);
 		Preconditions.checkNotNull(template);
-		return BeeManager.beeMutationFactory.createMutation(allele0, allele1, template, chance);
+		return BeeManager.beeMutationFactory.createMutation(parent1, parent2, template, chance);
 	}
 
 	@Override
@@ -2028,8 +2060,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 	@Override
 	public final ItemStack getMemberStack(EnumBeeType beeType) {
-		IBee bee = getIndividual();
-		return BeeManager.beeRoot.getMemberStack(bee, beeType);
+		return BeeManager.beeRoot.getMemberStack(getIndividual(), beeType);
 	}
 
 }

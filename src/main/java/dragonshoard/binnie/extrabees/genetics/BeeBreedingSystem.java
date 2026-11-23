@@ -1,12 +1,11 @@
 package dragonshoard.binnie.extrabees.genetics;
 
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.api.genetics.IFieldKitPlugin;
-import dragonshoard.binnie.core.api.gui.IPoint;
-import dragonshoard.binnie.core.api.gui.ITexture;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.binnie.core.util.I18N;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -14,6 +13,9 @@ import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IApiaristTracker;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeMutation;
+import dragonshoard.forestry.api.core.genetics.IFieldKitPlugin;
+import dragonshoard.forestry.api.core.gui.IPoint;
+import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
@@ -26,8 +28,7 @@ import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.Tolerance;
 import dragonshoard.forestry.core.genetics.VirtualBeeHousing;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
+import dragonshoard.forestry.core.render.ForestryResourceManager;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -42,7 +43,7 @@ public class BeeBreedingSystem extends BreedingSystem {
 	}
 
 	@Override
-	public float getChance(final IMutation mutation, final EntityPlayer player, final IAlleleSpecies firstSpecies, final IAlleleSpecies secondSpecies) {
+	public float getChance(final IMutation mutation, final Player player, final IAlleleSpecies firstSpecies, final IAlleleSpecies secondSpecies) {
 		return ((IBeeMutation) mutation).
 			getChance(new VirtualBeeHousing(player),
 				(IAlleleBeeSpecies) firstSpecies,

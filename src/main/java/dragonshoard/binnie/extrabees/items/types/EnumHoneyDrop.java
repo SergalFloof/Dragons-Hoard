@@ -1,113 +1,135 @@
+
 package dragonshoard.binnie.extrabees.items.types;
 
-import dragonshoard.binnie.core.util.I18N;
+import java.util.Locale;
+
+import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
-import dragonshoard.binnie.extrabees.utils.Utils;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 public enum EnumHoneyDrop implements IEBEnumItem {
 
-	ENERGY(10242418, 14905713, ""),
-	ACID(4961601, 4841020, "acid"),
-	POISON(13698745, 16712674, "poison"),
-	APPLE(13062738, 13183530, "juice"),
-	CITRUS,
-	ICE(11462882, 9895925, "liquidnitrogen"),
-	MILK(14737632, 16777215, "milk"),
-	SEED(8176242, 12762791, "seedoil"),
-	ALCOHOL(14411853, 10872909, "short.mead"),
-	FRUIT,
-	VEGETABLE,
-	PUMPKIN,
-	MELON,
-	RED(13388876, 16711680, "for.honey"),
-	YELLOW(15066419, 16768256, "for.honey"),
-	BLUE(10072818, 8959, "for.honey"),
-	GREEN(6717235, 39168, "for.honey"),
-	BLACK(1644825, 5723991, "for.honey"),
-	WHITE(14079702, 16777215, "for.honey"),
-	BROWN(8349260, 6042895, "for.honey"),
-	ORANGE(15905331, 16751872, "for.honey"),
-	CYAN(5020082, 65509, "for.honey"),
-	PURPLE(11691749, 11403519, "for.honey"),
-	GRAY(5000268, 12237498, "for.honey"),
-	LIGHTBLUE(10072818, 40447, "for.honey"),
-	PINK(15905484, 16744671, "for.honey"),
-	LIMEGREEN(8375321, 65288, "for.honey"),
-	MAGENTA(15040472, 16711884, "for.honey"),
-	LIGHTGRAY(10066329, 13224393, "for.honey");
+    ENERGY(10242418, 14905713, ""),
+    ACID(4961601, 4841020, "acid"),
+    POISON(13698745, 16712674, "poison"),
+    APPLE(13062738, 13183530, "juice"),
+    CITRUS,
+    ICE(11462882, 9895925, "liquidnitrogen"),
+    MILK(14737632, 16777215, "milk"),
+    SEED(8176242, 12762791, "seedoil"),
+    ALCOHOL(14411853, 10872909, "short.mead"),
+    FRUIT,
+    VEGETABLE,
+    PUMPKIN,
+    MELON,
+    RED(13388876, 16711680, "for.honey"),
+    YELLOW(15066419, 16768256, "for.honey"),
+    BLUE(10072818, 8959, "for.honey"),
+    GREEN(6717235, 39168, "for.honey"),
+    BLACK(1644825, 5723991, "for.honey"),
+    WHITE(14079702, 16777215, "for.honey"),
+    BROWN(8349260, 6042895, "for.honey"),
+    ORANGE(15905331, 16751872, "for.honey"),
+    CYAN(5020082, 65509, "for.honey"),
+    PURPLE(11691749, 11403519, "for.honey"),
+    GRAY(5000268, 12237498, "for.honey"),
+    LIGHTBLUE(10072818, 40447, "for.honey"),
+    PINK(15905484, 16744671, "for.honey"),
+    LIMEGREEN(8375321, 65288, "for.honey"),
+    MAGENTA(15040472, 16711884, "for.honey"),
+    LIGHTGRAY(10066329, 13224393, "for.honey");
 
-	private final int primaryColor;
-	private final int secondaryColor;
-	private final String liquidName;
-	private ItemStack remnant;
-	private boolean isActive = true;
+    private final int primaryColor;
+    private final int secondaryColor;
+    private final String liquidName;
 
-	EnumHoneyDrop() {
-		this(16777215, 16777215, "");
-		isActive = false;
-	}
+    private ItemStack remnant;
+    private boolean isActive = true;
 
-	EnumHoneyDrop(int primaryColor, int secondaryColor, String liquidName) {
-		this.remnant = ItemStack.EMPTY;
-		this.primaryColor = primaryColor;
-		this.secondaryColor = secondaryColor;
-		this.liquidName = liquidName;
-	}
+    EnumHoneyDrop() {
+        this(16777215, 16777215, "");
+        this.isActive = false;
+    }
 
-	public static EnumHoneyDrop get(final ItemStack itemStack) {
-		final int i = itemStack.getItemDamage();
-		if (i >= 0 && i < values().length) {
-			return values()[i];
-		}
-		return values()[0];
-	}
+    EnumHoneyDrop(int primaryColor, int secondaryColor, String liquidName) {
+        this.remnant = ItemStack.EMPTY;
+        this.primaryColor = primaryColor;
+        this.secondaryColor = secondaryColor;
+        this.liquidName = liquidName;
+    }
 
-	public void addRemnant(final ItemStack stack) {
-		this.remnant = stack;
-	}
+    public static EnumHoneyDrop get(final ItemStack itemStack) {
+        int damage = itemStack.getDamageValue();
 
-	public void addRecipe() {
-		final FluidStack liquid = Utils.getFluidFromName(this.getLiquidName(), 200);
-		if (liquid != null) {
-			RecipeManagers.squeezerManager.addRecipe(10, this.get(1), liquid, this.getRemnant(), 100);
-		}
-	}
+        if (damage >= 0 && damage < values().length) {
+            return values()[damage];
+        }
 
-	@Override
-	public boolean isActive() {
-		return FluidRegistry.isFluidRegistered(this.getLiquidName()) || isActive;
-	}
+        return values()[0];
+    }
 
-	@Override
-	public ItemStack get(final int amount) {
-		return new ItemStack(ModuleCore.honeyDrop, amount, this.ordinal());
-	}
+    public void addRemnant(final ItemStack stack) {
+        this.remnant = stack.copy();
+    }
 
-	@Override
-	public String getName(final ItemStack itemStack) {
-		return Translator.translateToLocal("extrabees.item.honeydrop." + this.name().toLowerCase());
-	}
+    public void addRecipe() {
+        FluidStack liquid = Binnie.LIQUID.getFluidStack(
+                this.getLiquidName(),
+                200
+        );
 
-	public int getSpriteColour(int renderPass) {
-		if (renderPass == 0) {
-			return primaryColor;
-		}
-		if (renderPass == 1) {
-			return secondaryColor;
-		}
-		return 0xffffff;
-	}
+        if (liquid != null) {
+            RecipeManagers.squeezerManager.addRecipe(
+                    10,
+                    this.get(1),
+                    liquid,
+                    this.getRemnant(),
+                    100
+            );
+        }
+    }
 
-	public String getLiquidName() {
-		return liquidName;
-	}
+    @Override
+    public boolean isActive() {
+        return Binnie.LIQUID.getFluidStack(this.liquidName, 1) != null
+                || this.isActive;
+    }
 
-	public ItemStack getRemnant() {
-		return remnant;
-	}
+    @Override
+    public ItemStack get(final int amount) {
+        ItemStack stack = new ItemStack(ModuleCore.honeyDrop, amount);
+        stack.setDamageValue(this.ordinal());
+        return stack;
+    }
 
+    @Override
+    public String getName(final ItemStack itemStack) {
+        return Translator.translateToLocal(
+                "extrabees.item.honeydrop."
+                        + this.name().toLowerCase(Locale.ROOT)
+        );
+    }
+
+    public int getSpriteColour(int renderPass) {
+        if (renderPass == 0) {
+            return this.primaryColor;
+        }
+
+        if (renderPass == 1) {
+            return this.secondaryColor;
+        }
+
+        return 0xFFFFFF;
+    }
+
+    public String getLiquidName() {
+        return this.liquidName;
+    }
+
+    public ItemStack getRemnant() {
+        return this.remnant;
+    }
 }

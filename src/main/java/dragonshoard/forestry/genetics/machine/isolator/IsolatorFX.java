@@ -1,104 +1,176 @@
+
 package dragonshoard.forestry.genetics.machine.isolator;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
+
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
-import java.util.Random;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class IsolatorFX extends MachineComponent implements IRender.RandomDisplayTick, IRender.DisplayTick {
-	public IsolatorFX(final IMachine machine) {
-		super(machine);
-	}
+public class IsolatorFX extends MachineComponent
+        implements IRender.RandomDisplayTick, IRender.DisplayTick {
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onRandomDisplayTick(World world, BlockPos pos, Random rand) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final Particle particle = new IsolaterParticleRandomTick(world, pos, rand);
-		BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer.addEffect(particle);
-	}
+    public IsolatorFX(final IMachine machine) {
+        super(machine);
+    }
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onDisplayTick(World world, BlockPos pos, Random rand) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final int tick = (int) (world.getTotalWorldTime() % 6L);
-		if (tick == 0 || tick == 5) {
-			final Particle particle = new IsolatorParticle(world, pos);
-			BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer.addEffect(particle);
-		}
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onRandomDisplayTick(
+            Level level,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()
+                || !(level instanceof ClientLevel clientLevel)) {
+            return;
+        }
 
-	@SideOnly(Side.CLIENT)
-	private static class IsolaterParticleRandomTick extends Particle {
-		public IsolaterParticleRandomTick(World world, BlockPos pos, Random rand) {
-			super(world, pos.getX() + 0.4 + 0.2 * rand.nextDouble(), pos.getY() + 1.6, pos.getZ() + 0.4 + rand.nextDouble() * 0.2, 0.0, 0.0, 0.0);
-			this.motionX = 0.0;
-			this.motionZ = 0.0;
-			this.motionY = -0.012;
-			this.particleMaxAge = 100;
-			this.particleGravity = 0.0f;
-			this.canCollide = false;
-			this.setRBGColorF(0.8f, 0.4f, 0.0f);
-			this.setAlphaF((float) Math.sin(Math.PI * this.particleAge / this.particleMaxAge));
-		}
+        Particle particle =
+                new IsolaterParticleRandomTick(clientLevel, pos, random);
 
-		@Override
-		public void onUpdate() {
-			super.onUpdate();
-			this.setAlphaF((float) Math.sin(Math.PI * this.particleAge / this.particleMaxAge));
-		}
+        clientLevel.addParticle(particle);
+    }
 
-		@Override
-		public int getFXLayer() {
-			return 0;
-		}
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onDisplayTick(
+            Level level,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()
+                || !(level instanceof ClientLevel clientLevel)) {
+            return;
+        }
 
-	@SideOnly(Side.CLIENT)
-	private static class IsolatorParticle extends Particle {
-		private double axisX;
-		private double axisZ;
-		private double angle;
+        long tick = level.getGameTime() % 6L;
 
-		public IsolatorParticle(World world, BlockPos pos) {
-			super(world, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-			this.axisX = this.posX;
-			this.axisZ = this.posZ;
-			this.angle = 0.7 + (int) (this.world.getTotalWorldTime() % 2L) * Math.PI;
-			this.motionX = 0.0;
-			this.motionZ = 0.0;
-			this.motionY = 0.012;
-			this.particleMaxAge = 100;
-			this.particleGravity = 0.0f;
-			this.canCollide = false;
-			this.setRBGColorF(0.8f, 0.0f, 1.0f);
-			onUpdate();
-			onUpdate();
-		}
+        if (tick == 0 || tick == 5) {
+            Particle particle = new IsolatorParticle(clientLevel, pos);
+            clientLevel.addParticle(particle);
+        }
+    }
 
-		@Override
-		public void onUpdate() {
-			super.onUpdate();
-			this.angle += 0.06;
-			this.setPosition(this.axisX + 0.26 * Math.sin(this.angle), this.posY, this.axisZ + 0.26 * Math.cos(this.angle));
-			this.setAlphaF((float) Math.cos(Math.PI / 2f * this.particleAge / this.particleMaxAge));
-		}
+    @OnlyIn(Dist.CLIENT)
+    private static class IsolaterParticleRandomTick extends Particle {
 
-		@Override
-		public int getFXLayer() {
-			return 0;
-		}
-	}
+        public IsolaterParticleRandomTick(
+                ClientLevel level,
+                BlockPos pos,
+                RandomSource random
+        ) {
+            super(
+                    level,
+                    pos.getX() + 0.4 + 0.2 * random.nextDouble(),
+                    pos.getY() + 1.6,
+                    pos.getZ() + 0.4 + random.nextDouble() * 0.2,
+                    0.0,
+                    0.0,
+                    0.0
+            );
+
+            this.xd = 0.0;
+            this.zd = 0.0;
+            this.yd = -0.012;
+            this.lifetime = 100;
+            this.gravity = 0.0f;
+            this.hasPhysics = false;
+
+            this.setColor(0.8f, 0.4f, 0.0f);
+            this.setAlpha(
+                    (float) Math.sin(
+                            Math.PI * this.age / this.lifetime
+                    )
+            );
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+
+            this.setAlpha(
+                    (float) Math.sin(
+                            Math.PI * this.age / this.lifetime
+                    )
+            );
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static class IsolatorParticle extends Particle {
+
+        private final double axisX;
+        private final double axisZ;
+
+        private double angle;
+
+        public IsolatorParticle(ClientLevel level, BlockPos pos) {
+            super(
+                    level,
+                    pos.getX() + 0.5,
+                    pos.getY() + 1.0,
+                    pos.getZ() + 0.5,
+                    0.0,
+                    0.0,
+                    0.0
+            );
+
+            this.axisX = this.x;
+            this.axisZ = this.z;
+
+            this.angle = 0.7
+                    + (int) (level.getGameTime() % 2L) * Math.PI;
+
+            this.xd = 0.0;
+            this.zd = 0.0;
+            this.yd = 0.012;
+            this.lifetime = 100;
+            this.gravity = 0.0f;
+            this.hasPhysics = false;
+
+            this.setColor(0.8f, 0.0f, 1.0f);
+
+            // Preserve the two initial updates from the original particle.
+            this.tick();
+            this.tick();
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+
+            this.angle += 0.06;
+
+            this.setPos(
+                    this.axisX + 0.26 * Math.sin(this.angle),
+                    this.y,
+                    this.axisZ + 0.26 * Math.cos(this.angle)
+            );
+
+            this.setAlpha(
+                    (float) Math.cos(
+                            Math.PI / 2.0f * this.age / this.lifetime
+                    )
+            );
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        }
+    }
 }

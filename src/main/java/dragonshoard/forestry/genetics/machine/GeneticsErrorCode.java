@@ -4,8 +4,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.EnumErrorType;
 import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
-import dragonshoard.binnie.core.util.I18N;
-
+import dragonshoard.forestry.core.utils.Translator;
 import javax.annotation.Nullable;
 
 public enum GeneticsErrorCode implements IErrorStateDefinition {

@@ -1,81 +1,127 @@
+
 package dragonshoard.forestry.genetics.machine.polymeriser;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.Random;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class PolymeriserFX extends MachineComponent implements IRender.DisplayTick {
-	public PolymeriserFX(final IMachine machine) {
-		super(machine);
-	}
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onDisplayTick(World world, BlockPos pos, Random rand) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final int tick = (int) (world.getTotalWorldTime() % 8L);
-		if (tick == 0 || tick == 3) {
-			final PolymeriserParticle polymeriserParticle = new PolymeriserParticle(world, pos);
-			BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer.addEffect(polymeriserParticle);
-		}
-	}
+    public PolymeriserFX(final IMachine machine) {
+        super(machine);
+    }
 
-	@SideOnly(Side.CLIENT)
-	private static class PolymeriserParticle extends Particle {
-		private double axisX;
-		private double axisZ;
-		private double angle;
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void onDisplayTick(
+            Level level,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()) {
+            return;
+        }
 
-		public PolymeriserParticle(World world, BlockPos pos) {
-			super(world, pos.getX() + 0.5, pos.getY() + 1.8, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-			this.axisX = this.posX;
-			this.axisZ = this.posZ;
-			this.angle = 0.7 + (int) (this.world.getTotalWorldTime() % 2L) * 3.1415;
-			this.motionX = 0.0;
-			this.motionZ = 0.0;
-			this.motionY = -0.006;
-			this.particleMaxAge = 140;
-			this.particleGravity = 0.0f;
-			this.canCollide = false;
-			this.setRBGColorF(0.8f, 0.0f, 1.0f);
-			onUpdate();
-		}
+        if (!(level instanceof ClientLevel clientLevel)) {
+            return;
+        }
 
-		@Override
-		public void onUpdate() {
-			super.onUpdate();
-			this.angle += 0.1;
-			this.motionY = -0.006;
-			double dist = 0.2;
-			if (this.particleAge > 60) {
-				if (this.particleAge > 120) {
-					dist = 0.1;
-				} else {
-					dist = 0.2 - 0.1 * ((this.particleAge - 60.0f) / 60.0f);
-				}
-			}
-			this.setPosition(this.axisX + dist * Math.sin(this.angle), this.posY, this.axisZ + dist * Math.cos(this.angle));
-			if (this.particleAge <= 40) {
-				this.setAlphaF(this.particleAge / 40.0f);
-			}
-			if (this.particleAge > 80) {
-				this.setRBGColorF(this.particleRed + (0.0f - this.particleRed) / 10.0f, this.particleGreen + (1.0f - this.particleGreen) / 10.0f, this.particleBlue + (1.0f - this.particleBlue) / 10.0f);
-			}
-		}
+        final long tick = level.getGameTime() % 8L;
 
-		@Override
-		public int getFXLayer() {
-			return 0;
-		}
-	}
+        if (tick == 0 || tick == 3) {
+            Minecraft.getInstance().particleEngine.add(
+                    new PolymeriserParticle(clientLevel, pos)
+            );
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static class PolymeriserParticle extends TextureSheetParticle {
+
+        private final double axisX;
+        private final double axisZ;
+        private double angle;
+
+        public PolymeriserParticle(
+                final ClientLevel level,
+                final BlockPos pos
+        ) {
+            super(
+                    level,
+                    pos.getX() + 0.5,
+                    pos.getY() + 1.8,
+                    pos.getZ() + 0.5
+            );
+
+            this.axisX = this.x;
+            this.axisZ = this.z;
+            this.angle = 0.7
+                    + (int) (level.getGameTime() % 2L) * 3.1415;
+
+            this.xd = 0.0;
+            this.yd = -0.006;
+            this.zd = 0.0;
+
+            this.lifetime = 140;
+            this.gravity = 0.0F;
+            this.hasPhysics = false;
+
+            this.setColor(0.8F, 0.0F, 1.0F);
+
+            this.tick();
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+
+            this.angle += 0.1;
+            this.yd = -0.006;
+
+            double distance = 0.2;
+
+            if (this.age > 60) {
+                if (this.age > 120) {
+                    distance = 0.1;
+                } else {
+                    distance = 0.2
+                            - 0.1 * ((this.age - 60.0F) / 60.0F);
+                }
+            }
+
+            this.setPos(
+                    this.axisX + distance * Math.sin(this.angle),
+                    this.y,
+                    this.axisZ + distance * Math.cos(this.angle)
+            );
+
+            if (this.age <= 40) {
+                this.setAlpha(this.age / 40.0F);
+            }
+
+            if (this.age > 80) {
+                this.setColor(
+                        this.rCol + (0.0F - this.rCol) / 10.0F,
+                        this.gCol + (1.0F - this.gCol) / 10.0F,
+                        this.bCol + (1.0F - this.bCol) / 10.0F
+                );
+            }
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        }
+    }
 }

@@ -1,37 +1,57 @@
+
 package dragonshoard.forestry.genetics.item;
 
-import dragonshoard.binnie.core.api.gui.IGuiItem;
+import dragonshoard.forestry.api.core.gui.IGuiItem;
 import dragonshoard.forestry.core.items.ItemCore;
-import dragonshoard.forestry.genetics.CreativeTabGenetics;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.world.World;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class ItemRegistry extends ItemCore implements IGuiItem {
-	public ItemRegistry() {
-		super("registry");
-		this.setCreativeTab(CreativeTabGenetics.INSTANCE);
-		this.setTranslationKey("registry");
-		this.setMaxStackSize(1);
-	}
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		Genetics.proxy.openGui(GeneticsGUI.REGISTRY, playerIn, playerIn.getPosition());
-		return super.onItemRightClick(worldIn, playerIn, handIn);
-	}
+    public ItemRegistry() {
+        super("registry");
+    }
 
-	@Override
-	public void openGuiOnRightClick(ItemStack itemStack, World world, EntityPlayer player) {
-		Genetics.proxy.openGui(GeneticsGUI.REGISTRY, player, player.getPosition());
-	}
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack stack = player.getItemInHand(hand);
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack i) {
-		return "Registry";
-	}
+        openGuiOnRightClick(stack, level, player);
+
+        return InteractionResultHolder.sidedSuccess(
+                stack,
+                level.isClientSide
+        );
+    }
+
+    @Override
+    public void openGuiOnRightClick(
+            ItemStack itemStack,
+            Level world,
+            Player player
+    ) {
+        if (!world.isClientSide) {
+            Genetics.proxy.openGui(
+                    GeneticsGUI.REGISTRY,
+                    player,
+                    player.blockPosition()
+            );
+        }
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return Component.literal("Registry");
+    }
 }

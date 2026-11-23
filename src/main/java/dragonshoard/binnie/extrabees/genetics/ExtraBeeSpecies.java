@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.apiculture.IAlleleBeeSpeciesBuilder;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleBeeSpecies;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 public class ExtraBeeSpecies extends AlleleBeeSpecies {
 	private State state;

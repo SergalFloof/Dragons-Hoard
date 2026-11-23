@@ -1,39 +1,43 @@
+
 package dragonshoard.forestry.genetics.proxy;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.models.ModelManager;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import dragonshoard.forestry.core.models.ModelManager;
 
-@SideOnly(Side.CLIENT)
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
 public class ProxyClient extends Proxy implements IGeneticsProxy {
-	public static final ModelManager modelManager = new ModelManager(Constants.GENETICS_MOD_ID);
 
-	public static ModelManager getModelManager() {
-		return modelManager;
-	}
+    public static final ModelManager modelManager =
+            ModelManager.getInstance();
 
-	@Override
-	public Item registerItem(Item item) {
-		getModelManager().registerItemClient(item);
-		return super.registerItem(item);
-	}
+    public static ModelManager getModelManager() {
+        return modelManager;
+    }
 
-	@Override
-	public Block registerBlock(Block block) {
-		getModelManager().registerBlockClient(block);
-		return super.registerBlock(block);
-	}
+    @Override
+    public Item registerItem(final Item item) {
+        modelManager.registerItemClient(item);
+        return super.registerItem(item);
+    }
 
-	@Override
-	public void registerModels() {
-		getModelManager().registerModels();
-	}
+    @Override
+    public Block registerBlock(final Block block) {
+        modelManager.registerBlockClient(block);
+        return super.registerBlock(block);
+    }
 
-	@Override
-	public void registerItemAndBlockColors() {
-		getModelManager().registerItemAndBlockColors();
-	}
+    @Override
+    public void registerModels() {
+        modelManager.registerModels();
+    }
+
+    @Override
+    public void registerItemAndBlockColors() {
+        modelManager.registerItemAndBlockColors();
+    }
 }

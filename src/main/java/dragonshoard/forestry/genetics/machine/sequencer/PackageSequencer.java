@@ -1,8 +1,8 @@
+
 package dragonshoard.forestry.genetics.machine.sequencer;
 
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentChargedSlots;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventoryTransfer;
@@ -14,41 +14,77 @@ import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.machine.ComponentGeneticGUI;
 import dragonshoard.forestry.genetics.machine.GeneticMachine;
 import dragonshoard.forestry.genetics.modules.ModuleMachine;
-import net.minecraft.tileentity.TileEntity;
 
-public class PackageSequencer extends GeneticMachine.PackageGeneticBase implements IMachineInformation {
-	public PackageSequencer() {
-		super("sequencer", 12058418);
-	}
+public class PackageSequencer
+        extends GeneticMachine.PackageGeneticBase
+        implements IMachineInformation {
 
-	@Override
-	public void createMachine(final Machine machine) {
-		new ComponentGeneticGUI(machine, GeneticsGUI.SEQUENCER);
-		ComponentInventorySlots inventory = new ComponentInventorySlots(machine);
-		InventorySlot slotDye = inventory.addSlot(Sequencer.SLOT_DYE, getSlotRL("dye"));
-		slotDye.setValidator(new SlotValidator.Item(GeneticsItems.FluorescentDye.get(1), ModuleMachine.getSpriteDye()));
-		slotDye.forbidExtraction();
-		for (InventorySlot slot : inventory.addSlotArray(Sequencer.SLOT_RESERVE, getSlotRL("input"))) {
-			slot.setValidator(new SlotValidatorUnsequenced());
-			slot.forbidExtraction();
-		}
-		InventorySlot slotTarget = inventory.addSlot(Sequencer.SLOT_TARGET, getSlotRL("process"));
-		slotTarget.setValidator(new SlotValidatorUnsequenced());
-		slotTarget.setReadOnly();
-		slotTarget.forbidInteraction();
-		InventorySlot slotDone = inventory.addSlot(Sequencer.SLOT_DONE, getSlotRL("output"));
-		slotDone.setReadOnly();
-		ComponentInventoryTransfer transfer = new ComponentInventoryTransfer(machine);
-		transfer.addRestock(Sequencer.SLOT_RESERVE, Sequencer.SLOT_TARGET, 1);
-		new ComponentChargedSlots(machine).addCharge(0);
-		new ComponentPowerReceptor(machine, 10000);
-		new SequencerLogic(machine);
-		new SequencerFX(machine);
-	}
+    public PackageSequencer() {
+        super("sequencer", 12058418);
+    }
 
-	@Override
-	public TileEntity createTileEntity() {
-		return new TileEntityMachine(this);
-	}
+    @Override
+    public void createMachine(final Machine machine) {
+        new ComponentGeneticGUI(machine, GeneticsGUI.SEQUENCER);
 
+        ComponentInventorySlots inventory =
+                new ComponentInventorySlots(machine);
+
+        // Fluorescent dye slot
+        InventorySlot slotDye = inventory.addSlot(
+                Sequencer.SLOT_DYE,
+                getSlotRL("dye")
+        );
+
+        slotDye.setValidator(
+                new SlotValidator.Item(
+                        GeneticsItems.FluorescentDye.get(1),
+                        ModuleMachine.getSpriteDye()
+                )
+        );
+        slotDye.forbidExtraction();
+
+        // Unsequenced reserve slots
+        for (InventorySlot slot : inventory.addSlotArray(
+                Sequencer.SLOT_RESERVE,
+                getSlotRL("input")
+        )) {
+            slot.setValidator(new SlotValidatorUnsequenced());
+            slot.forbidExtraction();
+        }
+
+        // Sequencing target slot
+        InventorySlot slotTarget = inventory.addSlot(
+                Sequencer.SLOT_TARGET,
+                getSlotRL("process")
+        );
+
+        slotTarget.setValidator(new SlotValidatorUnsequenced());
+        slotTarget.setReadOnly();
+        slotTarget.forbidInteraction();
+
+        // Completed sequence slot
+        InventorySlot slotDone = inventory.addSlot(
+                Sequencer.SLOT_DONE,
+                getSlotRL("output")
+        );
+
+        slotDone.setReadOnly();
+
+        // Automatically move items from reserve to target
+        ComponentInventoryTransfer transfer =
+                new ComponentInventoryTransfer(machine);
+
+        transfer.addRestock(
+                Sequencer.SLOT_RESERVE,
+                Sequencer.SLOT_TARGET,
+                1
+        );
+
+        new ComponentChargedSlots(machine).addCharge(0);
+        new ComponentPowerReceptor(machine, 10000);
+
+        new SequencerLogic(machine);
+        new SequencerFX(machine);
+    }
 }

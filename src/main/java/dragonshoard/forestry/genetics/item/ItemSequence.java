@@ -1,150 +1,180 @@
+
 package dragonshoard.forestry.genetics.item;
 
-import dragonshoard.binnie.core.api.genetics.IGene;
-import dragonshoard.binnie.core.api.genetics.IItemAnalysable;
-import dragonshoard.binnie.core.util.I18N;
-
-import com.google.common.base.Preconditions;
-import dragonshoard.forestry.api.apiculture.BeeManager;
-import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
-import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
-import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
-import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
-import dragonshoard.forestry.api.arboriculture.TreeManager;
-import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.genetics.IGene;
+import dragonshoard.forestry.api.core.genetics.IItemAnalysable;
+import dragonshoard.forestry.api.genetics.IItemChargeable;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
-import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
-import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
-import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
-import dragonshoard.forestry.core.ModId;
-import dragonshoard.forestry.core.genetics.Gene;
-import dragonshoard.forestry.core.items.ItemCore;
-import dragonshoard.forestry.genetics.CreativeTabGenetics;
-import dragonshoard.forestry.genetics.api.IItemChargeable;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.GeneItem;
 import dragonshoard.forestry.genetics.genetics.SequencerItem;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
-import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
-public class ItemSequence extends ItemCore implements IItemAnalysable, IItemChargeable {
-	public ItemSequence() {
-		super("sequence");
-		this.setMaxStackSize(1);
-		this.setMaxDamage(5);
-		this.setCreativeTab(CreativeTabGenetics.INSTANCE);
-	}
+public class ItemSequence extends Item implements IItemAnalysable, IItemChargeable, IItemModelRegister {
 
-	public static ItemStack create(final IGene gene) {
-		return create(gene, false);
-	}
+    public ItemSequence() {
+        super(new Item.Properties().durability(5));
+    }
 
-	public static ItemStack create(final IGene gene, final boolean sequenced) {
-		final ItemStack item = new ItemStack(ModuleCore.itemSequencer);
-		item.setItemDamage(sequenced ? 0 : item.getMaxDamage());
-		final SequencerItem seq = new SequencerItem(gene);
-		seq.writeToItem(item);
-		return item;
-	}
+    public static ItemStack create(IGene gene) {
+        return create(gene, false);
+    }
 
-	@Override
-	public String getItemStackDisplayName(ItemStack itemstack) {
-		GeneItem gene = GeneItem.create(itemstack);
-		if (gene == null) {
-			return Translator.translateToLocal("genetics.item.sequence.corrupted.name");
-		} else {
-			return gene.getBreedingSystem().getDescriptor() + ' ' + Translator.translateToLocal("genetics.item.sequence.name");
-		}
-	}
+    public static ItemStack create(IGene gene, boolean sequenced) {
+        ItemStack item = new ItemStack(ModuleCore.itemSequencer);
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void addInformation(ItemStack itemStack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add(Translator.translateToLocal("genetics.item.sequence." + (5 - itemStack.getItemDamage() % 6)));
-		SequencerItem gene = SequencerItem.create(itemStack);
-		if (gene != null) {
-			if (gene.isAnalysed()) {
-				gene.getInfo(tooltip);
-			} else {
-				tooltip.add('<' + Translator.translateToLocal(ModId.GENETICS, "item.sequence.unknown") + '>');
-			}
-			int seq = gene.getSequenced();
-			if (seq == 0) {
-				tooltip.add(Translator.translateToLocal(ModId.GENETICS, "item.sequence.unsequenced"));
-			} else if (seq < 100) {
-				tooltip.add(Translator.translateToLocal(ModId.GENETICS, "item.sequence.partially", I18N.getPercentFormat().format(seq / 100.0)));
-			} else {
-				tooltip.add(Translator.translateToLocal(ModId.GENETICS, "item.sequence.sequenced"));
-			}
-		}
-	}
+        item.setDamageValue(sequenced ? 0 : item.getMaxDamage());
 
-	@Override
-	public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-		if (this.isInCreativeTab(tab)) {
-			if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "apiculture")) {
-				final IAlleleBeeSpecies species = (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.speciesMeadows");
-				Preconditions.checkNotNull(species);
-				items.add(create(new Gene(species, EnumBeeChromosome.SPECIES, BeeManager.beeRoot), false));
-			} else if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "arboriculture")) {
-				final IAlleleTreeSpecies species = (IAlleleTreeSpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.treeOak");
-				Preconditions.checkNotNull(species);
-				items.add(create(new Gene(species, EnumTreeChromosome.SPECIES, TreeManager.treeRoot), false));
-			} else if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "lepidopterology")) {
-				final IAlleleButterflySpecies species = (IAlleleButterflySpecies) AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.lepiAurora");
-				Preconditions.checkNotNull(species);
-				items.add(create(new Gene(species, EnumButterflyChromosome.SPECIES, ButterflyManager.butterflyRoot), false));
-			}
-		}
-	}
+        SequencerItem sequencerItem = new SequencerItem(gene);
+        sequencerItem.writeToItem(item);
 
-	@Override
-	public boolean isAnalysed(final ItemStack stack) {
-		final SequencerItem seq = SequencerItem.create(stack);
-		return seq != null && seq.isAnalysed();
-	}
+        return item;
+    }
 
-	@Override
-	public ItemStack analyse(final ItemStack stack) {
-		final SequencerItem seq = SequencerItem.create(stack);
-		if (seq == null) {
-			return stack;
-		}
-		seq.setAnalysed(true);
-		seq.writeToItem(stack);
-		return stack;
-	}
+    @Override
+    public Component getName(ItemStack itemStack) {
+        GeneItem gene = GeneItem.create(itemStack);
 
-	@Override
-	public float getAnalyseTimeMult(final ItemStack stack) {
-		return 1.0f;
-	}
+        if (gene == null) {
+            return Component.literal(
+                    Translator.translateToLocal("genetics.item.sequence.corrupted.name")
+            );
+        }
 
-	@Override
-	public int getCharges(final ItemStack stack) {
-		return stack.getMaxDamage() - stack.getItemDamage();
-	}
+        return Component.literal(
+                gene.getBreedingSystem().getDescriptor()
+                        + " "
+                        + Translator.translateToLocal("genetics.item.sequence.name")
+        );
+    }
 
-	@Override
-	public int getMaxCharges(ItemStack stack) {
-		return stack.getMaxDamage();
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void appendHoverText(
+            ItemStack itemStack,
+            @Nullable Level level,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        int damage = itemStack.getDamageValue();
 
-	@Override
-	public ISpeciesRoot getSpeciesRoot(ItemStack stack) {
-		final SequencerItem seq = SequencerItem.create(stack);
-		if (seq == null) {
-			return null;
-		}
-		return seq.getSpeciesRoot();
-	}
+        tooltip.add(Component.literal(
+                Translator.translateToLocal(
+                        "genetics.item.sequence." + (5 - damage % 6)
+                )
+        ));
+
+        SequencerItem gene = SequencerItem.create(itemStack);
+
+        if (gene != null) {
+            if (gene.isAnalysed()) {
+                List<String> geneInfo = new ArrayList<>();
+                gene.getInfo(geneInfo);
+
+                for (String line : geneInfo) {
+                    tooltip.add(Component.literal(line));
+                }
+            } else {
+                tooltip.add(Component.literal(
+                        "<" + Translator.translateToLocal(
+                                "genetics.item.sequence.unknown"
+                        ) + ">"
+                ));
+            }
+
+            int sequenceProgress = gene.getSequenced();
+
+            if (sequenceProgress == 0) {
+                tooltip.add(Component.literal(
+                        Translator.translateToLocal(
+                                "genetics.item.sequence.unsequenced"
+                        )
+                ));
+            } else if (sequenceProgress < 100) {
+                String percentage = Translator.getPercentFormat()
+                        .format(sequenceProgress / 100.0);
+
+                tooltip.add(Component.literal(
+                        Translator.translateToLocalFormatted(
+                                "genetics.item.sequence.partially",
+                                percentage
+                        )
+                ));
+            } else {
+                tooltip.add(Component.literal(
+                        Translator.translateToLocal(
+                                "genetics.item.sequence.sequenced"
+                        )
+                ));
+            }
+        }
+    }
+
+    @Override
+    public boolean isAnalysed(ItemStack stack) {
+        SequencerItem sequencerItem = SequencerItem.create(stack);
+        return sequencerItem != null && sequencerItem.isAnalysed();
+    }
+
+    @Override
+    public ItemStack analyse(ItemStack stack) {
+        SequencerItem sequencerItem = SequencerItem.create(stack);
+
+        if (sequencerItem == null) {
+            return stack;
+        }
+
+        sequencerItem.setAnalysed(true);
+        sequencerItem.writeToItem(stack);
+
+        return stack;
+    }
+
+    @Override
+    public float getAnalyseTimeMult(ItemStack stack) {
+        return 1.0F;
+    }
+
+    @Override
+    public int getCharges(ItemStack stack) {
+        return stack.getMaxDamage() - stack.getDamageValue();
+    }
+
+    @Override
+    public int getMaxCharges(ItemStack stack) {
+        return stack.getMaxDamage();
+    }
+
+    @Nullable
+    @Override
+    public ISpeciesRoot getSpeciesRoot(ItemStack stack) {
+        SequencerItem sequencerItem = SequencerItem.create(stack);
+
+        if (sequencerItem == null) {
+            return null;
+        }
+
+        return sequencerItem.getSpeciesRoot();
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
 }

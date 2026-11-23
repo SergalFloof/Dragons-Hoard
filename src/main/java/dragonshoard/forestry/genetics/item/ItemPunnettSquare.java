@@ -1,35 +1,55 @@
+
 package dragonshoard.forestry.genetics.item;
 
-import dragonshoard.forestry.core.items.ItemCore;
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.world.World;
 
-public class ItemPunnettSquare extends ItemCore {
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-	public ItemPunnettSquare() {
-		super("punnett_square");
-		this.setCreativeTab(CreativeTabs.TOOLS);
-		this.setMaxStackSize(1);
-	}
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	@Override
-	public String getItemStackDisplayName(final ItemStack itemstack) {
-		return "Punnett Square";
-	}
+public class ItemPunnettSquare extends Item implements IItemModelRegister {
 
-	@Override
-	public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn) {
-		if (handIn == EnumHand.MAIN_HAND) {
-			Genetics.proxy.openGui(GeneticsGUI.PUNNETT_SQUARE, playerIn, playerIn.getPosition());
-		}
-		ItemStack itemStack = playerIn.getHeldItem(handIn);
-		return new ActionResult<>(EnumActionResult.PASS, itemStack);
-	}
+    public ItemPunnettSquare() {
+        super(new Item.Properties().stacksTo(1));
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void registerModel(Item item, IModelManager manager) {
+        manager.registerItemModel(item, 0);
+    }
+
+    @Override
+    public Component getName(ItemStack itemStack) {
+        return Component.literal("Punnett Square");
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand hand
+    ) {
+        ItemStack itemStack = player.getItemInHand(hand);
+
+        if (hand == InteractionHand.MAIN_HAND && !level.isClientSide) {
+            Genetics.proxy.openGui(
+                    GeneticsGUI.PUNNETT_SQUARE,
+                    player,
+                    player.blockPosition()
+            );
+        }
+
+        return InteractionResultHolder.pass(itemStack);
+    }
 }

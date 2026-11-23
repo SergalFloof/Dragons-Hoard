@@ -1,114 +1,190 @@
+
 package dragonshoard.forestry.genetics.machine.sequencer;
 
-import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.Random;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
-public class SequencerFX extends MachineComponent implements IRender.RandomDisplayTick, IRender.DisplayTick {
-	public SequencerFX(final IMachine machine) {
-		super(machine);
-	}
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onRandomDisplayTick(World world, BlockPos pos, Random rand) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		Particle particle = new SequencerParticleRandomTick(world, pos, rand);
-		BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer.addEffect(particle);
-	}
+public class SequencerFX extends MachineComponent
+        implements IRender.RandomDisplayTick, IRender.DisplayTick {
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onDisplayTick(World world, BlockPos pos, Random rand) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final int ticks = (int) (world.getTotalWorldTime() % 16L);
-		if (ticks == 0) {
-			final Particle particle = new SequencerParticle(world, pos);
-			BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer.addEffect(particle);
-		}
-	}
+    public SequencerFX(final IMachine machine) {
+        super(machine);
+    }
 
-	@SideOnly(Side.CLIENT)
-	private static class SequencerParticleRandomTick extends Particle {
-		private double axisX;
-		private double axisZ;
-		private double angle;
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void onRandomDisplayTick(
+            final Level level,
+            final BlockPos pos,
+            final RandomSource random
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()) {
+            return;
+        }
 
-		public SequencerParticleRandomTick(World world, BlockPos pos, Random rand) {
-			super(world, pos.getX() + 0.5, pos.getY() + 1.2 + rand.nextDouble() * 0.2, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-			this.axisX = this.posX;
-			this.axisZ = this.posZ;
-			this.angle = this.rand.nextDouble() * 2.0 * 3.1415;
-			this.motionX = 0.0;
-			this.motionZ = 0.0;
-			this.motionY = 0.0;
-			this.particleMaxAge = 200;
-			this.particleGravity = 0.0f;
-			this.canCollide = true;
-			this.setRBGColorF(0.6f + this.rand.nextFloat() * 0.2f, 1.0f, 0.8f * this.rand.nextFloat() * 0.2f);
-			this.onUpdate();
-		}
+        if (!(level instanceof ClientLevel clientLevel)) {
+            return;
+        }
 
-		@Override
-		public void onUpdate() {
-			super.onUpdate();
-			this.angle += 0.03;
-			this.setPosition(this.axisX + 0.4 * Math.sin(this.angle), this.posY, this.axisZ + 0.4 * Math.cos(this.angle));
-			this.motionY = 0.0;
-			this.setAlphaF((float) Math.sin(3.14 * this.particleAge / this.particleMaxAge));
-		}
+        Minecraft.getInstance().particleEngine.add(
+                new SequencerParticleRandomTick(clientLevel, pos, random)
+        );
+    }
 
-		@Override
-		public int getFXLayer() {
-			return 0;
-		}
-	}
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void onDisplayTick(
+            final Level level,
+            final BlockPos pos,
+            final RandomSource random
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()) {
+            return;
+        }
 
-	@SideOnly(Side.CLIENT)
-	private static class SequencerParticle extends Particle {
-		private static final ForestrySprite[] SPRITES;
+        if (!(level instanceof ClientLevel clientLevel)) {
+            return;
+        }
 
-		static {
-			SPRITES = new ForestrySprite[]{Sequencer.fxSeqA, Sequencer.fxSeqG, Sequencer.fxSeqC, Sequencer.fxSeqT};
-		}
+        if (level.getGameTime() % 16L == 0L) {
+            Minecraft.getInstance().particleEngine.add(
+                    new SequencerParticle(clientLevel, pos)
+            );
+        }
+    }
 
-		public SequencerParticle(World world, BlockPos pos) {
-			super(world, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-			this.motionX = 0.0;
-			this.motionZ = 0.0;
-			this.motionY = 0.012;
-			this.particleMaxAge = 50;
-			this.particleGravity = 0.0f;
-			this.canCollide = true;
-			this.particleScale = 2.0f;
-			setParticleTexture(SPRITES[this.rand.nextInt(4)].getSprite());
-		}
+    @OnlyIn(Dist.CLIENT)
+    private static class SequencerParticleRandomTick
+            extends TextureSheetParticle {
 
-		@Override
-		public void onUpdate() {
-			super.onUpdate();
-			this.motionY = 0.012;
-			if (this.particleAge > 40) {
-				this.setAlphaF((50 - this.particleAge) / 10.0f);
-			}
-		}
+        private final double axisX;
+        private final double axisZ;
+        private double angle;
 
-		@Override
-		public int getFXLayer() {
-			return 1;
-		}
-	}
+        public SequencerParticleRandomTick(
+                final ClientLevel level,
+                final BlockPos pos,
+                final RandomSource random
+        ) {
+            super(
+                    level,
+                    pos.getX() + 0.5,
+                    pos.getY() + 1.2 + random.nextDouble() * 0.2,
+                    pos.getZ() + 0.5
+            );
+
+            this.axisX = this.x;
+            this.axisZ = this.z;
+            this.angle = random.nextDouble() * 2.0 * Math.PI;
+
+            this.xd = 0.0;
+            this.yd = 0.0;
+            this.zd = 0.0;
+
+            this.lifetime = 200;
+            this.gravity = 0.0F;
+            this.hasPhysics = true;
+
+            this.setColor(
+                    0.6F + random.nextFloat() * 0.2F,
+                    1.0F,
+                    0.8F * random.nextFloat() * 0.2F
+            );
+
+            // Use a sequencer sprite for the particle sheet.
+            this.setSprite(Sequencer.fxSeqA.getSprite());
+
+            this.tick();
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+
+            this.angle += 0.03;
+
+            this.setPos(
+                    this.axisX + 0.4 * Math.sin(this.angle),
+                    this.y,
+                    this.axisZ + 0.4 * Math.cos(this.angle)
+            );
+
+            this.yd = 0.0;
+
+            this.setAlpha(
+                    (float) Math.sin(
+                            Math.PI * this.age / this.lifetime
+                    )
+            );
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static class SequencerParticle extends TextureSheetParticle {
+
+        private static final dragonshoard.forestry.core.render.ForestrySprite[] SPRITES = {
+                Sequencer.fxSeqA,
+                Sequencer.fxSeqG,
+                Sequencer.fxSeqC,
+                Sequencer.fxSeqT
+        };
+
+        public SequencerParticle(
+                final ClientLevel level,
+                final BlockPos pos
+        ) {
+            super(
+                    level,
+                    pos.getX() + 0.5,
+                    pos.getY() + 1.0,
+                    pos.getZ() + 0.5
+            );
+
+            this.xd = 0.0;
+            this.zd = 0.0;
+            this.yd = 0.012;
+
+            this.lifetime = 50;
+            this.gravity = 0.0F;
+            this.hasPhysics = true;
+            this.quadSize = 2.0F;
+
+            this.setSprite(
+                    SPRITES[this.random.nextInt(SPRITES.length)].getSprite()
+            );
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+
+            this.yd = 0.012;
+
+            if (this.age > 40) {
+                this.setAlpha((50.0F - this.age) / 10.0F);
+            }
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        }
+    }
 }

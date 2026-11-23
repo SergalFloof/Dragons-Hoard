@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.botany;
 
-
-
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.IBinnieGUID;

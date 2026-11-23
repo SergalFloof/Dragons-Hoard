@@ -1,167 +1,167 @@
+
 package dragonshoard.forestry.genetics.machine.indexer;
 
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.SetList;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-public class ComponentApiaristIndexerInventory extends ComponentIndexerInventory<ComponentApiaristIndexerInventory.Mode> implements IInventory {
-	public ComponentApiaristIndexerInventory(final Machine machine) {
-		super(machine);
-	}
+public class ComponentApiaristIndexerInventory
+        extends ComponentIndexerInventory<ComponentApiaristIndexerInventory.Mode> {
 
-	@Override
-	public void Sort() {
-		int i = 0;
-		while (i < this.getIndexerInventory().size()) {
-			if (this.getIndexerInventory().get(i) == null) {
-				this.getIndexerInventory().remove(i);
-			} else {
-				++i;
-			}
-		}
-		if (!this.isNeedsSorting() || this.getSortingMode() == null) {
-			return;
-		}
-		this.setNeedsSorting(false);
-		this.guiRefreshCounter = this.getGuiRefreshCounter() + 1;
-		switch (this.getSortingMode()) {
-			case Species:
-			case Type: {
+    public ComponentApiaristIndexerInventory(final Machine machine) {
+        super(machine);
+    }
 
-				final Map<Integer, SpeciesList> speciesList = new HashMap<>();
-				for (final ItemStack itemStack : this.getIndexerInventory()) {
-					final int species = itemStack.getItemDamage();
-					if (!speciesList.containsKey(species)) {
-						speciesList.put(species, new SpeciesList());
-					}
-					speciesList.get(species).add(itemStack);
-				}
-				for (final SpeciesList sortableList : speciesList.values()) {
-					for (final ItemStack beeStack : sortableList.getBees()) {
-						if (BeeManager.beeRoot.isDrone(beeStack)) {
-							sortableList.getDrones().add(this.getIndexerInventory().indexOf(beeStack));
-						} else if (BeeManager.beeRoot.isMated(beeStack)) {
-							sortableList.getQueens().add(this.getIndexerInventory().indexOf(beeStack));
-						} else {
-							sortableList.getPrincesses().add(this.getIndexerInventory().indexOf(beeStack));
-						}
-					}
-				}
-				this.sortedInventory = new SetList<>();
-				switch (this.getSortingMode()) {
-					case Species: {
-						for (int j = 0; j < 1024; ++j) {
-							if (speciesList.containsKey(j)) {
-								this.getSortedInventory().addAll(speciesList.get(j).getQueens());
-								this.getSortedInventory().addAll(speciesList.get(j).getPrincesses());
-								this.getSortedInventory().addAll(speciesList.get(j).getDrones());
-							}
-						}
-						break;
-					}
-					case Type: {
-						for (int j = 0; j < 1024; ++j) {
-							if (speciesList.containsKey(j)) {
-								this.getSortedInventory().addAll(speciesList.get(j).getQueens());
-							}
-						}
-						for (int j = 0; j < 1024; ++j) {
-							if (speciesList.containsKey(j)) {
-								this.getSortedInventory().addAll(speciesList.get(j).getPrincesses());
-							}
-						}
-						for (int j = 0; j < 1024; ++j) {
-							if (speciesList.containsKey(j)) {
-								this.getSortedInventory().addAll(speciesList.get(j).getDrones());
-							}
-						}
-						break;
-					}
-				}
-				break;
-			}
-			default: {
-				this.getSortedInventory().clear();
-				for (i = 0; i < this.getIndexerInventory().size(); ++i) {
-					this.getSortedInventory().add(i);
-				}
-				break;
-			}
-		}
-	}
+    @Override
+    public void Sort() {
+        // Remove invalid entries before sorting.
+        int i = 0;
+        while (i < this.getIndexerInventory().size()) {
+            ItemStack stack = this.getIndexerInventory().get(i);
 
-	@Override
-	public String getName() {
-		return "";
-	}
+            if (stack == null || stack.isEmpty()) {
+                this.getIndexerInventory().remove(i);
+            } else {
+                ++i;
+            }
+        }
 
-	@Override
-	public boolean hasCustomName() {
-		return false;
-	}
+        if (!this.isNeedsSorting() || this.getSortingMode() == null) {
+            return;
+        }
 
-	@Override
-	public ITextComponent getDisplayName() {
-		return new TextComponentString(getName());
-	}
+        this.setNeedsSorting(false);
+        this.guiRefreshCounter = this.getGuiRefreshCounter() + 1;
 
-	@Override
-	public void clear() {
+        switch (this.getSortingMode()) {
+            case Species:
+            case Type: {
+                Map<Integer, SpeciesIndices> speciesList = new HashMap<>();
 
-	}
+                for (int index = 0; index < this.getIndexerInventory().size(); index++) {
+                    ItemStack stack = this.getIndexerInventory().get(index);
+                    int species = stack.getDamageValue();
 
-	@Override
-	public boolean isEmpty() {
-		return this.getSortedInventory().isEmpty();
-	}
+                    SpeciesIndices indices = speciesList.computeIfAbsent(
+                            species,
+                            key -> new SpeciesIndices()
+                    );
 
-	@Override
-	public ItemStack removeStackFromSlot(int index) {
-		return ItemStack.EMPTY;
-	}
+                    if (BeeManager.beeRoot.isDrone(stack)) {
+                        indices.drones.add(index);
+                    } else if (BeeManager.beeRoot.isMated(stack)) {
+                        indices.queens.add(index);
+                    } else {
+                        indices.princesses.add(index);
+                    }
+                }
 
-	@Override
-	public void openInventory(EntityPlayer player) {
+                this.sortedInventory = new SetList<>();
 
-	}
+                switch (this.getSortingMode()) {
+                    case Species: {
+                        for (int species = 0; species < 1024; species++) {
+                            SpeciesIndices indices = speciesList.get(species);
 
-	@Override
-	public void closeInventory(EntityPlayer player) {
+                            if (indices != null) {
+                                this.getSortedInventory().addAll(indices.queens);
+                                this.getSortedInventory().addAll(indices.princesses);
+                                this.getSortedInventory().addAll(indices.drones);
+                            }
+                        }
+                        break;
+                    }
 
-	}
+                    case Type: {
+                        for (int species = 0; species < 1024; species++) {
+                            SpeciesIndices indices = speciesList.get(species);
 
-	@Override
-	public boolean isItemValidForSlot(final int i, final ItemStack itemstack) {
-		return true;
-	}
+                            if (indices != null) {
+                                this.getSortedInventory().addAll(indices.queens);
+                            }
+                        }
 
-	@Override
-	public int getField(int id) {
-		return 0;
-	}
+                        for (int species = 0; species < 1024; species++) {
+                            SpeciesIndices indices = speciesList.get(species);
 
-	@Override
-	public void setField(int id, int value) {
+                            if (indices != null) {
+                                this.getSortedInventory().addAll(indices.princesses);
+                            }
+                        }
 
-	}
+                        for (int species = 0; species < 1024; species++) {
+                            SpeciesIndices indices = speciesList.get(species);
 
-	@Override
-	public int getFieldCount() {
-		return 0;
-	}
+                            if (indices != null) {
+                                this.getSortedInventory().addAll(indices.drones);
+                            }
+                        }
+                        break;
+                    }
 
-	public enum Mode {
-		None,
-		Species,
-		Type
-	}
+                    default:
+                        break;
+                }
+                break;
+            }
 
+            default: {
+                this.getSortedInventory().clear();
+
+                for (i = 0; i < this.getIndexerInventory().size(); i++) {
+                    this.getSortedInventory().add(i);
+                }
+                break;
+            }
+        }
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return this.getSortedInventory().isEmpty();
+    }
+
+    /**
+     * This inventory does not support removal through the no-update
+     * container operation.
+     */
+    @Override
+    public ItemStack removeItemNoUpdate(final int index) {
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public void clearContent() {
+        // The indexer inventory is managed by its indexing component.
+    }
+
+    @Override
+    public boolean stillValid(final Player player) {
+        return true;
+    }
+
+    @Override
+    public boolean canPlaceItem(final int index, final ItemStack stack) {
+        return true;
+    }
+
+    public enum Mode {
+        None,
+        Species,
+        Type
+    }
+
+    private static class SpeciesIndices {
+        private final List<Integer> drones = new ArrayList<>();
+        private final List<Integer> queens = new ArrayList<>();
+        private final List<Integer> princesses = new ArrayList<>();
+    }
 }

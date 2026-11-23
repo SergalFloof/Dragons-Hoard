@@ -8,7 +8,7 @@ import dragonshoard.forestry.genetics.machine.genepool.PackageGenepool;
 import dragonshoard.forestry.genetics.machine.incubator.PackageIncubator;
 import dragonshoard.forestry.genetics.machine.lab.PackageLabMachine;
 import dragonshoard.forestry.genetics.modules.ModuleMachine;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
 

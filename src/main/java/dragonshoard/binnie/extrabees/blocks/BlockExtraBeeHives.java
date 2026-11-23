@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extrabees.blocks;
 
-import dragonshoard.binnie.core.util.TileUtil;
 import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -9,10 +8,10 @@ import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.apiculture.IHiveDrop;
 import dragonshoard.forestry.api.apiculture.IHiveTile;
 import dragonshoard.forestry.apiculture.tiles.TileHive;
+import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -59,20 +58,20 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
         builder.add(HIVE_TYPE);
     }
 
-    public static EnumHiveType getHiveType(BlockState state) {
+    public static EnumHiveType getHiveType(final BlockState state) {
         return state.getValue(HIVE_TYPE);
     }
 
-    public BlockState getStateForType(EnumHiveType type) {
+    public BlockState getStateForType(final EnumHiveType type) {
         return defaultBlockState().setValue(HIVE_TYPE, type);
     }
 
     @Override
     public void attack(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            Player player
+            final BlockState state,
+            final Level level,
+            final BlockPos pos,
+            final Player player
     ) {
         super.attack(state, level, pos, player);
 
@@ -86,10 +85,10 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
 
     @Override
     public void playerWillDestroy(
-            Level level,
-            BlockPos pos,
-            BlockState state,
-            Player player
+            final Level level,
+            final BlockPos pos,
+            final BlockState state,
+            final Player player
     ) {
         boolean canHarvest = player.hasCorrectToolForDrops(state);
 
@@ -105,7 +104,10 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(
+            final BlockPos pos,
+            final BlockState state
+    ) {
         return new TileHive(
                 BlockEntityRegistration.EXTRA_BEE_HIVE.get(),
                 pos,
@@ -116,12 +118,12 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
-            Level level,
-            BlockState state,
-            BlockEntityType<T> type
+            final Level level,
+            final BlockState state,
+            final BlockEntityType<T> type
     ) {
         if (type == BlockEntityRegistration.EXTRA_BEE_HIVE.get()) {
-            return (level, pos, state, blockEntity) ->
+            return (tickLevel, pos, blockState, blockEntity) ->
                     ((TileHive) blockEntity).tick();
         }
 
@@ -130,8 +132,8 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
 
     @Override
     public List<ItemStack> getDrops(
-            BlockState state,
-            LootParams.Builder builder
+            final BlockState state,
+            final LootParams.Builder builder
     ) {
         Level level = builder.getLevel();
 
@@ -224,9 +226,9 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
 
     @Override
     public ItemStack getCloneItemStack(
-            BlockGetter level,
-            BlockPos pos,
-            BlockState state
+            final BlockGetter level,
+            final BlockPos pos,
+            final BlockState state
     ) {
         ItemStack stack = new ItemStack(this);
 

@@ -1,115 +1,199 @@
+
 package dragonshoard.forestry.genetics.machine.splicer;
 
-import dragonshoard.binnie.core.BinnieCore;
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.utils.EntityItemRenderer;
-import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.ParticleManager;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.Random;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.ParticleEngine;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-public class SplicerFX extends MachineComponent implements IRender.DisplayTick, IRender.Render, INetwork.TilePacketSync {
-	private final EntityItemRenderer entityItemRenderer;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	public SplicerFX(final IMachine machine) {
-		super(machine);
-		this.entityItemRenderer = new EntityItemRenderer();
-	}
+public class SplicerFX extends MachineComponent
+        implements IRender.DisplayTick, IRender.Render, INetwork.TilePacketSync {
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void onDisplayTick(World world, BlockPos pos, Random rand) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final int tick = (int) (world.getTotalWorldTime() % 3L);
-		if (tick == 0) {
-			final ParticleManager effectRenderer = BinnieCore.getBinnieProxy().getMinecraftInstance().effectRenderer;
-			effectRenderer.addEffect(new SplicerParticle(world, pos));
-		}
-	}
+    private final EntityItemRenderer entityItemRenderer;
 
-	@SideOnly(Side.CLIENT)
-	@Override
-	public void renderInWorld(double x, final double y, final double z) {
-		if (!this.getUtil().getProcess().isInProgress()) {
-			return;
-		}
-		final ItemStack stack = this.getUtil().getStack(9);
-		World world = this.getMachine().getWorld();
-		this.entityItemRenderer.renderInWorld(stack, world, x + 0.5, y + 1, z + 0.5);
-	}
+    public SplicerFX(final IMachine machine) {
+        super(machine);
+        this.entityItemRenderer = new EntityItemRenderer();
+    }
 
-	@Override
-	public void syncToNBT(final NBTTagCompound nbt) {
-		final NBTTagCompound item = new NBTTagCompound();
-		final ItemStack stack = this.getUtil().getStack(9);
-		if (!stack.isEmpty()) {
-			stack.writeToNBT(item);
-			nbt.setTag("item", item);
-		}
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void onDisplayTick(
+            final Level level,
+            final BlockPos pos,
+            final RandomSource random
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()) {
+            return;
+        }
 
-	@Override
-	public void syncFromNBT(final NBTTagCompound nbt) {
-		if (nbt.hasKey("item")) {
-			this.getUtil().setStack(9, new ItemStack(nbt.getCompoundTag("item")));
-		} else {
-			this.getUtil().setStack(9, ItemStack.EMPTY);
-		}
-	}
+        final long tick = level.getGameTime() % 3L;
 
-	@Override
-	public void onInventoryUpdate() {
-		if (!this.getUtil().isServer()) {
-			return;
-		}
-		this.getUtil().refreshBlock();
-	}
+        if (tick == 0) {
+            Minecraft.getInstance().particleEngine.add(
+                    new SplicerParticle(level, pos)
+            );
+        }
+    }
 
-	private static class SplicerParticle extends Particle {
-		private double axisX;
-		private double axisZ;
-		private double angle;
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void renderInWorld(
+            final PoseStack poseStack,
+            final MultiBufferSource buffer,
+            final float partialTick,
+            final int packedLight,
+            final int packedOverlay
+    ) {
+        if (!this.getUtil().getProcess().isInProgress()) {
+            return;
+        }
 
-		public SplicerParticle(World world, BlockPos pos) {
-			super(world, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-			this.axisX = this.posX;
-			this.axisZ = this.posZ;
-			this.angle = (int) (this.world.getTotalWorldTime() % 4L) * 0.5 * 3.1415;
-			this.motionX = 0.0;
-			this.motionZ = 0.0;
-			this.motionY = (this.rand.nextDouble() - 0.5) * 0.02;
-			this.particleMaxAge = 240;
-			this.particleGravity = 0.0f;
-			this.canCollide = true;
-			this.setRBGColorF(0.3f + this.rand.nextFloat() * 0.5f, 0.3f + this.rand.nextFloat() * 0.5f, 0.0f);
-			this.onUpdate();
-		}
+        final ItemStack stack = this.getUtil().getStack(9);
+        final Level level = this.getMachine().getWorld();
+        final BlockPos pos = this.getMachine()
+                .getTileEntity()
+                .getBlockPos();
 
-		@Override
-		@SideOnly(Side.CLIENT)
-		public void onUpdate() {
-			super.onUpdate();
-			final double speed = 0.04;
-			this.angle -= speed;
-			final double dist = 0.25 + 0.2 * Math.sin(this.particleAge / 50.0f);
-			this.setPosition(this.axisX + dist * Math.sin(this.angle), this.posY, this.axisZ + dist * Math.cos(this.angle));
-			this.setAlphaF((float) Math.sin(Math.PI * this.particleAge / this.particleMaxAge));
-		}
+        this.entityItemRenderer.renderInWorld(
+                stack,
+                level,
+                pos.getX() + 0.5,
+                pos.getY() + 1.0,
+                pos.getZ() + 0.5
+        );
+    }
 
-		@Override
-		public int getFXLayer() {
-			return 0;
-		}
-	}
+    @Override
+    public void syncToNBT(final CompoundTag nbt) {
+        final ItemStack stack = this.getUtil().getStack(9);
+
+        if (!stack.isEmpty()) {
+            nbt.put("item", stack.save(new CompoundTag()));
+        }
+    }
+
+    @Override
+    public void syncFromNBT(final CompoundTag nbt) {
+        if (nbt.contains("item")) {
+            this.getUtil().setStack(
+                    9,
+                    ItemStack.of(nbt.getCompound("item"))
+            );
+        } else {
+            this.getUtil().setStack(9, ItemStack.EMPTY);
+        }
+    }
+
+    @Override
+    public void onInventoryUpdate() {
+        if (!this.getUtil().isServer()) {
+            return;
+        }
+
+        this.getUtil().refreshBlock();
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static class SplicerParticle extends TextureSheetParticle {
+
+        private final double axisX;
+        private final double axisZ;
+
+        private double angle;
+
+        public SplicerParticle(
+                final Level level,
+                final BlockPos pos
+        ) {
+            super(
+                    level,
+                    pos.getX() + 0.5,
+                    pos.getY() + 1.5,
+                    pos.getZ() + 0.5,
+                    0.0,
+                    0.0,
+                    0.0
+            );
+
+            this.axisX = this.x;
+            this.axisZ = this.z;
+
+            this.angle =
+                    (int) (level.getGameTime() % 4L) * 0.5 * 3.1415;
+
+            this.xd = 0.0;
+            this.zd = 0.0;
+            this.yd = (this.random.nextDouble() - 0.5) * 0.02;
+
+            this.lifetime = 240;
+            this.gravity = 0.0F;
+            this.hasPhysics = true;
+
+            this.setColor(
+                    0.3F + this.random.nextFloat() * 0.5F,
+                    0.3F + this.random.nextFloat() * 0.5F,
+                    0.0F
+            );
+
+            final TextureAtlasSprite sprite =
+                    Minecraft.getInstance()
+                            .getTextureAtlas(ParticleEngine.PARTICLE_ATLAS)
+                            .apply(new ResourceLocation(
+                                    "minecraft",
+                                    "happy_villager"
+                            ));
+
+            this.setSprite(sprite);
+
+            this.onUpdate();
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+
+            final double speed = 0.04;
+            this.angle -= speed;
+
+            final double distance =
+                    0.25 + 0.2 * Math.sin(this.age / 50.0F);
+
+            this.setPos(
+                    this.axisX + distance * Math.sin(this.angle),
+                    this.y,
+                    this.axisZ + distance * Math.cos(this.angle)
+            );
+
+            this.setAlpha(
+                    (float) Math.sin(
+                            Math.PI * this.age / this.lifetime
+                    )
+            );
+        }
+
+        @Override
+        public ParticleRenderType getRenderType() {
+            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        }
+    }
 }
