@@ -7,7 +7,6 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.MachineGroup;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
 import dragonshoard.forestry.core.utils.RecipeUtil;
-import dragonshoard.forestry.genetics.CreativeTabGenetics;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.machine.AdvGeneticMachine;
@@ -20,8 +19,6 @@ import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
-import net.minecraft.world.item.ItemStack;
-
 import dragonshoard.forestry.api.modules.ForestryModule;
 
 import net.minecraft.resources.ResourceLocation;
@@ -100,26 +97,6 @@ public class ModuleMachine extends BlankForestryModule {
 
     @Override
     public void preInit() {
-        packageGenetic = new MachineGroup(
-                Genetics.instance,
-                "machine",
-                "machine",
-                GeneticMachine.values()
-        );
-
-        packageLabMachine = new MachineGroup(
-                Genetics.instance,
-                "machine.lab_machine",
-                "lab_machine",
-                LaboratoryMachine.values()
-        );
-
-        packageAdvGenetic = new MachineGroup(
-                Genetics.instance,
-                "machine.adv_machine",
-                "adv_machine",
-                AdvGeneticMachine.values()
-        );
 
         spriteSequencer = new ValidatorSprite(
                 Genetics.instance,
@@ -320,6 +297,30 @@ public class ModuleMachine extends BlankForestryModule {
                 'C', GeneticsItems.LaboratoryCasing.get(1),
                 'i', "ingotIron",
                 'g', Blocks.GLASS_PANE
+        );
+    }
+    
+    @Override
+    public void registerItemsAndBlocks() {
+        packageGenetic = new MachineGroup(
+                Genetics.instance,
+                "machine",
+                "machine",
+                GeneticMachine.values()
+        );
+
+        packageLabMachine = new MachineGroup(
+                Genetics.instance,
+                "machine.lab_machine",
+                "lab_machine",
+                LaboratoryMachine.values()
+        );
+
+        packageAdvGenetic = new MachineGroup(
+                Genetics.instance,
+                "machine.adv_machine",
+                "adv_machine",
+                AdvGeneticMachine.values()
         );
     }
 }

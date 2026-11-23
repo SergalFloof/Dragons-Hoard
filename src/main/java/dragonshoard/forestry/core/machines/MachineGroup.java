@@ -1,6 +1,7 @@
 package dragonshoard.forestry.core.machines;
 
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.core.AbstractMod;
 
 import javax.annotation.Nullable;
@@ -37,9 +38,16 @@ public class MachineGroup {
 
         this.block = new BlockMachine(this, blockName);
 
-        mod.getProxy().registerBlock(this.block);
-
-        mod.getProxy().registerItem(new ItemMachine(this.block));
+        if (MachineRegistration.supports(mod.getModId())) {
+            MachineRegistration.registerMachine(
+                    mod.getModId(),
+                    blockName,
+                    this.block
+            );
+        } else {
+            mod.getProxy().registerBlock(this.block);
+            mod.getProxy().registerItem(new ItemMachine(this.block));
+        }
     }
 
     private void createPackages(final IMachineType[] types) {

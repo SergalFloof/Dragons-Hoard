@@ -48,6 +48,7 @@ import dragonshoard.forestry.registration.EntityRegistration;
 import dragonshoard.forestry.registration.FluidRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LootFunctionRegistration;
+import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.registration.MenuRegistry;
 import dragonshoard.forestry.registration.VillagerRegistration;
 import dragonshoard.forestry.farming.gui.GuiFarm;
@@ -220,6 +221,9 @@ public class Forestry {
 		MenuRegistry.register(modEventBus);
 		FluidRegistration.register(modEventBus);
 		LootFunctionRegistration.register(modEventBus);
+		
+		// Register machine blocks and items.
+		MachineRegistration.register(modEventBus);
 
 		CreativeTabForestry.register(modEventBus);
 
