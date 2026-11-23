@@ -1,6 +1,9 @@
 package dragonshoard.forestry.core.machines;
 
 import com.google.common.base.Preconditions;
+import java.util.function.Supplier;
+
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.tiles.TileUtil;
@@ -37,6 +40,7 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
             IntegerProperty.create("machine_type", 0, 15);
 
     private final MachineGroup group;
+    private Supplier<BlockEntityType<TileEntityMachine>> blockEntityType;
 
     public BlockMachine(MachineGroup group, String blockName) {
         super(BlockBehaviour.Properties.of()
@@ -133,19 +137,24 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
             BlockPos pos,
             BlockState state
     ) {
-        MachinePackage machinePackage =
-                this.group.getPackage(state.getValue(MACHINE_TYPE));
+        if (blockEntityType == null) {
+            MachinePackage machinePackage =
+                    this.group.getPackage(state.getValue(MACHINE_TYPE));
 
-        if (machinePackage == null) {
-            machinePackage = this.group.getPackage(0);
-            Preconditions.checkNotNull(
-                    machinePackage,
-                    "Machine has no packages %s",
-                    this
-            );
+            if (machinePackage == null) {
+                machinePackage = this.group.getPackage(0);
+            }
+
+            return machinePackage == null
+                    ? null
+                    : machinePackage.createTileEntity();
         }
 
-        return machinePackage.createTileEntity();
+        return createMachineBlockEntity(
+                blockEntityType.get(),
+                pos,
+                state
+        );
     }
 
     @Override
@@ -252,5 +261,29 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
 
     public int getMachineType(BlockState state) {
         return state.getValue(MACHINE_TYPE);
+    }
+    public void setBlockEntityType(
+            Supplier<BlockEntityType<TileEntityMachine>> blockEntityType
+    ) {
+        this.blockEntityType = blockEntityType;
+    }
+    public TileEntityMachine createMachineBlockEntity(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        MachinePackage machinePackage =
+                this.group.getPackage(state.getValue(MACHINE_TYPE));
+
+        if (machinePackage == null) {
+            machinePackage = this.group.getPackage(0);
+            Preconditions.checkNotNull(
+                    machinePackage,
+                    "Machine has no packages %s",
+                    this
+            );
+        }
+
+        return machinePackage.createTileEntity(type, pos, state);
     }
 }

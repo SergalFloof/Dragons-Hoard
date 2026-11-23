@@ -23,6 +23,7 @@ import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.FluidHandlerItemForestry;
 import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.machines.render.RenderTESRMachine;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.multiblock.MultiblockClientTickHandler;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandlerClient;
@@ -43,6 +44,7 @@ import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.storage.items.ItemBackpack;
 
 import net.minecraft.client.Minecraft;
@@ -571,16 +573,13 @@ public void initRendering() {
                 )
         );
 
-        /*
-         * Escritoire renderer registration remains commented out,
-         * matching the existing setup.
-         */
-        /*
         event.registerBlockEntityRenderer(
-                BlockEntityRegistration.ESCRITOIRE.get(),
-                RenderEscritoire::new
+                MachineRegistration.getBlockEntity(
+                        Constants.GENETICS_MOD_ID,
+                        "lab_machine"
+                ).get(),
+                RenderTESRMachine::new
         );
-        */
 
         event.registerBlockEntityRenderer(
                 BlockEntityRegistration.APIARIST_CHEST.get(),

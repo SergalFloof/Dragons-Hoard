@@ -3,6 +3,7 @@ package dragonshoard.forestry.genetics.machine.lab;
 import static dragonshoard.forestry.core.Constants.GENETICS_MOD_ID;
 
 import dragonshoard.forestry.core.machines.Machine;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
 import dragonshoard.forestry.genetics.machine.GeneticMachine;
@@ -32,7 +33,7 @@ public class PackageLabMachine extends GeneticMachine.PackageGeneticBase {
 	}
 
 	@Override
-	public BlockEntity createTileEntity(
+	public TileEntityMachine createTileEntity(
 	        BlockEntityType<?> type,
 	        BlockPos pos,
 	        BlockState state

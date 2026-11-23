@@ -33,12 +33,14 @@ public abstract class MachinePackage {
      * Legacy factory retained for machine packages that have not yet
      * migrated to the modern block entity registration system.
      */
-    public abstract BlockEntity createTileEntity();
+    public BlockEntity createTileEntity() {
+        return null;
+    }
 
     /**
      * Modern factory used by registered machine groups.
      */
-    public BlockEntity createTileEntity(
+    public TileEntityMachine createTileEntity(
             BlockEntityType<?> type,
             BlockPos pos,
             BlockState state

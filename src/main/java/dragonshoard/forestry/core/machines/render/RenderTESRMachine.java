@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.machines.render;
 
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.machines.TileEntityTESRMachine;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.component.IRender;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -14,14 +14,15 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class RenderTESRMachine implements BlockEntityRenderer<TileEntityTESRMachine> {
+public class RenderTESRMachine
+implements BlockEntityRenderer<TileEntityMachine> {
 
     public RenderTESRMachine(BlockEntityRendererProvider.Context context) {
     }
 
     @Override
     public void render(
-            TileEntityTESRMachine te,
+    		TileEntityMachine te,
             float partialTick,
             PoseStack poseStack,
             MultiBufferSource bufferSource,
