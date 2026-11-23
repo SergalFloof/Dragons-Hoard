@@ -1,17 +1,19 @@
 package dragonshoard.binnie.extratrees.machines;
 
-import dragonshoard.binnie.core.api.IBinnieRecipe;
-import dragonshoard.binnie.core.api.ICraftingManager;
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryManager;
-import dragonshoard.binnie.extratrees.api.recipes.IBreweryRecipe;
-import dragonshoard.binnie.extratrees.api.recipes.IDistilleryManager;
-import dragonshoard.binnie.extratrees.api.recipes.IDistilleryRecipe;
-import dragonshoard.binnie.extratrees.api.recipes.IFruitPressManager;
-import dragonshoard.binnie.extratrees.api.recipes.IFruitPressRecipe;
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillManager;
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillRecipe;
+
 import com.google.common.collect.ImmutableSet;
-import net.minecraft.item.ItemStack;
+
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
+import dragonshoard.forestry.api.core.IBinnieRecipe;
+import dragonshoard.forestry.api.core.ICraftingManager;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;

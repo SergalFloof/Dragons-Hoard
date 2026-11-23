@@ -1,23 +1,32 @@
+
 package dragonshoard.binnie.extratrees.worldgen;
 
 import com.mojang.authlib.GameProfile;
+
 import dragonshoard.forestry.api.world.ITreeGenData;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
-import java.util.Random;
 
 public class BlockTypeLeaf implements WorldGenBlockType {
-	@Nullable
-	private final GameProfile owner;
 
-	public BlockTypeLeaf(@Nullable GameProfile owner) {
-		this.owner = owner;
-	}
+    @Nullable
+    private final GameProfile owner;
 
-	@Override
-	public void setBlock(final World world, final ITreeGenData tree, final BlockPos pos, final Random random) {
-		tree.setLeaves(world, owner, pos, random);
-	}
+    public BlockTypeLeaf(@Nullable GameProfile owner) {
+        this.owner = owner;
+    }
+
+    @Override
+    public void setBlock(
+            Level world,
+            ITreeGenData tree,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        tree.setLeaves(world, owner, pos, random);
+    }
 }

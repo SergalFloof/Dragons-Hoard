@@ -1,43 +1,34 @@
+
 package dragonshoard.binnie.extratrees.integration.jei.lumbermill;
 
-import dragonshoard.binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillManager;
-import dragonshoard.binnie.extratrees.api.recipes.ILumbermillRecipe;
-import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
-import mezz.jei.api.IJeiHelpers;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
-import net.minecraftforge.oredict.OreDictionary;
+import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class LumbermillRecipeMaker {
-	public static List<LumbermillRecipeWrapper> create(IJeiHelpers helpers) {
-		List<LumbermillRecipeWrapper> recipes = new ArrayList<>();
 
-		ILumbermillManager lumbermillManager = ExtraTreesRecipeManager.lumbermillManager;
-		if (lumbermillManager == null) {
-			return recipes;
-		}
+    public static List<LumbermillRecipeWrapper> create() {
+        List<LumbermillRecipeWrapper> recipes = new ArrayList<>();
 
-		for (ILumbermillRecipe recipe : lumbermillManager.recipes()) {
-			ItemStack logInput = recipe.getInput();
-			ItemStack plankOutput = recipe.getOutput();
-			recipes.add(new LumbermillRecipeWrapper(logInput, plankOutput));
-		}
+        ILumbermillManager lumbermillManager =
+                ExtraTreesRecipeManager.lumbermillManager;
 
-		NonNullList<ItemStack> oreDictLogs = OreDictionary.getOres("logWood");
-		List<ItemStack> logSubtypes = helpers.getStackHelper().getAllSubtypes(oreDictLogs);
+        if (lumbermillManager == null) {
+            return recipes;
+        }
 
-		for (ItemStack log : logSubtypes) {
-			ItemStack plankStack = LumbermillRecipeManager.getRecipeWithPlanksOutput(log.copy(), null);
-			if (!plankStack.isEmpty()) {
-				plankStack.setCount((int) Math.ceil(plankStack.getCount() * 1.5f)); // turns stack of 4 up to 6
-				recipes.add(new LumbermillRecipeWrapper(log.copy(), plankStack));
-			}
-		}
+        for (ILumbermillRecipe recipe : lumbermillManager.recipes()) {
+            recipes.add(
+                    new LumbermillRecipeWrapper(
+                            recipe.getInput().copy(),
+                            recipe.getOutput().copy()
+                    )
+            );
+        }
 
-		return recipes;
-	}
+        return recipes;
+    }
 }

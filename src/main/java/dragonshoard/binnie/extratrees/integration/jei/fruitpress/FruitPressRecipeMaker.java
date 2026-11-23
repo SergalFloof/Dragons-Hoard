@@ -1,13 +1,15 @@
 package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
 
-import dragonshoard.binnie.extratrees.api.recipes.ExtraTreesRecipeManager;
-import dragonshoard.binnie.extratrees.api.recipes.IFruitPressRecipe;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+
+import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressRecipe;
 
 public class FruitPressRecipeMaker {
 	public static List<FruitPressRecipeWrapper> create() {

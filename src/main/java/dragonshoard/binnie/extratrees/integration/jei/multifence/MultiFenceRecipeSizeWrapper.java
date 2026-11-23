@@ -1,105 +1,173 @@
+
 package dragonshoard.binnie.extratrees.integration.jei.multifence;
 
 import dragonshoard.binnie.extratrees.blocks.decor.MultiFenceRecipePattern;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class MultiFenceRecipeSizeWrapper implements IRecipeWrapper {
+import net.minecraft.world.item.ItemStack;
 
-	@Nullable
-	private final IPlankType plankType;
-	@Nullable
-	private final IPlankType plankTypeSecond;
-	private final MultiFenceRecipePattern pattern;
-	private final String[] recipePattern;
+public class MultiFenceRecipeSizeWrapper {
 
-	public MultiFenceRecipeSizeWrapper(MultiFenceRecipePattern pattern) {
-		this(pattern, null, null);
-	}
+    @Nullable
+    private final IPlankType plankType;
 
-	public MultiFenceRecipeSizeWrapper(MultiFenceRecipePattern pattern, @Nullable IPlankType plankType) {
-		this(pattern, plankType, null);
-	}
+    @Nullable
+    private final IPlankType plankTypeSecond;
 
-	public MultiFenceRecipeSizeWrapper(MultiFenceRecipePattern pattern, @Nullable IPlankType plankType, @Nullable IPlankType plankTypeSecond) {
-		this.pattern = pattern;
-		String recipe = pattern.getPattern();
-		this.recipePattern = new String[3];
-		this.recipePattern[0] = recipe.substring(0, 3);
-		this.recipePattern[1] = recipe.substring(3, 6);
-		this.recipePattern[2] = recipe.substring(6);
-		this.plankType = plankType;
-		this.plankTypeSecond = plankTypeSecond;
-	}
+    private final MultiFenceRecipePattern pattern;
+    private final String[] recipePattern;
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		int typeCount = pattern.getTypeCount();
-		List<List<ItemStack>> types = NonNullList.create();
-		if (this.plankType != null) {
-			types.add(Collections.singletonList(plankType.getStack(false)));
-		} else {
-			List<ItemStack> planks = new ArrayList<>(WoodManager.getAllPlankStacks().values());
-			Collections.shuffle(planks);
-			types.add(planks);
-		}
-		if (typeCount > 1) {
-			if (plankTypeSecond != null) {
-				types.add(Collections.singletonList(plankTypeSecond.getStack(false)));
-			} else {
-				List<ItemStack> planks;
-				if (plankType != null) {
-					planks = new ArrayList<>(WoodManager.getAllPlankStacks(plankType));
-				} else {
-					planks = new ArrayList<>(WoodManager.getAllPlankStacks().values());
-				}
-				Collections.shuffle(planks);
-				types.add(planks);
-			}
-		} else {
-			types.add(types.get(0));
-		}
-		List<List<ItemStack>> itemInputs = NonNullList.withSize(9, NonNullList.create());
-		for (int p = 0; p < 3; p++) {
-			String pattern = this.recipePattern[p];
-			for (int index = 0; index < 3; index++) {
-				char c = pattern.charAt(index);
-				if (c == '0') {
-					itemInputs.set(p * 3 + index, types.get(0));
-				} else if (c == '1') {
-					itemInputs.set(p * 3 + index, types.get(1));
-				} else {
-					itemInputs.set(p * 3 + index, NonNullList.withSize(1, ItemStack.EMPTY));
-				}
-			}
-		}
-		List<List<ItemStack>> itemOutputs = new ArrayList<>();
-		int size = typeCount > 1 || plankType == null ? types.get(1).size() : 1;
-		List<ItemStack> outputs = new ArrayList<>();
-		itemOutputs.add(outputs);
-		for (int i = 0; i < size; i++) {
-			IPlankType primary = this.plankType;
-			if (primary == null) {
-				ItemStack item = types.get(0).get(i);
-				primary = WoodManager.getPlankType(item);
-			}
-			IPlankType secondary = this.plankTypeSecond;
-			if (secondary == null) {
-				ItemStack itemSecond = types.get(1).get(i);
-				secondary = WoodManager.getPlankType(itemSecond);
-			}
-			outputs.add(pattern.createFence(primary, secondary));
-		}
-		ingredients.setOutputLists(ItemStack.class, itemOutputs);
-		ingredients.setInputLists(ItemStack.class, itemInputs);
-	}
+    private final List<List<ItemStack>> inputs;
+    private final List<ItemStack> outputs;
+
+    public MultiFenceRecipeSizeWrapper(MultiFenceRecipePattern pattern) {
+        this(pattern, null, null);
+    }
+
+    public MultiFenceRecipeSizeWrapper(
+            MultiFenceRecipePattern pattern,
+            @Nullable IPlankType plankType
+    ) {
+        this(pattern, plankType, null);
+    }
+
+    public MultiFenceRecipeSizeWrapper(
+            MultiFenceRecipePattern pattern,
+            @Nullable IPlankType plankType,
+            @Nullable IPlankType plankTypeSecond
+    ) {
+        this.pattern = pattern;
+        this.plankType = plankType;
+        this.plankTypeSecond = plankTypeSecond;
+
+        String recipe = pattern.getPattern();
+
+        this.recipePattern = new String[]{
+                recipe.substring(0, 3),
+                recipe.substring(3, 6),
+                recipe.substring(6, 9)
+        };
+
+        this.inputs = new ArrayList<>();
+        this.outputs = new ArrayList<>();
+
+        createIngredients();
+    }
+
+    private void createIngredients() {
+        int typeCount = pattern.getTypeCount();
+
+        List<List<ItemStack>> types = new ArrayList<>();
+
+        if (plankType != null) {
+            types.add(Collections.singletonList(plankType.getStack(false)));
+        } else {
+            List<ItemStack> planks =
+                    new ArrayList<>(WoodManager.getAllPlankStacks().values());
+
+            Collections.shuffle(planks);
+            types.add(planks);
+        }
+
+        if (typeCount > 1) {
+            if (plankTypeSecond != null) {
+                types.add(Collections.singletonList(
+                        plankTypeSecond.getStack(false)
+                ));
+            } else {
+                List<ItemStack> planks;
+
+                if (plankType != null) {
+                    planks = new ArrayList<>(
+                            WoodManager.getAllPlankStacks(plankType)
+                    );
+                } else {
+                    planks = new ArrayList<>(
+                            WoodManager.getAllPlankStacks().values()
+                    );
+                }
+
+                Collections.shuffle(planks);
+                types.add(planks);
+            }
+        } else {
+            types.add(types.get(0));
+        }
+
+        // Build the nine crafting-grid ingredient positions.
+        for (int row = 0; row < 3; row++) {
+            String rowPattern = recipePattern[row];
+
+            for (int column = 0; column < 3; column++) {
+                char ingredient = rowPattern.charAt(column);
+
+                if (ingredient == '0') {
+                    inputs.add(types.get(0));
+                } else if (ingredient == '1') {
+                    inputs.add(types.get(1));
+                } else {
+                    inputs.add(Collections.singletonList(ItemStack.EMPTY));
+                }
+            }
+        }
+
+        // Generate the possible fence outputs.
+        int size = typeCount > 1 || plankType == null
+                ? types.get(1).size()
+                : 1;
+
+        for (int i = 0; i < size; i++) {
+            IPlankType primary = plankType;
+
+            if (primary == null) {
+                primary = WoodManager.getPlankType(types.get(0).get(i));
+            }
+
+            IPlankType secondary = plankTypeSecond;
+
+            if (secondary == null) {
+                secondary = WoodManager.getPlankType(types.get(1).get(i));
+            }
+
+            if (primary != null && secondary != null) {
+                outputs.add(pattern.createFence(primary, secondary));
+            }
+        }
+    }
+
+    public MultiFenceRecipePattern getPattern() {
+        return pattern;
+    }
+
+    @Nullable
+    public IPlankType getPlankType() {
+        return plankType;
+    }
+
+    @Nullable
+    public IPlankType getPlankTypeSecond() {
+        return plankTypeSecond;
+    }
+
+    public List<List<ItemStack>> getInputs() {
+        return inputs;
+    }
+
+    public List<ItemStack> getOutputs() {
+        return outputs;
+    }
+
+    public int getWidth() {
+        return 3;
+    }
+
+    public int getHeight() {
+        return 3;
+    }
 }

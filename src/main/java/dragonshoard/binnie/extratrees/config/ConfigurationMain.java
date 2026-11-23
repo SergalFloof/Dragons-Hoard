@@ -1,30 +1,54 @@
+
 package dragonshoard.binnie.extratrees.config;
 
 import dragonshoard.forestry.core.modules.IConfigHandler;
 import dragonshoard.forestry.core.modules.ModuleContainer;
-import net.minecraftforge.common.config.Configuration;
 
-import java.io.File;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 
 public class ConfigurationMain implements IConfigHandler {
-	public static boolean alterLemon = true;
-	public static boolean hopeField = true;
 
-	private final Configuration config;
+    private static final String CONFIG_FILE =
+            "forestry/extratrees/main.toml";
 
-	public ConfigurationMain(ModuleContainer container) {
-		this.config = new Configuration(new File(container.getConfigFolder(), "main.cfg"));
-	}
+    public static boolean alterLemon = true;
+    public static boolean hopeField = true;
 
-	@Override
-	public void loadConfig() {
-		//TODO: Localise comment
-		//Core Module
-		hopeField = config.getBoolean("village.hopeField", "general", hopeField, "Adds a hope field to the village generation.");
-		//Wood Module
-		alterLemon = config.getBoolean("lemon.citrus.family", "general", alterLemon, "Uses reflection to convert the Forestry lemon tree to the Citrus family.");
-		if (config.hasChanged()) {
-			config.save();
-		}
-	}
+    private final ForgeConfigSpec configSpec;
+
+    private final ForgeConfigSpec.BooleanValue alterLemonValue;
+    private final ForgeConfigSpec.BooleanValue hopeFieldValue;
+
+    public ConfigurationMain(ModuleContainer container) {
+        ForgeConfigSpec.Builder builder =
+                new ForgeConfigSpec.Builder();
+
+        builder.push("general");
+
+        hopeFieldValue = builder
+                .comment("Adds a hope field to village generation.")
+                .define("village.hopeField", true);
+
+        alterLemonValue = builder
+                .comment("Uses reflection to convert the Forestry lemon tree to the Citrus family.")
+                .define("lemon.citrus.family", true);
+
+        builder.pop();
+
+        configSpec = builder.build();
+
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                configSpec,
+                CONFIG_FILE
+        );
+    }
+
+    @Override
+    public void loadConfig() {
+        hopeField = hopeFieldValue.get();
+        alterLemon = alterLemonValue.get();
+    }
 }

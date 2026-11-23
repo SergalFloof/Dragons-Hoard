@@ -1,35 +1,44 @@
+
 package dragonshoard.binnie.extratrees.integration.jei.lumbermill;
 
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
 import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillLogic;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
 
-import java.util.Arrays;
+public class LumbermillRecipeWrapper {
 
-public class LumbermillRecipeWrapper implements IRecipeWrapper {
-	private static final FluidStack WATER = new FluidStack(FluidRegistry.WATER, LumbermillLogic.WATER_PER_TICK * LumbermillLogic.PROCESS_LENGTH);
+    private static final FluidStack WATER = new FluidStack(
+            Fluids.WATER,
+            LumbermillLogic.WATER_PER_TICK * LumbermillLogic.PROCESS_LENGTH
+    );
 
-	private final ItemStack inputLog;
-	private final ItemStack outputPlanks;
+    private final ItemStack inputLog;
+    private final ItemStack outputPlanks;
 
-	public LumbermillRecipeWrapper(ItemStack inputLog, ItemStack outputPlanks) {
-		this.inputLog = inputLog;
-		this.outputPlanks = outputPlanks;
-	}
+    public LumbermillRecipeWrapper(ItemStack inputLog, ItemStack outputPlanks) {
+        this.inputLog = inputLog;
+        this.outputPlanks = outputPlanks;
+    }
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		ingredients.setInput(ItemStack.class, inputLog);
-		ingredients.setInput(FluidStack.class, WATER);
+    public ItemStack getInputLog() {
+        return inputLog;
+    }
 
-		ingredients.setOutputs(ItemStack.class, Arrays.asList(
-			ExtraTreeItems.Bark.get(2),
-			outputPlanks,
-			ExtraTreeItems.SAWDUST.get(2)
-		));
-	}
+    public FluidStack getWater() {
+        return WATER.copy();
+    }
+
+    public ItemStack getBark() {
+        return ExtraTreeItems.Bark.get(2);
+    }
+
+    public ItemStack getOutputPlanks() {
+        return outputPlanks;
+    }
+
+    public ItemStack getSawdust() {
+        return ExtraTreeItems.SAWDUST.get(2);
+    }
 }

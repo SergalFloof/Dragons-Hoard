@@ -1,21 +1,28 @@
+
 package dragonshoard.binnie.extratrees.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 
-import java.util.Random;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 
 public class BlockTypeLog implements WorldGenBlockType {
-	private final ITreeGenData treeGenData;
 
-	public BlockTypeLog(ITreeGenData treeGenData) {
-		this.treeGenData = treeGenData;
-	}
+    private final ITreeGenData treeGenData;
 
-	@Override
-	public void setBlock(final World world, final ITreeGenData tree, final BlockPos pos, Random random) {
-		treeGenData.setLogBlock(world, pos, EnumFacing.UP);
-	}
+    public BlockTypeLog(ITreeGenData treeGenData) {
+        this.treeGenData = treeGenData;
+    }
+
+    @Override
+    public void setBlock(
+            Level world,
+            ITreeGenData tree,
+            BlockPos pos,
+            RandomSource random
+    ) {
+        treeGenData.setLogBlock(world, pos, Direction.UP);
+    }
 }

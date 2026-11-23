@@ -1,22 +1,24 @@
+
 package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
 
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
-public class FruitPressRecipeWrapper implements IRecipeWrapper {
-	private final ItemStack input;
-	private final FluidStack output;
+public class FruitPressRecipeWrapper {
 
-	public FruitPressRecipeWrapper(ItemStack input, FluidStack output) {
-		this.input = input;
-		this.output = output;
-	}
+    private final ItemStack input;
+    private final FluidStack output;
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		ingredients.setInput(ItemStack.class, input);
-		ingredients.setOutput(FluidStack.class, output);
-	}
+    public FruitPressRecipeWrapper(ItemStack input, FluidStack output) {
+        this.input = input;
+        this.output = output;
+    }
+
+    public ItemStack getInput() {
+        return input;
+    }
+
+    public FluidStack getOutput() {
+        return output;
+    }
 }

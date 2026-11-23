@@ -1,119 +1,266 @@
+
 package dragonshoard.binnie.extratrees.machines.nursery;
 
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.entity.Entity;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
-public class ModelNursery extends ModelBase {
-	private final ModelRenderer Shape1;
-	private final ModelRenderer Shape2;
-	private final ModelRenderer Shape3;
-	private final ModelRenderer Shape4;
-	private final ModelRenderer Shape5;
-	private final ModelRenderer Shape6;
-	private final ModelRenderer Shape7;
-	private final ModelRenderer Shape8;
-	private final ModelRenderer Shape9;
-	private final ModelRenderer Shape10;
-	private final ModelRenderer Shape11;
-	private final ModelRenderer Shape12;
-	private final ModelRenderer Shape13;
+import dragonshoard.forestry.core.Constants;
 
-	public ModelNursery() {
-		this.textureWidth = 64;
-		this.textureHeight = 64;
-		(this.Shape1 = new ModelRenderer(this, 0, 0)).addBox(-5.0f, -5.0f, -5.0f, 10, 10, 10);
-		this.Shape1.setRotationPoint(0.0f, 16.0f, 0.0f);
-		this.Shape1.setTextureSize(64, 64);
-		this.Shape1.mirror = true;
-		this.setRotation(this.Shape1, 0.0f, 0.0f, 0.0f);
-		(this.Shape2 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape2.setRotationPoint(-5.0f, 16.0f, -5.0f);
-		this.Shape2.setTextureSize(64, 64);
-		this.Shape2.mirror = true;
-		this.setRotation(this.Shape2, 0.0f, 0.0f, 0.0f);
-		(this.Shape3 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape3.setRotationPoint(-5.0f, 16.0f, 5.0f);
-		this.Shape3.setTextureSize(64, 64);
-		this.Shape3.mirror = true;
-		this.setRotation(this.Shape3, 0.0f, 0.0f, 0.0f);
-		(this.Shape4 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape4.setRotationPoint(5.0f, 16.0f, -5.0f);
-		this.Shape4.setTextureSize(64, 64);
-		this.Shape4.mirror = true;
-		this.setRotation(this.Shape4, 0.0f, 0.0f, 0.0f);
-		(this.Shape5 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape5.setRotationPoint(5.0f, 16.0f, 5.0f);
-		this.Shape5.setTextureSize(64, 64);
-		this.Shape5.mirror = true;
-		this.setRotation(this.Shape5, 0.0f, 0.0f, 0.0f);
-		(this.Shape6 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape6.setRotationPoint(5.0f, 21.0f, 0.0f);
-		this.Shape6.setTextureSize(64, 64);
-		this.Shape6.mirror = true;
-		this.setRotation(this.Shape6, 1.570796f, 0.0f, 0.0f);
-		(this.Shape7 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape7.setRotationPoint(5.0f, 11.0f, 0.0f);
-		this.Shape7.setTextureSize(64, 64);
-		this.Shape7.mirror = true;
-		this.setRotation(this.Shape7, 1.570796f, 0.0f, 0.0f);
-		(this.Shape8 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape8.setRotationPoint(-5.0f, 21.0f, 0.0f);
-		this.Shape8.setTextureSize(64, 64);
-		this.Shape8.mirror = true;
-		this.setRotation(this.Shape8, 1.570796f, 0.0f, 0.0f);
-		(this.Shape9 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape9.setRotationPoint(-5.0f, 11.0f, 0.0f);
-		this.Shape9.setTextureSize(64, 64);
-		this.Shape9.mirror = true;
-		this.setRotation(this.Shape9, 1.570796f, 0.0f, 0.0f);
-		(this.Shape10 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape10.setRotationPoint(0.0f, 11.0f, 5.0f);
-		this.Shape10.setTextureSize(64, 64);
-		this.Shape10.mirror = true;
-		this.setRotation(this.Shape10, 0.0f, 0.0f, 1.570796f);
-		(this.Shape11 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape11.setRotationPoint(0.0f, 21.0f, -5.0f);
-		this.Shape11.setTextureSize(64, 64);
-		this.Shape11.mirror = true;
-		this.setRotation(this.Shape11, 0.0f, 0.0f, 1.570796f);
-		(this.Shape12 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape12.setRotationPoint(0.0f, 21.0f, 5.0f);
-		this.Shape12.setTextureSize(64, 64);
-		this.Shape12.mirror = true;
-		this.setRotation(this.Shape12, 0.0f, 0.0f, 1.570796f);
-		(this.Shape13 = new ModelRenderer(this, 0, 20)).addBox(-1.0f, -8.0f, -1.0f, 2, 16, 2);
-		this.Shape13.setRotationPoint(0.0f, 11.0f, -5.0f);
-		this.Shape13.setTextureSize(64, 64);
-		this.Shape13.mirror = true;
-		this.setRotation(this.Shape13, 0.0f, 0.0f, 1.570796f);
-	}
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.resources.ResourceLocation;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void render(final Entity entity, final float f, final float f1, final float f2, final float f3, final float f4, final float f5) {
-		super.render(entity, f, f1, f2, f3, f4, f5);
-		this.setRotationAngles(f, f1, f2, f3, f4, f5, entity);
-		this.Shape1.render(f5);
-		this.Shape2.render(f5);
-		this.Shape3.render(f5);
-		this.Shape4.render(f5);
-		this.Shape5.render(f5);
-		this.Shape6.render(f5);
-		this.Shape7.render(f5);
-		this.Shape8.render(f5);
-		this.Shape9.render(f5);
-		this.Shape10.render(f5);
-		this.Shape11.render(f5);
-		this.Shape12.render(f5);
-		this.Shape13.render(f5);
-	}
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-	private void setRotation(final ModelRenderer model, final float x, final float y, final float z) {
-		model.rotateAngleX = x;
-		model.rotateAngleY = y;
-		model.rotateAngleZ = z;
-	}
+@OnlyIn(Dist.CLIENT)
+public class ModelNursery {
+
+    public static final ModelLayerLocation LAYER_LOCATION =
+            new ModelLayerLocation(
+                    new ResourceLocation(
+                            Constants.EXTRA_TREES_MOD_ID,
+                            "nursery"
+                    ),
+                    "main"
+            );
+
+    private final ModelPart root;
+
+    public ModelNursery(final ModelPart root) {
+        this.root = root;
+    }
+
+    public static LayerDefinition createBodyLayer() {
+        final MeshDefinition mesh = new MeshDefinition();
+        final PartDefinition root = mesh.getRoot();
+        final CubeDeformation deformation = CubeDeformation.NONE;
+
+        // Main nursery body.
+        root.addOrReplaceChild(
+                "shape1",
+                CubeListBuilder.create()
+                        .texOffs(0, 0)
+                        .mirror()
+                        .addBox(
+                                -5.0F, -5.0F, -5.0F,
+                                10, 10, 10,
+                                deformation
+                        ),
+                PartPose.offset(0.0F, 16.0F, 0.0F)
+        );
+
+        // Four vertical corner supports.
+        root.addOrReplaceChild(
+                "shape2",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offset(-5.0F, 16.0F, -5.0F)
+        );
+
+        root.addOrReplaceChild(
+                "shape3",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offset(-5.0F, 16.0F, 5.0F)
+        );
+
+        root.addOrReplaceChild(
+                "shape4",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offset(5.0F, 16.0F, -5.0F)
+        );
+
+        root.addOrReplaceChild(
+                "shape5",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offset(5.0F, 16.0F, 5.0F)
+        );
+
+        // Horizontal supports along the X axis.
+        root.addOrReplaceChild(
+                "shape6",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        5.0F, 21.0F, 0.0F,
+                        1.570796F, 0.0F, 0.0F
+                )
+        );
+
+        root.addOrReplaceChild(
+                "shape7",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        5.0F, 11.0F, 0.0F,
+                        1.570796F, 0.0F, 0.0F
+                )
+        );
+
+        root.addOrReplaceChild(
+                "shape8",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        -5.0F, 21.0F, 0.0F,
+                        1.570796F, 0.0F, 0.0F
+                )
+        );
+
+        root.addOrReplaceChild(
+                "shape9",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        -5.0F, 11.0F, 0.0F,
+                        1.570796F, 0.0F, 0.0F
+                )
+        );
+
+        // Horizontal supports along the Z axis.
+        root.addOrReplaceChild(
+                "shape10",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        0.0F, 11.0F, 5.0F,
+                        0.0F, 0.0F, 1.570796F
+                )
+        );
+
+        root.addOrReplaceChild(
+                "shape11",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        0.0F, 21.0F, -5.0F,
+                        0.0F, 0.0F, 1.570796F
+                )
+        );
+
+        root.addOrReplaceChild(
+                "shape12",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        0.0F, 21.0F, 5.0F,
+                        0.0F, 0.0F, 1.570796F
+                )
+        );
+
+        root.addOrReplaceChild(
+                "shape13",
+                CubeListBuilder.create()
+                        .texOffs(0, 20)
+                        .mirror()
+                        .addBox(
+                                -1.0F, -8.0F, -1.0F,
+                                2, 16, 2,
+                                deformation
+                        ),
+                PartPose.offsetAndRotation(
+                        0.0F, 11.0F, -5.0F,
+                        0.0F, 0.0F, 1.570796F
+                )
+        );
+
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    public void renderToBuffer(
+            final PoseStack poseStack,
+            final VertexConsumer vertexConsumer,
+            final int packedLight,
+            final int packedOverlay,
+            final float red,
+            final float green,
+            final float blue,
+            final float alpha
+    ) {
+        this.root.render(
+                poseStack,
+                vertexConsumer,
+                packedLight,
+                packedOverlay,
+                red,
+                green,
+                blue,
+                alpha
+        );
+    }
 }

@@ -1,92 +1,131 @@
+
 package dragonshoard.binnie.extratrees.integration.jei.brewery;
 
-import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.integration.jei.ExtraTreesJeiPlugin;
-import dragonshoard.binnie.extratrees.integration.jei.RecipeUids;
 import dragonshoard.binnie.extratrees.machines.brewery.BreweryMachine;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
-import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fluids.Fluid;
-
-import java.util.List;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.constants.VanillaTypes;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidType;
 
 public class BreweryRecipeCategory implements IRecipeCategory<BreweryRecipeWrapper> {
-	private final IDrawableAnimated arrowAnimated;
 
-	public BreweryRecipeCategory() {
-		this.arrowAnimated = ExtraTreesJeiPlugin.drawables.createArrowAnimated(56);
-	}
+    public static final RecipeType<BreweryRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "extratrees",
+                    "brewing",
+                    BreweryRecipeWrapper.class
+            );
 
-	@Override
-	public String getUid() {
-		return RecipeUids.BREWING;
-	}
+    private final IDrawable background;
+    private final IDrawable tank;
+    private final IDrawable tankOverlay;
+    private final IDrawableAnimated arrowAnimated;
+    private final IDrawable arrow;
 
-	@Override
-	public String getTitle() {
-		return "Brewing";
-	}
+    public BreweryRecipeCategory() {
+        this.background = ExtraTreesJeiPlugin.guiHelper.createBlankDrawable(130, 60);
+        this.tank = ExtraTreesJeiPlugin.drawables.getTank();
+        this.tankOverlay = ExtraTreesJeiPlugin.drawables.getTankOverlay();
 
-	@Override
-	public String getModName() {
-		return ExtraTrees.instance.getModId();
-	}
+        IDrawableStatic arrowDrawable = ExtraTreesJeiPlugin.guiHelper.createDrawable(
+                new net.minecraft.resources.ResourceLocation("extratrees", "textures/gui/arrow.png"),
+                0, 0, 24, 17
+        );
 
-	@Override
-	public IDrawable getBackground() {
-		return ExtraTreesJeiPlugin.guiHelper.createBlankDrawable(130, 60);
-	}
+        this.arrowAnimated = ExtraTreesJeiPlugin.drawables.createArrowAnimated(56);
+        this.arrow = ExtraTreesJeiPlugin.drawables.getArrow();
+    }
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		IDrawable arrow = ExtraTreesJeiPlugin.drawables.getArrow();
-		arrow.draw(minecraft, 90, 25);
-		arrowAnimated.draw(minecraft, 90, 25);
-	}
+    @Override
+    public RecipeType<BreweryRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, BreweryRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IDrawable tank = ExtraTreesJeiPlugin.drawables.getTank();
-		IDrawable tankOverlay = ExtraTreesJeiPlugin.drawables.getTankOverlay();
-		IGuiFluidStackGroup fluidStacks = recipeLayout.getFluidStacks();
-		fluidStacks.init(BreweryMachine.TANK_INPUT, true, 1, 1, 16, 58, Fluid.BUCKET_VOLUME, false, tankOverlay);
-		fluidStacks.setBackground(BreweryMachine.TANK_INPUT, tank);
-		fluidStacks.init(BreweryMachine.TANK_OUTPUT, false, 113, 1, 16, 58, Fluid.BUCKET_VOLUME, false, tankOverlay);
-		fluidStacks.setBackground(BreweryMachine.TANK_OUTPUT, tank);
-		fluidStacks.set(ingredients);
+    @Override
+    public Component getTitle() {
+        return Component.literal("Brewing");
+    }
 
-		IGuiItemStackGroup itemStacks = recipeLayout.getItemStacks();
+    @Override
+    public IDrawable getBackground() {
+        return background;
+    }
 
-		// ingredients (hops)
-		itemStacks.init(0, true, 21, 42);
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
 
-		// grain
-		itemStacks.init(1, true, 42, 0);
-		itemStacks.init(2, true, 42, 21);
-		itemStacks.init(3, true, 42, 42);
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            BreweryRecipeWrapper recipe,
+            IFocusGroup focuses) {
 
-		// yeast
-		itemStacks.init(4, true, 63, 42);
+        // Input fluid
+        builder.addInputSlot(1, 1)
+                .setFluidRenderer(FluidType.BUCKET_VOLUME, false, 16, 58)
+                .addIngredient(
+                        ForgeTypes.FLUID_STACK,
+                        recipe.getRecipe().getInput()
+                );
 
-		List<List<ItemStack>> inputs = ingredients.getInputs(ItemStack.class);
-		itemStacks.set(0, inputs.get(0));
+        // Output fluid
+        builder.addOutputSlot(113, 1)
+                .setFluidRenderer(FluidType.BUCKET_VOLUME, false, 16, 58)
+                .addIngredient(
+                        ForgeTypes.FLUID_STACK,
+                        recipe.getRecipe().getOutput()
+                );
 
-		itemStacks.set(1, inputs.get(1));
-		itemStacks.set(2, inputs.get(1));
-		itemStacks.set(3, inputs.get(1));
+        // Hops / primary ingredients
+        builder.addInputSlot(21, 42)
+                .addItemStacks(recipe.getRecipe().getIngredients());
 
-		itemStacks.set(4, inputs.get(2));
+        // Grain slots
+        builder.addInputSlot(42, 0)
+                .addItemStacks(recipe.getRecipe().getGrains());
 
-		IDrawable slot = ExtraTreesJeiPlugin.guiHelper.getSlotDrawable();
-		for (int i = 0; i <= 4; i++) {
-			itemStacks.setBackground(i, slot);
-		}
-	}
+        builder.addInputSlot(42, 21)
+                .addItemStacks(recipe.getRecipe().getGrains());
+
+        builder.addInputSlot(42, 42)
+                .addItemStacks(recipe.getRecipe().getGrains());
+
+        // Yeast
+        builder.addInputSlot(63, 42)
+                .addIngredient(
+                        VanillaTypes.ITEM_STACK,
+                        recipe.getRecipe().getYeast()
+                );
+    }
+
+    @Override
+    public void draw(
+            BreweryRecipeWrapper recipe,
+            IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY) {
+
+        tank.draw(guiGraphics, 1, 1);
+        tankOverlay.draw(guiGraphics, 1, 1);
+
+        tank.draw(guiGraphics, 113, 1);
+        tankOverlay.draw(guiGraphics, 113, 1);
+
+        arrow.draw(guiGraphics, 90, 25);
+        arrowAnimated.draw(guiGraphics, 90, 25);
+    }
 }

@@ -1,7 +1,8 @@
 package dragonshoard.binnie.extratrees.proxy;
 
 import dragonshoard.forestry.core.proxy.ModProxy;
-import net.minecraft.block.Block;
+import net.minecraft.world.level.block.Block;
+
 
 public class Proxy extends ModProxy implements IExtraTreeProxy {
 	@Override

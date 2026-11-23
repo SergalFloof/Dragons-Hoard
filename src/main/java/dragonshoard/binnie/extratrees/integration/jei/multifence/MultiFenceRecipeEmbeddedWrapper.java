@@ -1,89 +1,190 @@
+
 package dragonshoard.binnie.extratrees.integration.jei.multifence;
 
 import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.wrapper.IShapedCraftingRecipeWrapper;
-import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 
-public class MultiFenceRecipeEmbeddedWrapper implements IShapedCraftingRecipeWrapper {
+import net.minecraft.world.item.ItemStack;
 
-	private final FenceType fenceType;
-	@Nullable
-	private IPlankType plankType;
-	@Nullable
-	private IPlankType plankTypeSecondary;
+public class MultiFenceRecipeEmbeddedWrapper {
 
-	public MultiFenceRecipeEmbeddedWrapper(FenceType fenceType) {
-		this.fenceType = fenceType;
-	}
+    private final FenceType fenceType;
 
-	public MultiFenceRecipeEmbeddedWrapper(IPlankType plankType, FenceType fenceType) {
-		this.plankType = plankType;
-		this.fenceType = fenceType;
-	}
+    @Nullable
+    private final IPlankType plankType;
 
-	public MultiFenceRecipeEmbeddedWrapper(FenceDescription fenceDesc) {
-		this.plankType = fenceDesc.getPlankType();
-		this.plankTypeSecondary = fenceDesc.getSecondaryPlankType();
-		this.fenceType = fenceDesc.getFenceType();
-	}
+    @Nullable
+    private final IPlankType plankTypeSecondary;
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		List<ItemStack> fences = new ArrayList<>();
-		List<ItemStack> planks = new ArrayList<>();
-		List<ItemStack> outputFences = new ArrayList<>();
-		if (plankType != null) {
-			if (plankTypeSecondary == null) {
-				for (Entry<IPlankType, ItemStack> secondary : WoodManager.getAllPlankStacks().entrySet()) {
-					IPlankType plankTypeSecondary = secondary.getKey();
-					if (plankType != plankTypeSecondary) {
-						planks.add(plankType.getStack(false));
-						fences.add(WoodManager.getFence(plankType, plankTypeSecondary, new FenceType(fenceType.getSize(), fenceType.isSolid(), false), 1));
-						outputFences.add(WoodManager.getFence(plankType, plankTypeSecondary, new FenceType(fenceType.getSize(), fenceType.isSolid(), true), 2));
-					}
-				}
-			} else {
-				planks.add(plankType.getStack(false));
-				fences.add(WoodManager.getFence(plankType, plankTypeSecondary, new FenceType(fenceType.getSize(), fenceType.isSolid(), false), 1));
-				outputFences.add(WoodManager.getFence(plankType, plankTypeSecondary, new FenceType(fenceType.getSize(), fenceType.isSolid(), true), 2));
-			}
-		} else {
-			for (IPlankType plankTypeSecondary : WoodManager.getAllPlankTypes()) {
-				for (IPlankType plankType : WoodManager.getAllPlankTypes()) {
-					if (plankType != plankTypeSecondary) {
-						planks.add(plankType.getStack(false));
-						fences.add(WoodManager.getFence(plankType, plankTypeSecondary, new FenceType(fenceType.getSize(), fenceType.isSolid(), false), 1));
-						outputFences.add(WoodManager.getFence(plankType, plankTypeSecondary, new FenceType(fenceType.getSize(), fenceType.isSolid(), true), 2));
-					}
-				}
-			}
-		}
-		List<List<ItemStack>> itemInputs = new ArrayList<>();
-		itemInputs.add(fences);
-		itemInputs.add(planks);
-		itemInputs.add(fences);
-		List<List<ItemStack>> itemOutputs = new ArrayList<>();
-		itemOutputs.add(outputFences);
-		ingredients.setOutputLists(ItemStack.class, itemOutputs);
-		ingredients.setInputLists(ItemStack.class, itemInputs);
-	}
+    public MultiFenceRecipeEmbeddedWrapper(FenceType fenceType) {
+        this.fenceType = fenceType;
+        this.plankType = null;
+        this.plankTypeSecondary = null;
+    }
 
-	@Override
-	public int getWidth() {
-		return 3;
-	}
+    public MultiFenceRecipeEmbeddedWrapper(
+            IPlankType plankType,
+            FenceType fenceType
+    ) {
+        this.plankType = plankType;
+        this.plankTypeSecondary = null;
+        this.fenceType = fenceType;
+    }
 
-	@Override
-	public int getHeight() {
-		return 1;
-	}
+    public MultiFenceRecipeEmbeddedWrapper(FenceDescription fenceDesc) {
+        this.plankType = fenceDesc.getPlankType();
+        this.plankTypeSecondary = fenceDesc.getSecondaryPlankType();
+        this.fenceType = fenceDesc.getFenceType();
+    }
+
+    @Nullable
+    public IPlankType getPlankType() {
+        return plankType;
+    }
+
+    @Nullable
+    public IPlankType getPlankTypeSecondary() {
+        return plankTypeSecondary;
+    }
+
+    public FenceType getFenceType() {
+        return fenceType;
+    }
+
+    public List<List<ItemStack>> getInputs() {
+        List<ItemStack> fences = new ArrayList<>();
+        List<ItemStack> planks = new ArrayList<>();
+
+        if (plankType != null) {
+            if (plankTypeSecondary == null) {
+                for (Entry<IPlankType, ItemStack> secondary
+                        : WoodManager.getAllPlankStacks().entrySet()) {
+
+                    IPlankType secondaryType = secondary.getKey();
+
+                    if (plankType != secondaryType) {
+                        planks.add(plankType.getStack(false));
+
+                        fences.add(WoodManager.getFence(
+                                plankType,
+                                secondaryType,
+                                new FenceType(
+                                        fenceType.getSize(),
+                                        fenceType.isSolid(),
+                                        false
+                                ),
+                                1
+                        ));
+                    }
+                }
+            } else {
+                planks.add(plankType.getStack(false));
+
+                fences.add(WoodManager.getFence(
+                        plankType,
+                        plankTypeSecondary,
+                        new FenceType(
+                                fenceType.getSize(),
+                                fenceType.isSolid(),
+                                false
+                        ),
+                        1
+                ));
+            }
+        } else {
+            for (IPlankType secondaryType : WoodManager.getAllPlankTypes()) {
+                for (IPlankType primaryType : WoodManager.getAllPlankTypes()) {
+                    if (primaryType != secondaryType) {
+                        planks.add(primaryType.getStack(false));
+
+                        fences.add(WoodManager.getFence(
+                                primaryType,
+                                secondaryType,
+                                new FenceType(
+                                        fenceType.getSize(),
+                                        fenceType.isSolid(),
+                                        false
+                                ),
+                                1
+                        ));
+                    }
+                }
+            }
+        }
+
+        List<List<ItemStack>> inputs = new ArrayList<>();
+        inputs.add(fences);
+        inputs.add(planks);
+        inputs.add(fences);
+
+        return inputs;
+    }
+
+    public List<ItemStack> getOutputs() {
+        List<ItemStack> outputFences = new ArrayList<>();
+
+        if (plankType != null) {
+            if (plankTypeSecondary == null) {
+                for (IPlankType secondary : WoodManager.getAllPlankTypes()) {
+                    if (plankType != secondary) {
+                        outputFences.add(WoodManager.getFence(
+                                plankType,
+                                secondary,
+                                new FenceType(
+                                        fenceType.getSize(),
+                                        fenceType.isSolid(),
+                                        true
+                                ),
+                                2
+                        ));
+                    }
+                }
+            } else {
+                outputFences.add(WoodManager.getFence(
+                        plankType,
+                        plankTypeSecondary,
+                        new FenceType(
+                                fenceType.getSize(),
+                                fenceType.isSolid(),
+                                true
+                        ),
+                        2
+                ));
+            }
+        } else {
+            for (IPlankType secondary : WoodManager.getAllPlankTypes()) {
+                for (IPlankType primary : WoodManager.getAllPlankTypes()) {
+                    if (primary != secondary) {
+                        outputFences.add(WoodManager.getFence(
+                                primary,
+                                secondary,
+                                new FenceType(
+                                        fenceType.getSize(),
+                                        fenceType.isSolid(),
+                                        true
+                                ),
+                                2
+                        ));
+                    }
+                }
+            }
+        }
+
+        return outputFences;
+    }
+
+    public int getWidth() {
+        return 3;
+    }
+
+    public int getHeight() {
+        return 1;
+    }
 }

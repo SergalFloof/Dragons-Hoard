@@ -1,7 +1,9 @@
+
 package dragonshoard.binnie.extratrees.proxy;
 
-import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.models.ModelManager;
+import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.ModelManager;
+
 import dragonshoard.binnie.extratrees.blocks.BlockETDecorativeLeaves;
 import dragonshoard.binnie.extratrees.blocks.BlockETDefaultLeaves;
 import dragonshoard.binnie.extratrees.blocks.BlockETDefaultLeavesFruit;
@@ -10,119 +12,129 @@ import dragonshoard.binnie.extratrees.models.ModelDefaultETLeaves;
 import dragonshoard.binnie.extratrees.models.ModelDefaultETLeavesFruit;
 import dragonshoard.binnie.extratrees.models.ModelETDecorativeLeaves;
 import dragonshoard.binnie.extratrees.modules.ModuleWood;
-import dragonshoard.forestry.arboriculture.ModuleArboriculture;
-import dragonshoard.forestry.core.models.BlockModelEntry;
-import net.minecraft.block.Block;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
-import net.minecraft.client.renderer.block.statemap.StateMapperBase;
-import net.minecraft.item.Item;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-@SideOnly(Side.CLIENT)
+import dragonshoard.forestry.arboriculture.proxy.ProxyArboricultureClient;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
 public class ProxyClient extends Proxy implements IExtraTreeProxy {
-	public static final ModelManager modelManager = new ModelManager(Constants.EXTRA_TREES_MOD_ID);
 
-	public static ModelManager getModelManager() {
-		return modelManager;
-	}
+    private static final ModelManager MODEL_MANAGER =
+            ModelManager.getInstance();
 
-	@Override
-	public void init() {
-		//ForestryAPI.textureManager.registerIconProvider(FruitSprite.Average);
-	}
+    public static ModelManager getModelManager() {
+        return MODEL_MANAGER;
+    }
 
-	private static void registerBlockModel(final BlockModelEntry index) {
-		ModelManager.registerCustomBlockModel(index);
-		if (index.addStateMapper) {
-			StateMapperBase ignoreState = new BlockModeStateMapper(index);
-			ModelLoader.setCustomStateMapper(index.block, ignoreState);
-		}
-	}
+    @Override
+    public void init() {
+        // Client initialization is handled by the shared Forestry proxy.
+    }
 
-	@Override
-	public void setCustomStateMapper(String name, Block block) {
-		ModelLoader.setCustomStateMapper(block, new CustomMapper(name));
-	}
+    @Override
+    public void setCustomStateMapper(String name, Block block) {
+        /*
+         * The old StateMapperBase system has been removed.
+         * Custom block-state model mappings are now defined in blockstate JSON.
+         */
+    }
 
-	@Override
-	public Item registerItem(Item item) {
-		getModelManager().registerItemClient(item);
-		return super.registerItem(item);
-	}
+    @Override
+    public Item registerItem(Item item) {
+        MODEL_MANAGER.registerItemClient(item);
+        return super.registerItem(item);
+    }
 
-	@Override
-	public Block registerBlock(Block block) {
-		getModelManager().registerBlockClient(block);
-		return super.registerBlock(block);
-	}
+    @Override
+    public Block registerBlock(Block block) {
+        MODEL_MANAGER.registerBlockClient(block);
+        return super.registerBlock(block);
+    }
 
-	@Override
-	public void registerModels() {
-		for (BlockETDecorativeLeaves leaves : ModuleWood.leavesDecorative) {
-			String resourceName = leaves.getRegistryName().toString();
-			ModelResourceLocation blockModelLocation = new ModelResourceLocation(resourceName);
-			ModelResourceLocation itemModeLocation = new ModelResourceLocation(resourceName, "inventory");
-			BlockModelEntry blockModelIndex = new BlockModelEntry(blockModelLocation, itemModeLocation, new ModelETDecorativeLeaves(), leaves);
-			registerBlockModel(blockModelIndex);
-		}
+    private static void registerBlockModel(
+            Block block,
+            BakedModel model
+    ) {
+    	ResourceLocation blockLocation = BuiltInRegistries.BLOCK.getKey(block);
 
-		for (BlockETDefaultLeaves leaves : ModuleWood.leavesDefault) {
-			String resourceName = leaves.getRegistryName().toString();
-			ModelResourceLocation blockModelLocation = new ModelResourceLocation(resourceName);
-			ModelResourceLocation itemModeLocation = new ModelResourceLocation(resourceName, "inventory");
-			BlockModelEntry blockModelIndex = new BlockModelEntry(blockModelLocation, itemModeLocation, new ModelDefaultETLeaves(), leaves);
-			registerBlockModel(blockModelIndex);
-		}
+        if (blockLocation == null) {
+            throw new IllegalStateException(
+                    "Cannot register a model for an unregistered block: "
+                            + block
+            );
+        }
 
-		for (BlockETDefaultLeavesFruit leaves : ModuleWood.leavesDefaultFruit) {
-			String resourceName = leaves.getRegistryName().toString();
-			ModelResourceLocation blockModelLocation = new ModelResourceLocation(resourceName);
-			ModelResourceLocation itemModeLocation = new ModelResourceLocation(resourceName, "inventory");
-			BlockModelEntry blockModelIndex = new BlockModelEntry(blockModelLocation, itemModeLocation, new ModelDefaultETLeavesFruit(), leaves);
-			registerBlockModel(blockModelIndex);
-		}
+        ModelResourceLocation itemLocation =
+                new ModelResourceLocation(
+                        blockLocation,
+                        "inventory"
+                );
 
-		for (BlockETSlab slab : ModuleWood.slabsDouble) {
-			ModuleArboriculture.proxy.registerWoodModel(slab, true);
-		}
-		for (BlockETSlab slab : ModuleWood.slabsDoubleFireproof) {
-			ModuleArboriculture.proxy.registerWoodModel(slab, true);
-		}
-		modelManager.registerModels();
-	}
+        BlockModelEntry entry = new BlockModelEntry(
+                blockLocation,
+                itemLocation,
+                model,
+                block
+        );
 
-	@Override
-	public void registerItemAndBlockColors() {
-		getModelManager().registerItemAndBlockColors();
-	}
+        ModelManager.registerCustomBlockModel(entry);
+    }
 
-	static class CustomMapper extends StateMapperBase {
-		private final ResourceLocation rl;
+    @Override
+    public void registerModels() {
+    	
+    	
 
-		public CustomMapper(String name) {
-			rl = new ResourceLocation(Constants.EXTRA_TREES_MOD_ID, name);
-		}
+        // Decorative leaves
+        for (BlockETDecorativeLeaves leaves : ModuleWood.leavesDecorative) {
+            registerBlockModel(
+                    leaves,
+                    new ModelETDecorativeLeaves()
+            );
+        }
 
-		@Override
-		protected ModelResourceLocation getModelResourceLocation(IBlockState state) {
-			return new ModelResourceLocation(rl, this.getPropertyString(state.getProperties()));
-		}
-	}
+        // Default leaves
+        for (BlockETDefaultLeaves leaves : ModuleWood.leavesDefault) {
+            registerBlockModel(
+                    leaves,
+                    new ModelDefaultETLeaves()
+            );
+        }
 
-	private static class BlockModeStateMapper extends StateMapperBase {
-		private final BlockModelEntry index;
+        // Default leaves with fruit
+        for (BlockETDefaultLeavesFruit leaves : ModuleWood.leavesDefaultFruit) {
+            registerBlockModel(
+                    leaves,
+                    new ModelDefaultETLeavesFruit()
+            );
+        }
 
-		public BlockModeStateMapper(BlockModelEntry index) {
-			this.index = index;
-		}
+        ProxyArboricultureClient arboricultureProxy =
+                new ProxyArboricultureClient();
 
-		@Override
-		protected ModelResourceLocation getModelResourceLocation(IBlockState iBlockState) {
-			return index.blockModelLocation;
-		}
-	}
+        for (BlockETSlab slab : ModuleWood.slabsDouble) {
+            arboricultureProxy.registerWoodModel(slab, true);
+        }
+
+        for (BlockETSlab slab : ModuleWood.slabsDoubleFireproof) {
+            arboricultureProxy.registerWoodModel(slab, true);
+        }
+
+        MODEL_MANAGER.registerModels();
+    }
+
+    @Override
+    public void registerItemAndBlockColors() {
+        MODEL_MANAGER.registerItemAndBlockColors();
+    }
+    
+    
 }

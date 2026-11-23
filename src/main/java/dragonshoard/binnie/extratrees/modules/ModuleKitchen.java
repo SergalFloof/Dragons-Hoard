@@ -1,27 +1,37 @@
+
 package dragonshoard.binnie.extratrees.modules;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.core.modules.BlankModule;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
+import dragonshoard.forestry.modules.BlankForestryModule;
 
-@ForestryModule(moduleID = ExtraTreesModuleUIDs.KITCHEN, containerID = Constants.EXTRA_TREES_MOD_ID, name = "Kitchen", unlocalizedDescription = "extratrees.module.kitchen")
-public class ModuleKitchen extends BlankModule {
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
-	public static Block blockKitchen = Blocks.AIR;
+@ForestryModule(
+        moduleID = ExtraTreesModuleUIDs.KITCHEN,
+        containerID = Constants.EXTRA_TREES_MOD_ID,
+        name = "Kitchen",
+        unlocalizedDescription = "extratrees.module.kitchen"
+)
+public class ModuleKitchen extends BlankForestryModule {
 
-	public ModuleKitchen() {
-		super(Constants.EXTRA_TREES_MOD_ID, ExtraTreesModuleUIDs.CORE);
-	}
+    public static Block blockKitchen = Blocks.AIR;
 
-	@Override
-	public void registerItemsAndBlocks() {
-		// TODO implement kitchen
-		/*final MachineGroup machineGroup = new MachineGroup(ExtraTrees.instance, "kitchen", "kitchen", KitchenMachine.values());
-		machineGroup.setCreativeTab(Tabs.tabArboriculture);
-		machineGroup.customRenderer = false;
-		blockKitchen = machineGroup.getBlock();*/
-	}
+    @Override
+    public void registerItemsAndBlocks() {
+        // TODO implement kitchen
+        /*
+        final MachineGroup machineGroup = new MachineGroup(
+                ExtraTrees.instance,
+                "kitchen",
+                "kitchen",
+                KitchenMachine.values()
+        );
+        machineGroup.setCreativeTab(Tabs.tabArboriculture);
+        machineGroup.customRenderer = false;
+        blockKitchen = machineGroup.getBlock();
+        */
+    }
 }

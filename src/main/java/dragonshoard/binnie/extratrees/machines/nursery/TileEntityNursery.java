@@ -1,3 +1,4 @@
+
 package dragonshoard.binnie.extratrees.machines.nursery;
 
 import dragonshoard.forestry.api.core.EnumHumidity;
@@ -6,75 +7,89 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
 import dragonshoard.forestry.api.lepidopterology.IButterflyNursery;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 
-public class TileEntityNursery extends TileEntityMachine implements IButterflyNursery {
-	public TileEntityNursery(final Nursery.PackageNursery pack) {
-		super(pack);
-	}
+public class TileEntityNursery extends TileEntityMachine
+        implements IButterflyNursery {
 
-	@Nullable
-	IButterflyNursery getNursery() {
-		return this.getMachine().getInterface(IButterflyNursery.class);
-	}
+    public TileEntityNursery(
+            final BlockEntityType<?> type,
+            final BlockPos pos,
+            final BlockState state
+    ) {
+        super(type, pos, state);
+    }
 
-	@Override
-	public World getWorld() {
-		return this.world;
-	}
+    @Nullable
+    private IButterflyNursery getNursery() {
+        return this.getMachine() == null
+                ? null
+                : this.getMachine().getInterface(IButterflyNursery.class);
+    }
 
-	@Override
-	public EnumTemperature getTemperature() {
-		return EnumTemperature.NORMAL;
-	}
+    @Override
+    public EnumTemperature getTemperature() {
+        return EnumTemperature.NORMAL;
+    }
 
-	@Override
-	public EnumHumidity getHumidity() {
-		return EnumHumidity.NORMAL;
-	}
+    @Override
+    public EnumHumidity getHumidity() {
+        return EnumHumidity.NORMAL;
+    }
 
-	@Override
-	@Nullable
-	public IButterfly getCaterpillar() {
-		IButterflyNursery nursery = this.getNursery();
-		return nursery != null ? nursery.getCaterpillar() : null;
-	}
+    @Override
+    @Nullable
+    public IButterfly getCaterpillar() {
+        final IButterflyNursery nursery = this.getNursery();
 
-	@Override
-	public void setCaterpillar(@Nullable final IButterfly butterfly) {
-		IButterflyNursery nursery = this.getNursery();
-		if (nursery != null) {
-			nursery.setCaterpillar(butterfly);
-		}
-	}
+        return nursery != null
+                ? nursery.getCaterpillar()
+                : null;
+    }
 
-	@Override
-	@Nullable
-	public IIndividual getNanny() {
-		return null;
-	}
+    @Override
+    public void setCaterpillar(@Nullable final IButterfly butterfly) {
+        final IButterflyNursery nursery = this.getNursery();
 
-	@Override
-	public boolean canNurse(final IButterfly butterfly) {
-		return this.getCaterpillar() == null;
-	}
+        if (nursery != null) {
+            nursery.setCaterpillar(butterfly);
+        }
+    }
 
-	@Override
-	public Biome getBiome() {
-		return this.getWorld().getBiome(getPos());
-	}
+    @Override
+    @Nullable
+    public IIndividual getNanny() {
+        return null;
+    }
 
-	@Override
-	public BlockPos getCoordinates() {
-		return getPos();
-	}
+    @Override
+    public boolean canNurse(final IButterfly butterfly) {
+        return this.getCaterpillar() == null;
+    }
 
-	@Override
-	public World getWorldObj() {
-		return world;
-	}
+    @Override
+    public Biome getBiome() {
+        final Level level = this.getLevel();
+
+        return level != null
+                ? level.getBiome(this.getBlockPos()).value()
+                : null;
+    }
+
+    @Override
+    public BlockPos getCoordinates() {
+        return this.getBlockPos();
+    }
+
+    @Override
+    public Level getWorldObj() {
+        return this.getLevel();
+    }
 }
