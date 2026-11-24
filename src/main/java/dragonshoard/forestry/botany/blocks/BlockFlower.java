@@ -6,7 +6,6 @@ import com.mojang.authlib.GameProfile;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
-import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.blocks.properties.PropertyFlower;
 import dragonshoard.forestry.botany.core.BotanyCore;
@@ -62,8 +61,8 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
     public static final VoxelShape FLOWER_BLOCK_AABB =
             Block.box(4.8D, 0.0D, 4.8D, 11.2D, 9.6D, 11.2D);
 
-    public static final PropertyFlower FLOWER =
-            new PropertyFlower("flower", IFlowerType.class);
+    public static final PropertyFlower<EnumFlowerType> FLOWER =
+            new PropertyFlower<>("flower", EnumFlowerType.class);
 
     public static final IntegerProperty SECTION =
             IntegerProperty.create("section", 0, EnumFlowerType.highestSection - 1);
@@ -83,7 +82,7 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
                 .offsetType(BlockBehaviour.OffsetType.XZ));
 
         registerDefaultState(defaultBlockState()
-                .setValue(FLOWER, FlowerDefinition.Dandelion.getSpecies().getType())
+        		.setValue(FLOWER, (EnumFlowerType) FlowerDefinition.Dandelion.getSpecies().getType())
                 .setValue(SECTION, 0)
                 .setValue(FLOWERED, false)
                 .setValue(SEED, false));
@@ -379,8 +378,7 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
             return;
         }
 
-        @SuppressWarnings("rawtypes")
-        IFlowerType type = flower.getFlowerType();
+        EnumFlowerType type = (EnumFlowerType) flower.getFlowerType();
         
         int section = Math.max(0, Math.min(
                 flower.getRenderSection(),

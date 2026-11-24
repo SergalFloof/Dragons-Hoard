@@ -81,6 +81,7 @@ import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
 import dragonshoard.forestry.core.gui.GuiAnalyzer;
 import dragonshoard.forestry.database.gui.ContainerDatabase;
 import dragonshoard.forestry.database.gui.GuiDatabase;
+import dragonshoard.forestry.design.Design;
 import dragonshoard.forestry.core.gui.GuiAlyzer;
 import dragonshoard.forestry.core.circuits.GuiSolderingIron;
 import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
@@ -144,6 +145,9 @@ public class Forestry {
 		ForestryAPI.instance = this;
 		ForestryAPI.forestryConstants = new Constants();
 		ForestryAPI.errorStateRegistry = new ErrorStateRegistry();
+		
+		// Initialize the design system before modules or blocks use it.
+		Design.initialize();
 
 
 		ClimateManager.climateRoot =
