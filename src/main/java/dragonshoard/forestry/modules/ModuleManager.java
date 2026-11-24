@@ -121,11 +121,8 @@ public class ModuleManager implements IModuleManager {
 				List<IForestryModule> containerModules =
 						modules.get(containerID);
 				
-				// Pass modules to the handler in their globally sorted dependency order.
-				internalHandler.addModules(
-				        sortedModules.values(),
-				        unloadedModules
-				);
+				
+				
 
 				if (containerModules == null) {
 					Log.debug("No modules found for container: {}", containerID);
@@ -271,6 +268,12 @@ public class ModuleManager implements IModuleManager {
 						activeForContainer,
 						unloadedForContainer);
 			}
+			
+			// Add the modules after dependency sorting and container distribution.
+			internalHandler.addModules(
+			        sortedModules.values(),
+			        unloadedModules
+			);
 
 			ForestryAPI.enabledModules = new HashSet<>();
 			ForestryAPI.enabledPlugins = new HashSet<>();
