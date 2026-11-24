@@ -11,14 +11,12 @@ import dragonshoard.forestry.api.recipes.ICarpenterManager;
 import dragonshoard.forestry.api.recipes.IStillManager;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LegacyRecipeRegistry;
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.blocks.BlockHops;
 import dragonshoard.binnie.extratrees.config.ConfigurationMain;
@@ -35,8 +33,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-
-import net.minecraftforge.fluids.FluidStack;
 
 import java.util.Set;
 
@@ -350,22 +346,6 @@ public class ModuleCore extends BlankForestryModule {
                 'x', beeswax
         );
 
-        FluidStack creosoteOil =
-                Binnie.LIQUID.getFluidStack(
-                        ManagerLiquid.CREOSOTE,
-                        50
-                );
-
-        if (creosoteOil != null) {
-            carpenterManager.addRecipe(
-                    25,
-                    creosoteOil,
-                    ItemStack.EMPTY,
-                    itemMisc.getStack(ExtraTreeItems.WOOD_WAX, 1),
-                    "x",
-                    'x', beeswax
-            );
-        }
 
         // Bronze engine fuels.
         FuelManager.bronzeEngineFuel.put(

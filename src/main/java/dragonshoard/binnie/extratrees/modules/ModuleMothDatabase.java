@@ -7,10 +7,8 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.ICarpenterManager;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.modules.BlankForestryModule;
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.items.ItemMothDatabase;
 
@@ -19,7 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
 
 @ForestryModule(
@@ -46,11 +44,10 @@ public class ModuleMothDatabase extends BlankForestryModule {
         ICarpenterManager carpenterManager =
                 RecipeManagers.carpenterManager;
 
-        FluidStack water =
-                Binnie.LIQUID.getFluidStack(
-                        ManagerLiquid.WATER,
-                        2000
-                );
+        FluidStack water = new FluidStack(
+                Fluids.WATER,
+                2000
+        );
 
         carpenterManager.addRecipe(
                 100,

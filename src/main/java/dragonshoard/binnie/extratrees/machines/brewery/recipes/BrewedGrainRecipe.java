@@ -1,17 +1,16 @@
 
 package dragonshoard.binnie.extratrees.machines.brewery.recipes;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryCrafting;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.utils.FluidStackUtil;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 
@@ -22,10 +21,10 @@ import java.util.List;
 
 public class BrewedGrainRecipe implements IBreweryRecipe {
 
-    public static final FluidStack WATER = Binnie.LIQUID.getFluidStack(
-            ManagerLiquid.WATER,
-            FluidType.BUCKET_VOLUME
-    );
+	public static final FluidStack WATER = new FluidStack(
+	        Fluids.WATER,
+	        FluidType.BUCKET_VOLUME
+	);
 
     private final FluidStack output;
     private final String grainOreName;

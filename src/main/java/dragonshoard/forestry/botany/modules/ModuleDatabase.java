@@ -7,15 +7,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-
-import dragonshoard.binnie.core.Binnie;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.fluids.FluidStack;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
 import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.modules.BlankForestryModule;
 
@@ -53,10 +52,7 @@ public class ModuleDatabase extends BlankForestryModule {
     public void registerRecipes() {
         RecipeManagers.carpenterManager.addRecipe(
                 100,
-                Binnie.LIQUID.getFluidStack(
-                        ManagerLiquid.WATER,
-                        2000
-                ),
+                new FluidStack(Fluids.WATER, 2000),
                 ItemStack.EMPTY,
                 new ItemStack(database),
                 "X#X",

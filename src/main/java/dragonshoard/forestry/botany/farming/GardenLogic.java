@@ -349,13 +349,10 @@ public class GardenLogic extends FarmLogic {
             BlockPos position,
             IFarmHousing housing
     ) {
-        FluidStack water = Binnie.LIQUID.getFluidStack(
-                dragonshoard.forestry.core.fluids.ManagerLiquid.WATER,
-                1000
-        );
+    	FluidStack water = new FluidStack(Fluids.WATER, 1000);
 
         if (moisture == EnumMoisture.DAMP) {
-            if (water == null || !housing.hasLiquid(water)) {
+        	if (!housing.hasLiquid(water)) {
                 return false;
             }
 

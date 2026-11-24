@@ -4,7 +4,6 @@ package dragonshoard.binnie.extrabees.init;
 import java.util.List;
 import java.util.Locale;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyDrop;
 import dragonshoard.binnie.extrabees.items.types.EnumPropolis;
@@ -13,10 +12,10 @@ import dragonshoard.binnie.extrabees.modules.ModuleCore;
 
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.fluids.Fluids;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -61,8 +60,8 @@ public final class RecipeRegister {
 
         RecipeManagers.carpenterManager.addRecipe(
                 100,
-                Binnie.LIQUID.getFluidStack(
-                        ManagerLiquid.WATER,
+                new net.minecraftforge.fluids.FluidStack(
+                        net.minecraft.world.level.material.Fluids.WATER,
                         2000
                 ),
                 ItemStack.EMPTY,

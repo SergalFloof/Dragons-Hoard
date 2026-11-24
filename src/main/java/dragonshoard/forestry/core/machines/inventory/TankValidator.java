@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.binnie.core.Binnie;
 
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -14,8 +13,8 @@ public abstract class TankValidator extends Validator<FluidStack> {
 
         private final Fluid fluid;
 
-        public Basic(String name) {
-            this.fluid = Binnie.LIQUID.getFluidStack(name, 1).getFluid();
+        public Basic(Fluid fluid) {
+            this.fluid = fluid;
         }
 
         @Override
