@@ -171,7 +171,7 @@ public void registerItemsAndBlocks() {
     }
 
     flowerItem = new ItemFlowerGE(
-            "itemFlower",
+            "itemflower",
             EnumFlowerStage.FLOWER,
             ""
     );
@@ -188,7 +188,7 @@ public void registerItemsAndBlocks() {
             "germling"
     );
 
-    BotanyItemRegistration.register("itemFlower", flowerItem);
+    BotanyItemRegistration.register("itemflower", flowerItem);
     BotanyItemRegistration.register("pollen", pollen);
     BotanyItemRegistration.register("seed", seed);
 

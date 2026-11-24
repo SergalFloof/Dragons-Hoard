@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extratrees.modules;
 
-import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.blocks.BlockETDecorativeLeaves;
 import dragonshoard.binnie.extratrees.blocks.BlockETDefaultLeaves;
 import dragonshoard.binnie.extratrees.blocks.BlockETDefaultLeavesFruit;
@@ -21,6 +20,7 @@ import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import dragonshoard.binnie.extratrees.genetics.ExtraTreeMutation;
 import dragonshoard.binnie.extratrees.items.ExtraTreeLiquid;
 import dragonshoard.binnie.extratrees.items.ItemBlockETDecorativeLeaves;
+import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
 import dragonshoard.binnie.extratrees.wood.EnumShrubLog;
 import dragonshoard.binnie.extratrees.wood.planks.ExtraTreePlanks;
@@ -148,126 +148,95 @@ public class ModuleWood extends BlankForestryModule {
 
         registerPlanks();
 
-        /*
-         * Logs
-         */
+        // Logs
         logs = BlockETLog.create(false);
         logsFireproof = BlockETLog.create(true);
 
-        for (BlockETLog block : logs) {
-            ExtraTrees.proxy.registerBlock(
-                    block,
-                    new ItemBlockETWood<>(block)
-            );
-        }
+        registerVariantBlockGroup(
+                logs,
+                "log_",
+                block -> new ItemBlockETWood<>(block)
+        );
 
-        for (BlockETLog block : logsFireproof) {
-            ExtraTrees.proxy.registerBlock(
-                    block,
-                    new ItemBlockETWood<>(block)
-            );
-        }
+        registerVariantBlockGroup(
+                logsFireproof,
+                "log_fireproof_",
+                block -> new ItemBlockETWood<>(block)
+        );
 
         registerVariantBlocks(woodAccess, logs, WoodBlockKind.LOG);
         registerVariantBlocks(woodAccess, logsFireproof, WoodBlockKind.LOG);
 
-        /*
-         * Planks
-         */
+        // Planks
         planks = BlockETPlank.create(false);
         planksFireproof = BlockETPlank.create(true);
 
-        for (BlockETPlank block : planks) {
-            ExtraTrees.proxy.registerBlock(
-                    block,
-                    new ItemBlockETWood<>(block)
-            );
-        }
-
-        for (BlockETPlank block : planksFireproof) {
-            ExtraTrees.proxy.registerBlock(
-                    block,
-                    new ItemBlockETWood<>(block)
-            );
-        }
-
-        registerVariantBlocks(
-                woodAccess,
+        registerVariantBlockGroup(
                 planks,
-                WoodBlockKind.PLANKS
+                "planks_",
+                block -> new ItemBlockETWood<>(block)
         );
 
-        registerVariantBlocks(
-                woodAccess,
+        registerVariantBlockGroup(
                 planksFireproof,
-                WoodBlockKind.PLANKS
+                "planks_fireproof_",
+                block -> new ItemBlockETWood<>(block)
         );
 
-        /*
-         * Slabs
-         */
+        registerVariantBlocks(woodAccess, planks, WoodBlockKind.PLANKS);
+        registerVariantBlocks(woodAccess, planksFireproof, WoodBlockKind.PLANKS);
+
+        // Slabs
         slabs = BlockETSlab.create(false, false);
         slabsDouble = BlockETSlab.create(false, true);
+
+        slabsFireproof = BlockETSlab.create(true, false);
+        slabsDoubleFireproof = BlockETSlab.create(true, true);
 
         for (int i = 0; i < slabs.size(); i++) {
             BlockETSlab slab = slabs.get(i);
             BlockETSlab doubleSlab = slabsDouble.get(i);
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "slab_" + i,
                     slab,
                     new ItemETSlab(slab, slab, doubleSlab)
             );
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "slab_double_" + i,
                     doubleSlab,
                     new ItemETSlab(doubleSlab, slab, doubleSlab)
             );
         }
-
-        slabsFireproof = BlockETSlab.create(true, false);
-        slabsDoubleFireproof = BlockETSlab.create(true, true);
 
         for (int i = 0; i < slabsFireproof.size(); i++) {
             BlockETSlab slab = slabsFireproof.get(i);
             BlockETSlab doubleSlab = slabsDoubleFireproof.get(i);
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "slab_fireproof_" + i,
                     slab,
                     new ItemETSlab(slab, slab, doubleSlab)
             );
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "slab_double_fireproof_" + i,
                     doubleSlab,
                     new ItemETSlab(doubleSlab, slab, doubleSlab)
             );
         }
 
-        registerVariantBlocks(
-                woodAccess,
-                slabs,
-                WoodBlockKind.SLAB
-        );
+        registerVariantBlocks(woodAccess, slabs, WoodBlockKind.SLAB);
+        registerVariantBlocks(woodAccess, slabsFireproof, WoodBlockKind.SLAB);
 
-        registerVariantBlocks(
-                woodAccess,
-                slabsFireproof,
-                WoodBlockKind.SLAB
-        );
-
-        /*
-         * Stairs
-         */
+        // Stairs
         stairs = new ArrayList<>();
 
         for (BlockETPlank plank : planks) {
-            for (EnumETLog woodType :
-                    plank.getVariant().getAllowedValues()) {
-
-                BlockState modelState =
-                        plank.defaultBlockState().setValue(
-                                plank.getVariant(),
-                                woodType
-                        );
+            for (EnumETLog woodType : plank.getVariant().getAllowedValues()) {
+                BlockState modelState = plank.defaultBlockState()
+                        .setValue(plank.getVariant(), woodType);
 
                 BlockForestryStairs<EnumETLog> stair =
                         new BlockForestryStairs<>(
@@ -276,7 +245,8 @@ public class ModuleWood extends BlankForestryModule {
                                 woodType
                         );
 
-                ExtraTrees.proxy.registerBlock(
+                ExtraTreesBlockRegistration.register(
+                        "stairs_" + woodType.getUid(),
                         stair,
                         new ItemBlockETWood<>(stair)
                 );
@@ -294,14 +264,9 @@ public class ModuleWood extends BlankForestryModule {
         stairsFireproof = new ArrayList<>();
 
         for (BlockETPlank plank : planksFireproof) {
-            for (EnumETLog woodType :
-                    plank.getVariant().getAllowedValues()) {
-
-                BlockState modelState =
-                        plank.defaultBlockState().setValue(
-                                plank.getVariant(),
-                                woodType
-                        );
+            for (EnumETLog woodType : plank.getVariant().getAllowedValues()) {
+                BlockState modelState = plank.defaultBlockState()
+                        .setValue(plank.getVariant(), woodType);
 
                 BlockForestryStairs<EnumETLog> stair =
                         new BlockForestryStairs<>(
@@ -310,7 +275,8 @@ public class ModuleWood extends BlankForestryModule {
                                 woodType
                         );
 
-                ExtraTrees.proxy.registerBlock(
+                ExtraTreesBlockRegistration.register(
+                        "stairs_fireproof_" + woodType.getUid(),
                         stair,
                         new ItemBlockETWood<>(stair)
                 );
@@ -325,45 +291,29 @@ public class ModuleWood extends BlankForestryModule {
             }
         }
 
-        /*
-         * Fences
-         */
+        // Fences
         fences = BlockETFence.create(false);
         fencesFireproof = BlockETFence.create(true);
 
-        for (BlockETFence block : fences) {
-            ExtraTrees.proxy.registerBlock(
-                    block,
-                    new ItemBlockETWood<>(block)
-            );
-
-            ModuleArboriculture.validFences.add(block);
-        }
-
-        for (BlockETFence block : fencesFireproof) {
-            ExtraTrees.proxy.registerBlock(
-                    block,
-                    new ItemBlockETWood<>(block)
-            );
-
-            ModuleArboriculture.validFences.add(block);
-        }
-
-        registerVariantBlocks(
-                woodAccess,
+        registerVariantBlockGroup(
                 fences,
-                WoodBlockKind.FENCE
+                "fence_",
+                block -> new ItemBlockETWood<>(block)
         );
 
-        registerVariantBlocks(
-                woodAccess,
+        registerVariantBlockGroup(
                 fencesFireproof,
-                WoodBlockKind.FENCE
+                "fence_fireproof_",
+                block -> new ItemBlockETWood<>(block)
         );
 
-        /*
-         * Fence gates
-         */
+        ModuleArboriculture.validFences.addAll(fences);
+        ModuleArboriculture.validFences.addAll(fencesFireproof);
+
+        registerVariantBlocks(woodAccess, fences, WoodBlockKind.FENCE);
+        registerVariantBlocks(woodAccess, fencesFireproof, WoodBlockKind.FENCE);
+
+        // Fence gates
         fenceGates = new ArrayList<>();
         fenceGatesFireproof = new ArrayList<>();
 
@@ -377,7 +327,8 @@ public class ModuleWood extends BlankForestryModule {
             BlockForestryFenceGate<EnumETLog> gate =
                     new BlockForestryFenceGate<>(false, woodType);
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "fence_gate_" + woodType.getUid(),
                     gate,
                     new ItemBlockETWood<>(gate)
             );
@@ -387,7 +338,8 @@ public class ModuleWood extends BlankForestryModule {
             BlockForestryFenceGate<EnumETLog> fireproofGate =
                     new BlockForestryFenceGate<>(true, woodType);
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "fence_gate_fireproof_" + woodType.getUid(),
                     fireproofGate,
                     new ItemBlockETWood<>(fireproofGate)
             );
@@ -407,9 +359,7 @@ public class ModuleWood extends BlankForestryModule {
             );
         }
 
-        /*
-         * Doors
-         */
+        // Doors
         doors = new ArrayList<>();
 
         for (EnumETLog woodType : EnumETLog.VALUES) {
@@ -419,7 +369,8 @@ public class ModuleWood extends BlankForestryModule {
 
             BlockETDoor door = new BlockETDoor(woodType);
 
-            ExtraTrees.proxy.registerBlock(
+            ExtraTreesBlockRegistration.register(
+                    "door_" + woodType.getUid(),
                     door,
                     new ItemBlockETWoodDoor(door)
             );
@@ -433,31 +384,23 @@ public class ModuleWood extends BlankForestryModule {
             );
         }
 
-        /*
-         * Multi-fence block
-         *
-         * BlockMultiFence is still using the old 1.12 block, state,
-         * and tile-entity APIs. It cannot be registered as a modern
-         * BlockItem until that class has been migrated.
-         *
-         * Keep blockMultiFence nullable for existing integrations.
-         */
+        // Multi-fence remains unavailable until its legacy block class
+        // has been migrated to the modern Block and BlockItem APIs.
 
-        /*
-         * Default leaves
-         */
+        // Default leaves
         leavesDefault = BlockETDefaultLeaves.create();
 
-        for (BlockETDefaultLeaves leaves : leavesDefault) {
-            ExtraTrees.proxy.registerBlock(
+        for (int i = 0; i < leavesDefault.size(); i++) {
+            BlockETDefaultLeaves leaves = leavesDefault.get(i);
+
+            ExtraTreesBlockRegistration.register(
+                    "leaves_default_" + i,
                     leaves,
                     new ItemBlockLeaves(leaves)
             );
 
-            int firstMetadata = leaves.getBlockNumber() * 4;
-
             for (int metadata = 0; metadata < 4; metadata++) {
-                int absoluteMetadata = firstMetadata + metadata;
+                int absoluteMetadata = leaves.getBlockNumber() * 4 + metadata;
 
                 if (absoluteMetadata >= ETTreeDefinition.VALUES.length) {
                     break;
@@ -466,8 +409,6 @@ public class ModuleWood extends BlankForestryModule {
                 ETTreeDefinition treeDefinition =
                         leaves.getTreeType(metadata);
 
-                String speciesUid = treeDefinition.getUID();
-
                 BlockState state = leaves.defaultBlockState()
                         .setValue(
                                 BlockETDefaultLeaves.VARIANT,
@@ -475,27 +416,26 @@ public class ModuleWood extends BlankForestryModule {
                         );
 
                 BlockRegistration.SPECIES_TO_LEAVES_DEFAULT.put(
-                        speciesUid,
+                        treeDefinition.getUID(),
                         state
                 );
             }
         }
 
-        /*
-         * Default leaves with fruit
-         */
+        // Default leaves with fruit
         leavesDefaultFruit = BlockETDefaultLeavesFruit.create();
 
-        for (BlockETDefaultLeavesFruit leaves : leavesDefaultFruit) {
-            ExtraTrees.proxy.registerBlock(
+        for (int i = 0; i < leavesDefaultFruit.size(); i++) {
+            BlockETDefaultLeavesFruit leaves = leavesDefaultFruit.get(i);
+
+            ExtraTreesBlockRegistration.register(
+                    "leaves_default_fruit_" + i,
                     leaves,
                     new ItemBlockLeaves(leaves)
             );
 
-            int firstMetadata = leaves.getBlockNumber() * 4;
-
             for (int metadata = 0; metadata < 4; metadata++) {
-                int absoluteMetadata = firstMetadata + metadata;
+                int absoluteMetadata = leaves.getBlockNumber() * 4 + metadata;
 
                 if (absoluteMetadata >=
                         dragonshoard.binnie.extratrees.blocks.property
@@ -507,8 +447,6 @@ public class ModuleWood extends BlankForestryModule {
                         .PropertyETTypeFruit.LeafVariant leafVariant =
                         leaves.getTreeType(metadata);
 
-                String speciesUid = leafVariant.definition.getUID();
-
                 BlockState state = leaves.defaultBlockState()
                         .setValue(
                                 BlockETDefaultLeavesFruit.VARIANT,
@@ -516,20 +454,21 @@ public class ModuleWood extends BlankForestryModule {
                         );
 
                 BlockRegistration.SPECIES_TO_LEAVES_DEFAULT_FRUIT.put(
-                        speciesUid,
+                        leafVariant.definition.getUID(),
                         state
                 );
             }
         }
 
-        /*
-         * Decorative leaves
-         */
+        // Decorative leaves
         leavesDecorative = BlockETDecorativeLeaves.create();
         speciesToLeavesDecorative = new HashMap<>();
 
-        for (BlockETDecorativeLeaves leaves : leavesDecorative) {
-            ExtraTrees.proxy.registerBlock(
+        for (int i = 0; i < leavesDecorative.size(); i++) {
+            BlockETDecorativeLeaves leaves = leavesDecorative.get(i);
+
+            ExtraTreesBlockRegistration.register(
+                    "leaves_decorative_" + i,
                     leaves,
                     new ItemBlockETDecorativeLeaves(leaves)
             );
@@ -540,27 +479,23 @@ public class ModuleWood extends BlankForestryModule {
                 ETTreeDefinition treeDefinition =
                         state.getValue(leaves.getVariant());
 
-                String speciesUid = treeDefinition.getUID();
                 int metadata = leaves.getMetaFromState(state);
 
-                ItemStack stack = new ItemStack(leaves);
-
-                dragonshoard.forestry.core.blocks.TileEntityMetadata
-                        .setItemDamage(stack, metadata);
-
                 speciesToLeavesDecorative.put(
-                        speciesUid,
-                        stack
+                        treeDefinition.getUID(),
+                        ExtraTreesBlockRegistration.getStack(
+                                leaves,
+                                metadata
+                        )
                 );
             }
         }
 
-        /*
-         * Shrub log
-         */
+        // Shrub log
         shrubLog = new BlockShrubLog();
 
-        ExtraTrees.proxy.registerBlock(
+        ExtraTreesBlockRegistration.register(
+                "shrub_log",
                 shrubLog,
                 new ItemBlockETWood<>(shrubLog)
         );
@@ -572,7 +507,7 @@ public class ModuleWood extends BlankForestryModule {
                 WoodBlockKind.LOG,
                 false,
                 shrubState.setValue(BlockShrubLog.FIREPROOF, false),
-                new ItemStack(shrubLog)
+                ExtraTreesBlockRegistration.getStack(shrubLog, 0)
         );
 
         woodAccess.register(
@@ -580,13 +515,42 @@ public class ModuleWood extends BlankForestryModule {
                 WoodBlockKind.LOG,
                 true,
                 shrubState.setValue(BlockShrubLog.FIREPROOF, true),
-                new ItemStack(shrubLog)
+                ExtraTreesBlockRegistration.getStack(shrubLog, 0)
         );
     }
 
-    /**
-     * Registers all wood variants exposed by a block-state property.
-     */
+    private static <B extends Block & IWoodTyped> void registerVariantBlockGroup(
+            List<B> blocks,
+            String registryPrefix,
+            java.util.function.Function<B, net.minecraft.world.item.Item> itemFactory
+    ) {
+        for (int i = 0; i < blocks.size(); i++) {
+            B block = blocks.get(i);
+
+            ExtraTreesBlockRegistration.register(
+                    registryPrefix + i,
+                    block,
+                    itemFactory.apply(block)
+            );
+        }
+    }
+
+    private static int findLocalMetadata(
+            IWoodTyped block,
+            IWoodType woodType
+    ) {
+        for (int metadata = 0; metadata < 256; metadata++) {
+            if (woodType.equals(block.getWoodType(metadata))) {
+                return metadata;
+            }
+        }
+
+        throw new IllegalStateException(
+                "Could not find local metadata for wood type "
+                        + woodType + " in " + block.getClass().getName()
+        );
+    }
+
     private static void registerVariantBlocks(
             WoodAccess woodAccess,
             List<? extends Block> blocks,
@@ -597,7 +561,7 @@ public class ModuleWood extends BlankForestryModule {
                 continue;
             }
 
-            boolean registered = false;
+            boolean foundVariantProperty = false;
 
             for (Property<?> property :
                     block.getStateDefinition().getProperties()) {
@@ -613,6 +577,8 @@ public class ModuleWood extends BlankForestryModule {
                     continue;
                 }
 
+                foundVariantProperty = true;
+
                 for (Object value : property.getPossibleValues()) {
                     if (!(value instanceof IWoodType woodType)) {
                         continue;
@@ -624,20 +590,25 @@ public class ModuleWood extends BlankForestryModule {
                             value
                     );
 
+                    int metadata =
+                            findLocalMetadata(woodTyped, woodType);
+
                     woodAccess.register(
                             woodType,
                             kind,
                             woodTyped.isFireproof(),
                             state,
-                            new ItemStack(block)
+                            ExtraTreesBlockRegistration.getStack(
+                                    block,
+                                    metadata
+                            )
                     );
                 }
 
-                registered = true;
                 break;
             }
 
-            if (!registered) {
+            if (!foundVariantProperty) {
                 registerWithoutVariants(
                         woodAccess,
                         woodTyped,
@@ -674,7 +645,7 @@ public class ModuleWood extends BlankForestryModule {
                 kind,
                 woodTyped.isFireproof(),
                 block.defaultBlockState(),
-                new ItemStack(block)
+                ExtraTreesBlockRegistration.getStack(block, 0)
         );
     }
 
@@ -723,7 +694,7 @@ public class ModuleWood extends BlankForestryModule {
 
         for (BlockETLog log : logs) {
             LegacyRecipeRegistry.addSmelting(
-                    new ItemStack(log),
+                    ExtraTreesBlockRegistration.getStack(log, 0),
                     new ItemStack(Items.CHARCOAL),
                     0.15F
             );
@@ -923,9 +894,6 @@ public class ModuleWood extends BlankForestryModule {
             }
         }
 
-        /*
-         * Resin extraction
-         */
         addSqueezer(
                 EnumVanillaWoodType.SPRUCE,
                 ExtraTreeLiquid.Resin,

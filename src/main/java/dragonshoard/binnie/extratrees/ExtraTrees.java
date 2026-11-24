@@ -15,7 +15,7 @@ import dragonshoard.binnie.extratrees.modules.ModuleWood;
 import dragonshoard.binnie.extratrees.proxy.Proxy;
 import dragonshoard.binnie.extratrees.proxy.ProxyClient;
 import dragonshoard.binnie.extratrees.proxy.ProxyServer;
-
+import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
@@ -64,6 +64,7 @@ public class ExtraTrees extends BlankModuleContainer {
         container.registerConfigHandler(configuration);
         
         BlockHedgeRegistration.register(modEventBus);
+        ExtraTreesBlockRegistration.register(modEventBus);
 
         registerLifecycle(modEventBus);
 
