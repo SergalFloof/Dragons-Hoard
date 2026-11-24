@@ -13,14 +13,22 @@ public class ModuleStorage implements IModuleLifecycle {
 
     private static MachineGroup packageCompartment;
 
-    @Override
-    public void preInit() {
+    public static void registerMachine() {
+        if (packageCompartment != null) {
+            return;
+        }
+
         packageCompartment = new MachineGroup(
                 Constants.CORE_MOD_ID,
                 "machine.storage",
                 "storage",
                 Compartment.values()
         );
+    }
+
+    @Override
+    public void preInit() {
+        // The machine is registered during mod construction.
     }
 
     public static MachineGroup getPackageCompartment() {
