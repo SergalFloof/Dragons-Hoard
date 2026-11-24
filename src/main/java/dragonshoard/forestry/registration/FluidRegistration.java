@@ -29,6 +29,18 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.fluids.BlockForestryFluid;
 
+import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.core.fluids.IFluidDefinition;
+
+import dragonshoard.binnie.extratrees.items.ExtraTreeLiquid;
+import dragonshoard.binnie.extratrees.liquid.Alcohol;
+import dragonshoard.binnie.extratrees.liquid.Juice;
+import dragonshoard.binnie.extratrees.liquid.Liqueur;
+import dragonshoard.binnie.extratrees.liquid.MiscFluid;
+import dragonshoard.binnie.extratrees.liquid.Spirit;
+
+import dragonshoard.forestry.genetics.item.GeneticLiquid;
+
 public final class FluidRegistration {
 
 	public static final String MOD_ID = "forestry";
@@ -70,6 +82,8 @@ public final class FluidRegistration {
 
 	public static final FluidEntry SHORT_MEAD = register(
 			"short.mead", 239, 154, 56, 1000, 1200, 295, 4, true);
+	private static final Map<ResourceLocation, RegistryObject<FlowingFluid>>
+    DEFINITION_FLUIDS = new LinkedHashMap<>();
 
 	private FluidRegistration() {
 	}
@@ -186,6 +200,166 @@ public final class FluidRegistration {
 	public static Map<String, FluidEntry> getEntries() {
 		return Map.copyOf(ENTRIES);
 	}
+	
+	public static void registerDefinition(
+	        dragonshoard.forestry.core.fluids.FluidType definition) {
+
+	    ResourceLocation id = ResourceLocation.tryParse(
+	            definition.getIdentifier()
+	    );
+
+	    if (id == null || !MOD_ID.equals(id.getNamespace())) {
+	        throw new IllegalArgumentException(
+	                "Invalid Forestry fluid identifier: "
+	                        + definition.getIdentifier()
+	        );
+	    }
+
+	    if (DEFINITION_FLUIDS.containsKey(id)) {
+	        return;
+	    }
+
+	    String path = id.getPath();
+	    String registryName = path.replace('.', '_').replace('/', '_');
+
+	    DefinitionReferences references = new DefinitionReferences();
+
+	    RegistryObject<FluidType> forgeType = FLUID_TYPES.register(
+	            path,
+	            () -> new FluidType(
+	                    FluidType.Properties.create()
+	                            .density(1000)
+	                            .viscosity(1000)
+	                            .temperature(300)
+	            ) {
+	                @Override
+	                public void initializeClient(
+	                        Consumer<IClientFluidTypeExtensions> consumer) {
+
+	                    consumer.accept(new IClientFluidTypeExtensions() {
+	                        @Override
+	                        public ResourceLocation getStillTexture() {
+	                            return definition.getStill();
+	                        }
+
+	                        @Override
+	                        public ResourceLocation getFlowingTexture() {
+	                            return definition.getFlowing();
+	                        }
+
+	                        @Override
+	                        public int getTintColor() {
+	                            return definition.getColor() | 0xFF000000;
+	                        }
+	                    });
+	                }
+	            }
+	    );
+
+	    references.source = FLUIDS.register(
+	            path,
+	            () -> new ForgeFlowingFluid.Source(
+	                    createDefinitionFluidProperties(
+	                            forgeType,
+	                            references
+	                    )
+	            )
+	    );
+
+	    references.flowing = FLUIDS.register(
+	            "flowing_" + registryName,
+	            () -> new ForgeFlowingFluid.Flowing(
+	                    createDefinitionFluidProperties(
+	                            forgeType,
+	                            references
+	                    )
+	            )
+	    );
+
+	    references.block = BLOCKS.register(
+	            registryName,
+	            () -> new BlockForestryFluid(
+	                    references.source,
+	                    BlockBehaviour.Properties.of()
+	                            .noCollission()
+	                            .strength(100.0F)
+	                            .replaceable()
+	                            .randomTicks(),
+	                    definition
+	            )
+	    );
+
+	    references.bucket = ITEMS.register(
+	            registryName + "_bucket",
+	            () -> new BucketItem(
+	                    references.source,
+	                    new Item.Properties()
+	                            .craftRemainder(Items.BUCKET)
+	                            .stacksTo(1)
+	            )
+	    );
+
+	    definition.setRegisteredFluid(references.source);
+	    DEFINITION_FLUIDS.put(id, references.source);
+	}
+	
+	public static void registerDefinitions() {
+
+	    if (ForestryAPI.moduleManager == null) {
+	        return;
+	    }
+
+	    // Extra Trees core fluids.
+	    if (ForestryAPI.moduleManager.isModuleEnabled(
+	            Constants.EXTRA_TREES_MOD_ID,
+	            "extratrees.core")) {
+
+	        registerDefinitions(ExtraTreeLiquid.values());
+	    }
+
+	    // Extra Trees alcohol and beverage fluids.
+	    if (ForestryAPI.moduleManager.isModuleEnabled(
+	            Constants.EXTRA_TREES_MOD_ID,
+	            "extratrees.alcohol")) {
+
+	        registerDefinitions(Juice.values());
+	        registerDefinitions(Alcohol.values());
+	        registerDefinitions(Spirit.values());
+	        registerDefinitions(Liqueur.values());
+	        registerDefinitions(MiscFluid.values());
+	    }
+
+	    // Genetics fluids.
+	    if (ForestryAPI.moduleManager.isModuleEnabled(
+	            Constants.GENETICS_MOD_ID,
+	            "genetics.core")) {
+
+	        registerDefinitions(GeneticLiquid.values());
+	    }
+	}
+
+	private static void registerDefinitions(
+	        IFluidDefinition[] definitions) {
+
+	    for (IFluidDefinition definition : definitions) {
+	        if (definition != null) {
+	            registerDefinition(definition.getType());
+	        }
+	    }
+	}
+	
+	private static ForgeFlowingFluid.Properties createDefinitionFluidProperties(
+	        RegistryObject<FluidType> type,
+	        DefinitionReferences references) {
+
+	    return new ForgeFlowingFluid.Properties(
+	            type,
+	            references.source,
+	            references.flowing
+	    )
+	            .block(references.block)
+	            .bucket(references.bucket);
+	}
 
 	public static final class FluidEntry {
 
@@ -299,6 +473,13 @@ public final class FluidRegistration {
 		public int getColor() {
 			return (this.red << 16) | (this.green << 8) | this.blue;
 		}
+	}
+	
+	private static final class DefinitionReferences {
+	    private RegistryObject<FlowingFluid> source;
+	    private RegistryObject<FlowingFluid> flowing;
+	    private RegistryObject<LiquidBlock> block;
+	    private RegistryObject<Item> bucket;
 	}
 
 }

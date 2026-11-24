@@ -220,6 +220,9 @@ public class Forestry {
 		// Initialize module APIs. Core creates the allele registry here.
 		ModuleManager.getInternalHandler().runSetup();
 
+		// Register all enabled fluid definitions through Forestry.
+		FluidRegistration.registerDefinitions();
+
 		// Register Binnie Core's storage machine before machine registries attach.
 		ModuleStorage.registerMachine();
 
