@@ -131,7 +131,7 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
     Rye("mash.rye", 10836007, 0.9, 0.05F),
     Corn("mash.corn", 13411364, 0.9, 0.05F);
 
-    private final List<String> fermentationLiquid;
+	private final List<IFluidDefinition> fermentationLiquid;
     private final FluidType type;
     private String fermentationSolid;
     private final CocktailLiquid cocktailLiquid;
@@ -188,12 +188,12 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
         return this.cocktailLiquid;
     }
 
-    public List<String> getFermentationLiquid() {
+    public List<IFluidDefinition> getFermentationLiquid() {
         return this.fermentationLiquid;
     }
 
     protected void addFermentation(final Juice juice) {
-        this.fermentationLiquid.add(juice.getType().getIdentifier());
+        this.fermentationLiquid.add(juice);
     }
 
     protected void addFermentation(final String oreDict) {

@@ -75,9 +75,6 @@ public class ModuleCore extends BlankForestryModule {
         );
         ExtraTrees.proxy.registerItem(itemMisc);
 
-        Binnie.LIQUID.createLiquids(
-                ExtraTreeLiquid.values()
-        );
 
         itemFood = ExtraTreesBlockRegistration.registerItem(
                 "food",

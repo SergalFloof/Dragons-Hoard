@@ -2,7 +2,6 @@
 package dragonshoard.binnie.extratrees.modules;
 
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
 import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredientProvider;
@@ -16,7 +15,6 @@ import dragonshoard.binnie.extratrees.liquid.Liqueur;
 import dragonshoard.binnie.extratrees.liquid.Spirit;
 import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
 import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
-import dragonshoard.binnie.extratrees.liquid.MiscFluid;
 import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
@@ -64,12 +62,6 @@ public class ModuleAlcohol extends BlankForestryModule {
 
         ExtraTrees.proxy.registerItem(drink);
 
-        // Register all Alcohol module fluids through Forestry.
-        Binnie.LIQUID.createLiquids(Juice.values());
-        Binnie.LIQUID.createLiquids(Alcohol.values());
-        Binnie.LIQUID.createLiquids(Spirit.values());
-        Binnie.LIQUID.createLiquids(Liqueur.values());
-        Binnie.LIQUID.createLiquids(MiscFluid.values());
     }
 
     @Override
@@ -116,11 +108,10 @@ public class ModuleAlcohol extends BlankForestryModule {
             for (Alcohol alcohol : Alcohol.values()) {
                 FluidType type = alcohol.getType();
 
-                for (String fermentLiquid : alcohol.getFermentationLiquid()) {
-                    FluidStack fluid =
-                            Binnie.LIQUID.getFluidStack(fermentLiquid);
+                for (IFluidDefinition fermentLiquid : alcohol.getFermentationLiquid()) {
+                    FluidStack fluid = fermentLiquid.get();
 
-                    if (fluid != null) {
+                    if (!fluid.isEmpty()) {
                         breweryManager.addRecipe(fluid, type.get());
                     }
                 }

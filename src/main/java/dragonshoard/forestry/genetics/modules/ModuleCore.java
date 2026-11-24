@@ -1,10 +1,9 @@
 
 package dragonshoard.forestry.genetics.modules;
 
-import dragonshoard.binnie.core.Binnie;
+import net.minecraftforge.fluids.FluidStack;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
@@ -32,6 +31,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 
 @ForestryModule(
         moduleID = GeneticsModuleUIDs.CORE,
@@ -211,7 +211,10 @@ public void registerItemsAndBlocks() {
 
         RecipeManagers.carpenterManager.addRecipe(
                 100,
-                Binnie.LIQUID.getFluidStack(ManagerLiquid.WATER, 2000),
+                new FluidStack(
+                        Fluids.WATER,
+                        2000
+                ),
                 ItemStack.EMPTY,
                 new ItemStack(database),
                 "X#X",
