@@ -11,6 +11,7 @@ import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.IGermlingModelProvider;
 import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.StringUtil;
 
 public class ModelProviderGermling implements IGermlingModelProvider {
@@ -25,7 +26,9 @@ public class ModelProviderGermling implements IGermlingModelProvider {
     private ModelResourceLocation pollenModel;
 
     public ModelProviderGermling(String uid, ILeafSpriteProvider leafSpriteProvider) {
-        String modelName = uid.substring("dragonshoard.forestry.".length());
+    	String modelName = uid.substring(
+    	        (Constants.MOD_ID + ".tree").length()
+    	);;
 
         this.name = StringUtil.camelCaseToUnderscores(modelName);
         this.leafSpriteProvider = leafSpriteProvider;

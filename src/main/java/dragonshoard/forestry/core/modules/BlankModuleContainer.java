@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.modules;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.AbstractMod;
+import dragonshoard.forestry.modules.ModuleManager;
 
 public abstract class BlankModuleContainer extends AbstractMod {
 
@@ -9,8 +10,14 @@ public abstract class BlankModuleContainer extends AbstractMod {
 
     public BlankModuleContainer() {
         super();
+
         this.container = new ModuleContainer(getModId(), this::isAvailable);
-        ForestryAPI.moduleManager.registerContainers(container);
+
+        // Initialize the shared manager even if Forestry's mod
+        // constructor has not run yet.
+        ModuleManager moduleManager = ModuleManager.getInstance();
+        ForestryAPI.moduleManager = moduleManager;
+        moduleManager.registerContainers(container);
     }
 
     

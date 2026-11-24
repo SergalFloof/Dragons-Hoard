@@ -145,7 +145,10 @@ public class ModuleContainer implements IModuleContainer {
         ForgeConfigSpec.BooleanValue option =
                 moduleOptions.get(info.moduleID());
 
-        return option == null || option.get();
+        return option == null
+                || (configModules.isLoaded()
+                        ? option.get()
+                        : option.getDefault());
     }
 
     @Override
