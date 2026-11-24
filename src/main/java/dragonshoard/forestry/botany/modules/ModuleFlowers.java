@@ -87,9 +87,15 @@ public class ModuleFlowers extends BlankForestryModule {
 
     public static IBreedingSystem flowerBreedingSystem;
 
+
+
     @Override
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        ForestryModuleUids.CORE
+                ),
                 new ResourceLocation(
                         Constants.BOTANY_MOD_ID,
                         BotanyModuleUIDs.CORE
@@ -100,6 +106,8 @@ public class ModuleFlowers extends BlankForestryModule {
                 )
         );
     }
+
+
 
     @Override
     public void setupAPI() {

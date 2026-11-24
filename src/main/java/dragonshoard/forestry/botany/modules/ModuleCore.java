@@ -1,10 +1,15 @@
 
 package dragonshoard.forestry.botany.modules;
 
+import java.util.Set;
+
+import net.minecraft.resources.ResourceLocation;
+
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.modules.IForestryModule;
-import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 
 @ForestryModule(
         moduleID = BotanyModuleUIDs.CORE,
@@ -13,4 +18,14 @@ import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
         coreModule = true
 )
 public class ModuleCore implements IForestryModule {
+
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        ForestryModuleUids.CORE
+                )
+        );
+    }
 }
