@@ -138,64 +138,65 @@ public class ModuleCore extends BlankForestryModule {
          * world-generation structures.
          */
 
-    	// Fruit juice and oil recipes.
-    	Food.CRABAPPLE.addJuice(Juice.Apple, 10, 150, 10);
-    	Food.ORANGE.addJuice(Juice.Orange, 10, 400, 15);
-    	Food.KUMQUAT.addJuice(Juice.Kumquat, 10, 300, 10);
-    	Food.LIME.addJuice(Juice.Lime, 10, 300, 10);
+    	// Fruit juice recipes. These are handled by the Extra Trees Fruit Press.
+    	Food.CRABAPPLE.addJuice(Juice.Apple, 150);
+    	Food.ORANGE.addJuice(Juice.Orange, 400);
+    	Food.KUMQUAT.addJuice(Juice.Kumquat, 300);
+    	Food.LIME.addJuice(Juice.Lime, 300);
 
+    	Food.Blackthorn.addJuice(Juice.Blackthorn, 50);
+    	Food.CHERRY_PLUM.addJuice(Juice.CherryPlum, 100);
+    	Food.APRICOT.addJuice(Juice.Apricot, 150);
+    	Food.GRAPEFRUIT.addJuice(Juice.Grapefruit, 500);
+    	Food.PEACH.addJuice(Juice.Peach, 150);
+    	Food.SATSUMA.addJuice(Juice.Orange, 300);
+    	Food.BUDDHA_HAND.addJuice(Juice.BuddhaHand, 400);
+    	Food.CITRON.addJuice(Juice.Citron, 400);
+    	Food.FINGER_LIME.addJuice(Juice.Lime, 300);
+    	Food.KEY_LIME.addJuice(Juice.Lime, 300);
+    	Food.MANDERIN.addJuice(Juice.Orange, 400);
+    	Food.NECTARINE.addJuice(Juice.Peach, 150);
+    	Food.POMELO.addJuice(Juice.Pomelo, 300);
+    	Food.TANGERINE.addJuice(Juice.Orange, 300);
+    	Food.PEAR.addJuice(Juice.Pear, 300);
+    	Food.SAND_PEAR.addJuice(Juice.Pear, 200);
+
+    	Food.BANANA.addJuice(Juice.Banana, 100);
+    	Food.RED_BANANA.addJuice(Juice.Banana, 100);
+    	Food.PLANTAIN.addJuice(Juice.Banana, 100);
+
+    	Food.ELDERBERRY.addJuice(Juice.Elderberry, 100);
+    	Food.OSANGE_ORANGE.addJuice(Juice.OsangeOrange, 300);
+    	Food.CASHEW.addJuice(Juice.Cashew, 150);
+    	Food.AVOCADO.addJuice(Juice.Avocado, 300);
+    	Food.CHILLI.addJuice(Juice.Chilli, 100);
+    	Food.MANGO.addJuice(Juice.Mango, 400);
+    	Food.STARFRUIT.addJuice(Juice.Starfruit, 300);
+    	Food.CANDLENUT.addJuice(Juice.Candlenut, 50);
+    	Food.CRANBERRY.addJuice(Juice.Cranberry, 50);
+
+
+    	// Seed oil recipes. These remain in the Forestry Squeezer.
     	Food.WILD_CHERRY.addOil(20, 50, 5);
     	Food.SOUR_CHERRY.addOil(20, 50, 3);
     	Food.BLACK_CHERRY.addOil(20, 50, 5);
 
-    	Food.Blackthorn.addJuice(Juice.Blackthorn, 10, 50, 5);
-    	Food.CHERRY_PLUM.addJuice(Juice.CherryPlum, 10, 100, 60);
     	Food.ALMOND.addOil(20, 80, 5);
-    	Food.APRICOT.addJuice(Juice.Apricot, 10, 150, 40);
-    	Food.GRAPEFRUIT.addJuice(Juice.Grapefruit, 10, 500, 15);
-    	Food.PEACH.addJuice(Juice.Peach, 10, 150, 40);
-    	Food.SATSUMA.addJuice(Juice.Orange, 10, 300, 10);
-    	Food.BUDDHA_HAND.addJuice(Juice.BuddhaHand, 10, 400, 15);
-    	Food.CITRON.addJuice(Juice.Citron, 10, 400, 15);
-    	Food.FINGER_LIME.addJuice(Juice.Lime, 10, 300, 10);
-    	Food.KEY_LIME.addJuice(Juice.Lime, 10, 300, 10);
-    	Food.MANDERIN.addJuice(Juice.Orange, 10, 400, 10);
-    	Food.NECTARINE.addJuice(Juice.Peach, 10, 150, 40);
-    	Food.POMELO.addJuice(Juice.Pomelo, 10, 300, 10);
-    	Food.TANGERINE.addJuice(Juice.Orange, 10, 300, 10);
-    	Food.PEAR.addJuice(Juice.Pear, 10, 300, 20);
-    	Food.SAND_PEAR.addJuice(Juice.Pear, 10, 200, 10);
-
     	Food.HAZELNUT.addOil(20, 150, 5);
     	Food.BUTTERNUT.addOil(20, 180, 5);
     	Food.BEECHNUT.addOil(20, 100, 4);
     	Food.PECAN.addOil(29, 50, 2);
-
-    	Food.BANANA.addJuice(Juice.Banana, 10, 100, 30);
-    	Food.RED_BANANA.addJuice(Juice.Banana, 10, 100, 30);
-    	Food.PLANTAIN.addJuice(Juice.Banana, 10, 100, 40);
-
     	Food.BRAZIL_NUT.addOil(20, 20, 2);
     	Food.FIG.addOil(20, 50, 3);
     	Food.ACORN.addOil(20, 50, 3);
-    	Food.ELDERBERRY.addJuice(Juice.Elderberry, 10, 100, 5);
     	Food.OLIVE.addOil(20, 50, 3);
     	Food.GINGKO_NUT.addOil(20, 50, 5);
     	Food.COFFEE.addOil(15, 20, 2);
-    	Food.OSANGE_ORANGE.addJuice(Juice.OsangeOrange, 10, 300, 15);
     	Food.CLOVE.addOil(10, 25, 2);
     	Food.COCONUT.addOil(20, 300, 25);
-    	Food.CASHEW.addJuice(Juice.Cashew, 10, 150, 15);
-    	Food.AVOCADO.addJuice(Juice.Avocado, 10, 300, 15);
     	Food.NUTMEG.addOil(20, 50, 10);
     	Food.ALLSPICE.addOil(20, 50, 10);
-    	Food.CHILLI.addJuice(Juice.Chilli, 10, 100, 10);
     	Food.STAR_ANISE.addOil(10, 100, 10);
-    	Food.MANGO.addJuice(Juice.Mango, 10, 400, 20);
-    	Food.STARFRUIT.addJuice(Juice.Starfruit, 10, 300, 10);
-    	Food.CANDLENUT.addJuice(Juice.Candlenut, 20, 50, 10);
-    	Food.CRANBERRY.addJuice(Juice.Cranberry, 10, 50, 5);
-
         RecipeUtil recipeUtil =
                 new RecipeUtil(Constants.EXTRA_TREES_MOD_ID);
 

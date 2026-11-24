@@ -6,7 +6,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.binnie.extratrees.liquid.Juice;
+import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -297,37 +298,26 @@ public final class FactoryRecipeRegistration {
     private static void registerSqueezerRecipes() {
         ItemRegistryCore coreItems = ModuleCore.getItems();
 
-        int appleMulchAmount =
-                ForestryAPI.activeMode.getIntegerSetting(
-                        "squeezer.mulch.apple"
-                );
-
         int appleJuiceAmount =
                 ForestryAPI.activeMode.getIntegerSetting(
                         "squeezer.liquid.apple"
                 );
 
-        FluidStack appleJuice =
-                Fluids.JUICE.getFluid(appleJuiceAmount);
-
-        if (appleJuice != null) {
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
+        /*
+         * Vanilla fruit and vegetable juices use the Extra Trees Fruit Press.
+         */
+        if (ExtraTreesRecipeManager.fruitPressManager != null) {
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
                     new ItemStack(Items.APPLE),
-                    appleJuice,
-                    coreItems.mulch.getItemStack(),
-                    appleMulchAmount
+                    Juice.Apple.get(appleJuiceAmount)
             );
 
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
                     new ItemStack(Items.CARROT),
-                    appleJuice,
-                    coreItems.mulch.getItemStack(),
-                    appleMulchAmount
+                    Juice.Carrot.get(appleJuiceAmount)
             );
         }
-
+        
         int seedOilAmount =
                 ForestryAPI.activeMode.getIntegerSetting(
                         "squeezer.liquid.seed"

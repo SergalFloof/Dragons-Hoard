@@ -47,7 +47,9 @@ public enum Juice implements IFluidDefinition, ICocktailIngredientProvider {
 	Chilli("juice.chilli", 12731438, 0.7, "Chilli", "Chilli"),
 	Mango("juice.mango", 16359983, 0.7, "Mango", "Mango"),
 	Starfruit("juice.starfruit", 15189319, 0.6, "Starfruit", "Starfruit"),
-	Candlenut("juice.candlenut", 14204773, 0.6, "Candlenut", "Candlenut");
+	Candlenut("juice.candlenut", 14204773, 0.6, "Candlenut", "Candlenut"),
+	Papaya("juice.papaya", 16359983, 0.7, "Papaya", "Papaya"),
+	Date("juice.date", 14204773, 0.6, "Date", "Date");
 
     private final String squeezing;
     private final String oreDict;

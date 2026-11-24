@@ -7,6 +7,8 @@ import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
+import dragonshoard.forestry.core.fluids.Fluids;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -152,13 +154,10 @@ public enum Food implements IItemMiscProvider {
     public void addInformation(List<String> tooltip) {
     }
 
-    public void addJuice(Juice juice, int time, int amount, int mulch) {
-        RecipeManagers.squeezerManager.addRecipe(
-                time,
+    public void addJuice(Juice juice, int amount) {
+        ExtraTreesRecipeManager.fruitPressManager.addRecipe(
                 this.get(1),
-                juice.get(amount),
-                new ItemStack(ItemRegistration.MULCH.get()),
-                mulch
+                juice.get(amount)
         );
     }
 

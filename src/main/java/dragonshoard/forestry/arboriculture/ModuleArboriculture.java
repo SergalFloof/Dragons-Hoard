@@ -15,13 +15,14 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
+import dragonshoard.binnie.extratrees.liquid.Juice;
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.IArmorNaturalist;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -464,6 +465,47 @@ public class ModuleArboriculture extends BlankForestryModule {
     }
 
     private void registerMachineRecipes() {
+        int juiceMultiplier =
+                ForestryAPI.activeMode.getIntegerSetting(
+                        "squeezer.liquid.apple");
+
+        /*
+         * Fruit juices are handled by the Extra Trees Fruit Press.
+         */
+        if (ExtraTreesRecipeManager.fruitPressManager != null) {
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+                    ItemFruit.EnumFruit.CHERRY.getStack(),
+                    Juice.Cherry.get(5 * juiceMultiplier)
+            );
+
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+                    ItemFruit.EnumFruit.LEMON.getStack(),
+                    Juice.Lemon.get(juiceMultiplier * 2)
+            );
+
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+                    ItemFruit.EnumFruit.PLUM.getStack(),
+                    Juice.Plum.get(
+                            (int) Math.floor(juiceMultiplier * 0.5F)
+                    )
+            );
+
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+                    ItemFruit.EnumFruit.PAPAYA.getStack(),
+                    Juice.Papaya.get(juiceMultiplier * 3)
+            );
+
+            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+                    ItemFruit.EnumFruit.DATES.getStack(),
+                    Juice.Date.get(
+                            (int) Math.floor(juiceMultiplier * 0.25F)
+                    )
+            );
+        }
+
+        /*
+         * Seed oils remain in the Forestry Squeezer.
+         */
         if (!ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)) {
             return;
         }
@@ -472,32 +514,12 @@ public class ModuleArboriculture extends BlankForestryModule {
                 ForestryAPI.activeMode.getIntegerSetting(
                         "squeezer.liquid.seed");
 
-        int juiceMultiplier =
-                ForestryAPI.activeMode.getIntegerSetting(
-                        "squeezer.liquid.apple");
-
-        int mulchMultiplier =
-                ForestryAPI.activeMode.getIntegerSetting(
-                        "squeezer.mulch.apple");
-
         ItemStack mulch =
                 new ItemStack(ItemRegistration.MULCH.get());
 
         var seedOil = Fluids.SEED_OIL.getFluid();
-        var juice = Fluids.JUICE.getFluid();
 
         if (seedOil != null) {
-            RecipeManagers.squeezerManager.addRecipe(
-                    20,
-                    ItemFruit.EnumFruit.CHERRY.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
-                            seedOil,
-                            5 * seedOilMultiplier
-                    ),
-                    mulch.copy(),
-                    5
-            );
-
             RecipeManagers.squeezerManager.addRecipe(
                     60,
                     ItemFruit.EnumFruit.WALNUT.getStack(),
@@ -518,52 +540,6 @@ public class ModuleArboriculture extends BlankForestryModule {
                     ),
                     mulch.copy(),
                     2
-            );
-        }
-
-        if (juice != null) {
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
-                    ItemFruit.EnumFruit.LEMON.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
-                            juice,
-                            juiceMultiplier * 2
-                    ),
-                    mulch.copy(),
-                    (int) Math.floor(mulchMultiplier * 0.5F)
-            );
-
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
-                    ItemFruit.EnumFruit.PLUM.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
-                            juice,
-                            (int) Math.floor(juiceMultiplier * 0.5F)
-                    ),
-                    mulch.copy(),
-                    mulchMultiplier * 3
-            );
-
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
-                    ItemFruit.EnumFruit.PAPAYA.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
-                            juice,
-                            juiceMultiplier * 3
-                    ),
-                    mulch.copy(),
-                    (int) Math.floor(mulchMultiplier * 0.5F)
-            );
-
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
-                    ItemFruit.EnumFruit.DATES.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
-                            juice,
-                            (int) Math.floor(juiceMultiplier * 0.25F)
-                    ),
-                    mulch.copy(),
-                    mulchMultiplier
             );
         }
     }
