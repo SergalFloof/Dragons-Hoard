@@ -28,7 +28,7 @@ import dragonshoard.binnie.extratrees.items.Food;
 import dragonshoard.binnie.extratrees.items.ItemETFood;
 import dragonshoard.binnie.extratrees.items.ItemHammer;
 import dragonshoard.binnie.extratrees.items.ItemHops;
-
+import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -65,9 +65,12 @@ public class ModuleCore extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
-        itemMisc = new ItemMisc(
-                Tabs.tabArboriculture,
-                ExtraTreeItems.values()
+        itemMisc = ExtraTreesBlockRegistration.registerItem(
+                "misc",
+                new ItemMisc(
+                        Tabs.tabArboriculture,
+                        ExtraTreeItems.values()
+                )
         );
         ExtraTrees.proxy.registerItem(itemMisc);
 
@@ -75,22 +78,35 @@ public class ModuleCore extends BlankForestryModule {
                 ExtraTreeLiquid.values()
         );
 
-        itemFood = new ItemETFood();
+        itemFood = ExtraTreesBlockRegistration.registerItem(
+                "food",
+                new ItemETFood()
+        );
         ExtraTrees.proxy.registerItem(itemFood);
 
-        itemHammer = new ItemHammer(false);
+        itemHammer = ExtraTreesBlockRegistration.registerItem(
+                "hammer",
+                new ItemHammer(false)
+        );
         ExtraTrees.proxy.registerItem(itemHammer);
 
-        itemDurableHammer = new ItemHammer(true);
+        itemDurableHammer = ExtraTreesBlockRegistration.registerItem(
+                "durable_hammer",
+                new ItemHammer(true)
+        );
         ExtraTrees.proxy.registerItem(itemDurableHammer);
 
         hops = new BlockHops();
-        ExtraTrees.proxy.registerBlock(hops);
 
-        itemHops = new ItemHops(hops);
+        itemHops = ExtraTreesBlockRegistration.register(
+                "hops",
+                hops,
+                new ItemHops(hops)
+        );
+
+        ExtraTrees.proxy.registerBlock(hops);
         ExtraTrees.proxy.registerItem(itemHops);
 
-        // Populate the retained legacy crop-name lookup used by ExtraTrees.
         Food.registerOreDictionary();
 
         /*

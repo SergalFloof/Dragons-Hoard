@@ -2,8 +2,6 @@ package dragonshoard.forestry.registration;
 
 import java.util.function.Supplier;
 
-import javax.annotation.Nullable;
-
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -45,8 +43,6 @@ import dragonshoard.forestry.core.items.ItemScoop;
 import dragonshoard.forestry.core.items.ItemSolderingIron;
 import dragonshoard.forestry.core.items.ItemWrench;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
-import dragonshoard.forestry.modules.ForestryModuleUids;
-import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.storage.items.ItemCrated;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
@@ -427,25 +423,22 @@ public final class ItemRegistration {
 
     /* Storage: Backpacks */
 
-    @Nullable
-    public static final RegistryObject<Item> APIARIST_BACKPACK =
-            ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)
-                    ? register("apiarist_bag", () ->
-                            BackpackManager.backpackInterface.createNaturalistBackpack(
-                                    "apiarist",
-                                    BeeManager.beeRoot
-                            ))
-                    : null;
+    /* Storage: Backpacks */
 
-    @Nullable
+    public static final RegistryObject<Item> APIARIST_BACKPACK =
+            register("apiarist_bag", () ->
+                    BackpackManager.backpackInterface.createNaturalistBackpack(
+                            "apiarist",
+                            BeeManager.beeRoot
+                    ));
+
     public static final RegistryObject<Item> LEPIDOPTERIST_BACKPACK =
-            ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)
-                    ? register("lepidopterist_bag", () ->
-                            BackpackManager.backpackInterface.createNaturalistBackpack(
-                                    "lepidopterist",
-                                    ButterflyManager.butterflyRoot
-                            ))
-                    : null;
+            register("lepidopterist_bag", () ->
+                    BackpackManager.backpackInterface.createNaturalistBackpack(
+                            "lepidopterist",
+                            ButterflyManager.butterflyRoot
+                    ));
+                   
 
     public static final RegistryObject<Item> MINER_BACKPACK =
             registerBackpack(BackpackManager.MINER_UID, EnumBackpackType.NORMAL, "miner_bag");
