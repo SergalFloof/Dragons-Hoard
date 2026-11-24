@@ -3,13 +3,11 @@ package dragonshoard.binnie.core;
 
 import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
-import dragonshoard.forestry.core.machines.ManagerMachine;
 
 
 public final class Binnie {
 
 	public static final ManagerGenetics GENETICS = new ManagerGenetics();
 	public static final ManagerLiquid LIQUID = new ManagerLiquid();
-	public static final ManagerMachine MACHINE = new ManagerMachine();
 
 }
