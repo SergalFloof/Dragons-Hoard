@@ -35,20 +35,17 @@ public final class BinnieCore extends AbstractMod {
     public static final ManagerGenetics GENETICS =
             new ManagerGenetics();
 
-    public static final ManagerLiquid LIQUID =
-            Binnie.LIQUID;
-
     private static BinnieCore instance;
 
     public BinnieCore() {
         super();
-
-        IEventBus modEventBus =
-                FMLJavaModLoadingContext.get().getModEventBus();
-
         instance = this;
 
-        registerLifecycle(modEventBus);
+        registerLifecycle(
+                FMLJavaModLoadingContext
+                        .get()
+                        .getModEventBus()
+        );
     }
 
     public static BinnieCore getInstance() {
@@ -93,13 +90,6 @@ public final class BinnieCore extends AbstractMod {
         return Config.extraTrees;
     }
 
-    /*
-     * Attaches the Binnie liquid registries to the mod event bus.
-     * Liquid definitions must be created before this is called.
-     */
-    public static void register(final IEventBus modEventBus) {
-        LIQUID.register(modEventBus);
-    }
 
     @Override
     protected void registerModules() {

@@ -3,21 +3,25 @@ package dragonshoard.binnie.extrabees.items.types;
 
 import java.util.Locale;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.config.Constants;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 public enum EnumHoneyDrop implements IEBEnumItem {
 
     ENERGY(10242418, 14905713, ""),
-    ACID(4961601, 4841020, "acid"),
-    POISON(13698745, 16712674, "poison"),
+    ACID(4961601, 4841020, ""),
+    POISON(13698745, 16712674, ""),
     APPLE(13062738, 13183530, "juice"),
     CITRUS,
-    ICE(11462882, 9895925, "liquidnitrogen"),
+    ICE(11462882, 9895925, ""),
     MILK(14737632, 16777215, "milk"),
     SEED(8176242, 12762791, "seedoil"),
     ALCOHOL(14411853, 10872909, "short.mead"),
@@ -76,26 +80,35 @@ public enum EnumHoneyDrop implements IEBEnumItem {
     }
 
     public void addRecipe() {
-        FluidStack liquid = Binnie.LIQUID.getFluidStack(
-                this.getLiquidName(),
-                200
+        if (this.liquidName.isEmpty()) {
+            return;
+        }
+
+        ResourceLocation fluidId = new ResourceLocation(
+                Constants.MOD_ID,
+                this.liquidName
         );
 
-        if (liquid != null) {
-            RecipeManagers.squeezerManager.addRecipe(
-                    10,
-                    this.get(1),
-                    liquid,
-                    this.getRemnant(),
-                    100
-            );
+        var fluid = ForgeRegistries.FLUIDS.getValue(fluidId);
+
+        if (fluid == null || fluid == Fluids.EMPTY) {
+            return;
         }
+
+        FluidStack liquid = new FluidStack(fluid, 200);
+
+        RecipeManagers.squeezerManager.addRecipe(
+                10,
+                this.get(1),
+                liquid,
+                this.getRemnant(),
+                100
+        );
     }
 
     @Override
     public boolean isActive() {
-        return Binnie.LIQUID.getFluidStack(this.liquidName, 1) != null
-                || this.isActive;
+        return this.isActive;
     }
 
     @Override

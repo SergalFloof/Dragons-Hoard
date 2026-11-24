@@ -3,9 +3,12 @@ package dragonshoard.binnie.extratrees.alcohol.drink;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.core.Binnie;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.IDrinkLiquid;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class DrinkLiquid implements IDrinkLiquid {
 
@@ -62,6 +65,29 @@ public class DrinkLiquid implements IDrinkLiquid {
     @Override
     @Nullable
     public FluidStack get(int amount) {
-        return Binnie.LIQUID.getFluidStack(identifier, amount);
+        ResourceLocation fluidId;
+
+        if ("water".equals(this.identifier)) {
+            fluidId = new ResourceLocation("minecraft", "water");
+        } else if (this.identifier.contains(":")) {
+            fluidId = ResourceLocation.tryParse(this.identifier);
+        } else {
+            fluidId = new ResourceLocation(
+                    Constants.MOD_ID,
+                    this.identifier
+            );
+        }
+
+        if (fluidId == null) {
+            return null;
+        }
+
+        var fluid = ForgeRegistries.FLUIDS.getValue(fluidId);
+
+        if (fluid == null || fluid == Fluids.EMPTY) {
+            return null;
+        }
+
+        return new FluidStack(fluid, amount);
     }
 }

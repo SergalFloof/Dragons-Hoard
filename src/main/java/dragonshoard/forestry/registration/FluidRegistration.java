@@ -84,6 +84,10 @@ public final class FluidRegistration {
 			"short.mead", 239, 154, 56, 1000, 1200, 295, 4, true);
 	private static final Map<ResourceLocation, RegistryObject<FlowingFluid>>
     DEFINITION_FLUIDS = new LinkedHashMap<>();
+	
+	private static final Map<ResourceLocation,
+    dragonshoard.forestry.core.fluids.FluidType>
+    DEFINITION_TYPES = new LinkedHashMap<>();
 
 	private FluidRegistration() {
 	}
@@ -301,6 +305,7 @@ public final class FluidRegistration {
 
 	    definition.setRegisteredFluid(references.source);
 	    DEFINITION_FLUIDS.put(id, references.source);
+	    DEFINITION_TYPES.put(id, definition);
 	}
 	
 	public static void registerDefinitions() {
@@ -481,5 +486,19 @@ public final class FluidRegistration {
 	    private RegistryObject<LiquidBlock> block;
 	    private RegistryObject<Item> bucket;
 	}
+	
+	public static dragonshoard.forestry.core.fluids.FluidType
+    getDefinition(Fluid fluid) {
+
+for (dragonshoard.forestry.core.fluids.FluidType definition
+        : DEFINITION_TYPES.values()) {
+
+    if (definition.getFluid() == fluid) {
+        return definition;
+    }
+}
+
+return null;
+}
 
 }

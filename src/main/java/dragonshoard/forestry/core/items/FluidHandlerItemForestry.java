@@ -34,10 +34,11 @@ public class FluidHandlerItemForestry extends FluidHandlerItemStack.Consumable {
             return false;
         }
 
-        dragonshoard.forestry.core.fluids.FluidType binnieType =
-                FluidRegistration.getBinnieFluidType(fluidStack.getFluid());
+        dragonshoard.forestry.core.fluids.FluidType definition =
+                FluidRegistration.getDefinition(fluidStack.getFluid());
 
-        return binnieType == null || binnieType.canPlaceIn(containerType);
+        return definition == null
+                || definition.canPlaceIn(containerType);
     }
 
     @Override
