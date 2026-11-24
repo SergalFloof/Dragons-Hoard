@@ -6,7 +6,7 @@ import dragonshoard.binnie.extratrees.blocks.BlockCarpentry;
 import dragonshoard.binnie.extratrees.blocks.BlockCarpentryPanel;
 import dragonshoard.binnie.extratrees.blocks.BlockStainedDesign;
 import dragonshoard.binnie.extratrees.carpentry.CarpentryInterface;
-
+import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.modules.ForestryModule;
@@ -53,6 +53,24 @@ public class ModuleCarpentry extends BlankForestryModule {
         blockCarpentry = new BlockCarpentry("carpentry");
         blockPanel = new BlockCarpentryPanel();
         blockStained = new BlockStainedDesign();
+
+        ExtraTreesBlockRegistration.register(
+                "carpentry",
+                blockCarpentry,
+                new ItemDesign(blockCarpentry)
+        );
+
+        ExtraTreesBlockRegistration.register(
+                "carpentry_panel",
+                blockPanel,
+                new ItemDesign(blockPanel)
+        );
+
+        ExtraTreesBlockRegistration.register(
+                "stained_glass",
+                blockStained,
+                new ItemDesign(blockStained)
+        );
 
         ExtraTrees.proxy.registerBlock(
                 blockCarpentry,

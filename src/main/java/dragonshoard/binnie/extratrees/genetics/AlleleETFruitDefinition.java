@@ -11,17 +11,11 @@ import dragonshoard.binnie.extratrees.items.Food;
 
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
-import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
-import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
-import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IFruitFamily;
-import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.arboriculture.FruitProviderNone;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleTreeSpecies;
-import dragonshoard.forestry.core.genetics.ManagerGenetics;
-import dragonshoard.forestry.core.modules.ForestryManagerBase;
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -505,8 +499,8 @@ public enum AlleleETFruitDefinition {
 
         if (ConfigurationMain.alterLemon) {
             try {
-                IAlleleFruit lemon = (IAlleleFruit) AlleleManager.alleleRegistry
-                        .getAllele("dragonshoard.forestry.fruitLemon");
+                IAlleleFruit lemon =
+                        AlleleFruits.fruitLemon;
 
                 FruitProviderNone provider =
                         (FruitProviderNone) lemon.getProvider();
@@ -522,17 +516,13 @@ public enum AlleleETFruitDefinition {
             }
         }
 
-        IBreedingSystem treeSystem =
-                ForestryManagerBase.getManager(ManagerGenetics.class)
-                        .getSystem(TreeManager.treeRoot);
+        for (var allele : AlleleManager.alleleRegistry
+                .getRegisteredAlleles(EnumTreeChromosome.SPECIES)) {
 
-        for (IAlleleSpecies tree : treeSystem.getAllSpecies()) {
-            if (tree instanceof AlleleTreeSpecies
-                    && ((IAlleleTreeSpecies) tree)
-                            .getSuitableFruit()
-                            .contains(PRUNES)) {
+            if (allele instanceof AlleleTreeSpecies tree
+                    && tree.getSuitableFruit().contains(PRUNES)) {
 
-                ((AlleleTreeSpecies) tree).addFruitFamily(CITRUS);
+                tree.addFruitFamily(CITRUS);
             }
         }
     }

@@ -13,6 +13,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.api.storage.BackpackManager;
@@ -121,6 +123,27 @@ public class ModuleBackpacks extends BlankForestryModule {
                 BackpackManager.BUILDER_UID,
                 0xdd3a3a
         );
+    }
+    
+    @Override
+    public void registerItemsAndBlocks() {
+        if (ModuleHelper.isEnabled(ForestryModuleUids.APICULTURE)) {
+            ItemRegistration.APIARIST_BACKPACK =
+                    ItemRegistration.register("apiarist_bag", () ->
+                            BackpackManager.backpackInterface.createNaturalistBackpack(
+                                    "apiarist",
+                                    BeeManager.beeRoot
+                            ));
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
+            ItemRegistration.LEPIDOPTERIST_BACKPACK =
+                    ItemRegistration.register("lepidopterist_bag", () ->
+                            BackpackManager.backpackInterface.createNaturalistBackpack(
+                                    "lepidopterist",
+                                    ButterflyManager.butterflyRoot
+                            ));
+        }
     }
 
     private static void registerBackpackDefinition(
