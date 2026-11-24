@@ -18,8 +18,8 @@ public class AnalyserLogic extends ComponentProcessSetCost implements IProcess {
     public AnalyserLogic(final Machine machine) {
         super(
                 machine,
-                ConfigurationMain.analyserEnergy,
-                ConfigurationMain.analyserTime
+                ConfigurationMain.analyserEnergy.get(),
+                ConfigurationMain.analyserTime.get()
         );
     }
 

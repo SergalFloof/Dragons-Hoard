@@ -13,12 +13,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.network.NetworkHooks;
 
-import dragonshoard.forestry.core.gui.ContainerCompartment;
+
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.component.IInteraction;
-import dragonshoard.forestry.registration.MenuRegistry;
 
 public class ComponentCompartmentGUI extends MachineComponent
         implements IInteraction.RightClick {

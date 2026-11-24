@@ -10,7 +10,8 @@ import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.utils.EntityItemRenderer;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.ParticleEngine;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -42,7 +43,8 @@ public class SplicerFX extends MachineComponent
             final BlockPos pos,
             final RandomSource random
     ) {
-        if (!this.getUtil().getProcess().isInProgress()) {
+        if (!this.getUtil().getProcess().isInProgress()
+                || !(level instanceof ClientLevel clientLevel)) {
             return;
         }
 
@@ -50,7 +52,7 @@ public class SplicerFX extends MachineComponent
 
         if (tick == 0) {
             Minecraft.getInstance().particleEngine.add(
-                    new SplicerParticle(level, pos)
+                    new SplicerParticle(clientLevel, pos)
             );
         }
     }
@@ -122,7 +124,7 @@ public class SplicerFX extends MachineComponent
         private double angle;
 
         public SplicerParticle(
-                final Level level,
+        		final ClientLevel level,
                 final BlockPos pos
         ) {
             super(
@@ -156,8 +158,8 @@ public class SplicerFX extends MachineComponent
             );
 
             final TextureAtlasSprite sprite =
-                    Minecraft.getInstance()
-                            .getTextureAtlas(ParticleEngine.PARTICLE_ATLAS)
+            		Minecraft.getInstance()
+                    .getTextureAtlas(TextureAtlas.LOCATION_PARTICLES)
                             .apply(new ResourceLocation(
                                     "minecraft",
                                     "happy_villager"
@@ -165,7 +167,7 @@ public class SplicerFX extends MachineComponent
 
             this.setSprite(sprite);
 
-            this.onUpdate();
+            this.tick();
         }
 
         @Override

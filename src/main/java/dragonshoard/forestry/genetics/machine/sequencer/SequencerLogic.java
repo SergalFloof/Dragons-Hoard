@@ -38,7 +38,7 @@ public class SequencerLogic extends ComponentProcess implements IProcess {
                 this.getUtil().getStack(Sequencer.SLOT_TARGET);
 
         return (int) (
-                ConfigurationMain.sequencerTimeMultiplier
+                ConfigurationMain.sequencerTimeMultiplier.get()
                         * getSequenceStrength(stack)
         );
     }
@@ -46,7 +46,7 @@ public class SequencerLogic extends ComponentProcess implements IProcess {
     @Override
     public int getProcessEnergy() {
         return this.getProcessLength()
-                * ConfigurationMain.sequencerEnergyMultiplier;
+                * ConfigurationMain.sequencerEnergyMultiplier.get();
     }
 
     @Override
@@ -124,10 +124,13 @@ public class SequencerLogic extends ComponentProcess implements IProcess {
 
         Preconditions.checkState(sequencerItem != null);
 
-        GeneTracker.getTracker(
-                this.getMachine().getWorld(),
-                this.getMachine().getOwner()
-        ).registerGene(sequencerItem.getGene());
+        if (this.getMachine().getWorld()
+                instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            GeneTracker.getTracker(
+                    serverLevel,
+                    this.getMachine().getOwner()
+            ).registerGene(sequencerItem.getGene());
+        }
 
         this.getUtil().decreaseStack(Sequencer.SLOT_TARGET, 1);
 

@@ -47,11 +47,13 @@ public enum GeneticsItems implements IItemMiscProvider {
 
 	@Override
 	public ItemStack get(final int size) {
-		return new ItemStack(ModuleCore.itemGenetics, size, this.ordinal());
+	    return get(ModuleCore.itemGenetics, size);
 	}
 
 	public ItemStack get(Item itemGenetics, final int size) {
-		return new ItemStack(itemGenetics, size, this.ordinal());
+	    ItemStack stack = new ItemStack(itemGenetics, size);
+	    stack.setDamageValue(this.ordinal());
+	    return stack;
 	}
 
 	@Override

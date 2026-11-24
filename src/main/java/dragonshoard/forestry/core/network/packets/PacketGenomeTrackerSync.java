@@ -20,8 +20,10 @@ import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
+import dragonshoard.forestry.genetics.genetics.GeneTracker;
 
-public class PacketGenomeTrackerSync extends ForestryPacket implements IForestryPacketClient {
+public class PacketGenomeTrackerSync extends ForestryPacket
+        implements IForestryPacketClient {
 
     private final CompoundTag nbt;
 
@@ -43,26 +45,43 @@ public class PacketGenomeTrackerSync extends ForestryPacket implements IForestry
     public static class Handler implements IForestryPacketHandlerClient {
 
         @Override
-        public void onPacketData(PacketBufferForestry data, Player player) throws IOException {
+        public void onPacketData(
+                PacketBufferForestry data,
+                Player player
+        ) throws IOException {
             CompoundTag nbt = data.readNbt();
 
-            if (nbt != null) {
-                String type = nbt.getString(BreedingTracker.TYPE_KEY);
+            if (nbt == null) {
+                return;
+            }
 
-                ISpeciesRoot root = AlleleManager.alleleRegistry.getSpeciesRoot(type);
+            if (nbt.getBoolean(GeneTracker.SYNC_KEY)) {
+                GeneTracker.getClientTracker(
+                        player.getGameProfile()
+                ).readFromNBT(nbt);
 
-                if (root != null) {
-                    IBreedingTracker tracker = root.getBreedingTracker(
-                            player.level(),
-                            player.getGameProfile()
-                    );
+                return;
+            }
 
-                    tracker.decodeFromNBT(nbt);
+            String type = nbt.getString(BreedingTracker.TYPE_KEY);
 
-                    MinecraftForge.EVENT_BUS.post(
-                            new ForestryEvent.SyncedBreedingTracker(tracker, player)
-                    );
-                }
+            ISpeciesRoot root =
+                    AlleleManager.alleleRegistry.getSpeciesRoot(type);
+
+            if (root != null) {
+                IBreedingTracker tracker = root.getBreedingTracker(
+                        player.level(),
+                        player.getGameProfile()
+                );
+
+                tracker.decodeFromNBT(nbt);
+
+                MinecraftForge.EVENT_BUS.post(
+                        new ForestryEvent.SyncedBreedingTracker(
+                                tracker,
+                                player
+                        )
+                );
             }
         }
     }

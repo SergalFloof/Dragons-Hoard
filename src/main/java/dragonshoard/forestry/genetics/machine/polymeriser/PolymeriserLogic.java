@@ -26,8 +26,8 @@ public class PolymeriserLogic extends ComponentProcessSetCost implements IProces
     public PolymeriserLogic(final Machine machine) {
         super(
                 machine,
-                ConfigurationMain.polymeriserEnergy,
-                ConfigurationMain.polymeriserTime
+                ConfigurationMain.polymeriserEnergy.get(),
+                ConfigurationMain.polymeriserTime.get()
         );
 
         this.dnaDrain = 0.0F;

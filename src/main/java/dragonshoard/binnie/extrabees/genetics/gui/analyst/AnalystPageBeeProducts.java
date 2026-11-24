@@ -5,8 +5,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import dragonshoard.binnie.core.BinnieCore;
-import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
@@ -25,9 +23,11 @@ import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.utils.FluidStackUtil;
 import dragonshoard.forestry.core.utils.ForestryRecipeUtil;
+import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 
@@ -57,9 +57,9 @@ public class AnalystPageBeeProducts extends Control
         float speed = genome.getSpeed();
 
         float modeSpeed = BeeManager.beeRoot
-                .getBeekeepingMode(BinnieCore.getBinnieProxy().getWorld())
+                .getBeekeepingMode(Window.get(this).getWorld())
                 .getBeeModifier()
-                .getProductionModifier(genome, 1.0f);
+                .getProductionModifier(genome, 1.0F);
 
         int y = 4;
 

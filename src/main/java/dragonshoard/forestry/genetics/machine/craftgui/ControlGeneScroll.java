@@ -59,8 +59,11 @@ public class ControlGeneScroll extends Control
 
         Window window = Window.get(this);
 
-        GeneTracker tracker = GeneTracker.getTracker(
-                window.getWorld(),
+        if (!(window.getWorld() instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+            return;
+        }
+
+        GeneTracker tracker = GeneTracker.getClientTracker(
                 window.getUsername()
         );
 

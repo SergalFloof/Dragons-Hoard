@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.core.gui;
 
-import dragonshoard.forestry.core.gui.fieldkit.WindowFieldKit;
-import dragonshoard.forestry.core.gui.genesis.WindowGenesis;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.machines.storage.WindowCompartment;
 
@@ -17,9 +15,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import javax.annotation.Nullable;
 
 public enum BinnieCoreGUI implements IBinnieGUID {
-    COMPARTMENT,
-    FIELD_KIT,
-    GENESIS;
+    COMPARTMENT;
 
     public Window getWindow(
             final Player player,
@@ -29,12 +25,6 @@ public enum BinnieCoreGUI implements IBinnieGUID {
         return switch (this) {
             case COMPARTMENT ->
                     new WindowCompartment(player, inventory, side);
-
-            case FIELD_KIT ->
-                    new WindowFieldKit(player, null, side);
-
-            case GENESIS ->
-                    new WindowGenesis(player, null, side);
         };
     }
 

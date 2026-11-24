@@ -24,7 +24,11 @@ public class GenepoolLogic extends ComponentProcessSetCost implements IProcess {
     private float ethanolDrain;
 
     public GenepoolLogic(final Machine machine) {
-        super(machine, ConfigurationMain.genepoolEnergy, ConfigurationMain.genepoolTime);
+        super(
+                machine,
+                ConfigurationMain.genepoolEnergy.get(),
+                ConfigurationMain.genepoolTime.get()
+        );
         this.ethanolDrain = 0.0F;
     }
 

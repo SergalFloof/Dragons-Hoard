@@ -18,37 +18,45 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.saveddata.SavedData;
-
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class GeneTracker extends SavedData {
+
+    public static final String SYNC_KEY = "GeneTrackerSync";
+
+    private static final Map<String, GeneTracker> CLIENT_TRACKERS =
+            new ConcurrentHashMap<>();
 
     private final ArrayList<IGene> discoveredGenes;
 
     @Nullable
-    private GameProfile username;
+    private final GameProfile username;
+
+    @Nullable
+    private final ServerLevel world;
+
+    public GeneTracker(
+            String name,
+            @Nullable GameProfile username,
+            @Nullable ServerLevel world
+    ) {
+        super();
+        this.discoveredGenes = new ArrayList<>();
+        this.username = username;
+        this.world = world;
+    }
 
     public GeneTracker(String name, @Nullable GameProfile username) {
-        super();
-        discoveredGenes = new ArrayList<>();
-        this.username = username;
+        this(name, username, null);
     }
 
     public GeneTracker(String name) {
-        this(name, null);
-    }
-
-    @Nullable
-    protected static GeneTracker getCommonTracker(Player player) {
-        if (!(player.level() instanceof ServerLevel serverLevel)) {
-            return null;
-        }
-
-        return getTracker(serverLevel, null);
+        this(name, null, null);
     }
 
     public static GeneTracker getTracker(
@@ -59,36 +67,60 @@ public class GeneTracker extends SavedData {
                 + (player == null ? "common" : player.getId());
 
         return world.getDataStorage().computeIfAbsent(
-                nbt -> load(nbt, player),
-                () -> new GeneTracker(filename, player),
+                nbt -> load(nbt, player, world),
+                () -> new GeneTracker(filename, player, world),
                 filename
+        );
+    }
+
+    public static GeneTracker getClientTracker(GameProfile player) {
+        String key = player.getId().toString();
+
+        return CLIENT_TRACKERS.computeIfAbsent(
+                key,
+                ignored -> new GeneTracker("ClientGeneTracker", player, null)
         );
     }
 
     private static GeneTracker load(
             CompoundTag nbt,
-            @Nullable GameProfile player
+            @Nullable GameProfile player,
+            ServerLevel world
     ) {
-        GeneTracker tracker = new GeneTracker("GeneTracker", player);
+        GeneTracker tracker =
+                new GeneTracker("GeneTracker", player, world);
+
         tracker.readFromNBT(nbt);
         return tracker;
     }
 
-    public void synchToPlayer(Player player) {
-        if (!(player instanceof ServerPlayer serverPlayer)) {
-            return;
-        }
-
+    public void synchToPlayer(ServerPlayer player) {
         CompoundTag nbt = new CompoundTag();
         writeToNBT(nbt);
 
         NetworkUtil.sendToPlayer(
                 new PacketGenomeTrackerSync(nbt),
-                serverPlayer
+                player
         );
     }
 
+    private void syncToPlayer() {
+        if (this.world == null || this.username == null) {
+            return;
+        }
+
+        ServerPlayer player = this.world.getServer()
+                .getPlayerList()
+                .getPlayer(this.username.getId());
+
+        if (player != null) {
+            this.synchToPlayer(player);
+        }
+    }
+
     public void readFromNBT(CompoundTag nbt) {
+        this.discoveredGenes.clear();
+
         for (ISpeciesRoot root :
                 AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
 
@@ -121,8 +153,8 @@ public class GeneTracker extends SavedData {
 
                     Gene gene = new Gene(allele, chromosome, root);
 
-                    if (!discoveredGenes.contains(gene)) {
-                        discoveredGenes.add(gene);
+                    if (!this.discoveredGenes.contains(gene)) {
+                        this.discoveredGenes.add(gene);
                     }
                 }
             }
@@ -131,11 +163,12 @@ public class GeneTracker extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag nbt) {
-        writeToNBT(nbt);
-        return nbt;
+        return writeToNBT(nbt);
     }
 
     public CompoundTag writeToNBT(CompoundTag nbt) {
+        nbt.putBoolean(SYNC_KEY, true);
+
         for (ISpeciesRoot root :
                 AlleleManager.alleleRegistry.getSpeciesRoot().values()) {
 
@@ -144,7 +177,7 @@ public class GeneTracker extends SavedData {
             for (IChromosomeType chromosome : root.getKaryotype()) {
                 ListTag nbtChromosome = new ListTag();
 
-                for (IGene gene : discoveredGenes) {
+                for (IGene gene : this.discoveredGenes) {
                     if (gene.getSpeciesRoot() == root
                             && gene.getChromosome() == chromosome) {
                         nbtChromosome.add(
@@ -166,17 +199,18 @@ public class GeneTracker extends SavedData {
     }
 
     public void registerGene(IGene gene) {
-        if (!discoveredGenes.contains(gene)) {
-            discoveredGenes.add(gene);
-            setDirty();
+        if (!this.discoveredGenes.contains(gene)) {
+            this.discoveredGenes.add(gene);
+            this.setDirty();
+            this.syncToPlayer();
         }
     }
 
     public int getGenesSequenced() {
-        return discoveredGenes.size();
+        return this.discoveredGenes.size();
     }
 
     public boolean isSequenced(Gene gene) {
-        return discoveredGenes.contains(gene);
+        return this.discoveredGenes.contains(gene);
     }
 }

@@ -2,20 +2,24 @@
 package dragonshoard.forestry.genetics.machine.inoculator;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.utils.EntityItemRenderer;
-
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -112,7 +116,7 @@ public class InoculatorFX extends MachineComponent
     }
 
     @OnlyIn(Dist.CLIENT)
-    private static class InoculatorParticle extends Particle {
+    private static class InoculatorParticle extends TextureSheetParticle {
 
         private final double axisX;
         private final double axisZ;
@@ -131,6 +135,11 @@ public class InoculatorFX extends MachineComponent
                     0.0,
                     0.0,
                     0.0
+            );
+            this.setSprite(
+                    Minecraft.getInstance()
+                            .getTextureAtlas(TextureAtlas.LOCATION_PARTICLES)
+                            .apply(new ResourceLocation("minecraft", "generic"))
             );
 
             this.axisX = this.x;
@@ -192,4 +201,6 @@ public class InoculatorFX extends MachineComponent
             return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
         }
     }
+    
+    
 }

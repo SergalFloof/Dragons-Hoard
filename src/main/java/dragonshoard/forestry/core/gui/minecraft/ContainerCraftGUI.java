@@ -690,4 +690,7 @@ implements IGuiActionReceiver {
 
         return slot;
     }
+    public Window getWindow() {
+        return this.window;
+    }
 }

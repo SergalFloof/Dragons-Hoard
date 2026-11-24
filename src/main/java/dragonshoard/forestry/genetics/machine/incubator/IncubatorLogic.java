@@ -29,7 +29,7 @@ public class IncubatorLogic extends ComponentProcessIndefinate implements IProce
     private boolean roomForOutput;
 
     public IncubatorLogic(final Machine machine) {
-        super(machine, ConfigurationMain.incubatorEnergy);
+        super(machine, ConfigurationMain.incubatorEnergy.get());
 
         this.recipe = null;
         this.rand = new Random();

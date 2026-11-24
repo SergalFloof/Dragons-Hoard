@@ -210,7 +210,7 @@ public class GeneticsJeiPlugin implements IModPlugin {
 
         registration.addRecipes(
                 POLYMERISER_TYPE,
-                PolymeriserRecipeMaker.create()
+                PolymeriserRecipeMaker.create(registration)
         );
 
         registration.addRecipes(

@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-public class GuiCraftGUI extends AbstractContainerScreen<net.minecraft.world.inventory.AbstractContainerMenu> {
+public class GuiCraftGUI extends AbstractContainerScreen<ContainerCraftGUI> {
     private final Point mousePos;
     private final Window window;
     private ItemStack draggedItem;

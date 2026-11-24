@@ -99,6 +99,8 @@ import dragonshoard.forestry.core.gui.ContainerEscritoire;
 import dragonshoard.forestry.core.gui.GuiEscritoire;
 import dragonshoard.forestry.core.gui.ContainerNaturalistInventory;
 import dragonshoard.forestry.core.gui.GuiNaturalistInventory;
+import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.core.machines.storage.GuiCompartment;
 import dragonshoard.forestry.core.utils.FactoryDiagnostics;
@@ -348,6 +350,14 @@ public class Forestry {
 						MenuRegistry.STILL.get(),
 						GuiStill::new
 						);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.FIELD_KIT.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.GENESIS.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
 				ItemBlockRenderTypes.setRenderLayer(
 						BlockRegistration.BEE_COMBS_0.get(),
 						RenderType.cutout()

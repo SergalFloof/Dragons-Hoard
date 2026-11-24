@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.network.IContainerFactory;
@@ -26,6 +26,8 @@ import dragonshoard.forestry.database.gui.ContainerDatabase;
 import dragonshoard.forestry.database.tiles.TileDatabase;
 import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
 import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
+import dragonshoard.forestry.core.items.ItemFieldKit;
+import dragonshoard.forestry.core.items.ItemGenesis;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
@@ -61,6 +63,10 @@ import dragonshoard.forestry.core.tiles.TileEscritoire;
 import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 import dragonshoard.forestry.core.gui.ContainerNaturalistInventory;
+import dragonshoard.forestry.core.gui.fieldkit.WindowFieldKit;
+import dragonshoard.forestry.core.gui.genesis.WindowGenesis;
+import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.worktable.tiles.TileWorktable;
 
 public final class MenuRegistry {
@@ -103,6 +109,10 @@ public final class MenuRegistry {
     
     public static final RegistryObject<MenuType<ContainerCompartment>> COMPARTMENT =
             register("compartment", ContainerCompartment::new);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> FIELD_KIT =
+            register("field_kit", MenuRegistry::createFieldKit);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> GENESIS =
+            register("genesis", MenuRegistry::createGenesis);
 
     private static ContainerDatabase createDatabase(
             int containerId,
@@ -354,8 +364,69 @@ public final class MenuRegistry {
                 () -> IForgeMenuType.create(factory)
         );
     }
+    
+    private static ContainerCraftGUI createFieldKit(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        buffer.readVarInt();
+
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        if (hand != InteractionHand.MAIN_HAND
+                || !(heldItem.getItem() instanceof ItemFieldKit)) {
+            throw new IllegalStateException(
+                    "Field Kit menu opened without a valid Field Kit."
+            );
+        }
+
+        Window window = Window.createWithMenu(
+                FIELD_KIT.get(),
+                containerId,
+                () -> new WindowFieldKit(
+                        player,
+                        null,
+                        Dist.CLIENT
+                )
+        );
+
+        return window.getContainer();
+    }
 
     public static void register(IEventBus modEventBus) {
         MENUS.register(modEventBus);
+    }
+    
+    private static ContainerCraftGUI createGenesis(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        buffer.readVarInt();
+
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        if (!(heldItem.getItem() instanceof ItemGenesis)) {
+            throw new IllegalStateException(
+                    "Genesis menu opened without a valid Genesis item."
+            );
+        }
+
+        Window window = Window.createWithMenu(
+                GENESIS.get(),
+                containerId,
+                () -> new WindowGenesis(
+                        player,
+                        null,
+                        Dist.CLIENT
+                )
+        );
+
+        return window.getContainer();
     }
 }

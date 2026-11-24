@@ -7,6 +7,7 @@ import dragonshoard.binnie.extrabees.genetics.gui.analyst.AnalystPagePlugin;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy;
+import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockEntityRegistration;
 import dragonshoard.binnie.extrabees.utils.config.ConfigHandler;
 import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
 
@@ -42,6 +43,8 @@ public class ExtraBees extends BlankModuleContainer {
         super();
 
         instance = this;
+        
+        ExtraBeesBlockEntityRegistration.register(modEventBus);
 
         proxy = DistExecutor.safeRunForDist(
                 () -> ExtraBeesClientProxy::new,

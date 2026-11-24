@@ -81,8 +81,11 @@ public class RegistryRecipe extends ShapedRecipe {
         }
 
         int distinctDatabaseCount = Math.min(
-                BuiltInRegistries.ITEM.getTagOrEmpty(DATABASE_TAG).size(),
+                (int) BuiltInRegistries.ITEM.getTagOrEmpty(DATABASE_TAG)
+                        .spliterator()
+                        .getExactSizeIfKnown(),
                 4
+        
         );
 
         NonNullList<ItemStack> databases = NonNullList.create();

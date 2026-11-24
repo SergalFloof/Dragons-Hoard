@@ -1,101 +1,198 @@
+
 package dragonshoard.binnie.extrabees.init;
 
+import java.util.List;
+import java.util.Locale;
+
 import dragonshoard.binnie.core.Binnie;
-import dragonshoard.binnie.core.Mods;
-import dragonshoard.binnie.core.util.RecipeUtil;
-import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyDrop;
 import dragonshoard.binnie.extrabees.items.types.EnumPropolis;
 import dragonshoard.binnie.extrabees.items.types.ExtraBeeItems;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
+
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.fluids.ManagerLiquid;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import net.minecraftforge.oredict.OreDictionary;
+import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.core.utils.RecipeUtil;
+import dragonshoard.forestry.registration.ItemRegistration;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public final class RecipeRegister {
-	private static final RecipeUtil RECIPE_UTIL = new RecipeUtil(ExtraBees.MODID);
 
-	public static void doInitRecipes() {
-		if (Loader.isModLoaded("ic2")) {
-			RECIPE_UTIL.addRecipe("honey_crystal", ModuleCore.honeyCrystal.getCharged(0), "#@#", "@#@", "#@#", '@', Mods.dragonshoard.forestry.item("honey_drop"), '#', EnumHoneyDrop.ENERGY.get(1));
-		}
-		for (final EnumHoneyComb info : EnumHoneyComb.values()) {
-			info.addRecipe();
-		}
-		for (final EnumHoneyDrop info2 : EnumHoneyDrop.values()) {
-			info2.addRecipe();
-		}
-		for (final EnumPropolis info3 : EnumPropolis.values()) {
-			info3.addRecipe();
-		}
-		addForestryRecipes();
-		addMiscItemRecipes();
-	}
+    private static final RecipeUtil RECIPE_UTIL =
+            new RecipeUtil("extrabees");
 
-	private static void addForestryRecipes() {
-		RecipeManagers.carpenterManager.addRecipe(
-			100,
-			dragonshoard.binnie.LIQUID.getFluidStack(ManagerLiquid.WATER, 2000),
-			ItemStack.EMPTY,
-			new ItemStack(ModuleCore.dictionaryBees),
-			"X#X", "YEY", "RDR",
-			'#', Blocks.GLASS_PANE,
-			'X', Items.GOLD_INGOT,
-			'Y', "ingotTin",
-			'R', Items.REDSTONE,
-			'D', Items.DIAMOND,
-			'E', Items.EMERALD
-		);
-	}
+    private RecipeRegister() {
+    }
 
-	private static void addMiscItemRecipes() {
-		final ItemStack lapisShard = ExtraBeeItems.LAPIS_SHARD.get(1);
-		RECIPE_UTIL.addShapelessRecipe("lapis_from_shards", new ItemStack(Items.DYE, 1, 4), lapisShard, lapisShard, lapisShard, lapisShard);
-		for (final ExtraBeeItems item : ExtraBeeItems.values()) {
-			if (item.metalString != null) {
-				ItemStack dust = null;
-				ItemStack ingot = null;
-				if (!OreDictionary.getOres("ingot" + item.metalString).isEmpty()) {
-					ingot = OreDictionary.getOres("ingot" + item.metalString).get(0).copy();
-				}
-				if (!OreDictionary.getOres("dust" + item.metalString).isEmpty()) {
-					dust = OreDictionary.getOres("dust" + item.metalString).get(0).copy();
-				}
-				final ItemStack input = item.get(1);
-				if (dust != null) {
-					RECIPE_UTIL.addShapelessRecipe(item.getModelPath() + "_dust", dust, input, input, input, input);
-				} else if (ingot != null) {
-					RECIPE_UTIL.addShapelessRecipe(item.getModelPath() + "_ingot", ingot, input, input, input, input, input, input, input, input, input);
-				} else if (item == ExtraBeeItems.COAL_DUST) {
-					RECIPE_UTIL.addShapelessRecipe("coal_dust_to_coal", new ItemStack(Items.COAL), input, input, input, input);
-				}
-			} else if (item.gemString != null) {
-				ItemStack gem = null;
-				if (!OreDictionary.getOres("gem" + item.gemString).isEmpty()) {
-					gem = OreDictionary.getOres("gem" + item.gemString).get(0);
-				}
-				final ItemStack input2 = item.get(1);
-				if (gem != null) {
-					RECIPE_UTIL.addShapelessRecipe(item.getModelPath() + "_gem", gem.copy(), input2, input2, input2, input2, input2, input2, input2, input2, input2);
-				}
-			}
-		}
-		ItemStack gear;
-		Item woodGear = ForgeRegistries.ITEMS.getValue(new ResourceLocation("buildcraftcore", "gear_wood"));
-		if (woodGear != null) {
-			gear = new ItemStack(woodGear, 1);
-		} else {
-			gear = new ItemStack(Blocks.PLANKS, 1);
-		}
-		RecipeManagers.carpenterManager.addRecipe(100, Fluids.FOR_HONEY.getFluid(500), ItemStack.EMPTY, ExtraBeeItems.SCENTED_GEAR.get(1), " j ", "bgb", " p ", 'j', Mods.dragonshoard.forestry.item("royal_jelly"), 'b', Mods.dragonshoard.forestry.item("beeswax"), 'p', Mods.dragonshoard.forestry.item("pollen"), 'g', gear);
-	}
+    public static void doInitRecipes() {
+
+        /*
+         * The old IC2 honey crystal recipe is temporarily omitted.
+         * ItemHoneyCrystal currently has no getCharged() implementation.
+         */
+
+        for (EnumHoneyComb comb : EnumHoneyComb.values()) {
+            comb.addRecipe();
+        }
+
+        for (EnumHoneyDrop drop : EnumHoneyDrop.values()) {
+            drop.addRecipe();
+        }
+
+        for (EnumPropolis propolis : EnumPropolis.values()) {
+            propolis.addRecipe();
+        }
+
+        addForestryRecipes();
+        addMiscItemRecipes();
+    }
+
+    private static void addForestryRecipes() {
+
+        RecipeManagers.carpenterManager.addRecipe(
+                100,
+                Binnie.LIQUID.getFluidStack(
+                        ManagerLiquid.WATER,
+                        2000
+                ),
+                ItemStack.EMPTY,
+                new ItemStack(ModuleCore.dictionaryBees),
+                "X#X",
+                "YEY",
+                "RDR",
+                '#', Blocks.GLASS_PANE,
+                'X', Items.GOLD_INGOT,
+                'Y', OreDictUtil.INGOT_TIN,
+                'R', Items.REDSTONE,
+                'D', Items.DIAMOND,
+                'E', Items.EMERALD
+        );
+    }
+
+    private static void addMiscItemRecipes() {
+
+        ItemStack lapisShard = ExtraBeeItems.LAPIS_SHARD.get(1);
+
+        RECIPE_UTIL.addShapelessRecipe(
+                "lapis_from_shards",
+                new ItemStack(Items.LAPIS_LAZULI),
+                lapisShard,
+                lapisShard,
+                lapisShard,
+                lapisShard
+        );
+
+        for (ExtraBeeItems item : ExtraBeeItems.values()) {
+
+            if (item.metalString != null) {
+
+                String metal = item.metalString.toLowerCase(Locale.ROOT);
+
+                List<ItemStack> dusts =
+                        OreDictUtil.getOres("forge:dusts/" + metal);
+
+                List<ItemStack> ingots =
+                        OreDictUtil.getOres("forge:ingots/" + metal);
+
+                ItemStack input = item.get(1);
+
+                if (!dusts.isEmpty()) {
+
+                    RECIPE_UTIL.addShapelessRecipe(
+                            item.getModelPath() + "_dust",
+                            dusts.get(0).copy(),
+                            input,
+                            input,
+                            input,
+                            input
+                    );
+
+                } else if (!ingots.isEmpty()) {
+
+                    RECIPE_UTIL.addShapelessRecipe(
+                            item.getModelPath() + "_ingot",
+                            ingots.get(0).copy(),
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input
+                    );
+
+                } else if (item == ExtraBeeItems.COAL_DUST) {
+
+                    RECIPE_UTIL.addShapelessRecipe(
+                            "coal_dust_to_coal",
+                            new ItemStack(Items.COAL),
+                            input,
+                            input,
+                            input,
+                            input
+                    );
+                }
+
+            } else if (item.gemString != null) {
+
+                String gem = item.gemString.toLowerCase(Locale.ROOT);
+
+                List<ItemStack> gems =
+                        OreDictUtil.getOres("forge:gems/" + gem);
+
+                ItemStack input = item.get(1);
+
+                if (!gems.isEmpty()) {
+
+                    RECIPE_UTIL.addShapelessRecipe(
+                            item.getModelPath() + "_gem",
+                            gems.get(0).copy(),
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input,
+                            input
+                    );
+                }
+            }
+        }
+
+        Item woodGear = ForgeRegistries.ITEMS.getValue(
+                new ResourceLocation("buildcraftcore", "gear_wood")
+        );
+
+        ItemStack gear = woodGear != null && woodGear != Items.AIR
+                ? new ItemStack(woodGear)
+                : new ItemStack(Blocks.OAK_PLANKS);
+
+        RecipeManagers.carpenterManager.addRecipe(
+                100,
+                Fluids.FOR_HONEY.getFluid(500),
+                ItemStack.EMPTY,
+                ExtraBeeItems.SCENTED_GEAR.get(1),
+                " j ",
+                "bgb",
+                " p ",
+                'j', ItemRegistration.ROYAL_JELLY.get(),
+                'b', ItemRegistration.BEESWAX.get(),
+                'p', ItemRegistration.POLLEN.get(),
+                'g', gear
+        );
+    }
 }

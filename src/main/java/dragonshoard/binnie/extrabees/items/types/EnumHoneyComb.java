@@ -7,7 +7,6 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
-import dragonshoard.binnie.extrabees.utils.Utils;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.OreDictUtil;
@@ -131,24 +130,10 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
     
-    RESIN(16762703, 13208064) {
-		@Override
-		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-			addProduct(beeswax, 1.00f);
-			tryAddProduct(Utils.getIC2Item("itemHarz"), 1.00f);
-			tryAddProduct(Utils.getIC2Item("itemHarz"), 0.50f);
-		}
-	},
+    RESIN,
 
 
-    IC2ENERGY(15332623, 2143177) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            addProduct(beeswax, 0.80f);
-            addProduct(new ItemStack(Items.REDSTONE), 0.75f);
-            tryAddProduct(EnumHoneyDrop.ENERGY, 1.00f);
-        }
-    },
+    IC2ENERGY,
 
     IRON(3552564, 11038808) {
         @Override
@@ -277,14 +262,7 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
     
-    COFFEE(5519389, 11763531) {
-		@Override
-		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-			addProduct(beeswax, 0.90f);
-			addProduct(honeyDrop, 0.75f);
-			tryAddProduct(Utils.getIC2Item("itemCofeePowder"), 0.75f);
-		}
-	},
+    COFFEE,
 
 
     GLACIAL(5146503, 13366002) {

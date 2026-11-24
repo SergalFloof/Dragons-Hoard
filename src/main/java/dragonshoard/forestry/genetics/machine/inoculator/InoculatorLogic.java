@@ -25,11 +25,11 @@ import javax.annotation.Nullable;
 
 public class InoculatorLogic extends ComponentProcess implements IProcess {
 
-    public static final int PROCESS_BASE_LENGTH =
-            ConfigurationMain.inoculatorTime;
+	public static final int PROCESS_BASE_LENGTH =
+	        ConfigurationMain.inoculatorTime.get();
 
-    public static final int PROCESS_BASE_ENERGY =
-            ConfigurationMain.inoculatorEnergy;
+	public static final int PROCESS_BASE_ENERGY =
+	        ConfigurationMain.inoculatorEnergy.get();
 
     public static final int BACTERIA_PER_PROCESS = 15;
 

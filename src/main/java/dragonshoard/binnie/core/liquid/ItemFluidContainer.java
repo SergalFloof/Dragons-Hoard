@@ -1,5 +1,5 @@
 package dragonshoard.binnie.core.liquid;
-
+/*
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
@@ -186,4 +186,4 @@ public class ItemFluidContainer extends Item implements IItemModelRegister {
         // The empty and filled appearances are selected by item model overrides.
         manager.registerItemModel(item, 0);
     }
-}
+}*/

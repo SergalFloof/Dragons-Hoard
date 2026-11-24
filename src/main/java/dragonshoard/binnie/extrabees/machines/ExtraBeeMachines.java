@@ -26,6 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public enum ExtraBeeMachines implements IMachineType {
@@ -93,8 +94,12 @@ public enum ExtraBeeMachines implements IMachineType {
         }
 
         @Override
-        public BlockEntity createTileEntity() {
-            return new TileExtraBeeAlveary(this);
+        public TileExtraBeeAlveary createTileEntity(
+                BlockEntityType<?> type,
+                BlockPos pos,
+                BlockState state
+        ) {
+            return new TileExtraBeeAlveary(type, pos, state);
         }
     }
 }

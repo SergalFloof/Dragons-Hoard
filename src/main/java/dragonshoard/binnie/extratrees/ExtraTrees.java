@@ -3,6 +3,7 @@ package dragonshoard.binnie.extratrees;
 
 import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.binnie.extratrees.blocks.decor.BlockHedgeRegistration;
 import dragonshoard.binnie.extratrees.config.ConfigurationMain;
 import dragonshoard.binnie.extratrees.genetics.MothBreedingSystem;
 import dragonshoard.binnie.extratrees.genetics.gui.analyst.ButterflyAnalystPagePlugin;
@@ -57,6 +58,8 @@ public class ExtraTrees extends BlankModuleContainer {
 
         configuration = new ConfigurationMain(container);
         container.registerConfigHandler(configuration);
+        
+        BlockHedgeRegistration.register(modEventBus);
 
         registerLifecycle(modEventBus);
 

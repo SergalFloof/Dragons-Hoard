@@ -96,11 +96,7 @@ public final class BlockEntityRegistration {
             BLOCK_ENTITIES.register(
                     "metadata",
                     () -> BlockEntityType.Builder.of(
-                            (pos, state) -> new TileEntityMetadata(
-                                    METADATA.get(),
-                                    pos,
-                                    state
-                            ),
+                            TileEntityMetadata::new,
                             BotanyBlockRegistration.STAINED_GLASS.get()
                     ).build(null)
             );

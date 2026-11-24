@@ -4,11 +4,14 @@ package dragonshoard.forestry.genetics.machine.isolator;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
-
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
@@ -37,7 +40,7 @@ public class IsolatorFX extends MachineComponent
         Particle particle =
                 new IsolaterParticleRandomTick(clientLevel, pos, random);
 
-        clientLevel.addParticle(particle);
+        Minecraft.getInstance().particleEngine.add(particle);
     }
 
     @Override
@@ -56,12 +59,12 @@ public class IsolatorFX extends MachineComponent
 
         if (tick == 0 || tick == 5) {
             Particle particle = new IsolatorParticle(clientLevel, pos);
-            clientLevel.addParticle(particle);
+            Minecraft.getInstance().particleEngine.add(particle);
         }
     }
 
     @OnlyIn(Dist.CLIENT)
-    private static class IsolaterParticleRandomTick extends Particle {
+    private static class IsolaterParticleRandomTick extends TextureSheetParticle {
 
         public IsolaterParticleRandomTick(
                 ClientLevel level,
@@ -76,6 +79,12 @@ public class IsolatorFX extends MachineComponent
                     0.0,
                     0.0,
                     0.0
+            );
+            
+            this.setSprite(
+                    Minecraft.getInstance()
+                            .getTextureAtlas(TextureAtlas.LOCATION_PARTICLES)
+                            .apply(new ResourceLocation("minecraft", "generic"))
             );
 
             this.xd = 0.0;
@@ -111,7 +120,7 @@ public class IsolatorFX extends MachineComponent
     }
 
     @OnlyIn(Dist.CLIENT)
-    private static class IsolatorParticle extends Particle {
+    private static class IsolatorParticle extends TextureSheetParticle {
 
         private final double axisX;
         private final double axisZ;
@@ -127,6 +136,12 @@ public class IsolatorFX extends MachineComponent
                     0.0,
                     0.0,
                     0.0
+            );
+            
+            this.setSprite(
+                    Minecraft.getInstance()
+                            .getTextureAtlas(TextureAtlas.LOCATION_PARTICLES)
+                            .apply(new ResourceLocation("minecraft", "generic"))
             );
 
             this.axisX = this.x;

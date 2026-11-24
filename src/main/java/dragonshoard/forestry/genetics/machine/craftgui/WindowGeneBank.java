@@ -86,12 +86,18 @@ public class WindowGeneBank extends WindowMachine {
 
     @Override
     public void initialiseServer() {
+        if (!(this.getWorld() instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+            return;
+        }
+
         GeneTracker tracker = GeneTracker.getTracker(
-                this.getWorld(),
+                serverLevel,
                 this.getUsername()
         );
 
-        tracker.synchToPlayer(this.getPlayer());
+        tracker.synchToPlayer(
+                (net.minecraft.server.level.ServerPlayer) this.getPlayer()
+        );
     }
 
     @Override
@@ -214,8 +220,7 @@ public class WindowGeneBank extends WindowMachine {
         int totalGenes = 0;
         int seqGenes = 0;
 
-        GeneTracker tracker = GeneTracker.getTracker(
-                this.getWorld(),
+        GeneTracker tracker = GeneTracker.getClientTracker(
                 this.getUsername()
         );
 
@@ -354,8 +359,7 @@ public class WindowGeneBank extends WindowMachine {
                 int totalGenes = 0;
                 int seqGenes = 0;
 
-                GeneTracker tracker = GeneTracker.getTracker(
-                        this.windowGeneBank.getWorld(),
+                GeneTracker tracker = GeneTracker.getClientTracker(
                         this.windowGeneBank.getUsername()
                 );
 

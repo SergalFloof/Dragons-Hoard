@@ -1,19 +1,22 @@
 
 package dragonshoard.forestry.genetics.integration.jei.polymeriser;
 
-import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 public class PolymeriserRecipeMaker {
 
-    public static List<PolymeriserRecipeWrapper> create() {
+    public static List<PolymeriserRecipeWrapper> create(
+            IRecipeRegistration registration
+    ) {
         List<PolymeriserRecipeWrapper> recipes = new ArrayList<>();
 
         List<Item> inputs = Arrays.asList(
@@ -22,9 +25,8 @@ public class PolymeriserRecipeMaker {
                 ModuleCore.itemSerumArray
         );
 
-        List<ItemStack> registeredStacks =
-                GeneticsJeiPlugin.jeiHelpers
-                        .getIngredientManager()
+        Collection<ItemStack> registeredStacks =
+                registration.getIngredientManager()
                         .getAllIngredients(VanillaTypes.ITEM_STACK);
 
         for (Item item : inputs) {
@@ -43,7 +45,7 @@ public class PolymeriserRecipeMaker {
                 found = true;
             }
 
-            // Keep the item represented even if JEI has no registered subtype.
+            // Keep the item represented if JEI has no registered subtype.
             if (!found) {
                 ItemStack input = new ItemStack(item);
                 input.setDamageValue(input.getMaxDamage());

@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.gui.minecraft;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -41,6 +40,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.Container;
+import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.TooltipFlag;
 
@@ -323,9 +323,10 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
             );
         }
 
-        if (!BinnieCore.getBinnieProxy().checkTexture(
-                this.bgText1.getTexture()
-        )) {
+        if (Minecraft.getInstance()
+                .getResourceManager()
+                .getResource(this.bgText1.getTexture())
+                .isEmpty()) {
             this.bgText1 = null;
             this.bgText2 = null;
         }

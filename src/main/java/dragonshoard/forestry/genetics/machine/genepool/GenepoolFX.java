@@ -1,17 +1,23 @@
 
 package dragonshoard.forestry.genetics.machine.genepool;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.client.particle.Particle;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -36,7 +42,7 @@ public class GenepoolFX extends MachineComponent implements IRender.DisplayTick 
     }
 
     @OnlyIn(Dist.CLIENT)
-    private static class GenepoolParticle extends Particle {
+    private static class GenepoolParticle extends TextureSheetParticle {
 
         public GenepoolParticle(ClientLevel level, BlockPos pos, RandomSource random) {
             super(
@@ -47,6 +53,12 @@ public class GenepoolFX extends MachineComponent implements IRender.DisplayTick 
                     0.0,
                     0.0,
                     0.0
+            );
+
+            this.setSprite(
+                    Minecraft.getInstance()
+                            .getTextureAtlas(TextureAtlas.LOCATION_PARTICLES)
+                            .apply(new ResourceLocation("minecraft", "generic"))
             );
 
             this.xd = 0.0;
@@ -71,6 +83,15 @@ public class GenepoolFX extends MachineComponent implements IRender.DisplayTick 
             this.setAlpha((float) Math.cos(
                     1.57 * this.age / this.lifetime
             ));
+        }
+
+        @Override
+        public void render(
+                VertexConsumer vertexConsumer,
+                Camera camera,
+                float partialTick
+        ) {
+            super.render(vertexConsumer, camera, partialTick);
         }
 
         @Override

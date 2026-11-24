@@ -2,6 +2,7 @@
 package dragonshoard.binnie.extrabees.blocks;
 
 import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
+import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockEntityRegistration;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -9,8 +10,6 @@ import dragonshoard.forestry.api.apiculture.IHiveDrop;
 import dragonshoard.forestry.api.apiculture.IHiveTile;
 import dragonshoard.forestry.apiculture.tiles.TileHive;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.registration.BlockEntityRegistration;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -109,7 +108,7 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
             final BlockState state
     ) {
         return new TileHive(
-                BlockEntityRegistration.EXTRA_BEE_HIVE.get(),
+        		ExtraBeesBlockEntityRegistration.EXTRA_BEE_HIVE.get(),
                 pos,
                 state
         );
@@ -122,7 +121,7 @@ public class BlockExtraBeeHives extends BaseEntityBlock {
             final BlockState state,
             final BlockEntityType<T> type
     ) {
-        if (type == BlockEntityRegistration.EXTRA_BEE_HIVE.get()) {
+        if (type == ExtraBeesBlockEntityRegistration.EXTRA_BEE_HIVE.get()) {
             return (tickLevel, pos, blockState, blockEntity) ->
                     ((TileHive) blockEntity).tick();
         }

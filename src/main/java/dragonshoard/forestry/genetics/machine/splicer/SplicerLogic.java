@@ -22,8 +22,8 @@ import javax.annotation.Nullable;
 
 public class SplicerLogic extends ComponentProcess implements IProcess {
 
-    public static final int PROCESS_ENERGY = ConfigurationMain.splicerEnergy;
-    public static final int PROCESS_LENGTH = ConfigurationMain.splicerTime;
+	public static final int PROCESS_ENERGY = ConfigurationMain.splicerEnergy.get();
+	public static final int PROCESS_LENGTH = ConfigurationMain.splicerTime.get();
 
     private int nOfGenes;
 

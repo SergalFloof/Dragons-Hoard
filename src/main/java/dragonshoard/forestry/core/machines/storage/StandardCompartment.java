@@ -1,11 +1,12 @@
+
 package dragonshoard.forestry.core.machines.storage;
 
-import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.core.machines.Machine;
 
 public class StandardCompartment {
 
-    public static class PackageCompartment extends Compartment.PackageCompartment {
+    public static class PackageCompartment
+            extends Compartment.PackageCompartment {
 
         public PackageCompartment() {
             super("compartment");
@@ -13,12 +14,13 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-        	new ComponentCompartmentGUI(machine);
+            new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 4, 25);
         }
     }
 
-    public static class PackageCompartmentCopper extends Compartment.PackageCompartment {
+    public static class PackageCompartmentCopper
+            extends Compartment.PackageCompartment {
 
         public PackageCompartmentCopper() {
             super("compartment_copper");
@@ -26,12 +28,13 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-            new ComponentBinnieCoreGUI(machine, BinnieCoreGUI.COMPARTMENT);
+            new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 6, 25);
         }
     }
 
-    public static class PackageCompartmentBronze extends Compartment.PackageCompartment {
+    public static class PackageCompartmentBronze
+            extends Compartment.PackageCompartment {
 
         public PackageCompartmentBronze() {
             super("compartment_bronze");
@@ -39,12 +42,13 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-            new ComponentBinnieCoreGUI(machine, BinnieCoreGUI.COMPARTMENT);
+            new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 8, 25);
         }
     }
 
-    public static class PackageCompartmentIron extends Compartment.PackageCompartment {
+    public static class PackageCompartmentIron
+            extends Compartment.PackageCompartment {
 
         public PackageCompartmentIron() {
             super("compartment_iron");
@@ -52,12 +56,13 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-            new ComponentBinnieCoreGUI(machine, BinnieCoreGUI.COMPARTMENT);
+            new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 4, 50);
         }
     }
 
-    public static class PackageCompartmentGold extends Compartment.PackageCompartment {
+    public static class PackageCompartmentGold
+            extends Compartment.PackageCompartment {
 
         public PackageCompartmentGold() {
             super("compartment_gold");
@@ -65,12 +70,13 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-            new ComponentBinnieCoreGUI(machine, BinnieCoreGUI.COMPARTMENT);
+            new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 6, 50);
         }
     }
 
-    public static class PackageCompartmentDiamond extends Compartment.PackageCompartment {
+    public static class PackageCompartmentDiamond
+            extends Compartment.PackageCompartment {
 
         public PackageCompartmentDiamond() {
             super("compartment_diamond");
@@ -78,7 +84,7 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-            new ComponentBinnieCoreGUI(machine, BinnieCoreGUI.COMPARTMENT);
+            new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 8, 50);
         }
     }

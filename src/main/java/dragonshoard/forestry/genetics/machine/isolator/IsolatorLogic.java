@@ -31,8 +31,8 @@ public class IsolatorLogic extends ComponentProcessSetCost
     public IsolatorLogic(final Machine machine) {
         super(
                 machine,
-                ConfigurationMain.isolatorEnergy,
-                ConfigurationMain.isolatorTime
+                ConfigurationMain.isolatorEnergy.get(),
+                ConfigurationMain.isolatorTime.get()
         );
     }
 
