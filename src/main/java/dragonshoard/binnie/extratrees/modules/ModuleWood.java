@@ -81,6 +81,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 @ForestryModule(
         moduleID = ExtraTreesModuleUIDs.WOOD,
@@ -144,6 +145,20 @@ public class ModuleWood extends BlankForestryModule {
     public static ItemStack getDecorativeLeaves(String speciesUid) {
         ItemStack stack = speciesToLeavesDecorative.get(speciesUid);
         return stack == null ? ItemStack.EMPTY : stack.copy();
+    }
+    
+    @Override
+    public Set<ResourceLocation> getDependencyUids() {
+        return Set.of(
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        ForestryModuleUids.CORE
+                ),
+                new ResourceLocation(
+                        Constants.MOD_ID,
+                        ForestryModuleUids.ARBORICULTURE
+                )
+        );
     }
 
     @Override
