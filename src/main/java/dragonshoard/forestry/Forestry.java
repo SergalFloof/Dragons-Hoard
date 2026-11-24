@@ -110,6 +110,7 @@ import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
 import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 
@@ -176,6 +177,8 @@ public class Forestry {
 				new ForestryModules()//,
 				//new ForestryCompatPlugins()
 				);
+		
+		new Botany(modEventBus);
 
 		/*
 		 * Module setup must happen during construction, before Forge fires

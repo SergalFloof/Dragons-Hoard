@@ -52,8 +52,15 @@ public final class ForestryPluginUtil {
         ForestryModule info =
                 module.getClass().getAnnotation(ForestryModule.class);
 
-        String comment =
-                Component.translatable(info.unlocalizedDescription()).getString();
+        String descriptionKey = info.unlocalizedDescription();
+
+        String comment = descriptionKey.isBlank()
+                ? info.name()
+                : Component.translatable(descriptionKey).getString();
+
+        if (comment.isBlank()) {
+            comment = info.name();
+        }
 
         Set<ResourceLocation> dependencies = module.getDependencyUids();
 

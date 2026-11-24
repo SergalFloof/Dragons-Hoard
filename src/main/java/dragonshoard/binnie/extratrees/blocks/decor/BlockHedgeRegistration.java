@@ -1,4 +1,3 @@
-
 package dragonshoard.binnie.extratrees.blocks.decor;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -23,18 +22,16 @@ public final class BlockHedgeRegistration {
                     Constants.EXTRA_TREES_MOD_ID
             );
 
-    private static final BlockHedge HEDGE_BLOCK = new BlockHedge();
-
     public static final RegistryObject<BlockHedge> HEDGE =
-            BLOCKS.register(
-                    "hedge",
-                    () -> HEDGE_BLOCK
-            );
+            BLOCKS.register("hedge", BlockHedge::new);
 
     public static final RegistryObject<Item> HEDGE_ITEM =
             ITEMS.register(
                     "hedge",
-                    () -> new ItemHedge(HEDGE_BLOCK, new Item.Properties())
+                    () -> new ItemHedge(
+                            HEDGE.get(),
+                            new Item.Properties()
+                    )
             );
 
     private BlockHedgeRegistration() {
