@@ -14,8 +14,6 @@ import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
-import dragonshoard.forestry.core.machines.MachineGroup;
-import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.machines.storage.ModuleStorage;
@@ -40,12 +38,7 @@ public final class BinnieCore extends AbstractMod {
     public static final ManagerLiquid LIQUID =
             new ManagerLiquid();
 
-    public static final ManagerMachine MACHINE =
-            new ManagerMachine();
-
     private static BinnieCore instance;
-
-    private static MachineGroup packageCompartment;
 
     public BinnieCore() {
         super();
@@ -64,19 +57,6 @@ public final class BinnieCore extends AbstractMod {
 
     public static IProxyCore getBinnieProxy() {
         return Proxies.common;
-    }
-
-    public static MachineGroup getPackageCompartment() {
-        return Preconditions.checkNotNull(
-                packageCompartment,
-                "packageCompartment has not been initialized"
-        );
-    }
-
-    public static void setPackageCompartment(
-            final MachineGroup packageCompartment
-    ) {
-        BinnieCore.packageCompartment = packageCompartment;
     }
 
     public static boolean isLepidopteryActive() {
