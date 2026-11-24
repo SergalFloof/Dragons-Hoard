@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "dragons_hoard:block/crystal_growth/crystel_growth_chamber"
-  }
-}
