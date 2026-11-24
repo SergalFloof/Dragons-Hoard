@@ -8,6 +8,7 @@ import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy;
 import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockEntityRegistration;
+import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockRegistration;
 import dragonshoard.binnie.extrabees.utils.config.ConfigHandler;
 import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
 
@@ -47,7 +48,8 @@ public class ExtraBees extends BlankModuleContainer {
                 FMLJavaModLoadingContext.get().getModEventBus();
 
         instance = this;
-
+        
+        ExtraBeesBlockRegistration.register(modEventBus);
         ExtraBeesBlockEntityRegistration.register(modEventBus);
 
         proxy = DistExecutor.safeRunForDist(

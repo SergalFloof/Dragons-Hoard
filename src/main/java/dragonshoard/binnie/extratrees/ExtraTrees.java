@@ -61,7 +61,9 @@ public class ExtraTrees extends BlankModuleContainer {
         MinecraftForge.EVENT_BUS.register(ModuleWood.class);
 
         configuration = new ConfigurationMain(container);
-        container.registerConfigHandler(configuration);
+        modEventBus.addListener(this::onConfigLoading);
+        modEventBus.addListener(this::onConfigReloading);
+
         
         BlockHedgeRegistration.register(modEventBus);
         ExtraTreesBlockRegistration.register(modEventBus);
@@ -109,8 +111,13 @@ public class ExtraTrees extends BlankModuleContainer {
     }
 
     private void onConfigLoading(final ModConfigEvent.Loading event) {
-        if (Constants.EXTRA_TREES_MOD_ID.equals(
-                event.getConfig().getModId())) {
+        if (configuration.isConfig(event.getConfig())) {
+            configuration.loadConfig();
+        }
+    }
+    
+    private void onConfigReloading(final ModConfigEvent.Reloading event) {
+        if (configuration.isConfig(event.getConfig())) {
             configuration.loadConfig();
         }
     }

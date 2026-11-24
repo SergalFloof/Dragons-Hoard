@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.registration;
 
-import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.forestry.apiculture.tiles.TileHive;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -37,7 +36,7 @@ public final class ExtraBeesBlockEntityRegistration {
                         pos,
                         state
                 ),
-                ModuleCore.hive
+                ExtraBeesBlockRegistration.HIVE_BLOCK
         ).build(null);
     }
 }

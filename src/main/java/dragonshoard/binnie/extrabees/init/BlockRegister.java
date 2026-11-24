@@ -1,11 +1,9 @@
 package dragonshoard.binnie.extrabees.init;
 
-import dragonshoard.binnie.extrabees.ExtraBees;
-import dragonshoard.binnie.extrabees.blocks.BlockEctoplasm;
-import dragonshoard.binnie.extrabees.blocks.BlockExtraBeeHives;
 import dragonshoard.binnie.extrabees.blocks.type.EnumHiveType;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockRegistration;
 import dragonshoard.binnie.extrabees.utils.HiveDrop;
 import dragonshoard.binnie.extrabees.utils.Utils;
 import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
@@ -15,10 +13,11 @@ import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 public final class BlockRegister {
 
 	public static void preInitBlocks() {
-		ModuleCore.ectoplasm = new BlockEctoplasm();
-		ExtraBees.proxy.registerBlock(ModuleCore.ectoplasm);
-		ModuleCore.hive = new BlockExtraBeeHives();
-		ExtraBees.proxy.registerBlock(ModuleCore.hive);
+	    ModuleCore.ectoplasm =
+	            ExtraBeesBlockRegistration.ECTOPLASM_BLOCK;
+
+	    ModuleCore.hive =
+	            ExtraBeesBlockRegistration.HIVE_BLOCK;
 	}
 
 	public static void doInitBlocks() {

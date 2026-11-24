@@ -35,7 +35,7 @@ import net.minecraftforge.common.IForgeShearable;
 public abstract class BlockETDecorativeLeaves extends Block
         implements IColoredBlock, IForgeShearable {
 
-    private static final int VARIANTS_PER_BLOCK = 16;
+    private static final int VARIANTS_PER_BLOCK = 17;
 
     private final int blockNumber;
 

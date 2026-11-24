@@ -51,4 +51,8 @@ public class ConfigurationMain implements IConfigHandler {
         hopeField = hopeFieldValue.get();
         alterLemon = alterLemonValue.get();
     }
+    
+    public boolean isConfig(ModConfig config) {
+        return config.getSpec() == this.configSpec;
+    }
 }

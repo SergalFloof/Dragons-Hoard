@@ -100,6 +100,12 @@ public class ModuleWood extends BlankForestryModule {
     public static List<BlockETSlab> slabsDouble = new ArrayList<>();
     public static List<BlockETSlab> slabsFireproof = new ArrayList<>();
     public static List<BlockETSlab> slabsDoubleFireproof = new ArrayList<>();
+    
+    private static final List<Runnable> DEFERRED_WOOD_ACCESS =
+            new ArrayList<>();
+
+    private static final List<Runnable> DEFERRED_DECORATIVE_LEAVES =
+            new ArrayList<>();
 
     public static List<BlockForestryStairs<EnumETLog>> stairs =
             new ArrayList<>();
@@ -142,6 +148,9 @@ public class ModuleWood extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
+    	
+    	DEFERRED_WOOD_ACCESS.clear();
+    	DEFERRED_DECORATIVE_LEAVES.clear();
         MinecraftForge.EVENT_BUS.register(this);
 
         WoodAccess woodAccess = WoodAccess.getInstance();
@@ -481,11 +490,15 @@ public class ModuleWood extends BlankForestryModule {
 
                 int metadata = leaves.getMetaFromState(state);
 
-                speciesToLeavesDecorative.put(
-                        treeDefinition.getUID(),
-                        ExtraTreesBlockRegistration.getStack(
-                                leaves,
-                                metadata
+                String speciesUid = treeDefinition.getUID();
+
+                DEFERRED_DECORATIVE_LEAVES.add(() ->
+                        speciesToLeavesDecorative.put(
+                                speciesUid,
+                                ExtraTreesBlockRegistration.getStack(
+                                        leaves,
+                                        metadata
+                                )
                         )
                 );
             }
@@ -502,21 +515,23 @@ public class ModuleWood extends BlankForestryModule {
 
         BlockState shrubState = shrubLog.defaultBlockState();
 
-        woodAccess.register(
-                EnumShrubLog.INSTANCE,
-                WoodBlockKind.LOG,
-                false,
-                shrubState.setValue(BlockShrubLog.FIREPROOF, false),
-                ExtraTreesBlockRegistration.getStack(shrubLog, 0)
-        );
+        DEFERRED_WOOD_ACCESS.add(() -> {
+            woodAccess.register(
+                    EnumShrubLog.INSTANCE,
+                    WoodBlockKind.LOG,
+                    false,
+                    shrubState.setValue(BlockShrubLog.FIREPROOF, false),
+                    ExtraTreesBlockRegistration.getStack(shrubLog, 0)
+            );
 
-        woodAccess.register(
-                EnumShrubLog.INSTANCE,
-                WoodBlockKind.LOG,
-                true,
-                shrubState.setValue(BlockShrubLog.FIREPROOF, true),
-                ExtraTreesBlockRegistration.getStack(shrubLog, 0)
-        );
+            woodAccess.register(
+                    EnumShrubLog.INSTANCE,
+                    WoodBlockKind.LOG,
+                    true,
+                    shrubState.setValue(BlockShrubLog.FIREPROOF, true),
+                    ExtraTreesBlockRegistration.getStack(shrubLog, 0)
+            );
+        });
     }
 
     private static <B extends Block & IWoodTyped> void registerVariantBlockGroup(
@@ -593,14 +608,16 @@ public class ModuleWood extends BlankForestryModule {
                     int metadata =
                             findLocalMetadata(woodTyped, woodType);
 
-                    woodAccess.register(
-                            woodType,
-                            kind,
-                            woodTyped.isFireproof(),
-                            state,
-                            ExtraTreesBlockRegistration.getStack(
-                                    block,
-                                    metadata
+                    DEFERRED_WOOD_ACCESS.add(() ->
+                            woodAccess.register(
+                                    woodType,
+                                    kind,
+                                    woodTyped.isFireproof(),
+                                    state,
+                                    ExtraTreesBlockRegistration.getStack(
+                                            block,
+                                            metadata
+                                    )
                             )
                     );
                 }
@@ -640,12 +657,16 @@ public class ModuleWood extends BlankForestryModule {
 
         Block block = (Block) woodTyped;
 
-        woodAccess.register(
-                woodType,
-                kind,
-                woodTyped.isFireproof(),
-                block.defaultBlockState(),
-                ExtraTreesBlockRegistration.getStack(block, 0)
+        BlockState state = block.defaultBlockState();
+
+        DEFERRED_WOOD_ACCESS.add(() ->
+                woodAccess.register(
+                        woodType,
+                        kind,
+                        woodTyped.isFireproof(),
+                        state,
+                        ExtraTreesBlockRegistration.getStack(block, 0)
+                )
         );
     }
 
@@ -1046,5 +1067,19 @@ public class ModuleWood extends BlankForestryModule {
                 );
             }
         }
+    }
+    
+    public static void registerWoodAccess() {
+        for (Runnable registration : DEFERRED_WOOD_ACCESS) {
+            registration.run();
+        }
+
+        DEFERRED_WOOD_ACCESS.clear();
+
+        for (Runnable registration : DEFERRED_DECORATIVE_LEAVES) {
+            registration.run();
+        }
+
+        DEFERRED_DECORATIVE_LEAVES.clear();
     }
 }

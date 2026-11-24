@@ -15,6 +15,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import dragonshoard.binnie.extratrees.modules.ModuleWood;
 import dragonshoard.binnie.extratrees.village.VillageCreationExtraTrees;
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
@@ -78,6 +79,7 @@ import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
 import dragonshoard.forestry.apiculture.gui.GuiAlveary;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
 import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
+import dragonshoard.forestry.arboriculture.WoodAccess;
 import dragonshoard.forestry.core.gui.GuiAnalyzer;
 import dragonshoard.forestry.database.gui.ContainerDatabase;
 import dragonshoard.forestry.database.gui.GuiDatabase;
@@ -286,8 +288,8 @@ public class Forestry {
 			ModuleCultivation.initializeRegistries();
 			ModuleWorktable.initializeRegistries();
 
-			dragonshoard.forestry.arboriculture.WoodAccess.getInstance()
-			.registerForestryBlocks();
+			WoodAccess.getInstance().registerForestryBlocks();
+			ModuleWood.registerWoodAccess();
 
 			// Initialize the active game mode before module pre-initialization.
 			String gameMode = Config.gameMode;
