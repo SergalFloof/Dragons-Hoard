@@ -3,6 +3,8 @@ package dragonshoard.forestry.core.fluids;
 
 import java.util.function.Supplier;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,9 +23,11 @@ import net.minecraft.world.phys.AABB;
 
 public class BlockForestryFluid extends LiquidBlock {
 
-    private final boolean flammable;
-    private final int flammability;
-    private final FluidType binnieFluid;
+	private final boolean flammable;
+	private final int flammability;
+
+	@Nullable
+	private final FluidType fluidDefinition;
 
     public BlockForestryFluid(
             Supplier<? extends FlowingFluid> fluid,
@@ -35,19 +39,19 @@ public class BlockForestryFluid extends LiquidBlock {
 
         this.flammable = flammable;
         this.flammability = flammability;
-        this.binnieFluid = null;
+        this.fluidDefinition = null;
     }
 
     public BlockForestryFluid(
             Supplier<? extends FlowingFluid> fluid,
             BlockBehaviour.Properties properties,
-            FluidType binnieFluid) {
+            FluidType fluidDefinition) {
 
         super(fluid, properties);
 
-        this.binnieFluid = binnieFluid;
-        this.flammable = binnieFluid.isFlammable();
-        this.flammability = binnieFluid.getFlammability();
+        this.fluidDefinition = fluidDefinition;
+        this.flammable = fluidDefinition.isFlammable();
+        this.flammability = fluidDefinition.getFlammability();
     }
 
     public boolean isForestryFlammable() {
@@ -58,8 +62,9 @@ public class BlockForestryFluid extends LiquidBlock {
         return flammability;
     }
 
-    public FluidType getBinnieFluidType() {
-        return binnieFluid;
+    @Nullable
+    public FluidType getFluidDefinition() {
+        return fluidDefinition;
     }
 
     @Override
@@ -111,8 +116,8 @@ public class BlockForestryFluid extends LiquidBlock {
 
         super.animateTick(state, level, pos, random);
 
-        if (binnieFluid != null
-                && binnieFluid.getParticleColor().getAlpha() > 0
+        if (fluidDefinition != null
+                && fluidDefinition.getParticleColor().getAlpha() > 0
                 && random.nextInt(10) == 0) {
 
             double x = pos.getX() + random.nextDouble();

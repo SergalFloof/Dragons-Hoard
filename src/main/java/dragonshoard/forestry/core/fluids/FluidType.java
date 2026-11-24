@@ -5,6 +5,9 @@ import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraftforge.registries.RegistryObject;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 import dragonshoard.forestry.core.config.Constants;
@@ -30,7 +33,7 @@ public class FluidType {
     private int flammability;
 
     @Nullable
-    private BinnieFluid registeredFluid;
+    private RegistryObject<FlowingFluid> registeredFluid;
 
     public FluidType(String identifier, String unlocalizedName, int color) {
     	this.identifier = new ResourceLocation(
@@ -158,15 +161,12 @@ public class FluidType {
     }
 
     @Nullable
-    public net.minecraft.world.level.material.Fluid getFluid() {
-        if (registeredFluid == null) {
-            return null;
-        }
-
-        return registeredFluid.getFluid();
+    public FlowingFluid getFluid() {
+        return registeredFluid == null ? null : registeredFluid.get();
     }
 
-    public void setRegisteredFluid(BinnieFluid fluid) {
+    public void setRegisteredFluid(
+            RegistryObject<FlowingFluid> fluid) {
         this.registeredFluid = fluid;
     }
 

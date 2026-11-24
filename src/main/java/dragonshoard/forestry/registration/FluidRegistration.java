@@ -1,12 +1,9 @@
 
 package dragonshoard.forestry.registration;
 
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-
-import javax.annotation.Nullable;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
@@ -30,7 +27,6 @@ import dragonshoard.forestry.api.fuels.EngineBronzeFuel;
 import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.Fluids;
-import dragonshoard.forestry.core.fluids.BinnieFluid;
 import dragonshoard.forestry.core.fluids.BlockForestryFluid;
 
 public final class FluidRegistration {
@@ -74,8 +70,6 @@ public final class FluidRegistration {
 
 	public static final FluidEntry SHORT_MEAD = register(
 			"short.mead", 239, 154, 56, 1000, 1200, 295, 4, true);
-	private static final Map<ResourceLocation, dragonshoard.forestry.core.fluids.FluidType>
-	BINNIE_FLUID_TYPES = new HashMap<>();
 
 	private FluidRegistration() {
 	}
@@ -306,139 +300,5 @@ public final class FluidRegistration {
 			return (this.red << 16) | (this.green << 8) | this.blue;
 		}
 	}
-
-
-	public static BinnieFluid registerBinnieFluid(
-			dragonshoard.forestry.core.fluids.FluidType definition) {
-
-		ResourceLocation id = ResourceLocation.tryParse(
-				definition.getIdentifier()
-				);
-
-		if (id == null || !MOD_ID.equals(id.getNamespace())) {
-			throw new IllegalArgumentException(
-					"Invalid Forestry fluid identifier: "
-							+ definition.getIdentifier()
-					);
-		}
-
-		String path = id.getPath();
-		String registryName = path.replace('.', '_').replace('/', '_');
-
-		FluidReferences references = new FluidReferences();
-
-		RegistryObject<FluidType> forgeType = FLUID_TYPES.register(
-				path,
-				() -> new FluidType(
-						FluidType.Properties.create()
-						.density(1000)
-						.viscosity(1000)
-						.temperature(300)
-						) {
-					@Override
-					public void initializeClient(
-							Consumer<IClientFluidTypeExtensions> consumer) {
-
-						consumer.accept(new IClientFluidTypeExtensions() {
-							@Override
-							public ResourceLocation getStillTexture() {
-								return definition.getStill();
-							}
-
-							@Override
-							public ResourceLocation getFlowingTexture() {
-								return definition.getFlowing();
-							}
-
-							@Override
-							public int getTintColor() {
-								return definition.getColor() | 0xFF000000;
-							}
-						});
-					}
-				}
-				);
-
-		references.source = FLUIDS.register(
-				path,
-				() -> new ForgeFlowingFluid.Source(
-						createBinnieFluidProperties(forgeType, references)
-						)
-				);
-
-		references.flowing = FLUIDS.register(
-				"flowing_" + registryName,
-				() -> new ForgeFlowingFluid.Flowing(
-						createBinnieFluidProperties(forgeType, references)
-						)
-				);
-
-		references.block = BLOCKS.register(
-				registryName,
-				() -> new BlockForestryFluid(
-						references.source,
-						BlockBehaviour.Properties.of()
-						.noCollission()
-						.strength(100.0F)
-						.replaceable()
-						.randomTicks(),
-						definition
-						)
-				);
-
-		references.bucket = ITEMS.register(
-				registryName + "_bucket",
-				() -> new BucketItem(
-						references.source,
-						new Item.Properties()
-						.craftRemainder(Items.BUCKET)
-						.stacksTo(1)
-						)
-				);
-
-		BinnieFluid result = new BinnieFluid(
-				definition,
-				forgeType,
-				references.source,
-				references.flowing,
-				references.block,
-				references.bucket
-				);
-
-		definition.setRegisteredFluid(result);
-		BINNIE_FLUID_TYPES.put(id, definition);
-
-		return result;
-	}
-
-	private static ForgeFlowingFluid.Properties createBinnieFluidProperties(
-			RegistryObject<FluidType> type,
-			FluidReferences references) {
-
-		return new ForgeFlowingFluid.Properties(
-				type,
-				references.source,
-				references.flowing
-				)
-				.block(references.block)
-				.bucket(references.bucket);
-	}
-
-	@Nullable
-	public static dragonshoard.forestry.core.fluids.FluidType getBinnieFluidType(
-			Fluid fluid) {
-
-		ResourceLocation id = ForgeRegistries.FLUIDS.getKey(fluid);
-
-		return id == null ? null : BINNIE_FLUID_TYPES.get(id);
-	}
-
-	private static final class FluidReferences {
-		private RegistryObject<FlowingFluid> source;
-		private RegistryObject<FlowingFluid> flowing;
-		private RegistryObject<LiquidBlock> block;
-		private RegistryObject<Item> bucket;
-	}
-
 
 }
