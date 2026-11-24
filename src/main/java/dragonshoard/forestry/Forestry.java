@@ -126,9 +126,6 @@ public class Forestry {
 	public Forestry(IEventBus modEventBus) {
 		instance = this;
 
-		// Register blocks.
-		BlockRegistration.register(modEventBus);
-		BotanyBlockRegistration.register(modEventBus);
 
 		// Register villagers and entities.
 		VillagerRegistration.register(modEventBus);
@@ -214,6 +211,10 @@ public class Forestry {
 					"ModuleCore setup did not initialize AlleleManager.alleleRegistry."
 					);
 		}
+		
+		// Register blocks after the genetics API has been initialized.
+		BlockRegistration.register(modEventBus);
+		BotanyBlockRegistration.register(modEventBus);
 
 		// Only register blocks after module APIs are initialized.
 

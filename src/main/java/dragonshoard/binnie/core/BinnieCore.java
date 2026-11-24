@@ -26,6 +26,7 @@ import dragonshoard.forestry.core.items.ModuleItems;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(Constants.CORE_MOD_ID)
 public final class BinnieCore extends AbstractMod {
@@ -46,8 +47,11 @@ public final class BinnieCore extends AbstractMod {
 
     private static MachineGroup packageCompartment;
 
-    public BinnieCore(final IEventBus modEventBus) {
+    public BinnieCore() {
         super();
+
+        IEventBus modEventBus =
+                FMLJavaModLoadingContext.get().getModEventBus();
 
         instance = this;
 

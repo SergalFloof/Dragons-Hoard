@@ -25,6 +25,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(ExtraBees.MODID)
 public class ExtraBees extends BlankModuleContainer {
@@ -39,11 +40,14 @@ public class ExtraBees extends BlankModuleContainer {
 
     public static ConfigHandler configHandler;
 
-    public ExtraBees(final IEventBus modEventBus) {
+    public ExtraBees() {
         super();
 
+        IEventBus modEventBus =
+                FMLJavaModLoadingContext.get().getModEventBus();
+
         instance = this;
-        
+
         ExtraBeesBlockEntityRegistration.register(modEventBus);
 
         proxy = DistExecutor.safeRunForDist(

@@ -32,6 +32,7 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(Constants.EXTRA_TREES_MOD_ID)
 public class ExtraTrees extends BlankModuleContainer {
@@ -44,8 +45,11 @@ public class ExtraTrees extends BlankModuleContainer {
 
     private final ConfigurationMain configuration;
 
-    public ExtraTrees(final IEventBus modEventBus) {
+    public ExtraTrees() {
         super();
+
+        IEventBus modEventBus =
+                FMLJavaModLoadingContext.get().getModEventBus();
 
         instance = this;
 

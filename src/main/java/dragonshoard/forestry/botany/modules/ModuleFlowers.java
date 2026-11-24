@@ -143,7 +143,7 @@ public void registerItemsAndBlocks() {
                 definition
         );
 
-        BotanyItemRegistration.register(
+        BotanyItemRegistration.registerFactory(
                 "botanist_bag",
                 () -> {
                     Item backpack =
@@ -153,8 +153,6 @@ public void registerItemsAndBlocks() {
                             );
 
                     botanistBackpack = backpack;
-
-                    // Preserve client model registration.
                     Botany.proxy.registerItem(backpack);
 
                     return backpack;

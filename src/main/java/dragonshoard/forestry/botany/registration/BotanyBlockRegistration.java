@@ -55,7 +55,7 @@ public final class BotanyBlockRegistration {
     ) {
         RegistryObject<B> block = BLOCKS.register(name, blockFactory);
 
-        BotanyItemRegistration.register(
+        BotanyItemRegistration.registerFactory(
                 name,
                 () -> itemFactory.apply(block.get())
         );
@@ -77,7 +77,7 @@ public final class BotanyBlockRegistration {
     ) {
         BLOCKS.register(name, () -> block);
 
-        BotanyItemRegistration.register(
+        BotanyItemRegistration.registerFactory(
                 name,
                 () -> itemFactory.apply(block)
         );

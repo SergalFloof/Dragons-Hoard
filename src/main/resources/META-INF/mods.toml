@@ -9,6 +9,27 @@ displayName="Dragons Hoard"
 authors="A Kobold"
 description= "Items and objects that a dragons has gathered togather that he loves and enjoys."
 
+[[mods]]
+modId="binniecore"
+version="${mod_version}"
+displayName="Binnie Core"
+authors="A Kobold"
+description="Shared core functionality for Binnie modules."
+
+[[mods]]
+modId="extrabees"
+version="${mod_version}"
+displayName="Extra Bees"
+authors="A Kobold"
+description="Additional bee species and apiculture content."
+
+[[mods]]
+modId="extratrees"
+version="${mod_version}"
+displayName="Extra Trees"
+authors="A Kobold"
+description="Additional trees, wood types, and related content."
+
 [[dependencies.dragons_hoard]]
 modId="forge"
 mandatory=true

@@ -91,7 +91,7 @@ public final class BotanyItemRegistration {
     /**
      * Registers an item in Botany's central item registry.
      */
-    public static <T extends Item> RegistryObject<T> register(
+    public static <T extends Item> RegistryObject<T> registerFactory(
             String name,
             Supplier<? extends T> factory
     ) {
