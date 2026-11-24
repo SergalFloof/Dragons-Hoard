@@ -8,7 +8,6 @@ import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
 import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredientProvider;
 import dragonshoard.binnie.extratrees.alcohol.drink.DrinkLiquid;
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import dragonshoard.binnie.extratrees.items.Food;
 import dragonshoard.binnie.extratrees.items.ItemDrink;
 import dragonshoard.binnie.extratrees.liquid.Alcohol;
 import dragonshoard.binnie.extratrees.liquid.Cocktail;
@@ -24,7 +23,6 @@ import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.modules.ForestryModule;
-import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.DrinkManager;
@@ -35,16 +33,12 @@ import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.registration.ItemRegistration;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
 
 @ForestryModule(
         moduleID = ExtraTreesModuleUIDs.ALCOHOL,
@@ -115,47 +109,8 @@ public class ModuleAlcohol extends BlankForestryModule {
             }
         }
 
-        if (fruitPressManager != null) {
-            for (Juice juice : Juice.values()) {
-                String oreName = juice.getSqueezing();
-
-                List<ItemStack> ores = new ArrayList<>(
-                        OreDictUtil.getOres(toCropTag(oreName))
-                );
-
-                for (Food food : Food.values()) {
-                    if (food.getOres().contains(oreName)) {
-                        ores.add(food.get(1));
-                    }
-                }
-
-                for (ItemStack stack : ores) {
-                    for (ISqueezerRecipe entry : RecipeManagers.squeezerManager.recipes()) {
-                        if (entry.getResources().isEmpty()) {
-                            continue;
-                        }
-
-                        ItemStack input = entry.getResources().get(0);
-                        FluidStack output = entry.getFluidOutput();
-
-                        if (!ItemStack.isSameItemSameTags(stack, input)) {
-                            continue;
-                        }
-
-                        int amount = output.getAmount();
-
-                        ResourceLocation fluidId =
-                                BuiltInRegistries.FLUID.getKey(output.getFluid());
-
-                        if (fluidId != null && "seedoil".equals(fluidId.getPath())) {
-                            amount *= 2;
-                        }
-
-                        fruitPressManager.addRecipe(stack, juice.get(amount));
-                    }
-                }
-            }
-        }
+        
+        
 
         if (breweryManager != null) {
             for (Alcohol alcohol : Alcohol.values()) {

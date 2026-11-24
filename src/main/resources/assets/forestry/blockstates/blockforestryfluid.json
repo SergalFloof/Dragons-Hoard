@@ -25,10 +25,6 @@
       "model": "forge:fluid",
       "custom": { "fluid": "ice" }
     },
-    "juice": {
-      "model": "forge:fluid",
-      "custom": { "fluid": "juice" }
-    },
     "milk": {
       "model": "forge:fluid",
       "custom": { "fluid": "milk" }

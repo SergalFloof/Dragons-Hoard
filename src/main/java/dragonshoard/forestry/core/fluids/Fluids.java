@@ -65,17 +65,6 @@ public enum Fluids {
         }
     },
 
-    JUICE(new Color(168, 201, 114)) {
-        @Override
-        public Block makeBlock() {
-        	return getRegisteredBlock(this);
-        }
-
-        @Override
-        public DrinkProperties getDrinkProperties() {
-            return new DrinkProperties(2, 0.2F, 32);
-        }
-    },
 
     MILK(new Color(255, 255, 255), 1030, 3000) {
         @Override
