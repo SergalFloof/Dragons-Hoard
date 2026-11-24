@@ -85,9 +85,8 @@ public class ForestryModules implements IModuleContainer {
 
 	@Override
 	public void onConfiguredModules(
-			Collection<IForestryModule> activeModules,
-			Collection<IForestryModule> unloadedModules) {
-		ModuleManager.getInternalHandler()
-				.addModules(activeModules, unloadedModules);
+	        Collection<IForestryModule> activeModules,
+	        Collection<IForestryModule> unloadedModules
+	) {
 	}
 }

@@ -154,14 +154,11 @@ public class ModuleContainer implements IModuleContainer {
 
 	@Override
 	public void onConfiguredModules(
-			Collection<IForestryModule> activeModules,
-			Collection<IForestryModule> unloadedModules
-			) {
-		this.loadedModules.addAll(activeModules);
-		this.unloadedModules.addAll(unloadedModules);
-
-		ModuleManager.getInternalHandler()
-		.addModules(activeModules, unloadedModules);
+	        Collection<IForestryModule> activeModules,
+	        Collection<IForestryModule> unloadedModules
+	) {
+	    this.loadedModules.addAll(activeModules);
+	    this.unloadedModules.addAll(unloadedModules);
 	}
 
 

@@ -23,7 +23,6 @@ import com.mojang.brigadier.CommandDispatcher;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
@@ -121,6 +120,12 @@ public class ModuleManager implements IModuleManager {
 				String containerID = container.getID();
 				List<IForestryModule> containerModules =
 						modules.get(containerID);
+				
+				// Pass modules to the handler in their globally sorted dependency order.
+				internalHandler.addModules(
+				        sortedModules.values(),
+				        unloadedModules
+				);
 
 				if (containerModules == null) {
 					Log.debug("No modules found for container: {}", containerID);
