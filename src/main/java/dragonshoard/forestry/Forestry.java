@@ -34,6 +34,8 @@ import dragonshoard.forestry.core.config.GameMode;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandler;
+import dragonshoard.forestry.core.machines.ManagerMachine;
+import dragonshoard.forestry.core.machines.storage.ModuleStorage;
 import dragonshoard.forestry.core.network.PacketHandler;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.render.ColourProperties;
@@ -119,6 +121,9 @@ import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 public class Forestry {
 
 	public static Forestry instance;
+
+	// Forestry owns the single machine manager used by all machine groups.
+	public static final ManagerMachine MACHINE = new ManagerMachine();
 
 	@Nullable
 	private File configFolder;
@@ -214,6 +219,9 @@ public class Forestry {
 
 		// Initialize module APIs. Core creates the allele registry here.
 		ModuleManager.getInternalHandler().runSetup();
+
+		// Register Binnie Core's storage machine before machine registries attach.
+		ModuleStorage.registerMachine();
 
 		if (dragonshoard.forestry.api.genetics.AlleleManager.alleleRegistry == null) {
 			throw new IllegalStateException(
