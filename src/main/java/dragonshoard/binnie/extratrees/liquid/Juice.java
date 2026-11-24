@@ -33,7 +33,21 @@ public enum Juice implements IFluidDefinition, ICocktailIngredientProvider {
     Pineapple("juice.pineapple", 15189319, 0.6, "Pineapple", "Pineapple"),
     Pear("juice.pear", 14204773, 0.6, "Pear", "Pear"),
     WhiteGrape("juice.white.grape", 16507769, 0.6, "WhiteGrape", "Grape"),
-    RedGrape("juice.red.grape", 9775412, 0.6, "RedGrape", "Grape");
+    RedGrape("juice.red.grape", 9775412, 0.6, "RedGrape", "Grape"),
+	
+	Kumquat("juice.kumquat", 15182570, 0.7, "Kumquat", "Kumquat"),
+	Blackthorn("juice.blackthorn", 4204073, 0.6, "Blackthorn", "Blackthorn"),
+	CherryPlum("juice.cherry.plum", 13044511, 0.6, "CherryPlum", "CherryPlum"),
+	BuddhaHand("juice.buddha.hand", 14604882, 0.7, "BuddhaHand", "BuddhaHand"),
+	Citron("juice.citron", 14604882, 0.7, "Citron", "Citron"),
+	Pomelo("juice.pomelo", 16359983, 0.7, "Pomelo", "Pomelo"),
+	OsangeOrange("juice.osange.orange", 16359983, 0.7, "OsangeOrange", "OsangeOrange"),
+	Cashew("juice.cashew", 14204773, 0.6, "Cashew", "Cashew"),
+	Avocado("juice.avocado", 10559249, 0.6, "Avocado", "Avocado"),
+	Chilli("juice.chilli", 12731438, 0.7, "Chilli", "Chilli"),
+	Mango("juice.mango", 16359983, 0.7, "Mango", "Mango"),
+	Starfruit("juice.starfruit", 15189319, 0.6, "Starfruit", "Starfruit"),
+	Candlenut("juice.candlenut", 14204773, 0.6, "Candlenut", "Candlenut");
 
     private final String squeezing;
     private final String oreDict;

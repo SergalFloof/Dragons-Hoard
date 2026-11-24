@@ -17,6 +17,7 @@ import dragonshoard.binnie.extratrees.liquid.Liqueur;
 import dragonshoard.binnie.extratrees.liquid.Spirit;
 import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
 import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
+import dragonshoard.binnie.extratrees.liquid.MiscFluid;
 import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
@@ -68,6 +69,13 @@ public class ModuleAlcohol extends BlankForestryModule {
         );
 
         ExtraTrees.proxy.registerItem(drink);
+
+        // Register all Alcohol module fluids through Forestry.
+        Binnie.LIQUID.createLiquids(Juice.values());
+        Binnie.LIQUID.createLiquids(Alcohol.values());
+        Binnie.LIQUID.createLiquids(Spirit.values());
+        Binnie.LIQUID.createLiquids(Liqueur.values());
+        Binnie.LIQUID.createLiquids(MiscFluid.values());
     }
 
     @Override
@@ -436,7 +444,6 @@ public class ModuleAlcohol extends BlankForestryModule {
 
     private <L extends IFluidDefinition & ICocktailIngredientProvider>
     void registerLiquids(final L[] liquids) {
-       Binnie.LIQUID.createLiquids(liquids);
         Cocktail.registerIngredients(liquids);
     }
 

@@ -4,7 +4,6 @@ package dragonshoard.binnie.extratrees.items;
 import dragonshoard.binnie.extratrees.liquid.Juice;
 import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
@@ -154,14 +153,10 @@ public enum Food implements IItemMiscProvider {
     }
 
     public void addJuice(Juice juice, int time, int amount, int mulch) {
-        addJuice(time, amount, mulch);
-    }
-
-    public void addJuice(int time, int amount, int mulch) {
         RecipeManagers.squeezerManager.addRecipe(
                 time,
                 this.get(1),
-                Fluids.JUICE.getFluid(amount),
+                juice.get(amount),
                 new ItemStack(ItemRegistration.MULCH.get()),
                 mulch
         );
