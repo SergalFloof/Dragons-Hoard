@@ -1,70 +1,167 @@
+
 package dragonshoard.forestry.genetics.integration.jei.incubator;
 
-import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
-import dragonshoard.forestry.genetics.integration.jei.RecipeUids;
-import dragonshoard.forestry.genetics.machine.incubator.Incubator;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 
 public class IncubatorRecipeCategory implements IRecipeCategory<IncubatorRecipeWrapper> {
-	private final IDrawableAnimated arrowAnimated;
 
-	public IncubatorRecipeCategory() {
-		this.arrowAnimated = GeneticsJeiPlugin.drawables.createArrowAnimated(56);
-	}
+    public static final RecipeType<IncubatorRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "forestry",
+                    "incubation",
+                    IncubatorRecipeWrapper.class
+            );
 
-	@Override
-	public String getUid() {
-		return RecipeUids.INCUBATOR;
-	}
+    private final IDrawable background;
+    private final IDrawable tank;
+    private final IDrawable tankOverlay;
+    private final IDrawableAnimated arrowAnimated;
+    private final IDrawable arrow;
+    private final IDrawable slot;
 
-	@Override
-	public String getTitle() {
-		return "Incubation";
-	}
+    public IncubatorRecipeCategory() {
+        this.background =
+                GeneticsJeiPlugin.guiHelper.createBlankDrawable(112, 60);
 
-	@Override
-	public String getModName() {
-		return Genetics.instance.getModId();
-	}
+        this.tank = GeneticsJeiPlugin.drawables.getTank();
+        this.tankOverlay = GeneticsJeiPlugin.drawables.getTankOverlay();
 
-	@Override
-	public IDrawable getBackground() {
-		return GeneticsJeiPlugin.guiHelper.createBlankDrawable(112, 60);
-	}
+        this.arrow = GeneticsJeiPlugin.drawables.getArrow();
+        this.arrowAnimated =
+                GeneticsJeiPlugin.drawables.createArrowAnimated(56);
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		IDrawable arrow = GeneticsJeiPlugin.drawables.getArrow();
-		arrow.draw(minecraft, 49, 26);
-		arrowAnimated.draw(minecraft, 49, 26);
-	}
+        this.slot = GeneticsJeiPlugin.guiHelper.getSlotDrawable();
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, IncubatorRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IDrawable tank = GeneticsJeiPlugin.drawables.getTank();
-		IDrawable tankOverlay = GeneticsJeiPlugin.drawables.getTankOverlay();
-		IGuiFluidStackGroup fluidStacks = recipeLayout.getFluidStacks();
-		fluidStacks.init(Incubator.TANK_INPUT, true, 1, 1, 16, 58, 50, false, tankOverlay);
-		fluidStacks.setBackground(Incubator.TANK_INPUT, tank);
-		fluidStacks.init(Incubator.TANK_OUTPUT, false, 95, 1, 16, 58, 50, false, tankOverlay);
-		fluidStacks.setBackground(Incubator.TANK_OUTPUT, tank);
-		fluidStacks.set(ingredients);
+    @Override
+    public RecipeType<IncubatorRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-		IGuiItemStackGroup itemStacks = recipeLayout.getItemStacks();
-		itemStacks.init(0, true, 22, 22);
-		itemStacks.init(1, false, 72, 22);
-		itemStacks.set(ingredients);
+    @Override
+    public Component getTitle() {
+        return Component.literal("Incubation");
+    }
 
-		IDrawable slot = GeneticsJeiPlugin.guiHelper.getSlotDrawable();
-		itemStacks.setBackground(0, slot);
-		itemStacks.setBackground(1, slot);
-	}
+    @Override
+    public IDrawable getBackground() {
+        return background;
+    }
+
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
+
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            IncubatorRecipeWrapper recipe,
+            IFocusGroup focuses
+    ) {
+        // Fluid input
+        builder.addInputSlot(1, 1)
+                .setFluidRenderer(
+                        50,
+                        false,
+                        16,
+                        58
+                )
+                .addIngredient(
+                        ForgeTypes.FLUID_STACK,
+                        recipe.getFluidInput()
+                );
+
+        // Fluid output, if this recipe produces one
+        if (recipe.getFluidOutput() != null) {
+            builder.addOutputSlot(95, 1)
+                    .setFluidRenderer(
+                            50,
+                            false,
+                            16,
+                            58
+                    )
+                    .addIngredient(
+                            ForgeTypes.FLUID_STACK,
+                            recipe.getFluidOutput()
+                    );
+        }
+
+        // Item input
+        builder.addInputSlot(22, 22)
+                .setBackground(slot, 0, 0)
+                .addIngredient(
+                        VanillaTypes.ITEM_STACK,
+                        recipe.getItemInput()
+                );
+
+        // Item output
+        if (!recipe.getItemOutput().isEmpty()) {
+            builder.addOutputSlot(72, 22)
+                    .setBackground(slot, 0, 0)
+                    .addIngredient(
+                            VanillaTypes.ITEM_STACK,
+                            recipe.getItemOutput()
+                    );
+        }
+    }
+
+    @Override
+    public void draw(
+            IncubatorRecipeWrapper recipe,
+            IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY
+    ) {
+        // Fluid tank backgrounds and overlays
+        tank.draw(guiGraphics, 1, 1);
+        tankOverlay.draw(guiGraphics, 1, 1);
+
+        tank.draw(guiGraphics, 95, 1);
+        tankOverlay.draw(guiGraphics, 95, 1);
+
+        // Processing arrow
+        arrow.draw(guiGraphics, 49, 26);
+        arrowAnimated.draw(guiGraphics, 49, 26);
+
+        // Loss chance information
+        float loss = recipe.getLossChance();
+
+        if (loss > 0) {
+            guiGraphics.drawString(
+                    Minecraft.getInstance().font,
+                    "Item",
+                    24,
+                    0,
+                    0xFF808080
+            );
+
+            String lossString = String.format(
+                    "Loss: %.0f%%",
+                    loss * 100
+            );
+
+            guiGraphics.drawString(
+                    Minecraft.getInstance().font,
+                    lossString,
+                    24,
+                    10,
+                    0xFF808080
+            );
+        }
+    }
 }

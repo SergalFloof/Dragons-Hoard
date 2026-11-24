@@ -13,7 +13,7 @@ public class StandardCompartment {
 
         @Override
         public void createMachine(final Machine machine) {
-            new ComponentBinnieCoreGUI(machine, BinnieCoreGUI.COMPARTMENT);
+        	new ComponentCompartmentGUI(machine);
             new ComponentCompartmentInventory(machine, 4, 25);
         }
     }

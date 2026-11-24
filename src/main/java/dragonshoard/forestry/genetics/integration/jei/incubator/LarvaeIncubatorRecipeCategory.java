@@ -1,15 +1,26 @@
+
 package dragonshoard.forestry.genetics.integration.jei.incubator;
 
-import dragonshoard.forestry.genetics.integration.jei.RecipeUids;
+import mezz.jei.api.recipe.RecipeType;
+
+import net.minecraft.network.chat.Component;
 
 public class LarvaeIncubatorRecipeCategory extends IncubatorRecipeCategory {
-	@Override
-	public String getUid() {
-		return RecipeUids.INCUBATOR_LARVAE;
-	}
 
-	@Override
-	public String getTitle() {
-		return "Larvae Incubation";
-	}
+    public static final RecipeType<IncubatorRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "forestry",
+                    "incubation_larvae",
+                    IncubatorRecipeWrapper.class
+            );
+
+    @Override
+    public RecipeType<IncubatorRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
+
+    @Override
+    public Component getTitle() {
+        return Component.literal("Larvae Incubation");
+    }
 }

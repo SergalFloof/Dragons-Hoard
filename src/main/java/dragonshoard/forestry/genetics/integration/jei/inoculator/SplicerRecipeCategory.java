@@ -1,19 +1,25 @@
+
 package dragonshoard.forestry.genetics.integration.jei.inoculator;
 
-import dragonshoard.forestry.genetics.integration.jei.RecipeUids;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.network.chat.Component;
 
 public class SplicerRecipeCategory extends InoculatorRecipeCategory {
-	public SplicerRecipeCategory() {
-		super(true);
-	}
 
-	@Override
-	public String getUid() {
-		return RecipeUids.SPLICER;
-	}
+    public static final RecipeType<InoculatorRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "splicing", InoculatorRecipeWrapper.class);
 
-	@Override
-	public String getTitle() {
-		return "Splicing";
-	}
+    public SplicerRecipeCategory() {
+        super(true);
+    }
+
+    @Override
+    public RecipeType<InoculatorRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
+
+    @Override
+    public Component getTitle() {
+        return Component.literal("Splicing");
+    }
 }

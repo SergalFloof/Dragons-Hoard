@@ -1,42 +1,51 @@
+
 package dragonshoard.forestry.genetics.integration.jei.polymeriser;
 
 import dragonshoard.forestry.genetics.item.GeneticLiquid;
 import dragonshoard.forestry.genetics.machine.polymeriser.PolymeriserLogic;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+public class PolymeriserRecipeWrapper {
 
-public class PolymeriserRecipeWrapper implements IRecipeWrapper {
-	private final ItemStack input;
+    private final ItemStack input;
+    private final ItemStack output;
+    private final FluidStack dna;
+    private final FluidStack bacteria;
 
-	public PolymeriserRecipeWrapper(ItemStack input) {
-		this.input = input;
-	}
+    public PolymeriserRecipeWrapper(ItemStack input) {
+        this.input = input.copy();
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		List<List<ItemStack>> inputs = new ArrayList<>();
-		inputs.add(Collections.singletonList(input));
-		inputs.add(Arrays.asList(new ItemStack(Items.GOLD_NUGGET), null));
-		ingredients.setInputLists(ItemStack.class, inputs);
+        int processCount = input.getDamageValue();
 
-		int processCount = input.getItemDamage();
-		int dnaAmount = (int) (PolymeriserLogic.getDNAPerProcess(input) * processCount);
-		int bacteriaAmount = (int) (PolymeriserLogic.getBacteriaPerProcess(input) * processCount);
-		ingredients.setInputs(FluidStack.class, Arrays.asList(
-			GeneticLiquid.RawDNA.get(dnaAmount),
-			GeneticLiquid.BacteriaPoly.get(bacteriaAmount)
-		));
+        int dnaAmount = (int) (
+                PolymeriserLogic.getDNAPerProcess(input) * processCount
+        );
 
-		ItemStack output = input.copy();
-		output.setItemDamage(0);
-		ingredients.setOutput(ItemStack.class, output);
-	}
+        int bacteriaAmount = (int) (
+                PolymeriserLogic.getBacteriaPerProcess(input) * processCount
+        );
+
+        this.dna = GeneticLiquid.RawDNA.get(dnaAmount);
+        this.bacteria = GeneticLiquid.BacteriaPoly.get(bacteriaAmount);
+
+        this.output = input.copy();
+        this.output.setDamageValue(0);
+    }
+
+    public ItemStack getInput() {
+        return input.copy();
+    }
+
+    public ItemStack getOutput() {
+        return output.copy();
+    }
+
+    public FluidStack getDNA() {
+        return dna.copy();
+    }
+
+    public FluidStack getBacteria() {
+        return bacteria.copy();
+    }
 }

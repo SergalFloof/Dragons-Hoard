@@ -26,6 +26,7 @@ import dragonshoard.forestry.database.gui.ContainerDatabase;
 import dragonshoard.forestry.database.tiles.TileDatabase;
 import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
 import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
+import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
@@ -99,6 +100,9 @@ public final class MenuRegistry {
 
     public static final RegistryObject<MenuType<ContainerSolderingIron>> SOLDERING_IRON =
             register("soldering_iron", MenuRegistry::createSolderingIron);
+    
+    public static final RegistryObject<MenuType<ContainerCompartment>> COMPARTMENT =
+            register("compartment", ContainerCompartment::new);
 
     private static ContainerDatabase createDatabase(
             int containerId,

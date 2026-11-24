@@ -1,35 +1,56 @@
+
 package dragonshoard.forestry.genetics.integration.jei.polymeriser;
 
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
-import mezz.jei.api.recipe.IStackHelper;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.OreDictionary;
+import mezz.jei.api.constants.VanillaTypes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class PolymeriserRecipeMaker {
-	public static List<PolymeriserRecipeWrapper> create() {
-		List<PolymeriserRecipeWrapper> recipes = new ArrayList<>();
 
-		List<ItemStack> inputs = Arrays.asList(
-			new ItemStack(ModuleCore.itemSequencer, 1, OreDictionary.WILDCARD_VALUE),
-			new ItemStack(ModuleCore.itemSerum, 1, OreDictionary.WILDCARD_VALUE),
-			new ItemStack(ModuleCore.itemSerumArray, 1, OreDictionary.WILDCARD_VALUE)
-		);
+    public static List<PolymeriserRecipeWrapper> create() {
+        List<PolymeriserRecipeWrapper> recipes = new ArrayList<>();
 
-		IStackHelper stackHelper = GeneticsJeiPlugin.jeiHelpers.getStackHelper();
-		for (ItemStack input : inputs) {
-			List<ItemStack> subtypes = stackHelper.toItemStackList(input);
-			for (ItemStack subtype : subtypes) {
-				subtype = subtype.copy();
-				subtype.setItemDamage(subtype.getMaxDamage());
-				recipes.add(new PolymeriserRecipeWrapper(subtype));
-			}
-		}
+        List<Item> inputs = Arrays.asList(
+                ModuleCore.itemSequencer,
+                ModuleCore.itemSerum,
+                ModuleCore.itemSerumArray
+        );
 
-		return recipes;
-	}
+        List<ItemStack> registeredStacks =
+                GeneticsJeiPlugin.jeiHelpers
+                        .getIngredientManager()
+                        .getAllIngredients(VanillaTypes.ITEM_STACK);
+
+        for (Item item : inputs) {
+            boolean found = false;
+
+            for (ItemStack registeredStack : registeredStacks) {
+                if (registeredStack.isEmpty()
+                        || registeredStack.getItem() != item) {
+                    continue;
+                }
+
+                ItemStack input = registeredStack.copy();
+                input.setDamageValue(input.getMaxDamage());
+
+                recipes.add(new PolymeriserRecipeWrapper(input));
+                found = true;
+            }
+
+            // Keep the item represented even if JEI has no registered subtype.
+            if (!found) {
+                ItemStack input = new ItemStack(item);
+                input.setDamageValue(input.getMaxDamage());
+                recipes.add(new PolymeriserRecipeWrapper(input));
+            }
+        }
+
+        return recipes;
+    }
 }

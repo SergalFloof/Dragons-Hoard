@@ -1,48 +1,109 @@
+
 package dragonshoard.forestry.genetics.integration.jei.sequencer;
 
-import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
-import dragonshoard.forestry.genetics.integration.jei.RecipeUids;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import dragonshoard.forestry.genetics.item.GeneticsItems;
+import dragonshoard.forestry.genetics.machine.sequencer.SequencerLogic;
+import dragonshoard.forestry.genetics.modules.ModuleCore;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 public class SequencerRecipeCategory implements IRecipeCategory<SequencerRecipeWrapper> {
-	@Override
-	public String getUid() {
-		return RecipeUids.SEQUENCER;
-	}
 
-	@Override
-	public String getTitle() {
-		return "Sequencing";
-	}
+    public static final RecipeType<SequencerRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create(
+                    "forestry",
+                    "sequencing",
+                    SequencerRecipeWrapper.class
+            );
 
+    private final IDrawable background;
+    private final IDrawable arrow;
+    private IDrawableAnimated arrowAnimated;
 
-	@Override
-	public String getModName() {
-		return Genetics.instance.getModId();
-	}
+    public SequencerRecipeCategory() {
+        this.background =
+                GeneticsJeiPlugin.guiHelper.createBlankDrawable(72, 41);
+        this.arrow = GeneticsJeiPlugin.drawables.getArrow();
+    }
 
-	@Override
-	public IDrawable getBackground() {
-		return GeneticsJeiPlugin.guiHelper.createBlankDrawable(72, 41);
-	}
+    @Override
+    public RecipeType<SequencerRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, SequencerRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IGuiItemStackGroup itemStacks = recipeLayout.getItemStacks();
-		itemStacks.init(0, true, 0, 0);
-		itemStacks.init(1, true, 0, 21);
-		itemStacks.init(2, true, 52, 0);
-		itemStacks.init(3, false, 52, 21);
-		itemStacks.set(ingredients);
+    @Override
+    public Component getTitle() {
+        return Component.literal("Sequencing");
+    }
 
-		IDrawable slot = GeneticsJeiPlugin.guiHelper.getSlotDrawable();
-		for (int i = 0; i <= 3; i++) {
-			itemStacks.setBackground(i, slot);
-		}
-	}
+    @Override
+    public IDrawable getBackground() {
+        return background;
+    }
+
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
+
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            SequencerRecipeWrapper recipe,
+            IFocusGroup focuses
+    ) {
+        ItemStack input = recipe.getInput();
+
+        builder.addInputSlot(0, 0)
+                .addIngredient(VanillaTypes.ITEM_STACK, input);
+
+        builder.addInputSlot(0, 21)
+                .addIngredient(
+                        VanillaTypes.ITEM_STACK,
+                        GeneticsItems.FluorescentDye.get(1)
+                );
+
+        builder.addInputSlot(52, 0)
+                .addIngredient(
+                        VanillaTypes.ITEM_STACK,
+                        new ItemStack(ModuleCore.database)
+                );
+
+        builder.addOutputSlot(52, 21)
+                .addIngredient(
+                        VanillaTypes.ITEM_STACK,
+                        GeneticsItems.EmptySequencer.get(1)
+                );
+
+        int animationTime =
+                (int) (100 * SequencerLogic.getSequenceStrength(input));
+
+        arrowAnimated =
+                GeneticsJeiPlugin.drawables.createArrowAnimated(animationTime);
+    }
+
+    @Override
+    public void draw(
+            SequencerRecipeWrapper recipe,
+            IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY
+    ) {
+        arrow.draw(guiGraphics, 28, 4);
+
+        if (arrowAnimated != null) {
+            arrowAnimated.draw(guiGraphics, 28, 4);
+        }
+    }
 }

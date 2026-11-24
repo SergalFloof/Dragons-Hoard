@@ -15,9 +15,9 @@ import java.util.List;
 
 public class AcclimatiserLogic extends ComponentProcessIndefinate {
 
-    public AcclimatiserLogic(final IMachine machine) {
-        super(machine, ConfigurationMain.acclimatiserEnergy);
-    }
+	public AcclimatiserLogic(final IMachine machine) {
+	    super(machine, ConfigurationMain.acclimatiserEnergy.get());
+	}
 
     @Override
     public ErrorState canWork() {

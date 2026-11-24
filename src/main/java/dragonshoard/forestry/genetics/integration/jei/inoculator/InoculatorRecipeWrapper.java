@@ -1,110 +1,78 @@
+
 package dragonshoard.forestry.genetics.integration.jei.inoculator;
 
 import dragonshoard.forestry.genetics.item.GeneticLiquid;
 import dragonshoard.forestry.genetics.machine.inoculator.InoculatorLogic;
 import dragonshoard.forestry.genetics.machine.splicer.SplicerLogic;
-import mezz.jei.api.gui.IGuiIngredient;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.client.MinecraftForgeClient;
+
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-import org.apache.commons.lang3.time.DurationFormatUtils;
 
-import javax.annotation.Nullable;
-import java.awt.Color;
-import java.text.NumberFormat;
-import java.util.Arrays;
-import java.util.Map;
+public class InoculatorRecipeWrapper {
 
-public class InoculatorRecipeWrapper implements IRecipeWrapper {
-	private static final FluidStack BACTERIA_VECTOR = GeneticLiquid.BacteriaVector.get(InoculatorLogic.BACTERIA_PER_PROCESS);
+    private static final FluidStack BACTERIA_VECTOR =
+            GeneticLiquid.BacteriaVector.get(InoculatorLogic.BACTERIA_PER_PROCESS);
 
-	private final ItemStack inputSerum;
-	private final ItemStack wildcardTarget;
-	private final boolean splicer;
-	@Nullable
-	private Map<Integer, ? extends IGuiIngredient<ItemStack>> currentIngredients;
+    private final ItemStack inputSerum;
+    private final ItemStack wildcardTarget;
+    private final boolean splicer;
 
-	public InoculatorRecipeWrapper(ItemStack inputSerum, ItemStack wildcardTarget) {
-		this(inputSerum, wildcardTarget, false);
-	}
+    public InoculatorRecipeWrapper(
+            ItemStack inputSerum,
+            ItemStack wildcardTarget
+    ) {
+        this(inputSerum, wildcardTarget, false);
+    }
 
-	protected InoculatorRecipeWrapper(ItemStack inputSerum, ItemStack wildcardTarget, boolean splicer) {
-		this.inputSerum = inputSerum;
-		this.wildcardTarget = wildcardTarget;
-		this.splicer = splicer;
-	}
+    protected InoculatorRecipeWrapper(
+            ItemStack inputSerum,
+            ItemStack wildcardTarget,
+            boolean splicer
+    ) {
+        this.inputSerum = inputSerum.copy();
+        this.wildcardTarget = wildcardTarget.copy();
+        this.splicer = splicer;
+    }
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		ingredients.setInputs(ItemStack.class, Arrays.asList(
-			inputSerum,
-			wildcardTarget
-		));
+    public ItemStack getInputSerum() {
+        return inputSerum.copy();
+    }
 
-		ingredients.setOutput(ItemStack.class, wildcardTarget);
+    public ItemStack getWildcardTarget() {
+        return wildcardTarget.copy();
+    }
 
-		if (!splicer) {
-			ingredients.setInput(FluidStack.class, BACTERIA_VECTOR);
-		}
-	}
+    public FluidStack getBacteriaVector() {
+        return BACTERIA_VECTOR.copy();
+    }
 
-	public void setCurrentIngredients(Map<Integer, ? extends IGuiIngredient<ItemStack>> currentIngredients) {
-		this.currentIngredients = currentIngredients;
-	}
+    public boolean isSplicer() {
+        return splicer;
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void drawInfo(Minecraft minecraft, int recipeWidth, int recipeHeight, int mouseX, int mouseY) {
-		if (currentIngredients == null) {
-			return;
-		}
+    public int getPower() {
+        if (splicer) {
+            int numGenes = SplicerLogic.getGenesToUse(
+                    inputSerum,
+                    wildcardTarget
+            );
 
-		ItemStack inputSerum = null;
-		ItemStack targetStack = null;
+            return SplicerLogic.getProcessEnergy(numGenes);
+        }
 
-		IGuiIngredient<ItemStack> guiIngredient = currentIngredients.get(0);
-		if (guiIngredient != null) {
-			inputSerum = guiIngredient.getDisplayedIngredient();
-		}
-		guiIngredient = currentIngredients.get(1);
-		if (guiIngredient != null) {
-			targetStack = guiIngredient.getDisplayedIngredient();
-		}
+        return InoculatorLogic.getProcessBaseEnergy(inputSerum);
+    }
 
-		if (inputSerum != null && targetStack != null) {
-			int power;
-			int processTicks;
-			if (splicer) {
-				int numGenes = SplicerLogic.getGenesToUse(inputSerum, targetStack);
-				power = SplicerLogic.getProcessEnergy(numGenes);
-				processTicks = SplicerLogic.getProcessLength(numGenes);
-			} else {
-				power = InoculatorLogic.getProcessBaseEnergy(inputSerum);
-				processTicks = InoculatorLogic.getProcessLength(inputSerum);
-			}
+    public int getProcessTicks() {
+        if (splicer) {
+            int numGenes = SplicerLogic.getGenesToUse(
+                    inputSerum,
+                    wildcardTarget
+            );
 
-			NumberFormat decimalFormat = NumberFormat.getIntegerInstance(MinecraftForgeClient.getLocale());
-			String powerString = decimalFormat.format(power) + " RF";
-			int xPower = 15 + (recipeWidth - minecraft.fontRenderer.getStringWidth(powerString)) / 2;
-			minecraft.fontRenderer.drawString(powerString, xPower, 5, Color.gray.getRGB());
+            return SplicerLogic.getProcessLength(numGenes);
+        }
 
-			// todo: find a localized duration formatter
-			String processTime = DurationFormatUtils.formatDurationWords(processTicks * 1000 / 20, true, true);
-			int xTime = 15 + (recipeWidth - minecraft.fontRenderer.getStringWidth(processTime)) / 2;
-			minecraft.fontRenderer.drawString(processTime, xTime, 45, Color.gray.getRGB());
-		}
-	}
-
-	public ItemStack getInputSerum() {
-		return inputSerum;
-	}
-
-	public ItemStack getWildcardTarget() {
-		return wildcardTarget;
-	}
+        return InoculatorLogic.getProcessLength(inputSerum);
+    }
 }

@@ -1,51 +1,54 @@
+
 package dragonshoard.forestry.genetics.integration.jei.isolator;
 
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.machine.isolator.IsolatorLogic;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.awt.Color;
-import java.util.ArrayList;
-import java.util.List;
+import javax.annotation.Nullable;
 
-public class IsolatorRecipeWrapper implements IRecipeWrapper {
-	private static final FluidStack ETHANOL = Fluids.BIO_ETHANOL.getFluid(IsolatorLogic.ETHANOL_PER_PROCESS);
-	private static final ItemStack EMPTY_SEQUENCE = GeneticsItems.EmptySequencer.get(1);
-	private static final ItemStack ENZYME = GeneticsItems.Enzyme.get(1);
+public class IsolatorRecipeWrapper {
 
-	private final ItemStack input;
-	private final ItemStack output;
+    private static final ItemStack EMPTY_SEQUENCE =
+            GeneticsItems.EmptySequencer.get(1);
 
-	public IsolatorRecipeWrapper(ItemStack input, ItemStack output) {
-		this.input = input;
-		this.output = output;
-	}
+    private static final ItemStack ENZYME =
+            GeneticsItems.Enzyme.get(1);
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		List<ItemStack> inputs = new ArrayList<>();
-		inputs.add(input);
-		inputs.add(EMPTY_SEQUENCE);
-		inputs.add(ENZYME);
-		ingredients.setInputs(ItemStack.class, inputs);
+    private final ItemStack input;
+    private final ItemStack output;
 
-		ingredients.setOutput(ItemStack.class, output);
+    public IsolatorRecipeWrapper(ItemStack input, ItemStack output) {
+        this.input = input.copy();
+        this.output = output.copy();
+    }
 
-		ingredients.setInput(FluidStack.class, ETHANOL);
-	}
+    public ItemStack getInput() {
+        return input.copy();
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void drawInfo(Minecraft minecraft, int recipeWidth, int recipeHeight, int mouseX, int mouseY) {
-		float loss = IsolatorLogic.TARGET_LOSS_CHANCE;
-		String lossString = String.format("Loss: %.0f%%", loss * 100);
-		minecraft.fontRenderer.drawString(lossString, 42, 0, Color.gray.getRGB());
-	}
+    public ItemStack getOutput() {
+        return output.copy();
+    }
+
+    public ItemStack getEmptySequencer() {
+        return EMPTY_SEQUENCE.copy();
+    }
+
+    public ItemStack getEnzyme() {
+        return ENZYME.copy();
+    }
+
+    @Nullable
+    public FluidStack getEthanol() {
+        return Fluids.BIO_ETHANOL.getFluid(
+                IsolatorLogic.ETHANOL_PER_PROCESS
+        );
+    }
+
+    public float getLossChance() {
+        return IsolatorLogic.TARGET_LOSS_CHANCE;
+    }
 }

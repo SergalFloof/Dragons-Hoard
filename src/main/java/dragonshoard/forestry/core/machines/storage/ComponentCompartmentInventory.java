@@ -50,67 +50,87 @@ class ComponentCompartmentInventory extends ComponentInventorySlots implements I
         return this.tabs.computeIfAbsent(index, CompartmentTab::new);
     }
 
-    @Override
-    public void sendGuiNBTToClient(Map<String, CompoundTag> data) {
-        ListTag list = new ListTag();
 
-        for (int i = 0; i < this.tabCount; ++i) {
-            CompoundTag tabTag = new CompoundTag();
-            this.getTab(i).writeToNBT(tabTag);
-            list.add(tabTag);
-        }
+@Override
+public void sendGuiNBTToClient(Map<String, CompoundTag> data) {
+    data.put("comp-tabs", writeTabs());
+}
 
-        CompoundTag tag = new CompoundTag();
-        tag.put("tabs", list);
+@Override
+public void receiveGuiNBTOnClient(
+        Player player,
+        String name,
+        CompoundTag nbt
+) {
+    if (name.equals("comp-tabs")) {
+        readTabs(nbt);
+    }
+}
 
-        data.put("comp-tabs", tag);
+@Override
+public void receiveGuiNBTOnServer(
+        Player player,
+        String name,
+        CompoundTag nbt
+) {
+    if (name.equals("comp-change-tab")) {
+        CompartmentTab tab = new CompartmentTab(nbt);
+        setTab(tab);
+        this.getMachine().getTileEntity().setChanged();
+    }
+}
+
+@Override
+public void readFromNBT(CompoundTag compound) {
+    super.readFromNBT(compound);
+
+    CompoundTag tabData = new CompoundTag();
+    tabData.put("tabs", compound.getList("tabs", CompoundTag.TAG_COMPOUND));
+
+    readTabs(tabData);
+}
+
+@Override
+public CompoundTag writeToNBT(CompoundTag compound) {
+    CompoundTag nbt = super.writeToNBT(compound);
+    nbt.put("tabs", writeTabs().getList("tabs", CompoundTag.TAG_COMPOUND));
+    return nbt;
+}
+
+
+public CompoundTag writeTabs() {
+    ListTag list = new ListTag();
+
+    for (int i = 0; i < this.tabCount; i++) {
+        CompoundTag tabTag = new CompoundTag();
+        this.getTab(i).writeToNBT(tabTag);
+        list.add(tabTag);
     }
 
-    @Override
-    public void receiveGuiNBTOnClient(Player player, String name, CompoundTag nbt) {
-        if (name.equals("comp-tabs")) {
-            ListTag tags = nbt.getList("tabs", CompoundTag.TAG_COMPOUND);
+    CompoundTag tag = new CompoundTag();
+    tag.put("tabs", list);
 
-            for (int i = 0; i < tags.size(); ++i) {
-                CompartmentTab tab = new CompartmentTab(tags.getCompound(i));
-                this.tabs.put(tab.getId(), tab);
-            }
-        }
-    }
+    return tag;
+}
 
-    @Override
-    public void receiveGuiNBTOnServer(Player player, String name, CompoundTag nbt) {
-        if (name.equals("comp-change-tab")) {
-            CompartmentTab tab = new CompartmentTab(nbt);
+public void readTabs(CompoundTag tag) {
+    this.tabs.clear();
+
+    ListTag list = tag.getList("tabs", CompoundTag.TAG_COMPOUND);
+
+    for (int i = 0; i < list.size(); i++) {
+        CompartmentTab tab = new CompartmentTab(list.getCompound(i));
+
+        if (tab.getId() >= 0 && tab.getId() < this.tabCount) {
             this.tabs.put(tab.getId(), tab);
-            this.getMachine().getTileEntity().setChanged();
         }
     }
+}
 
-    @Override
-    public void readFromNBT(CompoundTag compound) {
-        super.readFromNBT(compound);
-
-        ListTag tags = compound.getList("tabs", CompoundTag.TAG_COMPOUND);
-
-        for (int i = 0; i < tags.size(); ++i) {
-            CompartmentTab tab = new CompartmentTab(tags.getCompound(i));
-            this.tabs.put(tab.getId(), tab);
-        }
+public void setTab(CompartmentTab tab) {
+    if (tab.getId() >= 0 && tab.getId() < this.tabCount) {
+        this.tabs.put(tab.getId(), tab);
     }
+}
 
-    @Override
-    public CompoundTag writeToNBT(CompoundTag compound) {
-        CompoundTag nbt = super.writeToNBT(compound);
-        ListTag list = new ListTag();
-
-        for (int i = 0; i < this.tabCount; ++i) {
-            CompoundTag tabTag = new CompoundTag();
-            this.getTab(i).writeToNBT(tabTag);
-            list.add(tabTag);
-        }
-
-        nbt.put("tabs", list);
-        return nbt;
-    }
 }

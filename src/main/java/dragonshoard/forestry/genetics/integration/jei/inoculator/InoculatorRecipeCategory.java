@@ -1,3 +1,4 @@
+
 package dragonshoard.forestry.genetics.integration.jei.inoculator;
 
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -5,124 +6,190 @@ import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.Gene;
-import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
-import dragonshoard.forestry.genetics.integration.jei.RecipeUids;
 import dragonshoard.forestry.genetics.item.ItemSerum;
-import dragonshoard.forestry.genetics.machine.inoculator.Inoculator;
 import dragonshoard.forestry.genetics.machine.inoculator.InoculatorLogic;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocus;
-import mezz.jei.api.recipe.IRecipeCategory;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidType;
+
+import java.util.Optional;
 
 public class InoculatorRecipeCategory implements IRecipeCategory<InoculatorRecipeWrapper> {
-	private final IDrawableAnimated arrowAnimated;
-	private final boolean splicer;
 
-	public InoculatorRecipeCategory() {
-		this(false);
-	}
+    public static final RecipeType<InoculatorRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "inoculation", InoculatorRecipeWrapper.class);
 
-	protected InoculatorRecipeCategory(boolean splicer) {
-		this.arrowAnimated = GeneticsJeiPlugin.drawables.createArrowAnimated(56);
-		this.splicer = splicer;
-	}
+    private final IDrawableAnimated arrowAnimated;
+    private final boolean splicer;
 
-	@Override
-	public String getUid() {
-		return RecipeUids.INOCULATOR;
-	}
+    public InoculatorRecipeCategory() {
+        this(false);
+    }
 
-	@Override
-	public String getTitle() {
-		return "Inoculation";
-	}
+    protected InoculatorRecipeCategory(boolean splicer) {
+        this.arrowAnimated = GeneticsJeiPlugin.drawables.createArrowAnimated(56);
+        this.splicer = splicer;
+    }
 
-	@Override
-	public String getModName() {
-		return Genetics.instance.getModId();
-	}
+    @Override
+    public RecipeType<InoculatorRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	@Override
-	public IDrawable getBackground() {
-		return GeneticsJeiPlugin.guiHelper.createBlankDrawable(130, 60);
-	}
+    @Override
+    public Component getTitle() {
+        return Component.literal("Inoculation");
+    }
 
-	@Override
-	public void drawExtras(Minecraft minecraft) {
-		IDrawable arrow = GeneticsJeiPlugin.drawables.getArrow();
-		arrow.draw(minecraft, 69, 25);
-		arrowAnimated.draw(minecraft, 69, 25);
-	}
+    @Override
+    public IDrawable getBackground() {
+        return GeneticsJeiPlugin.guiHelper.createBlankDrawable(130, 60);
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, InoculatorRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		if (!splicer) {
-			IDrawable tank = GeneticsJeiPlugin.drawables.getTank();
-			IDrawable tankOverlay = GeneticsJeiPlugin.drawables.getTankOverlay();
-			IGuiFluidStackGroup fluidStacks = recipeLayout.getFluidStacks();
-			fluidStacks.init(Inoculator.TANK_VEKTOR, true, 1, 1, 16, 58, 100, false, tankOverlay);
-			fluidStacks.setBackground(Inoculator.TANK_VEKTOR, tank);
-			fluidStacks.set(ingredients);
-		}
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
 
-		IGuiItemStackGroup itemStacks = recipeLayout.getItemStacks();
-		itemStacks.init(0, true, 22, 0);
-		itemStacks.init(1, true, 42, 21);
-		itemStacks.init(2, false, 92, 21);
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            InoculatorRecipeWrapper recipe,
+            IFocusGroup focuses
+    ) {
+        ItemStack serum = recipe.getInputSerum();
+        ItemStack target = recipe.getWildcardTarget();
+        ItemStack output = target.copy();
 
-		IDrawable slot = GeneticsJeiPlugin.guiHelper.getSlotDrawable();
-		for (int i = 0; i <= 2; i++) {
-			itemStacks.setBackground(i, slot);
-		}
+        Optional<IFocus<ItemStack>> focusOptional =
+                focuses.getFocuses(VanillaTypes.ITEM_STACK).findFirst();
 
-		recipeWrapper.setCurrentIngredients(itemStacks.getGuiIngredients());
+        if (focusOptional.isPresent()) {
+            IFocus<ItemStack> focus = focusOptional.get();
+            ItemStack focusStack = focus.getTypedValue().getIngredient();
 
-		IFocus<?> focus = recipeLayout.getFocus();
-		if (focus != null) {
-			Object focusValue = focus.getValue();
-			if (focusValue instanceof ItemStack) {
-				ItemStack focusStack = (ItemStack) focusValue;
-				if (AlleleManager.alleleRegistry.isIndividual(focusStack)) {
-					if (focus.getMode() == IFocus.Mode.INPUT) {
-						ItemStack serum = recipeWrapper.getInputSerum();
-						ItemStack output = InoculatorLogic.applySerum(focusStack, serum);
-						itemStacks.set(0, serum);
-						itemStacks.set(1, focusStack);
-						itemStacks.set(2, output);
-						return;
-					} else if (focus.getMode() == IFocus.Mode.OUTPUT) {
-						IIndividual individual = AlleleManager.alleleRegistry.getIndividual(focusStack);
-						if (individual != null) {
-							ISpeciesRoot speciesRoot = individual.getGenome().getSpeciesRoot();
-							IAlleleSpecies species = individual.getGenome().getPrimary();
-							ItemStack serum = ItemSerum.create(new Gene(species, speciesRoot.getSpeciesChromosomeType(), speciesRoot));
-							serum.setItemDamage(0); // set fully charged
+            if (AlleleManager.alleleRegistry.isIndividual(focusStack)) {
+                if (focus.getRole() == RecipeIngredientRole.INPUT) {
+                    serum = recipe.getInputSerum();
+                    target = focusStack.copy();
+                    output = InoculatorLogic.applySerum(target, serum);
+                } else if (focus.getRole() == RecipeIngredientRole.OUTPUT) {
+                    IIndividual individual =
+                            AlleleManager.alleleRegistry.getIndividual(focusStack);
 
-							itemStacks.set(0, serum);
-							itemStacks.set(1, recipeWrapper.getWildcardTarget());
-							itemStacks.set(2, focusStack);
-							return;
-						}
-					}
-				} else if (focusStack.getItem() instanceof ItemSerum) {
-					ItemStack input = recipeWrapper.getWildcardTarget();
-					ItemStack output = InoculatorLogic.applySerum(input, focusStack);
-					itemStacks.set(0, focusStack);
-					itemStacks.set(1, input);
-					itemStacks.set(2, output);
-					return;
-				}
-			}
-		}
+                    if (individual != null) {
+                        ISpeciesRoot speciesRoot =
+                                individual.getGenome().getSpeciesRoot();
+                        IAlleleSpecies species =
+                                individual.getGenome().getPrimary();
 
-		itemStacks.set(ingredients);
-	}
+                        serum = ItemSerum.create(new Gene(
+                                species,
+                                speciesRoot.getSpeciesChromosomeType(),
+                                speciesRoot
+                        ));
+                        serum.setDamageValue(0);
+
+                        target = recipe.getWildcardTarget();
+                        output = focusStack.copy();
+                    }
+                }
+            } else if (focusStack.getItem() instanceof ItemSerum) {
+                serum = focusStack.copy();
+                target = recipe.getWildcardTarget();
+                output = InoculatorLogic.applySerum(target, serum);
+            }
+        }
+
+        if (!splicer) {
+            FluidStack bacteriaVector = recipe.getBacteriaVector();
+
+            builder.addInputSlot(1, 1)
+                    .setFluidRenderer(
+                            FluidType.BUCKET_VOLUME,
+                            false,
+                            16,
+                            58
+                    )
+                    .addIngredient(ForgeTypes.FLUID_STACK, bacteriaVector);
+        }
+
+        builder.addInputSlot(22, 0)
+                .addIngredient(VanillaTypes.ITEM_STACK, serum);
+
+        builder.addInputSlot(42, 21)
+                .addIngredient(VanillaTypes.ITEM_STACK, target);
+
+        builder.addOutputSlot(92, 21)
+                .addIngredient(VanillaTypes.ITEM_STACK, output);
+    }
+
+    @Override
+    public void draw(
+            InoculatorRecipeWrapper recipe,
+            IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY
+    ) {
+        IDrawable arrow = GeneticsJeiPlugin.drawables.getArrow();
+        arrow.draw(guiGraphics, 69, 25);
+        arrowAnimated.draw(guiGraphics, 69, 25);
+
+        Minecraft minecraft = Minecraft.getInstance();
+
+        String powerText = recipe.getPower() + " RF";
+        int powerX = 15 + (130 - minecraft.font.width(powerText)) / 2;
+
+        guiGraphics.drawString(
+                minecraft.font,
+                powerText,
+                powerX,
+                5,
+                0x808080
+        );
+
+        String timeText = formatDuration(recipe.getProcessTicks());
+        int timeX = 15 + (130 - minecraft.font.width(timeText)) / 2;
+
+        guiGraphics.drawString(
+                minecraft.font,
+                timeText,
+                timeX,
+                45,
+                0x808080
+        );
+    }
+
+    private static String formatDuration(int processTicks) {
+        int totalSeconds = Math.max(0, processTicks) / 20;
+
+        if (totalSeconds < 60) {
+            return totalSeconds + (totalSeconds == 1 ? " second" : " seconds");
+        }
+
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        if (seconds == 0) {
+            return minutes + (minutes == 1 ? " minute" : " minutes");
+        }
+
+        return minutes + "m " + seconds + "s";
+    }
 }

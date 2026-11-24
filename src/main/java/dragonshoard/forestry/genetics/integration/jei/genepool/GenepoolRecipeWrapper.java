@@ -1,51 +1,51 @@
+
 package dragonshoard.forestry.genetics.integration.jei.genepool;
 
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.genetics.item.GeneticLiquid;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.machine.genepool.GenepoolLogic;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeWrapper;
-import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
+
+import net.minecraft.world.item.ItemStack;
+
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.awt.Color;
-import java.util.ArrayList;
-import java.util.List;
+public class GenepoolRecipeWrapper {
 
-public class GenepoolRecipeWrapper implements IRecipeWrapper {
-	private static final ItemStack ENZYME = GeneticsItems.Enzyme.get(1);
+    private static final ItemStack ENZYME = GeneticsItems.Enzyme.get(1);
 
-	private final ItemStack input;
-	private final FluidStack dnaOutput;
-	private final FluidStack ethanolInput;
+    private final ItemStack input;
+    private final FluidStack dnaOutput;
+    private final FluidStack ethanolInput;
 
-	public GenepoolRecipeWrapper(ItemStack input) {
-		this.input = input;
-		int dnaAmount = GenepoolLogic.getDNAAmount(input);
-		this.dnaOutput = GeneticLiquid.RawDNA.get(dnaAmount);
-		this.ethanolInput = Fluids.BIO_ETHANOL.getFluid(Math.round(dnaAmount * 1.2f));
-	}
+    public GenepoolRecipeWrapper(ItemStack input) {
+        this.input = input.copy();
 
-	@Override
-	public void getIngredients(IIngredients ingredients) {
-		List<ItemStack> inputs = new ArrayList<>();
-		inputs.add(ENZYME);
-		inputs.add(input);
-		ingredients.setInputs(ItemStack.class, inputs);
+        int dnaAmount = GenepoolLogic.getDNAAmount(input);
 
-		ingredients.setInput(FluidStack.class, ethanolInput);
-		ingredients.setOutput(FluidStack.class, dnaOutput);
-	}
+        this.dnaOutput = GeneticLiquid.RawDNA.get(dnaAmount);
+        this.ethanolInput = Fluids.BIO_ETHANOL.getFluid(
+                Math.round(dnaAmount * 1.2F)
+        );
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void drawInfo(Minecraft minecraft, int recipeWidth, int recipeHeight, int mouseX, int mouseY) {
-		float usedEnzyme = GenepoolLogic.ENZYME_PER_PROCESS;
-		String usedString = String.format("%.2f", usedEnzyme);
-		minecraft.fontRenderer.drawString(usedString, 22, 20, Color.gray.getRGB());
-	}
+    public ItemStack getEnzyme() {
+        return ENZYME.copy();
+    }
+
+    public ItemStack getInput() {
+        return input;
+    }
+
+    public FluidStack getDnaOutput() {
+        return dnaOutput;
+    }
+
+    public FluidStack getEthanolInput() {
+        return ethanolInput;
+    }
+
+    public float getUsedEnzyme() {
+        return GenepoolLogic.ENZYME_PER_PROCESS;
+    }
 }

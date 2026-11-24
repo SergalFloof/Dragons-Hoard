@@ -1,47 +1,53 @@
+
 package dragonshoard.forestry.genetics.integration.jei.database;
 
-import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
+import dragonshoard.forestry.genetics.item.ItemSerum;
+import dragonshoard.forestry.genetics.item.ItemSerumArray;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
-import mezz.jei.api.recipe.IStackHelper;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.OreDictionary;
+
+import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseRecipeMaker {
-	public static List<DatabaseRecipeWrapper> create() {
-		List<DatabaseRecipeWrapper> recipes = new ArrayList<>();
 
-		{
-			ItemStack emptySerum = GeneticsItems.EMPTY_SERUM.get(1);
-			ItemStack resultSerum = new ItemStack(ModuleCore.itemSerum, 1, OreDictionary.WILDCARD_VALUE);
-			IStackHelper stackHelper = GeneticsJeiPlugin.jeiHelpers.getStackHelper();
-			List<ItemStack> subtypes = stackHelper.toItemStackList(resultSerum);
-			List<ItemStack> resultSerums = new ArrayList<>();
-			for (ItemStack subtype : subtypes) {
-				subtype = subtype.copy();
-				subtype.setItemDamage(subtype.getMaxDamage());
-				resultSerums.add(subtype);
-			}
-			recipes.add(new DatabaseRecipeWrapper(emptySerum, resultSerums));
-		}
+    public static List<DatabaseRecipeWrapper> create() {
+        List<DatabaseRecipeWrapper> recipes = new ArrayList<>();
 
-		{
-			ItemStack emptySerumArray = GeneticsItems.EMPTY_GENOME.get(1);
-			ItemStack resultSerumArray = new ItemStack(ModuleCore.itemSerumArray, 1, OreDictionary.WILDCARD_VALUE);
-			IStackHelper stackHelper = GeneticsJeiPlugin.jeiHelpers.getStackHelper();
-			List<ItemStack> subtypes = stackHelper.toItemStackList(resultSerumArray);
-			List<ItemStack> resultSerumArrays = new ArrayList<>();
-			for (ItemStack subtype : subtypes) {
-				subtype = subtype.copy();
-				subtype.setItemDamage(subtype.getMaxDamage());
-				resultSerumArrays.add(subtype);
-			}
-			recipes.add(new DatabaseRecipeWrapper(emptySerumArray, resultSerumArrays));
-		}
+        // Empty serum to fully charged gene serum.
+        ItemStack emptySerum = GeneticsItems.EMPTY_SERUM.get(1);
 
-		return recipes;
-	}
+        List<ItemStack> serumVariants = new ArrayList<>();
+        ((ItemSerum) ModuleCore.itemSerum).addCreativeVariants(serumVariants);
+
+        for (ItemStack subtype : serumVariants) {
+            ItemStack result = subtype.copy();
+            result.setDamageValue(result.getMaxDamage());
+            serumVariants.set(serumVariants.indexOf(subtype), result);
+        }
+
+        recipes.add(new DatabaseRecipeWrapper(emptySerum, serumVariants));
+
+        // Empty genome array to fully charged gene serum array.
+        ItemStack emptySerumArray = GeneticsItems.EMPTY_GENOME.get(1);
+
+        List<ItemStack> serumArrayVariants = new ArrayList<>();
+        ((ItemSerumArray) ModuleCore.itemSerumArray)
+                .addCreativeVariants(serumArrayVariants);
+
+        for (int i = 0; i < serumArrayVariants.size(); i++) {
+            ItemStack result = serumArrayVariants.get(i).copy();
+            result.setDamageValue(result.getMaxDamage());
+            serumArrayVariants.set(i, result);
+        }
+
+        recipes.add(new DatabaseRecipeWrapper(
+                emptySerumArray,
+                serumArrayVariants
+        ));
+
+        return recipes;
+    }
 }

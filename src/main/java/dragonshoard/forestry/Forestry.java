@@ -99,6 +99,8 @@ import dragonshoard.forestry.core.gui.ContainerEscritoire;
 import dragonshoard.forestry.core.gui.GuiEscritoire;
 import dragonshoard.forestry.core.gui.ContainerNaturalistInventory;
 import dragonshoard.forestry.core.gui.GuiNaturalistInventory;
+import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
+import dragonshoard.forestry.core.machines.storage.GuiCompartment;
 import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
@@ -399,6 +401,10 @@ public class Forestry {
 						MenuRegistry.SOLDERING_IRON.get(),
 						GuiSolderingIron::new
 						);
+				MenuScreens.<ContainerCompartment, GuiCompartment>register(
+				        MenuRegistry.COMPARTMENT.get(),
+				        GuiCompartment::new
+				);
 
 				MenuScreens.<ContainerNaturalistInventory, GuiNaturalistInventory<ContainerNaturalistInventory>>register(
 						MenuRegistry.NATURALIST_CHEST.get(),

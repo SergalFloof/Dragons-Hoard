@@ -1,80 +1,115 @@
+
 package dragonshoard.forestry.genetics.integration.jei.isolator;
 
-import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
-import dragonshoard.forestry.genetics.integration.jei.RecipeUids;
-import dragonshoard.forestry.genetics.machine.isolator.Isolator;
-import mezz.jei.api.gui.IDrawable;
-import mezz.jei.api.gui.IDrawableAnimated;
-import mezz.jei.api.gui.IGuiFluidStackGroup;
-import mezz.jei.api.gui.IGuiItemStackGroup;
-import mezz.jei.api.gui.IRecipeLayout;
-import mezz.jei.api.ingredients.IIngredients;
-import mezz.jei.api.recipe.IRecipeCategory;
+import dragonshoard.forestry.genetics.machine.isolator.IsolatorLogic;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.forge.ForgeTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.drawable.IDrawableAnimated;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
-import java.awt.Color;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.fluids.FluidType;
 
 public class IsolatorRecipeCategory implements IRecipeCategory<IsolatorRecipeWrapper> {
-	private final IDrawableAnimated arrowAnimated;
 
-	public IsolatorRecipeCategory() {
-		this.arrowAnimated = GeneticsJeiPlugin.drawables.createArrowAnimated(56);
-	}
+    public static final RecipeType<IsolatorRecipeWrapper> RECIPE_TYPE =
+            RecipeType.create("forestry", "isolation", IsolatorRecipeWrapper.class);
 
-	@Override
-	public String getUid() {
-		return RecipeUids.ISOLATOR;
-	}
+    private final IDrawableAnimated arrowAnimated;
 
-	@Override
-	public String getTitle() {
-		return "Gene Isolation";
-	}
+    public IsolatorRecipeCategory() {
+        this.arrowAnimated = GeneticsJeiPlugin.drawables.createArrowAnimated(56);
+    }
 
-	@Override
-	public String getModName() {
-		return Genetics.instance.getModId();
-	}
+    @Override
+    public RecipeType<IsolatorRecipeWrapper> getRecipeType() {
+        return RECIPE_TYPE;
+    }
 
-	@Override
-	public IDrawable getBackground() {
-		return GeneticsJeiPlugin.guiHelper.createBlankDrawable(130, 60);
-	}
+    @Override
+    public Component getTitle() {
+        return Component.literal("Gene Isolation");
+    }
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public void drawExtras(Minecraft minecraft) {
-		IDrawable arrow = GeneticsJeiPlugin.drawables.getArrow();
-		arrow.draw(minecraft, 69, 25);
-		arrowAnimated.draw(minecraft, 69, 25);
+    @Override
+    public IDrawable getBackground() {
+        return GeneticsJeiPlugin.guiHelper.createBlankDrawable(130, 60);
+    }
 
-		String randomText = "(Random)";
-		int textWidth = minecraft.fontRenderer.getStringWidth(randomText);
-		minecraft.fontRenderer.drawString(randomText, 102 - (textWidth / 2), 45, Color.gray.getRGB());
-	}
+    @Override
+    public IDrawable getIcon() {
+        return null;
+    }
 
-	@Override
-	public void setRecipe(IRecipeLayout recipeLayout, IsolatorRecipeWrapper recipeWrapper, IIngredients ingredients) {
-		IDrawable tank = GeneticsJeiPlugin.drawables.getTank();
-		IDrawable tankOverlay = GeneticsJeiPlugin.drawables.getTankOverlay();
-		IGuiFluidStackGroup fluidStacks = recipeLayout.getFluidStacks();
-		fluidStacks.init(Isolator.TANK_ETHANOL, true, 1, 1, 16, 58, 100, false, tankOverlay);
-		fluidStacks.setBackground(Isolator.TANK_ETHANOL, tank);
-		fluidStacks.set(ingredients);
+    @Override
+    public void setRecipe(
+            IRecipeLayoutBuilder builder,
+            IsolatorRecipeWrapper recipe,
+            mezz.jei.api.recipe.IFocusGroup focuses
+    ) {
+        builder.addInputSlot(1, 1)
+                .setFluidRenderer(
+                        FluidType.BUCKET_VOLUME,
+                        false,
+                        16,
+                        58
+                )
+                .addIngredient(ForgeTypes.FLUID_STACK, recipe.getEthanol());
 
-		IGuiItemStackGroup itemStacks = recipeLayout.getItemStacks();
-		itemStacks.init(0, true, 22, 0);
-		itemStacks.init(1, true, 42, 21);
-		itemStacks.init(2, true, 22, 42);
-		itemStacks.init(3, false, 92, 21);
-		itemStacks.set(ingredients);
+        builder.addInputSlot(22, 0)
+                .addIngredient(VanillaTypes.ITEM_STACK, recipe.getInput());
 
-		IDrawable slot = GeneticsJeiPlugin.guiHelper.getSlotDrawable();
-		for (int i = 0; i <= 3; i++) {
-			itemStacks.setBackground(i, slot);
-		}
-	}
+        builder.addInputSlot(42, 21)
+                .addIngredient(VanillaTypes.ITEM_STACK, recipe.getEmptySequencer());
+
+        builder.addInputSlot(22, 42)
+                .addIngredient(VanillaTypes.ITEM_STACK, recipe.getEnzyme());
+
+        builder.addOutputSlot(92, 21)
+                .addIngredient(VanillaTypes.ITEM_STACK, recipe.getOutput());
+    }
+
+    @Override
+    public void draw(
+            IsolatorRecipeWrapper recipe,
+            IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY
+    ) {
+        IDrawable arrow = GeneticsJeiPlugin.drawables.getArrow();
+        arrow.draw(guiGraphics, 69, 25);
+        arrowAnimated.draw(guiGraphics, 69, 25);
+
+        Minecraft minecraft = Minecraft.getInstance();
+        String randomText = "(Random)";
+        int textWidth = minecraft.font.width(randomText);
+
+        guiGraphics.drawString(
+                minecraft.font,
+                randomText,
+                102 - (textWidth / 2),
+                45,
+                0x808080
+        );
+
+        String lossText = String.format(
+                "Loss: %.0f%%",
+                IsolatorLogic.TARGET_LOSS_CHANCE * 100
+        );
+
+        guiGraphics.drawString(
+                minecraft.font,
+                lossText,
+                42,
+                0,
+                0x808080
+        );
+    }
 }
