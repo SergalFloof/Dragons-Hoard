@@ -66,9 +66,6 @@ public final class FluidRegistration {
 	public static final FluidEntry ICE = register(
 			"ice", 175, 242, 255, 520, 1000, 265, 0, false);
 
-	public static final FluidEntry JUICE = register(
-			"juice", 168, 201, 114, 1000, 1000, 295, 0, false);
-
 	public static final FluidEntry MILK = register(
 			"milk", 255, 255, 255, 1030, 3000, 295, 0, false);
 
@@ -160,18 +157,6 @@ public final class FluidRegistration {
 					);
 		}
 
-		Fluid juice = Fluids.JUICE.getFluid();
-		if (juice != null) {
-			FuelManager.bronzeEngineFuel.put(
-					juice,
-					new EngineBronzeFuel(
-							juice,
-							Constants.ENGINE_FUEL_VALUE_JUICE,
-							Constants.ENGINE_CYCLE_DURATION_JUICE,
-							1
-							)
-					);
-		}
 	}
 
 	private static FluidEntry register(

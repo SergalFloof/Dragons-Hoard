@@ -33,7 +33,10 @@ public class FluidType {
     private BinnieFluid registeredFluid;
 
     public FluidType(String identifier, String unlocalizedName, int color) {
-        this.identifier = Constants.MOD_ID + "." + identifier;
+    	this.identifier = new ResourceLocation(
+    	        Constants.MOD_ID,
+    	        identifier
+    	).toString();
         this.unlocalizedName = unlocalizedName.toLowerCase();
         this.color = color;
         this.containerColor = color;
