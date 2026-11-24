@@ -39,6 +39,14 @@ public final class ExtraTreesBlockRegistration {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
     }
+    
+    public static <I extends Item> I registerItem(
+            String name,
+            I item
+    ) {
+        ITEMS.register(name, () -> item);
+        return item;
+    }
 
     public static <B extends Block, I extends Item> I register(
             String name,
