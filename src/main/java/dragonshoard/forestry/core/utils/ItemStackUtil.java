@@ -408,6 +408,7 @@ public abstract class ItemStackUtil {
             case "sand" -> "forge:sand";
             case "stickWood" -> "forge:rods/wooden";
             case "stone" -> "forge:stone";
+            case "cobblestone" -> "forge:cobblestone";
             case "dirt" -> "forge:dirt";
             case "blockGlass" -> "forge:glass";
             case "chestWood" -> "forge:chests/wooden";

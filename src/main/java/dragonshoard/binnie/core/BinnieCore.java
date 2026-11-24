@@ -36,7 +36,7 @@ public final class BinnieCore extends AbstractMod {
             new ManagerGenetics();
 
     public static final ManagerLiquid LIQUID =
-            new ManagerLiquid();
+            Binnie.LIQUID;
 
     private static BinnieCore instance;
 
