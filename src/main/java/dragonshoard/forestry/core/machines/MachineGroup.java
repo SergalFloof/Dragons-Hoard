@@ -1,8 +1,7 @@
-
 package dragonshoard.forestry.core.machines;
 
-import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.registration.MachineRegistration;
 
 import javax.annotation.Nullable;
@@ -11,9 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MachineGroup {
-
-    @Nullable
-    private final AbstractMod mod;
 
     private final String modId;
     private final String uid;
@@ -24,26 +20,8 @@ public class MachineGroup {
     private final BlockMachine block;
 
     public MachineGroup(
-            AbstractMod mod,
-            String uid,
-            String blockName,
-            IMachineType[] types
-    ) {
-        this(mod.getModId(), mod, uid, blockName, types);
-    }
-
-    public MachineGroup(
             String modId,
-            String uid,
-            String blockName,
-            IMachineType[] types
-    ) {
-        this(modId, null, uid, blockName, types);
-    }
-
-    private MachineGroup(
-            String modId,
-            @Nullable AbstractMod mod,
+            IProxyCore proxy,
             String uid,
             String blockName,
             IMachineType[] types
@@ -52,7 +30,6 @@ public class MachineGroup {
         this.packagesID = new LinkedHashMap<>();
 
         this.modId = modId;
-        this.mod = mod;
         this.uid = uid;
 
         createPackages(types);
@@ -68,14 +45,23 @@ public class MachineGroup {
                     blockName,
                     this.block
             );
-        } else if (mod != null) {
-            mod.getProxy().registerBlock(this.block);
-            mod.getProxy().registerItem(new ItemMachine(this.block));
+        } else if (proxy != null) {
+            proxy.registerBlock(this.block);
+            proxy.registerItem(new ItemMachine(this.block));
         } else {
             throw new IllegalArgumentException(
                     "No machine registration available for mod ID: " + modId
             );
         }
+    }
+
+    public MachineGroup(
+            String modId,
+            String uid,
+            String blockName,
+            IMachineType[] types
+    ) {
+        this(modId, null, uid, blockName, types);
     }
 
     private void createPackages(IMachineType[] types) {
@@ -124,10 +110,5 @@ public class MachineGroup {
 
     public String getModId() {
         return this.modId;
-    }
-
-    @Nullable
-    public AbstractMod getMod() {
-        return this.mod;
     }
 }

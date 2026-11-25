@@ -5,6 +5,7 @@ import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
 import dragonshoard.forestry.core.gui.database.DatabaseConstants;
@@ -45,37 +46,37 @@ public class WindowBotanistDatabase extends WindowAbstractDatabase {
     protected void addTabs() {
         new PageSpeciesOverview(
                 getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Botany.instance, "species.overview")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "species.overview")
         );
 
         new PageSpeciesFlowerGenome(
                 getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Botany.instance, "genome.title")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "genome.title")
         );
 
         new PageSpeciesClassification(
                 getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Botany.instance, "species.classification")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "species.classification")
         );
 
         new PageSpeciesResultant(
                 getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Botany.instance, "species.resultant")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "species.resultant")
         );
 
         new PageSpeciesMutations(
                 getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Botany.instance, "species.further")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "species.further")
         );
 
         new PageBranchOverview(
                 getInfoPages(Mode.BRANCHES),
-                new DatabaseTab(Botany.instance, "branches.overview")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "branches.overview")
         );
 
         new PageBranchSpecies(
                 getInfoPages(Mode.BRANCHES),
-                new DatabaseTab(Botany.instance, "branches.species")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "branches.species")
         );
 
         createMode(
@@ -99,18 +100,18 @@ public class WindowBotanistDatabase extends WindowAbstractDatabase {
 
         new PageColorMixResultant(
                 getInfoPages(FlowerMode.Color),
-                new DatabaseTab(Botany.instance, "color.resultant")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "color.resultant")
         );
 
         new PageColorMix(
                 getInfoPages(FlowerMode.Color),
-                new DatabaseTab(Botany.instance, "color.further")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "color.further")
         );
 
         new PageBreeder(
                 getInfoPages(Mode.BREEDER),
                 getUsername(),
-                new DatabaseTab(Botany.instance, "breeder")
+                new DatabaseTab(Constants.BOTANY_MOD_ID, "breeder")
         );
     }
 

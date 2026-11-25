@@ -67,12 +67,13 @@ public class ModuleMachine extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
-        MachineGroup machineGroup = new MachineGroup(
-                ExtraTrees.instance,
-                "machine",
-                "machine",
-                ExtraTreeMachine.values()
-        );
+    	MachineGroup machineGroup = new MachineGroup(
+    	        Constants.EXTRA_TREES_MOD_ID,
+    	        ExtraTrees.instance.getProxy(),
+    	        "machine",
+    	        "machine",
+    	        ExtraTreeMachine.values()
+    	);
 
         blockMachine = machineGroup.getBlock();
 

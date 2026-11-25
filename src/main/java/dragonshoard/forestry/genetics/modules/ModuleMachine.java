@@ -99,37 +99,37 @@ public class ModuleMachine extends BlankForestryModule {
     public void preInit() {
 
         spriteSequencer = new ValidatorSprite(
-                Genetics.instance,
+        		Constants.GENETICS_MOD_ID,
                 "validator/sequencer.0",
                 "validator/sequencer.1"
         );
 
         spriteSerum = new ValidatorSprite(
-                Genetics.instance,
+        		Constants.GENETICS_MOD_ID,
                 "validator/serum.0",
                 "validator/serum.1"
         );
 
         spriteEnzyme = new ValidatorSprite(
-                Genetics.instance,
+        		Constants.GENETICS_MOD_ID,
                 "validator/enzyme.0",
                 "validator/enzyme.1"
         );
 
         spriteDye = new ValidatorSprite(
-                Genetics.instance,
+        		Constants.GENETICS_MOD_ID,
                 "validator/dye.0",
                 "validator/dye.1"
         );
 
         spriteNugget = new ValidatorSprite(
-                Genetics.instance,
+        		Constants.GENETICS_MOD_ID,
                 "validator/nugget.0",
                 "validator/nugget.1"
         );
 
         spriteBacteria = new ValidatorSprite(
-                Genetics.instance,
+        		Constants.GENETICS_MOD_ID,
                 "validator/bacteria.0",
                 "validator/bacteria.1"
         );
@@ -302,25 +302,28 @@ public class ModuleMachine extends BlankForestryModule {
     
     @Override
     public void registerItemsAndBlocks() {
-        packageGenetic = new MachineGroup(
-                Genetics.instance,
-                "machine",
-                "machine",
-                GeneticMachine.values()
-        );
+    	packageGenetic = new MachineGroup(
+    	        Constants.GENETICS_MOD_ID,
+    	        Genetics.instance.getProxy(),
+    	        "machine",
+    	        "machine",
+    	        GeneticMachine.values()
+    	);
 
-        packageLabMachine = new MachineGroup(
-                Genetics.instance,
-                "machine.lab_machine",
-                "lab_machine",
-                LaboratoryMachine.values()
-        );
+    	packageLabMachine = new MachineGroup(
+    	        Constants.GENETICS_MOD_ID,
+    	        Genetics.instance.getProxy(),
+    	        "machine.lab_machine",
+    	        "lab_machine",
+    	        LaboratoryMachine.values()
+    	);
 
-        packageAdvGenetic = new MachineGroup(
-                Genetics.instance,
-                "machine.adv_machine",
-                "adv_machine",
-                AdvGeneticMachine.values()
-        );
+    	packageAdvGenetic = new MachineGroup(
+    	        Constants.GENETICS_MOD_ID,
+    	        Genetics.instance.getProxy(),
+    	        "machine.adv_machine",
+    	        "adv_machine",
+    	        AdvGeneticMachine.values()
+    	);
     }
 }

@@ -22,6 +22,7 @@ import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
 import dragonshoard.forestry.api.lepidopterology.ILepidopteristTracker;
 import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.Tolerance;
@@ -34,8 +35,8 @@ import java.util.TreeSet;
 
 public class MothBreedingSystem extends BreedingSystem {
 	public MothBreedingSystem() {
-		this.iconUndiscovered = ForestryResourceManager.getInstance().getItemSprite(ExtraTrees.instance, "icon/undiscovered_moth");
-		this.iconDiscovered = ForestryResourceManager.getInstance().getItemSprite(ExtraTrees.instance, "icon/discovered_moth");
+		this.iconUndiscovered = ForestryResourceManager.getInstance().getItemSprite(Constants.EXTRA_TREES_MOD_ID, "icon/undiscovered_moth");
+		this.iconDiscovered = ForestryResourceManager.getInstance().getItemSprite(Constants.EXTRA_TREES_MOD_ID, "icon/discovered_moth");
 	}
 
 	@Override

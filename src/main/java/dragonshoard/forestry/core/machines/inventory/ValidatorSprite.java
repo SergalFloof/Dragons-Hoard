@@ -1,7 +1,6 @@
 package dragonshoard.forestry.core.machines.inventory;
 
 import dragonshoard.forestry.core.render.ForestrySprite;
-import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 
 import java.util.ArrayList;
@@ -11,10 +10,6 @@ public class ValidatorSprite {
 
 	private final List<ForestrySprite> spritesInput;
 	private final List<ForestrySprite> spritesOutput;
-
-	public ValidatorSprite(final AbstractMod mod, final String pathInput, final String pathOutput) {
-		this(mod.getModId(), pathInput, pathOutput);
-	}
 
 	public ValidatorSprite(final String modId, final String pathInput, final String pathOutput) {
 		this.spritesInput = new ArrayList<>();

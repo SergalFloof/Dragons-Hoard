@@ -9,6 +9,7 @@ import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
@@ -57,43 +58,43 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
     protected void addTabs() {
         new PageSpeciesOverview(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(ExtraTrees.instance, "species.overview")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "species.overview")
         );
 
         new PageSpeciesTreeGenome(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(ExtraTrees.instance, "species.genome")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "species.genome")
         );
 
         new PageSpeciesClassification(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(ExtraTrees.instance, "species.classification")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "species.classification")
         );
 
         new PageSpeciesResultant(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(ExtraTrees.instance, "species.resultant")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "species.resultant")
         );
 
         new PageSpeciesMutations(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(ExtraTrees.instance, "species.further")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "species.further")
         );
 
         new PageBranchOverview(
                 this.getInfoPages(Mode.BRANCHES),
-                new DatabaseTab(ExtraTrees.instance, "branches.overview")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "branches.overview")
         );
 
         new PageBranchSpecies(
                 this.getInfoPages(Mode.BRANCHES),
-                new DatabaseTab(ExtraTrees.instance, "branches.species")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "branches.species")
         );
 
         new PageBreeder(
                 this.getInfoPages(Mode.BREEDER),
                 this.getUsername(),
-                new DatabaseTab(ExtraTrees.instance, "breeder")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "breeder")
         );
 
         this.createMode(
@@ -148,29 +149,29 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
 
         new PageFruit(
                 this.getInfoPages(TreeMode.FRUIT),
-                new DatabaseTab(ExtraTrees.instance, "fruit.natural"),
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "fruit.natural"),
                 true
         );
 
         new PageFruit(
                 this.getInfoPages(TreeMode.FRUIT),
-                new DatabaseTab(ExtraTrees.instance, "fruit.potential"),
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "fruit.potential"),
                 false
         );
 
         new PageWood(
                 this.getInfoPages(TreeMode.WOOD),
-                new DatabaseTab(ExtraTrees.instance, "wood.natural")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "wood.natural")
         );
 
         new PagePlanksOverview(
                 this.getInfoPages(TreeMode.PLANKS),
-                new DatabaseTab(ExtraTrees.instance, "planks.overview")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "planks.overview")
         );
 
         new PagePlanksTrees(
                 this.getInfoPages(TreeMode.PLANKS),
-                new DatabaseTab(ExtraTrees.instance, "planks.natural")
+                new DatabaseTab(Constants.EXTRA_TREES_MOD_ID, "planks.natural")
         );
     }
 

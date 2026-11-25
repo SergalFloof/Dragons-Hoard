@@ -2,6 +2,7 @@
 package dragonshoard.forestry.genetics.core;
 
 import dragonshoard.forestry.api.core.gui.IForestryTexture;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.render.ForestrySprite;
@@ -37,7 +38,7 @@ public enum GeneticsTexture implements IForestryTexture {
     public ForestryResource getTexture() {
         if (resource == null) {
             resource = ForestryResourceManager.getInstance()
-                    .getPNG(Genetics.instance, type, texture);
+                    .getPNG(Constants.GENETICS_MOD_ID, type, texture);
         }
 
         return resource;

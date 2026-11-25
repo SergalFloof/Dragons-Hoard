@@ -13,6 +13,7 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.Constants;
 
 import net.minecraft.world.entity.player.Player;
 
@@ -49,7 +50,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesOverview(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.species.overview"
                 )
         );
@@ -57,7 +58,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesClassification(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.species.classification"
                 )
         );
@@ -65,7 +66,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesImage(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.species.specimen"
                 )
         );
@@ -73,7 +74,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesResultant(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.species.resultant"
                 )
         );
@@ -81,7 +82,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesMutations(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.species.further"
                 )
         );
@@ -89,7 +90,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageBranchOverview(
                 this.getInfoPages(Mode.BRANCHES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.branches.overview"
                 )
         );
@@ -97,7 +98,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageBranchSpecies(
                 this.getInfoPages(Mode.BRANCHES),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.branches.species"
                 )
         );
@@ -106,7 +107,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
                 this.getInfoPages(Mode.BREEDER),
                 this.getUsername(),
                 new DatabaseTab(
-                        ExtraTrees.instance,
+                        Constants.EXTRA_TREES_MOD_ID,
                         "butterfly.breeder"
                 )
         );

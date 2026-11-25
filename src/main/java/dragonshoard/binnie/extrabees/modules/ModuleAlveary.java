@@ -35,12 +35,13 @@ public class ModuleAlveary implements IForestryModule {
 
     @Override
     public void preInit() {
-        machineGroup = new MachineGroup(
-                ExtraBees.instance,
-                "alveary",
-                "alveary",
-                ExtraBeeMachines.values()
-        );
+    	machineGroup = new MachineGroup(
+    	        Constants.EXTRA_BEES_MOD_ID,
+    	        ExtraBees.instance.getProxy(),
+    	        "alveary",
+    	        "alveary",
+    	        ExtraBeeMachines.values()
+    	);
 
         blockAlveary = machineGroup.getBlock();
     }

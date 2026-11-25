@@ -26,6 +26,7 @@ import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
 import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.BreedingSystem;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.gui.geometry.Point;
@@ -67,9 +68,9 @@ public class TreeBreedingSystem extends BreedingSystem implements ITreeBreedingS
         this.discoveredPlanks = new UniqueItemStackSet();
 
         this.iconUndiscovered = ForestryResourceManager.getInstance()
-                .getItemSprite(Genetics.instance, "icon/undiscovered_tree");
+                .getItemSprite(Constants.GENETICS_MOD_ID, "icon/undiscovered_tree");
         this.iconDiscovered = ForestryResourceManager.getInstance()
-                .getItemSprite(Genetics.instance, "icon/discovered_tree");
+                .getItemSprite(Constants.GENETICS_MOD_ID, "icon/discovered_tree");
     }
 
     @Override

@@ -3,6 +3,7 @@ package dragonshoard.binnie.extratrees.core;
 
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.forestry.api.core.gui.IForestryTexture;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.render.ResourceType;
@@ -36,7 +37,7 @@ public enum ExtraTreeTexture implements IForestryTexture {
         if (this.resource == null) {
             this.resource = ForestryResourceManager.getInstance()
                     .getPNG(
-                            ExtraTrees.instance,
+                    		Constants.EXTRA_TREES_MOD_ID,
                             this.type,
                             this.texture
                     );
