@@ -273,6 +273,7 @@ public void registerItemsAndBlocks() {
                 );
             }
         }
+        AlleleHelper.getInstance();
 
         FlowerColorMutations.registerFlowerColorAlleles();
         FlowerDefinition.initFlowers();
