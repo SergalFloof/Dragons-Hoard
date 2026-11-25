@@ -181,8 +181,4 @@
 			extraBees = true
 			#Enables the Extra Trees module.
 			extraTrees = true
-			#Enables the Botany module.
-			botany = true
-			#Enables the Genetics module.
-			genetics = true
 

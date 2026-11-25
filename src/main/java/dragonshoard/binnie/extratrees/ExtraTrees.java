@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extratrees;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.extratrees.blocks.decor.BlockHedgeRegistration;
 import dragonshoard.binnie.extratrees.config.ConfigurationMain;
 import dragonshoard.binnie.extratrees.genetics.MothBreedingSystem;
@@ -144,6 +143,6 @@ public class ExtraTrees extends BlankModuleContainer {
 
     @Override
     public boolean isAvailable() {
-        return BinnieCore.isExtraTreesActive();
+        return true;
     }
 }

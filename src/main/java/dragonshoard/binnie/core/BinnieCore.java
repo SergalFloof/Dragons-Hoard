@@ -9,18 +9,10 @@ import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
-import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
-import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
-import dragonshoard.forestry.core.machines.storage.ModuleStorage;
-import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.core.proxy.Proxies;
-import dragonshoard.forestry.core.items.ModuleItems;
-
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -30,8 +22,7 @@ public final class BinnieCore extends AbstractMod {
     /*
      * Shared managers formerly held by Binnie.java.
      */
-    public static final ManagerGenetics GENETICS =
-            new ManagerGenetics();
+    
 
     private static BinnieCore instance;
 
@@ -84,24 +75,10 @@ public final class BinnieCore extends AbstractMod {
     @Override
     protected void registerModules() {
 
-        // Register the shared Forestry/Binnie managers.
-        for (ForestryManagerBase manager :
-                ForestryManagerBase.getManagers()) {
-            addModule(manager);
-        }
-
-        // Register Binnie Core modules.
-        addModule(new ModuleCraftGUI());
-        addModule(new ModuleStorage());
-        addModule(new ModuleItems());
+ 
 
         if (isExtraBeesActive()) {
             addModule(new ExtraBeesIntegration());
-        }
-
-        // Register Binnie Core machine error definitions.
-        for (CoreErrorCode errorCode : CoreErrorCode.values()) {
-            ErrorStateRegistry.registerErrorState(errorCode);
         }
     }
 

@@ -2,7 +2,6 @@ package dragonshoard.forestry.botany.tile;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
@@ -10,11 +9,11 @@ import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
-import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
 import dragonshoard.forestry.api.botany.genetics.IFlowerType;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IPollinatable;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
@@ -29,7 +28,6 @@ import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
 import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -38,9 +36,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -133,7 +129,11 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
         }
 
         if (tag.contains(TAG_CATERPILLAR, CompoundTag.TAG_COMPOUND)
-                && BinnieCore.isLepidopteryActive()) {
+        		&& ForestryAPI.moduleManager != null
+                && ForestryAPI.moduleManager.isModuleEnabled(
+                        "forestry",
+                        "lepidopterology"
+                )) {
             matureTime = tag.getInt(TAG_CATERPILLAR_TIME);
             caterpillar = ButterflyManager.butterflyRoot.getMember(
                     tag.getCompound(TAG_CATERPILLAR)
@@ -715,7 +715,11 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
             double y,
             double z
     ) {
-        if (BinnieCore.isLepidopteryActive()) {
+    	if (ForestryAPI.moduleManager != null
+                && ForestryAPI.moduleManager.isModuleEnabled(
+                        "forestry",
+                        "lepidopterology"
+                )) {
             ButterflyManager.butterflyRoot.spawnButterflyInWorld(
                     level,
                     butterfly.copy(),

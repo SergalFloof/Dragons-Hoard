@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.genetics.machine.acclimatiser;
 
-import dragonshoard.binnie.core.BinnieCore;
+import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
@@ -188,7 +188,11 @@ public class Acclimatiser {
     }
 
     public static void setupRecipes() {
-        if (BinnieCore.isApicultureActive()) {
+    	if (ForestryAPI.moduleManager != null
+    	        && ForestryAPI.moduleManager.isModuleEnabled(
+    	                "forestry",
+    	                "apiculture"
+    	        )) {
             addTolerance(
                     EnumBeeChromosome.HUMIDITY_TOLERANCE,
                     ToleranceType.Humidity
@@ -200,7 +204,11 @@ public class Acclimatiser {
             );
         }
 
-        if (BinnieCore.isLepidopteryActive()) {
+    	if (ForestryAPI.moduleManager != null
+    	        && ForestryAPI.moduleManager.isModuleEnabled(
+    	                "forestry",
+    	                "lepidopterology"
+    	        )) {
             addTolerance(
                     EnumButterflyChromosome.HUMIDITY_TOLERANCE,
                     ToleranceType.Humidity

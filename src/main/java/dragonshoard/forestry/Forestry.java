@@ -33,9 +33,11 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.config.GameMode;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.errors.ErrorStateRegistry;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandler;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.storage.ModuleStorage;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.network.PacketHandler;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.render.ColourProperties;
@@ -107,6 +109,8 @@ import dragonshoard.forestry.core.gui.ContainerNaturalistInventory;
 import dragonshoard.forestry.core.gui.GuiNaturalistInventory;
 import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
+import dragonshoard.forestry.core.items.ModuleItems;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.core.machines.storage.GuiCompartment;
 import dragonshoard.forestry.core.utils.FactoryDiagnostics;
@@ -118,13 +122,18 @@ import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
+import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 
 public class Forestry {
 
 	public static Forestry instance;
 
-	// Forestry owns the single machine manager used by all machine groups.
 	public static final ManagerMachine MACHINE = new ManagerMachine();
+	public static final ManagerGenetics GENETICS = new ManagerGenetics();
+	private static final ModuleStorage STORAGE = new ModuleStorage();
+	private static final ModuleCraftGUI CRAFT_GUI = new ModuleCraftGUI();
+	private static final ModuleItems ITEMS = new ModuleItems();
 
 	@Nullable
 	private File configFolder;
@@ -165,6 +174,11 @@ public class Forestry {
 		ClimateManager.stateHelper = ClimateStateHelper.INSTANCE;
 
 		EnumErrorCode.init();
+		
+		// Register the shared Binnie Core machine error definitions.
+		for (CoreErrorCode errorCode : CoreErrorCode.values()) {
+		    ErrorStateRegistry.registerErrorState(errorCode);
+		}
 
 		// Configuration.
 		configFolder = FMLPaths.CONFIGDIR.get()
@@ -315,7 +329,21 @@ public class Forestry {
 					ModuleManager.getInternalHandler();
 
 			handler.runPreInit(FMLEnvironment.dist);
+			STORAGE.preInit();
+			CRAFT_GUI.preInit();
+
+			for (ForestryManagerBase manager : ForestryManagerBase.getManagers()) {
+			    manager.preInit();
+			}
+
 			handler.runInit();
+			
+			STORAGE.init();
+			CRAFT_GUI.init();
+
+			for (ForestryManagerBase manager : ForestryManagerBase.getManagers()) {
+			    manager.init();
+			}
 
 			AdvancementManager.registerTriggers();
 
@@ -491,7 +519,14 @@ public class Forestry {
 	 * Runs after the other mod initialization stages have completed.
 	 */
 	private void loadComplete(FMLLoadCompleteEvent event) {
-		ModuleManager.getInternalHandler().runPostInit();
+	    ModuleManager.getInternalHandler().runPostInit();
+	    ITEMS.postInit();
+	    STORAGE.postInit();
+	    CRAFT_GUI.postInit();
+
+	    for (ForestryManagerBase manager : ForestryManagerBase.getManagers()) {
+	        manager.postInit();
+	    }
 	}
 
 	@SubscribeEvent
