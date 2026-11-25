@@ -43,6 +43,7 @@ import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.cultivation.ModuleCultivation;
 import dragonshoard.forestry.food.ModuleFood;
 import dragonshoard.forestry.genetics.CreativeTabGenetics;
+import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
@@ -186,6 +187,7 @@ public class Forestry {
 				);
 		
 		new Botany(modEventBus);
+		new Genetics(modEventBus);
 
 		/*
 		 * Module setup must happen during construction, before Forge fires

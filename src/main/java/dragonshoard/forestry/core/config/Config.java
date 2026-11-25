@@ -42,8 +42,6 @@ public class Config {
  // Binnie module settings
     public static boolean extraBees = true;
     public static boolean extraTrees = true;
-    public static boolean botany = true;
-    public static boolean genetics = true;
 
     private static final String[] GAME_MODES = {
             "EASY", "NORMAL", "HARD", "OP"
@@ -227,8 +225,6 @@ public class Config {
      // Binnie module settings
         extraBees = COMMON.extraBees.get();
         extraTrees = COMMON.extraTrees.get();
-        botany = COMMON.botany.get();
-        genetics = COMMON.genetics.get();
 
         if (forceRetrogen) {
             Log.info("Enabled force retrogen.");
@@ -471,8 +467,6 @@ public class Config {
      // Binnie module settings
         private final ForgeConfigSpec.BooleanValue extraBees;
         private final ForgeConfigSpec.BooleanValue extraTrees;
-        private final ForgeConfigSpec.BooleanValue botany;
-        private final ForgeConfigSpec.BooleanValue genetics;
 
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionBlacklist;
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionWhitelist;
@@ -746,12 +740,6 @@ public class Config {
 
             builder.comment("Enables the Extra Trees module.");
             extraTrees = builder.define("extraTrees", true);
-
-            builder.comment("Enables the Botany module.");
-            botany = builder.define("botany", true);
-
-            builder.comment("Enables the Genetics module.");
-            genetics = builder.define("genetics", true);
 
             builder.pop();
 

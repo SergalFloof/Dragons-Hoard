@@ -97,8 +97,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -123,8 +123,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -150,8 +150,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -177,8 +177,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -204,8 +204,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -231,8 +231,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -258,8 +258,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -284,8 +284,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -310,8 +310,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -336,8 +336,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -364,8 +364,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 			species.setTemperature(EnumTemperature.NORMAL);
 			species.setRarity(0.0015F);
@@ -392,8 +392,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -420,8 +420,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -447,8 +447,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -474,8 +474,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -501,8 +501,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -529,8 +529,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -555,8 +555,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -583,8 +583,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -610,8 +610,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -637,8 +637,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -665,8 +665,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -691,8 +691,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -717,8 +717,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -742,8 +742,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -768,8 +768,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	RedBanana("musa", "rubra", EnumLeafType.PALM, new Color(0xA1CD8E), new Color(0x44E500), EnumSaplingType.Default, EnumETLog.Banana, new Color(0x85924F)) {
@@ -785,8 +785,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Plantain("musa", "paradisiaca", EnumLeafType.PALM, new Color(0xA1CD8E), new Color(0x44E500), EnumSaplingType.Default, EnumETLog.Banana, new Color(0x85924F)) {
@@ -804,8 +804,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Butternut("juglans", "cinerea", EnumLeafType.DECIDUOUS, new Color(0x82B58C), new Color(0x82DD8C), EnumSaplingType.Default, EnumETLog.Butternut, new Color(0xB7ADA0)) {
@@ -824,9 +824,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -850,7 +850,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 		}
 	},
@@ -882,9 +882,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 	},
@@ -902,9 +902,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Beech("fagus", "sylvatica", EnumLeafType.DECIDUOUS, new Color(0x83A04C), new Color(0x83C64C), EnumSaplingType.Default, EnumETLog.Beech, new Color(0xB2917E)) {
@@ -922,8 +922,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -945,8 +945,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -968,8 +968,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Yew("taxus", "baccata", EnumLeafType.CONIFERS, new Color(0x948A4D), new Color(0x94AE4D), EnumSaplingType.Default, EnumETLog.Yew, new Color(0xD1BBC1)) {
@@ -1029,8 +1029,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -1053,8 +1053,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -1076,8 +1076,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 		}
 	},
 	Hawthorn("crataegus", "monogyna", EnumLeafType.DECIDUOUS, new Color(0x6BA84A), new Color(0x98B77B), EnumSaplingType.Default, EnumETLog.Hawthorn, new Color(0x5F5745)) {
@@ -1093,8 +1093,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Pecan("carya", "illinoinensis", EnumLeafType.DECIDUOUS, new Color(0x85B674), new Color(0x2C581B), EnumSaplingType.Default, EnumETLog.Hickory, new Color(0x3E3530)) {
@@ -1113,9 +1113,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -1139,8 +1139,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 		}
 	},
 	Elder("sambucus", "nigra", EnumLeafType.DECIDUOUS, new Color(0xAEB873), new Color(0xE0E7BD), EnumSaplingType.Default, EnumETLog.Elder, new Color(0xD8B874)) {
@@ -1158,8 +1158,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
@@ -1183,8 +1183,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 	},
@@ -1204,8 +1204,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Sallow("salix", "caprea", EnumLeafType.WILLOW, new Color(0xAEB323), new Color(0xB7EC25), EnumSaplingType.Default, EnumForestryWoodType.WILLOW, new Color(0xA19A95)) {
@@ -1222,8 +1222,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 	},
@@ -1244,9 +1244,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -1295,8 +1295,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -1319,8 +1319,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 	},
@@ -1366,7 +1366,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Locust("robinia", "pseudoacacia", EnumLeafType.DECIDUOUS, new Color(0x887300), new Color(0x887300), EnumSaplingType.Default, EnumETLog.Locust, new Color(0xADACBC)) {
@@ -1382,8 +1382,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 	},
@@ -1405,8 +1405,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -1429,9 +1429,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -1454,7 +1454,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Brazilwood("caesalpinia", "echinata", EnumLeafType.JUNGLE, new Color(0x607459), new Color(0x607459), EnumSaplingType.Default, EnumETLog.Brazilwood, new Color(0x9E8068)) {
@@ -1473,7 +1473,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Logwood("haematoxylum", "campechianum", EnumLeafType.JUNGLE, new Color(0x889F6B), new Color(0x889F6B), EnumSaplingType.Default, EnumETLog.Logwood, new Color(0xF9E2D2)) {
@@ -1491,7 +1491,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Rosewood("dalbergia", "latifolia", EnumLeafType.JUNGLE, new Color(0x879B22), new Color(0x879B22), EnumSaplingType.Default, EnumETLog.Rosewood, new Color(0x998666)) {
@@ -1508,7 +1508,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Purpleheart("peltogyne", "spp", EnumLeafType.JUNGLE, new Color(0x778F55), new Color(0x778F55), EnumSaplingType.Default, EnumETLog.Purpleheart, new Color(0x9392A2)) {
@@ -1525,7 +1525,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Iroko("milicia", "excelsa", EnumLeafType.DECIDUOUS, new Color(0xAFC86C), new Color(0xAFC86C), EnumSaplingType.Default, EnumETLog.Iroko, new Color(0x605C5B)) {
@@ -1542,8 +1542,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Gingko("ginkgo", "biloba", EnumLeafType.JUNGLE, new Color(0x719651), new Color(0x719651), EnumSaplingType.Default, EnumETLog.Gingko, new Color(0xADAE9C)) {
@@ -1562,8 +1562,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -1587,8 +1587,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -1613,7 +1613,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	SwampGum("eucalyptus", "grandis", EnumLeafType.JUNGLE, new Color(0xA2C686), new Color(0xA2C686), EnumSaplingType.Default, EnumETLog.Eucalyptus2, new Color(0x867E65)) {
@@ -1632,7 +1632,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Box("boxus", "sempervirens", EnumLeafType.DECIDUOUS, new Color(0x72996D), new Color(0x72996D), EnumSaplingType.Default, EnumETLog.Box, new Color(0xAB6F57)) {
@@ -1649,9 +1649,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 	},
@@ -1673,8 +1673,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -1698,8 +1698,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -1723,8 +1723,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	RainbowGum("eucalyptus", "deglupta", EnumLeafType.JUNGLE, new Color(0xB7F025), new Color(0xB7F025), EnumSaplingType.Default, EnumETLog.Eucalyptus3, new Color(0x6CB03F)) {
@@ -1741,8 +1741,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	PinkIvory("berchemia", "zeyheri", EnumLeafType.DECIDUOUS, new Color(0x7C9159), new Color(0x7C9159), EnumSaplingType.Default, EnumETLog.PinkIvory, new Color(0x7F6554)) {
@@ -1758,8 +1758,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Blackcurrant("ribes", "nigrum", EnumLeafType.DECIDUOUS, new Color(0xA6DA5C), new Color(0xA6DA5C), EnumSaplingType.Shrub, EnumShrubLog.INSTANCE, new Color(0xFFFFFF)) {
@@ -1780,8 +1780,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -1810,8 +1810,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -1839,8 +1839,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 		}
 
@@ -1867,8 +1867,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -1897,8 +1897,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -1927,8 +1927,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -1957,8 +1957,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -1986,8 +1986,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 		}
 
@@ -2014,8 +2014,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 			species.addFruitFamily(ETFruitFamily.BERRY);
 			species.setRarity(0.0025F);
 			species.setGrowthProvider(new ClimateGrowthProvider(EnumTemperature.NORMAL, EnumTolerance.BOTH_1, EnumHumidity.NORMAL, EnumTolerance.NONE));
@@ -2041,8 +2041,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 	},
 	Coconut("cocous", "nucifera", EnumLeafType.PALM, new Color(0x649923), new Color(0x649923), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
@@ -2062,7 +2062,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 		}
 	},
 	Cashew("anacardium", "occidentale", EnumLeafType.JUNGLE, new Color(0xABB962), new Color(0xABB962), EnumSaplingType.Default, EnumVanillaWoodType.JUNGLE, new Color(0x53411A)) {
@@ -2079,8 +2079,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2103,8 +2103,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -2129,8 +2129,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2154,8 +2154,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2180,8 +2180,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2204,8 +2204,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2231,9 +2231,9 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.pomes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -2257,8 +2257,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
 			species.addFruitFamily(ETFruitFamily.CITRUS);
 		}
 
@@ -2284,8 +2284,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.jungle"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2309,8 +2309,8 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		@Override
 		protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.prunes"));
-			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("dragonshoard.forestry.nuts"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+			species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
 		}
 
 		@Override
@@ -2635,7 +2635,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 
 		protected AlleleTemplate() {
 			alleles = TreeManager.treeRoot.getDefaultTemplate();
-			alleles[EnumTreeChromosome.FRUITS.ordinal()] = AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.fruitNone");
+			alleles[EnumTreeChromosome.FRUITS.ordinal()] = AlleleManager.alleleRegistry.getAllele("forestry.fruitNone");
 		}
 
 		protected AlleleTemplate(IAllele[] alleles) {

@@ -3,8 +3,6 @@ package dragonshoard.forestry.genetics;
 
 import com.google.common.base.Preconditions;
 
-import dragonshoard.binnie.core.BinnieCore;
-
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
@@ -160,6 +158,6 @@ public class Genetics extends BlankModuleContainer {
 
     @Override
     public boolean isAvailable() {
-        return BinnieCore.isGeneticsActive();
+        return true;
     }
 }

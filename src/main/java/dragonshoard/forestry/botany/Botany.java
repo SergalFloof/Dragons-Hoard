@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.botany;
 
-import dragonshoard.binnie.core.BinnieCore;
-
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
@@ -102,6 +100,6 @@ public class Botany extends BlankModuleContainer {
 
     @Override
     public boolean isAvailable() {
-        return BinnieCore.isBotanyActive();
+        return true;
     }
 }
