@@ -1,38 +1,30 @@
 
 package dragonshoard.binnie.core;
 
-
 import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
-
 import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.CoreGUI;
-import dragonshoard.forestry.core.gui.IGUID;
-import dragonshoard.forestry.core.proxy.IProxyCore;
-import dragonshoard.forestry.core.proxy.Proxies;
+
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(Constants.CORE_MOD_ID)
-public final class BinnieCore extends AbstractMod {
+public final class BinnieCore {
 
-    /*
-     * Shared managers formerly held by Binnie.java.
-     */
-    
+    private ExtraBeesIntegration extraBeesIntegration;
 
     public BinnieCore() {
-        super();
+        IEventBus modEventBus = FMLJavaModLoadingContext
+                .get()
+                .getModEventBus();
 
-        registerLifecycle(
-                FMLJavaModLoadingContext
-                        .get()
-                        .getModEventBus()
-        );
+        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::loadComplete);
     }
-
 
     public static boolean isApicultureActive() {
         return ForestryAPI.moduleManager != null
@@ -48,34 +40,21 @@ public final class BinnieCore extends AbstractMod {
                 && isApicultureActive();
     }
 
-
-    @Override
-    protected void registerModules() {
-
- 
-
-        if (isExtraBeesActive()) {
-            addModule(new ExtraBeesIntegration());
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        if (!isExtraBeesActive()) {
+            return;
         }
+
+        extraBeesIntegration = new ExtraBeesIntegration();
+
+        extraBeesIntegration.preInit();
+
+        event.enqueueWork(() -> extraBeesIntegration.init());
     }
 
-    @Override
-    public IGUID[] getGUIDs() {
-        return CoreGUI.values();
-    }
-
-    @Override
-    public IProxyCore getProxy() {
-        return Proxies.common;
-    }
-
-    @Override
-    public String getModId() {
-        return Constants.CORE_MOD_ID;
-    }
-
-    @Override
-    public boolean isAvailable() {
-        return true;
+    private void loadComplete(final FMLLoadCompleteEvent event) {
+        if (extraBeesIntegration != null) {
+            extraBeesIntegration.postInit();
+        }
     }
 }
