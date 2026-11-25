@@ -1,12 +1,10 @@
 
 package dragonshoard.forestry.lepidopterology.items;
 
-import java.util.List;
 import java.util.Random;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -15,16 +13,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -34,22 +29,18 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
-import dragonshoard.forestry.api.lepidopterology.IAlleleButterflyCocoon;
 import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
-import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
 import dragonshoard.forestry.api.lepidopterology.IButterflyNursery;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.genetics.ItemGE;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
-import dragonshoard.forestry.core.utils.EntityUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
-import dragonshoard.forestry.lepidopterology.genetics.ButterflyDefinition;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyGenome;
 
 public class ItemButterflyGE extends ItemGE implements ISpriteRegister, IColoredItem {
@@ -81,6 +72,10 @@ public class ItemButterflyGE extends ItemGE implements ISpriteRegister, IColored
     public void addCreativeItems(
             NonNullList<ItemStack> subItems,
             boolean hideSecrets) {
+    	
+    	if (ButterflyManager.butterflyRoot == null) {
+    	    return;
+    	}
 
         if (type == EnumFlutterType.COCOON) {
             for (int age = 0; age < 3; age++) {
