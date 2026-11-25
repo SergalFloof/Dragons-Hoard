@@ -3,7 +3,6 @@ package dragonshoard.forestry.core.proxy;
 
 import java.io.File;
 
-import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.TickHandlerCoreServer;
 import dragonshoard.forestry.core.multiblock.MultiblockServerTickHandler;
 import dragonshoard.forestry.core.blocks.MachinePropertiesTesr;
@@ -17,7 +16,6 @@ import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -52,18 +50,6 @@ public class ProxyCommon extends ModProxy implements IProxy {
 
     public boolean checkTexture(ResourceLocation location) {
         return false;
-    }
-
-    @Override
-    public void openGui(
-            AbstractMod mod,
-            int id,
-            Player player,
-            BlockPos pos
-    ) {
-        throw new UnsupportedOperationException(
-                "GUI opening must be handled by the registered menu system"
-        );
     }
 
     public TextureAtlasSprite getTextureAtlasSprite(ResourceLocation location) {

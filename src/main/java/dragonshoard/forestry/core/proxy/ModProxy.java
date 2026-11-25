@@ -1,11 +1,5 @@
-
 package dragonshoard.forestry.core.proxy;
 
-import javax.annotation.Nullable;
-
-import com.google.common.base.Preconditions;
-
-import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.gui.IGUID;
 
 import net.minecraft.core.BlockPos;
@@ -16,24 +10,7 @@ import net.minecraft.world.level.block.Block;
 
 public class ModProxy implements IModProxy {
 
-    @Nullable
-    private AbstractMod mod;
-
     public ModProxy() {
-    }
-
-    private AbstractMod getMod() {
-        Preconditions.checkState(
-                mod != null,
-                "Mod has not been set"
-        );
-
-        return mod;
-    }
-
-    @Override
-    public void setMod(final AbstractMod mod) {
-        this.mod = mod;
     }
 
     @Override
@@ -71,18 +48,8 @@ public class ModProxy implements IModProxy {
             final Player player,
             final BlockPos pos
     ) {
-        if (getMod().getProxy() instanceof IProxy proxy) {
-            proxy.openGui(
-                    getMod(),
-                    id.ordinal(),
-                    player,
-                    pos
-            );
-            return;
-        }
-
-        throw new IllegalStateException(
-                "The mod proxy does not support GUI opening."
+        throw new UnsupportedOperationException(
+                "GUI opening is handled by the registered menu system."
         );
     }
 

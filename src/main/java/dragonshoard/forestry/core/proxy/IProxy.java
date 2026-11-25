@@ -15,8 +15,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.io.File;
 import java.util.function.Supplier;
 
-import dragonshoard.forestry.core.AbstractMod;
-
 public interface IProxy extends IProxyCore {
 
     boolean isClient();
@@ -26,13 +24,6 @@ public interface IProxy extends IProxyCore {
     File getDirectory();
 
     void bindTexture(ResourceLocation location);
-
-    void openGui(
-        final AbstractMod mod,
-        final int id,
-        final Player player,
-        final BlockPos pos
-    );
 
     Level getWorld();
 
