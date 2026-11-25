@@ -296,7 +296,7 @@ public void registerItemsAndBlocks() {
                     '#', Blocks.WHITE_WOOL,
                     'X', Items.STRING,
                     'V', ModuleGardening.soilMeter,
-                    'Z', 'V', ModuleGardening.soilMeter,
+                    'V', ModuleGardening.soilMeter,
                     'Z', new ItemStack[] {
                             new ItemStack(ModuleGardening.trowelWood),
                             new ItemStack(ModuleGardening.trowelStone),

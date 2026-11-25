@@ -714,7 +714,9 @@ public class ModuleWood extends BlankForestryModule {
 
     @Override
     public void doInit() {
+    	AlleleETFruitDefinition.preInit();
         AlleleETFruitDefinition.init();
+        ETTreeDefinition.preInitTrees();
         ETTreeDefinition.initTrees();
         ExtraTreeMutation.init();
 

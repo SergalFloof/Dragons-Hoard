@@ -135,6 +135,9 @@ public class ModuleArboriculture extends BlankForestryModule {
 
     @Override
     public void preInit() {
+    	TreeDefinition.preInit();
+    	
+    	
         MinecraftForge.EVENT_BUS.register(this);
 
         // The wood blocks are already registered by WoodAccess.
