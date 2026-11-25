@@ -49,6 +49,7 @@ import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;
 import dragonshoard.forestry.arboriculture.items.ItemBlockLeaves;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.Fluids;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.models.baker.DoublePassBakedModel;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.core.utils.RecipeUtil;
@@ -714,6 +715,7 @@ public class ModuleWood extends BlankForestryModule {
 
     @Override
     public void doInit() {
+    	AlleleHelper.getInstance();
     	AlleleETFruitDefinition.preInit();
         AlleleETFruitDefinition.init();
         ETTreeDefinition.preInitTrees();
