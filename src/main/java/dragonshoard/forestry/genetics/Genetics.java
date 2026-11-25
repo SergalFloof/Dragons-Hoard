@@ -9,13 +9,11 @@ import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
-import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
-import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
 import dragonshoard.forestry.genetics.genetics.TreeBreedingSystem;
 import dragonshoard.forestry.genetics.gui.Icons;
@@ -139,11 +137,6 @@ public class Genetics extends BlankModuleContainer {
 
     @Override
     protected void registerModules() {
-    }
-
-    @Override
-    public IGUID[] getGUIDs() {
-        return GeneticsGUI.values();
     }
 
     @Override

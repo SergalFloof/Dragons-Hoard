@@ -3,14 +3,12 @@ package dragonshoard.forestry.botany;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
-import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.botany.genetics.TolerancePh;
-import dragonshoard.forestry.botany.gui.BotanyGUI;
 import dragonshoard.forestry.botany.proxy.Proxy;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
@@ -76,16 +74,6 @@ public class Botany extends BlankModuleContainer {
 
     @Override
     protected void registerModules() {
-    }
-
-    @Override
-    public IGUID[] getGUIDs() {
-        return BotanyGUI.values();
-    }
-
-    @Override
-    public Class<?>[] getConfigs() {
-        return new Class<?>[0];
     }
 
     @Override

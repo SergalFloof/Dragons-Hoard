@@ -1,7 +1,6 @@
 
 package dragonshoard.forestry.core;
 
-import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 
@@ -26,13 +25,6 @@ public abstract class AbstractMod implements IModuleLifecycle {
 
     public abstract boolean isAvailable();
 
-    public IGUID[] getGUIDs() {
-        return new IGUID[0];
-    }
-
-    public Class<?>[] getConfigs() {
-        return new Class<?>[0];
-    }
 
     public abstract IProxyCore getProxy();
 
@@ -84,10 +76,6 @@ public abstract class AbstractMod implements IModuleLifecycle {
         getProxy().setMod(this);
         registerModules();
 
-        for (Class<?> config : getConfigs()) {
-            // Configuration registration is handled by the migrated
-            // configuration system.
-        }
 
         getProxy().preInit();
 

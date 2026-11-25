@@ -7,7 +7,6 @@ import dragonshoard.binnie.extratrees.genetics.MothBreedingSystem;
 import dragonshoard.binnie.extratrees.genetics.gui.analyst.ButterflyAnalystPagePlugin;
 import dragonshoard.binnie.extratrees.genetics.gui.analyst.TreeAnalystPagePlugin;
 import dragonshoard.binnie.extratrees.genetics.gui.analyst.TreeProducePlugin;
-import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
 import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.binnie.extratrees.modules.ModuleWood;
 import dragonshoard.binnie.extratrees.proxy.Proxy;
@@ -20,7 +19,6 @@ import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
-import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
@@ -126,10 +124,6 @@ public class ExtraTrees extends BlankModuleContainer {
     protected void registerModules() {
     }
 
-    @Override
-    public IGUID[] getGUIDs() {
-        return ExtraTreesGUID.values();
-    }
 
     @Override
     public IProxyCore getProxy() {

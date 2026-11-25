@@ -9,11 +9,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Common proxy contract for individual Binnie modules.
+ * Common proxy contract for Forestry module containers.
  *
- * Each module owns its own proxy instance so registrations and
- * network operations retain the correct mod context.
+ * Each module container owns its own proxy instance so registrations
+ * and network operations retain the correct mod context.
  */
+
 public interface IProxyCore extends IModuleLifecycle {
 
     void setMod(AbstractMod mod);
