@@ -249,13 +249,13 @@ public class AlleleHelper implements IAlleleHelper {
     }
 
     public static IAllele getAllele(int number) {
-        return getAllele("dragonshoard.forestry.i" + number + 'd');
+    	return getAllele(Constants.MOD_ID + ".i" + number + 'd');
     }
 
     public static IAllele getAllele(boolean value) {
         return getAllele(value
-                ? "dragonshoard.forestry.boolTrue"
-                : "dragonshoard.forestry.boolFalse");
+                ? Constants.MOD_ID + ".boolTrue"
+                : Constants.MOD_ID + ".boolFalse");
     }
 
     public static IAllele getAllele(String uid) {
@@ -397,7 +397,7 @@ public class AlleleHelper implements IAlleleHelper {
         }
 
         valueName = UID_SEPARATOR.matcher(valueName).replaceAll("");
-        return "dragonshoard.forestry." + key + valueName;
+        return Constants.MOD_ID + "." + key + valueName;
     }
 
     private static String toAlleleDisplay(String key, String valueName) {

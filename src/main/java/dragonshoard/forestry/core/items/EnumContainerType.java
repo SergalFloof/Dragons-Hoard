@@ -65,23 +65,13 @@ public enum EnumContainerType {
     }
 
     public ItemStack getEmpty() {
-        if (this == GLASS || this == CYLINDER) {
-            if (item == null) {
-                throw new IllegalArgumentException(
-                        "Null container item: " + this
-                );
-            }
-
-            return new ItemStack(item);
-        }
-
-        if (emptyItem == null || emptyItem.isEmpty()) {
+        if (item == null) {
             throw new IllegalStateException(
-                    "Empty container item has not been registered for: " + this
+                    "Container item has not been registered for: " + this
             );
         }
 
-        return emptyItem.copy();
+        return new ItemStack(item);
     }
 
     public ItemStack getFilled(Fluid fluid) {

@@ -165,6 +165,8 @@ public class ModuleWood extends BlankForestryModule {
     @Override
     public void registerItemsAndBlocks() {
     	
+    	ExtraTreePlanks.initWoodTypes();
+    	
     	DEFERRED_WOOD_ACCESS.clear();
     	DEFERRED_DECORATIVE_LEAVES.clear();
         MinecraftForge.EVENT_BUS.register(this);
@@ -715,6 +717,7 @@ public class ModuleWood extends BlankForestryModule {
 
     @Override
     public void doInit() {
+    	
     	AlleleHelper.getInstance();
     	
     	if (dragonshoard.forestry.api.genetics.AlleleManager

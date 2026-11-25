@@ -4,6 +4,7 @@ package dragonshoard.forestry.core.genetics;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.config.Constants;
 
 import java.util.Locale;
 
@@ -33,7 +34,7 @@ public enum Tolerance {
 
     Tolerance(int lowerBound, int upperBound) {
         this.bounds = new int[]{lowerBound, upperBound};
-        this.uid = "dragonshoard.forestry.tolerance" + capitalize(toString());
+        this.uid = Constants.MOD_ID + ".tolerance" + capitalize(toString());
     }
 
     public static Tolerance get(EnumTolerance tolerance) {
