@@ -140,7 +140,10 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("dragonshoard.forestry.yield" + this.toString());
+		    return AlleleManager.alleleRegistry.getAllele(
+		            "dragonshoard.forestry.yield"
+		                    + name().toLowerCase(java.util.Locale.ROOT)
+		    );
 		}
 	}
 

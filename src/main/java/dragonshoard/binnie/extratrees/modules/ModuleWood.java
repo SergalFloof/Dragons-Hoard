@@ -716,6 +716,22 @@ public class ModuleWood extends BlankForestryModule {
     @Override
     public void doInit() {
     	AlleleHelper.getInstance();
+    	
+    	if (dragonshoard.forestry.api.genetics.AlleleManager
+    	        .alleleRegistry.getAllele(
+    	                "dragonshoard.forestry.yieldHigher"
+    	        ) == null) {
+
+    	    throw new IllegalStateException(
+    	            "Extra Trees could not find the Forestry yield allele. "
+    	                    + "Arboriculture enabled: "
+    	                    + ModuleHelper.isEnabled(
+    	                            ForestryModuleUids.ARBORICULTURE
+    	                    )
+    	    );
+    	}
+    	
+    	
     	AlleleETFruitDefinition.preInit();
         AlleleETFruitDefinition.init();
         ETTreeDefinition.preInitTrees();

@@ -1039,13 +1039,30 @@ public enum FlowerDefinition implements IFlowerDefinition {
 		}
 	}
 
-	private static void markAllelesAsValid(IChromosomeType existingType, IChromosomeType newType) {
-		IAlleleRegistry alleleRegistry = AlleleManager.alleleRegistry;
-		Collection<IAllele> alleles = alleleRegistry.getRegisteredAlleles(existingType);
-		for (IAllele allele : alleles) {
-			alleleRegistry.addValidAlleleTypes(allele, newType);
-		}
+	private static void markAllelesAsValid(
+	        IChromosomeType existingType,
+	        IChromosomeType newType) {
+
+	    IAlleleRegistry alleleRegistry = AlleleManager.alleleRegistry;
+
+	    Collection<IAllele> alleles =
+	            alleleRegistry.getRegisteredAlleles(existingType);
+
+	    for (IAllele allele : alleles) {
+	        alleleRegistry.addValidAlleleTypes(allele, newType);
+
+	        if (!alleleRegistry.getChromosomeTypes(allele).contains(newType)) {
+	            throw new IllegalStateException(
+	                    "Failed to register allele " + allele.getUID()
+	                            + " for chromosome " + newType
+	                            + ". Registered types: "
+	                            + alleleRegistry.getChromosomeTypes(allele)
+	            );
+	        }
+	    }
 	}
+		
+		
 
 	protected abstract void setSpeciesProperties(IAlleleFlowerSpeciesBuilder flowerSpecies);
 
