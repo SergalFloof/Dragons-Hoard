@@ -21,7 +21,6 @@ import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.items.ModuleItems;
 
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -69,14 +68,6 @@ public final class BinnieCore extends AbstractMod {
                         "forestry",
                         "apiculture"
                 );
-    }
-
-    public static boolean isBotanyActive() {
-        return Config.botany;
-    }
-
-    public static boolean isGeneticsActive() {
-        return Config.genetics;
     }
 
     public static boolean isExtraBeesActive() {

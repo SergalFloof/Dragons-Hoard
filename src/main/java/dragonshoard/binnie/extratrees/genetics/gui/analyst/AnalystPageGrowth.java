@@ -2,7 +2,6 @@
 package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -12,8 +11,10 @@ import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
@@ -60,7 +61,7 @@ public class AnalystPageGrowth extends Control implements ITitledWidget {
             y += 22;
 
             IBreedingSystem treeSystem =
-                    Binnie.GENETICS.getSystem(TreeManager.treeRoot);
+            		ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(TreeManager.treeRoot);
 
             new ControlTextCentered(
                     this,

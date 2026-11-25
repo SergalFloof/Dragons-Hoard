@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extratrees.gui.database;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 
@@ -10,7 +9,7 @@ import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
-
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
 import dragonshoard.forestry.core.gui.database.ControlItemStackOption;
@@ -26,6 +25,7 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.utils.Translator;
 
 import net.minecraft.world.entity.player.Player;
@@ -47,7 +47,7 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
                 player,
                 side,
                 master,
-                Binnie.GENETICS.getSystem(TreeManager.treeRoot),
+                ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(TreeManager.treeRoot),
                 120
         );
     }

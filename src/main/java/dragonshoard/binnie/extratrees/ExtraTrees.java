@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extratrees;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.binnie.core.BinnieCore;
 import dragonshoard.binnie.extratrees.blocks.decor.BlockHedgeRegistration;
 import dragonshoard.binnie.extratrees.config.ConfigurationMain;
@@ -21,9 +20,11 @@ import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 
 import net.minecraftforge.common.MinecraftForge;
@@ -81,7 +82,7 @@ public class ExtraTrees extends BlankModuleContainer {
             if (ButterflyManager.butterflyRoot != null) {
                 mothBreedingSystem = new MothBreedingSystem();
 
-                Binnie.GENETICS.registerBreedingSystem(
+                ForestryManagerBase.getManager(ManagerGenetics.class).registerBreedingSystem(
                         mothBreedingSystem
                 );
             }

@@ -1,10 +1,11 @@
 
 package dragonshoard.forestry.genetics.item;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.gui.IGuiItem;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
 
@@ -54,7 +55,8 @@ public class ItemMasterRegistry extends Item implements IGuiItem, IItemModelRegi
             return;
         }
 
-        if (!Binnie.GENETICS.getActiveSystems().isEmpty()) {
+        if (!ForestryManagerBase.getManager(ManagerGenetics.class)
+                .getActiveSystems().isEmpty()) {
             Genetics.proxy.openGui(
                     GeneticsGUI.MASTER_REGISTRY,
                     player,

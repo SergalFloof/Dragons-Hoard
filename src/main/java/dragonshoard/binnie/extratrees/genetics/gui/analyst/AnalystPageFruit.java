@@ -2,7 +2,6 @@
 package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.api.arboriculture.ITree;
@@ -17,10 +16,12 @@ import dragonshoard.forestry.api.genetics.IFruitFamily;
 import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.arboriculture.FruitProviderPod;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 import net.minecraft.ChatFormatting;
@@ -58,7 +59,7 @@ public class AnalystPageFruit extends Control implements ITitledWidget {
         y += 12;
 
         IBreedingSystem treeSystem =
-                Binnie.GENETICS.getSystem(TreeManager.treeRoot);
+        		ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(TreeManager.treeRoot);
 
         String yieldAlleleName = treeSystem.getAlleleName(
                 EnumTreeChromosome.YIELD,

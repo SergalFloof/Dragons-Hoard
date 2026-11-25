@@ -3,14 +3,14 @@ package dragonshoard.forestry.core.genetics;
 
 import com.google.common.base.Preconditions;
 
-import dragonshoard.binnie.core.Binnie;
+
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.genetics.IGene;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
-
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import net.minecraft.nbt.CompoundTag;
 
 public class Gene implements IGene {
@@ -102,13 +102,13 @@ public class Gene implements IGene {
 
     @Override
     public String getName() {
-        return Binnie.GENETICS
+        return ForestryManagerBase.getManager(ManagerGenetics.class)
                 .getSystem(root)
                 .getAlleleName(chromosome, allele);
     }
 
     public IBreedingSystem getSystem() {
-        return Binnie.GENETICS.getSystem(root);
+        return ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(root);
     }
 
     @Override

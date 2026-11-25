@@ -28,7 +28,6 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
@@ -57,9 +56,11 @@ import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.modules.BlankForestryModule;
@@ -205,7 +206,7 @@ public void registerItemsAndBlocks() {
 
         flowerBreedingSystem = new FlowerBreedingSystem();
 
-        Binnie.GENETICS.registerBreedingSystem(
+        ForestryManagerBase.getManager(ManagerGenetics.class).registerBreedingSystem(
                 flowerBreedingSystem
         );
     }

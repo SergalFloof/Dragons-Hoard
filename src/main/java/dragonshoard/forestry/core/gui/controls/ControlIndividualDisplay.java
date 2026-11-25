@@ -2,7 +2,6 @@ package dragonshoard.forestry.core.gui.controls;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -10,6 +9,7 @@ import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.ITooltip;
 import dragonshoard.forestry.core.gui.Tooltip;
@@ -21,6 +21,7 @@ import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +60,7 @@ public class ControlIndividualDisplay extends ControlItemDisplay implements IToo
         this.species = null;
         this.discovered = EnumDiscoveryState.SHOW;
 
-        final IBreedingSystem system = Binnie.GENETICS.getSystem(
+        final IBreedingSystem system = ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(
                 individual.getGenome().getSpeciesRoot()
         );
 
@@ -120,10 +121,10 @@ public class ControlIndividualDisplay extends ControlItemDisplay implements IToo
             EnumDiscoveryState state
     ) {
         final ISpeciesRoot speciesRoot =
-                Binnie.GENETICS.getSpeciesRoot(species);
+        		ForestryManagerBase.getManager(ManagerGenetics.class).getSpeciesRoot(species);
 
         final IBreedingSystem system =
-                Binnie.GENETICS.getSystem(speciesRoot);
+        		ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(speciesRoot);
 
         if (system == null) {
             this.species = null;
@@ -179,7 +180,7 @@ public class ControlIndividualDisplay extends ControlItemDisplay implements IToo
         }
 
         final IBreedingSystem system =
-                Binnie.GENETICS.getSystem(this.species.getRoot());
+        		ForestryManagerBase.getManager(ManagerGenetics.class).getSystem(this.species.getRoot());
 
         if (system == null) {
             return;

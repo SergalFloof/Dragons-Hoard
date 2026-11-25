@@ -2,8 +2,6 @@ package dragonshoard.forestry.botany.genetics;
 
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
-
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -20,6 +18,8 @@ import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.core.genetics.Genome;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 
@@ -120,7 +120,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumAcidity acidity) {
 		int pH = acidity.ordinal();
-		int[] pHTol = Binnie.GENETICS.getTolerance(getTolerancePH());
+		int[] pHTol = ForestryManagerBase.getManager(ManagerGenetics.class).getTolerance(getTolerancePH());
 		int fPH = getPrimary().getPH().ordinal();
 		return pH >= fPH + pHTol[0] && pH <= fPH + pHTol[1];
 	}
@@ -128,7 +128,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumMoisture moist) {
 		int moisture = moist.ordinal();
-		int[] moistTol = Binnie.GENETICS.getTolerance(getToleranceMoisture());
+		int[] moistTol = ForestryManagerBase.getManager(ManagerGenetics.class).getTolerance(getToleranceMoisture());
 		int fMoisture = getPrimary().getMoisture().ordinal();
 		return moisture >= fMoisture + moistTol[0] && moisture <= fMoisture + moistTol[1];
 	}
@@ -136,7 +136,7 @@ public class FlowerGenome extends Genome implements IFlowerGenome {
 	@Override
 	public boolean canTolerate(EnumTemperature temperature) {
 		int temp = temperature.ordinal();
-		int[] tempTol = Binnie.GENETICS.getTolerance(getToleranceTemperature());
+		int[] tempTol = ForestryManagerBase.getManager(ManagerGenetics.class).getTolerance(getToleranceTemperature());
 		int fTemp = getPrimary().getTemperature().ordinal();
 		return temp >= fTemp + tempTol[0] && temp <= fTemp + tempTol[1];
 	}

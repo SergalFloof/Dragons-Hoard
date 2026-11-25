@@ -1,6 +1,5 @@
 package dragonshoard.binnie.extrabees.genetics;
 
-import dragonshoard.binnie.core.Binnie;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.core.utils.Translator;
