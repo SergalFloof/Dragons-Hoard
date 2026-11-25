@@ -719,7 +719,7 @@ public class ModuleWood extends BlankForestryModule {
     	
     	if (dragonshoard.forestry.api.genetics.AlleleManager
     	        .alleleRegistry.getAllele(
-    	                "dragonshoard.forestry.yieldHigher"
+    	                "forestry.yieldHigher"
     	        ) == null) {
 
     		throw new IllegalStateException(
