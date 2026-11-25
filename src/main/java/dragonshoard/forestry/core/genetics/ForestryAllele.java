@@ -141,8 +141,7 @@ public class ForestryAllele {
 
 		public IAllele getAllele() {
 		    return AlleleManager.alleleRegistry.getAllele(
-		            "dragonshoard.forestry.yield"
-		                    + name().toLowerCase(java.util.Locale.ROOT)
+		            "forestry.yield" + name()
 		    );
 		}
 	}

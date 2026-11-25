@@ -722,13 +722,22 @@ public class ModuleWood extends BlankForestryModule {
     	                "dragonshoard.forestry.yieldHigher"
     	        ) == null) {
 
-    	    throw new IllegalStateException(
-    	            "Extra Trees could not find the Forestry yield allele. "
-    	                    + "Arboriculture enabled: "
-    	                    + ModuleHelper.isEnabled(
-    	                            ForestryModuleUids.ARBORICULTURE
-    	                    )
-    	    );
+    		throw new IllegalStateException(
+    		        "Extra Trees could not find the Forestry yield allele. "
+    		                + "Arboriculture enabled: "
+    		                + ModuleHelper.isEnabled(
+    		                        ForestryModuleUids.ARBORICULTURE
+    		                )
+    		                + ". Registered yield alleles: "
+    		                + dragonshoard.forestry.api.genetics.AlleleManager
+    		                        .alleleRegistry.getRegisteredAlleles()
+    		                        .keySet()
+    		                        .stream()
+    		                        .filter(uid -> uid.toLowerCase(
+    		                                java.util.Locale.ROOT
+    		                        ).contains("yield"))
+    		                        .toList()
+    		);
     	}
     	
     	
