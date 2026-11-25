@@ -82,6 +82,8 @@ public static void registerMachine(
         String registryName,
         BlockMachine block
 ) {
+	System.out.println("[DragonsHoard] Registering machine block: "
+	        + modId + ":" + registryName);
     DeferredRegister<Block> blockRegister = BLOCKS.get(modId);
     DeferredRegister<Item> itemRegister = ITEMS.get(modId);
     DeferredRegister<BlockEntityType<?>> blockEntityRegister =
