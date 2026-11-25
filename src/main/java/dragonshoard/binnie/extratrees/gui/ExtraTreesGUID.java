@@ -10,7 +10,7 @@ import dragonshoard.binnie.extratrees.machines.distillery.window.WindowDistiller
 import dragonshoard.binnie.extratrees.machines.fruitpress.window.WindowPress;
 import dragonshoard.binnie.extratrees.machines.lumbermill.window.WindowLumbermill;
 
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.design.gui.WindowDesigner;
 
@@ -24,7 +24,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
-public enum ExtraTreesGUID implements IBinnieGUID {
+public enum ExtraTreesGUID implements IGUID {
     DATABASE,
     WOODWORKER,
     LUMBERMILL,

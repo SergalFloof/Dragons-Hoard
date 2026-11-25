@@ -8,7 +8,7 @@ import dragonshoard.binnie.extrabees.machines.frame.window.WindowAlvearyFrame;
 import dragonshoard.binnie.extrabees.machines.hatchery.window.WindowAlvearyHatchery;
 import dragonshoard.binnie.extrabees.machines.mutator.window.WindowAlvearyMutator;
 import dragonshoard.binnie.extrabees.machines.stimulator.window.WindowAlvearyStimulator;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 
 import net.minecraft.world.entity.player.Player;
@@ -19,7 +19,7 @@ import net.minecraft.core.BlockPos;
 
 import net.minecraftforge.api.distmarker.Dist;
 
-public enum ExtraBeesGUID implements IBinnieGUID {
+public enum ExtraBeesGUID implements IGUID {
     ALVEARY_MUTATOR,
     ALVEARY_FRAME,
     ALVEARY_STIMULATOR,

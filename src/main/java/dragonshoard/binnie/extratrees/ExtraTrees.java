@@ -20,7 +20,7 @@ import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
@@ -127,7 +127,7 @@ public class ExtraTrees extends BlankModuleContainer {
     }
 
     @Override
-    public IBinnieGUID[] getGUIDs() {
+    public IGUID[] getGUIDs() {
         return ExtraTreesGUID.values();
     }
 

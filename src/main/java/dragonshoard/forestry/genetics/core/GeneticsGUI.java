@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.genetics.core;
 
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.genetics.gui.analyst.WindowAnalyst;
 import dragonshoard.forestry.genetics.gui.punnett.WindowPunnettSquare;
@@ -26,7 +26,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
-public enum GeneticsGUI implements IBinnieGUID {
+public enum GeneticsGUI implements IGUID {
 
     GENEPOOL(WindowGenepool::new),
     ISOLATOR(WindowIsolator::new),

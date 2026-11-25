@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.core;
 
-import com.google.common.base.Preconditions;
 
 import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
 
@@ -9,8 +8,8 @@ import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.BinnieCoreGUI;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.CoreGUI;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.core.proxy.Proxies;
 import net.minecraftforge.fml.common.Mod;
@@ -24,11 +23,8 @@ public final class BinnieCore extends AbstractMod {
      */
     
 
-    private static BinnieCore instance;
-
     public BinnieCore() {
         super();
-        instance = this;
 
         registerLifecycle(
                 FMLJavaModLoadingContext
@@ -37,21 +33,6 @@ public final class BinnieCore extends AbstractMod {
         );
     }
 
-    public static BinnieCore getInstance() {
-        return Preconditions.checkNotNull(instance);
-    }
-
-    public static IProxyCore getBinnieProxy() {
-        return Proxies.common;
-    }
-
-    public static boolean isLepidopteryActive() {
-        return ForestryAPI.moduleManager != null
-                && ForestryAPI.moduleManager.isModuleEnabled(
-                        "forestry",
-                        "lepidopterology"
-                );
-    }
 
     public static boolean isApicultureActive() {
         return ForestryAPI.moduleManager != null
@@ -67,10 +48,6 @@ public final class BinnieCore extends AbstractMod {
                 && isApicultureActive();
     }
 
-    public static boolean isExtraTreesActive() {
-        return Config.extraTrees;
-    }
-
 
     @Override
     protected void registerModules() {
@@ -83,8 +60,8 @@ public final class BinnieCore extends AbstractMod {
     }
 
     @Override
-    public IBinnieGUID[] getGUIDs() {
-        return BinnieCoreGUI.values();
+    public IGUID[] getGUIDs() {
+        return CoreGUI.values();
     }
 
     @Override

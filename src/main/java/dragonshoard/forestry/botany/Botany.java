@@ -3,7 +3,7 @@ package dragonshoard.forestry.botany;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
@@ -79,7 +79,7 @@ public class Botany extends BlankModuleContainer {
     }
 
     @Override
-    public IBinnieGUID[] getGUIDs() {
+    public IGUID[] getGUIDs() {
         return BotanyGUI.values();
     }
 

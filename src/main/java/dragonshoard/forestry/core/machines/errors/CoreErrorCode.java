@@ -22,6 +22,7 @@ public enum CoreErrorCode implements IErrorStateDefinition {
 	TASK_CANCELLED("task.cancelled"),
 	TASK_PAUSED("task.paused");
 
+
 	private final String name;
 	private final EnumErrorType type;
 
@@ -35,11 +36,11 @@ public enum CoreErrorCode implements IErrorStateDefinition {
 	}
 
 	public String getDescription() {
-		return Translator.translateToLocal("binniecore.errors." + name + ".desc");
+		return Translator.translateToLocal("forestry.errors." + name + ".desc");
 	}
 
 	public String getName() {
-		return Translator.translateToLocal("binniecore.errors." + name + ".name");
+		return Translator.translateToLocal("forestry.errors." + name + ".name");
 	}
 
 	@Override

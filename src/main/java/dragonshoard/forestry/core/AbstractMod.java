@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.core;
 
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.modules.IModuleLifecycle;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 
@@ -26,8 +26,8 @@ public abstract class AbstractMod implements IModuleLifecycle {
 
     public abstract boolean isAvailable();
 
-    public IBinnieGUID[] getGUIDs() {
-        return new IBinnieGUID[0];
+    public IGUID[] getGUIDs() {
+        return new IGUID[0];
     }
 
     public Class<?>[] getConfigs() {

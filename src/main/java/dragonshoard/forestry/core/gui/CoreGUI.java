@@ -14,7 +14,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
-public enum BinnieCoreGUI implements IBinnieGUID {
+public enum CoreGUI implements IGUID {
     COMPARTMENT;
 
     public Window getWindow(

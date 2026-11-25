@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 import com.google.common.base.Preconditions;
 
 import dragonshoard.forestry.core.AbstractMod;
-import dragonshoard.forestry.core.gui.IBinnieGUID;
+import dragonshoard.forestry.core.gui.IGUID;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
@@ -67,7 +67,7 @@ public class ModProxy implements IModProxy {
 
     @Override
     public void openGui(
-            final IBinnieGUID id,
+            final IGUID id,
             final Player player,
             final BlockPos pos
     ) {

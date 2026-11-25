@@ -9,7 +9,7 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import javax.annotation.Nullable;
 
-public interface IBinnieGUID {
+public interface IGUID {
 
     int ordinal();
 
