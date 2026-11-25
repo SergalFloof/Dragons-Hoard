@@ -480,18 +480,36 @@ public final class ItemRegistration {
     
     /* Fluid containers */
 
+    /* Fluid containers */
+
+    public static final RegistryObject<ItemFluidContainerForestry> GLASS =
+            registerContainer("glass", EnumContainerType.GLASS);
+
+    public static final RegistryObject<ItemFluidContainerForestry> CYLINDER =
+            registerContainer("cylinder", EnumContainerType.CYLINDER);
+
     public static final RegistryObject<ItemFluidContainerForestry> CAN =
-            register("can",
-                    () -> new ItemFluidContainerForestry(EnumContainerType.CAN));
+            registerContainer("can", EnumContainerType.CAN);
 
     public static final RegistryObject<ItemFluidContainerForestry> CAPSULE =
-            register("capsule",
-                    () -> new ItemFluidContainerForestry(EnumContainerType.CAPSULE));
+            registerContainer("capsule", EnumContainerType.CAPSULE);
 
     public static final RegistryObject<ItemFluidContainerForestry> REFRACTORY =
-            register("refractory",
-                    () -> new ItemFluidContainerForestry(EnumContainerType.REFRACTORY));
-    
+            registerContainer("refractory", EnumContainerType.REFRACTORY);
+
+    private static RegistryObject<ItemFluidContainerForestry> registerContainer(
+            String name,
+            EnumContainerType type) {
+
+        return register(name, () -> {
+            ItemFluidContainerForestry item =
+                    new ItemFluidContainerForestry(type);
+
+            type.setItem(item);
+
+            return item;
+        });
+    }
     
 
 }

@@ -36,6 +36,7 @@ public class ItemFluidContainerForestry extends ItemForestry {
     public ItemFluidContainerForestry(EnumContainerType type) {
         super();
         this.type = type;
+        type.setItem(this);
     }
 
     public EnumContainerType getType() {

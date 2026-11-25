@@ -177,7 +177,8 @@ public class Forestry {
 		
 		// Register the shared Binnie Core machine error definitions.
 		for (CoreErrorCode errorCode : CoreErrorCode.values()) {
-		    ErrorStateRegistry.registerErrorState(errorCode);
+			dragonshoard.forestry.core.machines.errors.ErrorStateRegistry
+	        .registerErrorState(errorCode);
 		}
 
 		// Configuration.

@@ -11,7 +11,7 @@ import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
-
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -178,7 +178,7 @@ public class ExtraTreeMutation implements ITreeMutation {
     }
 
     public static IAlleleSpecies getVanilla(final String uid) {
-        String forestryUid = "dragonshoard.forestry.tree" + uid;
+    	String forestryUid = Constants.MOD_ID + ".tree" + uid;
 
         final IAllele allele = AlleleManager.alleleRegistry.getAllele(forestryUid);
 

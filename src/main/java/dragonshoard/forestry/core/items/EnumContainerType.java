@@ -34,10 +34,6 @@ public enum EnumContainerType {
         this.name = name().toLowerCase(Locale.ROOT).replace('_', '.');
     }
 
-    public static EnumContainerType[] getBinnieContainers() {
-        return new EnumContainerType[]{GLASS, CYLINDER};
-    }
-
     public String getName() {
         return name;
     }
