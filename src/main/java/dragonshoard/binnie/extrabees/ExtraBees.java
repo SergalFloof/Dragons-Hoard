@@ -94,10 +94,6 @@ public class ExtraBees extends BlankModuleContainer {
     }
 
     @Override
-    protected void registerModules() {
-    }
-
-    @Override
     public boolean isAvailable() {
         return true;
     }

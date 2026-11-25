@@ -136,10 +136,6 @@ public class Genetics extends BlankModuleContainer {
     }
 
     @Override
-    protected void registerModules() {
-    }
-
-    @Override
     public IProxyCore getProxy() {
         return proxy;
     }

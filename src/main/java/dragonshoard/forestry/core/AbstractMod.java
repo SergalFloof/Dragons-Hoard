@@ -9,19 +9,12 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public abstract class AbstractMod implements IModuleLifecycle {
 
-    protected final List<IModuleLifecycle> modules;
 
     public AbstractMod() {
-        this.modules = new ArrayList<>();
         MinecraftForge.EVENT_BUS.register(this);
     }
-
-    protected abstract void registerModules();
 
     public abstract boolean isAvailable();
 
@@ -30,9 +23,6 @@ public abstract class AbstractMod implements IModuleLifecycle {
 
     public abstract String getModId();
 
-    public Object getMod() {
-        return this;
-    }
 
     @Override
     public void preInit() {
@@ -42,9 +32,6 @@ public abstract class AbstractMod implements IModuleLifecycle {
     public void init() {
         getProxy().init();
 
-        for (IModuleLifecycle module : modules) {
-            module.init();
-        }
 
         getProxy().registerItemAndBlockColors();
     }
@@ -52,15 +39,6 @@ public abstract class AbstractMod implements IModuleLifecycle {
     @Override
     public void postInit() {
         getProxy().postInit();
-
-        for (IModuleLifecycle module : modules) {
-            module.postInit();
-        }
-    }
-
-    protected final void addModule(final IModuleLifecycle module) {
-        modules.add(module);
-        MinecraftForge.EVENT_BUS.register(module);
     }
 
     /**
@@ -74,21 +52,15 @@ public abstract class AbstractMod implements IModuleLifecycle {
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
         getProxy().setMod(this);
-        registerModules();
 
 
         getProxy().preInit();
 
-        for (IModuleLifecycle module : modules) {
-            module.preInit();
-        }
 
         event.enqueueWork(() -> getProxy().registerModels());
     }
 
     private void onLoadComplete(final FMLLoadCompleteEvent event) {
-        for (IModuleLifecycle module : modules) {
-            module.postInit();
-        }
+        
     }
 }
