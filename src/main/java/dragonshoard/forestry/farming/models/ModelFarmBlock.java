@@ -114,8 +114,12 @@ public class ModelFarmBlock
         EnumFarmBlockTexture texture =
                 EnumFarmBlockTexture.getFromCompound(stack.getTag());
 
+        int damage = stack.hasTag()
+                ? stack.getTag().getInt("Damage")
+                : 0;
+
         EnumFarmBlockType type =
-                BlockFarm.getTypeFromIndex(stack.getDamageValue());
+                BlockFarm.getTypeFromIndex(damage);
 
         return new Key(texture, type);
     }
