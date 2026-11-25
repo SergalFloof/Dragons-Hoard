@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.fluids;
 
 import java.awt.Color;
 import java.util.function.Predicate;
+import java.util.Locale;
 
 import javax.annotation.Nullable;
 
@@ -38,7 +39,7 @@ public class FluidType {
     public FluidType(String identifier, String unlocalizedName, int color) {
     	this.identifier = new ResourceLocation(
     	        Constants.MOD_ID,
-    	        identifier
+    	        identifier.toLowerCase(Locale.ROOT)
     	).toString();
         this.unlocalizedName = unlocalizedName.toLowerCase();
         this.color = color;

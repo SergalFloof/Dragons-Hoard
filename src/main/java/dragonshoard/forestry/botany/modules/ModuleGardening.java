@@ -541,7 +541,7 @@ public class ModuleGardening extends BlankForestryModule {
 							start,
 							start,
 							start,
-							"weedkiller"
+							BotanyItems.WEEDKILLER.get(1)
 							);
 				}
 			}

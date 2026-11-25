@@ -296,7 +296,14 @@ public void registerItemsAndBlocks() {
                     '#', Blocks.WHITE_WOOL,
                     'X', Items.STRING,
                     'V', ModuleGardening.soilMeter,
-                    'Z', "toolTrowel",
+                    'Z', 'V', ModuleGardening.soilMeter,
+                    'Z', new ItemStack[] {
+                            new ItemStack(ModuleGardening.trowelWood),
+                            new ItemStack(ModuleGardening.trowelStone),
+                            new ItemStack(ModuleGardening.trowelIron),
+                            new ItemStack(ModuleGardening.trowelDiamond),
+                            new ItemStack(ModuleGardening.trowelGold)
+                    },
                     'Y', "chestWood"
             );
         }

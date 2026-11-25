@@ -2360,9 +2360,11 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 	}
 
 	public static void preInitTrees() {
-		for (ETTreeDefinition tree : values()) {
-			tree.preInit();
-		}
+	    for (ETTreeDefinition tree : values()) {
+	        if (tree.species == null) {
+	            tree.preInit();
+	        }
+	    }
 	}
 
 	public static ETTreeDefinition byMetadata(int meta) {

@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Locale;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -255,13 +256,22 @@ public final class LegacyRecipeRegistry {
 
     private static ResourceLocation recipeId(String name) {
 
-        ResourceLocation id = ResourceLocation.tryParse(name);
+        String normalizedName = name.toLowerCase(Locale.ROOT);
 
-        if (id != null && name.indexOf(':') >= 0) {
-            return id;
+        int firstColon = normalizedName.indexOf(':');
+
+        if (firstColon >= 0) {
+            String namespace = normalizedName.substring(0, firstColon);
+            String path = normalizedName.substring(firstColon + 1)
+                    .replace(':', '/');
+
+            return new ResourceLocation(namespace, path);
         }
 
-        return new ResourceLocation(Constants.MOD_ID, name);
+        return new ResourceLocation(
+                Constants.MOD_ID,
+                normalizedName
+        );
     }
 
     @SubscribeEvent

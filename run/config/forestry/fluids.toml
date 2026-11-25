@@ -9,8 +9,6 @@
 		# [default: true]
 		ice = true
 		# [default: true]
-		juice = true
-		# [default: true]
 		milk = true
 
 		[fluids.enableFluid.bio]
@@ -36,8 +34,6 @@
 		glass = true
 		# [default: true]
 		ice = true
-		# [default: true]
-		juice = true
 		# [default: true]
 		milk = true
 

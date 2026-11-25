@@ -267,6 +267,7 @@ public class Forestry {
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
 		MinecraftForge.EVENT_BUS.register(new VillageCreationApiculture());
 		MinecraftForge.EVENT_BUS.register(new VillageCreationExtraTrees());
+		MinecraftForge.EVENT_BUS.register(ModuleWood.class);
 
 		Proxies.common.registerEventHandlers();
 

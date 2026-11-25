@@ -969,7 +969,7 @@ public class ModuleWood extends BlankForestryModule {
     }
 
     @SubscribeEvent
-    public static void onRegisterAllele(
+    public void onRegisterAllele(
             AlleleRegisterEvent<IAlleleFruit> event
     ) {
         if (!ForestryAPI.moduleManager.isModuleEnabled(
@@ -985,7 +985,7 @@ public class ModuleWood extends BlankForestryModule {
     }
 
     @SubscribeEvent
-    public static void speciesRegister(
+    public void speciesRegister(
             AlleleSpeciesRegisterEvent<?> event
     ) {
         if (!ForestryAPI.moduleManager.isModuleEnabled(

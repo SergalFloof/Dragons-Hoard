@@ -9,7 +9,6 @@ import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.AbstractMod;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.fluids.ManagerLiquid;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.BinnieCoreGUI;
 import dragonshoard.forestry.core.gui.IBinnieGUID;
