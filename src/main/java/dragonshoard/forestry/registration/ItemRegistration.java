@@ -38,6 +38,7 @@ import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.items.ItemForestryTool;
 import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.core.items.ItemGenesis;
+import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.core.items.ItemPipette;
 import dragonshoard.forestry.core.items.ItemScoop;
@@ -55,6 +56,15 @@ import dragonshoard.forestry.book.items.ItemForesterBook;
 import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 import dragonshoard.forestry.core.items.ItemForestryFood;
 import dragonshoard.forestry.food.items.ItemAmbrosia;
+import dragonshoard.forestry.botany.CreativeTabBotany;
+import dragonshoard.forestry.botany.items.CeramicItems;
+import dragonshoard.forestry.botany.items.ItemCeramic;
+import dragonshoard.forestry.botany.items.ItemCeramicBrick;
+import dragonshoard.forestry.botany.items.ItemClay;
+import dragonshoard.forestry.botany.items.ItemPigment;
+import dragonshoard.forestry.botany.items.ItemStainedGlass;
+import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.design.items.ItemDesign;
 
 public final class ItemRegistration {
 
@@ -381,6 +391,43 @@ public final class ItemRegistration {
     public static final RegistryObject<ItemButterflyGE> COCOON_GE =
             register("cocoon_ge",
                     () -> new ItemButterflyGE(EnumFlutterType.COCOON));
+    
+    /* Botany: Ceramic */
+
+    public static final RegistryObject<ItemCeramic> BOTANY_CERAMIC =
+            register("ceramic",
+                    () -> new ItemCeramic(
+                            BotanyBlockRegistration.CERAMIC.get()));
+
+    public static final RegistryObject<ItemDesign> BOTANY_CERAMIC_PATTERN =
+            register("ceramic_pattern",
+                    () -> new ItemDesign(
+                            BotanyBlockRegistration.CERAMIC_PATTERN.get()));
+
+    public static final RegistryObject<ItemStainedGlass> BOTANY_STAINED_GLASS =
+            register("stained",
+                    () -> new ItemStainedGlass(
+                            BotanyBlockRegistration.STAINED_GLASS.get()));
+
+    public static final RegistryObject<ItemCeramicBrick> BOTANY_CERAMIC_BRICK =
+            register("ceramic_brick",
+                    () -> new ItemCeramicBrick(
+                            BotanyBlockRegistration.CERAMIC_BRICK.get()));
+
+    /* Botany: Ceramic Materials */
+
+    public static final RegistryObject<ItemClay> BOTANY_CLAY =
+            register("clay", ItemClay::new);
+
+    public static final RegistryObject<ItemPigment> BOTANY_PIGMENT =
+            register("pigment", ItemPigment::new);
+
+    public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC =
+            register("misc_ceramic",
+                    () -> new ItemMisc(
+                            CreativeTabBotany.INSTANCE,
+                            CeramicItems.values(),
+                            "misc_ceramic"));
 
     private ItemRegistration() {
     }
