@@ -37,10 +37,8 @@ import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.items.BotanyItems;
-import dragonshoard.forestry.botany.items.ItemSoil;
 import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemTrowel;
-import dragonshoard.forestry.botany.items.ItemWeed;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemMisc;
@@ -109,34 +107,6 @@ public class ModuleGardening extends BlankForestryModule {
 		trowelGold = ItemRegistration.BOTANY_TROWEL_GOLD.get();
 
 		misc = ItemRegistration.BOTANY_GARDENING_MISC.get();
-
-		// Plant block and block item.
-		BotanyBlockRegistration.registerBlock(
-				"plant",
-				plant,
-				ItemWeed::new
-				);
-
-		// Soil blocks and their block items.
-		BotanyBlockRegistration.registerBlock(
-				"soil", soil, ItemSoil::new
-				);
-		BotanyBlockRegistration.registerBlock(
-				"loam", loam, ItemSoil::new
-				);
-		BotanyBlockRegistration.registerBlock(
-				"flowerbed", flowerbed, ItemSoil::new
-				);
-
-		BotanyBlockRegistration.registerBlock(
-				"soil_no_weed", soilNoWeed, ItemSoil::new
-				);
-		BotanyBlockRegistration.registerBlock(
-				"loam_no_weed", loamNoWeed, ItemSoil::new
-				);
-		BotanyBlockRegistration.registerBlock(
-				"flowerbed_no_weed", flowerbedNoWeed, ItemSoil::new
-				);
 
 
 		// Register blocks for client-side model handling.

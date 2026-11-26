@@ -15,16 +15,33 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.gui.screens.MenuScreens;
+
+import dragonshoard.forestry.apiculture.VillageCreationApiculture;
+import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.gui.GuiAlveary;
+import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
+import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
+
+import dragonshoard.forestry.arboriculture.WoodAccess;
+
 import dragonshoard.binnie.extratrees.modules.ModuleWood;
 import dragonshoard.binnie.extratrees.village.VillageCreationExtraTrees;
+
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ForestryEvent;
+
 import dragonshoard.forestry.core.CreativeTabForestry;
 import dragonshoard.forestry.core.EventHandlerCore;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.ModuleFluids;
 import dragonshoard.forestry.core.advancements.AdvancementManager;
+import dragonshoard.forestry.core.circuits.GuiSolderingIron;
+import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
 import dragonshoard.forestry.core.climate.ClimateFactory;
 import dragonshoard.forestry.core.climate.ClimateRoot;
 import dragonshoard.forestry.core.climate.ClimateStateHelper;
@@ -34,6 +51,16 @@ import dragonshoard.forestry.core.config.GameMode;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.gui.ContainerAlyzer;
+import dragonshoard.forestry.core.gui.GuiAnalyzer;
+import dragonshoard.forestry.core.gui.GuiAlyzer;
+import dragonshoard.forestry.core.gui.ContainerEscritoire;
+import dragonshoard.forestry.core.gui.GuiEscritoire;
+import dragonshoard.forestry.core.gui.ContainerNaturalistInventory;
+import dragonshoard.forestry.core.gui.GuiNaturalistInventory;
+import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
+import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandler;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.storage.ModuleStorage;
@@ -42,14 +69,34 @@ import dragonshoard.forestry.core.network.PacketHandler;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.render.ColourProperties;
 import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.items.ModuleItems;
+import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
+import dragonshoard.forestry.core.machines.storage.GuiCompartment;
+import dragonshoard.forestry.core.utils.FactoryDiagnostics;
+
 import dragonshoard.forestry.cultivation.ModuleCultivation;
+
+import dragonshoard.forestry.database.gui.ContainerDatabase;
+import dragonshoard.forestry.database.gui.GuiDatabase;
+
+import dragonshoard.forestry.design.Design;
+
+import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
+import dragonshoard.forestry.energy.gui.ContainerEngineBiogas;
+import dragonshoard.forestry.energy.gui.GuiEnginePeat;
+import dragonshoard.forestry.energy.gui.GuiEngineBiogas;
+
 import dragonshoard.forestry.food.ModuleFood;
+
 import dragonshoard.forestry.genetics.CreativeTabGenetics;
 import dragonshoard.forestry.genetics.Genetics;
+
 import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
+
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
 import dragonshoard.forestry.modules.ModuleManager;
+
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.EntityRegistration;
@@ -60,7 +107,9 @@ import dragonshoard.forestry.registration.LootFunctionRegistration;
 import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.registration.MenuRegistry;
 import dragonshoard.forestry.registration.VillagerRegistration;
+
 import dragonshoard.forestry.farming.gui.GuiFarm;
+
 import dragonshoard.forestry.factory.gui.ContainerBottler;
 import dragonshoard.forestry.factory.gui.GuiBottler;
 import dragonshoard.forestry.factory.gui.ContainerCarpenter;
@@ -79,49 +128,17 @@ import dragonshoard.forestry.factory.gui.ContainerSqueezer;
 import dragonshoard.forestry.factory.gui.GuiSqueezer;
 import dragonshoard.forestry.factory.gui.ContainerStill;
 import dragonshoard.forestry.factory.gui.GuiStill;
-import dragonshoard.forestry.apiculture.VillageCreationApiculture;
-import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
-import dragonshoard.forestry.apiculture.gui.GuiAlveary;
-import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
-import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
-import dragonshoard.forestry.arboriculture.WoodAccess;
-import dragonshoard.forestry.core.gui.GuiAnalyzer;
-import dragonshoard.forestry.database.gui.ContainerDatabase;
-import dragonshoard.forestry.database.gui.GuiDatabase;
-import dragonshoard.forestry.design.Design;
-import dragonshoard.forestry.core.gui.GuiAlyzer;
-import dragonshoard.forestry.core.circuits.GuiSolderingIron;
-import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
-import dragonshoard.forestry.core.gui.ContainerAlyzer;
-import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
-import dragonshoard.forestry.energy.gui.ContainerEngineBiogas;
-import dragonshoard.forestry.energy.gui.GuiEnginePeat;
-import dragonshoard.forestry.energy.gui.GuiEngineBiogas;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+
 import dragonshoard.forestry.worktable.ModuleWorktable;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 import dragonshoard.forestry.worktable.gui.GuiWorktable;
-import dragonshoard.forestry.core.gui.ContainerEscritoire;
-import dragonshoard.forestry.core.gui.GuiEscritoire;
-import dragonshoard.forestry.core.gui.ContainerNaturalistInventory;
-import dragonshoard.forestry.core.gui.GuiNaturalistInventory;
-import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
-import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
-import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
-import dragonshoard.forestry.core.items.ModuleItems;
-import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
-import dragonshoard.forestry.core.machines.storage.GuiCompartment;
-import dragonshoard.forestry.core.utils.FactoryDiagnostics;
+
+
 import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.CreativeTabBotany;
-import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 
 import dragonshoard.forestry.core.config.TemporaryModDisable;
@@ -155,12 +172,10 @@ public class Forestry {
 
 		// Register items.
 		ItemRegistration.register(modEventBus);
-		BotanyItemRegistration.register(modEventBus);
 		GeneticsItemRegistration.register(modEventBus);
 
 		// Register block entities.
 		BlockEntityRegistration.register(modEventBus);
-		BotanyBlockEntityRegistration.register(modEventBus);
 
 		// Initialize the Forestry API.
 		ForestryAPI.instance = this;
@@ -254,7 +269,6 @@ public class Forestry {
 		
 		// Register blocks after the genetics API has been initialized.
 		BlockRegistration.register(modEventBus);
-		BotanyBlockRegistration.register(modEventBus);
 
 		// Only register blocks after module APIs are initialized.
 

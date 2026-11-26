@@ -340,40 +340,19 @@ public final class BlockEntityRegistration {
     public static final RegistryObject<BlockEntityType<TileCeramic>> TILE_CERAMIC =
             BLOCK_ENTITIES.register(
                     "tile_ceramic",
-                    () -> BlockEntityType.Builder.of(
-                            (pos, state) -> new TileCeramic(
-                                    TILE_CERAMIC.get(),
-                                    pos,
-                                    state
-                            ),
-                            BlockRegistration.BOTANY_CERAMIC.get()
-                    ).build(null)
+                    BlockEntityRegistration::createTileCeramicType
             );
 
     public static final RegistryObject<BlockEntityType<TileCeramicBrick>> TILE_CERAMIC_BRICK =
             BLOCK_ENTITIES.register(
                     "tile_ceramic_brick",
-                    () -> BlockEntityType.Builder.of(
-                            (pos, state) -> new TileCeramicBrick(
-                                    TILE_CERAMIC_BRICK.get(),
-                                    pos,
-                                    state
-                            ),
-                            BlockRegistration.BOTANY_CERAMIC_BRICK.get()
-                    ).build(null)
+                    BlockEntityRegistration::createTileCeramicBrickType
             );
 
     public static final RegistryObject<BlockEntityType<TileEntityFlower>> TILE_FLOWER =
             BLOCK_ENTITIES.register(
                     "tile_flower",
-                    () -> BlockEntityType.Builder.of(
-                            (pos, state) -> new TileEntityFlower(
-                                    TILE_FLOWER.get(),
-                                    pos,
-                                    state
-                            ),
-                            BlockRegistration.BOTANY_FLOWER.get()
-                    ).build(null)
+                    BlockEntityRegistration::createTileFlowerType
             );
 
     private BlockEntityRegistration() {
@@ -775,6 +754,39 @@ public final class BlockEntityRegistration {
 
     private static TileAlvearySwarmer createAlvearySwarmer(BlockPos pos, BlockState state) {
         return new TileAlvearySwarmer(ALVEARY_SWARMER.get(), pos, state);
+    }
+    
+    private static BlockEntityType<TileCeramic> createTileCeramicType() {
+        return BlockEntityType.Builder.of(
+                (pos, state) -> new TileCeramic(
+                        TILE_CERAMIC.get(),
+                        pos,
+                        state
+                ),
+                BlockRegistration.BOTANY_CERAMIC.get()
+        ).build(null);
+    }
+
+    private static BlockEntityType<TileCeramicBrick> createTileCeramicBrickType() {
+        return BlockEntityType.Builder.of(
+                (pos, state) -> new TileCeramicBrick(
+                        TILE_CERAMIC_BRICK.get(),
+                        pos,
+                        state
+                ),
+                BlockRegistration.BOTANY_CERAMIC_BRICK.get()
+        ).build(null);
+    }
+
+    private static BlockEntityType<TileEntityFlower> createTileFlowerType() {
+        return BlockEntityType.Builder.of(
+                (pos, state) -> new TileEntityFlower(
+                        TILE_FLOWER.get(),
+                        pos,
+                        state
+                ),
+                BlockRegistration.BOTANY_FLOWER.get()
+        ).build(null);
     }
     
 }
