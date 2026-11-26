@@ -25,6 +25,7 @@ import net.minecraftforge.common.MinecraftForge;
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
+import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.api.genetics.AlleleRegisterEvent;
 
 import dragonshoard.forestry.apiculture.blocks.BlockAlveary;
@@ -79,6 +80,10 @@ import dragonshoard.forestry.botany.blocks.BlockCeramicBrick;
 import dragonshoard.forestry.botany.blocks.BlockCeramicPatterned;
 import dragonshoard.forestry.botany.blocks.BlockFlower;
 import dragonshoard.forestry.botany.blocks.BlockStainedGlass;
+import dragonshoard.forestry.botany.blocks.BlockPlant;
+import dragonshoard.forestry.botany.blocks.BlockSoil;
+import dragonshoard.forestry.botany.items.ItemSoil;
+import dragonshoard.forestry.botany.items.ItemWeed;
 
 import dragonshoard.forestry.core.blocks.BlockBase;
 import dragonshoard.forestry.core.items.ItemBlockNBT;
@@ -744,6 +749,51 @@ public final class BlockRegistration {
 			public static final RegistryObject<BlockFlower> BOTANY_FLOWER =
 			        BLOCKS.register("flower", BlockFlower::new);
 			
+			public static final RegistryObject<BlockPlant> BOTANY_PLANT =
+			        registerArboricultureBlock(
+			                "plant",
+			                BlockPlant::new,
+			                ItemWeed::new);
+
+			public static final RegistryObject<BlockSoil> BOTANY_SOIL =
+			        registerArboricultureBlock(
+			                "soil",
+			                () -> new BlockSoil(EnumSoilType.SOIL, "soil", false),
+			                ItemSoil::new);
+
+			public static final RegistryObject<BlockSoil> BOTANY_LOAM =
+			        registerArboricultureBlock(
+			                "loam",
+			                () -> new BlockSoil(EnumSoilType.LOAM, "loam", false),
+			                ItemSoil::new);
+
+			public static final RegistryObject<BlockSoil> BOTANY_FLOWERBED =
+			        registerArboricultureBlock(
+			                "flowerbed",
+			                () -> new BlockSoil(EnumSoilType.FLOWERBED, "flowerbed", false),
+			                ItemSoil::new);
+
+			public static final RegistryObject<BlockSoil> BOTANY_SOIL_NO_WEED =
+			        registerArboricultureBlock(
+			                "soil_no_weed",
+			                () -> new BlockSoil(EnumSoilType.SOIL, "soil_no_weed", true),
+			                ItemSoil::new);
+
+			public static final RegistryObject<BlockSoil> BOTANY_LOAM_NO_WEED =
+			        registerArboricultureBlock(
+			                "loam_no_weed",
+			                () -> new BlockSoil(EnumSoilType.LOAM, "loam_no_weed", true),
+			                ItemSoil::new);
+
+			public static final RegistryObject<BlockSoil> BOTANY_FLOWERBED_NO_WEED =
+			        registerArboricultureBlock(
+			                "flowerbed_no_weed",
+			                () -> new BlockSoil(
+			                        EnumSoilType.FLOWERBED,
+			                        "flowerbed_no_weed",
+			                        true),
+			                ItemSoil::new);
+			
 
 			/* =========================================================
 			 * Shared registration helpers
@@ -1202,5 +1252,20 @@ public final class BlockRegistration {
 				}
 
 				return registered;
+			}
+			
+			public static <B extends Block> B registerBotanyBlock(
+			        String name,
+			        B block,
+			        Function<B, ? extends Item> itemFactory) {
+
+			    BLOCKS.register(name, () -> block);
+
+			    ItemRegistration.register(
+			            name,
+			            () -> itemFactory.apply(block)
+			            );
+
+			    return block;
 			}
 }

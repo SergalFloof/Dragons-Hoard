@@ -41,7 +41,7 @@ import dragonshoard.forestry.botany.items.ItemSoil;
 import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.botany.items.ItemWeed;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
@@ -90,19 +90,15 @@ public class ModuleGardening extends BlankForestryModule {
 
 	@Override
 	public void registerItemsAndBlocks() {
-		plant = new BlockPlant();
+		plant = BlockRegistration.BOTANY_PLANT.get();
 
-		soil = new BlockSoil(EnumSoilType.SOIL, "soil", false);
-		loam = new BlockSoil(EnumSoilType.LOAM, "loam", false);
-		flowerbed = new BlockSoil(EnumSoilType.FLOWERBED, "flowerbed", false);
+		soil = BlockRegistration.BOTANY_SOIL.get();
+		loam = BlockRegistration.BOTANY_LOAM.get();
+		flowerbed = BlockRegistration.BOTANY_FLOWERBED.get();
 
-		soilNoWeed = new BlockSoil(EnumSoilType.SOIL, "soil_no_weed", true);
-		loamNoWeed = new BlockSoil(EnumSoilType.LOAM, "loam_no_weed", true);
-		flowerbedNoWeed = new BlockSoil(
-				EnumSoilType.FLOWERBED,
-				"flowerbed_no_weed",
-				true
-				);
+		soilNoWeed = BlockRegistration.BOTANY_SOIL_NO_WEED.get();
+		loamNoWeed = BlockRegistration.BOTANY_LOAM_NO_WEED.get();
+		flowerbedNoWeed = BlockRegistration.BOTANY_FLOWERBED_NO_WEED.get();
 
 		soilMeter = ItemRegistration.BOTANY_SOIL_METER.get();
 
