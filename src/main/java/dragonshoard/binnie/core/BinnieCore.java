@@ -5,6 +5,8 @@ import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.config.TemporaryModDisable;
+import dragonshoard.forestry.registration.MachineRegistrationDebug;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -18,6 +20,13 @@ public final class BinnieCore {
     private ExtraBeesIntegration extraBeesIntegration;
 
     public BinnieCore() {
+    	
+    	if (TemporaryModDisable.BINNIE_CORE) {
+    	    MachineRegistrationDebug.log(
+    	            "TEMPORARY DISABLE: BinnieCore constructor setup skipped."
+    	    );
+    	    return;
+    	}
         IEventBus modEventBus = FMLJavaModLoadingContext
                 .get()
                 .getModEventBus();
@@ -35,7 +44,9 @@ public final class BinnieCore {
     }
 
     public static boolean isExtraBeesActive() {
-        return Config.extraBees
+        return !TemporaryModDisable.BINNIE_CORE
+                && !TemporaryModDisable.EXTRA_BEES
+                && Config.extraBees
                 && ExtraBeesIntegration.isLoaded()
                 && isApicultureActive();
     }

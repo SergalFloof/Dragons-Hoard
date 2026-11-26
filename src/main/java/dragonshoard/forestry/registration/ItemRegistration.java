@@ -55,6 +55,7 @@ import dragonshoard.forestry.book.items.ItemForesterBook;
 import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 import dragonshoard.forestry.core.items.ItemForestryFood;
 import dragonshoard.forestry.food.items.ItemAmbrosia;
+import dragonshoard.forestry.core.config.Constants;
 
 public final class ItemRegistration {
 

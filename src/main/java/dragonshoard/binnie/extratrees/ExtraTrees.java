@@ -23,6 +23,8 @@ import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
+import dragonshoard.forestry.core.config.TemporaryModDisable;
+import dragonshoard.forestry.registration.MachineRegistrationDebug;
 
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -45,6 +47,16 @@ public class ExtraTrees extends BlankModuleContainer {
 
     public ExtraTrees() {
         super();
+        
+        if (TemporaryModDisable.EXTRA_TREES) {
+            configuration = null;
+
+            MachineRegistrationDebug.log(
+                    "TEMPORARY DISABLE: ExtraTrees constructor setup skipped."
+            );
+
+            return;
+        }
 
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
@@ -133,6 +145,6 @@ public class ExtraTrees extends BlankModuleContainer {
 
     @Override
     public boolean isAvailable() {
-        return true;
+        return !TemporaryModDisable.EXTRA_TREES;
     }
 }

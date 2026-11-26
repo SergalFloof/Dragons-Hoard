@@ -10,7 +10,8 @@ import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockEntityRegistrati
 import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockRegistration;
 import dragonshoard.binnie.extrabees.utils.config.ConfigHandler;
 import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
-
+import dragonshoard.forestry.core.config.TemporaryModDisable;
+import dragonshoard.forestry.registration.MachineRegistrationDebug;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
@@ -43,6 +44,13 @@ public class ExtraBees extends BlankModuleContainer {
 
     public ExtraBees() {
         super();
+        
+        if (TemporaryModDisable.EXTRA_BEES) {
+            MachineRegistrationDebug.log(
+                    "TEMPORARY DISABLE: ExtraBees constructor setup skipped."
+            );
+            return;
+        }
 
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
@@ -95,7 +103,7 @@ public class ExtraBees extends BlankModuleContainer {
 
     @Override
     public boolean isAvailable() {
-        return true;
+        return !TemporaryModDisable.EXTRA_BEES;
     }
 
     @Override
