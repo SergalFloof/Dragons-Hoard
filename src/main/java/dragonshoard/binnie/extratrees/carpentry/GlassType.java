@@ -3,7 +3,7 @@ package dragonshoard.binnie.extratrees.carpentry;
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.design.IDesignMaterial;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 
 import net.minecraft.world.item.ItemStack;
@@ -110,7 +110,7 @@ public class GlassType implements IDesignMaterial {
             return ItemStack.EMPTY;
         }
 
-        Block stainedGlass = BotanyBlockRegistration.STAINED_GLASS.get();
+        Block stainedGlass = BlockRegistration.BOTANY_STAINED_GLASS.get();
 
         return TileEntityMetadata.getItemStack(
             stainedGlass,
