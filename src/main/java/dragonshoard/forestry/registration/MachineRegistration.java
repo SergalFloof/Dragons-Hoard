@@ -125,7 +125,19 @@ public static void registerMachine(
     itemRegister.register(
             registryName,
             () -> new ItemMachine(block)
+            
+            
     );
+    
+    MACHINE_BLOCKS
+    .computeIfAbsent(modId, ignored -> new HashMap<>())
+    .put(registryName, block);
+
+MachineRegistrationDebug.log(
+    "Tracking machine block: " + modId + ":" + registryName
+            + " | Total tracked for mod: "
+            + MACHINE_BLOCKS.get(modId).size()
+);
 
     AtomicReference<RegistryObject<BlockEntityType<TileEntityMachine>>> typeReference =
             new AtomicReference<>();
