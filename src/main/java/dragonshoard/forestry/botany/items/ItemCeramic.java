@@ -6,7 +6,6 @@ import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.blocks.BlockCeramic;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -33,12 +32,5 @@ public class ItemCeramic extends BlockItem implements IColoredItem {
                 Translator.translateToLocal("botany.color." + color.getSerializedName())
             )
         );
-    }
-    
-    @Override
-    public ItemStack get(int size) {
-        ItemStack stack = new ItemStack(ItemRegistration.BOTANY_CERAMIC_MISC.get(), size);
-        stack.setDamageValue(ordinal());
-        return stack;
     }
 }
