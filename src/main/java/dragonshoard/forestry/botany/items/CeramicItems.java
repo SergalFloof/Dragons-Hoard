@@ -1,7 +1,7 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +38,7 @@ public enum CeramicItems implements IItemMiscProvider {
 
 	@Override
 	public ItemStack get(int size) {
-	    ItemStack stack = new ItemStack(BotanyItemRegistration.CERAMIC_MISC.get(), size);
+		ItemStack stack = new ItemStack(ItemRegistration.BOTANY_CERAMIC_MISC.get(), size);
 	    stack.setDamageValue(ordinal());
 	    return stack;
 	}

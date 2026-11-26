@@ -3,7 +3,7 @@ package dragonshoard.forestry.botany.recipes;
 
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.botany.registration.BotanyRecipeRegistration;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -76,7 +76,7 @@ public class PigmentRecipe extends CustomRecipe {
                 return ItemStack.EMPTY;
             }
 
-            ItemStack pigment = new ItemStack(BotanyItemRegistration.PIGMENT.get());
+            ItemStack pigment = new ItemStack(ItemRegistration.BOTANY_PIGMENT.get());
             pigment.setDamageValue(
                     flower.getGenome().getPrimaryColor().getID()
             );

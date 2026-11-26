@@ -7,10 +7,12 @@ import javax.annotation.Nullable;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tiers;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.apiculture.items.EnumHoneyDrop;
 import dragonshoard.forestry.apiculture.items.ItemArmorApiarist;
@@ -57,14 +59,19 @@ import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 import dragonshoard.forestry.core.items.ItemForestryFood;
 import dragonshoard.forestry.food.items.ItemAmbrosia;
 import dragonshoard.forestry.botany.CreativeTabBotany;
+import dragonshoard.forestry.botany.items.BotanyItems;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.items.ItemCeramic;
 import dragonshoard.forestry.botany.items.ItemCeramicBrick;
 import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemPigment;
+import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemStainedGlass;
+import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
 import dragonshoard.forestry.design.items.ItemDesign;
+import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.botany.items.ItemInsulatedTube;
 
 public final class ItemRegistration {
 
@@ -428,6 +435,46 @@ public final class ItemRegistration {
                             CreativeTabBotany.INSTANCE,
                             CeramicItems.values(),
                             "misc_ceramic"));
+    
+    public static final RegistryObject<ItemDatabaseBotany> BOTANY_DATABASE =
+            register("botany_database", ItemDatabaseBotany::new);
+    
+    public static final RegistryObject<ItemSoilMeter> BOTANY_SOIL_METER =
+            register("soil_meter", ItemSoilMeter::new);
+    
+    /* Botany: Gardening Tools */
+
+    public static final RegistryObject<ItemTrowel> BOTANY_TROWEL_WOOD =
+            register("trowel_wood",
+                    () -> new ItemTrowel(Tiers.WOOD, "wood"));
+
+    public static final RegistryObject<ItemTrowel> BOTANY_TROWEL_STONE =
+            register("trowel_stone",
+                    () -> new ItemTrowel(Tiers.STONE, "stone"));
+
+    public static final RegistryObject<ItemTrowel> BOTANY_TROWEL_IRON =
+            register("trowel_iron",
+                    () -> new ItemTrowel(Tiers.IRON, "iron"));
+
+    public static final RegistryObject<ItemTrowel> BOTANY_TROWEL_DIAMOND =
+            register("trowel_diamond",
+                    () -> new ItemTrowel(Tiers.DIAMOND, "diamond"));
+
+    public static final RegistryObject<ItemTrowel> BOTANY_TROWEL_GOLD =
+            register("trowel_gold",
+                    () -> new ItemTrowel(Tiers.GOLD, "gold"));
+    
+    public static final RegistryObject<ItemMisc> BOTANY_GARDENING_MISC =
+            register("botany_misc",
+                    () -> new ItemMisc(
+                            CreativeTabBotany.INSTANCE,
+                            BotanyItems.values(),
+                            "botany_misc"));
+    
+    /* Botany: Farming */
+
+    public static final RegistryObject<ItemInsulatedTube> BOTANY_INSULATED_TUBE =
+            register("insulated_tube", ItemInsulatedTube::new);
 
     private ItemRegistration() {
     }

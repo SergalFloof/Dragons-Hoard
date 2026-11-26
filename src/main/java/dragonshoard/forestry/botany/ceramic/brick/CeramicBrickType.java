@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 import java.util.List;
 
@@ -386,7 +386,7 @@ public enum CeramicBrickType implements StringRepresentable {
     }
 
     protected boolean isMortar(ItemStack stack) {
-        return stack.is(BotanyItemRegistration.CERAMIC_MISC.get())
+        return stack.is(ItemRegistration.BOTANY_CERAMIC_MISC.get())
                 && stack.getDamageValue() == CeramicItems.MORTAR.ordinal();
     }
 

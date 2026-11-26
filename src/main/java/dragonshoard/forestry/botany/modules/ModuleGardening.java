@@ -14,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
@@ -34,7 +33,6 @@ import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.modules.ForestryModule;
 
 import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.core.BotanyCore;
@@ -44,7 +42,6 @@ import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.botany.items.ItemWeed;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
@@ -107,18 +104,15 @@ public class ModuleGardening extends BlankForestryModule {
 				true
 				);
 
-		soilMeter = new ItemSoilMeter();
+		soilMeter = ItemRegistration.BOTANY_SOIL_METER.get();
 
-		trowelWood = new ItemTrowel(Tiers.WOOD, "wood");
-		trowelStone = new ItemTrowel(Tiers.STONE, "stone");
-		trowelIron = new ItemTrowel(Tiers.IRON, "iron");
-		trowelDiamond = new ItemTrowel(Tiers.DIAMOND, "diamond");
-		trowelGold = new ItemTrowel(Tiers.GOLD, "gold");
+		trowelWood = ItemRegistration.BOTANY_TROWEL_WOOD.get();
+		trowelStone = ItemRegistration.BOTANY_TROWEL_STONE.get();
+		trowelIron = ItemRegistration.BOTANY_TROWEL_IRON.get();
+		trowelDiamond = ItemRegistration.BOTANY_TROWEL_DIAMOND.get();
+		trowelGold = ItemRegistration.BOTANY_TROWEL_GOLD.get();
 
-		misc = new ItemMisc(
-				CreativeTabBotany.INSTANCE,
-				BotanyItems.values()
-				);
+		misc = ItemRegistration.BOTANY_GARDENING_MISC.get();
 
 		// Plant block and block item.
 		BotanyBlockRegistration.registerBlock(
@@ -148,16 +142,6 @@ public class ModuleGardening extends BlankForestryModule {
 				"flowerbed_no_weed", flowerbedNoWeed, ItemSoil::new
 				);
 
-		// Gardening items.
-		BotanyItemRegistration.register("soil_meter", soilMeter);
-
-		BotanyItemRegistration.register("trowel_wood", trowelWood);
-		BotanyItemRegistration.register("trowel_stone", trowelStone);
-		BotanyItemRegistration.register("trowel_iron", trowelIron);
-		BotanyItemRegistration.register("trowel_diamond", trowelDiamond);
-		BotanyItemRegistration.register("trowel_gold", trowelGold);
-
-		BotanyItemRegistration.register("misc", misc);
 
 		// Register blocks for client-side model handling.
 		// ModelManager obtains each block's actual registered item.

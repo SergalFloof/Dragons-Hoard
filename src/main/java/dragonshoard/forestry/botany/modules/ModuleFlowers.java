@@ -52,7 +52,7 @@ import dragonshoard.forestry.botany.genetics.FlowerFactory;
 import dragonshoard.forestry.botany.genetics.allele.AlleleEffectNone;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -152,7 +152,7 @@ public void registerItemsAndBlocks() {
                 definition
         );
 
-        BotanyItemRegistration.registerFactory(
+        ItemRegistration.register(
                 "botanist_bag",
                 () -> {
                     Item backpack =
@@ -189,9 +189,9 @@ public void registerItemsAndBlocks() {
             "germling"
     );
 
-    BotanyItemRegistration.register("itemflower", flowerItem);
-    BotanyItemRegistration.register("pollen", pollen);
-    BotanyItemRegistration.register("seed", seed);
+    ItemRegistration.register("itemflower", flowerItem);
+    ItemRegistration.register("botany_pollen", pollen);
+    ItemRegistration.register("seed", seed);
 
     // Preserve client model registration.
     Botany.proxy.registerItem(flowerItem);

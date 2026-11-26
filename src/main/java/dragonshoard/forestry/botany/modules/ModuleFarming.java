@@ -12,7 +12,6 @@ import dragonshoard.forestry.botany.farming.CircuitGarden;
 import dragonshoard.forestry.botany.items.EnumTubeInsulate;
 import dragonshoard.forestry.botany.items.EnumTubeMaterial;
 import dragonshoard.forestry.botany.items.ItemInsulatedTube;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
 import dragonshoard.forestry.core.items.EnumElectronTube;
 import dragonshoard.forestry.core.items.ItemElectronTube;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
@@ -54,12 +53,7 @@ public class ModuleFarming extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
-        insulatedTube = new ItemInsulatedTube();
-
-        BotanyItemRegistration.register(
-                "insulated_tube",
-                insulatedTube
-        );
+    	insulatedTube = ItemRegistration.BOTANY_INSULATED_TUBE.get();
 
         // Keep client model registration.
         Botany.proxy.registerItem(insulatedTube);

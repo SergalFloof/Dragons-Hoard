@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.botany.recipes;
 
-
-
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +18,7 @@ import java.util.List;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.forestry.botany.items.ItemCeramicBrick;
 import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
-import dragonshoard.forestry.botany.registration.BotanyItemRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.botany.registration.BotanyRecipeRegistration;
 
 public class CeramicTileRecipe extends CustomRecipe {
@@ -88,7 +86,7 @@ public class CeramicTileRecipe extends CustomRecipe {
         return stack.is(BotanyBlockRegistration.CERAMIC.get().asItem())
                 || stack.is(BotanyBlockRegistration.CERAMIC_PATTERN.get().asItem())
                 || stack.getItem() instanceof ItemCeramicBrick
-                || stack.is(BotanyItemRegistration.CERAMIC_MISC.get());
+                || stack.is(ItemRegistration.BOTANY_CERAMIC_MISC.get());
     }
 
     @Override
