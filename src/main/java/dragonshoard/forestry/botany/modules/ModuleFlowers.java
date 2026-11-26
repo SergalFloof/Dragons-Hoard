@@ -189,9 +189,9 @@ public void registerItemsAndBlocks() {
             "germling"
     );
 
-    ItemRegistration.register("itemflower", flowerItem);
-    ItemRegistration.register("botany_pollen", pollen);
-    ItemRegistration.register("seed", seed);
+    ItemRegistration.register("itemflower", () -> flowerItem);
+    ItemRegistration.register("botany_pollen", () -> pollen);
+    ItemRegistration.register("seed", () -> seed);
 
     // Preserve client model registration.
     Botany.proxy.registerItem(flowerItem);
