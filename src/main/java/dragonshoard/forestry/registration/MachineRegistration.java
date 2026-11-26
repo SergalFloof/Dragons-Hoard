@@ -13,10 +13,11 @@ import dragonshoard.forestry.core.machines.TileEntityMachine;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class MachineRegistration {
@@ -53,6 +54,12 @@ public final class MachineRegistration {
 
 	private static final Map<String,Map<String, RegistryObject<BlockEntityType<TileEntityMachine>>>
 		> MACHINE_BLOCK_ENTITIES = new HashMap<>();
+	
+	private static final Map<String, Map<String, BlockMachine>>
+    MACHINE_BLOCKS = new HashMap<>();
+	
+	private static final Map<String, Map<String, RegistryObject<Block>>>
+    MACHINE_BLOCK_REGISTRY_OBJECTS = new HashMap<>();
 
 	private static DeferredRegister<Block> createBlocks(String modId) {
 		return DeferredRegister.create(ForgeRegistries.BLOCKS, modId);
@@ -67,9 +74,14 @@ public final class MachineRegistration {
 	}
 
 	public static void register(IEventBus modEventBus) {
-		BLOCKS.values().forEach(register -> register.register(modEventBus));
-		ITEMS.values().forEach(register -> register.register(modEventBus));
-		BLOCK_ENTITIES.values().forEach(register -> register.register(modEventBus));
+	    BLOCKS.values().forEach(register -> register.register(modEventBus));
+	    ITEMS.values().forEach(register -> register.register(modEventBus));
+	    BLOCK_ENTITIES.values().forEach(register -> register.register(modEventBus));
+
+	    modEventBus.addListener(
+	            EventPriority.LOWEST,
+	            MachineRegistration::onRegister
+	    );
 	}
 
 	public static boolean supports(String modId) {
@@ -82,8 +94,9 @@ public static void registerMachine(
         String registryName,
         BlockMachine block
 ) {
-	System.out.println("[DragonsHoard] Registering machine block: "
-	        + modId + ":" + registryName);
+	MachineRegistrationDebug.log(
+	        "Queueing machine block: " + modId + ":" + registryName
+	);
     DeferredRegister<Block> blockRegister = BLOCKS.get(modId);
     DeferredRegister<Item> itemRegister = ITEMS.get(modId);
     DeferredRegister<BlockEntityType<?>> blockEntityRegister =
@@ -97,8 +110,18 @@ public static void registerMachine(
         );
     }
 
-    blockRegister.register(registryName, () -> block);
+    RegistryObject<Block> blockRegistryObject =
+            blockRegister.register(registryName, () -> {
+                MachineRegistrationDebug.log(
+                        "Forge processing block supplier: "
+                                + modId + ":" + registryName
+                );
+                return block;
+            });
 
+    MACHINE_BLOCK_REGISTRY_OBJECTS
+            .computeIfAbsent(modId, ignored -> new HashMap<>())
+            .put(registryName, blockRegistryObject);
     itemRegister.register(
             registryName,
             () -> new ItemMachine(block)
@@ -145,5 +168,42 @@ public static void registerMachine(
 	    }
 
 	    return registrations.get(registryName);
+	}
+	
+	private static void onRegister(RegisterEvent event) {
+	    if (!ForgeRegistries.Keys.BLOCKS.equals(event.getRegistryKey())) {
+	        return;
+	    }
+
+	    MachineRegistrationDebug.log(
+	            "===== BLOCK REGISTRY EVENT: CHECKING MACHINE BLOCKS ====="
+	    );
+
+	    MACHINE_BLOCKS.forEach((modId, blocks) -> {
+	        blocks.forEach((registryName, block) -> {
+	            RegistryObject<Block> registryObject =
+	                    MACHINE_BLOCK_REGISTRY_OBJECTS
+	                            .getOrDefault(modId, Map.of())
+	                            .get(registryName);
+
+	            boolean registered =
+	                    registryObject != null && registryObject.isPresent();
+
+	            String holderKey = block.builtInRegistryHolder()
+	                    .unwrapKey()
+	                    .map(key -> key.location().toString())
+	                    .orElse("<UNBOUND>");
+
+	            MachineRegistrationDebug.log(
+	                    "Machine block " + modId + ":" + registryName
+	                            + " | RegistryObject present: " + registered
+	                            + " | Holder key: " + holderKey
+	            );
+	        });
+	    });
+
+	    MachineRegistrationDebug.log(
+	            "===== END MACHINE BLOCK REGISTRY CHECK ====="
+	    );
 	}
 }

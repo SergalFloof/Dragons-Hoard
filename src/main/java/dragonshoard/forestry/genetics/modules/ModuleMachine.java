@@ -17,6 +17,7 @@ import dragonshoard.forestry.genetics.machine.incubator.Incubator;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.MachineRegistrationDebug;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.api.modules.ForestryModule;
@@ -302,8 +303,9 @@ public class ModuleMachine extends BlankForestryModule {
     
     @Override
     public void registerItemsAndBlocks() {
-    	System.out.println("[DragonsHoard] Genetics ModuleMachine registration reached");
-    	
+    	MachineRegistrationDebug.log("Genetics ModuleMachine registration reached");
+
+    	MachineRegistrationDebug.log("Creating genetics:machine");
     	packageGenetic = new MachineGroup(
     	        Constants.GENETICS_MOD_ID,
     	        Genetics.instance.getProxy(),
@@ -312,6 +314,7 @@ public class ModuleMachine extends BlankForestryModule {
     	        GeneticMachine.values()
     	);
 
+    	MachineRegistrationDebug.log("Creating genetics:lab_machine");
     	packageLabMachine = new MachineGroup(
     	        Constants.GENETICS_MOD_ID,
     	        Genetics.instance.getProxy(),
@@ -320,6 +323,7 @@ public class ModuleMachine extends BlankForestryModule {
     	        LaboratoryMachine.values()
     	);
 
+    	MachineRegistrationDebug.log("Creating genetics:adv_machine");
     	packageAdvGenetic = new MachineGroup(
     	        Constants.GENETICS_MOD_ID,
     	        Genetics.instance.getProxy(),
