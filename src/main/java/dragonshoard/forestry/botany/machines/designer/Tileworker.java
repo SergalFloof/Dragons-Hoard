@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.botany.ceramic.CeramicDesignSystem;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.EnumDesign;
@@ -34,7 +34,7 @@ public class Tileworker implements IDesignerType {
 	}
 
 	private BlockDesign getBlock() {
-	    return BotanyBlockRegistration.CERAMIC_PATTERN.get();
+	    return BlockRegistration.BOTANY_CERAMIC_PATTERN.get();
 	}
 
 	@Override

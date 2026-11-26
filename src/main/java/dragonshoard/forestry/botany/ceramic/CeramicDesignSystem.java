@@ -8,7 +8,7 @@ import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IPattern;
 import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.items.CeramicItems;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.design.EnumPattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -109,7 +109,7 @@ public class CeramicDesignSystem implements IDesignSystem {
     @Override
     @Nullable
     public IDesignMaterial getMaterial(ItemStack itemStack) {
-        if (itemStack.is(BotanyBlockRegistration.CERAMIC.get().asItem())) {
+    	if (itemStack.is(BlockRegistration.BOTANY_CERAMIC.get().asItem())) {
             if (itemStack.hasTag()) {
                 return getMaterial(itemStack.getTag().getInt("Color"));
             }

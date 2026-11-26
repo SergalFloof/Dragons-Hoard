@@ -12,7 +12,7 @@ import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.genetics.EnumFlowerType;
 import dragonshoard.forestry.botany.genetics.FlowerDefinition;
 import dragonshoard.forestry.botany.network.PacketFieldKit;
-import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.botany.tile.FlowerRenderInfo;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
@@ -92,7 +92,7 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TileEntityFlower(
-                BotanyBlockEntityRegistration.TILE_FLOWER.get(),
+                BlockEntityRegistration.TILE_FLOWER.get(),
                 pos,
                 state
         );

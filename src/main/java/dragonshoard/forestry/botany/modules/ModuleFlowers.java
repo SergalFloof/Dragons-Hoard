@@ -51,7 +51,7 @@ import dragonshoard.forestry.botany.genetics.FlowerDefinition;
 import dragonshoard.forestry.botany.genetics.FlowerFactory;
 import dragonshoard.forestry.botany.genetics.allele.AlleleEffectNone;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 
@@ -214,7 +214,7 @@ public void registerItemsAndBlocks() {
     @Override
     public void doInit() {
     	
-    	flower = BotanyBlockRegistration.FLOWER.get();
+    	flower = BlockRegistration.BOTANY_FLOWER.get();
 
     	// Preserve client-side block model registration.
     	Botany.proxy.registerBlock(flower);

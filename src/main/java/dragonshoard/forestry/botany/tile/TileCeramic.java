@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 public class TileCeramic extends BlockEntity {
 
@@ -73,7 +73,7 @@ public class TileCeramic extends BlockEntity {
     }
 
     public ItemStack getStack(int amount) {
-        return new ItemStack(BotanyBlockRegistration.CERAMIC.get(), amount);
+    	return new ItemStack(BlockRegistration.BOTANY_CERAMIC.get(), amount);
     }
 
     @Override

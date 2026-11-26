@@ -11,7 +11,7 @@ import javax.annotation.Nullable;
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.items.CeramicItems;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import java.util.List;
@@ -32,7 +32,7 @@ public enum CeramicBrickType implements StringRepresentable {
                 if (isMortar(stack)) {
                     mortars++;
                 } else {
-                    if (!stack.is(BotanyBlockRegistration.CERAMIC.get().asItem())) {
+                    if (!stack.is(BlockRegistration.BOTANY_CERAMIC.get().asItem())) {
                         return ItemStack.EMPTY;
                     }
 
@@ -90,7 +90,7 @@ public enum CeramicBrickType implements StringRepresentable {
             int[] colors = {-1, -1};
 
             for (ItemStack stack : stacks) {
-                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
+                if (!stack.is(BlockRegistration.BOTANY_CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -138,7 +138,7 @@ public enum CeramicBrickType implements StringRepresentable {
                 ItemStack stack = stacks.get(index);
                 int colorIndex = (index != 0 && index != 3) ? 1 : 0;
 
-                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
+                if (!stack.is(BlockRegistration.BOTANY_CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -175,7 +175,7 @@ public enum CeramicBrickType implements StringRepresentable {
             int[] colors = {-1, -1};
 
             for (ItemStack stack : stacks) {
-                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
+                if (!stack.is(BlockRegistration.BOTANY_CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -214,7 +214,7 @@ public enum CeramicBrickType implements StringRepresentable {
             int[] colors = {-1, -1};
 
             for (ItemStack stack : stacks) {
-                if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
+                if (!stack.is(BlockRegistration.BOTANY_CERAMIC_BRICK.get().asItem())) {
                     return ItemStack.EMPTY;
                 }
 
@@ -347,7 +347,7 @@ public enum CeramicBrickType implements StringRepresentable {
         for (int index = 0; index < stacks.size(); index++) {
             ItemStack stack = stacks.get(index);
 
-            if (!stack.is(BotanyBlockRegistration.CERAMIC_BRICK.get().asItem())) {
+            if (!stack.is(BlockRegistration.BOTANY_CERAMIC_BRICK.get().asItem())) {
                 return ItemStack.EMPTY;
             }
 

@@ -26,7 +26,8 @@ import dragonshoard.forestry.botany.genetics.EnumFlowerType;
 import dragonshoard.forestry.botany.genetics.Flower;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
-import dragonshoard.forestry.botany.registration.BotanyBlockEntityRegistration;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -81,7 +82,7 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
     }
 
     public TileEntityFlower(BlockPos pos, BlockState state) {
-        this(BotanyBlockEntityRegistration.TILE_FLOWER.get(), pos, state);
+        this(BlockEntityRegistration.TILE_FLOWER.get(), pos, state);
     }
 
     @Override

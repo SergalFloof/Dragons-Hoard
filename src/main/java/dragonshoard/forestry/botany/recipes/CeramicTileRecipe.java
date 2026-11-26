@@ -17,7 +17,7 @@ import java.util.List;
 
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.forestry.botany.items.ItemCeramicBrick;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.botany.registration.BotanyRecipeRegistration;
 
@@ -83,10 +83,10 @@ public class CeramicTileRecipe extends CustomRecipe {
     }
 
     private boolean isValidIngredient(ItemStack stack) {
-        return stack.is(BotanyBlockRegistration.CERAMIC.get().asItem())
-                || stack.is(BotanyBlockRegistration.CERAMIC_PATTERN.get().asItem())
-                || stack.getItem() instanceof ItemCeramicBrick
-                || stack.is(ItemRegistration.BOTANY_CERAMIC_MISC.get());
+    	return stack.is(BlockRegistration.BOTANY_CERAMIC.get().asItem())
+    	        || stack.is(BlockRegistration.BOTANY_CERAMIC_PATTERN.get().asItem())
+    	        || stack.getItem() instanceof ItemCeramicBrick
+    	        || stack.is(ItemRegistration.BOTANY_CERAMIC_MISC.get());
     }
 
     @Override

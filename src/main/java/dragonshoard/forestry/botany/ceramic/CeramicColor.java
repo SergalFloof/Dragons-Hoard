@@ -1,10 +1,9 @@
 package dragonshoard.forestry.botany.ceramic;
 
-
-
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.design.IDesignMaterial;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
+
 import net.minecraft.world.item.ItemStack;
 
 import java.util.LinkedHashMap;
@@ -32,7 +31,7 @@ public class CeramicColor implements IDesignMaterial {
 
     @Override
     public ItemStack getStack() {
-        ItemStack stack = new ItemStack(BotanyBlockRegistration.CERAMIC.get());
+    	ItemStack stack = new ItemStack(BlockRegistration.BOTANY_CERAMIC.get());
         stack.getOrCreateTag().putInt("Color", color.getFlowerColorAllele().getID());
         return stack;
     }

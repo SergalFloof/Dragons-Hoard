@@ -5,7 +5,7 @@ import com.google.common.base.Preconditions;
 
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.nbt.CompoundTag;
@@ -69,7 +69,7 @@ public class CeramicBrickPair {
     }
 
     public ItemStack getStack(int amount) {
-        ItemStack stack = new ItemStack(BotanyBlockRegistration.CERAMIC_BRICK.get(), amount);
+    	ItemStack stack = new ItemStack(BlockRegistration.BOTANY_CERAMIC_BRICK.get(), amount);
         stack.getOrCreateTag().putInt("id", ordinal());
         return stack;
     }

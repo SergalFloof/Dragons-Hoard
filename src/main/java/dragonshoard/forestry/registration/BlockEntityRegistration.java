@@ -19,7 +19,9 @@ import dragonshoard.forestry.apiculture.tiles.TileCandle;
 import dragonshoard.forestry.arboriculture.tiles.TileFruitPod;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
-import dragonshoard.forestry.botany.registration.BotanyBlockRegistration;
+import dragonshoard.forestry.botany.tile.TileCeramic;
+import dragonshoard.forestry.botany.tile.TileCeramicBrick;
+import dragonshoard.forestry.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
 import dragonshoard.forestry.factory.tiles.TileFabricator;
 import dragonshoard.forestry.factory.tiles.TileRaintank;
@@ -97,7 +99,7 @@ public final class BlockEntityRegistration {
                     "metadata",
                     () -> BlockEntityType.Builder.of(
                             TileEntityMetadata::new,
-                            BotanyBlockRegistration.STAINED_GLASS.get()
+                            BlockRegistration.BOTANY_STAINED_GLASS.get()
                     ).build(null)
             );
 
@@ -333,6 +335,45 @@ public final class BlockEntityRegistration {
             BLOCK_ENTITIES.register(
                     "lepidopterist_chest",
                     BlockEntityRegistration::createTileLepidopteristChestType
+            );
+    
+    public static final RegistryObject<BlockEntityType<TileCeramic>> TILE_CERAMIC =
+            BLOCK_ENTITIES.register(
+                    "tile_ceramic",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new TileCeramic(
+                                    TILE_CERAMIC.get(),
+                                    pos,
+                                    state
+                            ),
+                            BlockRegistration.BOTANY_CERAMIC.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<BlockEntityType<TileCeramicBrick>> TILE_CERAMIC_BRICK =
+            BLOCK_ENTITIES.register(
+                    "tile_ceramic_brick",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new TileCeramicBrick(
+                                    TILE_CERAMIC_BRICK.get(),
+                                    pos,
+                                    state
+                            ),
+                            BlockRegistration.BOTANY_CERAMIC_BRICK.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<BlockEntityType<TileEntityFlower>> TILE_FLOWER =
+            BLOCK_ENTITIES.register(
+                    "tile_flower",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new TileEntityFlower(
+                                    TILE_FLOWER.get(),
+                                    pos,
+                                    state
+                            ),
+                            BlockRegistration.BOTANY_FLOWER.get()
+                    ).build(null)
             );
 
     private BlockEntityRegistration() {
