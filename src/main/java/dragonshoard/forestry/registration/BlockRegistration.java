@@ -37,8 +37,6 @@ import dragonshoard.forestry.apiculture.blocks.BlockStump;
 import dragonshoard.forestry.apiculture.blocks.BlockTypeApiculture;
 import dragonshoard.forestry.apiculture.blocks.BlockTypeApicultureTesr;
 import dragonshoard.forestry.apiculture.items.ItemBlockCandle;
-import dragonshoard.forestry.core.items.ItemBlockForestry;
-import dragonshoard.forestry.core.items.ItemBlockTesr;
 
 import dragonshoard.forestry.arboriculture.blocks.BlockTypeArboricultureTesr;
 import dragonshoard.forestry.arboriculture.blocks.BlockArbDoor;
@@ -74,11 +72,15 @@ import dragonshoard.forestry.arboriculture.blocks.BlockWoodPile;
 import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeWoodPile;
 import dragonshoard.forestry.arboriculture.blocks.BlockAsh;
 import dragonshoard.forestry.arboriculture.blocks.BlockLoam;
-
 import dragonshoard.forestry.arboriculture.IWoodTyped;
 
+import dragonshoard.forestry.botany.blocks.BlockCeramic;
+import dragonshoard.forestry.botany.blocks.BlockCeramicBrick;
+import dragonshoard.forestry.botany.blocks.BlockCeramicPatterned;
+import dragonshoard.forestry.botany.blocks.BlockFlower;
+import dragonshoard.forestry.botany.blocks.BlockStainedGlass;
+
 import dragonshoard.forestry.core.blocks.BlockBase;
-import dragonshoard.forestry.core.items.ItemBlockForestry;
 import dragonshoard.forestry.core.items.ItemBlockNBT;
 import dragonshoard.forestry.core.blocks.BlockAshBrick;
 import dragonshoard.forestry.core.blocks.BlockAshStairs;
@@ -89,12 +91,10 @@ import dragonshoard.forestry.core.blocks.BlockResourceOre;
 import dragonshoard.forestry.core.blocks.BlockResourceStorage;
 import dragonshoard.forestry.core.blocks.BlockTypeCoreTesr;
 import dragonshoard.forestry.core.blocks.EnumResourceType;
+import dragonshoard.forestry.core.items.ItemBlockForestry;
+import dragonshoard.forestry.core.items.ItemBlockTesr;
 
 import dragonshoard.forestry.climatology.blocks.BlockHabitatFormer;
-
-import dragonshoard.forestry.cultivation.blocks.BlockPlanter;
-import dragonshoard.forestry.cultivation.blocks.BlockTypePlanter;
-import dragonshoard.forestry.cultivation.items.ItemBlockPlanter;
 
 import dragonshoard.forestry.database.blocks.BlockDatabase;
 import dragonshoard.forestry.database.blocks.BlockTypeDatabase;
@@ -110,12 +110,14 @@ import dragonshoard.forestry.factory.blocks.BlockTypeFactoryTesr;
 import dragonshoard.forestry.farming.blocks.BlockFarm;
 import dragonshoard.forestry.farming.blocks.BlockMushroom;
 import dragonshoard.forestry.farming.items.ItemBlockFarm;
+
 import dragonshoard.forestry.lepidopterology.blocks.BlockCocoon;
 import dragonshoard.forestry.lepidopterology.blocks.BlockLepidopterology;
 import dragonshoard.forestry.lepidopterology.blocks.BlockSolidCocoon;
 import dragonshoard.forestry.lepidopterology.blocks.BlockTypeLepidopterologyTesr;
 
 import dragonshoard.forestry.sorting.blocks.BlockGeneticFilter;
+
 import dragonshoard.forestry.worktable.blocks.BlockWorktable;
 
 
@@ -722,6 +724,26 @@ public final class BlockRegistration {
 									),
 							ItemBlockNBT::new
 							);
+			
+			/* =========================================================
+			 * Botany
+			 * ========================================================= */
+
+			public static final RegistryObject<BlockCeramic> BOTANY_CERAMIC =
+			        BLOCKS.register("ceramic", BlockCeramic::new);
+
+			public static final RegistryObject<BlockCeramicPatterned> BOTANY_CERAMIC_PATTERN =
+			        BLOCKS.register("ceramic_pattern", BlockCeramicPatterned::new);
+
+			public static final RegistryObject<BlockStainedGlass> BOTANY_STAINED_GLASS =
+			        BLOCKS.register("stained", BlockStainedGlass::new);
+
+			public static final RegistryObject<BlockCeramicBrick> BOTANY_CERAMIC_BRICK =
+			        BLOCKS.register("ceramic_brick", BlockCeramicBrick::new);
+
+			public static final RegistryObject<BlockFlower> BOTANY_FLOWER =
+			        BLOCKS.register("flower", BlockFlower::new);
+			
 
 			/* =========================================================
 			 * Shared registration helpers
