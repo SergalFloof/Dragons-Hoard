@@ -302,6 +302,8 @@ public class ModuleMachine extends BlankForestryModule {
     
     @Override
     public void registerItemsAndBlocks() {
+    	System.out.println("[DragonsHoard] Genetics ModuleMachine registration reached");
+    	
     	packageGenetic = new MachineGroup(
     	        Constants.GENETICS_MOD_ID,
     	        Genetics.instance.getProxy(),
