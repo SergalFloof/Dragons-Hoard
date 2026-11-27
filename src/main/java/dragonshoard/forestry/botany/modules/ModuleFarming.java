@@ -53,7 +53,7 @@ public class ModuleFarming extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
-    	insulatedTube = ItemRegistration.BOTANY_INSULATED_TUBE.get();
+    	
 
         // Keep client model registration.
         Botany.proxy.registerItem(insulatedTube);
@@ -61,6 +61,7 @@ public class ModuleFarming extends BlankForestryModule {
 
     @Override
     public void doInit() {
+    	insulatedTube = ItemRegistration.BOTANY_INSULATED_TUBE.get();
         ItemStack yellow = new ItemStack(Blocks.DANDELION);
         ItemStack red = new ItemStack(Blocks.POPPY);
         ItemStack blue = new ItemStack(Blocks.CORNFLOWER);

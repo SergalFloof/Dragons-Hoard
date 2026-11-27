@@ -85,9 +85,13 @@ public class ModuleGardening extends BlankForestryModule {
 				);
 	}
 
+	@Override
+	public void preInit() {
+		MinecraftForge.EVENT_BUS.register(this);
+	}
 
 	@Override
-	public void registerItemsAndBlocks() {
+	public void doInit() {
 		plant = BlockRegistration.BOTANY_PLANT.get();
 
 		soil = BlockRegistration.BOTANY_SOIL.get();
@@ -132,16 +136,7 @@ public class ModuleGardening extends BlankForestryModule {
 
 		Botany.proxy.registerItem(misc);
 
-	}
-
-
-	@Override
-	public void preInit() {
-		MinecraftForge.EVENT_BUS.register(this);
-	}
-
-	@Override
-	public void doInit() {
+		
 		RecipeUtil recipeUtil =
 				new RecipeUtil(Constants.BOTANY_MOD_ID);
 

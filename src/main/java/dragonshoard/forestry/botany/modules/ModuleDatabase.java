@@ -39,7 +39,7 @@ public class ModuleDatabase extends BlankForestryModule {
     }
 
     @Override
-    public void registerItemsAndBlocks() {
+    public void doInit() {
         database = ItemRegistration.BOTANY_DATABASE.get();
 
         // Keep client model registration.
