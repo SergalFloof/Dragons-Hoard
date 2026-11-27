@@ -1,8 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "particle": "blocks/dirt",
-    "bottom": "blocks/dirt"
+    "particle": "minecraft:block/dirt",
+    "bottom": "minecraft:block/dirt"
   },
   "elements": [
     {
