@@ -1,9 +1,0 @@
-{
-  "parent": "block/inner_stairs",
-  "textures": {
-    "particle": "forestry:block/wood/planks.padauk",
-    "bottom": "forestry:block/wood/planks.padauk",
-    "top": "forestry:block/wood/planks.padauk",
-    "side": "forestry:block/wood/planks.padauk"
-  }
-}

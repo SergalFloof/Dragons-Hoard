@@ -1,9 +1,0 @@
-{
-  "parent": "block/inner_stairs",
-  "textures": {
-    "particle": "forestry:block/wood/planks.cocobolo",
-    "bottom": "forestry:block/wood/planks.cocobolo",
-    "top": "forestry:block/wood/planks.cocobolo",
-    "side": "forestry:block/wood/planks.cocobolo"
-  }
-}

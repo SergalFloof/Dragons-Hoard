@@ -763,7 +763,7 @@ public final class BlockRegistration {
 
 			public static final RegistryObject<BlockSoil> BOTANY_LOAM =
 			        registerArboricultureBlock(
-			                "loam",
+			        		"botany_loam",
 			                () -> new BlockSoil(EnumSoilType.LOAM, "loam", false),
 			                ItemSoil::new);
 

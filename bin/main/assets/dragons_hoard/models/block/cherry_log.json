@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "forestry:block/wood/heart.cherry",
-    "side": "forestry:block/wood/bark.cherry"
-  }
-}

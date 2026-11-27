@@ -1,9 +1,0 @@
-{
-  "parent": "forestry:block/machines/base_machine",
-  "textures": {
-    "base": "forestry:block/machines/bottler/base",
-    "product_tank": "forestry:block/machines/tank_empty",
-    "resource_tank": "forestry:block/machines/tank_empty",
-    "particle": "forestry:block/machines/bottler/particles"
-  }
-}
