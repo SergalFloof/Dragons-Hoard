@@ -1,0 +1,7 @@
+{
+  "parent": "forestry:block/soil",
+  "textures": {
+    "top": "forestry:block/soil/loam.acid.damp.0",
+    "side": "forestry:block/soil/loam.acid.damp.1"
+  }
+}
