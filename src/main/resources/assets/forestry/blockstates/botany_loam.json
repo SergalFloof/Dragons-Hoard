@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "acidity=acid,moisture=damp": {
+      "model": "forestry:block/botany_loam/acid_damp"
+    },
+    "acidity=acid,moisture=dry": {
+      "model": "forestry:block/botany_loam/acid_dry"
+    },
+    "acidity=acid,moisture=normal": {
+      "model": "forestry:block/botany_loam/acid"
+    },
+    "acidity=alkaline,moisture=damp": {
+      "model": "forestry:block/botany_loam/alkaline_damp"
+    },
+    "acidity=alkaline,moisture=dry": {
+      "model": "forestry:block/botany_loam/alkaline_dry"
+    },
+    "acidity=alkaline,moisture=normal": {
+      "model": "forestry:block/botany_loam/alkaline"
+    },
+    "acidity=neutral,moisture=damp": {
+      "model": "forestry:block/botany_loam/damp"
+    },
+    "acidity=neutral,moisture=dry": {
+      "model": "forestry:block/botany_loam/dry"
+    },
+    "acidity=neutral,moisture=normal": {
+      "model": "forestry:block/botany_loam/normal"
+    }
+  }
+}
