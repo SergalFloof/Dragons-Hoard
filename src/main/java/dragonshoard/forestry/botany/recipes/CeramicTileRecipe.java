@@ -19,7 +19,7 @@ import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.forestry.botany.items.ItemCeramicBrick;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
-import dragonshoard.forestry.botany.registration.BotanyRecipeRegistration;
+import dragonshoard.forestry.registration.RecipeRegistration;
 
 public class CeramicTileRecipe extends CustomRecipe {
 
@@ -122,7 +122,7 @@ public class CeramicTileRecipe extends CustomRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BotanyRecipeRegistration.CERAMIC_TILE_SERIALIZER.get();
+    	return RecipeRegistration.BOTANY_CERAMIC_TILE.get();
     }
 
     @Override

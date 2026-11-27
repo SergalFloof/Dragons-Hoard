@@ -4,7 +4,7 @@ package dragonshoard.forestry.botany.recipes;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.registration.ItemRegistration;
-import dragonshoard.forestry.botany.registration.BotanyRecipeRegistration;
+import dragonshoard.forestry.registration.RecipeRegistration;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
@@ -104,6 +104,6 @@ public class PigmentRecipe extends CustomRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return BotanyRecipeRegistration.PIGMENT.get();
+    	return RecipeRegistration.BOTANY_PIGMENT.get();
     }
 }

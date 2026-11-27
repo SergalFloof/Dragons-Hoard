@@ -129,6 +129,8 @@ import dragonshoard.forestry.factory.gui.GuiSqueezer;
 import dragonshoard.forestry.factory.gui.ContainerStill;
 import dragonshoard.forestry.factory.gui.GuiStill;
 
+import dragonshoard.forestry.registration.RecipeRegistration;
+
 import dragonshoard.forestry.worktable.ModuleWorktable;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 import dragonshoard.forestry.worktable.gui.GuiWorktable;
@@ -172,6 +174,9 @@ public class Forestry {
 
 		// Register block entities.
 		BlockEntityRegistration.register(modEventBus);
+		
+		// Register recipe serializers.
+		RecipeRegistration.register(modEventBus);
 
 		// Initialize the Forestry API.
 		ForestryAPI.instance = this;
