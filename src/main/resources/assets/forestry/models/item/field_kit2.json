@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:items/field_kit2"
+    "layer0": "forestry:item/field_kit2"
   }
 }
