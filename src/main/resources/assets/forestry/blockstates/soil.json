@@ -1,31 +1,31 @@
 {
   "variants": {
     "acidity=acid,moisture=damp": {
-      "model": "botany:soil/acid_damp"
+      "model": "forestry:block/soil/acid_damp"
     },
     "acidity=acid,moisture=dry": {
-      "model": "botany:soil/acid_dry"
+      "model": "forestry:block/soil/acid_dry"
     },
     "acidity=acid,moisture=normal": {
-      "model": "botany:soil/acid"
+      "model": "forestry:block/soil/acid"
     },
     "acidity=alkaline,moisture=damp": {
-      "model": "botany:soil/alkaline_damp"
+      "model": "forestry:block/soil/alkaline_damp"
     },
     "acidity=alkaline,moisture=dry": {
-      "model": "botany:soil/alkaline_dry"
+      "model": "forestry:block/soil/alkaline_dry"
     },
     "acidity=alkaline,moisture=normal": {
-      "model": "botany:soil/alkaline"
+      "model": "forestry:block/soil/alkaline"
     },
     "acidity=neutral,moisture=damp": {
-      "model": "botany:soil/damp"
+      "model": "forestry:block/soil/damp"
     },
     "acidity=neutral,moisture=dry": {
-      "model": "botany:soil/dry"
+      "model": "forestry:block/soil/dry"
     },
     "acidity=neutral,moisture=normal": {
-      "model": "botany:soil/normal"
+      "model": "forestry:block/soil/normal"
     }
   }
 }
