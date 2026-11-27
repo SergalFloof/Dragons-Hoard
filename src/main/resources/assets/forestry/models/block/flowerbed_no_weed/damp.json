@@ -1,7 +1,7 @@
 {
-  "parent": "botany:block/soil",
+  "parent": "forestry:block/soil",
   "textures": {
-    "top": "botany:blocks/soil/flowerbed.neutral.damp.2",
-    "side": "botany:blocks/soil/flowerbed.neutral.damp.1"
+    "top": "forestry:block/soil/flowerbed.neutral.damp.2",
+    "side": "forestry:block/soil/flowerbed.neutral.damp.1"
   }
 }
