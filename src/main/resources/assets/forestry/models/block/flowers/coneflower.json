@@ -1,8 +1,8 @@
 {
-  "parent": "botany:block/flowers/flower",
+  "parent": "forestry:block/flowers/flower",
   "textures": {
-    "stem": "botany:blocks/flowers/coneflower.0",
-    "petal": "botany:blocks/flowers/coneflower.1",
-    "variant": "botany:blocks/flowers/coneflower.3"
+    "stem": "forestry:block/flowers/coneflower.0",
+    "petal": "forestry:block/flowers/coneflower.1",
+    "variant": "forestry:block/flowers/coneflower.3"
   }
 }
