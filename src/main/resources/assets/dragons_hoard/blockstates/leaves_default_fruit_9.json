@@ -1,9 +1,0 @@
-{
-  "multipart": [
-    {
-      "apply": {
-        "model": "forestry:leaves.default.fruit.9"
-      }
-    }
-  ]
-}

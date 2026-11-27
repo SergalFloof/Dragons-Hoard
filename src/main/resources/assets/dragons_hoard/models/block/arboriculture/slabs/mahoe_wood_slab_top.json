@@ -1,9 +1,0 @@
-{
-  "parent": "block/slab_top",
-  "textures": {
-    "particle": "forestry:block/wood/planks.mahoe",
-    "side": "forestry:block/wood/planks.mahoe",
-    "top": "forestry:block/wood/planks.mahoe",
-    "bottom": "forestry:block/wood/planks.mahoe"
-  }
-}

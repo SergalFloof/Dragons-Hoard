@@ -1,9 +1,0 @@
-{
-  "parent": "block/stairs",
-  "textures": {
-    "particle": "forestry:block/wood/planks.teak",
-    "bottom": "forestry:block/wood/planks.teak",
-    "top": "forestry:block/wood/planks.teak",
-    "side": "forestry:block/wood/planks.teak"
-  }
-}

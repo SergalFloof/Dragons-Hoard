@@ -1,9 +1,0 @@
-{
-  "parent": "block/outer_stairs",
-  "textures": {
-    "particle": "forestry:block/wood/planks.plum",
-    "bottom": "forestry:block/wood/planks.plum",
-    "top": "forestry:block/wood/planks.plum",
-    "side": "forestry:block/wood/planks.plum"
-  }
-}

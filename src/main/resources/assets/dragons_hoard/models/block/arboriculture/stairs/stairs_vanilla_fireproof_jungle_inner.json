@@ -1,9 +1,0 @@
-{
-  "parent": "block/inner_stairs",
-  "textures": {
-    "particle": "minecraft:block/jungle_planks",
-    "bottom": "minecraft:block/jungle_planks",
-    "top": "minecraft:block/jungle_planks",
-    "side": "minecraft:block/jungle_planks"
-  }
-}
