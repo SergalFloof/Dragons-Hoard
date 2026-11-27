@@ -1,16 +1,20 @@
 
 package dragonshoard.forestry.core;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -27,20 +31,27 @@ import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
 import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
 import dragonshoard.forestry.core.items.ItemOverlay;
+import dragonshoard.forestry.cultivation.items.ItemBlockPlanter;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
+import dragonshoard.forestry.core.items.ItemCraftingMaterial;
+import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.arboriculture.items.ItemGermlingGE;
 import dragonshoard.forestry.arboriculture.items.ItemBlockLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.apiculture.blocks.BlockBeeHives;
 import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
+import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
+import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.config.Config;
-import dragonshoard.forestry.core.ModuleFluids;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.farming.blocks.EnumFarmBlockType;
 import dragonshoard.forestry.farming.items.ItemBlockFarm;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
+import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
+import dragonshoard.forestry.botany.items.ItemClay;
+import dragonshoard.forestry.botany.items.ItemPigment;
 
 public final class CreativeTabForestry {
 
@@ -239,7 +250,7 @@ public final class CreativeTabForestry {
                                     output.accept(stack);
                                 }
                             } else if (registeredItem instanceof ItemButterflyGE butterflyItem) {
-                                List<ItemStack> butterflyStacks = new java.util.ArrayList<>();
+                                List<ItemStack> butterflyStacks = new ArrayList<>();
                                 net.minecraft.core.NonNullList<ItemStack> creativeStacks =
                                         net.minecraft.core.NonNullList.create();
                                 butterflyItem.addCreativeItems(creativeStacks, true);
@@ -255,11 +266,11 @@ public final class CreativeTabForestry {
 
                                 butterflyStacks.forEach(output::accept);
                             } else if (registeredItem instanceof ItemBeeGE beeItem) {
-                                List<ItemStack> beeStacks = new java.util.ArrayList<>();
+                                List<ItemStack> beeStacks = new ArrayList<>();
                                 beeItem.addCreativeItems(beeStacks, true);
                                 beeStacks.forEach(output::accept);
                             } else if (registeredItem instanceof ItemOverlay overlayItem) {
-                                List<ItemStack> overlayStacks = new java.util.ArrayList<>();
+                                List<ItemStack> overlayStacks = new ArrayList<>();
                                 overlayItem.addCreativeItems(overlayStacks, true);
                                 overlayStacks.forEach(output::accept);
                             } else if (registeredItem instanceof ItemHoneyComb honeyCombItem) {
@@ -371,7 +382,7 @@ public final class CreativeTabForestry {
     private static void addVanillaFluidContainer(
             CreativeModeTab.Output output,
             EnumContainerType type,
-            net.minecraft.world.level.material.Fluid fluid
+            Fluid fluid
     ) {
         ItemStack filledContainer =
                 ModuleFluids.getItems().getContainer(type, fluid);
@@ -390,23 +401,23 @@ public final class CreativeTabForestry {
                 }
 
                 Item registeredItem = item.get();
-                if (registeredItem instanceof dragonshoard.forestry.cultivation.items.ItemBlockPlanter planterItem) {
+                if (registeredItem instanceof ItemBlockPlanter planterItem) {
                     output.accept(planterItem.getBlock().get(false));
                     output.accept(planterItem.getBlock().get(true));
-                } else if (registeredItem instanceof dragonshoard.forestry.core.items.ItemCraftingMaterial) {
-                    for (String material : dragonshoard.forestry.core.items.ItemCraftingMaterial.getDefinitions()) {
+                } else if (registeredItem instanceof ItemCraftingMaterial) {
+                    for (String material : ItemCraftingMaterial.getDefinitions()) {
                         output.accept(
-                        		dragonshoard.forestry.core.items.ItemCraftingMaterial.createStack(material, 1)
+                        		ItemCraftingMaterial.createStack(material, 1)
                         );
                     }
-                } else if (registeredItem instanceof dragonshoard.forestry.core.circuits.ItemCircuitBoard) {
-                    for (dragonshoard.forestry.core.circuits.EnumCircuitBoardType type
-                            : dragonshoard.forestry.core.circuits.EnumCircuitBoardType.values()) {
-                        output.accept(dragonshoard.forestry.core.circuits.ItemCircuitBoard.createStack(type, 1));
+                } else if (registeredItem instanceof ItemCircuitBoard) {
+                    for (EnumCircuitBoardType type
+                            : EnumCircuitBoardType.values()) {
+                        output.accept(ItemCircuitBoard.createStack(type, 1));
                     }
-                } else if (registeredItem instanceof dragonshoard.forestry.core.items.ItemFruit) {
-                    for (dragonshoard.forestry.core.items.ItemFruit.EnumFruit fruit
-                            : dragonshoard.forestry.core.items.ItemFruit.EnumFruit.VALUES) {
+                } else if (registeredItem instanceof ItemFruit) {
+                    for (ItemFruit.EnumFruit fruit
+                            : ItemFruit.EnumFruit.VALUES) {
                         output.accept(fruit.getStack());
                     }
                 } else if (registeredItem instanceof ItemOverlay overlayItem) {
@@ -414,19 +425,28 @@ public final class CreativeTabForestry {
                     overlayItem.addCreativeItems(variants, true);
                     variants.forEach(output::accept);
                 } else if (registeredItem instanceof ItemButterflyGE butterflyItem) {
-                    net.minecraft.core.NonNullList<ItemStack> butterflyStacks =
-                            net.minecraft.core.NonNullList.create();
+                    NonNullList<ItemStack> butterflyStacks =
+                            NonNullList.create();
                     butterflyItem.addCreativeItems(butterflyStacks, true);
 
                     if (itemName.equals("cocoon_ge")) {
                         butterflyStacks.sort(
-                                java.util.Comparator.comparingInt(
+                                Comparator.comparingInt(
                                         ItemButterflyGE::getAge
                                 ).reversed()
                         );
                     }
 
                     butterflyStacks.forEach(output::accept);
+                } else if (registeredItem instanceof ItemClay
+                        || registeredItem instanceof ItemPigment) {
+
+                    for (EnumFlowerColor color : EnumFlowerColor.values()) {
+                        ItemStack stack = new ItemStack(registeredItem);
+                        stack.setDamageValue(color.ordinal());
+                        output.accept(stack);
+                    }
+
                 } else {
                     output.accept(registeredItem);
                 }

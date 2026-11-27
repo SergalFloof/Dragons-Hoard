@@ -138,7 +138,6 @@ import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
 import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 
 
@@ -290,7 +289,6 @@ public class Forestry {
 		MachineRegistration.register(modEventBus);
 
 		CreativeTabForestry.register(modEventBus);
-		CreativeTabBotany.register(modEventBus);
 		CreativeTabGenetics.register(modEventBus);
 
 		// Register common event handlers.

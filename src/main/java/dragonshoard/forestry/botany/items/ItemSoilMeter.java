@@ -8,7 +8,6 @@ import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
 import dragonshoard.forestry.api.botany.gardening.IGardeningManager;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.core.utils.Translator;

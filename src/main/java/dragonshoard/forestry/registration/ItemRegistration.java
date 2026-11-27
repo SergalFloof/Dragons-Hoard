@@ -36,7 +36,6 @@ import dragonshoard.forestry.arboriculture.items.ItemGrafter;
 
 import dragonshoard.forestry.book.items.ItemForesterBook;
 
-import dragonshoard.forestry.botany.CreativeTabBotany;
 import dragonshoard.forestry.botany.items.BotanyItems;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.items.ItemCeramic;
@@ -441,7 +440,6 @@ public final class ItemRegistration {
     public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC =
             register("misc_ceramic",
                     () -> new ItemMisc(
-                            CreativeTabBotany.INSTANCE,
                             CeramicItems.values(),
                             "misc_ceramic"));
     
@@ -476,7 +474,6 @@ public final class ItemRegistration {
     public static final RegistryObject<ItemMisc> BOTANY_GARDENING_MISC =
             register("botany_misc",
                     () -> new ItemMisc(
-                            CreativeTabBotany.INSTANCE,
                             BotanyItems.values(),
                             "botany_misc"));
     
