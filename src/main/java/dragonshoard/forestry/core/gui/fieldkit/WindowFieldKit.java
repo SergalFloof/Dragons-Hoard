@@ -89,7 +89,7 @@ public class WindowFieldKit extends Window {
 
     @Override
     protected String getModId() {
-        return Constants.CORE_MOD_ID;
+        return Constants.MOD_ID;
     }
 
     @Override

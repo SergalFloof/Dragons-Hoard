@@ -45,7 +45,7 @@ public class Constants implements IForestryConstants {
 	public static final String ID_VILLAGER_ARBORIST = Constants.MOD_ID + ":arborist";
 
 	// Binnie compatibility and module identifiers
-	public static final String CORE_MOD_ID = "binniecore";
+	public static final String CORE_MOD_ID = MOD_ID;
 	public static final String BOTANY_MOD_ID = "botany";
 	public static final String DESIGN_MOD_ID = MOD_ID;
 	public static final String EXTRA_BEES_MOD_ID = "extrabees";

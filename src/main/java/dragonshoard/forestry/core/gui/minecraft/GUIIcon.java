@@ -28,7 +28,7 @@ public enum GUIIcon {
 
     public void register() {
         this.icon = ForestryResourceManager.getInstance()
-                .getItemSprite(Constants.CORE_MOD_ID, "gui/" + this.path);
+                .getItemSprite(Constants.MOD_ID, "gui/" + this.path);
     }
 
     public ForestrySprite getIcon() {

@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.core.machines.power.ProcessInfo;
@@ -93,7 +93,7 @@ public class ControlProgressBase extends Control {
 
         tooltip.add(
         		Translator.translateToLocal(
-                        ModId.CORE +
+        				Constants.MOD_ID +
                         "gui.progress.title"
                 )
         );
@@ -101,7 +101,7 @@ public class ControlProgressBase extends Control {
         if (this.progress == 0.0F) {
             tooltip.add(
             		Translator.translateToLocal(
-                            ModId.CORE +
+                            Constants.MOD_ID +
                             "gui.progress.no.progress"
                     )
             );
@@ -121,7 +121,7 @@ public class ControlProgressBase extends Control {
         } else {
             tooltip.add(
             		Translator.translateToLocal(
-                            ModId.CORE +
+            				Constants.MOD_ID +
                             "gui.progress.in.progress"
                     )
             );
@@ -141,7 +141,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                        ModId.CORE +
+                                		Constants.MOD_ID +
                                         "gui.progress.time.left",
                                         timeLeft
                                 )
@@ -154,7 +154,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                        ModId.CORE +
+                                		Constants.MOD_ID +
                                         "gui.progress.time.total",
                                         timeTotal
                                 )
@@ -167,7 +167,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                        ModId.CORE +
+                                		Constants.MOD_ID +
                                         "gui.progress.energy.cost.total",
                                         energyCostTotal
                                 )
@@ -180,7 +180,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                        ModId.CORE +
+                                		Constants.MOD_ID +
                                         "gui.energy.cost.per.tick",
                                         energyCostPerTick
                                 )

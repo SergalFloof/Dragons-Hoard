@@ -8,7 +8,7 @@ import dragonshoard.binnie.extrabees.utils.EnumBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 
 import javax.annotation.Nonnull;
@@ -100,7 +100,7 @@ public enum AlvearySimulatorCircuitType implements IBeeModifier {
                     value = (int) ((mod - 1.0f) * 100.0f);
 
                     localizedString = Translator.translateToLocalFormatted(
-                            ModId.EXTRA_BEES.getDomain() + "."
+                    		Constants.EXTRA_BEES_MOD_ID + "."
                                     + CIRCUIT_TYPE_KEY + ".inc",
                             modifier.getName(),
                             value
@@ -109,7 +109,7 @@ public enum AlvearySimulatorCircuitType implements IBeeModifier {
                     value = (int) ((1.0f - mod) * 100.0f);
 
                     localizedString = Translator.translateToLocalFormatted(
-                            ModId.EXTRA_BEES.getDomain() + "."
+                    		Constants.EXTRA_BEES_MOD_ID + "."
                                     + CIRCUIT_TYPE_KEY + ".dec",
                             modifier.getName(),
                             value

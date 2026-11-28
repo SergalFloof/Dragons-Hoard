@@ -3,13 +3,13 @@ package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.inventory.MachineSide;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.events.EventMouse;
@@ -290,7 +290,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                            ModId.CORE +
+                                    		Constants.MOD_ID +
                                             "gui.side.insert",
                                             MachineSide.asString(inputSides)
                                     )
@@ -304,7 +304,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                            ModId.CORE +
+                                    		Constants.MOD_ID +
                                             "gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
@@ -315,7 +315,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                            ModId.CORE +
+                                    		Constants.MOD_ID +
                                             "gui.slot.pickup.only"
                                     )
                     );
@@ -337,7 +337,7 @@ public class ControlSlot extends ControlSlotBase {
             if (tooltipFlag.isAdvanced()) {
                 tooltip.add(
                 		Translator.translateToLocal(
-                                ModId.CORE +
+                				Constants.MOD_ID +
                                 "gui.slot.player.inventory"
                         )
                 );

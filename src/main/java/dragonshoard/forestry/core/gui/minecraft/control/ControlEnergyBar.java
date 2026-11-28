@@ -4,7 +4,7 @@ import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
@@ -70,7 +70,7 @@ public class ControlEnergyBar extends Control implements ITooltip {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void getTooltip(final Tooltip tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(Translator.translateToLocal(ModId.CORE + "gui.energy.bar"));
+        tooltip.add(Translator.translateToLocal(Constants.MOD_ID + "gui.energy.bar"));
 
         NumberFormat numberFormat = Translator.getNumberFormat();
         String storedEnergy = numberFormat.format(this.getStoredEnergy());
@@ -82,10 +82,10 @@ public class ControlEnergyBar extends Control implements ITooltip {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void getHelpTooltip(final Tooltip tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(Translator.translateToLocal(ModId.CORE + "gui.energy.bar"));
+        tooltip.add(Translator.translateToLocal(Constants.MOD_ID + "gui.energy.bar"));
 
         if (tooltipFlag.isAdvanced()) {
-            String currentFormat = Translator.translateToLocal(ModId.CORE + "gui.energy.amount.current");
+            String currentFormat = Translator.translateToLocal(Constants.MOD_ID + "gui.energy.amount.current");
             NumberFormat numberFormat = Translator.getNumberFormat();
 
             String currentString = currentFormat
@@ -100,7 +100,7 @@ public class ControlEnergyBar extends Control implements ITooltip {
             String maxEnergy = numberFormat.format(this.getMaxEnergy());
             tooltip.add(
                     ChatFormatting.GRAY
-                            + Translator.translateToLocal(ModId.CORE + "gui.energy.capacity" + maxEnergy)
+                            + Translator.translateToLocal(Constants.MOD_ID + "gui.energy.capacity" + maxEnergy)
             );
 
             IProcess process = Machine.getInterface(
@@ -116,7 +116,7 @@ public class ControlEnergyBar extends Control implements ITooltip {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocal(
-                                        ModId.CORE +
+                                		Constants.MOD_ID +
                                         "gui.energy.cost.per.tick" +
                                         energyPerTick
                                 )

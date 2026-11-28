@@ -177,7 +177,7 @@ public class ComponentInventorySlots extends ComponentInventory
     @Deprecated
     public final InventorySlot addSlot(int index, String unlocName) {
         ResourceLocation unlocLocation = new ResourceLocation(
-                Constants.CORE_MOD_ID,
+                Constants.MOD_ID,
                 "gui.slot." + unlocName
         );
 

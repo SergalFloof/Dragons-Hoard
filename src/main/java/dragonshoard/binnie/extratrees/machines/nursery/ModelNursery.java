@@ -4,7 +4,7 @@ package dragonshoard.binnie.extratrees.machines.nursery;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import dragonshoard.forestry.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

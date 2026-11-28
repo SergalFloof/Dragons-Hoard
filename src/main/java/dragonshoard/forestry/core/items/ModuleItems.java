@@ -17,7 +17,7 @@ public class ModuleItems implements IModuleLifecycle {
 
     @Override
     public void postInit() {
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.CORE_MOD_ID);
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
 
         ItemStack fieldKit = new ItemStack(ItemRegistration.FIELD_KIT.get());
         fieldKit.setDamageValue(63);

@@ -1,5 +1,5 @@
 package dragonshoard.forestry.core;
-
+/*
 public enum ModId {
 	CORE(Constants.CORE_MOD_ID),
 	BOTANY(Constants.BOTANY_MOD_ID),
@@ -18,3 +18,4 @@ public enum ModId {
 		return modId;
 	}
 }
+*/

@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines.errors;
 
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.inventory.Validator;
 import dragonshoard.forestry.core.utils.Translator;
 
@@ -32,7 +32,7 @@ public interface IErrorStateDefinition {
 				validationString = validatorStrings.toString();
 			}
 			return Translator.translateToLocalFormatted(
-			        ModId.CORE + "errors.missing.validated.slot.desc",
+					Constants.MOD_ID + "errors.missing.validated.slot.desc",
 			        validationString
 			);
 		}

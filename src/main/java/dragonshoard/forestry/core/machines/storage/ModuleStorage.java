@@ -19,7 +19,7 @@ public class ModuleStorage implements IModuleLifecycle {
         }
 
         packageCompartment = new MachineGroup(
-                Constants.CORE_MOD_ID,
+                Constants.MOD_ID,
                 "machine.storage",
                 "storage",
                 Compartment.values()
@@ -43,7 +43,7 @@ public class ModuleStorage implements IModuleLifecycle {
 
     @Override
     public void init() {
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.CORE_MOD_ID);
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
 
         String ironGear = "forge:gears/iron";
         String goldGear = "forge:gears/gold";

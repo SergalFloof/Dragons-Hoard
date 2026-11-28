@@ -3,11 +3,11 @@ package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.IChargedSlots;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.Tooltip;
 import dragonshoard.forestry.core.gui.controls.core.Control;
@@ -74,7 +74,7 @@ public class ControlSlotCharge extends Control {
 
         tooltip.add(
         		Translator.translateToLocalFormatted(
-                        ModId.CORE +
+        				Constants.MOD_ID +
                         "gui.charge.remaining.percent",
                         chargePercent
                 )

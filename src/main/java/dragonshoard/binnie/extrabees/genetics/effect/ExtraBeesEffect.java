@@ -11,7 +11,7 @@ import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffect;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.render.ParticleRender;
 import dragonshoard.forestry.core.utils.Translator;
 
@@ -755,7 +755,7 @@ private static void applyBonemeal(Level level, BlockPos position) {
     @Override
     public String getName() {
         return Translator.translateToLocal(
-                ModId.EXTRA_BEES.getDomain()
+        		Constants.EXTRA_BEES_MOD_ID
                         + ".effect."
                         + this.name().toLowerCase()
                         + ".name"

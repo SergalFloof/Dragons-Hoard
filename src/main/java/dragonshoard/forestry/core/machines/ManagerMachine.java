@@ -93,25 +93,25 @@ public class ManagerMachine extends ForestryManagerBase {
     @Override
     public void preInit() {
         spriteBee = new ValidatorSprite(
-        		Constants.CORE_MOD_ID,
+        		Constants.MOD_ID,
                 "validator/bee.0",
                 "validator/bee.1"
         );
 
         spriteFrame = new ValidatorSprite(
-        		Constants.CORE_MOD_ID,
+        		Constants.MOD_ID,
                 "validator/frame.0",
                 "validator/frame.1"
         );
 
         spriteCircuit = new ValidatorSprite(
-        		Constants.CORE_MOD_ID,
+        		Constants.MOD_ID,
                 "validator/circuit.0",
                 "validator/circuit.1"
         );
 
         spriteBlock = new ValidatorSprite(
-        		Constants.CORE_MOD_ID,
+        		Constants.MOD_ID,
                 "validator/block.0",
                 "validator/block.1"
         );

@@ -1,5 +1,5 @@
 package dragonshoard.forestry.core;
-
+/*
 public final class Constants {
 
 	public static final String FORESTRY_CONFIG_FOLDER = "forestry/";
@@ -17,3 +17,4 @@ public final class Constants {
 
 	public static final float SPAWN_KOEF = 1365.3999f;
 }
+*/

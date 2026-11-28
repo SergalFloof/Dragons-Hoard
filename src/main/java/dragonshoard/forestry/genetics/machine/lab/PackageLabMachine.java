@@ -1,6 +1,6 @@
 package dragonshoard.forestry.genetics.machine.lab;
 
-import static dragonshoard.forestry.core.Constants.GENETICS_MOD_ID;
+import static dragonshoard.forestry.core.config.Constants.GENETICS_MOD_ID;
 
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;

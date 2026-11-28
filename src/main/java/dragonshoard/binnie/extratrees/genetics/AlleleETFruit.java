@@ -2,6 +2,7 @@ package dragonshoard.binnie.extratrees.genetics;
 
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
 
 import javax.annotation.Nullable;
@@ -10,7 +11,7 @@ public class AlleleETFruit extends AlleleCategorized implements IAlleleFruit {
 	private final IFruitProvider provider;
 
 	public AlleleETFruit(String name, IFruitProvider provider) {
-		super(dragonshoard.forestry.core.Constants.EXTRA_TREES_MOD_ID, "fruit", name, true);
+		super(Constants.EXTRA_TREES_MOD_ID, "fruit", name, true);
 		this.provider = provider;
 	}
 

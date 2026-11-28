@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.forestry.core.ModId;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +16,7 @@ public class TankSlot extends BaseSlot<FluidStack> {
 
     @Deprecated
     public TankSlot(int index, String name, int capacity) {
-        this(index, new ResourceLocation(Constants.CORE_MOD_ID, "gui.tank." + name), capacity);
+        this(index, new ResourceLocation(Constants.MOD_ID, "gui.tank." + name), capacity);
     }
 
     public TankSlot(int index, ResourceLocation name, int capacity) {
@@ -62,7 +61,7 @@ public class TankSlot extends BaseSlot<FluidStack> {
 
         if (validator != null) {
             return Translator.translateToLocalFormatted(
-                    ModId.CORE +
+            		Constants.MOD_ID +
                     "gui.tank.validated",
                     validator.getTooltip()
             );

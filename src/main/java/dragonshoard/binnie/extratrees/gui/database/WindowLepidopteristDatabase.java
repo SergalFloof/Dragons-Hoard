@@ -13,7 +13,7 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.forestry.core.Constants;
+import dragonshoard.forestry.core.config.Constants;
 
 import net.minecraft.world.entity.player.Player;
 

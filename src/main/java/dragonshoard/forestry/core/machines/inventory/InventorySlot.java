@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -99,7 +99,7 @@ public class InventorySlot extends BaseSlot<ItemStack> {
         if (validator != null) {
             return Translator.translateToLocalFormatted(
                     new ResourceLocation(
-                            ModId.CORE.getDomain(),
+                    		Constants.MOD_ID,
                             "gui.slot.validated"
                     ),
                     validator.getTooltip()

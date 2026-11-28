@@ -34,7 +34,7 @@ public enum CraftGUITextureSheet implements IForestryTexture {
     public ForestryResource getTexture() {
         if (this.resource == null) {
             this.resource = new ForestryResource(
-                    Constants.CORE_MOD_ID,
+                    Constants.MOD_ID,
                     ResourceType.GUI,
                     "craftgui-" + this.name + ".png"
             );

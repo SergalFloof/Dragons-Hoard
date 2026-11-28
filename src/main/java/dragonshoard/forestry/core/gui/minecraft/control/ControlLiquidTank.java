@@ -3,7 +3,7 @@ package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
@@ -287,7 +287,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-                            ModId.CORE +
+            				Constants.MOD_ID +
                             "gui.tank.capacity",
                             numberFormat.format(this.getTankCapacity())
                     )
@@ -300,7 +300,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                            ModId.CORE +
+                                    		Constants.MOD_ID +
                                             "gui.side.insert",
                                             MachineSide.asString(inputSides)
                                     )
@@ -313,7 +313,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                            ModId.CORE +
+                                    		Constants.MOD_ID +
                                             "gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
@@ -324,7 +324,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                            ModId.CORE +
+                                    		Constants.MOD_ID +
                                             "gui.tank.output"
                                     )
                     );
@@ -355,7 +355,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-                            ModId.CORE +
+            				Constants.MOD_ID +
                             "gui.tank.percent.full",
                             percentFull
                     )
@@ -367,7 +367,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-                            ModId.CORE +
+                            Constants.MOD_ID +
                             "gui.tank.amount",
                             tankAmount
                     )

@@ -95,7 +95,7 @@ public abstract class MachinePackage {
 
     protected ResourceLocation getSlotRL(final String slotName) {
         return new ResourceLocation(
-                Constants.CORE_MOD_ID,
+                Constants.MOD_ID,
                 "gui.slots." + slotName
         );
     }

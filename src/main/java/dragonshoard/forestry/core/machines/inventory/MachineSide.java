@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.core.Direction;
 
@@ -43,15 +43,15 @@ public class MachineSide {
 
     public static String asString(Collection<Direction> sides) {
         if (sides.containsAll(ALL)) {
-            return Translator.translateToLocal(ModId.CORE + "side.any");
+            return Translator.translateToLocal(Constants.MOD_ID + "side.any");
         }
 
         if (sides.isEmpty()) {
-            return Translator.translateToLocal(ModId.CORE + "side.none");
+            return Translator.translateToLocal(Constants.MOD_ID + "side.none");
         }
 
         if (sides.containsAll(SIDES) && SIDES.containsAll(sides)) {
-            return Translator.translateToLocal(ModId.CORE + "side.sides");
+            return Translator.translateToLocal(Constants.MOD_ID + "side.sides");
         }
 
         StringBuilder text = new StringBuilder();
@@ -62,7 +62,7 @@ public class MachineSide {
 
         for (Direction side : sortedSides) {
             String localized = Translator.translateToLocal(
-                    ModId.CORE +
+            		Constants.MOD_ID +
                     "side." + side.getName()
             );
 

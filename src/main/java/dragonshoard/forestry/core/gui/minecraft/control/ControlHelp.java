@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -42,10 +42,10 @@ public class ControlHelp extends Control implements ITooltip {
     private void getTooltip(final Tooltip tooltip) {
         tooltip.setMaxWidth(140);
         tooltip.setType(Tooltip.Type.HELP);
-        tooltip.add(Translator.translateToLocal(ModId.CORE + "gui.help.title"));
+        tooltip.add(Translator.translateToLocal(Constants.MOD_ID + "gui.help.title"));
         tooltip.add(
         		Translator.translateToLocal(
-                        ModId.CORE +
+        				Constants.MOD_ID +
                         "gui.help.desc" +
                         KeyBindings.holdForHelpTooltips.getTranslatedKeyMessage().getString()
                 )

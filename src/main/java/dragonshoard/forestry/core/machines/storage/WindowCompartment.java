@@ -433,7 +433,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
     @Override
     protected String getModId() {
-        return Constants.CORE_MOD_ID;
+        return Constants.MOD_ID;
     }
 
     @Override

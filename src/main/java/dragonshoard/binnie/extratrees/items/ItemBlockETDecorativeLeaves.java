@@ -5,9 +5,8 @@ import dragonshoard.binnie.extratrees.blocks.BlockETDecorativeLeaves;
 import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
-import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.arboriculture.items.ItemBlockLeaves;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
 import dragonshoard.forestry.core.utils.Translator;
@@ -36,7 +35,7 @@ public class ItemBlockETDecorativeLeaves
         if (treeDefinition == null || treeDefinition.getGenome() == null) {
             return Component.literal(
                     Translator.translateToLocal(
-                            ModId.EXTRA_TREES.getDomain()
+                    		Constants.EXTRA_TREES_MOD_ID
                                     + "grammar.leaves.type"
                     )
             );

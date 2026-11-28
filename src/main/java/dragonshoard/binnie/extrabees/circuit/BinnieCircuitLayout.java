@@ -4,7 +4,7 @@ package dragonshoard.binnie.extrabees.circuit;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.circuits.ICircuitSocketType;
-import dragonshoard.forestry.core.ModId;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 
 public class BinnieCircuitLayout implements ICircuitLayout {
@@ -30,7 +30,7 @@ public class BinnieCircuitLayout implements ICircuitLayout {
     @Override
     public String getName() {
         return Translator.translateToLocal(
-                ModId.EXTRA_BEES.getDomain()
+        		Constants.EXTRA_BEES_MOD_ID
                         + ".circuit.layout."
                         + uid.toLowerCase()
         );
@@ -39,7 +39,7 @@ public class BinnieCircuitLayout implements ICircuitLayout {
     @Override
     public String getUsage() {
         return Translator.translateToLocal(
-                ModId.EXTRA_BEES.getDomain()
+        		Constants.EXTRA_BEES_MOD_ID
                         + ".circuit.layout."
                         + uid.toLowerCase()
                         + ".usage"
