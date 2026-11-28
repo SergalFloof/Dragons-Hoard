@@ -11,4 +11,6 @@ public class Tabs {
 	public static CreativeModeTab tabApiculture;
 	public static CreativeModeTab tabArboriculture;
 	public static CreativeModeTab tabLepidopterology;
+	public static CreativeModeTab tabBotany;
+	public static CreativeModeTab tabGenetics;
 }

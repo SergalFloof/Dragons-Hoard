@@ -303,33 +303,35 @@ public class ModuleMachine extends BlankForestryModule {
     
     @Override
     public void registerItemsAndBlocks() {
-    	MachineRegistrationDebug.log("Genetics ModuleMachine registration reached");
+        MachineRegistrationDebug.log(
+                "Genetics ModuleMachine registration reached"
+        );
 
-    	MachineRegistrationDebug.log("Creating genetics:machine");
-    	packageGenetic = new MachineGroup(
-    	        Constants.GENETICS_MOD_ID,
-    	        Genetics.instance.getProxy(),
-    	        "machine",
-    	        "machine",
-    	        GeneticMachine.values()
-    	);
+        MachineRegistrationDebug.log("Creating forestry:machine");
+        packageGenetic = new MachineGroup(
+                Constants.MOD_ID,
+                Genetics.instance.getProxy(),
+                "machine",
+                "machine",
+                GeneticMachine.values()
+        );
 
-    	MachineRegistrationDebug.log("Creating genetics:lab_machine");
-    	packageLabMachine = new MachineGroup(
-    	        Constants.GENETICS_MOD_ID,
-    	        Genetics.instance.getProxy(),
-    	        "machine.lab_machine",
-    	        "lab_machine",
-    	        LaboratoryMachine.values()
-    	);
+        MachineRegistrationDebug.log("Creating forestry:lab_machine");
+        packageLabMachine = new MachineGroup(
+                Constants.MOD_ID,
+                Genetics.instance.getProxy(),
+                "machine.lab_machine",
+                "lab_machine",
+                LaboratoryMachine.values()
+        );
 
-    	MachineRegistrationDebug.log("Creating genetics:adv_machine");
-    	packageAdvGenetic = new MachineGroup(
-    	        Constants.GENETICS_MOD_ID,
-    	        Genetics.instance.getProxy(),
-    	        "machine.adv_machine",
-    	        "adv_machine",
-    	        AdvGeneticMachine.values()
-    	);
+        MachineRegistrationDebug.log("Creating forestry:adv_machine");
+        packageAdvGenetic = new MachineGroup(
+                Constants.MOD_ID,
+                Genetics.instance.getProxy(),
+                "machine.adv_machine",
+                "adv_machine",
+                AdvGeneticMachine.values()
+        );
     }
 }

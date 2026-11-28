@@ -7,7 +7,6 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
-import dragonshoard.forestry.genetics.CreativeTabGenetics;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemAnalyst;
@@ -79,7 +78,6 @@ public class ModuleCore extends BlankForestryModule {
         Genetics.proxy.registerItem(masterRegistry);
 
         itemGenetics = new ItemMisc(
-                CreativeTabGenetics.INSTANCE,
                 GeneticsItems.values()
         );
         ItemRegistration.register("misc", () -> itemGenetics);

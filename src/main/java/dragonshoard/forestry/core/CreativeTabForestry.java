@@ -61,11 +61,6 @@ public final class CreativeTabForestry {
                     Registries.CREATIVE_MODE_TAB,
                     Constants.MOD_ID
             );
-    private static final DeferredRegister<CreativeModeTab> GENETICS_TABS =
-            DeferredRegister.create(
-                    Registries.CREATIVE_MODE_TAB,
-                    Constants.GENETICS_MOD_ID
-            );
 
     private static final boolean AGRICULTURE_ENABLED =
             ModuleHelper.isEnabled(ForestryModuleUids.FARMING);
@@ -85,6 +80,23 @@ public final class CreativeTabForestry {
                     () -> new ItemStack(ItemRegistration.WRENCH.get()),
                     CreativeTabForestry::belongsInForestry
             );
+    public static final CreativeModeTab tabBotany =
+            createTab(
+                    "botany",
+                    () -> new ItemStack(ItemRegistration.BOTANY_DATABASE.get()),
+                    CreativeTabForestry::belongsInBotany
+            );
+    
+    public static final CreativeModeTab tabGenetics =
+            CreativeModeTab.builder()
+                    .title(Component.translatable("genetics.tab.genetics"))
+                    .icon(() -> GeneticsItems.EMPTY_SERUM.get(1))
+                    .displayItems((parameters, output) -> {
+                        for (GeneticsItems item : GeneticsItems.values()) {
+                            output.accept(item.get(1));
+                        }
+                    })
+                    .build();
 
     private static final CreativeModeTab agricultureTab =
             AGRICULTURE_ENABLED
@@ -467,8 +479,9 @@ public final class CreativeTabForestry {
                 && !(belongsInAgriculture(name) && AGRICULTURE_ENABLED)
                 && !(belongsInApiculture(name) && APICULTURE_ENABLED)
                 && !(belongsInArboriculture(name) && ARBORICULTURE_ENABLED)
-                && !(belongsInLepidopterology(name)
-                        && LEPIDOPTEROLOGY_ENABLED);
+                && !(belongsInLepidopterology(name) && LEPIDOPTEROLOGY_ENABLED)
+                && !belongsInGenetics(name)
+                && !belongsInBotany(name);
     }
 
     private static boolean isRemovedGreenhouseItem(String name) {
@@ -499,6 +512,40 @@ public final class CreativeTabForestry {
         // The Agriculture tab follows the original Forestry layout:
         // it contains only the selectable farm structure block.
         return name.equals("ffarm");
+    }
+    
+    private static boolean belongsInBotany(String name) {
+        return name.equals("ceramic")
+                || name.equals("ceramic_pattern")
+                || name.equals("stained")
+                || name.equals("ceramic_brick")
+                || name.equals("clay")
+                || name.equals("pigment")
+                || name.equals("misc_ceramic")
+                || name.equals("botany_database")
+                || name.equals("soil_meter")
+                || name.startsWith("trowel_")
+                || name.equals("botany_misc")
+                || name.equals("insulated_tube")
+                || name.startsWith("botany_")
+                || name.equals("flower")
+                || name.equals("plant")
+                || name.equals("soil")
+                || name.equals("weed");
+    }
+    
+    private static boolean belongsInGenetics(String name) {
+        return Set.of(
+                "serum",
+                "serum_array",
+                "database",
+                "analyst",
+                "registry",
+                "master_registry",
+                "misc",
+                "sequence",
+                "punnett_square"
+        ).contains(name);
     }
 
     private static boolean belongsInApiculture(String name) {
@@ -568,6 +615,8 @@ public final class CreativeTabForestry {
 
     public static void register(IEventBus modEventBus) {
         TABS.register("forestry", () -> tabForestry);
+        TABS.register("botany", () -> tabBotany);
+        TABS.register("genetics", () -> tabGenetics);
 
         if (agricultureTab != null) {
             TABS.register("agriculture", () -> agricultureTab);
@@ -593,5 +642,7 @@ public final class CreativeTabForestry {
         Tabs.tabApiculture = apicultureTab;
         Tabs.tabArboriculture = arboricultureTab;
         Tabs.tabLepidopterology = lepidopterologyTab;
+        Tabs.tabBotany = tabBotany;
+        Tabs.tabGenetics = tabGenetics;
     }
 }

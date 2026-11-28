@@ -88,7 +88,6 @@ import dragonshoard.forestry.energy.gui.GuiEngineBiogas;
 
 import dragonshoard.forestry.food.ModuleFood;
 
-import dragonshoard.forestry.genetics.CreativeTabGenetics;
 import dragonshoard.forestry.genetics.Genetics;
 
 import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
@@ -293,7 +292,6 @@ public class Forestry {
 		MachineRegistration.register(modEventBus);
 
 		CreativeTabForestry.register(modEventBus);
-		CreativeTabGenetics.register(modEventBus);
 
 		// Register common event handlers.
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());

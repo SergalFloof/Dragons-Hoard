@@ -575,7 +575,7 @@ public void initRendering() {
 
         event.registerBlockEntityRenderer(
                 MachineRegistration.getBlockEntity(
-                        Constants.GENETICS_MOD_ID,
+                        Constants.MOD_ID,
                         "lab_machine"
                 ).get(),
                 RenderTESRMachine::new

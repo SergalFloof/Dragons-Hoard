@@ -53,7 +53,6 @@ import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 
 import dragonshoard.forestry.core.items.ItemForestryFood;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ItemResearchNote;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.ItemAlyzer;
