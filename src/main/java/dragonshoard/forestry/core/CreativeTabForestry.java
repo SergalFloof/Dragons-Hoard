@@ -52,6 +52,7 @@ import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemPigment;
+import dragonshoard.forestry.genetics.item.GeneticsItems;
 
 public final class CreativeTabForestry {
 
@@ -59,6 +60,11 @@ public final class CreativeTabForestry {
             DeferredRegister.create(
                     Registries.CREATIVE_MODE_TAB,
                     Constants.MOD_ID
+            );
+    private static final DeferredRegister<CreativeModeTab> GENETICS_TABS =
+            DeferredRegister.create(
+                    Registries.CREATIVE_MODE_TAB,
+                    Constants.GENETICS_MOD_ID
             );
 
     private static final boolean AGRICULTURE_ENABLED =

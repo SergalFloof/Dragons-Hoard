@@ -55,42 +55,42 @@ public class ModuleCore extends BlankForestryModule {
     @Override
     public void registerItemsAndBlocks() {
         itemSerum = new ItemSerum();
-        ItemRegistration.registerGenetics("serum", itemSerum);
+        ItemRegistration.register("serum", () -> itemSerum);
         Genetics.proxy.registerItem(itemSerum);
 
         itemSerumArray = new ItemSerumArray();
-        ItemRegistration.registerGenetics("serum_array", itemSerumArray);
+        ItemRegistration.register("serum_array", () -> itemSerumArray);
         Genetics.proxy.registerItem(itemSerumArray);
 
         database = new ItemDatabase();
-        ItemRegistration.registerGenetics("database", database);
+        ItemRegistration.register("database", () -> database);
         Genetics.proxy.registerItem(database);
 
         analyst = new ItemAnalyst();
-        ItemRegistration.registerGenetics("analyst", analyst);
+        ItemRegistration.register("analyst", () -> analyst);
         Genetics.proxy.registerItem(analyst);
 
         registry = new ItemRegistry();
-        ItemRegistration.registerGenetics("registry", registry);
+        ItemRegistration.register("registry", () -> registry);
         Genetics.proxy.registerItem(registry);
 
         masterRegistry = new ItemMasterRegistry();
-        ItemRegistration.registerGenetics("master_registry", masterRegistry);
+        ItemRegistration.register("master_registry", () -> masterRegistry);
         Genetics.proxy.registerItem(masterRegistry);
 
         itemGenetics = new ItemMisc(
                 CreativeTabGenetics.INSTANCE,
                 GeneticsItems.values()
         );
-        ItemRegistration.registerGenetics("misc", itemGenetics);
+        ItemRegistration.register("misc", () -> itemGenetics);
         Genetics.proxy.registerItem(itemGenetics);
 
         itemSequencer = new ItemSequence();
-        ItemRegistration.registerGenetics("sequence", itemSequencer);
+        ItemRegistration.register("sequence", () -> itemSequencer);
         Genetics.proxy.registerItem(itemSequencer);
 
         itemPunnettSquare = new ItemPunnettSquare();
-        ItemRegistration.registerGenetics("punnett_square", itemPunnettSquare);
+        ItemRegistration.register("punnett_square", () -> itemPunnettSquare);
         Genetics.proxy.registerItem(itemPunnettSquare);
     }
 
