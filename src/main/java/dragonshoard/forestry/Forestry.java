@@ -101,7 +101,6 @@ import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.EntityRegistration;
 import dragonshoard.forestry.registration.FluidRegistration;
-import dragonshoard.forestry.registration.GeneticsItemRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LootFunctionRegistration;
 import dragonshoard.forestry.registration.MachineRegistration;
@@ -170,7 +169,7 @@ public class Forestry {
 
 		// Register items.
 		ItemRegistration.register(modEventBus);
-		GeneticsItemRegistration.register(modEventBus);
+		
 
 		// Register block entities.
 		BlockEntityRegistration.register(modEventBus);

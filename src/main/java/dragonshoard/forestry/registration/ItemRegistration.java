@@ -53,6 +53,7 @@ import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 
 import dragonshoard.forestry.core.items.ItemForestryFood;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ItemResearchNote;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.ItemAlyzer;
@@ -87,6 +88,12 @@ public final class ItemRegistration {
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+    
+    public static final DeferredRegister<Item> GENETICS_ITEMS =
+            DeferredRegister.create(
+                    ForgeRegistries.ITEMS,
+                    Constants.GENETICS_MOD_ID
+            );
 
     /* Fertilizer */
 
@@ -493,12 +500,22 @@ public final class ItemRegistration {
             Supplier<? extends T> factory) {
         return ITEMS.register(name, factory);
     }
+    
+    /**
+     * Registers an item in the Genetics item registry.
+     */
+    public static <T extends Item> RegistryObject<T> registerGenetics(
+            String name,
+            T item) {
+        return GENETICS_ITEMS.register(name, () -> item);
+    }
 
     /**
      * Attaches Forestry's item registry to the mod event bus.
      */
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
+        GENETICS_ITEMS.register(modEventBus);
     }
 
     /**

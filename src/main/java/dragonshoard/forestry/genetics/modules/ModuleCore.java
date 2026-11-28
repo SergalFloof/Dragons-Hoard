@@ -20,7 +20,6 @@ import dragonshoard.forestry.genetics.item.ItemSerum;
 import dragonshoard.forestry.genetics.item.ItemSerumArray;
 import dragonshoard.forestry.genetics.recipes.RegistryRecipe;
 import dragonshoard.forestry.modules.BlankForestryModule;
-import dragonshoard.forestry.registration.GeneticsItemRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LegacyRecipeRegistry;
 
@@ -53,48 +52,47 @@ public class ModuleCore extends BlankForestryModule {
     public static ItemPunnettSquare itemPunnettSquare;
 
 
-@Override
-public void registerItemsAndBlocks() {
-    itemSerum = new ItemSerum();
-    GeneticsItemRegistration.register("serum", itemSerum);
-    Genetics.proxy.registerItem(itemSerum);
+    @Override
+    public void registerItemsAndBlocks() {
+        itemSerum = new ItemSerum();
+        ItemRegistration.registerGenetics("serum", itemSerum);
+        Genetics.proxy.registerItem(itemSerum);
 
-    itemSerumArray = new ItemSerumArray();
-    GeneticsItemRegistration.register("serum_array", itemSerumArray);
-    Genetics.proxy.registerItem(itemSerumArray);
+        itemSerumArray = new ItemSerumArray();
+        ItemRegistration.registerGenetics("serum_array", itemSerumArray);
+        Genetics.proxy.registerItem(itemSerumArray);
 
-    database = new ItemDatabase();
-    GeneticsItemRegistration.register("database", database);
-    Genetics.proxy.registerItem(database);
+        database = new ItemDatabase();
+        ItemRegistration.registerGenetics("database", database);
+        Genetics.proxy.registerItem(database);
 
-    analyst = new ItemAnalyst();
-    GeneticsItemRegistration.register("analyst", analyst);
-    Genetics.proxy.registerItem(analyst);
+        analyst = new ItemAnalyst();
+        ItemRegistration.registerGenetics("analyst", analyst);
+        Genetics.proxy.registerItem(analyst);
 
-    registry = new ItemRegistry();
-    GeneticsItemRegistration.register("registry", registry);
-    Genetics.proxy.registerItem(registry);
+        registry = new ItemRegistry();
+        ItemRegistration.registerGenetics("registry", registry);
+        Genetics.proxy.registerItem(registry);
 
-    masterRegistry = new ItemMasterRegistry();
-    GeneticsItemRegistration.register("master_registry", masterRegistry);
-    Genetics.proxy.registerItem(masterRegistry);
+        masterRegistry = new ItemMasterRegistry();
+        ItemRegistration.registerGenetics("master_registry", masterRegistry);
+        Genetics.proxy.registerItem(masterRegistry);
 
-    itemGenetics = new ItemMisc(
-            CreativeTabGenetics.INSTANCE,
-            GeneticsItems.values()
-    );
-    GeneticsItemRegistration.register("misc", itemGenetics);
-    Genetics.proxy.registerItem(itemGenetics);
+        itemGenetics = new ItemMisc(
+                CreativeTabGenetics.INSTANCE,
+                GeneticsItems.values()
+        );
+        ItemRegistration.registerGenetics("misc", itemGenetics);
+        Genetics.proxy.registerItem(itemGenetics);
 
-    itemSequencer = new ItemSequence();
-    GeneticsItemRegistration.register("sequence", itemSequencer);
-    Genetics.proxy.registerItem(itemSequencer);
-    
-    itemPunnettSquare = new ItemPunnettSquare();
-    GeneticsItemRegistration.register("punnett_square", itemPunnettSquare);
-    Genetics.proxy.registerItem(itemPunnettSquare);
+        itemSequencer = new ItemSequence();
+        ItemRegistration.registerGenetics("sequence", itemSequencer);
+        Genetics.proxy.registerItem(itemSequencer);
 
-}
+        itemPunnettSquare = new ItemPunnettSquare();
+        ItemRegistration.registerGenetics("punnett_square", itemPunnettSquare);
+        Genetics.proxy.registerItem(itemPunnettSquare);
+    }
 
 
     @Override
