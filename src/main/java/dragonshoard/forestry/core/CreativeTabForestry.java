@@ -203,7 +203,7 @@ public final class CreativeTabForestry {
                                 "hunter_bag", "hunter_bag_t2", "adventurer_bag", "adventurer_bag_t2", "builder_bag", "builder_bag_t2", 
                                 "genetic_filter", "honeyed_slice", "ambrosia", "honey_pot", 
                                 "habitat_former", "habitat_screen", "crate","engine_peat", 
-                                "engine_biogas", "engine_clockwork", "database" 
+                                "engine_biogas", "engine_clockwork"
                         ));
                     } else if (name.equals("arboriculture")) {
                         addItemsInOrder(output, List.of(
@@ -393,7 +393,7 @@ public final class CreativeTabForestry {
                 "adventurer_bag_t2", "builder_bag", "builder_bag_t2",
                 "genetic_filter", "honeyed_slice", "ambrosia", "honey_pot",
                 "habitat_former", "habitat_screen", "crate", "engine_peat",
-                "engine_biogas", "engine_clockwork", "database"
+                "engine_biogas", "engine_clockwork"
         );
     }
 
