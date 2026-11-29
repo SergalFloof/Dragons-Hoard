@@ -98,11 +98,11 @@ public class ModuleFlowers extends BlankForestryModule {
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
-                        Constants.BOTANY_MOD_ID,
+                        Constants.MOD_ID,
                         BotanyModuleUIDs.CORE
                 ),
                 new ResourceLocation(
-                        Constants.BOTANY_MOD_ID,
+                        Constants.MOD_ID,
                         BotanyModuleUIDs.GARDENING
                 )
         );
@@ -279,7 +279,7 @@ public void registerItemsAndBlocks() {
         FlowerDefinition.initFlowers();
 
         RecipeUtil recipeUtil =
-                new RecipeUtil(Constants.BOTANY_MOD_ID);
+                new RecipeUtil(Constants.MOD_ID);
 
         if (FlowerManager.flowerRegistry != null) {
             FlowerManager.flowerRegistry.registerAcceptableFlower(

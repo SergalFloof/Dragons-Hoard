@@ -79,7 +79,7 @@ public class ModuleGardening extends BlankForestryModule {
 	public Set<ResourceLocation> getDependencyUids() {
 		return Set.of(
 				new ResourceLocation(
-						Constants.BOTANY_MOD_ID,
+						Constants.MOD_ID,
 						BotanyModuleUIDs.CORE
 						)
 				);
@@ -138,7 +138,7 @@ public class ModuleGardening extends BlankForestryModule {
 
 		
 		RecipeUtil recipeUtil =
-				new RecipeUtil(Constants.BOTANY_MOD_ID);
+				new RecipeUtil(Constants.MOD_ID);
 
 		IGardeningManager gardening = BotanyCore.getGardening();
 

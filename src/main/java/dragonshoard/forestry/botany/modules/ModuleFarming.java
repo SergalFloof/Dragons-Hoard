@@ -45,7 +45,7 @@ public class ModuleFarming extends BlankForestryModule {
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
-                        Constants.BOTANY_MOD_ID,
+                        Constants.MOD_ID,
                         BotanyModuleUIDs.CORE
                 )
         );
@@ -108,7 +108,7 @@ public class ModuleFarming extends BlankForestryModule {
             }
         }
 
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.BOTANY_MOD_ID);
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
 
         for (EnumTubeMaterial mat : EnumTubeMaterial.VALUES) {
             for (EnumTubeInsulate insulate : EnumTubeInsulate.VALUES) {

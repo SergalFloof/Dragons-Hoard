@@ -26,7 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 @ForestryModule(
         moduleID = BotanyModuleUIDs.MACHINES,
-        containerID = Constants.BOTANY_MOD_ID,
+        containerID = Constants.MOD_ID,
         name = "Machines",
         unlocalizedDescription = "botany.module.machines"
 )
@@ -46,7 +46,7 @@ public class ModuleMachine extends BlankForestryModule {
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
-                        Constants.BOTANY_MOD_ID,
+                        Constants.MOD_ID,
                         BotanyModuleUIDs.CORE
                 )
         );
@@ -67,7 +67,7 @@ public class ModuleMachine extends BlankForestryModule {
 
     @Override
     public void doInit() {
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.BOTANY_MOD_ID);
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
 
         ItemStack tileworkerBase;
 
