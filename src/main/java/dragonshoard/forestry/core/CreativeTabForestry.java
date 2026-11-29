@@ -53,6 +53,7 @@ import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemPigment;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
+import dragonshoard.forestry.genetics.item.ItemDatabase;
 
 public final class CreativeTabForestry {
 
@@ -93,11 +94,22 @@ public final class CreativeTabForestry {
                     .icon(() -> GeneticsItems.EMPTY_SERUM.get(1))
                     .displayItems((parameters, output) -> {
                         for (GeneticsItems item : GeneticsItems.values()) {
-                            output.accept(item.get(1));
+                            ItemStack geneticsStack = item.get(1);
+
+                            if (geneticsStack.getItem() instanceof ItemDatabase databaseItem) {
+                                // Regular Gene Database
+                                output.accept(new ItemStack(databaseItem));
+
+                                // Master Gene Database
+                                ItemStack masterGeneDatabase = new ItemStack(databaseItem);
+                                masterGeneDatabase.setDamageValue(1);
+                                output.accept(masterGeneDatabase);
+                            } else {
+                                output.accept(geneticsStack);
+                            }
                         }
                     })
                     .build();
-
     private static final CreativeModeTab agricultureTab =
             AGRICULTURE_ENABLED
                     ? createTab(
@@ -203,7 +215,7 @@ public final class CreativeTabForestry {
                                 "hunter_bag", "hunter_bag_t2", "adventurer_bag", "adventurer_bag_t2", "builder_bag", "builder_bag_t2", 
                                 "genetic_filter", "honeyed_slice", "ambrosia", "honey_pot", 
                                 "habitat_former", "habitat_screen", "crate","engine_peat", 
-                                "engine_biogas", "engine_clockwork"
+                                "engine_biogas", "engine_clockwork", "database" 
                         ));
                     } else if (name.equals("arboriculture")) {
                         addItemsInOrder(output, List.of(
@@ -393,7 +405,7 @@ public final class CreativeTabForestry {
                 "adventurer_bag_t2", "builder_bag", "builder_bag_t2",
                 "genetic_filter", "honeyed_slice", "ambrosia", "honey_pot",
                 "habitat_former", "habitat_screen", "crate", "engine_peat",
-                "engine_biogas", "engine_clockwork"
+                "engine_biogas", "engine_clockwork", "database"
         );
     }
 
@@ -419,6 +431,10 @@ public final class CreativeTabForestry {
                 }
 
                 Item registeredItem = item.get();
+             // Genetics' database belongs in the Genetics tab.
+                if (registeredItem instanceof ItemDatabase) {
+                    continue;
+                }
                 if (registeredItem instanceof ItemBlockPlanter planterItem) {
                     output.accept(planterItem.getBlock().get(false));
                     output.accept(planterItem.getBlock().get(true));
@@ -538,7 +554,6 @@ public final class CreativeTabForestry {
         return Set.of(
                 "serum",
                 "serum_array",
-                "database",
                 "analyst",
                 "registry",
                 "master_registry",
