@@ -26,7 +26,6 @@ public final class MachineRegistration {
 	        Map.of(
 	                Constants.MOD_ID, createBlocks(Constants.MOD_ID),
 	                Constants.CORE_MOD_ID, createBlocks(Constants.CORE_MOD_ID),
-	                Constants.BOTANY_MOD_ID, createBlocks(Constants.BOTANY_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createBlocks(Constants.GENETICS_MOD_ID),
 	                Constants.EXTRA_TREES_MOD_ID, createBlocks(Constants.EXTRA_TREES_MOD_ID),
 	                Constants.EXTRA_BEES_MOD_ID, createBlocks(Constants.EXTRA_BEES_MOD_ID)
@@ -36,7 +35,6 @@ public final class MachineRegistration {
 	        Map.of(
 	                Constants.MOD_ID, createItems(Constants.MOD_ID),
 	                Constants.CORE_MOD_ID, createItems(Constants.CORE_MOD_ID),
-	                Constants.BOTANY_MOD_ID, createItems(Constants.BOTANY_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createItems(Constants.GENETICS_MOD_ID),
 	                Constants.EXTRA_TREES_MOD_ID, createItems(Constants.EXTRA_TREES_MOD_ID),
 	                Constants.EXTRA_BEES_MOD_ID, createItems(Constants.EXTRA_BEES_MOD_ID)
@@ -46,7 +44,6 @@ public final class MachineRegistration {
 	        Map.of(
 	                Constants.MOD_ID, createBlockEntities(Constants.MOD_ID),
 	                Constants.CORE_MOD_ID, createBlockEntities(Constants.CORE_MOD_ID),
-	                Constants.BOTANY_MOD_ID, createBlockEntities(Constants.BOTANY_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createBlockEntities(Constants.GENETICS_MOD_ID),
 	                Constants.EXTRA_TREES_MOD_ID, createBlockEntities(Constants.EXTRA_TREES_MOD_ID),
 	                Constants.EXTRA_BEES_MOD_ID, createBlockEntities(Constants.EXTRA_BEES_MOD_ID)
