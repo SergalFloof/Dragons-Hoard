@@ -8,7 +8,8 @@ import dragonshoard.forestry.api.core.IForestryConstants;
 public class Constants implements IForestryConstants {
 	// System
 	public static final String MOD_NAME = "Forestry";
-	public static final String MOD_ID = "forestry";
+	public static final String ASSETS = "forestry";
+	//public static final String MOD_ID = DragonsHoard.MOD_ID;
 	public static final String URL = "http://dragonshoard.forestry.sengir.net/";
 
 	public static final String VERSION = "TAG_VERSION";
@@ -35,19 +36,19 @@ public class Constants implements IForestryConstants {
 	public static final String TEXTURE_APIARIST_ARMOR_PRIMARY = TEXTURE_PATH_ITEMS + "/apiarist_armor_1.png";
 	public static final String TEXTURE_APIARIST_ARMOR_SECONDARY = TEXTURE_PATH_ITEMS + "/apiarist_armor_2.png";
 	public static final String TEXTURE_NATURALIST_ARMOR_PRIMARY = TEXTURE_PATH_ITEMS + "/naturalist_armor_1.png";
-	public static final String TEXTURE_SKIN_BEEKPEEPER = Constants.MOD_ID + ":" + TEXTURE_PATH_ENTITIES + "/beekeeper.png";
-	public static final String TEXTURE_SKIN_ZOMBIE_BEEKPEEPER = Constants.MOD_ID + ":" + TEXTURE_PATH_ENTITIES + "/zombie_beekeeper.png";
-	public static final String TEXTURE_SKIN_LUMBERJACK = Constants.MOD_ID + ":" + TEXTURE_PATH_ENTITIES + "/lumberjack.png";
-	public static final String TEXTURE_SKIN_ZOMBIE_LUMBERJACK = Constants.MOD_ID + ":" + TEXTURE_PATH_ENTITIES + "/zombie_lumberjack.png";
+	public static final String TEXTURE_SKIN_BEEKPEEPER = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/beekeeper.png";
+	public static final String TEXTURE_SKIN_ZOMBIE_BEEKPEEPER = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/zombie_beekeeper.png";
+	public static final String TEXTURE_SKIN_LUMBERJACK = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/lumberjack.png";
+	public static final String TEXTURE_SKIN_ZOMBIE_LUMBERJACK = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/zombie_lumberjack.png";
 
 	// Villagers
-	public static final String ID_VILLAGER_APIARIST = Constants.MOD_ID + ":apiarist";
-	public static final String ID_VILLAGER_ARBORIST = Constants.MOD_ID + ":arborist";
+	public static final String ID_VILLAGER_APIARIST = Constants.ASSETS + ":apiarist";
+	public static final String ID_VILLAGER_ARBORIST = Constants.ASSETS + ":arborist";
 
 	// Binnie compatibility and module identifiers
-	public static final String CORE_MOD_ID = MOD_ID;
+	public static final String CORE_MOD_ID = ASSETS;
 	public static final String BOTANY_MOD_ID = "botany";
-	public static final String DESIGN_MOD_ID = MOD_ID;
+	public static final String DESIGN_MOD_ID = ASSETS;
 	public static final String EXTRA_BEES_MOD_ID = "extrabees";
 	public static final String EXTRA_TREES_MOD_ID = "extratrees";
 	public static final String GENETICS_MOD_ID = "genetics";
@@ -59,7 +60,7 @@ public class Constants implements IForestryConstants {
 	
 	
 	// Village Loot Key
-	public static final ResourceLocation VILLAGE_NATURALIST_LOOT_KEY = new ResourceLocation(Constants.MOD_ID, "chests/village_naturalist");
+	public static final ResourceLocation VILLAGE_NATURALIST_LOOT_KEY = new ResourceLocation(Constants.ASSETS, "chests/village_naturalist");
 
 	// Item Ids
 

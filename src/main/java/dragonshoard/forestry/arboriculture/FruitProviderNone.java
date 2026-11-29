@@ -29,7 +29,7 @@ public class FruitProviderNone implements IFruitProvider {
         public OverlayType(String ident) {
             this.ident = ident;
             this.sprite = new ResourceLocation(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     "block/leaves/fruits." + ident
             );
         }

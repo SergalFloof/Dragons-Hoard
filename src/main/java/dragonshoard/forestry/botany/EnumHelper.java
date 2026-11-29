@@ -17,7 +17,7 @@ public class EnumHelper {
             boolean withColor
     ) {
         String localisedName = Translator.translateToLocal(
-        		Constants.MOD_ID +
+        		Constants.ASSETS +
                 getKeyGroup(enumClass) + '.' + enumClass.getSerializedName()
         );
 

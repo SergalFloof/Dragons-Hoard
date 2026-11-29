@@ -26,7 +26,7 @@ public class CarpenterElement extends SelectionElement<ICarpenterRecipe> {
 
     private static final ResourceLocation BOOK_CRAFTING_TEXTURE =
             new ResourceLocation(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     Constants.TEXTURE_PATH_GUI + "/almanac/crafting.png");
 
     private static final Drawable CARPENTER_BACKGROUND =

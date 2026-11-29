@@ -16,7 +16,7 @@ public enum BlockTypeCoreTesr implements IBlockTypeTesr {
 		MachinePropertiesTesr<TileAnalyzer> machineProperties = new MachinePropertiesTesr<>(
                 teClass,
                 name,
-                Constants.MOD_ID + ":block/" + name + ".0",
+                Constants.ASSETS + ":block/" + name + ".0",
                 false
         );
 		machineProperties.setBlockEntityType(blockEntityType);

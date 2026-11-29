@@ -59,7 +59,7 @@ public final class BlockEntityRegistration {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(
                     ForgeRegistries.BLOCK_ENTITY_TYPES,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     public static final RegistryObject<BlockEntityType<TileSapling>> SAPLING =

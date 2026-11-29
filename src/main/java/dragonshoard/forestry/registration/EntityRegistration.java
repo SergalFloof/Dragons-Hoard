@@ -17,7 +17,7 @@ public final class EntityRegistration {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(
                     ForgeRegistries.ENTITY_TYPES,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
    

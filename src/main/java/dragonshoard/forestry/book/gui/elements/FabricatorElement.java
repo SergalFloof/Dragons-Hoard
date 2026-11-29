@@ -33,7 +33,7 @@ public class FabricatorElement extends SelectionElement<IFabricatorRecipe> {
 
     private static final ResourceLocation BOOK_CRAFTING_TEXTURE =
             new ResourceLocation(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     Constants.TEXTURE_PATH_GUI + "/almanac/crafting.png"
             );
 

@@ -111,7 +111,7 @@ public enum EnumErrorCode implements IErrorState {
 	@SideOnly(Side.CLIENT)
 	@Override
 	public void registerSprite() {
-		ResourceLocation location = new ResourceLocation(Constants.MOD_ID, "gui/errors/" + iconName);
+		ResourceLocation location = new ResourceLocation(Constants.ASSETS, "gui/errors/" + iconName);
 		texture = TextureManagerForestry.getInstance().registerGuiSprite(location);
 	}
 
@@ -128,7 +128,7 @@ public enum EnumErrorCode implements IErrorState {
 
 	@Override
 	public String getUniqueName() {
-		return Constants.MOD_ID + ":" + name;
+		return Constants.ASSETS + ":" + name;
 	}
 
 	public static void init() {

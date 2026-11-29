@@ -160,7 +160,7 @@ public final class CreativeTabForestry {
 
         if (name.equals("lepidopterology")) {
             builder.withTabsBefore(
-                    new ResourceLocation(Constants.MOD_ID, "arboriculture")
+                    new ResourceLocation(Constants.ASSETS, "arboriculture")
             );
         }
 

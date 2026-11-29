@@ -38,7 +38,7 @@ public class FluidType {
 
     public FluidType(String identifier, String unlocalizedName, int color) {
     	this.identifier = new ResourceLocation(
-    	        Constants.MOD_ID,
+    	        Constants.ASSETS,
     	        identifier.toLowerCase(Locale.ROOT)
     	).toString();
         this.unlocalizedName = unlocalizedName.toLowerCase();
@@ -46,7 +46,7 @@ public class FluidType {
         this.containerColor = color;
 
         ResourceLocation texture =
-                new ResourceLocation(Constants.MOD_ID, "blocks/liquids/blank");
+                new ResourceLocation(Constants.ASSETS, "blocks/liquids/blank");
 
         this.textureFlowing = texture;
         this.textureStill = texture;

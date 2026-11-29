@@ -26,7 +26,7 @@ public class SpeciesSelectionElement extends GuiElement {
 
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     "textures/gui/habitat_former.png"
             );
 

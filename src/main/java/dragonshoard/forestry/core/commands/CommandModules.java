@@ -26,7 +26,7 @@ public final class CommandModules {
             CommandDispatcher<CommandSourceStack> dispatcher) {
 
         dispatcher.register(
-                Commands.literal(Constants.MOD_ID)
+                Commands.literal(Constants.ASSETS)
                         .then(createModuleCommand("module"))
                         .then(createModuleCommand("mod"))
         );

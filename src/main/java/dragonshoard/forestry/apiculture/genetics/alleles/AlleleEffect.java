@@ -25,7 +25,7 @@ import dragonshoard.forestry.core.utils.VectUtil;
 public abstract class AlleleEffect extends AlleleCategorized implements IAlleleBeeEffect {
 
     protected AlleleEffect(String valueName, boolean isDominant) {
-        super(Constants.MOD_ID, "effect", valueName, isDominant);
+        super(Constants.ASSETS, "effect", valueName, isDominant);
     }
 
     @Override

@@ -31,7 +31,7 @@ import dragonshoard.forestry.core.utils.StringUtil;
 public class HabitatSelectionElement extends ElementGroup {
 
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(Constants.MOD_ID, "textures/gui/habitat_former.png");
+            new ResourceLocation(Constants.ASSETS, "textures/gui/habitat_former.png");
 
     private static final Comparator<ClimateButton> BUTTON_COMPARATOR =
             Comparator.comparingDouble(ClimateButton::getComparingCode);

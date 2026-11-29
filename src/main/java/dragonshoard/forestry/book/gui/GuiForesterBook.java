@@ -26,7 +26,7 @@ import dragonshoard.forestry.core.gui.IGuiSizable;
 public abstract class GuiForesterBook extends GuiWindow implements IGuiSizable {
 
     public static final ResourceLocation TEXTURE = new ResourceLocation(
-            Constants.MOD_ID,
+            Constants.ASSETS,
             Constants.TEXTURE_PATH_GUI + "/almanac/almanac.png"
     );
 

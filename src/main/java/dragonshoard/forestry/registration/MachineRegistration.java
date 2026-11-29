@@ -24,7 +24,7 @@ public final class MachineRegistration {
 
 	private static final Map<String, DeferredRegister<Block>> BLOCKS =
 	        Map.of(
-	                Constants.MOD_ID, createBlocks(Constants.MOD_ID),
+	                Constants.ASSETS, createBlocks(Constants.ASSETS),
 	                Constants.CORE_MOD_ID, createBlocks(Constants.CORE_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createBlocks(Constants.GENETICS_MOD_ID),
 	                Constants.EXTRA_TREES_MOD_ID, createBlocks(Constants.EXTRA_TREES_MOD_ID),
@@ -33,7 +33,7 @@ public final class MachineRegistration {
 
 	private static final Map<String, DeferredRegister<Item>> ITEMS =
 	        Map.of(
-	                Constants.MOD_ID, createItems(Constants.MOD_ID),
+	                Constants.ASSETS, createItems(Constants.ASSETS),
 	                Constants.CORE_MOD_ID, createItems(Constants.CORE_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createItems(Constants.GENETICS_MOD_ID),
 	                Constants.EXTRA_TREES_MOD_ID, createItems(Constants.EXTRA_TREES_MOD_ID),
@@ -42,7 +42,7 @@ public final class MachineRegistration {
 
 	private static final Map<String, DeferredRegister<BlockEntityType<?>>> BLOCK_ENTITIES =
 	        Map.of(
-	                Constants.MOD_ID, createBlockEntities(Constants.MOD_ID),
+	                Constants.ASSETS, createBlockEntities(Constants.ASSETS),
 	                Constants.CORE_MOD_ID, createBlockEntities(Constants.CORE_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createBlockEntities(Constants.GENETICS_MOD_ID),
 	                Constants.EXTRA_TREES_MOD_ID, createBlockEntities(Constants.EXTRA_TREES_MOD_ID),

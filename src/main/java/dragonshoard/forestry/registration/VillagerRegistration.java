@@ -21,13 +21,13 @@ public final class VillagerRegistration {
     private static final DeferredRegister<PoiType> POI_TYPES =
             DeferredRegister.create(
                     ForgeRegistries.POI_TYPES,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     private static final DeferredRegister<VillagerProfession> PROFESSIONS =
             DeferredRegister.create(
                     ForgeRegistries.VILLAGER_PROFESSIONS,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     public static final RegistryObject<PoiType> APIARIST_POI =

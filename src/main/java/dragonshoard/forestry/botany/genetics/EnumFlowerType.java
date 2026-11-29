@@ -86,7 +86,7 @@ public enum EnumFlowerType implements IFlowerType<EnumFlowerType>, StringReprese
 
         flower = new ModelResourceLocation(
         		new ResourceLocation(
-        				Constants.MOD_ID,
+        				Constants.ASSETS,
         		        "flowers/" + prefix + getName()
         		),
                 "inventory"
@@ -94,7 +94,7 @@ public enum EnumFlowerType implements IFlowerType<EnumFlowerType>, StringReprese
 
         seed = new ModelResourceLocation(
         		new ResourceLocation(
-        				Constants.MOD_ID,
+        				Constants.ASSETS,
         		        "flowers/" + prefix + getName()
         		),
                 "inventory"
@@ -102,7 +102,7 @@ public enum EnumFlowerType implements IFlowerType<EnumFlowerType>, StringReprese
 
         pollen = new ModelResourceLocation(
         		new ResourceLocation(
-        				Constants.MOD_ID,
+        				Constants.ASSETS,
         		        "flowers/" + prefix + getName()
         		),
                 "inventory"

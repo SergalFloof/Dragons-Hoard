@@ -74,7 +74,7 @@ public final class MenuRegistry {
     private static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(
                     ForgeRegistries.MENU_TYPES,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     public static final RegistryObject<MenuType<ContainerAlveary>> ALVEARY =

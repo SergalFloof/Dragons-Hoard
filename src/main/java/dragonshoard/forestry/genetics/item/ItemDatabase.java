@@ -26,8 +26,8 @@ public class ItemDatabase extends Item implements IGuiItem, IItemModelRegister {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
-        manager.registerItemModel(item, 1, "geneticdatabase_master");
+    	manager.registerItemModel(item, 0, "geneticdatabase");
+    	manager.registerItemModel(item, 1, "geneticdatabase_master");
     }
 
     @Override

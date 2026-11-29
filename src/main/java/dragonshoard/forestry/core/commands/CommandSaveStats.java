@@ -151,7 +151,7 @@ public final class CommandSaveStats {
         Path file = Proxies.common.getForestryRoot()
                 .toPath()
                 .resolve("config")
-                .resolve(Constants.MOD_ID)
+                .resolve(Constants.ASSETS)
                 .resolve("stats")
                 .resolve(
                         player.getGameProfile().getName()
@@ -171,7 +171,7 @@ public final class CommandSaveStats {
                     file,
                     StandardCharsets.UTF_8
             )) {
-                writer.write("# " + Constants.MOD_ID + newLine);
+                writer.write("# " + Constants.ASSETS + newLine);
                 writer.write("# " + Constants.VERSION + newLine);
 
                 for (String line : statistics) {

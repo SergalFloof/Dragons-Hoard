@@ -80,7 +80,7 @@ public class WoodHelper {
                 ));
             } else {
                 resourceLocations.add(new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.ASSETS,
                         blockKind + "/" + woodType
                 ));
             }
