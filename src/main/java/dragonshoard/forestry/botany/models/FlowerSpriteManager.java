@@ -2,7 +2,6 @@ package dragonshoard.forestry.botany.models;
 
 import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.api.botany.genetics.IFlowerType;
-import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -102,22 +101,22 @@ public class FlowerSpriteManager {
                 String flowerName = type.toString().toLowerCase();
 
                 stem[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.BOTANY_MOD_ID,
+                		Constants.MOD_ID,
                         "flowers/" + prefix + flowerName + suffix + ".0"
                 );
 
                 petal[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.BOTANY_MOD_ID,
+                		Constants.MOD_ID,
                         "flowers/" + prefix + flowerName + suffix + ".1"
                 );
 
                 variant[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.BOTANY_MOD_ID,
+                		Constants.MOD_ID,
                         "flowers/" + prefix + flowerName + suffix + ".2"
                 );
 
                 unflowered[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.BOTANY_MOD_ID,
+                		Constants.MOD_ID,
                         "flowers/" + prefix + flowerName + suffix + ".3"
                 );
             }
