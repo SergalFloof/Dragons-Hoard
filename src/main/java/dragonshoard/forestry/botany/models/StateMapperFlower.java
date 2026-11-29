@@ -54,7 +54,7 @@ public class StateMapperFlower {
         }
 
         return new ModelResourceLocation(
-                new ResourceLocation(Constants.BOTANY_MOD_ID, "flower"),
+        		new ResourceLocation(Constants.MOD_ID, "flower"),
                 variant.toString()
         );
     }
