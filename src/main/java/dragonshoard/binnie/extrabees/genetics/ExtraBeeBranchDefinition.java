@@ -121,20 +121,6 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.BOTH_2);
 		}
 	},
-	NUCLEAR("Levapis") {
-		@Override
-		protected void setBranchProperties(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.NEVER_SLEEPS, true);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.CAVE_DWELLING, true);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.TOLERATES_RAIN, true);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, AlleleHelper.getAllele(ExtraBeesFlowers.ROCK.getUID()));
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.BOTH_2);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.BOTH_2);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.LOW);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORTEST);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.RADIOACTIVE.getUID()));
-		}
-	},
 	HISTORIC("Priscapis") {
 		@Override
 		protected void setBranchProperties(IAllele[] template) {
