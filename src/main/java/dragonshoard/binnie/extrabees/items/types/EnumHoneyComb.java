@@ -169,7 +169,24 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
 
-    BRONZE,
+    BRONZE(0x8C552D, 0xCD7F32) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            copyProducts(STONE);
+
+            Item bronzeDust = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("mekanism", "dust_bronze")
+            );
+
+            if (bronzeDust == null || bronzeDust == Items.AIR) {
+                bronzeDust = ForgeRegistries.ITEMS.getValue(
+                        new ResourceLocation("thermal", "bronze_dust")
+                );
+            }
+
+            tryAddProduct(bronzeDust, 1.00f);
+        }
+    },
 
     CLAY(7034426, 11583702) {
         @Override
@@ -278,7 +295,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
 
     MINT,
     CITRUS,
-    PEAT,
 
     SHADOW(0, 3545141) {
         @Override
