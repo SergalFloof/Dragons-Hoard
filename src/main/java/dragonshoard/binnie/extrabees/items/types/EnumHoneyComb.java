@@ -7,6 +7,7 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
+import dragonshoard.binnie.extratrees.items.Food;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.OreDictUtil;
@@ -263,7 +264,7 @@ public enum EnumHoneyComb implements IEBEnumItem {
 		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
 			addProduct(beeswax, 0.90f);
 			addProduct(honeyDrop, 0.75f);
-			//tryAddProduct(Utils.getIC2Item("itemCofeePowder"), 0.75f);
+			addProduct(Food.COFFEE.get(1), 0.75f);
 		}
 	},
 
