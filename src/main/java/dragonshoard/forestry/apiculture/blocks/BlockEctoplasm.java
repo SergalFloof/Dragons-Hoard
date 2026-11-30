@@ -1,5 +1,4 @@
-
-package dragonshoard.binnie.extrabees.blocks;
+package dragonshoard.forestry.apiculture.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
