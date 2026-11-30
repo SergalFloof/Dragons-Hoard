@@ -3,11 +3,9 @@ package dragonshoard.binnie.extrabees.modules;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
-import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.modules.IForestryModule;
 
 import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
@@ -31,13 +29,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.MissingMappingsEvent;
 
-@ForestryModule(
-    moduleID = ExtraBeesModuleUIDs.CORE,
-    containerID = Constants.EXTRA_BEES_MOD_ID,
-    name = "Core",
-    unlocalizedDescription = "extrabees.module.core",
-    coreModule = true
-)
 public class ModuleCore implements IForestryModule {
 
     @Nullable
