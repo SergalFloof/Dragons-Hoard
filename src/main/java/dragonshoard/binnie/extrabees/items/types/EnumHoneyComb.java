@@ -524,7 +524,13 @@ public enum EnumHoneyComb implements IEBEnumItem {
             addProduct(new ItemStack(ItemRegistration.WOOD_PULP.get()), 1.00f);
         }
     },
-    MULCH,
+    
+    MULCH(0x66513A, 0xA18A62) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            addProduct(new ItemStack(ItemRegistration.MULCH.get()), 1.00f);
+        }
+    },
 
     COMPOST(4338440, 7036475) {
         @Override
