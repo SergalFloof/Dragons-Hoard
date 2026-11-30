@@ -130,7 +130,15 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
     
-    RESIN,
+    RESIN(16762703, 13208064) {
+		@Override
+		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+			addProduct(beeswax, 1.00f);
+			tryAddProduct(Utils.getIC2Item("itemHarz"), 1.00f);
+			tryAddProduct(Utils.getIC2Item("itemHarz"), 0.50f);
+		}
+	},
+
 
 
     IC2ENERGY,
@@ -262,7 +270,15 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
     
-    COFFEE,
+    COFFEE(5519389, 11763531) {
+		@Override
+		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+			addProduct(beeswax, 0.90f);
+			addProduct(honeyDrop, 0.75f);
+			tryAddProduct(Utils.getIC2Item("itemCofeePowder"), 0.75f);
+		}
+	},
+
 
 
     GLACIAL(5146503, 13366002) {
