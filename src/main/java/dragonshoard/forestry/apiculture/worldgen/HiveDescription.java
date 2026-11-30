@@ -25,10 +25,12 @@ import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.apiculture.HiveConfig;
-import dragonshoard.forestry.apiculture.ModuleApiculture;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
+import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
+import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
 
 public enum HiveDescription implements IHiveDescription {
 
@@ -138,7 +140,41 @@ public enum HiveDescription implements IHiveDescription {
             super.postGen(level, random, pos);
             postGenFlowers(level, random, pos, mushroomStates);
         }
-    };
+    },
+    
+    WATER(
+            IHiveRegistry.HiveType.WATER,
+            ConfigurationMain.getWaterHiveRate(),
+            ExtraBeeDefinition.WATER,
+            new HiveGenWater()
+    ),
+
+    ROCK(
+            IHiveRegistry.HiveType.ROCK,
+            ConfigurationMain.getRockHiveRate() * 3,
+            ExtraBeeDefinition.ROCK,
+            new HiveGenRock()
+    ),
+
+    NETHER(
+            IHiveRegistry.HiveType.NETHER,
+            ConfigurationMain.getNetherHiveRate() * 3,
+            ExtraBeeDefinition.BASALT,
+            new HiveGenNether()
+    ) {
+        @Override
+        public boolean isGoodBiome(Holder<Biome> biome) {
+            return biome.is(BiomeTags.IS_NETHER)
+                    && !HiveConfig.isBlacklisted(hiveType, biome);
+        }
+    },
+
+    MARBLE(
+            IHiveRegistry.HiveType.MARBLE,
+            ConfigurationMain.getMarbleHiveRate() * 10,
+            ExtraBeeDefinition.MARBLE,
+            new HiveGenMarble()
+    );
 
     private static final IHiveGen groundGen =
             HiveManager.genHelper.ground(

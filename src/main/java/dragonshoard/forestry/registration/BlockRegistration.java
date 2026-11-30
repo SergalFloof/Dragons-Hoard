@@ -33,6 +33,7 @@ import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
 import dragonshoard.forestry.apiculture.blocks.BlockApiculture;
 import dragonshoard.forestry.apiculture.blocks.BlockBeeHives;
 import dragonshoard.forestry.apiculture.blocks.BlockCandle;
+import dragonshoard.forestry.apiculture.blocks.BlockEctoplasm;
 import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.apiculture.blocks.BlockStump;
 import dragonshoard.forestry.apiculture.blocks.BlockTypeApiculture;
@@ -178,6 +179,10 @@ public final class BlockRegistration {
 			public static final RegistryObject<BlockBeeHives> BEEHIVES =
 					registerApicultureBlock("beehives", BlockBeeHives::new,
 							block -> new ItemBlockForestry<>(block));
+			
+			public static final RegistryObject<BlockEctoplasm> ECTOPLASM =
+			        registerApicultureBlock("ectoplasm", BlockEctoplasm::new,
+			                block -> new ItemBlockForestry<>(block));
 
 			public static final RegistryObject<BlockCandle> CANDLE =
 					registerApicultureBlock("candle", BlockCandle::new,
