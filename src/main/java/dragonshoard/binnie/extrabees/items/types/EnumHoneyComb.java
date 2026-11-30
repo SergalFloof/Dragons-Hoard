@@ -181,14 +181,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
 
     BRONZE,
 
-    URANIUM(2031360, 4303667) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            copyProducts(STONE);
-            tryAddProduct("crushedUranium", 0.50f);
-        }
-    },
-
     CLAY(7034426, 11583702) {
         @Override
         protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
