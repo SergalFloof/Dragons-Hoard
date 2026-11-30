@@ -50,28 +50,12 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
 
-    OIL(394760, 2894646) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct(EnumPropolis.OIL, 0.60f);
-            addProduct(honeyDrop, 0.75f);
-        }
-    },
-
     COAL(10392696, 3682590) {
         @Override
         protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
             addProduct(beeswax, 0.80f);
             addProduct(honeyDrop, 0.75f);
             tryAddProduct(ExtraBeeItems.COAL_DUST, 1.00f);
-        }
-    },
-
-    FUEL(10252096, 16761856) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct(EnumPropolis.FUEL, 0.60f);
-            addProduct(honeyDrop, 0.50f);
         }
     },
 
