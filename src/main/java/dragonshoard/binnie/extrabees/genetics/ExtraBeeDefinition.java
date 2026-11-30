@@ -1623,7 +1623,19 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 	},
 
 	/* ALLOY BRANCH */
-	//INVAR,
+	INVAR(ExtraBeeBranchDefinition.ALLOY, "invarius", true, new Color(0x77766E), new Color(0xB0AA9A)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(EnumHoneyComb.STONE.get(1), 0.20f)
+	            .addSpecialty(EnumHoneyComb.INVAR.get(1), 0.06f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(IRON, NICKEL, 5);
+	    }
+	},
 	
 	BRONZE(ExtraBeeBranchDefinition.ALLOY, "aeneus", true, new Color(0x8C552D), new Color(0x999999)) {
 	    @Override
