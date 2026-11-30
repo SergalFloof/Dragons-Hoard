@@ -573,20 +573,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(BeeDefinition.MIRY, PRIMEVAL, 8);
 		}
 	},
-	OIL(ExtraBeeBranchDefinition.FOSSILIZED, "lubricus", true, new Color(0x574770), new Color(0xffdc16)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies
-				.addProduct(EnumHoneyComb.OLD.get(1), 0.20f)
-				.addSpecialty(EnumHoneyComb.OIL.get(1), 0.05f);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(OCEAN, PRIMEVAL, 8);
-			registerMutation(BeeDefinition.FRUGAL, PRIMEVAL, 8);
-		}
-	},
 	//	PEAT,
 
 	/* REFINED BRANCH */
@@ -598,21 +584,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void registerMutations() {
-			registerMutation(BeeDefinition.INDUSTRIOUS, OIL, 8);
-		}
-	},
-	FUEL(ExtraBeeBranchDefinition.REFINED, "refina", true, new Color(0xffc003), new Color(0xffdc16)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies
-				.addProduct(EnumHoneyComb.OIL.get(1), 0.10f)
-				.addSpecialty(EnumHoneyComb.FUEL.get(1), 0.04f)
-				.setHasEffect();
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(DISTILLED, OIL, 8);
 		}
 	},
 	CREOSOTE(ExtraBeeBranchDefinition.REFINED, "creosota", true, new Color(0x979e13), new Color(0xffdc16)) {

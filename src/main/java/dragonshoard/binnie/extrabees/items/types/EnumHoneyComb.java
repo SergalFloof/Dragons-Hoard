@@ -13,13 +13,14 @@ import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
-
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public enum EnumHoneyComb implements IEBEnumItem {
 
@@ -132,13 +133,18 @@ public enum EnumHoneyComb implements IEBEnumItem {
     },
     
     RESIN(16762703, 13208064) {
-		@Override
-		protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-			addProduct(beeswax, 1.00f);
-			//tryAddProduct(Utils.getIC2Item("itemHarz"), 1.00f);
-			//tryAddProduct(Utils.getIC2Item("itemHarz"), 0.50f);
-		}
-	},
+    	@Override
+    	protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+    	    addProduct(beeswax, 1.00f);
+
+    	    Item amber = ForgeRegistries.ITEMS.getValue(
+    	            new ResourceLocation("fossils_origins", "amber")
+    	    );
+
+    	    tryAddProduct(amber, 1.00f);
+    	    tryAddProduct(amber, 0.50f);
+    	}
+    },
 
     IRON(3552564, 11038808) {
         @Override
