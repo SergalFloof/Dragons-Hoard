@@ -1625,7 +1625,19 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 	    }
 	},
 	
-	//BRASS,
+	BRASS(ExtraBeeBranchDefinition.ALLOY, "orichalcum", true, new Color(0xB5A642), new Color(0xD5B56A)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(EnumHoneyComb.STONE.get(1), 0.20f)
+	            .addSpecialty(EnumHoneyComb.BRASS.get(1), 0.06f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(COPPER, ZINC, 5);
+	    }
+	},
 	
 	//STEEL,
 
