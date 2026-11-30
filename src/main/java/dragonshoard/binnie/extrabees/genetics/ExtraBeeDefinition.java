@@ -109,6 +109,21 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(BeeDefinition.MARSHY, BARREN, 15);
 		}
 	},
+	
+	MULCH(ExtraBeeBranchDefinition.BARREN, "mulch", true, new Color(0x66513A), new Color(0xA18A62)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(EnumHoneyComb.STONE.get(1), 0.20f)
+	            .addSpecialty(EnumHoneyComb.MULCH.get(1), 0.10f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(DECOMPOSING, FARM, 5);
+	    }
+	},
+	
 	GNAWING(ExtraBeeBranchDefinition.BARREN, "apica", true, new Color(0xe874b0), new Color(0xcbe374)) {
 		@Override
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
