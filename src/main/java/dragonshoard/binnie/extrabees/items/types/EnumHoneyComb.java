@@ -329,7 +329,22 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
     
-    ELECTRUM,
+    ELECTRUM(0xC5A45B, 0xF0D878) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            copyProducts(STONE);
+
+            Item electrumDust = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("thermal", "electrum_dust")
+            );
+
+            if (electrumDust == null || electrumDust == Items.AIR) {
+                tryAddProduct("dustElectrum", 1.00f);
+            } else {
+                tryAddProduct(electrumDust, 1.00f);
+            }
+        }
+    },
 
     ZINC(3552564, 15592447) {
         @Override
