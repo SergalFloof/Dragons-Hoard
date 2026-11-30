@@ -867,7 +867,20 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(BeeDefinition.FARMERLY, BeeDefinition.TROPICAL, 10);
 		}
 	},
-	//CITRUS,
+	CITRUS(ExtraBeeBranchDefinition.FARMING, "citrus", true, new Color(0xE8A317), new Color(0xF5E65C)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(ItemHoneyComb.VanillaComb.WHEATEN.get(), 0.30f)
+	            .addSpecialty(EnumHoneyComb.CITRUS.get(1), 0.10f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(FRUIT, FARM, 5);
+	        registerMutation(FRUIT, RIPENING, 5);
+	    }
+	},
 
 	/* BOGGY BRANCH */
 	SWAMP(BeeBranchDefinition.BOGGY, "paludis", true, new Color(0x356933), new Color(0xffdc16)) {
