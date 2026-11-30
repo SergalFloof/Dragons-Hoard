@@ -312,7 +312,23 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
 
-    BRASS,
+    BRASS(0xB5A642, 0xD5B56A) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            copyProducts(STONE);
+
+            Item brassDust = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("thermal_processing", "brass_dust")
+            );
+
+            if (brassDust == null || brassDust == Items.AIR) {
+                tryAddProduct("dustBrass", 1.00f);
+            } else {
+                tryAddProduct(brassDust, 1.00f);
+            }
+        }
+    },
+    
     ELECTRUM,
 
     ZINC(3552564, 15592447) {
