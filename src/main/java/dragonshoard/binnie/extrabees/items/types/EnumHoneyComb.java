@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.binnie.extratrees.items.Food;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.core.items.ItemFruit.EnumFruit;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.core.utils.Translator;
@@ -294,7 +295,15 @@ public enum EnumHoneyComb implements IEBEnumItem {
     },
 
     MINT,
-    CITRUS,
+    
+    CITRUS(0xE8A317, 0xF5E65C) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            tryAddProduct(Food.ORANGE.get(1), 1.00f);
+            tryAddProduct(EnumFruit.LEMON.getStack(), 1.00f);
+            tryAddProduct(Food.LIME.get(1), 0.50f);
+        }
+    },
 
     SHADOW(0, 3545141) {
         @Override
