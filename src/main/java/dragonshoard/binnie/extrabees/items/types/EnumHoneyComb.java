@@ -563,7 +563,22 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
 
-    INVAR,
+    INVAR(0x77766E, 0xB0AA9A) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            copyProducts(STONE);
+
+            Item invarDust = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("thermal", "invar_dust")
+            );
+
+            if (invarDust == null || invarDust == Items.AIR) {
+                tryAddProduct("dustInvar", 1.00f);
+            } else {
+                tryAddProduct(invarDust, 1.00f);
+            }
+        }
+    },
 
     GLOWSTONE(10919006, 14730249) {
         @Override
