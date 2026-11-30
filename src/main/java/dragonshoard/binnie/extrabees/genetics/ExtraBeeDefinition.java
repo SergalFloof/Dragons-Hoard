@@ -397,7 +397,21 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(BeeDefinition.MAJESTIC, TITANIUM, 2);
 		}
 	},
-	//ELECTRUM,
+	
+	ELECTRUM(ExtraBeeBranchDefinition.ALLOY, "electrum", true, new Color(0xC5A45B), new Color(0xF0D878)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(EnumHoneyComb.STONE.get(1), 0.20f)
+	            .addSpecialty(EnumHoneyComb.ELECTRUM.get(1), 0.06f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(GOLD, SILVER, 5);
+	    }
+	},
+	
 	PLATINUM(ExtraBeeBranchDefinition.PRECIOUS, "platina", false, new Color(0xdbdbdb), new Color(0x999999)) {
 		@Override
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
