@@ -1639,7 +1639,19 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 	    }
 	},
 	
-	//STEEL,
+	STEEL(ExtraBeeBranchDefinition.ALLOY, "chalybs", true, new Color(0x686868), new Color(0xA9A9A9)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(EnumHoneyComb.STONE.get(1), 0.20f)
+	            .addSpecialty(EnumHoneyComb.STEEL.get(1), 0.06f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(IRON, COAL, 5);
+	    }
+	},
 
 	/* QUANTUM BRANCH */
 	QUANTUM(ExtraBeeBranchDefinition.QUANTUM, "quanta", true, new Color(0x37c5db), new Color(0xd50fdb)) {
