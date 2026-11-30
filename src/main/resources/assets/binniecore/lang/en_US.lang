@@ -314,7 +314,6 @@ binniecore.allele.extrabees.effect.spawn_skeleton.desc=Randomly spawns skeletons
 binniecore.allele.extrabees.effect.slow.desc=Slows down players
 binniecore.allele.dragonshoard.forestry.effectSnowing.desc=Causes it to snow
 binniecore.allele.extrabees.effect.teleport.desc=Randomly teleports entities
-binniecore.allele.extrabees.effect.radioactive.desc=Irradiates approaching players
 binniecore.allele.extrabees.effect.water.desc=Fills machines with water
 binniecore.allele.extrabees.effect.wither.desc=Withers anyone who approaches
 binniecore.allele.extrabees.effect.spawn_zombie.desc=Randomly spawns zombies
