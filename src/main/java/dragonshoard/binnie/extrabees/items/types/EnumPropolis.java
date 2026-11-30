@@ -15,8 +15,6 @@ import net.minecraftforge.fluids.FluidStack;
 public enum EnumPropolis implements IEBEnumItem {
 
     WATER(2405321, 12762791, "Water"),
-    OIL(1519411, 12762791, "oil"),
-    FUEL(10718482, 12762791, "fuel"),
     MILK,
     FRUIT,
     SEED,
