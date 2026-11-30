@@ -147,40 +147,6 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
         }
     },
 
-    RADIOACTIVE {
-        @Override
-        protected IEffectData doEffect(
-                IBeeGenome genome, IEffectData storedData,
-                IBeeHousing housing, Level level, BlockPos position
-        ) {
-            for (LivingEntity entity :
-                    this.getEntities(LivingEntity.class, genome, housing)) {
-
-                int damage = 4;
-
-                if (entity instanceof Player player) {
-                    int count = wearsItems(player);
-
-                    if (count > 3) {
-                        continue;
-                    }
-
-                    if (count > 2) {
-                        damage = 1;
-                    } else if (count > 1) {
-                        damage = 2;
-                    } else if (count > 0) {
-                        damage = 3;
-                    }
-                }
-
-                entity.hurt(level.damageSources().generic(), damage);
-            }
-
-            return storedData;
-        }
-    },
-
     METEOR {
         @Override
         protected IEffectData doEffect(
@@ -679,7 +645,6 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
         ExtraBeesEffect.TELEPORT.setFX("gravity");
         ExtraBeesEffect.LIGHTNING.setFX("lightning");
         ExtraBeesEffect.METEOR.setFX("meteor");
-        ExtraBeesEffect.RADIOACTIVE.setFX("radioactive");
         ExtraBeesEffect.WATER.setFX("water");
         ExtraBeesEffect.WITHER.setFX("wither");
 
