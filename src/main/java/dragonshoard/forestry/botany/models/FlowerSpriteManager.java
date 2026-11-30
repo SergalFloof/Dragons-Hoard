@@ -101,22 +101,22 @@ public class FlowerSpriteManager {
                 String flowerName = type.toString().toLowerCase();
 
                 stem[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         "flowers/" + prefix + flowerName + suffix + ".0"
                 );
 
                 petal[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         "flowers/" + prefix + flowerName + suffix + ".1"
                 );
 
                 variant[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         "flowers/" + prefix + flowerName + suffix + ".2"
                 );
 
                 unflowered[section] = ForestryResourceManager.getInstance().getBlockSprite(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         "flowers/" + prefix + flowerName + suffix + ".3"
                 );
             }

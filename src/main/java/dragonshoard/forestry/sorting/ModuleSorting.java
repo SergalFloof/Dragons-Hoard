@@ -17,7 +17,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.sorting.network.PacketRegistrySorting;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.SORTING,
         name = "Sorting",
         author = "Nedelosk",

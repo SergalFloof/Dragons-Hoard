@@ -24,13 +24,13 @@ import dragonshoard.forestry.core.config.Constants;
 public final class ForestryParticleSprites {
 
     private static final ResourceLocation SNOW_1 =
-            new ResourceLocation(Constants.MOD_ID, "entity/particles/snow.1");
+            new ResourceLocation(Constants.ASSETS, "entity/particles/snow.1");
     private static final ResourceLocation SNOW_2 =
-            new ResourceLocation(Constants.MOD_ID, "entity/particles/snow.2");
+            new ResourceLocation(Constants.ASSETS, "entity/particles/snow.2");
     private static final ResourceLocation SNOW_3 =
-            new ResourceLocation(Constants.MOD_ID, "entity/particles/snow.3");
+            new ResourceLocation(Constants.ASSETS, "entity/particles/snow.3");
     private static final ResourceLocation SWARM_BEE =
-            new ResourceLocation(Constants.MOD_ID, "entity/particles/swarm_bee");
+            new ResourceLocation(Constants.ASSETS, "entity/particles/swarm_bee");
 
     private static SpriteSet snow;
     private static SpriteSet bee;

@@ -63,7 +63,7 @@ public class WoodHelper {
 
     public static ResourceLocation getDefaultResourceLocations(IWoodTyped typed) {
         return new ResourceLocation(
-                Constants.MOD_ID,
+                Constants.ASSETS,
                 typed.getBlockKind().toString()
         );
     }
@@ -114,7 +114,7 @@ public class WoodHelper {
                 );
             }
 
-            String modID = Constants.MOD_ID;
+            String modID = Constants.ASSETS;
             Block block = Block.byItem(stack.getItem());
 
             if (block != net.minecraft.world.level.block.Blocks.AIR) {

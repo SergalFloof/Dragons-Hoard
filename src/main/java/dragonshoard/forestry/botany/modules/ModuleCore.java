@@ -23,7 +23,7 @@ public class ModuleCore implements IForestryModule {
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.ASSETS,
                         ForestryModuleUids.CORE
                 )
         );

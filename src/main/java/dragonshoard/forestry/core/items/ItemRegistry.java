@@ -28,7 +28,7 @@ public abstract class ItemRegistry {
         }
 
         ResourceLocation id = new ResourceLocation(
-        		dragonshoard.forestry.core.config.Constants.MOD_ID, name);
+        		dragonshoard.forestry.core.config.Constants.ASSETS, name);
 
         MigrationHelper.addItemName(name);
 

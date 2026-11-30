@@ -36,7 +36,7 @@ public enum ForestryCoreTexture implements IForestryTexture {
     public ForestryResource getTexture() {
         if (resource == null) {
             resource = new ForestryResource(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     type,
                     texture + ".png"
             );

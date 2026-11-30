@@ -18,7 +18,7 @@ import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.registration.BlockRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.ENERGY,
         name = "Energy",
         author = "SirSengir",

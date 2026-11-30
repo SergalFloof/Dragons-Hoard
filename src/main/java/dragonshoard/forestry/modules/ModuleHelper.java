@@ -19,7 +19,7 @@ public final class ModuleHelper {
 	}
 
 	public static boolean isEnabled(String moduleID) {
-		return isModuleEnabled(Constants.MOD_ID, moduleID);
+		return isModuleEnabled(Constants.ASSETS, moduleID);
 	}
 
 	public static boolean allEnabled(String... moduleIDs) {

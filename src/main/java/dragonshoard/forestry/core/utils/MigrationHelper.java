@@ -122,7 +122,7 @@ public class MigrationHelper {
 
         // Block mappings
         for (MissingMappingsEvent.Mapping<Block> missingMapping :
-                event.getMappings(ForgeRegistries.Keys.BLOCKS, Constants.MOD_ID)) {
+                event.getMappings(ForgeRegistries.Keys.BLOCKS, Constants.ASSETS)) {
 
             ResourceLocation oldId = missingMapping.getKey();
             String resourcePath = oldId.getPath();
@@ -150,7 +150,7 @@ public class MigrationHelper {
 
         // Item mappings
         for (MissingMappingsEvent.Mapping<Item> missingMapping :
-                event.getMappings(ForgeRegistries.Keys.ITEMS, Constants.MOD_ID)) {
+                event.getMappings(ForgeRegistries.Keys.ITEMS, Constants.ASSETS)) {
 
             ResourceLocation oldId = missingMapping.getKey();
             String resourcePath = oldId.getPath();
@@ -182,7 +182,7 @@ public class MigrationHelper {
         String replacement = tileRemappings.get(resourcePath);
 
         if (replacement != null) {
-            return Constants.MOD_ID + ":" + replacement;
+            return Constants.ASSETS + ":" + replacement;
         }
 
         return null;

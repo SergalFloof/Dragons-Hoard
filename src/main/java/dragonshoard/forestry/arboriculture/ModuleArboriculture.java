@@ -56,7 +56,7 @@ import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.ARBORICULTURE,
         name = "Arboriculture",
         author = "Binnie & SirSengir",
@@ -75,7 +75,7 @@ public class ModuleArboriculture extends BlankForestryModule {
      */
 
     @Mod.EventBusSubscriber(
-            modid = Constants.MOD_ID,
+            modid = Constants.ASSETS,
             bus = Mod.EventBusSubscriber.Bus.MOD
     )
     public static class CapabilityRegistration {

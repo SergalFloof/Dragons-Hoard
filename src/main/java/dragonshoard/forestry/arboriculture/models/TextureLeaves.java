@@ -48,16 +48,16 @@ public class TextureLeaves {
         String ident = leafType.toString().toLowerCase(Locale.ENGLISH);
 
         this.plain = new ResourceLocation(
-            Constants.MOD_ID, "block/leaves/" + ident + ".plain"
+            Constants.ASSETS, "block/leaves/" + ident + ".plain"
         );
         this.fancy = new ResourceLocation(
-            Constants.MOD_ID, "block/leaves/" + ident + ".fancy"
+            Constants.ASSETS, "block/leaves/" + ident + ".fancy"
         );
         this.pollinatedPlain = new ResourceLocation(
-            Constants.MOD_ID, "block/leaves/" + ident + ".changed.plain"
+            Constants.ASSETS, "block/leaves/" + ident + ".changed.plain"
         );
         this.pollinatedFancy = new ResourceLocation(
-            Constants.MOD_ID, "block/leaves/" + ident + ".changed"
+            Constants.ASSETS, "block/leaves/" + ident + ".changed"
         );
     }
 

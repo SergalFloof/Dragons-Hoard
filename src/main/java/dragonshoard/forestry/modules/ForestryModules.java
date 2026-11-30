@@ -39,7 +39,7 @@ public class ForestryModules implements IModuleContainer {
 
 	@Override
 	public String getID() {
-		return Constants.MOD_ID;
+		return Constants.ASSETS;
 	}
 
 	@Override

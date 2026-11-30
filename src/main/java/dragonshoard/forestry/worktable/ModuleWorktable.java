@@ -18,7 +18,7 @@ import dragonshoard.forestry.worktable.blocks.BlockRegistryWorktable;
 import dragonshoard.forestry.worktable.network.PacketRegistryWorktable;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.WORKTABLE,
         name = "Worktable",
         author = "Nedelosk",

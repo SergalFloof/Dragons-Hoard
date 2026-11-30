@@ -15,7 +15,7 @@ public final class LootFunctionRegistration {
     private static final DeferredRegister<LootItemFunctionType> LOOT_FUNCTIONS =
             DeferredRegister.create(
                     Registries.LOOT_FUNCTION_TYPE,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     public static final RegistryObject<LootItemFunctionType> SET_SPECIES_NBT =

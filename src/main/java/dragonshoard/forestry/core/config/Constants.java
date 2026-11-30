@@ -2,14 +2,14 @@ package dragonshoard.forestry.core.config;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidType;
-
+import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.api.core.IForestryConstants;
 
 public class Constants implements IForestryConstants {
 	// System
 	public static final String MOD_NAME = "Forestry";
 	public static final String ASSETS = "forestry";
-	//public static final String MOD_ID = DragonsHoard.MOD_ID;
+	public static final String MOD_ID = DragonsHoard.MOD_ID;
 	public static final String URL = "http://dragonshoard.forestry.sengir.net/";
 
 	public static final String VERSION = "TAG_VERSION";

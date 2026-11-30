@@ -156,7 +156,7 @@ public class InternalModuleHandler {
 
         for (BlankForestryModule module : modules) {
             if (moduleManager.isModuleEnabled(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     ForestryModuleUids.BACKPACKS)) {
                 Log.debug("Backpacks Start: {}", module);
                 module.registerBackpackItems();
@@ -164,7 +164,7 @@ public class InternalModuleHandler {
             }
 
             if (moduleManager.isModuleEnabled(
-                    Constants.MOD_ID,
+                    Constants.ASSETS,
                     ForestryModuleUids.CRATE)) {
                 Log.debug("Crates Start: {}", module);
                 module.registerCrates();

@@ -41,11 +41,11 @@ public class ModuleFarming extends BlankForestryModule {
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.ASSETS,
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.ASSETS,
                         BotanyModuleUIDs.CORE
                 )
         );
@@ -108,7 +108,7 @@ public class ModuleFarming extends BlankForestryModule {
             }
         }
 
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.ASSETS              );
 
         for (EnumTubeMaterial mat : EnumTubeMaterial.VALUES) {
             for (EnumTubeInsulate insulate : EnumTubeInsulate.VALUES) {

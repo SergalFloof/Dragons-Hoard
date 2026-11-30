@@ -34,7 +34,7 @@ public class PropertyTree extends PropertyAllele<IAlleleTreeSpecies> {
     @Override
     public String getName(IAlleleTreeSpecies value) {
         return value.getUID()
-                .replace(Constants.MOD_ID + ".tree", "")
+                .replace(Constants.ASSETS + ".tree", "")
                 .toLowerCase(Locale.ENGLISH);
     }
 

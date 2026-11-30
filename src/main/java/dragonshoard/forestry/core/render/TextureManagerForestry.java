@@ -37,7 +37,7 @@ public class TextureManagerForestry implements ITextureManager {
 	 * Minecraft's block atlas is used for Forestry's GUI sprites.
 	 */
 	public static final ResourceLocation LOCATION_FORESTRY_TEXTURE =
-			new ResourceLocation(Constants.MOD_ID, "gui");
+			new ResourceLocation(Constants.ASSETS, "gui");
 
 	private static final TextureManagerForestry INSTANCE =
 			new TextureManagerForestry();
@@ -91,7 +91,7 @@ public class TextureManagerForestry implements ITextureManager {
 	}
 
 	private static ResourceLocation getForestryGuiLocation(String identifier) {
-		return new ResourceLocation(Constants.MOD_ID, "gui/" + identifier);
+		return new ResourceLocation(Constants.ASSETS, "gui/" + identifier);
 	}
 
 	/**

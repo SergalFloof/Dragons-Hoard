@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.config.Constants;
 public class ForestryResource extends ResourceLocation {
 
     public ForestryResource(String path) {
-        super(Constants.MOD_ID, path);
+        super(Constants.ASSETS, path);
     }
 
     public ForestryResource(String modId, ResourceType type, String path) {

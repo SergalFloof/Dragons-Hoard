@@ -15,7 +15,7 @@ public class AlleleFruit extends AlleleCategorized implements IAlleleFruit {
 	}
 
 	public AlleleFruit(String name, IFruitProvider provider, boolean isDominant) {
-		super(Constants.MOD_ID, "fruit", name, isDominant);
+		super(Constants.ASSETS, "fruit", name, isDominant);
 		this.provider = provider;
 	}
 

@@ -20,7 +20,7 @@ import dragonshoard.forestry.modules.ModuleManager;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.BOOK,
         name = "Book",
         author = "Nedelosk",

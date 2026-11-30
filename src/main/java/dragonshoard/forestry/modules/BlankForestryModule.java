@@ -26,7 +26,7 @@ public class BlankForestryModule implements IForestryModule {
 	public Set<ResourceLocation> getDependencyUids() {
 		return ImmutableSet.of(
 				new ResourceLocation(
-						Constants.MOD_ID,
+						Constants.ASSETS,
 						ForestryModuleUids.CORE));
 	}
 

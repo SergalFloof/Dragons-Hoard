@@ -25,7 +25,7 @@ import dragonshoard.forestry.storage.items.ItemCrated;
 public class ModelCrate implements IUnbakedGeometry<ModelCrate> {
 
     private static final ResourceLocation CRATE_MODEL =
-            new ResourceLocation(Constants.MOD_ID, "item/crate-filled");
+            new ResourceLocation(Constants.ASSETS, "item/crate-filled");
 
     public ModelCrate() {
     }
@@ -128,7 +128,7 @@ public class ModelCrate implements IUnbakedGeometry<ModelCrate> {
                 .replace("crated.", "");
 
         ResourceLocation location = new ResourceLocation(
-                Constants.MOD_ID,
+                Constants.ASSETS,
                 "item/crates/" + containedName
         );
 

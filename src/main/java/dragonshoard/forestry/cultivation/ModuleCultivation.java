@@ -37,8 +37,8 @@ public class ModuleCultivation extends BlankForestryModule {
     @Override
     public Set<ResourceLocation> getDependencyUids() {
         return ImmutableSet.of(
-                new ResourceLocation(Constants.MOD_ID, ForestryModuleUids.CORE),
-                new ResourceLocation(Constants.MOD_ID, ForestryModuleUids.FARMING)
+                new ResourceLocation(Constants.ASSETS, ForestryModuleUids.CORE),
+                new ResourceLocation(Constants.ASSETS, ForestryModuleUids.FARMING)
         );
     }
 
