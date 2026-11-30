@@ -139,10 +139,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
 		}
 	},
 
-
-
-    IC2ENERGY,
-
     IRON(3552564, 11038808) {
         @Override
         protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
@@ -352,53 +348,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
         protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
             copyProducts(STONE);
             addProduct(new ItemStack(Items.LAPIS_LAZULI), 1.00f);
-        }
-    },
-
-    /* Tech Reborn */
-
-    SODALITE(3552564, 1396717) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct("dustSmallSodalite", 1.00f);
-            tryAddProduct("dustSmallAluminum", 1.00f);
-            copyProducts(STONE);
-        }
-    },
-
-    PYRITE(3552564, 14919481) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct("dustSmallPyrite", 1.00f);
-            tryAddProduct("dustSmallIron", 1.00f);
-            copyProducts(STONE);
-        }
-    },
-
-    BAUXITE(3552564, 10249472) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct("dustSmallBauxite", 1.00f);
-            tryAddProduct("dustSmallAluminum", 1.00f);
-            copyProducts(STONE);
-        }
-    },
-
-    CINNABAR(3552564, 4665867) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct("dustSmallCinnabar", 1.00f);
-            addProduct(new ItemStack(Items.REDSTONE), 0.05f);
-            copyProducts(STONE);
-        }
-    },
-
-    SPHALERITE(3552564, 14406941) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            tryAddProduct("dustSmallSphalerite", 1.00f);
-            tryAddProduct("dustSmallZinc", 1.00f);
-            copyProducts(STONE);
         }
     },
 
@@ -616,30 +565,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
         protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
             addProduct(honeyDrop, 0.25f);
             tryAddProduct("dustEnderPearl", 0.25f);
-        }
-    },
-
-    YELLORIUM(2564173, 14019840) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            copyProducts(STONE);
-            tryAddProduct(ExtraBeeItems.YELLORIUM_DUST, 0.25f);
-        }
-    },
-
-    CYANITE(2564173, 34541) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            copyProducts(STONE);
-            tryAddProduct(ExtraBeeItems.CYANITE_DUST, 0.25f);
-        }
-    },
-
-    BLUTONIUM(2564173, 1769702) {
-        @Override
-        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
-            copyProducts(STONE);
-            tryAddProduct(ExtraBeeItems.BLUTONIUM_DUST, 0.25f);
         }
     };
 

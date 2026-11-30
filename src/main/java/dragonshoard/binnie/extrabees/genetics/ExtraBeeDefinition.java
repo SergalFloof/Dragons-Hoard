@@ -481,50 +481,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		}
 	},
 
-	/* NUCLEAR BRANCH */
-	UNSTABLE(ExtraBeeBranchDefinition.NUCLEAR, "levis", false, new Color(0x3e8c34), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.BARREN.get(1), 0.20f);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(PREHISTORIC, MINERAL, 5);
-		}
-	},
-	NUCLEAR(ExtraBeeBranchDefinition.NUCLEAR, "nucleus", false, new Color(0x41cc2f), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.BARREN.get(1), 0.20f);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(UNSTABLE, IRON, 5);
-			registerMutation(UNSTABLE, COPPER, 5);
-			registerMutation(UNSTABLE, TIN, 5);
-			registerMutation(UNSTABLE, ZINC, 5);
-			registerMutation(UNSTABLE, NICKEL, 5);
-			registerMutation(UNSTABLE, LEAD, 5);
-		}
-	},
-	RADIOACTIVE(ExtraBeeBranchDefinition.NUCLEAR, "fervens", false, new Color(0x1eff00), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies
-				.addProduct(EnumHoneyComb.BARREN.get(1), 0.20f)
-				.addSpecialty(EnumHoneyComb.URANIUM.get(1), 0.02f)
-				.setHasEffect();
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(NUCLEAR, GOLD, 5);
-			registerMutation(NUCLEAR, SILVER, 5);
-		}
-	},
-
 	/* HISTORIC BRANCH */
 	ANCIENT(ExtraBeeBranchDefinition.HISTORIC, "antiquus", true, new Color(0xf2db8f), new Color(0xffdc16)) {
 		@Override
