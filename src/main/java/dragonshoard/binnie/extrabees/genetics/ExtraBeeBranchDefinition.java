@@ -274,15 +274,6 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.NEVER_SLEEPS, true);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.GRAVITY.getUID()));
 		}
-	},
-	BOTANIA("Botaniapis") {
-		@Override
-		protected void setBranchProperties(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOWER);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.SLOW);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, AlleleHelper.getAllele(ExtraBeesFlowers.MYSTICAL.getUID()));
-		}
 	};
 
 	private static IAllele[] defaultTemplate;
