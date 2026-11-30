@@ -370,7 +370,23 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
 
-    STEEL,
+    STEEL(0x686868, 0xA9A9A9) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            copyProducts(STONE);
+
+            Item steelDust = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("mekanism", "dust_steel")
+            );
+
+            if (steelDust == null || steelDust == Items.AIR) {
+                tryAddProduct("dustSteel", 1.00f);
+            } else {
+                tryAddProduct(steelDust, 1.00f);
+            }
+        }
+    },
+    
     IRIDIUM,
 
     PLATINUM(3552564, 10125468) {
