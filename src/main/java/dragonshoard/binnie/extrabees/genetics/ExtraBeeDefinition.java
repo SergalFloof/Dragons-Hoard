@@ -466,7 +466,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(WATER, LAPIS, 5);
 		}
 	},
-	//OLIVINE,
 	DIAMOND(ExtraBeeBranchDefinition.GEMSTONE, "diama", true, new Color(0x7fbdfa), new Color(0x999999)) {
 		@Override
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
@@ -573,7 +572,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(BeeDefinition.MIRY, PRIMEVAL, 8);
 		}
 	},
-	//	PEAT,
 
 	/* REFINED BRANCH */
 	DISTILLED(ExtraBeeBranchDefinition.REFINED, "distilli", false, new Color(0x356356), new Color(0xffdc16)) {
@@ -856,7 +854,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		}
 	},
 	//CITRUS,
-	//MINT,
 
 	/* BOGGY BRANCH */
 	SWAMP(BeeBranchDefinition.BOGGY, "paludis", true, new Color(0x356933), new Color(0xffdc16)) {
@@ -1613,8 +1610,23 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 	/* ALLOY BRANCH */
 	//INVAR,
-	//BRONZE,
+	
+	BRONZE(ExtraBeeBranchDefinition.ALLOY, "aeneus", true, new Color(0x8C552D), new Color(0x999999)) {
+	    @Override
+	    protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+	        beeSpecies
+	            .addProduct(EnumHoneyComb.STONE.get(1), 0.20f)
+	            .addSpecialty(EnumHoneyComb.BRONZE.get(1), 0.06f);
+	    }
+
+	    @Override
+	    protected void registerMutations() {
+	        registerMutation(COPPER, TIN, 5);
+	    }
+	},
+	
 	//BRASS,
+	
 	//STEEL,
 
 	/* QUANTUM BRANCH */
