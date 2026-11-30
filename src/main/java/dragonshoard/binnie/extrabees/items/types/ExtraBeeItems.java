@@ -125,8 +125,6 @@ public enum ExtraBeeItems implements IEBItemMiscProvider {
         }
     },
 
-    URANIUM_DUST("Radioactive Fragments", "radioactive_dust"),
-
     COAL_DUST("Coal Grains", "coal_dust") {
         @Override
         protected void init() {
@@ -142,28 +140,7 @@ public enum ExtraBeeItems implements IEBItemMiscProvider {
     BLACK_DYE("Black Dye", "dye_black"),
     BROWN_DYE("Brown Dye", "dye_brown"),
 
-    CLAY_DUST("Clay Dust", "clay_dust"),
-
-    YELLORIUM_DUST("Yellorium Grains", "yellorium_dust") {
-        @Override
-        protected void init() {
-            setMetal("Yellorium");
-        }
-    },
-
-    BLUTONIUM_DUST("Blutonium Grains", "blutonium_dust") {
-        @Override
-        protected void init() {
-            setMetal("Blutonium");
-        }
-    },
-
-    CYANITE_DUST("Cyanite Grains", "cyanite_dust") {
-        @Override
-        protected void init() {
-            setMetal("Cyanite");
-        }
-    };
+    CLAY_DUST("Clay Dust", "clay_dust");
 
     public final String name;
     public final String modelPath;
