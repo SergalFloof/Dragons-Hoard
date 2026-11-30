@@ -3,8 +3,6 @@ package dragonshoard.binnie.extrabees.genetics;
 import java.awt.Color;
 import java.util.Arrays;
 import java.util.Locale;
-import java.util.Map;
-
 import com.google.common.base.Preconditions;
 
 import net.minecraft.world.item.ItemStack;
@@ -428,67 +426,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			registerMutation(WATER, MINERAL, 5);
 		}
 	},
-	SODALITE(ExtraBeeBranchDefinition.MINERAL, "soda", false, new Color(0x154fed), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.STONE.get(1), 0.20F)
-				.addSpecialty(EnumHoneyComb.SODALITE.get(1), 0.04F);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(LAPIS, BeeDefinition.DILIGENT, 5);
-		}
-	},
-	PYRITE(ExtraBeeBranchDefinition.MINERAL, "pyrus", false, new Color(0xe3a739), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.STONE.get(1), 0.20F)
-				.addSpecialty(EnumHoneyComb.PYRITE.get(1), 0.05F);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(IRON, BeeDefinition.SINISTER, 5);
-		}
-	},
-	BAUXITE(ExtraBeeBranchDefinition.MINERAL, "bauxus", false, new Color(0x9c6500), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.STONE.get(1), 0.20F)
-				.addSpecialty(EnumHoneyComb.BAUXITE.get(1), 0.04F);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(MINERAL, BeeDefinition.DILIGENT, 5);
-		}
-	},
-	CINNABAR(ExtraBeeBranchDefinition.MINERAL, "cinna", false, new Color(0x47320b), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.STONE.get(1), 0.20F)
-				.addSpecialty(EnumHoneyComb.CINNABAR.get(1), 0.04F);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(MINERAL, BeeDefinition.SINISTER, 5);
-		}
-	},
-	SPHALERITE(ExtraBeeBranchDefinition.MINERAL, "spahleri", false, new Color(0xdbd51d), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies.addProduct(EnumHoneyComb.STONE.get(1), 0.20F)
-				.addSpecialty(EnumHoneyComb.SPHALERITE.get(1), 0.04F);
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(TIN, BeeDefinition.SINISTER, 5);
-		}
-	},
-
 	/* GEMSTONE BRANCH */
 	EMERALD(ExtraBeeBranchDefinition.GEMSTONE, "emerala", true, new Color(0x1cff03), new Color(0x999999)) {
 		@Override
@@ -585,66 +522,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void registerMutations() {
 			registerMutation(NUCLEAR, GOLD, 5);
 			registerMutation(NUCLEAR, SILVER, 5);
-		}
-	},
-	YELLORIUM(ExtraBeeBranchDefinition.NUCLEAR, "yellori", true, new Color(0xd5ed00), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies
-				.addProduct(EnumHoneyComb.BARREN.get(1), 0.20f)
-				.addSpecialty(EnumHoneyComb.YELLORIUM.get(1), 0.02f);
-		}
-
-		@Override
-		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.LOW);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORTEST);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.RADIOACTIVE.getUID()));
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(BeeDefinition.FRUGAL, NUCLEAR, 5);
-		}
-	},
-	CYANITE(ExtraBeeBranchDefinition.NUCLEAR, "cyanita", true, new Color(0x0086ed), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies
-				.addProduct(EnumHoneyComb.BARREN.get(1), 0.20f)
-				.addSpecialty(EnumHoneyComb.CYANITE.get(1), 0.01f);
-		}
-
-		@Override
-		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.LOW);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORTEST);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.RADIOACTIVE.getUID()));
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(NUCLEAR, YELLORIUM, 5);
-		}
-	},
-	BLUTONIUM(ExtraBeeBranchDefinition.NUCLEAR, "caruthus", true, new Color(0x1b00e6), new Color(0x999999)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			beeSpecies
-				.addProduct(EnumHoneyComb.BARREN.get(1), 0.20f)
-				.addSpecialty(EnumHoneyComb.BLUTONIUM.get(1), 0.01f);
-		}
-
-		@Override
-		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.LOW);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORTEST);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.RADIOACTIVE.getUID()));
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(CYANITE, YELLORIUM, 5);
 		}
 	},
 
@@ -1417,7 +1294,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
 			beeSpecies
 				.addProduct(EnumHoneyComb.REDSTONE.get(1), 0.20f)
-				.addSpecialty(EnumHoneyComb.IC2ENERGY.get(1), 0.08f)
 				.setHasEffect();
 		}
 
@@ -1866,22 +1742,6 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void registerMutations() {
 			registerMutation(BeeDefinition.HERMITIC, UNUSUAL, 5);
-		}
-	},
-
-	/* BOTANIA BRANCH */
-	MYSTICAL(ExtraBeeBranchDefinition.BOTANIA, "mystica", true, new Color(0x46a722), new Color(0xffffff)) {
-		@Override
-		protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-			Map<ItemStack, Float> products = BeeDefinition.NOBLE.getGenome().getPrimary().getProductChances();
-			for (Map.Entry<ItemStack, Float> entry : products.entrySet()) {
-				beeSpecies.addProduct(entry.getKey(), entry.getValue());
-			}
-		}
-
-		@Override
-		protected void registerMutations() {
-			registerMutation(BeeDefinition.NOBLE, BeeDefinition.MONASTIC, 5);
 		}
 	};
 
