@@ -126,7 +126,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
     	    );
 
     	    tryAddProduct(amber, 1.00f);
-    	    tryAddProduct(amber, 0.50f);
     	}
     },
 
