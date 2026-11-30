@@ -38,8 +38,7 @@ public enum ExtraBeesFlowers implements IFlowerProvider, IAlleleFlowers {
     WOOD,
     LEAVES,
     SAPLING,
-    FRUIT,
-    MYSTICAL;
+    FRUIT;
 
     private final boolean dominant;
 
@@ -162,10 +161,6 @@ public enum ExtraBeesFlowers implements IFlowerProvider, IAlleleFlowers {
                 return saplingBlocks;
             }
 
-            case MYSTICAL:
-                // Botania support has been removed.
-                return Collections.emptyList();
-
             default:
                 return Collections.emptyList();
         }
@@ -209,10 +204,6 @@ public enum ExtraBeesFlowers implements IFlowerProvider, IAlleleFlowers {
             case SAPLING:
                 return state.is(BlockTags.SAPLINGS);
 
-            case MYSTICAL:
-                // No external flower provider is used.
-                return false;
-
             default:
                 return false;
         }
@@ -248,7 +239,6 @@ public enum ExtraBeesFlowers implements IFlowerProvider, IAlleleFlowers {
             BlockPos pos,
             NonNullList<ItemStack> products
     ) {
-        // No special product generation is needed without Botania.
         return products;
     }
 }
