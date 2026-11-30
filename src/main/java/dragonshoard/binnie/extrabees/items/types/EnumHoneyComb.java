@@ -293,8 +293,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
             addProduct(honeyDrop, 0.75f);
         }
     },
-
-    MINT,
     
     CITRUS(0xE8A317, 0xF5E65C) {
         @Override
@@ -395,8 +393,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
             }
         }
     },
-    
-    IRIDIUM,
 
     PLATINUM(3552564, 10125468) {
         @Override
@@ -439,8 +435,6 @@ public enum EnumHoneyComb implements IEBEnumItem {
             tryAddProduct(ExtraBeeItems.SAPPHIRE_SHARD, 1.00f);
         }
     },
-
-    OLIVINE,
 
     DIAMOND(3552564, 8371706) {
         @Override
