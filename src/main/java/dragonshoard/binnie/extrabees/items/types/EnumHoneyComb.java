@@ -210,7 +210,16 @@ public enum EnumHoneyComb implements IEBEnumItem {
         protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
             addProduct(honeyDrop, 0.50f);
             addProduct(beeswax, 0.85f);
-            tryAddProduct("itemRubber", 1.00f);
+
+            Item darkLatex = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("changed", "dark_latex_goo")
+            );
+            Item whiteLatex = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("changed", "white_latex_goo")
+            );
+
+            tryAddProduct(darkLatex, 0.50f);
+            tryAddProduct(whiteLatex, 0.50f);
         }
     },
 
@@ -509,7 +518,12 @@ public enum EnumHoneyComb implements IEBEnumItem {
         }
     },
 
-    PULP,
+    PULP(0x9C744B, 0xD9C39A) {
+        @Override
+        protected void addSubtypes(ItemStack beeswax, ItemStack honeyDrop) {
+            addProduct(new ItemStack(ItemRegistration.WOOD_PULP.get()), 1.00f);
+        }
+    },
     MULCH,
 
     COMPOST(4338440, 7036475) {

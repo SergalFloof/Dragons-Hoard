@@ -4,9 +4,7 @@
 extrabees.item.comb.barren=Barren Comb
 extrabees.item.comb.rotten=Rotten Comb
 extrabees.item.comb.bone=Bone Comb
-extrabees.item.comb.oil=Oily Comb
 extrabees.item.comb.coal=Fossilised Comb
-extrabees.item.comb.fuel=Petroleum Comb
 extrabees.item.comb.water=Damp Comb
 extrabees.item.comb.milk=Milky Comb
 extrabees.item.comb.fruit=Fruity Comb
@@ -103,8 +101,6 @@ extrabees.item.honeydrop.magenta=Magenta Tinted Honey
 extrabees.item.honeydrop.lightgray=Light Gray Tinted Honey
 
 extrabees.item.propolis.water=Watery Propolis
-extrabees.item.propolis.oil=Oily Propolis
-extrabees.item.propolis.fuel=Petroleum Propolis
 extrabees.item.propolis.creosote=Creosote Propolis
 extrabees.item.propolis.peat=Peat Propolis
 
@@ -274,10 +270,8 @@ extrabees.species.prehistoric.name=Prehistoric
 extrabees.species.relic.name=Relic
 extrabees.species.coal.name=Fossilised
 extrabees.species.resin.name=Resinous
-extrabees.species.oil.name=Oily
 extrabees.species.peat.name=Preserved
 extrabees.species.distilled.name=Distilled
-extrabees.species.fuel.name=Refined
 extrabees.species.creosote.name=Tarry
 extrabees.species.latex.name=Elastic
 extrabees.species.water.name=Water
