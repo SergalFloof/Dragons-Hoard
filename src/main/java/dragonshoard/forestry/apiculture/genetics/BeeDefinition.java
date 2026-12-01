@@ -446,6 +446,30 @@ public enum BeeDefinition implements IBeeDefinition {
                     .restrictHumidity(EnumHumidity.ARID);
         }
     },
+    
+
+    HAZARDOUS(BeeBranchDefinition.AUSTERE, "infensus", true, new Color(0xb06c28), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.SALTPETER), 0.12f)
+                    .setTemperature(EnumTemperature.HOT)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOWEST);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.LONGER);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.DOWN_2);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleEffects.effectCreeper);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(AUSTERE, DESOLATE, 5);
+        }
+    },
+
 
     /* TROPICAL BRANCH */
     TROPICAL(BeeBranchDefinition.TROPICAL, "mendelia", false, new Color(0x378020), new Color(0xffdc16)) {
