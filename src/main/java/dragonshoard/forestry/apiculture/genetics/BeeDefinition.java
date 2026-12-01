@@ -1662,6 +1662,73 @@ public enum BeeDefinition implements IBeeDefinition {
         }
     },
     
+
+    ELECTRUM(BeeBranchDefinition.ALLOY, "electrum", true, new Color(0xC5A45B), new Color(0xF0D878)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.ELECTRUM), 0.06f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(GOLD, SILVER, 5);
+        }
+    },
+
+    INVAR(BeeBranchDefinition.ALLOY, "invarius", true, new Color(0x77766E), new Color(0xB0AA9A)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.INVAR), 0.06f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(IRON, NICKEL, 5);
+        }
+    },
+
+    BRONZE(BeeBranchDefinition.ALLOY, "aeneus", true, new Color(0x8C552D), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.BRONZE), 0.06f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(COPPER, TIN, 5);
+        }
+    },
+
+    BRASS(BeeBranchDefinition.ALLOY, "orichalcum", true, new Color(0xB5A642), new Color(0xD5B56A)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.BRASS), 0.06f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(COPPER, ZINC, 5);
+        }
+    },
+
+    STEEL(BeeBranchDefinition.ALLOY, "chalybs", true, new Color(0x686868), new Color(0xA9A9A9)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.STEEL), 0.06f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(IRON, COAL, 5);
+        }
+    },
+
+    
     GOLD(BeeBranchDefinition.PRECIOUS, "aureus", true,
             new Color(0xe6cc0b), new Color(0x999999)) {
         @Override
