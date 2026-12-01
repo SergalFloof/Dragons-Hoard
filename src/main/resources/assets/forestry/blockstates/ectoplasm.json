@@ -1,15 +1,7 @@
 {
-  "forge_marker": 1,
-  "defaults": {
-    "model": "cube_column"
-  },
   "variants": {
-    "normal": [{
-      "textures":{
-        "end": "extrabees:block/ectoplasm",
-        "side": "extrabees:block/ectoplasm"
-      }
-    }],
-    "inventory": [{}]
+    "": {
+      "model": "forestry:block/ectoplasm"
+    }
   }
 }
