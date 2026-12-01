@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import dragonshoard.binnie.extrabees.utils.AlvearyMutationHandler;
+import dragonshoard.forestry.apiculture.inventory.AlvearyMutationHandler;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;

@@ -31,7 +31,9 @@ import dragonshoard.forestry.core.items.ItemGenesis;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyStimulator;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStimulator;
 import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
 import dragonshoard.forestry.energy.gui.ContainerEngineBiogas;
 import dragonshoard.forestry.sorting.gui.ContainerGeneticFilter;
@@ -79,6 +81,9 @@ public final class MenuRegistry {
 
     public static final RegistryObject<MenuType<ContainerAlveary>> ALVEARY =
             register("alveary", ContainerAlveary::new);
+    
+    public static final RegistryObject<MenuType<ContainerAlvearyStimulator>> ALVEARY_STIMULATOR =
+            register("alveary_stimulator", MenuRegistry::createAlvearyStimulator);
 
     public static final RegistryObject<MenuType<ContainerBeeHousing>> APIARY =
             register("apiary", MenuRegistry::createApiary);
@@ -114,6 +119,48 @@ public final class MenuRegistry {
     public static final RegistryObject<MenuType<ContainerCraftGUI>> GENESIS =
             register("genesis", MenuRegistry::createGenesis);
 
+   
+
+    public static final RegistryObject<MenuType<ContainerGeneticFilter>> GENETIC_FILTER =
+            register("genetic_filter", ContainerGeneticFilter::new);
+
+    public static final RegistryObject<MenuType<ContainerBackpack>> BACKPACK =
+            register("backpack", MenuRegistry::createBackpack);
+
+    public static final RegistryObject<MenuType<ContainerNaturalistBackpack>> NATURALIST_BACKPACK =
+            register("naturalist_backpack", ContainerNaturalistBackpack::new);
+
+    public static final RegistryObject<MenuType<ContainerNaturalistInventory>> NATURALIST_CHEST =
+            register("naturalist_chest", MenuRegistry::createNaturalistChest);
+
+   
+
+    public static final RegistryObject<MenuType<ContainerEscritoire>> ESCRITOIRE =
+            register("escritoire", MenuRegistry::createEscritoire);
+
+    public static final RegistryObject<MenuType<ContainerWorktable>> WORKTABLE =
+            register("worktable", MenuRegistry::createWorktable);
+
+    public static final RegistryObject<MenuType<ContainerBottler>> BOTTLER = register("bottler", MenuRegistry::createBottler);
+    public static final RegistryObject<MenuType<ContainerCarpenter>> CARPENTER = register("carpenter", MenuRegistry::createCarpenter);
+    public static final RegistryObject<MenuType<ContainerCentrifuge>> CENTRIFUGE = register("centrifuge", MenuRegistry::createCentrifuge);
+    public static final RegistryObject<MenuType<ContainerFabricator>> FABRICATOR = register("fabricator", MenuRegistry::createFabricator);
+    public static final RegistryObject<MenuType<ContainerFermenter>> FERMENTER = register("fermenter", MenuRegistry::createFermenter);
+    public static final RegistryObject<MenuType<ContainerMoistener>> MOISTENER = register("moistener", MenuRegistry::createMoistener);
+    public static final RegistryObject<MenuType<ContainerRaintank>> RAINTANK = register("raintank", MenuRegistry::createRaintank);
+    public static final RegistryObject<MenuType<ContainerSqueezer>> SQUEEZER = register("squeezer", MenuRegistry::createSqueezer);
+    public static final RegistryObject<MenuType<ContainerStill>> STILL = register("still", MenuRegistry::createStill);
+
+    private static <T extends BlockEntity> T getTile(Inventory inv, FriendlyByteBuf buf, Class<T> type) {
+        BlockPos pos = buf.readBlockPos();
+        buf.readVarInt();
+        BlockEntity tile = inv.player.level().getBlockEntity(pos);
+        if (!type.isInstance(tile)) {
+            throw new IllegalStateException("Expected " + type.getSimpleName() + " at " + pos + " when opening Forestry machine menu");
+        }
+        return type.cast(tile);
+    }
+    
     private static ContainerDatabase createDatabase(
             int containerId,
             Inventory playerInventory,
@@ -161,6 +208,30 @@ public final class MenuRegistry {
                 false
         );
     }
+    
+    private static ContainerAlvearyStimulator createAlvearyStimulator(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer) {
+
+        BlockPos pos = buffer.readBlockPos();
+
+        BlockEntity blockEntity =
+                playerInventory.player.level().getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileAlvearyStimulator tile)) {
+            throw new IllegalStateException(
+                    "Expected an Alveary Stimulator at " + pos
+            );
+        }
+
+        return new ContainerAlvearyStimulator(
+                ALVEARY_STIMULATOR.get(),
+                containerId,
+                playerInventory,
+                tile
+        );
+    }
 
     private static ContainerAlyzer createPortableAnalyzer(
             int containerId,
@@ -200,18 +271,17 @@ public final class MenuRegistry {
         );
     }
 
-    public static final RegistryObject<MenuType<ContainerGeneticFilter>> GENETIC_FILTER =
-            register("genetic_filter", ContainerGeneticFilter::new);
-
-    public static final RegistryObject<MenuType<ContainerBackpack>> BACKPACK =
-            register("backpack", MenuRegistry::createBackpack);
-
-    public static final RegistryObject<MenuType<ContainerNaturalistBackpack>> NATURALIST_BACKPACK =
-            register("naturalist_backpack", ContainerNaturalistBackpack::new);
-
-    public static final RegistryObject<MenuType<ContainerNaturalistInventory>> NATURALIST_CHEST =
-            register("naturalist_chest", MenuRegistry::createNaturalistChest);
-
+    private static ContainerBottler createBottler(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerBottler(id, inv, getTile(inv, buf, TileBottler.class)); }
+    private static ContainerCarpenter createCarpenter(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerCarpenter(id, inv, getTile(inv, buf, TileCarpenter.class)); }
+    private static ContainerCentrifuge createCentrifuge(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerCentrifuge(id, inv, getTile(inv, buf, TileCentrifuge.class)); }
+    private static ContainerFabricator createFabricator(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerFabricator(id, inv, getTile(inv, buf, TileFabricator.class)); }
+    private static ContainerFermenter createFermenter(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerFermenter(id, inv, getTile(inv, buf, TileFermenter.class)); }
+    private static ContainerMoistener createMoistener(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerMoistener(id, inv, getTile(inv, buf, TileMoistener.class)); }
+    private static ContainerRaintank createRaintank(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerRaintank(id, inv, getTile(inv, buf, TileRaintank.class)); }
+    private static ContainerSqueezer createSqueezer(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerSqueezer(id, inv, getTile(inv, buf, TileSqueezer.class)); }
+    private static ContainerStill createStill(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerStill(id, inv, getTile(inv, buf, TileStill.class)); }
+    private static ContainerEscritoire createEscritoire(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerEscritoire(id, inv.player, getTile(inv, buf, TileEscritoire.class)); }
+    private static ContainerWorktable createWorktable(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerWorktable(WORKTABLE.get(), id, inv.player, getTile(inv, buf, TileWorktable.class)); }
     private static ContainerBackpack createBackpack(
             int containerId,
             Inventory playerInventory,
@@ -297,44 +367,6 @@ public final class MenuRegistry {
         );
         return menu;
     }
-
-    public static final RegistryObject<MenuType<ContainerEscritoire>> ESCRITOIRE =
-            register("escritoire", MenuRegistry::createEscritoire);
-
-    public static final RegistryObject<MenuType<ContainerWorktable>> WORKTABLE =
-            register("worktable", MenuRegistry::createWorktable);
-
-    public static final RegistryObject<MenuType<ContainerBottler>> BOTTLER = register("bottler", MenuRegistry::createBottler);
-    public static final RegistryObject<MenuType<ContainerCarpenter>> CARPENTER = register("carpenter", MenuRegistry::createCarpenter);
-    public static final RegistryObject<MenuType<ContainerCentrifuge>> CENTRIFUGE = register("centrifuge", MenuRegistry::createCentrifuge);
-    public static final RegistryObject<MenuType<ContainerFabricator>> FABRICATOR = register("fabricator", MenuRegistry::createFabricator);
-    public static final RegistryObject<MenuType<ContainerFermenter>> FERMENTER = register("fermenter", MenuRegistry::createFermenter);
-    public static final RegistryObject<MenuType<ContainerMoistener>> MOISTENER = register("moistener", MenuRegistry::createMoistener);
-    public static final RegistryObject<MenuType<ContainerRaintank>> RAINTANK = register("raintank", MenuRegistry::createRaintank);
-    public static final RegistryObject<MenuType<ContainerSqueezer>> SQUEEZER = register("squeezer", MenuRegistry::createSqueezer);
-    public static final RegistryObject<MenuType<ContainerStill>> STILL = register("still", MenuRegistry::createStill);
-
-    private static <T extends BlockEntity> T getTile(Inventory inv, FriendlyByteBuf buf, Class<T> type) {
-        BlockPos pos = buf.readBlockPos();
-        buf.readVarInt();
-        BlockEntity tile = inv.player.level().getBlockEntity(pos);
-        if (!type.isInstance(tile)) {
-            throw new IllegalStateException("Expected " + type.getSimpleName() + " at " + pos + " when opening Forestry machine menu");
-        }
-        return type.cast(tile);
-    }
-
-    private static ContainerBottler createBottler(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerBottler(id, inv, getTile(inv, buf, TileBottler.class)); }
-    private static ContainerCarpenter createCarpenter(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerCarpenter(id, inv, getTile(inv, buf, TileCarpenter.class)); }
-    private static ContainerCentrifuge createCentrifuge(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerCentrifuge(id, inv, getTile(inv, buf, TileCentrifuge.class)); }
-    private static ContainerFabricator createFabricator(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerFabricator(id, inv, getTile(inv, buf, TileFabricator.class)); }
-    private static ContainerFermenter createFermenter(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerFermenter(id, inv, getTile(inv, buf, TileFermenter.class)); }
-    private static ContainerMoistener createMoistener(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerMoistener(id, inv, getTile(inv, buf, TileMoistener.class)); }
-    private static ContainerRaintank createRaintank(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerRaintank(id, inv, getTile(inv, buf, TileRaintank.class)); }
-    private static ContainerSqueezer createSqueezer(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerSqueezer(id, inv, getTile(inv, buf, TileSqueezer.class)); }
-    private static ContainerStill createStill(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerStill(id, inv, getTile(inv, buf, TileStill.class)); }
-    private static ContainerEscritoire createEscritoire(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerEscritoire(id, inv.player, getTile(inv, buf, TileEscritoire.class)); }
-    private static ContainerWorktable createWorktable(int id, Inventory inv, FriendlyByteBuf buf) { return new ContainerWorktable(WORKTABLE.get(), id, inv.player, getTile(inv, buf, TileWorktable.class)); }
 
     public static MenuType<?> getFactoryMenuType(BlockEntity tile) {
         if (tile instanceof TileBottler) return BOTTLER.get();

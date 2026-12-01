@@ -61,6 +61,7 @@ import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.network.IPacketRegistry;
 import dragonshoard.forestry.core.ISaveEventHandler;
+import dragonshoard.forestry.core.circuits.AlvearyCircuitRegistration;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
@@ -201,6 +202,8 @@ public class ModuleApiculture extends BlankForestryModule {
 
     @Override
     public void doInit() {
+    	AlvearyCircuitRegistration.register();
+    	
         initFlowerRegistry();
 
         /*

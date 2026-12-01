@@ -9,12 +9,19 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFan;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFrame;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHatchery;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHeater;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHygroregulator;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyLighting;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyMutator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyPlain;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyRainShield;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySieve;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStabiliser;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStimulator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySwarmer;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyTransmission;
 import dragonshoard.forestry.apiculture.tiles.TileCandle;
 import dragonshoard.forestry.arboriculture.tiles.TileFruitPod;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
@@ -154,6 +161,64 @@ public final class BlockEntityRegistration {
                     () -> BlockEntityType.Builder.of(
                             BlockEntityRegistration::createAlvearySwarmer,
                             BlockRegistration.ALVEARY_SWARMER.get()
+                    ).build(null)
+            );
+    
+    public static final RegistryObject<BlockEntityType<TileAlvearyRainShield>> ALVEARY_RAIN_SHIELD =
+            BLOCK_ENTITIES.register(
+                    "alveary_rain_shield",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyRainShield,
+                            BlockRegistration.ALVEARY_RAIN_SHIELD.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<BlockEntityType<TileAlvearyLighting>> ALVEARY_LIGHTING =
+            BLOCK_ENTITIES.register(
+                    "alveary_lighting",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyLighting,
+                            BlockRegistration.ALVEARY_LIGHTING.get()
+                    ).build(null)
+            );
+    
+    public static final RegistryObject<BlockEntityType<TileAlvearyMutator>> ALVEARY_MUTATOR =
+            BLOCK_ENTITIES.register(
+                    "alveary_mutator",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyMutator,
+                            BlockRegistration.ALVEARY_MUTATOR.get()
+                    ).build(null)
+            );
+    
+    public static final RegistryObject<BlockEntityType<TileAlvearyFrame>> ALVEARY_FRAME =
+            BLOCK_ENTITIES.register(
+                    "alveary_frame",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyFrame,
+                            BlockRegistration.ALVEARY_FRAME.get()
+                    ).build(null)
+            );
+    public static final RegistryObject<BlockEntityType<TileAlvearyHatchery>> ALVEARY_HATCHERY =
+            BLOCK_ENTITIES.register(
+                    "alveary_hatchery",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyHatchery,
+                            BlockRegistration.ALVEARY_HATCHERY.get()
+                    ).build(null)
+            );
+    public static final RegistryObject<BlockEntityType<TileAlvearyTransmission>> ALVEARY_TRANSMISSION =
+            BLOCK_ENTITIES.register("alveary_transmission",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyTransmission,
+                            BlockRegistration.ALVEARY_TRANSMISSION.get()
+                    ).build(null));
+    public static final RegistryObject<BlockEntityType<TileAlvearyStimulator>> ALVEARY_STIMULATOR =
+            BLOCK_ENTITIES.register(
+                    "alveary_stimulator",
+                    () -> BlockEntityType.Builder.of(
+                            BlockEntityRegistration::createAlvearyStimulator,
+                            BlockRegistration.ALVEARY_STIMULATOR.get()
                     ).build(null)
             );
 
@@ -754,6 +819,55 @@ public final class BlockEntityRegistration {
 
     private static TileAlvearySwarmer createAlvearySwarmer(BlockPos pos, BlockState state) {
         return new TileAlvearySwarmer(ALVEARY_SWARMER.get(), pos, state);
+    }
+    
+    private static TileAlvearyRainShield createAlvearyRainShield(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyRainShield(ALVEARY_RAIN_SHIELD.get(), pos, state);
+    }
+
+    private static TileAlvearyLighting createAlvearyLighting(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyLighting(ALVEARY_LIGHTING.get(), pos, state);
+    }
+    
+    private static TileAlvearyMutator createAlvearyMutator(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyMutator(ALVEARY_MUTATOR.get(), pos, state);
+    }
+    
+    private static TileAlvearyFrame createAlvearyFrame(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyFrame(ALVEARY_FRAME.get(), pos, state);
+    }
+    
+    private static TileAlvearyHatchery createAlvearyHatchery(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyHatchery(
+                ALVEARY_HATCHERY.get(),
+                pos,
+                state
+        );
+    }
+    private static TileAlvearyTransmission createAlvearyTransmission(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyTransmission(
+                ALVEARY_TRANSMISSION.get(),
+                pos,
+                state
+        );
+    }
+    
+    private static TileAlvearyStimulator createAlvearyStimulator(
+            BlockPos pos,
+            BlockState state) {
+        return new TileAlvearyStimulator(ALVEARY_STIMULATOR.get(), pos, state);
     }
     
     private static BlockEntityType<TileCeramic> createTileCeramicType() {

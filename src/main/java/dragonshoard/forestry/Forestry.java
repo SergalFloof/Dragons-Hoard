@@ -22,7 +22,9 @@ import net.minecraft.client.gui.screens.MenuScreens;
 
 import dragonshoard.forestry.apiculture.VillageCreationApiculture;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyStimulator;
 import dragonshoard.forestry.apiculture.gui.GuiAlveary;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyStimulator;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
 import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
 
@@ -440,6 +442,14 @@ public class Forestry {
 						MenuRegistry.ALVEARY.get(),
 						GuiAlveary::new
 						);
+				MenuScreens.<ContainerAlvearyStimulator, GuiAlvearyStimulator>register(
+				        MenuRegistry.ALVEARY_STIMULATOR.get(),
+				        (menu, inventory, title) -> new GuiAlvearyStimulator(
+				                inventory,
+				                menu.getTile(),
+				                menu
+				        )
+				);
 				MenuScreens.<ContainerBeeHousing, GuiBeeHousing<ContainerBeeHousing>>register(
 						MenuRegistry.APIARY.get(),
 						(menu, inventory, title) -> new GuiBeeHousing<>(

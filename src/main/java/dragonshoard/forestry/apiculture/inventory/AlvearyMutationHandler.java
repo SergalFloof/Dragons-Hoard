@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extrabees.utils;
+package dragonshoard.forestry.apiculture.inventory;
 
 import java.util.ArrayList;
 import java.util.Collections;

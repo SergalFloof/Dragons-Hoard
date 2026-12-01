@@ -38,12 +38,19 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.apiculture.multiblock.IAlvearyControllerInternal;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFan;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFrame;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHatchery;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHeater;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHygroregulator;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyLighting;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyMutator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyPlain;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyRainShield;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySieve;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStabiliser;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStimulator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySwarmer;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyTransmission;
 import dragonshoard.forestry.apiculture.network.packets.PacketAlvearyChange;
 import dragonshoard.forestry.core.blocks.BlockStructure;
 import dragonshoard.forestry.core.tiles.TileUtil;
@@ -222,6 +229,41 @@ public abstract class BlockAlveary extends BlockStructure
             );
             case SWARMER -> new TileAlvearySwarmer(
                     BlockEntityRegistration.ALVEARY_SWARMER.get(),
+                    pos,
+                    state
+            );
+            case RAIN_SHIELD -> new TileAlvearyRainShield(
+                    BlockEntityRegistration.ALVEARY_RAIN_SHIELD.get(),
+                    pos,
+                    state
+            );
+            case LIGHTING -> new TileAlvearyLighting(
+                    BlockEntityRegistration.ALVEARY_LIGHTING.get(),
+                    pos,
+                    state
+            );
+            case MUTATOR -> new TileAlvearyMutator(
+                    BlockEntityRegistration.ALVEARY_MUTATOR.get(),
+                    pos,
+                    state
+            );
+            case FRAME -> new TileAlvearyFrame(
+                    BlockEntityRegistration.ALVEARY_FRAME.get(),
+                    pos,
+                    state
+            );
+            case STIMULATOR -> new TileAlvearyStimulator(
+                    BlockEntityRegistration.ALVEARY_STIMULATOR.get(),
+                    pos,
+                    state
+            );
+            case HATCHERY -> new TileAlvearyHatchery(
+                    BlockEntityRegistration.ALVEARY_HATCHERY.get(),
+                    pos,
+                    state
+            );
+            case TRANSMISSION -> new TileAlvearyTransmission(
+                    BlockEntityRegistration.ALVEARY_TRANSMISSION.get(),
                     pos,
                     state
             );

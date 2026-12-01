@@ -7,7 +7,7 @@ import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
 import dragonshoard.forestry.api.modules.IForestryModule;
-
+import dragonshoard.forestry.apiculture.inventory.AlvearyMutationHandler;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeesFlowers;
 import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
@@ -17,7 +17,6 @@ import dragonshoard.binnie.extrabees.init.RecipeRegister;
 import dragonshoard.binnie.extrabees.items.ItemHoneyCrystal;
 import dragonshoard.binnie.extrabees.items.ItemMiscProduct;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
-import dragonshoard.binnie.extrabees.utils.AlvearyMutationHandler;
 import dragonshoard.binnie.extrabees.worldgen.ExtraBeesWorldGenerator;
 
 import net.minecraft.resources.ResourceLocation;

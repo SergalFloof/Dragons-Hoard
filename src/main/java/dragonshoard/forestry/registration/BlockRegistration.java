@@ -220,6 +220,27 @@ public final class BlockRegistration {
 
 			public static final RegistryObject<BlockAlveary> ALVEARY_SIEVE =
 					registerAlveary(BlockAlvearyType.SIEVE);
+			public static final RegistryObject<BlockAlveary> ALVEARY_MUTATOR =
+			        registerAlveary(BlockAlvearyType.MUTATOR);
+
+			public static final RegistryObject<BlockAlveary> ALVEARY_FRAME =
+			        registerAlveary(BlockAlvearyType.FRAME);
+
+			public static final RegistryObject<BlockAlveary> ALVEARY_RAIN_SHIELD =
+			        registerAlveary(BlockAlvearyType.RAIN_SHIELD);
+
+			public static final RegistryObject<BlockAlveary> ALVEARY_LIGHTING =
+			        registerAlveary(BlockAlvearyType.LIGHTING);
+
+			public static final RegistryObject<BlockAlveary> ALVEARY_STIMULATOR =
+			        registerAlveary(BlockAlvearyType.STIMULATOR);
+
+			public static final RegistryObject<BlockAlveary> ALVEARY_HATCHERY =
+			        registerAlveary(BlockAlvearyType.HATCHERY);
+
+			public static final RegistryObject<BlockAlveary> ALVEARY_TRANSMISSION =
+			        registerAlveary(BlockAlvearyType.TRANSMISSION);
+			
 
 			/* =========================================================
 			 * Arboriculture: Logs
