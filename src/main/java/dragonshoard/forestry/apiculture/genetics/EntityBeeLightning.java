@@ -1,6 +1,7 @@
 
-package dragonshoard.binnie.extrabees.genetics.effect;
+package dragonshoard.forestry.apiculture.genetics;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -8,15 +9,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.AABB;
 
 import net.minecraftforge.event.ForgeEventFactory;
-
-import net.minecraft.client.multiplayer.ClientLevel;
 
 import java.util.List;
 
@@ -25,16 +24,16 @@ public class EntityBeeLightning extends LightningBolt {
     private int lightningState;
     private int boltLivingTime;
 
-    public EntityBeeLightning(final Level level) {
+    public EntityBeeLightning(Level level) {
         super(EntityType.LIGHTNING_BOLT, level);
         this.setVisualOnly(true);
     }
 
     public EntityBeeLightning(
-            final Level level,
-            final double x,
-            final double y,
-            final double z
+            Level level,
+            double x,
+            double y,
+            double z
     ) {
         super(EntityType.LIGHTNING_BOLT, level);
 

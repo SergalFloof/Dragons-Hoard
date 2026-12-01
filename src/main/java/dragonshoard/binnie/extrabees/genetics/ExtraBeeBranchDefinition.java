@@ -1,12 +1,12 @@
 package dragonshoard.binnie.extrabees.genetics;
 
 
-import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IClassification;
+import dragonshoard.forestry.apiculture.genetics.BeeEffect;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
 import dragonshoard.forestry.core.genetics.IBranchDefinition;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
@@ -152,7 +152,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.SLOWEST);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.BOTH_1);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, AlleleHelper.getAllele(ExtraBeesFlowers.WATER.getUID()));
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.WATER.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.WATER.getUID()));
 		}
 	},
 	SACCHARINE("Sacchapis") {
@@ -178,7 +178,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.AVERAGE);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOWER);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.METEOR.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.METEOR.getUID()));
 		}
 	},
 	VIRULENT("Virapis") {
@@ -199,7 +199,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.UP_1);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, EnumAllele.Flowers.JUNGLE);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOW);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.ECTOPLASM.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.ECTOPLASM.getUID()));
 		}
 	},
 	CAUSTIC("Morbapis") {
@@ -210,7 +210,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, EnumAllele.Flowers.JUNGLE);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.SPEED, EnumAllele.Speed.FAST);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.AVERAGE);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.ACID.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.ACID.getUID()));
 		}
 	},
 	ENERGETIC("Incitapis") {
@@ -218,7 +218,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 		protected void setBranchProperties(IAllele[] template) {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.CAVE_DWELLING, true);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, AlleleHelper.getAllele(ExtraBeesFlowers.REDSTONE.getUID()));
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.LIGHTNING.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.LIGHTNING.getUID()));
 		}
 	},
 	FARMING("Agriapis"),
@@ -231,7 +231,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.NEVER_SLEEPS, false);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOWER);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.BLINDNESS.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.BLINDNESS.getUID()));
 		}
 	},
 	PRIMARY("Primapis"),
@@ -258,7 +258,7 @@ public enum ExtraBeeBranchDefinition implements IBranchDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.TERRITORY, EnumAllele.Territory.LARGE);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, EnumAllele.Flowers.END);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.NEVER_SLEEPS, true);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.GRAVITY.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.GRAVITY.getUID()));
 		}
 	};
 

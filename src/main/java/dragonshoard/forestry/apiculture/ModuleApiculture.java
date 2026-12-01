@@ -4,6 +4,7 @@ import com.google.common.base.Preconditions;
 import com.mojang.brigadier.CommandDispatcher;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -69,6 +70,7 @@ import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.food.items.ItemRegistryFood;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.LegacyRecipeRegistry;
 
 @ForestryModule(
         containerID = Constants.MOD_ID,
@@ -672,7 +674,7 @@ public class ModuleApiculture extends BlankForestryModule {
             ItemStack royalJelly =
                     new ItemStack(ItemRegistration.ROYAL_JELLY.get());
 
-            dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+            LegacyRecipeRegistry.addShaped(
                     "honeyed_slice",
                     new ItemStack(foodItems.honeyedSlice, 4),
                     "###", "#X#", "###",
@@ -680,7 +682,7 @@ public class ModuleApiculture extends BlankForestryModule {
                     'X', Items.BREAD
             );
 
-            dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+            LegacyRecipeRegistry.addShaped(
                     "honey_pot",
                     new ItemStack(foodItems.honeyPot),
                     "# #", " X ", "# #",
@@ -699,25 +701,26 @@ public class ModuleApiculture extends BlankForestryModule {
         }
 
         // Apiarist's armor.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "apiarist_hat",
                 new ItemStack(ItemRegistration.APIARIST_HELMET.get()),
                 "###", "# #",
                 '#', wovenSilk
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+
+        LegacyRecipeRegistry.addShaped(
                 "apiarist_chest",
                 new ItemStack(ItemRegistration.APIARIST_CHEST.get()),
                 "# #", "###", "###",
                 '#', wovenSilk
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "apiarist_legs",
                 new ItemStack(ItemRegistration.APIARIST_LEGS.get()),
                 "###", "# #", "# #",
                 '#', wovenSilk
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "apiarist_boots",
                 new ItemStack(ItemRegistration.APIARIST_BOOTS.get()),
                 "# #", "# #",
@@ -725,21 +728,21 @@ public class ModuleApiculture extends BlankForestryModule {
         );
 
         // Bee-handling tools and equipment.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "habitat_locator",
                 new ItemStack(ItemRegistration.HABITAT_LOCATOR.get()),
                 " X ", "X#X", " X ",
                 '#', OreDictUtil.DUST_REDSTONE,
                 'X', OreDictUtil.INGOT_BRONZE
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "scoop",
                 new ItemStack(ItemRegistration.SCOOP.get()),
                 "#X#", "###", " # ",
                 '#', OreDictUtil.STICK_WOOD,
                 'X', OreDictUtil.BLOCK_WOOL
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "smoker",
                 new ItemStack(ItemRegistration.SMOKER.get()),
                 "LS#", "LF#", "###",
@@ -748,14 +751,14 @@ public class ModuleApiculture extends BlankForestryModule {
                 'F', Items.FLINT_AND_STEEL,
                 'L', Items.LEATHER
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "frame_untreated",
                 new ItemStack(ItemRegistration.FRAME_UNTREATED.get()),
                 "###", "#S#", "###",
                 '#', OreDictUtil.STICK_WOOD,
                 'S', Items.STRING
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "frame_impregnated",
                 new ItemStack(ItemRegistration.FRAME_IMPREGNATED.get()),
                 "###", "#S#", "###",
@@ -1041,6 +1044,49 @@ public class ModuleApiculture extends BlankForestryModule {
         RecipeManagers.centrifugeManager.addRecipe(5,
                 silkyPropolis,
                 Map.of(silkWisp, 0.6F, propolis, 0.1F));
+
+        // ExtraBees comb recipes merged into Forestry.
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.BARREN, 1),
+                Map.of(beeswax, 1.0F, honeyDrop, 0.5F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.ROTTEN, 1),
+                Map.of(beeswax, 0.2F, honeyDrop, 0.2F,
+                        new ItemStack(Items.ROTTEN_FLESH), 0.8F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.BONE, 1),
+                Map.of(beeswax, 0.2F, honeyDrop, 0.2F,
+                        new ItemStack(Items.BONE_MEAL), 0.8F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.STONE, 1),
+                Map.of(beeswax, 0.5F, honeyDrop, 0.25F));
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.COMPOST, 1),
+                Map.of(honeyDrop, 0.25F,
+                        new ItemStack(ItemRegistration.COMPOST.get()), 1.0F));
+
+        Map<ItemStack, Float> sawdustProducts = new java.util.LinkedHashMap<>();
+        sawdustProducts.put(honeyDrop, 0.25F);
+
+        List<ItemStack> sawdustItems =
+                OreDictUtil.getOres("forge:dusts/sawdust");
+
+        if (sawdustItems.isEmpty()) {
+            sawdustItems = OreDictUtil.getOres("sawdust");
+        }
+
+        if (!sawdustItems.isEmpty()) {
+            sawdustProducts.put(sawdustItems.get(0).copy(), 1.0F);
+        }
+
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.SAWDUST, 1),
+                sawdustProducts);
+
     }
 
     private static ItemStack createOverlayStack(

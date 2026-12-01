@@ -1,8 +1,7 @@
 
-package dragonshoard.binnie.extrabees.genetics.effect;
+package dragonshoard.forestry.apiculture.genetics;
 
-import dragonshoard.binnie.extrabees.genetics.ExtraBeesFlowers;
-import dragonshoard.binnie.extrabees.modules.ModuleCore;
+
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -11,10 +10,9 @@ import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffect;
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.render.ParticleRender;
 import dragonshoard.forestry.core.utils.Translator;
-
+import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
@@ -49,8 +47,9 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
-public enum ExtraBeesEffect implements IAlleleBeeEffect {
+public enum BeeEffect implements IAlleleBeeEffect {
 
     ECTOPLASM {
         @Override
@@ -66,8 +65,8 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
 
                 if (level.isEmptyBlock(position)
                         && (level.getBlockState(below).isSolid()
-                        || level.getBlockState(below).getBlock() == ModuleCore.ectoplasm)) {
-                    level.setBlock(position, ModuleCore.ectoplasm.defaultBlockState(), 3);
+                        || level.getBlockState(below).getBlock() == BlockRegistration.ECTOPLASM.get())) {
+                    level.setBlock(position, BlockRegistration.ECTOPLASM.get().defaultBlockState(), 3);
                 }
             }
 
@@ -504,7 +503,7 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
                 return storedData;
             }
 
-            if (ExtraBeesFlowers.SAPLING.isAcceptedFlower(level, position)) {
+            if (BeeFlowerProvider.SAPLING.isAcceptedFlower(level, position)) {
                 applyBonemeal(level, position);
             }
 
@@ -522,7 +521,7 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
                 return storedData;
             }
 
-            if (ExtraBeesFlowers.FRUIT.isAcceptedFlower(level, position)) {
+            if (BeeFlowerProvider.FRUIT.isAcceptedFlower(level, position)) {
                 applyBonemeal(level, position);
             }
 
@@ -583,7 +582,7 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
     private final boolean dominant;
     private final String uid;
 
-    ExtraBeesEffect() {
+    BeeEffect() {
         this.fx = "";
         this.uid = this.toString().toLowerCase();
         this.combinable = false;
@@ -638,17 +637,17 @@ public enum ExtraBeesEffect implements IAlleleBeeEffect {
     }
 
     public static void doInit() {
-        ExtraBeesEffect.BLINDNESS.setFX("blindness");
-        ExtraBeesEffect.FOOD.setFX("food");
-        ExtraBeesEffect.GRAVITY.setFX("gravity");
-        ExtraBeesEffect.THIEF.setFX("gravity");
-        ExtraBeesEffect.TELEPORT.setFX("gravity");
-        ExtraBeesEffect.LIGHTNING.setFX("lightning");
-        ExtraBeesEffect.METEOR.setFX("meteor");
-        ExtraBeesEffect.WATER.setFX("water");
-        ExtraBeesEffect.WITHER.setFX("wither");
+        BeeEffect.BLINDNESS.setFX("blindness");
+        BeeEffect.FOOD.setFX("food");
+        BeeEffect.GRAVITY.setFX("gravity");
+        BeeEffect.THIEF.setFX("gravity");
+        BeeEffect.TELEPORT.setFX("gravity");
+        BeeEffect.LIGHTNING.setFX("lightning");
+        BeeEffect.METEOR.setFX("meteor");
+        BeeEffect.WATER.setFX("water");
+        BeeEffect.WITHER.setFX("wither");
 
-        for (ExtraBeesEffect effect : values()) {
+        for (BeeEffect effect : values()) {
             effect.register();
         }
     }
@@ -719,12 +718,9 @@ private static void applyBonemeal(Level level, BlockPos position) {
 
     @Override
     public String getName() {
-        return Translator.translateToLocal(
-        		Constants.EXTRA_BEES_MOD_ID
-                        + ".effect."
-                        + this.name().toLowerCase()
-                        + ".name"
-        );
+    	return Translator.translateToLocal(
+    	        "for.effect." + this.name().toLowerCase(Locale.ENGLISH) + ".name"
+    	);
     }
 
     @Override
@@ -835,7 +831,7 @@ private static void applyBonemeal(Level level, BlockPos position) {
 
     @Override
     public String getUID() {
-        return "extrabees.effect." + this.uid;
+    	return "forestry.effect." + this.uid;
     }
 
     protected abstract IEffectData doEffect(

@@ -23,7 +23,15 @@ public enum EnumHoneyComb implements StringRepresentable {
     OMEGA(new Color(0x191919), new Color(0x6dcff6), true),
     WHEATEN(new Color(0xfeff8f), new Color(0xffffff), true),
     MOSSY(new Color(0x2a3313), new Color(0x7e9939)),
-    MELLOW(new Color(0x886000), new Color(0xfff960));
+    MELLOW(new Color(0x886000), new Color(0xfff960)),
+
+    BARREN(new Color(0xc2bea7), new Color(0x736c44)),
+    ROTTEN(new Color(0xb1cc89), new Color(0x3e5221)),
+    BONE(new Color(0xdedec1), new Color(0xc4c4af)),
+    STONE(new Color(0xc6c6cc), new Color(0x8c8c91)),
+    COMPOST(new Color(0x6b5e3b), new Color(0x423308)),
+    SAWDUST(new Color(0xf2d37e), new Color(0xbfaa71));
+
 
     public static final EnumHoneyComb[] VALUES = values();
 

@@ -8,9 +8,6 @@ import com.google.common.base.Preconditions;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.tags.BiomeTags;
-
-
-import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
 import dragonshoard.binnie.extrabees.items.ItemHoneyComb;
 import dragonshoard.binnie.extrabees.items.types.EnumHoneyComb;
 import dragonshoard.forestry.api.apiculture.BeeManager;
@@ -27,6 +24,7 @@ import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.apiculture.genetics.Bee;
 import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.apiculture.genetics.BeeEffect;
 import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
 import dragonshoard.forestry.apiculture.items.EnumPollenCluster;
@@ -86,7 +84,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void setAlleles(IAllele[] template) {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.NEVER_SLEEPS, true);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.HUNGER.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.HUNGER.getUID()));
 		}
 
 		@Override
@@ -172,7 +170,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.SPAWN_ZOMBIE.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.SPAWN_ZOMBIE.getUID()));
 		}
 
 		@Override
@@ -192,7 +190,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.SPAWN_SKELETON.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.SPAWN_SKELETON.getUID()));
 		}
 
 		@Override
@@ -212,7 +210,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.SPAWN_CREEPER.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.SPAWN_CREEPER.getUID()));
 		}
 
 		@Override
@@ -775,7 +773,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.HIGH);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.FASTEST);
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, AlleleHelper.getAllele(ExtraBeesFlowers.SAPLING.getUID()));
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.BONEMEAL_SAPLING.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.BONEMEAL_SAPLING.getUID()));
 		}
 
 		@Override
@@ -842,7 +840,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.BONEMEAL_FRUIT.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.BONEMEAL_FRUIT.getUID()));
 		}
 
 		@Override
@@ -922,7 +920,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.SLOW.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.SLOW.getUID()));
 		}
 
 		@Override
@@ -938,7 +936,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.SLOW.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.SLOW.getUID()));
 		}
 
 		@Override
@@ -957,7 +955,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.BONEMEAL_MUSHROOM.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.BONEMEAL_MUSHROOM.getUID()));
 		}
 
 		@Override
@@ -1279,7 +1277,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.POWER.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.POWER.getUID()));
 		}
 
 		@Override
@@ -1375,7 +1373,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 
 		@Override
 		protected void setAlleles(IAllele[] template) {
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.WITHER.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.WITHER.getUID()));
 		}
 
 		@Override
@@ -1608,7 +1606,7 @@ public enum ExtraBeeDefinition implements IBeeDefinition {
 		@Override
 		protected void setAlleles(IAllele[] template) {
 			AlleleHelper.getInstance().set(template, EnumBeeChromosome.NEVER_SLEEPS, true);
-			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(ExtraBeesEffect.FIREWORKS.getUID()));
+			AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleHelper.getAllele(BeeEffect.FIREWORKS.getUID()));
 		}
 
 		@Override

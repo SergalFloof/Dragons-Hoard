@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extrabees.genetics.effect;
+package dragonshoard.forestry.apiculture.genetics;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -41,11 +41,11 @@ public class FireworkCreator {
             this.trail = true;
         }
 
-        public void setShape(final Shape shape) {
+        public void setShape(Shape shape) {
             this.shape = (byte) shape.ordinal();
         }
 
-        public void addColor(final int color) {
+        public void addColor(int color) {
             this.colors.add(color);
         }
 

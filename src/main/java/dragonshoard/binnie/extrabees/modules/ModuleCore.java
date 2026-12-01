@@ -7,10 +7,10 @@ import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
 import dragonshoard.forestry.api.modules.IForestryModule;
+import dragonshoard.forestry.apiculture.genetics.BeeEffect;
 import dragonshoard.forestry.apiculture.inventory.AlvearyMutationHandler;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeeDefinition;
 import dragonshoard.binnie.extrabees.genetics.ExtraBeesFlowers;
-import dragonshoard.binnie.extrabees.genetics.effect.ExtraBeesEffect;
 import dragonshoard.binnie.extrabees.init.BlockRegister;
 import dragonshoard.binnie.extrabees.init.ItemRegister;
 import dragonshoard.binnie.extrabees.init.RecipeRegister;
@@ -76,7 +76,7 @@ public class ModuleCore implements IForestryModule {
     @Override
     public void doInit() {
         EnumHoneyComb.addSubtypes();
-        ExtraBeesEffect.doInit();
+        BeeEffect.doInit();
         ExtraBeesFlowers.doInit();
         ExtraBeeDefinition.doInit();
 
