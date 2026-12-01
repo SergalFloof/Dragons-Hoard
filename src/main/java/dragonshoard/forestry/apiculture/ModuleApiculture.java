@@ -11,7 +11,9 @@ import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -1229,6 +1232,38 @@ public class ModuleApiculture extends BlankForestryModule {
         RecipeManagers.centrifugeManager.addRecipe(20,
                 combs.get(EnumHoneyComb.CREOSOTE, 1),
                 Map.of(creosotePropolis, 0.7F, honeyDrop, 0.5F));
+        
+        Item darkLatex =
+                ForgeRegistries.ITEMS.getValue(
+                        new ResourceLocation(
+                                "changed", "dark_latex_goo"
+                        )
+                );
+
+        Item whiteLatex =
+                ForgeRegistries.ITEMS.getValue(
+                        new ResourceLocation(
+                                "changed", "white_latex_goo"
+                        )
+                );
+
+        if (darkLatex != null && darkLatex != Items.AIR
+                && whiteLatex != null && whiteLatex != Items.AIR) {
+            EnumHoneyComb.LATEX.setActive(true);
+
+            RecipeManagers.centrifugeManager.addRecipe(
+                    20,
+                    combs.get(EnumHoneyComb.LATEX, 1),
+                    Map.of(
+                            honeyDrop, 0.50F,
+                            beeswax, 0.85F,
+                            new ItemStack(darkLatex), 0.50F,
+                            new ItemStack(whiteLatex), 0.50F
+                    )
+            );
+        } else {
+            EnumHoneyComb.LATEX.setActive(false);
+        }
 
         RecipeManagers.centrifugeManager.addRecipe(20,
                 combs.get(EnumHoneyComb.ACIDIC, 1),
