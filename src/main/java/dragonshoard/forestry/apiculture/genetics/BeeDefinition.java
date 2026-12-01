@@ -869,6 +869,247 @@ public enum BeeDefinition implements IBeeDefinition {
                     .restrictBiomeType(Tags.Biomes.IS_PLAINS);
         }
     },
+    
+
+    GROWING(BeeBranchDefinition.AGRARIAN, "tyrelli", true, new Color(0x5bebd8), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.35f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.HIGH);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.AVERAGE);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, BeeFlowerProvider.LEAVES);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FOREST, DILIGENT, 10);
+        }
+    },
+
+    FARM(BeeBranchDefinition.AGRARIAN, "ager", true, new Color(0x75db60), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.SEED), 0.10f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FARMERLY, MEADOWS, 10);
+        }
+    },
+
+    THRIVING(BeeBranchDefinition.AGRARIAN, "thriva", true, new Color(0x34e37d), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.35f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.HIGH);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.FAST);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, BeeFlowerProvider.LEAVES);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(UNWEARY, GROWING, 10);
+        }
+    },
+
+    BLOOMING(BeeBranchDefinition.AGRARIAN, "blooma", true, new Color(0x0abf34), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.35f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.HIGH);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWERING, EnumAllele.Flowering.FASTEST);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, BeeFlowerProvider.SAPLING);
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.BONEMEAL_SAPLING.getUID()));
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(INDUSTRIOUS, THRIVING, 8);
+        }
+    },
+
+
+    SWEET(BeeBranchDefinition.SACCHARINE, "mellitus", true, new Color(0xfc51f1), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.40f)
+                    .addProduct(new ItemStack(Items.SUGAR), 0.10f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(VALIANT, DILIGENT, 15);
+        }
+    },
+
+    SUGAR(BeeBranchDefinition.SACCHARINE, "dulcis", true, new Color(0xe6d3e0), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.40f)
+                    .addProduct(new ItemStack(Items.SUGAR), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(RURAL, SWEET, 15);
+        }
+    },
+
+    RIPENING(BeeBranchDefinition.SACCHARINE, "ripa", true, new Color(0xb2c75d), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.30f)
+                    .addProduct(new ItemStack(Items.SUGAR), 0.10f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.FRUIT), 0.10f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.FLOWER_PROVIDER, BeeFlowerProvider.FRUIT);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SWEET, GROWING, 5);
+        }
+    },
+
+    FRUIT(BeeBranchDefinition.SACCHARINE, "pomum", true, new Color(0xdb5876), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.30f)
+                    .addProduct(new ItemStack(Items.SUGAR), 0.15f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.FRUIT), 0.20f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.BONEMEAL_FRUIT.getUID()));
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SWEET, THRIVING, 5);
+        }
+    },
+    
+
+    ALCOHOL(BeeBranchDefinition.FARMING, "vinum", false, new Color(0xe88a61), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.ALCOHOL), 0.10f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT, AlleleEffects.effectDrunkard);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FARMERLY, MEADOWS, 10);
+        }
+    },
+
+    MILK(BeeBranchDefinition.FARMING, "lacteus", true, new Color(0xe3e8e8), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.MILK), 0.10f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FARMERLY, WATER, 10);
+        }
+    },
+
+    COFFEE(BeeBranchDefinition.FARMING, "arabica", true, new Color(0x8c5e30), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.COFFEE), 0.08f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FARMERLY, TROPICAL, 10);
+        }
+    },
+
+    CITRUS(BeeBranchDefinition.FARMING, "citrus", true, new Color(0xE8A317), new Color(0xF5E65C)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.CITRUS), 0.10f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FRUIT, FARM, 5);
+            registerMutation(FRUIT, RIPENING, 5);
+        }
+    },
+
+    SWAMP(BeeBranchDefinition.BOGGY, "paludis", true, new Color(0x356933), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.MOSSY), 0.30f)
+                    .setHumidity(EnumHumidity.DAMP);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.SLOW.getUID()));
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MIRY, WATER, 10);
+        }
+    },
+
+    FUNGAL(BeeBranchDefinition.BOGGY, "boletus", true, new Color(0xd16200), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.MOSSY), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.FUNGAL), 0.15f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(template, EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.BONEMEAL_MUSHROOM.getUID()));
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BOGGY, MIRY, 8);
+            registerMutation(BOGGY, SWAMP, 8);
+        }
+    },
+
+
 
     /* BOGGY BRANCH */
     MARSHY(BeeBranchDefinition.BOGGY, "adorasti", true, new Color(0x546626), new Color(0xffdc16)) {
