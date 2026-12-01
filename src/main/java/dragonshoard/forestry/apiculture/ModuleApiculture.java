@@ -1080,14 +1080,73 @@ public class ModuleApiculture extends BlankForestryModule {
         }
 
         if (!sawdustItems.isEmpty()) {
-            sawdustProducts.put(sawdustItems.get(0).copy(), 1.0F);
+            EnumHoneyComb.SAWDUST.setActive(true);
+
+            RecipeManagers.centrifugeManager.addRecipe(
+                    20,
+                    combs.get(EnumHoneyComb.SAWDUST, 1),
+                    Map.of(
+                            honeyDrop, 0.25F,
+                            sawdustItems.get(0).copy(), 1.0F
+                    )
+            );
+        } else {
+            EnumHoneyComb.SAWDUST.setActive(false);
         }
+        
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.PULP, 1),
+                Map.of(
+                        new ItemStack(ItemRegistration.WOOD_PULP.get()), 1.0F
+                ));
 
         RecipeManagers.centrifugeManager.addRecipe(20,
-                combs.get(EnumHoneyComb.SAWDUST, 1),
-                sawdustProducts);
+                combs.get(EnumHoneyComb.MULCH, 1),
+                Map.of(
+                        new ItemStack(ItemRegistration.MULCH.get()), 1.0F
+                ));
+        
+     // Certus comb requires an available Certus Quartz dust.
+        List<ItemStack> certusDust =
+                OreDictUtil.getOres("forge:dusts/certusQuartz");
 
+        if (!certusDust.isEmpty()) {
+            EnumHoneyComb.CERTUS.setActive(true);
+
+            RecipeManagers.centrifugeManager.addRecipe(
+                    20,
+                    combs.get(EnumHoneyComb.CERTUS, 1),
+                    Map.of(
+                            honeyDrop, 0.25F,
+                            new ItemStack(Items.QUARTZ), 0.25F,
+                            certusDust.get(0).copy(), 0.20F
+                    )
+            );
+        } else {
+            EnumHoneyComb.CERTUS.setActive(false);
+        }
+
+        // Ender Pearl comb requires an available Ender Pearl dust.
+        List<ItemStack> enderPearlDust =
+                OreDictUtil.getOres("forge:dusts/enderPearl");
+
+        if (!enderPearlDust.isEmpty()) {
+            EnumHoneyComb.ENDERPEARL.setActive(true);
+
+            RecipeManagers.centrifugeManager.addRecipe(
+                    20,
+                    combs.get(EnumHoneyComb.ENDERPEARL, 1),
+                    Map.of(
+                            honeyDrop, 0.25F,
+                            enderPearlDust.get(0).copy(), 0.25F
+                    )
+            );
+        } else {
+            EnumHoneyComb.ENDERPEARL.setActive(false);
+        }
     }
+    
+    
 
     private static ItemStack createOverlayStack(
             net.minecraft.world.item.Item item,

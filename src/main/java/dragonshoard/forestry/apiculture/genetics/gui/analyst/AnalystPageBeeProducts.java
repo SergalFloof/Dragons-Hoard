@@ -1,11 +1,10 @@
 
-package dragonshoard.binnie.extrabees.genetics.gui.analyst;
+package dragonshoard.forestry.apiculture.genetics.gui.analyst;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import dragonshoard.binnie.extrabees.ExtraBees;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -30,6 +29,8 @@ import dragonshoard.forestry.core.utils.ForestryRecipeUtil;
 import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
@@ -79,7 +80,10 @@ public class AnalystPageBeeProducts extends Control
                                 AnalystConstants.PRODUCTS_KEY + ".rate"
                         )
                         + ": "
-                        + ExtraBees.beeBreedingSystem.getAlleleName(
+                        + ForestryManagerBase
+                        .getManager(ManagerGenetics.class)
+                        .getSystem(BeeManager.beeRoot)
+                        .getAlleleName(
                                 EnumBeeChromosome.SPEED,
                                 genome.getActiveAllele(EnumBeeChromosome.SPEED)
                         )

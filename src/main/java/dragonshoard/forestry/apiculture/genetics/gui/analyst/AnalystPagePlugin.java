@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extrabees.genetics.gui.analyst;
+package dragonshoard.forestry.apiculture.genetics.gui.analyst;
 
 import java.util.List;
 

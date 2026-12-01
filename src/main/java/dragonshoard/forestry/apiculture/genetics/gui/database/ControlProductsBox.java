@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extrabees.gui;
+package dragonshoard.forestry.apiculture.genetics.gui.database;
 
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;

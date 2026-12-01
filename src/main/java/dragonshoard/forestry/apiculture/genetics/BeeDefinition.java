@@ -1125,7 +1125,1408 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void registerMutations() {
             registerMutation(GNAWING, GROWING, 5);
         }
+    },
+    
+    ROTTEN(BeeBranchDefinition.HOSTILE, "caries", true,
+            new Color(0xbfe0b6), new Color(0xcbe374)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.BARREN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.ROTTEN), 0.10f)
+                    .setTemperature(EnumTemperature.HOT)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.SPAWN_ZOMBIE.getUID())
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MEADOWS, DESOLATE, 15);
+        }
+    },
+
+    BONE(BeeBranchDefinition.HOSTILE, "os", true,
+            new Color(0xe9ede8), new Color(0xcbe374)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.BARREN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.BONE), 0.10f)
+                    .setTemperature(EnumTemperature.HOT)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.SPAWN_SKELETON.getUID())
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FOREST, DESOLATE, 15);
+        }
+    },
+
+    CREEPER(BeeBranchDefinition.HOSTILE, "erepo", true,
+            new Color(0x2ce615), new Color(0xcbe374)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.BARREN), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.POWDERY), 0.08f)
+                    .setTemperature(EnumTemperature.HOT)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.SPAWN_CREEPER.getUID())
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MODEST, DESOLATE, 15);
+        }
+    },
+    
+    ROCK(BeeBranchDefinition.ROCKY, "saxum", true,
+            new Color(0xa8a8a8), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+    },
+
+    STONE(BeeBranchDefinition.ROCKY, "lapis", false,
+            new Color(0x757575), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DILIGENT, ROCK, 12);
+        }
+    },
+
+    GRANITE(BeeBranchDefinition.ROCKY, "granum", true,
+            new Color(0x695555), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.TEMPERATURE_TOLERANCE,
+                    EnumAllele.Tolerance.BOTH_2
+            );
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.HUMIDITY_TOLERANCE,
+                    EnumAllele.Tolerance.BOTH_2
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(UNWEARY, STONE, 10);
+        }
+    },
+
+    MINERAL(BeeBranchDefinition.ROCKY, "minerale", true,
+            new Color(0x6e757d), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.TEMPERATURE_TOLERANCE,
+                    EnumAllele.Tolerance.BOTH_2
+            );
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.HUMIDITY_TOLERANCE,
+                    EnumAllele.Tolerance.BOTH_2
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(INDUSTRIOUS, GRANITE, 6);
+        }
+    },
+    
+    COPPER(BeeBranchDefinition.METALLIC, "cuprous", true,
+            new Color(0xd16308), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(new ItemStack(Items.COPPER_INGOT), 0.06f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(WINTRY, MINERAL, 5);
+            registerMutation(MODEST, MINERAL, 5);
+        }
+    },
+
+    TIN(BeeBranchDefinition.METALLIC, "stannus", true,
+            new Color(0xbdb1bd), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MARSHY, MINERAL, 5);
+            registerMutation(TROPICAL, MINERAL, 5);
+        }
+    },
+
+    IRON(BeeBranchDefinition.METALLIC, "ferrous", false,
+            new Color(0xa87058), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+                    .addSpecialty(new ItemStack(Items.IRON_INGOT), 0.05f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MEADOWS, MINERAL, 5);
+            registerMutation(FOREST, MINERAL, 5);
+        }
+    },
+
+    LEAD(BeeBranchDefinition.METALLIC, "plumbous", true,
+            new Color(0xad8bab), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MEADOWS, MINERAL, 5);
+            registerMutation(MODEST, MINERAL, 5);
+        }
+    },
+
+    ZINC(BeeBranchDefinition.METALLIC2, "spelta", true,
+            new Color(0xedebff), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(WINTRY, MINERAL, 5);
+            registerMutation(TROPICAL, MINERAL, 5);
+        }
+    },
+
+    TITANIUM(BeeBranchDefinition.METALLIC2, "titania", true,
+            new Color(0xb0aae3), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(CULTIVATED, MINERAL, 3);
+        }
+    },
+
+    TUNGSTATE(BeeBranchDefinition.METALLIC2, "wolfram", true,
+            new Color(0x131214), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(COMMON, MINERAL, 3);
+        }
+    },
+
+    NICKEL(BeeBranchDefinition.METALLIC2, "claro", true,
+            new Color(0xffdefc), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FOREST, MINERAL, 5);
+            registerMutation(MARSHY, MINERAL, 5);
+        }
+    },
+    
+    GOLD(BeeBranchDefinition.PRECIOUS, "aureus", true,
+            new Color(0xe6cc0b), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MAJESTIC, IRON, 2);
+            registerMutation(MAJESTIC, COPPER, 2);
+            registerMutation(MAJESTIC, NICKEL, 2);
+            registerMutation(MAJESTIC, TUNGSTATE, 2);
+        }
+    },
+
+    SILVER(BeeBranchDefinition.PRECIOUS, "argentus", false,
+            new Color(0x43455b), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MAJESTIC, ZINC, 2);
+            registerMutation(MAJESTIC, TIN, 2);
+            registerMutation(MAJESTIC, LEAD, 2);
+            registerMutation(MAJESTIC, TITANIUM, 2);
+        }
+    },
+
+    PLATINUM(BeeBranchDefinition.PRECIOUS, "platina", false,
+            new Color(0xdbdbdb), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(GOLD, SILVER, 2);
+        }
+    },
+    
+    LAPIS(BeeBranchDefinition.MINERAL, "lazuli", true,
+            new Color(0x3d2cdb), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(WATER, MINERAL, 5);
+        }
+    },
+
+    EMERALD(BeeBranchDefinition.GEMSTONE, "emerala", true,
+            new Color(0x1cff03), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FOREST, LAPIS, 5);
+        }
+    },
+
+    RUBY(BeeBranchDefinition.GEMSTONE, "ruba", true,
+            new Color(0xd60000), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MODEST, LAPIS, 5);
+        }
+    },
+
+    SAPPHIRE(BeeBranchDefinition.GEMSTONE, "saphhira", true,
+            new Color(0x0a47ff), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(WATER, LAPIS, 5);
+        }
+    },
+
+    DIAMOND(BeeBranchDefinition.GEMSTONE, "diama", true,
+            new Color(0x7fbdfa), new Color(0x999999)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(CULTIVATED, LAPIS, 5);
+        }
+    },
+    
+    ANCIENT(BeeBranchDefinition.HISTORIC, "antiquus", true,
+            new Color(0xf2db8f), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(NOBLE, DILIGENT, 10);
+        }
+    },
+
+    PRIMEVAL(BeeBranchDefinition.HISTORIC, "priscus", true,
+            new Color(0xb3a67b), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.LIFESPAN,
+                    EnumAllele.Lifespan.LONG
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SECLUDED, ANCIENT, 8);
+        }
+    },
+
+    PREHISTORIC(BeeBranchDefinition.HISTORIC, "pristinus", false,
+            new Color(0x6e5a40), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.LIFESPAN,
+                    EnumAllele.Lifespan.LONGER
+            );
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.FERTILITY,
+                    EnumAllele.Fertility.LOW
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(PRIMEVAL, ANCIENT, 8);
+        }
+    },
+
+    RELIC(BeeBranchDefinition.HISTORIC, "sapiens", true,
+            new Color(0x4d3e16), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.LIFESPAN,
+                    EnumAllele.Lifespan.LONGEST
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(IMPERIAL, PREHISTORIC, 8);
+        }
+    },
+
+    COAL(BeeBranchDefinition.FOSSILIZED, "carbo", true,
+            new Color(0x7a7648), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(PRIMEVAL, GROWING, 8);
+            registerMutation(RURAL, PRIMEVAL, 8);
+        }
+    },
+
+    RESIN(BeeBranchDefinition.FOSSILIZED, "lacrima", false,
+            new Color(0xa6731b), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MIRY, PRIMEVAL, 8);
+        }
+    },
+    
+    DISTILLED(BeeBranchDefinition.REFINED, "distilli", false,
+            new Color(0x356356), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f);
+        }
+    },
+
+    CREOSOTE(BeeBranchDefinition.REFINED, "creosota", true,
+            new Color(0x979e13), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DISTILLED, COAL, 8);
+        }
+    },
+
+    LATEX(BeeBranchDefinition.REFINED, "latex", true,
+            new Color(0x494a3e), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DISTILLED, RESIN, 8);
+        }
+    },
+    
+    WATER(BeeBranchDefinition.AQUATIC, "aqua", true,
+            new Color(0x94a2ff), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
+                    .setHumidity(EnumHumidity.DAMP);
+        }
+
+        @Override
+        protected boolean isSecret() {
+            return false;
+        }
+    },
+
+    RIVER(BeeBranchDefinition.AQUATIC, "flumen", true,
+            new Color(0x83b3d4), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
+                    .setHumidity(EnumHumidity.DAMP);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DILIGENT, WATER, 10)
+                    .restrictBiomeType(BiomeTags.IS_RIVER);
+        }
+    },
+
+    OCEAN(BeeBranchDefinition.AQUATIC, "mare", false,
+            new Color(0x1d2ead), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
+                    .setHumidity(EnumHumidity.DAMP);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DILIGENT, WATER, 10)
+                    .restrictBiomeType(BiomeTags.IS_OCEAN);
+        }
+    },
+
+    INK(BeeBranchDefinition.AQUATIC, "atramentum", true,
+            new Color(0x0e1447), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
+                    .addSpecialty(new ItemStack(Items.WHITE_DYE), 0.10f)
+                    .setHumidity(EnumHumidity.DAMP);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BLACK, OCEAN, 8);
+        }
+    },
+    
+    /* CLASSICAL BRANCH */
+    MARBLE(BeeBranchDefinition.CLASSICAL, "marbla", true,
+            new Color(0xd6c9cf), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(
+                    getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
+        }
+
+        @Override
+        protected boolean isSecret() {
+            return false;
+        }
+    },
+
+    ROMAN(BeeBranchDefinition.CLASSICAL, "roman", true,
+            new Color(0xad8bb0), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(
+                    getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MARBLE, HEROIC, 10);
+        }
+    },
+
+    GREEK(BeeBranchDefinition.CLASSICAL, "greco", false,
+            new Color(0x854c8a), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(
+                    getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(ROMAN, MARBLE, 8);
+        }
+    },
+
+    CLASSICAL(BeeBranchDefinition.CLASSICAL, "classica", false,
+            new Color(0x831d8c), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.30f)
+                    .addSpecialty(
+                            new ItemStack(ItemRegistration.ROYAL_JELLY.get()),
+                            0.25f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(GREEK, ROMAN, 8);
+        }
+    },
+    
+    /* VOLCANIC BRANCH */
+    BASALT(BeeBranchDefinition.VOLCANIC, "aceri", true,
+            new Color(0x8c6969), new Color(0x9a2323)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.SIMMERING), 0.25f)
+                    .setNocturnal()
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.EFFECT,
+                    AlleleEffects.effectAggressive);
+        }
+
+        @Override
+        protected boolean isSecret() {
+            return false;
+        }
+    },
+
+    TEMPERED(BeeBranchDefinition.VOLCANIC, "iratus", false,
+            new Color(0x8a4848), new Color(0x9a2323)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.SIMMERING), 0.25f)
+                    .setNocturnal()
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FIENDISH, BASALT, 30)
+                    .restrictBiomeType(BiomeTags.IS_NETHER);
+        }
+    },
+
+    VOLCANIC(BeeBranchDefinition.VOLCANIC, "volcano", true,
+            new Color(0x4d0c0c), new Color(0x9a2323)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.SIMMERING), 0.25f)
+                    .setNocturnal()
+                    .addSpecialty(EnumHoneyComb.BLAZE.get(1), 0.10f)
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DEMONIC, TEMPERED, 20)
+                    .restrictBiomeType(BiomeTags.IS_NETHER);
+        }
+    },
+
+    GLOWSTONE(BeeBranchDefinition.VOLCANIC, "glowia", true,
+            new Color(0xe0c61b), new Color(0x9a2323)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.GLOWSTONE.get(1), 0.15f)
+                    .setNocturnal()
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.EFFECT,
+                    AlleleEffects.effectAggressive);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(TEMPERED, EXCITED, 5);
+        }
+    },
+    
+    /* VIRULENT BRANCH */
+    MALICIOUS(BeeBranchDefinition.VIRULENT, "acerbus", true,
+            new Color(0x782a77), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BeeDefinition.SINISTER, BeeDefinition.TROPICAL, 10);
+        }
+    },
+
+    INFECTIOUS(BeeBranchDefinition.VIRULENT, "contagio", true,
+            new Color(0xb82eb5), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.SILKY.get(1), 0.25f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.FLOWERING,
+                    EnumAllele.Flowering.SLOW
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BeeDefinition.TROPICAL, MALICIOUS, 8);
+        }
+    },
+
+    VIRULENT(BeeBranchDefinition.VIRULENT, "morbus", false,
+            new Color(0xf013ec), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.FLOWERING,
+                    EnumAllele.Flowering.AVERAGE
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MALICIOUS, INFECTIOUS, 8);
+        }
+    },
+    
+    /* VISCOUS BRANCH */
+    VISCOUS(BeeBranchDefinition.VISCOUS, "liquidus", true,
+            new Color(0x9470e), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BeeDefinition.EXOTIC, WATER, 10);
+        }
+    },
+
+    GLUTINOUS(BeeBranchDefinition.VISCOUS, "glutina", true,
+            new Color(0x1d8c27), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.SPEED,
+                    EnumAllele.Speed.NORMAL
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BeeDefinition.EXOTIC, VISCOUS, 8);
+        }
+    },
+
+    STICKY(BeeBranchDefinition.VISCOUS, "lentesco", true,
+            new Color(0x17e328), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.SPEED,
+                    EnumAllele.Speed.FAST
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(VISCOUS, GLUTINOUS, 8);
+        }
+    },
+    
+    CORROSIVE(BeeBranchDefinition.CAUSTIC, "corrumpo", false,
+            new Color(0x4a5c0b), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.20f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MALICIOUS, VISCOUS, 10);
+        }
+    },
+    CAUSTIC(BeeBranchDefinition.CAUSTIC, "torrens", true,
+            new Color(0x84a11d), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addSpecialty(EnumHoneyComb.ACIDIC.get(1), 0.03f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FIENDISH, CORROSIVE, 8);
+        }
+    },
+    ACIDIC(BeeBranchDefinition.CAUSTIC, "acidus", true,
+            new Color(0xc0f016), new Color(0x069764)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.20f)
+                    .addSpecialty(EnumHoneyComb.ACIDIC.get(1), 0.16f)
+                    .setHumidity(EnumHumidity.DAMP)
+                    .setTemperature(EnumTemperature.WARM)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(CORROSIVE, CAUSTIC, 4);
+        }
+    },
+    
+    EXCITED(BeeBranchDefinition.ENERGETIC, "excita", true,
+            new Color(0xff4545), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.REDSTONE.get(1), 0.10f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(VALIANT, CULTIVATED, 10);
+        }
+    },
+    ENERGETIC(BeeBranchDefinition.ENERGETIC, "energia", false,
+            new Color(0xe835c7), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.REDSTONE.get(1), 0.12f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(DILIGENT, EXCITED, 8);
+        }
+    },
+    ECSTATIC(BeeBranchDefinition.ENERGETIC, "ecstatica", true,
+            new Color(0xaf35e8), new Color(0xffdc16)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.REDSTONE.get(1), 0.20f)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.POWER.getUID())
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(EXCITED, ENERGETIC, 8);
+        }
+    },
+    
+    ARTIC(BeeBranchDefinition.FROZEN, "artica", true,
+            new Color(0xade0e0), new Color(0xdaf5f3)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.FROZEN.get(1), 0.25f)
+                    .setTemperature(EnumTemperature.ICY);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.MAXIMUM);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(WINTRY, DILIGENT, 10);
+        }
+    },
+    FREEZING(BeeBranchDefinition.FROZEN, "glacia", true,
+            new Color(0x7be3e3), new Color(0xdaf5f3)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.FROZEN.get(1), 0.20f)
+                    .setTemperature(EnumTemperature.ICY);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.FERTILITY, EnumAllele.Fertility.MAXIMUM);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(OCEAN, ARTIC, 10);
+        }
+    },
+    
+    SHADOW(BeeBranchDefinition.SHADOW, "shadowa", false,
+            new Color(0x595959), new Color(0x333333)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.STONE.get(1), 0.05f)
+                    .setNocturnal()
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SINISTER, ROCK, 10);
+        }
+    },
+    DARKENED(BeeBranchDefinition.SHADOW, "darka", true,
+            new Color(0x332e33), new Color(0x333333)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.STONE.get(1), 0.10f)
+                    .setNocturnal()
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SHADOW, ROCK, 8);
+        }
+    },
+    ABYSS(BeeBranchDefinition.SHADOW, "abyssba", true,
+            new Color(0x210821), new Color(0x333333)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.STONE.get(1), 0.25f)
+                    .setNocturnal()
+                    .setTemperature(EnumTemperature.HELLISH)
+                    .setHumidity(EnumHumidity.ARID)
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.WITHER.getUID())
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SHADOW, DARKENED, 8);
+        }
+    },
+    
+    RED(BeeBranchDefinition.PRIMARY, "rubra", true,
+            new Color(0xff0000), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(FOREST, VALIANT, 5);
+        }
+    },
+    YELLOW(BeeBranchDefinition.PRIMARY, "fulvus", true,
+            new Color(0xffdd00), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MEADOWS, VALIANT, 5);
+        }
+    },
+    BLUE(BeeBranchDefinition.PRIMARY, "caeruleus", true,
+            new Color(0x0022ff), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(VALIANT, WATER, 5);
+        }
+    },
+    GREEN(BeeBranchDefinition.PRIMARY, "prasinus", true,
+            new Color(0x009900), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(TROPICAL, VALIANT, 5);
+        }
+    },
+    BLACK(BeeBranchDefinition.PRIMARY, "niger", true,
+            new Color(0x575757), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(VALIANT, ROCK, 5);
+        }
+    },
+    WHITE(BeeBranchDefinition.PRIMARY, "albus", true,
+            new Color(0xffffff), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(WINTRY, VALIANT, 5);
+        }
+    },
+    
+    BROWN(BeeBranchDefinition.PRIMARY, "fuscus", true,
+            new Color(0x5c350f), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(MARSHY, VALIANT, 5);
+        }
+    },
+    
+    ORANGE(BeeBranchDefinition.SECONDARY, "flammeus", true,
+            new Color(0xff9d00), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(RED, YELLOW, 5);
+        }
+    },
+    CYAN(BeeBranchDefinition.SECONDARY, "cyana", true,
+            new Color(0x00ffe5), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(GREEN, BLUE, 5);
+        }
+    },
+    PURPLE(BeeBranchDefinition.SECONDARY, "purpureus", true,
+            new Color(0xae00ff), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(RED, BLUE, 5);
+        }
+    },
+    GRAY(BeeBranchDefinition.SECONDARY, "ravus", true,
+            new Color(0xbababa), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BLACK, WHITE, 5);
+        }
+    },
+    LIGHTBLUE(BeeBranchDefinition.SECONDARY, "aqua", true,
+            new Color(0x009dff), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(BLUE, WHITE, 5);
+        }
+    },
+    PINK(BeeBranchDefinition.SECONDARY, "rosaceus", true,
+            new Color(0xff80df), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(RED, WHITE, 5);
+        }
+    },
+    LIMEGREEN(BeeBranchDefinition.SECONDARY, "lima", true,
+            new Color(0x00ff08), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(GREEN, WHITE, 5);
+        }
+    },
+    
+    MAGENTA(BeeBranchDefinition.TERTIARY, "fuchsia", true,
+            new Color(0xff00cc), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(PURPLE, PINK, 5);
+        }
+    },
+    LIGHTGRAY(BeeBranchDefinition.TERTIARY, "canus", true,
+            new Color(0xc9c9c9), new Color(0x8cff00)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(GRAY, WHITE, 5);
+        }
+    },
+    
+    CELEBRATORY(BeeBranchDefinition.FESTIVE, "celeba", true,
+            new Color(0xfa0a6a), new Color(0xd40000)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies.setTemperature(EnumTemperature.ICY);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.NEVER_SLEEPS, true);
+            AlleleHelper.getInstance().set(
+                    template,
+                    EnumBeeChromosome.EFFECT,
+                    AlleleHelper.getAllele(BeeEffect.FIREWORKS.getUID())
+            );
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(AUSTERE, EXCITED, 5);
+        }
+    },
+    
+    JADED(BeeBranchDefinition.FTB, "jadeca", true,
+            new Color(0xfa0a6a), new Color(0xdc8aeb)) {
+        @Override
+        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+            beeSpecies
+                    .addProduct(EnumHoneyComb.HONEY.get(1), 0.30f)
+                    .addSpecialty(
+                            ((ItemPollenCluster) ItemRegistration.POLLEN.get())
+                                    .get(EnumPollenCluster.NORMAL, 1),
+                            0.20f
+                    )
+                    .setIsNotCounted()
+                    .setHasEffect();
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(ENDED, RELIC, 2)
+                    .addMutationCondition(new ConditionPerson("jadedcat"));
+        }
+    },
+    
+    QUANTUM(BeeBranchDefinition.QUANTUM, "quanta", true,
+            new Color(0x37c5db), new Color(0xd50fdb)) {
+        @Override
+        protected void setSpeciesProperties(
+                IAlleleBeeSpeciesBuilder beeSpecies
+        ) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.QUARTZ), 0.25f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.CERTUS), 0.15f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.ENDERPEARL), 0.15f);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.FERTILITY,
+                    EnumAllele.Fertility.NORMAL);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.SPEED,
+                    EnumAllele.Speed.SLOWEST);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.LIFESPAN,
+                    EnumAllele.Lifespan.SHORTER);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.TEMPERATURE_TOLERANCE,
+                    EnumAllele.Tolerance.NONE);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.FLOWER_PROVIDER,
+                    EnumAllele.Flowers.VANILLA);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.NEVER_SLEEPS, false);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.TERRITORY,
+                    EnumAllele.Territory.AVERAGE);
+            AlleleHelper.getInstance().set(
+                    template, EnumBeeChromosome.EFFECT,
+                    AlleleEffects.effectNone);
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SPECTRAL, SPATIAL, 5);
+        }
+    },
+
+    UNUSUAL(BeeBranchDefinition.QUANTUM, "daniella", true,
+            new Color(0x59a4ba), new Color(0xbaa2eb)) {
+        @Override
+        protected void setSpeciesProperties(
+                IAlleleBeeSpeciesBuilder beeSpecies
+        ) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.QUARTZ), 0.25f)
+                    .setTemperature(EnumTemperature.COLD);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(SECLUDED, ENDED, 5);
+        }
+    },
+
+    SPATIAL(BeeBranchDefinition.QUANTUM, "spatia", true,
+            new Color(0x4c1be0), new Color(0xa44ecc)) {
+        @Override
+        protected void setSpeciesProperties(
+                IAlleleBeeSpeciesBuilder beeSpecies
+        ) {
+            beeSpecies
+                    .addProduct(getHoneyComb(EnumHoneyComb.QUARTZ), 0.25f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.CERTUS), 0.05f)
+                    .setTemperature(EnumTemperature.COLD);
+        }
+
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
+
+        @Override
+        protected void registerMutations() {
+            registerMutation(HERMITIC, UNUSUAL, 5);
+        }
     };
+    
+    
 
 	
     private static ItemStack getHoneyComb(EnumHoneyComb honeyComb) {

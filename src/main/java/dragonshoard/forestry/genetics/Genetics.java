@@ -3,10 +3,13 @@ package dragonshoard.forestry.genetics;
 
 import com.google.common.base.Preconditions;
 
+import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.apiculture.genetics.BeeBreedingSystem;
+import dragonshoard.forestry.apiculture.genetics.gui.analyst.AnalystPagePlugin;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
@@ -88,6 +91,9 @@ public class Genetics extends BlankModuleContainer {
 
             Genetics.analystManager =
                     GeneticsApi.analystManager = analystManager;
+            analystManager.registerAnalystPagePlugin(
+                    new AnalystPagePlugin()
+            );
 
             AcclimatiserManager acclimatiserManager =
                     new AcclimatiserManager();
@@ -109,6 +115,14 @@ public class Genetics extends BlankModuleContainer {
                     Dist.CLIENT,
                     () -> this::initializeClientResources
             );
+            if (BeeManager.beeRoot != null) {
+                BeeBreedingSystem beeBreedingSystem =
+                        new BeeBreedingSystem();
+
+                ForestryManagerBase
+                        .getManager(ManagerGenetics.class)
+                        .registerBreedingSystem(beeBreedingSystem);
+            }
         });
     }
 

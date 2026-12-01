@@ -25,6 +25,7 @@ import dragonshoard.forestry.apiculture.genetics.Bee;
 import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeEffect;
+import dragonshoard.forestry.apiculture.genetics.ConditionPerson;
 import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
 import dragonshoard.forestry.apiculture.items.EnumPollenCluster;

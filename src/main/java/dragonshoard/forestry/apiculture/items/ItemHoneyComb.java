@@ -16,6 +16,7 @@ import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemHoneyComb extends ItemForestry implements IColoredItem {
 	
@@ -69,7 +70,8 @@ public class ItemHoneyComb extends ItemForestry implements IColoredItem {
                 new ArrayList<>(EnumHoneyComb.VALUES.length);
 
         for (EnumHoneyComb honeyComb : EnumHoneyComb.VALUES) {
-            if (!honeyComb.isSecret() || includeSecret) {
+        	if (honeyComb.isActive()
+        	        && (!honeyComb.isSecret() || includeSecret)) {
                 validCombs.add(honeyComb);
             }
         }
@@ -110,10 +112,29 @@ public class ItemHoneyComb extends ItemForestry implements IColoredItem {
         EnumHoneyComb honeyComb =
                 EnumHoneyComb.get(itemstack.getDamageValue());
 
-        if (tintIndex == 1) {
+        if (tintIndex == 0) {
             return honeyComb.primaryColor;
         }
 
-        return honeyComb.secondaryColor;
+        if (tintIndex == 1) {
+            return honeyComb.secondaryColor;
+        }
+
+        return 0xFFFFFF;
+    }
+    
+    public static boolean isInvalidComb(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return true;
+        }
+
+        if (stack.getItem() != ItemRegistration.BEE_COMBS.get()) {
+            return false;
+        }
+
+        EnumHoneyComb honeyComb =
+                EnumHoneyComb.get(stack.getDamageValue());
+
+        return !honeyComb.isActive();
     }
 }

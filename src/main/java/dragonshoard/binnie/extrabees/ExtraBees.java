@@ -1,8 +1,6 @@
 
 package dragonshoard.binnie.extrabees;
 
-import dragonshoard.binnie.extrabees.genetics.BeeBreedingSystem;
-import dragonshoard.binnie.extrabees.genetics.gui.analyst.AnalystPagePlugin;
 import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy;
@@ -16,6 +14,8 @@ import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.apiculture.genetics.BeeBreedingSystem;
+import dragonshoard.forestry.apiculture.genetics.gui.analyst.AnalystPagePlugin;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;

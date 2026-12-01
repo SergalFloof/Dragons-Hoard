@@ -30,7 +30,12 @@ public enum EnumHoneyComb implements StringRepresentable {
     BONE(new Color(0xdedec1), new Color(0xc4c4af)),
     STONE(new Color(0xc6c6cc), new Color(0x8c8c91)),
     COMPOST(new Color(0x6b5e3b), new Color(0x423308)),
-    SAWDUST(new Color(0xf2d37e), new Color(0xbfaa71));
+    SAWDUST(new Color(0xf2d37e), new Color(0xbfaa71)),
+    PULP(new Color(0xA68A64), new Color(0xD9C39A)),
+    MULCH(new Color(0x66513A), new Color(0xA18A62)),
+    QUARTZ(new Color(0xe8e4d8), new Color(0xb9b4aa)),
+    CERTUS(new Color(0xc5d2ff), new Color(0x3947c3)),
+    ENDERPEARL(new Color(0x349966), new Color(0x0325de));
 
 
     public static final EnumHoneyComb[] VALUES = values();
@@ -40,6 +45,7 @@ public enum EnumHoneyComb implements StringRepresentable {
     public final int secondaryColor;
 
     private final boolean secret;
+    private boolean active = true;
 
     EnumHoneyComb(Color primary, Color secondary) {
         this(primary, secondary, false);
@@ -67,5 +73,12 @@ public enum EnumHoneyComb implements StringRepresentable {
         }
 
         return VALUES[meta];
+    }
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extrabees.gui;
+package dragonshoard.forestry.apiculture.genetics.gui.database;
 
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;

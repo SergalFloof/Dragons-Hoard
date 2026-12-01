@@ -31,6 +31,7 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.apiculture.genetics.DefaultBeeModelProvider;
 import dragonshoard.forestry.apiculture.genetics.DefaultBeeSpriteColourProvider;
 import dragonshoard.forestry.apiculture.genetics.JubilanceDefault;
+import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
 import dragonshoard.forestry.core.genetics.alleles.AlleleSpecies;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 
@@ -45,6 +46,7 @@ public class AlleleBeeSpecies extends AlleleSpecies
     private IJubilanceProvider jubilanceProvider;
 
     private boolean nocturnal = false;
+    private boolean active = true;
 
     public AlleleBeeSpecies(
             String modId,
@@ -77,10 +79,15 @@ public class AlleleBeeSpecies extends AlleleSpecies
 
     @Override
     public IAlleleBeeSpecies build() {
+        if (!active) {
+            AlleleManager.alleleRegistry.blacklistAllele(getUID());
+        }
+
         AlleleManager.alleleRegistry.registerAllele(
                 this,
                 EnumBeeChromosome.SPECIES
         );
+
         return this;
     }
 
@@ -94,6 +101,10 @@ public class AlleleBeeSpecies extends AlleleSpecies
             ItemStack product,
             Float chance
     ) {
+    	if (product.isEmpty() || ItemHoneyComb.isInvalidComb(product)) {
+    	    active = false;
+    	    return this;
+    	}
         if (product.isEmpty()) {
             throw new IllegalArgumentException("Tried to add empty product");
         }
@@ -113,6 +124,10 @@ public class AlleleBeeSpecies extends AlleleSpecies
             ItemStack specialty,
             Float chance
     ) {
+    	if (specialty.isEmpty() || ItemHoneyComb.isInvalidComb(specialty)) {
+    	    active = false;
+    	    return this;
+    	}
         if (specialty.isEmpty()) {
             throw new IllegalArgumentException("Tried to add empty specialty");
         }
@@ -266,5 +281,9 @@ public class AlleleBeeSpecies extends AlleleSpecies
     @Override
     public int getSpriteColour(int renderPass) {
         return beeSpriteColourProvider.getSpriteColour(renderPass);
+    }
+    
+    public boolean isActive() {
+        return active;
     }
 }

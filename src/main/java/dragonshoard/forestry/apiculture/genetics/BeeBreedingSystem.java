@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extrabees.genetics;
+package dragonshoard.forestry.apiculture.genetics;
 
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;

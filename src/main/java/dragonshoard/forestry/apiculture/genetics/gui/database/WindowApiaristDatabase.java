@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extrabees.genetics.gui.database;
+package dragonshoard.forestry.apiculture.genetics.gui.database;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
@@ -12,11 +12,9 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-
-import dragonshoard.binnie.extrabees.ExtraBees;
-import dragonshoard.binnie.extrabees.gui.PageSpeciesClimate;
-import dragonshoard.binnie.extrabees.gui.PageSpeciesGenome;
-import dragonshoard.binnie.extrabees.gui.PageSpeciesProducts;
+import dragonshoard.forestry.api.apiculture.BeeManager;
+import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.modules.ForestryManagerBase;
 
 import net.minecraft.world.entity.player.Player;
 
@@ -30,13 +28,15 @@ public class WindowApiaristDatabase extends WindowAbstractDatabase {
             Dist side,
             boolean master
     ) {
-        super(
-                player,
-                side,
-                master,
-                ExtraBees.beeBreedingSystem,
-                110
-        );
+    	super(
+    	        player,
+    	        side,
+    	        master,
+    	        ForestryManagerBase
+    	                .getManager(ManagerGenetics.class)
+    	                .getSystem(BeeManager.beeRoot),
+    	        110
+    	);
     }
 
     public static Window create(
@@ -134,7 +134,7 @@ public class WindowApiaristDatabase extends WindowAbstractDatabase {
 
     @Override
     public String getModId() {
-        return ExtraBees.MODID;
+        return Constants.ASSETS;
     }
 
     @Override

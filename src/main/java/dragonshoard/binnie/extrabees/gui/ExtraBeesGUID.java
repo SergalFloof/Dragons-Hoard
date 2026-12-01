@@ -3,14 +3,13 @@ package dragonshoard.binnie.extrabees.gui;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.binnie.extrabees.genetics.gui.database.WindowApiaristDatabase;
 import dragonshoard.binnie.extrabees.machines.frame.window.WindowAlvearyFrame;
 import dragonshoard.binnie.extrabees.machines.hatchery.window.WindowAlvearyHatchery;
 import dragonshoard.binnie.extrabees.machines.mutator.window.WindowAlvearyMutator;
 import dragonshoard.binnie.extrabees.machines.stimulator.window.WindowAlvearyStimulator;
+import dragonshoard.forestry.apiculture.genetics.gui.database.WindowApiaristDatabase;
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;

@@ -1,11 +1,4 @@
-
-package dragonshoard.binnie.extrabees.genetics;
-
-import dragonshoard.forestry.api.apiculture.IBeeHousing;
-import dragonshoard.forestry.api.climate.IClimateProvider;
-import dragonshoard.forestry.api.genetics.IAllele;
-import dragonshoard.forestry.api.genetics.IGenome;
-import dragonshoard.forestry.api.genetics.IMutationCondition;
+package dragonshoard.forestry.apiculture.genetics;
 
 import com.mojang.authlib.GameProfile;
 
@@ -13,11 +6,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import dragonshoard.forestry.api.apiculture.IBeeHousing;
+import dragonshoard.forestry.api.climate.IClimateProvider;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IGenome;
+import dragonshoard.forestry.api.genetics.IMutationCondition;
+
 public class ConditionPerson implements IMutationCondition {
 
     private final String name;
 
-    public ConditionPerson(final String name) {
+    public ConditionPerson(String name) {
         this.name = name;
     }
 
@@ -34,8 +33,8 @@ public class ConditionPerson implements IMutationCondition {
             IAllele allele1,
             IGenome genome0,
             IGenome genome1,
-            IClimateProvider climate) {
-
+            IClimateProvider climate
+    ) {
         BlockEntity blockEntity = world.getBlockEntity(pos);
 
         if (blockEntity instanceof IBeeHousing housing) {
