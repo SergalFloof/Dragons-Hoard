@@ -1662,7 +1662,6 @@ public enum BeeDefinition implements IBeeDefinition {
         }
     },
     
-
     ELECTRUM(BeeBranchDefinition.ALLOY, "electrum", true, new Color(0xC5A45B), new Color(0xF0D878)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
@@ -1974,8 +1973,9 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
-                    .setHasEffect();
+            .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
+            .addSpecialty(getHoneyComb(EnumHoneyComb.CREOSOTE), 0.07f)
+            .setHasEffect();
         }
 
         @Override
@@ -1989,8 +1989,9 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
-                    .setHasEffect();
+            .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
+            .addSpecialty(getHoneyComb(EnumHoneyComb.LATEX), 0.05f)
+            .setHasEffect();
         }
 
         @Override
@@ -2020,6 +2021,7 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
                     .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.CLAY), 0.20f)
                     .setHumidity(EnumHumidity.DAMP);
         }
 
@@ -2255,6 +2257,7 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
                     .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.VENOMOUS), 0.12f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM)
                     .setHasEffect();
@@ -2323,6 +2326,7 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
                     .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.SLIME), 0.12f)
                     .setHasEffect();
         }
 
@@ -2468,6 +2472,7 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
                     .addProduct(EnumHoneyComb.FROZEN.get(1), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.GLACIAL), 0.10f)
                     .setTemperature(EnumTemperature.ICY);
         }
 
