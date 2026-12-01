@@ -44,6 +44,7 @@ import dragonshoard.forestry.apiculture.flowers.FlowerRegistry;
 import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeFactory;
+import dragonshoard.forestry.apiculture.genetics.BeeFlowerProvider;
 import dragonshoard.forestry.apiculture.genetics.BeeMutationFactory;
 import dragonshoard.forestry.apiculture.genetics.BeeRoot;
 import dragonshoard.forestry.apiculture.genetics.BeekeepingMode;
@@ -213,6 +214,7 @@ public class ModuleApiculture extends BlankForestryModule {
     	AlvearyCircuitRegistration.register();
     	
         initFlowerRegistry();
+        BeeFlowerProvider.registerAll();
 
         /*
          * Bee genetics
