@@ -100,7 +100,14 @@ public class AnalystPageBeeProducts extends Control
         Map<ItemStack, Float> products = new HashMap<>();
 
         products.putAll(genome.getPrimary().getProductChances());
-        products.putAll(genome.getSecondary().getProductChances());
+
+        genome.getSecondary().getProductChances().forEach(
+                (stack, chance) -> products.merge(
+                        stack,
+                        chance,
+                        Float::sum
+                )
+        );
 
         if (!products.isEmpty()) {
             new ControlTextCentered(

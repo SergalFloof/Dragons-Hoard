@@ -18,9 +18,11 @@ import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
 import dragonshoard.forestry.api.storage.BackpackManager;
 import dragonshoard.forestry.api.storage.EnumBackpackType;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
-
+import dragonshoard.forestry.apiculture.items.BeeFrameType;
+import dragonshoard.forestry.apiculture.items.BeeMiscItems;
 import dragonshoard.forestry.apiculture.items.EnumHoneyDrop;
 import dragonshoard.forestry.apiculture.items.ItemArmorApiarist;
+import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
 import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 import dragonshoard.forestry.apiculture.items.ItemHabitatLocator;
 import dragonshoard.forestry.apiculture.items.ItemHiveFrame;
@@ -297,6 +299,9 @@ public final class ItemRegistration {
 
     public static final RegistryObject<Item> IMPRINTER =
             register("imprinter", ItemImprinter::new);
+    
+    public static final RegistryObject<Item> BEE_DICTIONARY =
+            register("bee_dictionary", ItemBeeDictionary::new);
 
 
     /* Apiculture: Frames */
@@ -312,12 +317,32 @@ public final class ItemRegistration {
     public static final RegistryObject<Item> FRAME_PROVEN =
             register("frame_proven",
                     () -> new ItemHiveFrame(720, 0.3F));
+    
+    public static final RegistryObject<Item> FRAME_COCOA =
+            register("frame_cocoa",
+                    () -> new ItemHiveFrame(BeeFrameType.COCOA));
+
+    public static final RegistryObject<Item> FRAME_CAGE =
+            register("frame_cage",
+                    () -> new ItemHiveFrame(BeeFrameType.CAGE));
+
+    public static final RegistryObject<Item> FRAME_SOUL =
+            register("frame_soul",
+                    () -> new ItemHiveFrame(BeeFrameType.SOUL));
+
+    public static final RegistryObject<Item> FRAME_CLAY =
+            register("frame_clay",
+                    () -> new ItemHiveFrame(BeeFrameType.CLAY));
 
     /* Apiculture: Resources */
 
     public static final RegistryObject<Item> HONEY_DROP =
             register("honey_drop",
                     () -> new ItemOverlay(EnumHoneyDrop.VALUES));
+    
+    public static final RegistryObject<ItemMisc> BEE_MISC =
+            register("misc_products",
+                    () -> new ItemMisc(BeeMiscItems.values()));
 
     public static final RegistryObject<ItemPollenCluster> POLLEN =
             register("pollen", ItemPollenCluster::new);

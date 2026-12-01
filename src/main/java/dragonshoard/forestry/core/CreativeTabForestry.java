@@ -30,6 +30,7 @@ import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
 import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
+import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
 import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.cultivation.items.ItemBlockPlanter;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
@@ -295,6 +296,9 @@ public final class CreativeTabForestry {
                                 }
 
                                 butterflyStacks.forEach(output::accept);
+                            } else if (registeredItem instanceof ItemBeeDictionary) {
+                                output.accept(ItemBeeDictionary.createStack(false));
+                                output.accept(ItemBeeDictionary.createStack(true));
                             } else if (registeredItem instanceof ItemBeeGE beeItem) {
                                 List<ItemStack> beeStacks = new ArrayList<>();
                                 beeItem.addCreativeItems(beeStacks, true);
@@ -575,6 +579,7 @@ public final class CreativeTabForestry {
                 || name.equals("stump")
                 || name.equals("habitat_locator")
                 || name.equals("imprinter")
+                || name.equals("bee_dictionary")
                 || name.startsWith("frame_")
                 || name.equals("honey_drop")
                 || name.equals("honeydew")

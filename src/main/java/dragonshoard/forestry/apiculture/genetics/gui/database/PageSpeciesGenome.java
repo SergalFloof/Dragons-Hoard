@@ -11,7 +11,6 @@ import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.core.Vec3i;
 import dragonshoard.forestry.api.apiculture.BeeManager;
-import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -149,7 +148,6 @@ public class PageSpeciesGenome extends PageSpecies {
 		}
 
 		IBeeGenome genome = BeeManager.beeRoot.templateAsGenome(template);
-		IBee bee = BeeManager.beeRoot.getBee(genome);
 		speedText.setValue(rateSpeed(genome.getSpeed()));
 		lifespanText.setValue(rateLifespan(genome.getLifespan()));
 		fertilityText.setValue(Translator.translateToLocalFormatted(DatabaseConstants.BEE_GENOME_KEY + ".children", genome.getFertility()));

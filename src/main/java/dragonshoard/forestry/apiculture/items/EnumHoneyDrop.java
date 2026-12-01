@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.util.Locale;
 
 import dragonshoard.forestry.core.items.ItemOverlay;
+import net.minecraft.world.item.ItemStack;
 
 public enum EnumHoneyDrop implements ItemOverlay.IOverlayInfo {
 	HONEY(new Color(0xecb42d), new Color(0xe8c814)),
@@ -34,6 +35,7 @@ public enum EnumHoneyDrop implements ItemOverlay.IOverlayInfo {
     LIGHTGRAY(new Color(10066329), new Color(13224393));
 
 	public static final EnumHoneyDrop[] VALUES = values();
+	private ItemStack remnant = ItemStack.EMPTY;
 
 	private final String name;
 	private final int primaryColor;
@@ -69,5 +71,12 @@ public enum EnumHoneyDrop implements ItemOverlay.IOverlayInfo {
 	@Override
 	public boolean isSecret() {
 		return secret;
+	}
+	public void setRemnant(ItemStack remnant) {
+	    this.remnant = remnant.copy();
+	}
+
+	public ItemStack getRemnant() {
+	    return this.remnant.copy();
 	}
 }

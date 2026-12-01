@@ -1,6 +1,6 @@
 
 package dragonshoard.binnie.extrabees.items.types;
-
+/*
 import java.util.List;
 import java.util.Locale;
 
@@ -214,4 +214,4 @@ public enum ExtraBeeItems implements IEBItemMiscProvider {
     public String getModelPath() {
         return this.modelPath;
     }
-}
+}*/

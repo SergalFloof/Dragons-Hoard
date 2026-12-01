@@ -2,8 +2,6 @@
 package dragonshoard.forestry.registration;
 
 import dragonshoard.forestry.lepidopterology.recipes.MatingRecipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import dragonshoard.forestry.botany.recipes.PigmentRecipe;
 import dragonshoard.forestry.botany.recipes.CeramicTileRecipe;
 
@@ -11,6 +9,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 
 public final class RecipeRegistration {
 

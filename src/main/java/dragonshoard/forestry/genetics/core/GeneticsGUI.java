@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.core;
 
+import dragonshoard.forestry.apiculture.genetics.gui.database.WindowApiaristDatabase;
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.genetics.gui.analyst.WindowAnalyst;
@@ -38,6 +39,10 @@ public enum GeneticsGUI implements IGUID {
     INCUBATOR(WindowIncubator::new),
     DATABASE(WindowGeneBank::new),
     DATABASE_MASTER(WindowGeneBankMaster::new),
+    APIARIST_DATABASE((player, inventory, side) ->
+            WindowApiaristDatabase.create(player, side, false)),
+    APIARIST_DATABASE_MASTER((player, inventory, side) ->
+            WindowApiaristDatabase.create(player, side, true)),
     ACCLIMATISER(WindowAcclimatiser::new),
     SPLICER(WindowSplicer::new),
     ANALYST(WindowAnalyst.create(false, false)),

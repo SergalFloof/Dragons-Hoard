@@ -5,6 +5,7 @@ import com.mojang.brigadier.CommandDispatcher;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -51,6 +52,7 @@ import dragonshoard.forestry.apiculture.genetics.BeekeepingMode;
 import dragonshoard.forestry.apiculture.genetics.HiveDrop;
 import dragonshoard.forestry.apiculture.genetics.JubilanceFactory;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffects;
+import dragonshoard.forestry.apiculture.items.BeeMiscItems;
 import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
 import dragonshoard.forestry.apiculture.items.EnumHoneyDrop;
 import dragonshoard.forestry.apiculture.items.EnumPollenCluster;
@@ -66,6 +68,7 @@ import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.utils.OreDictUtil;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.network.IPacketRegistry;
+import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.ISaveEventHandler;
 import dragonshoard.forestry.core.circuits.AlvearyCircuitRegistration;
 import dragonshoard.forestry.core.utils.Log;
@@ -221,6 +224,11 @@ public class ModuleApiculture extends BlankForestryModule {
          */
         createAlleles();
         BeeDefinition.initBees();
+        
+        // Register the Bee Dictionary with Forestry's model system.
+        Proxies.common.registerItem(
+                ItemRegistration.BEE_DICTIONARY.get()
+        );
 
         /*
          * Hive definitions and drops
@@ -649,6 +657,49 @@ public class ModuleApiculture extends BlankForestryModule {
 
     @Override
     public void registerRecipes() {
+    	
+        // ExtraBees custom hive frames
+
+        ItemStack impregnatedFrame =
+                new ItemStack(ItemRegistration.FRAME_IMPREGNATED.get());
+
+        // Cocoa Frame
+        LegacyRecipeRegistry.addShaped(
+                "forestry:cocoa_frame",
+                new ItemStack(ItemRegistration.FRAME_COCOA.get()),
+                " c ",
+                "cFc",
+                " c ",
+                'F', impregnatedFrame,
+                'c', Items.COCOA_BEANS
+        );
+
+        // Cage Frame
+        LegacyRecipeRegistry.addShapeless(
+                "forestry:cage_frame",
+                new ItemStack(ItemRegistration.FRAME_CAGE.get()),
+                impregnatedFrame,
+                Blocks.IRON_BARS
+        );
+
+        // Soul Frame
+        LegacyRecipeRegistry.addShapeless(
+                "forestry:soul_frame",
+                new ItemStack(ItemRegistration.FRAME_SOUL.get()),
+                impregnatedFrame,
+                Blocks.SOUL_SAND
+        );
+
+        // Clay Frame
+        LegacyRecipeRegistry.addShaped(
+                "forestry:clay_frame",
+                new ItemStack(ItemRegistration.FRAME_CLAY.get()),
+                " c ",
+                "cFc",
+                " c ",
+                'F', impregnatedFrame,
+                'c', Items.CLAY_BALL
+        );
         // Apiculture crafting recipes. These are added to the vanilla crafting
         // recipe manager so JEI can display them alongside datapack recipes.
         ItemStack wovenSilk =
@@ -947,6 +998,14 @@ public class ModuleApiculture extends BlankForestryModule {
                         honeydewForSqueezer,
                         liquidHoney
                 );
+             // Colored honey drops return their dye remnant when squeezed.
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.RED, liquidHoney);
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.YELLOW, liquidHoney);
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.BLUE, liquidHoney);
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.GREEN, liquidHoney);
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.BLACK, liquidHoney);
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.WHITE, liquidHoney);
+                registerColoredHoneyDropSqueezerRecipe(EnumHoneyDrop.BROWN, liquidHoney);
             }
 
             // Honeydew fermented with liquid honey produces short mead.
@@ -973,6 +1032,15 @@ public class ModuleApiculture extends BlankForestryModule {
         ItemStack pulsatingPropolis = createOverlayStack(ItemRegistration.PROPOLIS.get(), EnumPropolis.PULSATING.ordinal());
         ItemStack crystallinePollen = createOverlayStack(ItemRegistration.POLLEN.get(), EnumPollenCluster.CRYSTALLINE.ordinal());
         ItemStack silkWisp = ItemCraftingMaterial.createStack("silk_wisp", 1);
+        
+     // ExtraBees colored honey-drop remnants.
+        EnumHoneyDrop.RED.setRemnant(BeeMiscItems.RED_DYE.get(1));
+        EnumHoneyDrop.YELLOW.setRemnant(BeeMiscItems.YELLOW_DYE.get(1));
+        EnumHoneyDrop.BLUE.setRemnant(BeeMiscItems.BLUE_DYE.get(1));
+        EnumHoneyDrop.GREEN.setRemnant(BeeMiscItems.GREEN_DYE.get(1));
+        EnumHoneyDrop.BLACK.setRemnant(BeeMiscItems.BLACK_DYE.get(1));
+        EnumHoneyDrop.WHITE.setRemnant(BeeMiscItems.WHITE_DYE.get(1));
+        EnumHoneyDrop.BROWN.setRemnant(BeeMiscItems.BROWN_DYE.get(1));
 
         RecipeManagers.centrifugeManager.addRecipe(20,
                 combs.get(EnumHoneyComb.HONEY, 1),
@@ -1324,31 +1392,31 @@ public class ModuleApiculture extends BlankForestryModule {
         RecipeManagers.centrifugeManager.addRecipe(20,
                 combs.get(EnumHoneyComb.SHADOW, 1),
                 Map.of(honeyDrop, 0.5F));
-        // Metal combs.
-        registerOreCombRecipe(EnumHoneyComb.COAL, "forge:dusts/coal",
+     // Metal combs.
+        registerBeeMiscCombRecipe(EnumHoneyComb.COAL, BeeMiscItems.COAL_DUST,
                 0.8F, 0.75F, combs, beeswax, honeyDrop);
 
-        registerOreCombRecipe(EnumHoneyComb.IRON, "forge:dusts/iron",
+        registerBeeMiscCombRecipe(EnumHoneyComb.IRON, BeeMiscItems.IRON_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.GOLD, "forge:dusts/gold",
+        registerBeeMiscCombRecipe(EnumHoneyComb.GOLD, BeeMiscItems.GOLD_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.COPPER, "forge:dusts/copper",
+        registerBeeMiscCombRecipe(EnumHoneyComb.COPPER, BeeMiscItems.COPPER_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.TIN, "forge:dusts/tin",
+        registerBeeMiscCombRecipe(EnumHoneyComb.TIN, BeeMiscItems.TIN_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.SILVER, "forge:dusts/silver",
+        registerBeeMiscCombRecipe(EnumHoneyComb.SILVER, BeeMiscItems.SILVER_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.LEAD, "forge:dusts/lead",
+        registerBeeMiscCombRecipe(EnumHoneyComb.LEAD, BeeMiscItems.LEAD_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.ZINC, "forge:dusts/zinc",
+        registerBeeMiscCombRecipe(EnumHoneyComb.ZINC, BeeMiscItems.ZINC_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.TITANIUM, "forge:dusts/titanium",
+        registerBeeMiscCombRecipe(EnumHoneyComb.TITANIUM, BeeMiscItems.TITANIUM_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.TUNGSTEN, "forge:dusts/tungsten",
+        registerBeeMiscCombRecipe(EnumHoneyComb.TUNGSTEN, BeeMiscItems.TUNGSTEN_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.PLATINUM, "forge:dusts/platinum",
+        registerBeeMiscCombRecipe(EnumHoneyComb.PLATINUM, BeeMiscItems.PLATINUM_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.NICKEL, "forge:dusts/nickel",
+        registerBeeMiscCombRecipe(EnumHoneyComb.NICKEL, BeeMiscItems.NICKEL_DUST,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
 
         registerOreCombRecipe(EnumHoneyComb.BRONZE, "forge:dusts/bronze",
@@ -1365,50 +1433,57 @@ public class ModuleApiculture extends BlankForestryModule {
         // Gemstone combs.
         registerOreCombRecipe(EnumHoneyComb.LAPIS, "forge:gems/lapis",
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.EMERALD, "forge:gems/emerald",
+        registerBeeMiscCombRecipe(EnumHoneyComb.EMERALD, BeeMiscItems.EMERALD_SHARD,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.RUBY, "forge:gems/ruby",
+        registerBeeMiscCombRecipe(EnumHoneyComb.RUBY, BeeMiscItems.RUBY_SHARD,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.SAPPHIRE, "forge:gems/sapphire",
+        registerBeeMiscCombRecipe(EnumHoneyComb.SAPPHIRE, BeeMiscItems.SAPPHIRE_SHARD,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
-        registerOreCombRecipe(EnumHoneyComb.DIAMOND, "forge:gems/diamond",
+        registerBeeMiscCombRecipe(EnumHoneyComb.DIAMOND, BeeMiscItems.DIAMOND_SHARD,
                 0.5F, 0.25F, combs, beeswax, honeyDrop);
         
      // Dye combs.
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.RED, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.RED.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.RED_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.RED, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.RED.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.YELLOW, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.YELLOW.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.YELLOW_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.YELLOW, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.YELLOW.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.BLUE, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.BLUE.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.BLUE_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.BLUE, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.BLUE.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.GREEN, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.GREEN.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.GREEN_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.GREEN, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.GREEN.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.BLACK, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.BLACK.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.BLACK_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.BLACK, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.BLACK.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.WHITE, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.WHITE.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.WHITE_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.WHITE, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.WHITE.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
-        RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.BROWN, 1),
-                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.BROWN.ordinal()), 0.8F,
-                        beeswax, 0.8F,
-                        new ItemStack(Items.BROWN_DYE), 1.0F));
+        RecipeManagers.centrifugeManager.addRecipe(20,
+                combs.get(EnumHoneyComb.BROWN, 1),
+                Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(),
+                                EnumHoneyDrop.BROWN.ordinal()), 0.8F,
+                        beeswax, 0.8F));
 
         RecipeManagers.centrifugeManager.addRecipe(20, combs.get(EnumHoneyComb.ORANGE, 1),
                 Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.ORANGE.ordinal()), 0.8F,
@@ -1454,6 +1529,161 @@ public class ModuleApiculture extends BlankForestryModule {
                 Map.of(createOverlayStack(ItemRegistration.HONEY_DROP.get(), EnumHoneyDrop.LIGHTGRAY.ordinal()), 0.8F,
                         beeswax, 0.8F,
                         new ItemStack(Items.LIGHT_GRAY_DYE), 1.0F));
+        
+        registerBeeMiscRecipes();
+    }
+    
+    private static void registerBeeMiscRecipes() {
+
+        ItemStack lapisShard = BeeMiscItems.LAPIS_SHARD.get(1);
+
+        LegacyRecipeRegistry.addShapeless(
+                "forestry:lapis_from_shards",
+                new ItemStack(Items.LAPIS_LAZULI),
+                lapisShard,
+                lapisShard,
+                lapisShard,
+                lapisShard
+        );
+
+        for (BeeMiscItems item : BeeMiscItems.values()) {
+
+            if (item.metalString != null) {
+
+                String metal = item.metalString.toLowerCase(Locale.ROOT);
+
+                List<ItemStack> dusts =
+                        OreDictUtil.getOres("forge:dusts/" + metal);
+
+                List<ItemStack> ingots =
+                        OreDictUtil.getOres("forge:ingots/" + metal);
+
+                ItemStack input = item.get(1);
+
+                if (!dusts.isEmpty()) {
+
+                    LegacyRecipeRegistry.addShapeless(
+                            "forestry:" + item.getModelPath() + "_dust",
+                            dusts.get(0).copy(),
+                            input, input, input, input
+                    );
+
+                } else if (!ingots.isEmpty()) {
+
+                    LegacyRecipeRegistry.addShapeless(
+                            "forestry:" + item.getModelPath() + "_ingot",
+                            ingots.get(0).copy(),
+                            input, input, input,
+                            input, input, input,
+                            input, input, input
+                    );
+
+                } else if (item == BeeMiscItems.COAL_DUST) {
+
+                    LegacyRecipeRegistry.addShapeless(
+                            "forestry:coal_dust_to_coal",
+                            new ItemStack(Items.COAL),
+                            input, input, input, input
+                    );
+                }
+
+            } else if (item.gemString != null) {
+
+                String gem = item.gemString.toLowerCase(Locale.ROOT);
+
+                List<ItemStack> gems =
+                        OreDictUtil.getOres("forge:gems/" + gem);
+
+                ItemStack input = item.get(1);
+
+                if (!gems.isEmpty()) {
+
+                    LegacyRecipeRegistry.addShapeless(
+                            "forestry:" + item.getModelPath() + "_gem",
+                            gems.get(0).copy(),
+                            input, input, input,
+                            input, input, input,
+                            input, input, input
+                    );
+                }
+            }
+        }
+
+        if (ModuleHelper.isEnabled(ForestryModuleUids.FACTORY)) {
+
+            Item woodGear = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation("buildcraftcore", "gear_wood")
+            );
+
+            ItemStack gear = woodGear != null && woodGear != Items.AIR
+                    ? new ItemStack(woodGear)
+                    : new ItemStack(Blocks.OAK_PLANKS);
+
+            RecipeManagers.carpenterManager.addRecipe(
+                    100,
+                    Fluids.FOR_HONEY.getFluid(500),
+                    ItemStack.EMPTY,
+                    BeeMiscItems.SCENTED_GEAR.get(1),
+                    " j ",
+                    "bgb",
+                    " p ",
+                    'j', ItemRegistration.ROYAL_JELLY.get(),
+                    'b', ItemRegistration.BEESWAX.get(),
+                    'p', ItemRegistration.POLLEN.get(),
+                    'g', gear
+            );
+        }
+    }
+    
+    private static void registerColoredHoneyDropSqueezerRecipe(
+            EnumHoneyDrop type,
+            FluidStack liquidHoney
+    ) {
+        ItemStack honeyDrop = createOverlayStack(
+                ItemRegistration.HONEY_DROP.get(),
+                type.ordinal()
+        );
+
+        ItemStack remnant = type.getRemnant();
+
+        if (!remnant.isEmpty()) {
+            RecipeManagers.squeezerManager.addRecipe(
+                    10,
+                    honeyDrop,
+                    liquidHoney,
+                    remnant,
+                    5
+            );
+        }
+    }
+    
+    private static void registerBeeMiscCombRecipe(
+            EnumHoneyComb comb,
+            BeeMiscItems product,
+            float beeswaxChance,
+            float honeyChance,
+            ItemHoneyComb combs,
+            ItemStack beeswax,
+            ItemStack honeyDrop
+    ) {
+        if (!product.isActive()) {
+            comb.setActive(false);
+            return;
+        }
+
+        comb.setActive(true);
+
+        Map<ItemStack, Float> outputs = new java.util.LinkedHashMap<>();
+
+        outputs.put(beeswax, beeswaxChance);
+        outputs.put(honeyDrop, honeyChance);
+        outputs.put(product.get(1), 1.0F);
+
+        RecipeManagers.centrifugeManager.addRecipe(
+                20,
+                combs.get(comb, 1),
+                outputs
+        );
     }
     
     private static void registerOreCombRecipe(

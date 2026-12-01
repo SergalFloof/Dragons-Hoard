@@ -20,14 +20,31 @@ import dragonshoard.forestry.core.items.ItemForestry;
 
 public class ItemHiveFrame extends ItemForestry implements IHiveFrame {
 
-    private final HiveFrameBeeModifier beeModifier;
+    private final IBeeModifier beeModifier;
+    private final BeeFrameType beeFrameType;
 
+    /**
+     * Constructor for Forestry's standard frames.
+     */
     public ItemHiveFrame(int maxDamage, float geneticDecay) {
         super(new Properties()
                 .stacksTo(1)
                 .durability(maxDamage));
 
         this.beeModifier = new HiveFrameBeeModifier(geneticDecay);
+        this.beeFrameType = null;
+    }
+
+    /**
+     * Constructor for ExtraBees frame types.
+     */
+    public ItemHiveFrame(BeeFrameType frameType) {
+        super(new Properties()
+                .stacksTo(1)
+                .durability(frameType.getMaxDamage()));
+
+        this.beeModifier = frameType;
+        this.beeFrameType = frameType;
     }
 
     @Override
@@ -66,7 +83,11 @@ public class ItemHiveFrame extends ItemForestry implements IHiveFrame {
     ) {
         super.appendHoverText(stack, level, tooltip, flag);
 
-        beeModifier.addInformation(tooltip);
+        if (beeFrameType != null) {
+            beeFrameType.addInformation(stack, tooltip);
+        } else if (beeModifier instanceof HiveFrameBeeModifier standardModifier) {
+            standardModifier.addInformation(tooltip);
+        }
 
         if (!stack.isDamaged()) {
             tooltip.add(Component.translatable(

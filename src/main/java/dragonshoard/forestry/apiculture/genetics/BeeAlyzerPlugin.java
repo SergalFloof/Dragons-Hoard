@@ -21,7 +21,6 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
 import dragonshoard.forestry.api.genetics.IAlleleTolerance;
 import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
-import dragonshoard.forestry.apiculture.ModuleApiculture;
 import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
