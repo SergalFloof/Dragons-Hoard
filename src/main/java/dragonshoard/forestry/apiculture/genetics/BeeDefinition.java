@@ -1282,7 +1282,8 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-                    .addSpecialty(new ItemStack(Items.COPPER_INGOT), 0.06f);
+                    .addSpecialty(new ItemStack(Items.COPPER_INGOT), 0.06f)
+                    .addSpecialty(EnumHoneyComb.COPPER.get(1), 0.06f);
         }
 
         @Override
@@ -1296,7 +1297,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xbdb1bd), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.TIN.get(1), 0.06f);
         }
 
         @Override
@@ -1311,7 +1313,8 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-                    .addSpecialty(new ItemStack(Items.IRON_INGOT), 0.05f);
+                    .addSpecialty(new ItemStack(Items.IRON_INGOT), 0.05f)
+                    .addSpecialty(EnumHoneyComb.IRON.get(1), 0.05f);
         }
 
         @Override
@@ -1325,7 +1328,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xad8bab), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.LEAD.get(1), 0.05f);
         }
 
         @Override
@@ -1339,7 +1343,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xedebff), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.ZINC.get(1), 0.05f);
         }
 
         @Override
@@ -1353,7 +1358,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xb0aae3), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.TITANIUM.get(1), 0.02f);
         }
 
         @Override
@@ -1366,7 +1372,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x131214), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.TUNGSTEN.get(1), 0.01f);
         }
 
         @Override
@@ -1379,7 +1386,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xffdefc), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.NICKEL.get(1), 0.05f);
         }
 
         @Override
@@ -1393,7 +1401,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xe6cc0b), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.GOLD.get(1), 0.02f);
         }
 
         @Override
@@ -1409,7 +1418,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x43455b), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.SILVER.get(1), 0.02f);
         }
 
         @Override
@@ -1425,7 +1435,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xdbdbdb), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.PLATINUM.get(1), 0.01f);
         }
 
         @Override
@@ -1438,7 +1449,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x3d2cdb), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.LAPIS.get(1), 0.05f);
         }
 
         @Override
@@ -1451,7 +1463,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x1cff03), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.EMERALD.get(1), 0.04f);
         }
 
         @Override
@@ -1464,7 +1477,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xd60000), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            .addSpecialty(EnumHoneyComb.RUBY.get(1), 0.03f);
         }
 
         @Override
@@ -1477,7 +1491,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x0a47ff), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+        	.addSpecialty(EnumHoneyComb.SAPPHIRE.get(1), 0.03f);
         }
 
         @Override
@@ -1490,7 +1505,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x7fbdfa), new Color(0x999999)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+        	.addSpecialty(EnumHoneyComb.DIAMOND.get(1), 0.01f);
         }
 
         @Override
@@ -1588,7 +1604,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x7a7648), new Color(0xffdc16)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            		  .addSpecialty(EnumHoneyComb.COAL.get(1), 0.08f);
         }
 
         @Override
@@ -1602,7 +1619,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xa6731b), new Color(0xffdc16)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
+            		  .addSpecialty(EnumHoneyComb.RESIN.get(1), 0.05f);
         }
 
         @Override
@@ -2145,7 +2163,8 @@ public enum BeeDefinition implements IBeeDefinition {
                     .addProduct(EnumHoneyComb.STONE.get(1), 0.05f)
                     .setNocturnal()
                     .setTemperature(EnumTemperature.HELLISH)
-                    .setHumidity(EnumHumidity.ARID);
+                    .setHumidity(EnumHumidity.ARID)
+                    .addSpecialty(EnumHoneyComb.SHADOW.get(1), 0.05f);
         }
 
         @Override
@@ -2200,7 +2219,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff0000), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.RED.get(1), 0.25f);
         }
 
         @Override
@@ -2212,7 +2232,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xffdd00), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.YELLOW.get(1), 0.25f);
         }
 
         @Override
@@ -2224,7 +2245,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x0022ff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.BLUE.get(1), 0.25f);
         }
 
         @Override
@@ -2236,7 +2258,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x009900), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.GREEN.get(1), 0.25f);
         }
 
         @Override
@@ -2248,7 +2271,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x575757), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.BLACK.get(1), 0.25f);
         }
 
         @Override
@@ -2260,7 +2284,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xffffff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.WHITE.get(1), 0.25f);
         }
 
         @Override
@@ -2273,7 +2298,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x5c350f), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.BROWN.get(1), 0.25f);
         }
 
         @Override
@@ -2286,7 +2312,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff9d00), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.ORANGE.get(1), 0.25f);
         }
 
         @Override
@@ -2298,7 +2325,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x00ffe5), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.CYAN.get(1), 0.25f);
         }
 
         @Override
@@ -2310,7 +2338,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xae00ff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.PURPLE.get(1), 0.25f);
         }
 
         @Override
@@ -2322,7 +2351,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xbababa), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.GRAY.get(1), 0.25f);
         }
 
         @Override
@@ -2334,7 +2364,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x009dff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.LIGHTBLUE.get(1), 0.25f);
         }
 
         @Override
@@ -2346,7 +2377,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff80df), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.PINK.get(1), 0.25f);
         }
 
         @Override
@@ -2358,7 +2390,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x00ff08), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.LIMEGREEN.get(1), 0.25f);
         }
 
         @Override
@@ -2371,7 +2404,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff00cc), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.MAGENTA.get(1), 0.25f);
         }
 
         @Override
@@ -2383,7 +2417,8 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xc9c9c9), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f);
+            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
+            		  .addSpecialty(EnumHoneyComb.LIGHTGRAY.get(1), 0.25f);
         }
 
         @Override
@@ -2428,7 +2463,8 @@ public enum BeeDefinition implements IBeeDefinition {
                             0.20f
                     )
                     .setIsNotCounted()
-                    .setHasEffect();
+                    .setHasEffect()
+                    .addSpecialty(EnumHoneyComb.PURPLE.get(1), 0.15f);
         }
 
         @Override
