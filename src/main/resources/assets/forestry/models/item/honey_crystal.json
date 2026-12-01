@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "extrabees:items/honey_crystal"
+    "layer0": "forestry:item/honey_crystal"
   }
 }

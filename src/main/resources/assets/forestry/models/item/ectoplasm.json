@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "extrabees:blocks/ectoplasm"
+    "layer0": "forestry:block/ectoplasm"
   }
 }
