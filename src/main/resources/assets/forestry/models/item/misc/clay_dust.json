@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "extrabees:items/misc/clay_dust"
+    "layer0": "forestry:item/misc/clay_dust"
   }
 }

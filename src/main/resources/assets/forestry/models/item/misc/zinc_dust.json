@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "extrabees:items/misc/zinc_dust"
+    "layer0": "forestry:item/misc/zinc_dust"
   }
 }

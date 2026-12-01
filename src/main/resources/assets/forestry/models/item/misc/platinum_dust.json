@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "extrabees:items/misc/platinum_dust"
+    "layer0": "forestry:item/misc/platinum_dust"
   }
 }
