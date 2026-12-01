@@ -26,7 +26,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.binnie.extratrees.items.Food;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.apiculture.IArmorApiarist;
@@ -67,10 +67,12 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.network.IPacketRegistry;
 import dragonshoard.forestry.core.ISaveEventHandler;
 import dragonshoard.forestry.core.circuits.AlvearyCircuitRegistration;
+import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
+import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.food.items.ItemRegistryFood;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
@@ -631,7 +633,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 continue;
             }
 
-            dragonshoard.forestry.core.utils.Log.debug(
+            Log.debug(
                     "Blacklisting bee species identified by " + entry
             );
 
@@ -655,7 +657,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 new ItemStack(BlockRegistration.ALVEARY_PLAIN.get());
 
         // Pulsating mesh is crafted from five pulsating propolis.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "pulsating_mesh",
                 ItemCraftingMaterial.createStack("pulsating_mesh", 1),
                 "# #", " # ", "# #",
@@ -694,7 +696,7 @@ public class ModuleApiculture extends BlankForestryModule {
                     'X', emptyWaxCapsule
             );
 
-            dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+            LegacyRecipeRegistry.addShaped(
                     "ambrosia",
                     new ItemStack(foodItems.ambrosia),
                     "#Y#", "XXX", "###",
@@ -773,14 +775,14 @@ public class ModuleApiculture extends BlankForestryModule {
         
 
         // Alveary multiblock and its functional blocks.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_plain",
                 alvearyPlain,
                 "###", "#X#", "###",
                 'X', new ItemStack(ItemRegistration.IMPREGNATED_CASING.get()),
                 '#', scentedPaneling
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_swarmer",
                 new ItemStack(BlockRegistration.ALVEARY_SWARMER.get()),
                 "#G#", " X ", "#G#",
@@ -790,7 +792,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 'X', alvearyPlain,
                 'G', OreDictUtil.INGOT_GOLD
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_fan",
                 new ItemStack(BlockRegistration.ALVEARY_FAN.get()),
                 "I I", " X ", "I#I",
@@ -800,7 +802,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 'X', alvearyPlain,
                 'I', OreDictUtil.INGOT_IRON
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_heater",
                 new ItemStack(BlockRegistration.ALVEARY_HEATER.get()),
                 "#I#", " X ", "YYY",
@@ -811,7 +813,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 'I', OreDictUtil.INGOT_IRON,
                 'Y', Items.STONE
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_hygro",
                 new ItemStack(BlockRegistration.ALVEARY_HYGRO.get()),
                 "GIG", "GXG", "GIG",
@@ -819,14 +821,14 @@ public class ModuleApiculture extends BlankForestryModule {
                 'I', OreDictUtil.INGOT_IRON,
                 'G', Blocks.GLASS
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_stabiliser",
                 new ItemStack(BlockRegistration.ALVEARY_STABILISER.get()),
                 "G G", "GXG", "G G",
                 'X', alvearyPlain,
                 'G', OreDictUtil.GEM_QUARTZ
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "alveary_sieve",
                 new ItemStack(BlockRegistration.ALVEARY_SIEVE.get()),
                 "III", " X ", "WWW",
@@ -836,7 +838,7 @@ public class ModuleApiculture extends BlankForestryModule {
         );
 
         // Apiary, bee house, and bee storage.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "apiary",
                 new ItemStack(BlockRegistration.APIARY.get()),
                 "XXX", "#C#", "###",
@@ -844,7 +846,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 '#', OreDictUtil.PLANK_WOOD,
                 'C', new ItemStack(ItemRegistration.IMPREGNATED_CASING.get())
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "bee_chest",
                 new ItemStack(BlockRegistration.BEE_CHEST.get()),
                 " # ", "XYX", "XXX",
@@ -852,7 +854,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 'X', OreDictUtil.BEE_COMB,
                 'Y', Blocks.CHEST
         );
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "bee_house",
                 new ItemStack(BlockRegistration.BEE_HOUSE.get()),
                 "XXX", "#C#", "###",
@@ -862,7 +864,7 @@ public class ModuleApiculture extends BlankForestryModule {
         );
 
         // Beeswax mould.
-        dragonshoard.forestry.registration.LegacyRecipeRegistry.addShaped(
+        LegacyRecipeRegistry.addShaped(
                 "wax_cast",
                 new ItemStack(ItemRegistration.WAX_CAST.get()),
                 "###", "# #", "###",
@@ -1264,6 +1266,30 @@ public class ModuleApiculture extends BlankForestryModule {
         } else {
             EnumHoneyComb.LATEX.setActive(false);
         }
+        
+        EnumHoneyComb.COFFEE.setActive(true);
+
+        RecipeManagers.centrifugeManager.addRecipe(
+                20,
+                combs.get(EnumHoneyComb.COFFEE, 1),
+                Map.of(
+                        beeswax, 0.90F,
+                        honeyDrop, 0.75F,
+                        Food.COFFEE.get(1), 0.75F
+                )
+        );
+        
+        EnumHoneyComb.CITRUS.setActive(true);
+
+        RecipeManagers.centrifugeManager.addRecipe(
+                20,
+                combs.get(EnumHoneyComb.CITRUS, 1),
+                Map.of(
+                        Food.ORANGE.get(1), 1.00F,
+                        ItemFruit.EnumFruit.LEMON.getStack(), 1.00F,
+                        Food.LIME.get(1), 0.50F
+                )
+        );
 
         RecipeManagers.centrifugeManager.addRecipe(20,
                 combs.get(EnumHoneyComb.ACIDIC, 1),
