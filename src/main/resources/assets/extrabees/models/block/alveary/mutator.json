@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "extrabees:tile/alveary/alveary_mutator_top",
+    "side": "extrabees:tile/alveary/alveary_mutator_side"
+  }
+}
