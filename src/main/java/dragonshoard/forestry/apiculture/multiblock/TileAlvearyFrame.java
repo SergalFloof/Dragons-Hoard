@@ -120,75 +120,114 @@ public class TileAlvearyFrame extends TileAlveary
         return null;
     }
 
-    private static class FrameBeeModifier extends DefaultBeeModifier {
-        private final InventoryAlvearyFrame inventory;
 
-        private FrameBeeModifier(InventoryAlvearyFrame inventory) {
-            this.inventory = inventory;
-        }
+private static class FrameBeeModifier extends DefaultBeeModifier {
+    private final InventoryAlvearyFrame inventory;
 
-        @Nullable
-        private IHiveFrame getFrame() {
-            return TileAlvearyFrame.getHiveFrame(inventory);
-        }
-
-        private ItemStack getFrameStack() {
-            return inventory.getStackInSlot(
-                    InventoryAlvearyFrame.SLOT_FRAME);
-        }
-
-        @Override
-        public float getTerritoryModifier(
-                IBeeGenome genome,
-                float currentModifier) {
-            IHiveFrame frame = getFrame();
-            return frame == null ? 1.0F
-                    : frame.getBeeModifier(getFrameStack())
-                            .getTerritoryModifier(genome, currentModifier);
-        }
-
-        @Override
-        public float getMutationModifier(
-                IBeeGenome genome,
-                IBeeGenome mate,
-                float currentModifier) {
-            IHiveFrame frame = getFrame();
-            return frame == null ? 1.0F
-                    : frame.getBeeModifier(getFrameStack())
-                            .getTerritoryModifier(genome, currentModifier);
-        }
-
-        @Override
-        public float getLifespanModifier(
-                IBeeGenome genome,
-                @Nullable IBeeGenome mate,
-                float currentModifier) {
-            IHiveFrame frame = getFrame();
-            return frame == null ? 1.0F
-                    : frame.getBeeModifier(getFrameStack())
-                            .getTerritoryModifier(genome, currentModifier);
-        }
-
-        @Override
-        public float getProductionModifier(
-                IBeeGenome genome,
-                float currentModifier) {
-            IHiveFrame frame = getFrame();
-            return frame == null ? 1.0F
-                    : frame.getBeeModifier(getFrameStack())
-                            .getTerritoryModifier(genome, currentModifier);
-        }
-
-        @Override
-        public float getFloweringModifier(
-                IBeeGenome genome,
-                float currentModifier) {
-            IHiveFrame frame = getFrame();
-            return frame == null ? 1.0F
-                    : frame.getBeeModifier(getFrameStack())
-                            .getTerritoryModifier(genome, currentModifier);
-        }
+    private FrameBeeModifier(InventoryAlvearyFrame inventory) {
+        this.inventory = inventory;
     }
+
+    @Nullable
+    private IHiveFrame getFrame() {
+        return TileAlvearyFrame.getHiveFrame(inventory);
+    }
+
+    private ItemStack getFrameStack() {
+        return inventory.getStackInSlot(
+                InventoryAlvearyFrame.SLOT_FRAME);
+    }
+
+    @Nullable
+    private IBeeModifier getFrameModifier() {
+        IHiveFrame frame = getFrame();
+
+        return frame == null
+                ? null
+                : frame.getBeeModifier(getFrameStack());
+    }
+
+    @Override
+    public float getTerritoryModifier(
+            IBeeGenome genome,
+            float currentModifier) {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier == null ? 1.0F
+                : modifier.getTerritoryModifier(genome, currentModifier);
+    }
+
+    @Override
+    public float getMutationModifier(
+            IBeeGenome genome,
+            IBeeGenome mate,
+            float currentModifier) {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier == null ? 1.0F
+                : modifier.getMutationModifier(genome, mate, currentModifier);
+    }
+
+    @Override
+    public float getLifespanModifier(
+            IBeeGenome genome,
+            @Nullable IBeeGenome mate,
+            float currentModifier) {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier == null ? 1.0F
+                : modifier.getLifespanModifier(genome, mate, currentModifier);
+    }
+
+    @Override
+    public float getProductionModifier(
+            IBeeGenome genome,
+            float currentModifier) {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier == null ? 1.0F
+                : modifier.getProductionModifier(genome, currentModifier);
+    }
+
+    @Override
+    public float getFloweringModifier(
+            IBeeGenome genome,
+            float currentModifier) {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier == null ? 1.0F
+                : modifier.getFloweringModifier(genome, currentModifier);
+    }
+
+    @Override
+    public float getGeneticDecay(
+            IBeeGenome genome,
+            float currentModifier) {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier == null ? 1.0F
+                : modifier.getGeneticDecay(genome, currentModifier);
+    }
+
+    @Override
+    public boolean isSealed() {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier != null && modifier.isSealed();
+    }
+
+    @Override
+    public boolean isSelfLighted() {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier != null && modifier.isSelfLighted();
+    }
+
+    @Override
+    public boolean isSunlightSimulated() {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier != null && modifier.isSunlightSimulated();
+    }
+
+    @Override
+    public boolean isHellish() {
+        IBeeModifier modifier = getFrameModifier();
+        return modifier != null && modifier.isHellish();
+    }
+}
+
 
     private static class FrameBeeListener extends DefaultBeeListener {
         private final TileAlvearyFrame tile;
