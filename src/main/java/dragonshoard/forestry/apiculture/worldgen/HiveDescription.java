@@ -28,8 +28,7 @@ import dragonshoard.forestry.apiculture.HiveConfig;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.registration.BlockRegistration;
-import dragonshoard.forestry.apiculture.genetics.IBeeDefinition;
-import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
+import dragonshoard.forestry.core.config.Config;
 
 public enum HiveDescription implements IHiveDescription {
 
@@ -143,34 +142,28 @@ public enum HiveDescription implements IHiveDescription {
     
     WATER(
             IHiveRegistry.HiveType.WATER,
-            ConfigurationMain.getWaterHiveRate(),
+            Config.waterHiveRate,
             BeeDefinition.WATER,
             new HiveGenWater()
     ),
 
     ROCK(
             IHiveRegistry.HiveType.ROCK,
-            ConfigurationMain.getRockHiveRate() * 3,
+            Config.rockHiveRate * 3,
             BeeDefinition.ROCK,
             new HiveGenRock()
     ),
 
     NETHER(
             IHiveRegistry.HiveType.NETHER,
-            ConfigurationMain.getNetherHiveRate() * 3,
+            Config.netherHiveRate * 3,
             BeeDefinition.BASALT,
             new HiveGenNether()
-    ) {
-        @Override
-        public boolean isGoodBiome(Holder<Biome> biome) {
-            return biome.is(BiomeTags.IS_NETHER)
-                    && !HiveConfig.isBlacklisted(hiveType, biome);
-        }
-    },
+    ),
 
     MARBLE(
             IHiveRegistry.HiveType.MARBLE,
-            ConfigurationMain.getMarbleHiveRate() * 10,
+            Config.marbleHiveRate * 10,
             BeeDefinition.MARBLE,
             new HiveGenMarble()
     );

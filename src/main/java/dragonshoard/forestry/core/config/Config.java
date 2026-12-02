@@ -98,6 +98,12 @@ public class Config {
     public static boolean generateTinOre = true;
 
     private static float generateBeehivesAmount = 1.0F;
+    
+ // Extra hive spawn rates
+    public static float waterHiveRate = 2.0F;
+    public static float rockHiveRate = 2.0F;
+    public static float netherHiveRate = 2.0F;
+    public static float marbleHiveRate = 2.0F;
 
     public static boolean generateBeehivesDebug = false;
     public static boolean logHivePlacement = false;
@@ -235,6 +241,10 @@ public class Config {
 
         generateBeehivesAmount = COMMON.generateBeehivesAmount.get().floatValue();
         generateBeehivesDebug = COMMON.generateBeehivesDebug.get();
+        waterHiveRate = COMMON.waterHiveRate.get().floatValue();
+        rockHiveRate = COMMON.rockHiveRate.get().floatValue();
+        netherHiveRate = COMMON.netherHiveRate.get().floatValue();
+        marbleHiveRate = COMMON.marbleHiveRate.get().floatValue();
 
         generateApatiteOre = COMMON.generateApatiteOre.get();
         generateCopperOre = COMMON.generateCopperOre.get();
@@ -458,6 +468,10 @@ public class Config {
         private final ForgeConfigSpec.BooleanValue forceRetrogen;
 
         private final ForgeConfigSpec.DoubleValue generateBeehivesAmount;
+        private final ForgeConfigSpec.DoubleValue waterHiveRate;
+        private final ForgeConfigSpec.DoubleValue rockHiveRate;
+        private final ForgeConfigSpec.DoubleValue netherHiveRate;
+        private final ForgeConfigSpec.DoubleValue marbleHiveRate;
         private final ForgeConfigSpec.BooleanValue generateBeehivesDebug;
 
         private final ForgeConfigSpec.BooleanValue generateApatiteOre;
@@ -546,6 +560,21 @@ public class Config {
                     1.0D, 0.0D, 10.0D);
             generateBeehivesDebug = LocalizedConfiguration.defineBoolean(
                     builder, "world.generate.beehives", "debug", false);
+            waterHiveRate = builder
+                    .comment("Spawn chance for water hives.")
+                    .defineInRange("waterHiveRate", 2.0D, 0.0D, 10.0D);
+
+            rockHiveRate = builder
+                    .comment("Spawn chance for rock hives.")
+                    .defineInRange("rockHiveRate", 2.0D, 0.0D, 10.0D);
+
+            netherHiveRate = builder
+                    .comment("Spawn chance for nether hives.")
+                    .defineInRange("netherHiveRate", 2.0D, 0.0D, 10.0D);
+
+            marbleHiveRate = builder
+                    .comment("Spawn chance for marble hives.")
+                    .defineInRange("marbleHiveRate", 2.0D, 0.0D, 10.0D);
             builder.pop();
 
             builder.push("ore");
