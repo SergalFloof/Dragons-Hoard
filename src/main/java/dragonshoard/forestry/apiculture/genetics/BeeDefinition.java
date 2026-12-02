@@ -2685,15 +2685,14 @@ public enum BeeDefinition implements IBeeDefinition {
     
     SHADOW(BeeBranchDefinition.SHADOW, "shadowa", false,
             new Color(0x595959), new Color(0x333333)) {
-        @Override
-        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies
-                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.05f)
-                    .setNocturnal()
-                    .setTemperature(EnumTemperature.HELLISH)
-                    .setHumidity(EnumHumidity.ARID)
-                    .addSpecialty(getHoneyComb(EnumHoneyComb.SHADOW), 0.05f);
-        }
+    	@Override
+    	protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+    	    beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.05f);
+    	    beeSpecies.setNocturnal();
+    	    beeSpecies.setTemperature(EnumTemperature.HELLISH);
+    	    beeSpecies.setHumidity(EnumHumidity.ARID);
+    	    beeSpecies.addSpecialty(getHoneyComb(EnumHoneyComb.SHADOW), 0.05f);
+    	}
         @Override
         protected void setAlleles(IAllele[] template) {
         }
@@ -3037,19 +3036,18 @@ public enum BeeDefinition implements IBeeDefinition {
     
     JADED(BeeBranchDefinition.FTB, "jadeca", true,
             new Color(0xfa0a6a), new Color(0xdc8aeb)) {
-        @Override
-        protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies
-                    .addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.30f)
-                    .addSpecialty(
-                            ((ItemPollenCluster) ItemRegistration.POLLEN.get())
-                                    .get(EnumPollenCluster.NORMAL, 1),
-                            0.20f
-                    )
-                    .setIsNotCounted()
-                    .setHasEffect()
-                    .addSpecialty(getHoneyComb(EnumHoneyComb.PURPLE), 0.15f);
-        }
+    	@Override
+    	protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
+    	    beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
+    	    beeSpecies.addSpecialty(
+    	            ((ItemPollenCluster) ItemRegistration.POLLEN.get())
+    	                    .get(EnumPollenCluster.NORMAL, 1),
+    	            0.20f
+    	    );
+    	    beeSpecies.setIsNotCounted();
+    	    beeSpecies.setHasEffect();
+    	    beeSpecies.addSpecialty(getHoneyComb(EnumHoneyComb.PURPLE), 0.15f);
+    	}
         @Override
         protected void setAlleles(IAllele[] template) {
         }
