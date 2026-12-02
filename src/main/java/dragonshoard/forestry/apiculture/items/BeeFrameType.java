@@ -8,10 +8,11 @@ import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import dragonshoard.binnie.extrabees.utils.BeeModifierLogic;
-import dragonshoard.binnie.extrabees.utils.EnumBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeModifier;
+import dragonshoard.forestry.core.circuits.BeeModifierLogic;
+import dragonshoard.forestry.core.circuits.EnumBeeBooleanModifier;
+import dragonshoard.forestry.core.circuits.EnumBeeModifier;
 
 public enum BeeFrameType implements IBeeModifier {
 
@@ -143,28 +144,28 @@ public enum BeeFrameType implements IBeeModifier {
     @Override
     public boolean isSealed() {
         return logic.getModifier(
-                dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier.SEALED
+                EnumBeeBooleanModifier.SEALED
         );
     }
 
     @Override
     public boolean isSelfLighted() {
         return logic.getModifier(
-                dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier.SELF_LIGHTED
+                EnumBeeBooleanModifier.SELF_LIGHTED
         );
     }
 
     @Override
     public boolean isSunlightSimulated() {
         return logic.getModifier(
-                dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier.SUNLIGHT_STIMULATED
+                EnumBeeBooleanModifier.SUNLIGHT_STIMULATED
         );
     }
 
     @Override
     public boolean isHellish() {
         return logic.getModifier(
-                dragonshoard.binnie.extrabees.utils.EnumBeeBooleanModifier.HELLISH
+                EnumBeeBooleanModifier.HELLISH
         );
     }
 }
