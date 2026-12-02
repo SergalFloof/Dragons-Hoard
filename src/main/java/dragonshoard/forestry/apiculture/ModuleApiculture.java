@@ -86,7 +86,6 @@ import dragonshoard.forestry.registration.LegacyRecipeRegistry;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.APICULTURE,
         name = "Apiculture",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.apiculture.description",
         lootTable = "apiculture"
@@ -559,6 +558,37 @@ public class ModuleApiculture extends BlankForestryModule {
                         .setIgnobleShare(0.4),
                 new HiveDrop(0.03, BeeDefinition.VALIANT, mossyComb)
         );
+        registry.addDrops(
+                HiveType.WATER.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.WATER)
+                        .setIgnobleShare(0.5),
+                new HiveDrop(0.03, BeeDefinition.VALIANT)
+                        .setIgnobleShare(0.5)
+        );
+
+        registry.addDrops(
+                HiveType.ROCK.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.ROCK)
+                        .setIgnobleShare(0.5),
+                new HiveDrop(0.03, BeeDefinition.VALIANT)
+                        .setIgnobleShare(0.5)
+        );
+
+        registry.addDrops(
+                HiveType.NETHER.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.BASALT)
+                        .setIgnobleShare(0.5),
+                new HiveDrop(0.03, BeeDefinition.VALIANT)
+                        .setIgnobleShare(0.5)
+        );
+
+        registry.addDrops(
+                HiveType.MARBLE.getHiveUid(),
+                new HiveDrop(0.80, BeeDefinition.MARBLE)
+                        .setIgnobleShare(0.5),
+                new HiveDrop(0.03, BeeDefinition.VALIANT)
+                        .setIgnobleShare(0.5)
+        );
     }
 
     /*
@@ -595,6 +625,22 @@ public class ModuleApiculture extends BlankForestryModule {
         registry.registerHive(
                 HiveType.SWAMP.getHiveUid(),
                 HiveDescription.SWAMP
+        );
+        registry.registerHive(
+                HiveType.WATER.getHiveUid(),
+                HiveDescription.WATER
+        );
+        registry.registerHive(
+                HiveType.ROCK.getHiveUid(),
+                HiveDescription.ROCK
+        );
+        registry.registerHive(
+                HiveType.NETHER.getHiveUid(),
+                HiveDescription.NETHER
+        );
+        registry.registerHive(
+                HiveType.MARBLE.getHiveUid(),
+                HiveDescription.MARBLE
         );
     }
 
