@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "extrabees:tile/alveary/alveary_stimulator_top",
-    "side": "extrabees:tile/alveary/alveary_stimulator_side"
+    "end": "forestry:tile/alveary/alveary_stimulator_top",
+    "side": "forestry:tile/alveary/alveary_stimulator_side"
   }
 }
