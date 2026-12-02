@@ -43,6 +43,7 @@ import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
 import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.arboriculture.models.ModelProviderFactory;
@@ -89,6 +90,10 @@ import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.binnie.extratrees.genetics.EnumSaplingType;
+import dragonshoard.binnie.extratrees.genetics.ETLeafProvider;
+import dragonshoard.binnie.extratrees.wood.WoodProvider;
+import dragonshoard.forestry.api.genetics.AlleleManager;
 
 public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRepresentable {
 
@@ -1125,6 +1130,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     public static final TreeDefinition[] VALUES = values();
 
     private final TreeBranchDefinition branch;
+    private final IClassification classification;
     private final IAlleleTreeSpecies species;
     private final IWoodType woodType;
 
@@ -1146,6 +1152,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         String unlocalizedName = "for.trees.species." + speciesName;
 
         this.branch = branch;
+        this.classification = branch.getBranch();
 
         ILeafSpriteProvider leafIconProvider =
                 TreeManager.treeFactory.getLeafIconProvider(
@@ -1171,7 +1178,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
                         "Sengir",
                         unlocalizedDescription,
                         dominant,
-                        branch.getBranch(),
+                        classification,
                         binomial,
                         Constants.MOD_ID,
                         leafIconProvider,
@@ -1187,13 +1194,61 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         this.woodType = woodType;
     }
 
-    protected abstract void setSpeciesProperties(
+    TreeDefinition(
+            TreeBranchDefinition templateBranch,
+            IClassification classification,
+            String uid,
+            String unlocalizedName,
+            String authority,
+            String unlocalizedDescription,
+            boolean dominant,
+            String binomial,
+            String modId,
+            ILeafSpriteProvider leafIconProvider,
+            IGermlingModelProvider germlingIconProvider,
+            IWoodProvider woodProvider,
+            ILeafProvider leafProvider,
+            IWoodType woodType
+    ) {
+        this.branch = templateBranch;
+        this.classification = classification;
+
+        IAlleleTreeSpeciesBuilder speciesBuilder =
+                TreeManager.treeFactory.createSpecies(
+                        uid,
+                        unlocalizedName,
+                        authority,
+                        unlocalizedDescription,
+                        dominant,
+                        classification,
+                        binomial,
+                        modId,
+                        leafIconProvider,
+                        germlingIconProvider,
+                        woodProvider,
+                        this,
+                        leafProvider
+                );
+
+        setSpeciesProperties(speciesBuilder);
+
+        this.species = speciesBuilder.build();
+        this.woodType = woodType;
+    }
+    
+    protected void setSpeciesProperties(
             IAlleleTreeSpeciesBuilder treeSpecies
-    );
+    ) {
+    }
 
-    protected abstract void setAlleles(IAllele[] alleles);
+    protected void setAlleles(IAllele[] alleles) {
+    }
 
-    protected abstract void registerMutations();
+    protected void setExtraTreeAlleles(AlleleTemplate template) {
+    }
+
+    protected void registerMutations() {
+    }
 
     public boolean hasFruitLeaves() {
         return false;
@@ -1331,7 +1386,13 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     }
 
     private void init() {
-        template = branch.getTemplate();
+    	if (branch != null) {
+    	    template = branch.getTemplate();
+    	} else {
+    	    template = TreeManager.treeRoot.getDefaultTemplate();
+    	    template[EnumTreeChromosome.FRUITS.ordinal()] =
+    	            AlleleManager.alleleRegistry.getAllele("forestry.fruitNone");
+    	}
 
         AlleleHelper.getInstance().set(
                 template,
@@ -1340,6 +1401,10 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         );
 
         setAlleles(template);
+        
+        if (branch == null) {
+            setExtraTreeAlleles(new AlleleTemplate(template));
+        }
 
         genome = TreeManager.treeRoot.templateAsGenome(template);
 
@@ -1420,5 +1485,21 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         return VALUES[meta];
+    }
+    
+    protected static class AlleleTemplate {
+        private final IAllele[] alleles;
+
+        protected AlleleTemplate(IAllele[] alleles) {
+            this.alleles = alleles;
+        }
+
+        public void set(EnumTreeChromosome chromosome, IAllele allele) {
+            AlleleHelper.getInstance().set(alleles, chromosome, allele);
+        }
+
+        public IAllele[] getAlleles() {
+            return alleles;
+        }
     }
 }
