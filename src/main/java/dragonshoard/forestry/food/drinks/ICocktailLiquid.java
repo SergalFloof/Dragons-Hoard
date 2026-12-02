@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extratrees.alcohol;
+package dragonshoard.forestry.food.drinks;
 
 import net.minecraftforge.fluids.FluidStack;
 

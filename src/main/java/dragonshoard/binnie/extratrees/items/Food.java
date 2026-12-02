@@ -1,11 +1,11 @@
 
 package dragonshoard.binnie.extratrees.items;
 
-import dragonshoard.binnie.extratrees.liquid.Juice;
 import dragonshoard.binnie.extratrees.modules.ModuleCore;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.food.fluids.Juice;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.core.fluids.Fluids;

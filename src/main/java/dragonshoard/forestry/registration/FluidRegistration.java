@@ -28,17 +28,13 @@ import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.fluids.BlockForestryFluid;
-
-import dragonshoard.forestry.api.core.ForestryAPI;
+import dragonshoard.forestry.core.fluids.ExtraTreeLiquid;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
-
-import dragonshoard.binnie.extratrees.items.ExtraTreeLiquid;
-import dragonshoard.binnie.extratrees.liquid.Alcohol;
-import dragonshoard.binnie.extratrees.liquid.Juice;
-import dragonshoard.binnie.extratrees.liquid.Liqueur;
-import dragonshoard.binnie.extratrees.liquid.MiscFluid;
-import dragonshoard.binnie.extratrees.liquid.Spirit;
-
+import dragonshoard.forestry.food.fluids.Alcohol;
+import dragonshoard.forestry.food.fluids.Juice;
+import dragonshoard.forestry.food.fluids.Liqueur;
+import dragonshoard.forestry.food.fluids.MiscFluid;
+import dragonshoard.forestry.food.fluids.Spirit;
 import dragonshoard.forestry.genetics.item.GeneticLiquid;
 
 public final class FluidRegistration {
@@ -309,38 +305,18 @@ public final class FluidRegistration {
 	}
 	
 	public static void registerDefinitions() {
+	    // Core fluids.
+	    registerDefinitions(ExtraTreeLiquid.values());
 
-	    if (ForestryAPI.moduleManager == null) {
-	        return;
-	    }
-
-	    // Extra Trees core fluids.
-	    if (ForestryAPI.moduleManager.isModuleEnabled(
-	            Constants.EXTRA_TREES_MOD_ID,
-	            "extratrees.core")) {
-
-	        registerDefinitions(ExtraTreeLiquid.values());
-	    }
-
-	    // Extra Trees alcohol and beverage fluids.
-	    if (ForestryAPI.moduleManager.isModuleEnabled(
-	            Constants.EXTRA_TREES_MOD_ID,
-	            "extratrees.alcohol")) {
-
-	        registerDefinitions(Juice.values());
-	        registerDefinitions(Alcohol.values());
-	        registerDefinitions(Spirit.values());
-	        registerDefinitions(Liqueur.values());
-	        registerDefinitions(MiscFluid.values());
-	    }
+	    // Beverage fluids.
+	    registerDefinitions(Juice.values());
+	    registerDefinitions(Alcohol.values());
+	    registerDefinitions(Spirit.values());
+	    registerDefinitions(Liqueur.values());
+	    registerDefinitions(MiscFluid.values());
 
 	    // Genetics fluids.
-	    if (ForestryAPI.moduleManager.isModuleEnabled(
-	            Constants.GENETICS_MOD_ID,
-	            "genetics.core")) {
-
-	        registerDefinitions(GeneticLiquid.values());
-	    }
+	    registerDefinitions(GeneticLiquid.values());
 	}
 
 	private static void registerDefinitions(

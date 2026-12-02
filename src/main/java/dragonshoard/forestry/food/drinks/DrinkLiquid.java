@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.alcohol.drink;
+package dragonshoard.forestry.food.drinks;
 
 import javax.annotation.Nullable;
 

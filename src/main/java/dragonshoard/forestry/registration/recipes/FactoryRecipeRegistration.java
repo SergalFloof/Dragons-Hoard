@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.fluids.FluidStack;
-import dragonshoard.binnie.extratrees.liquid.Juice;
 import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
@@ -37,6 +36,7 @@ import dragonshoard.forestry.core.utils.OreDictUtil;
 
 import dragonshoard.forestry.factory.MachineUIDs;
 import dragonshoard.forestry.factory.ModuleFactory;
+import dragonshoard.forestry.food.fluids.Juice;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.BlockRegistration;

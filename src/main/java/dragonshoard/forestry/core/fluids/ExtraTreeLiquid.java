@@ -1,15 +1,10 @@
 
-package dragonshoard.binnie.extratrees.items;
+package dragonshoard.forestry.core.fluids;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.fluids.FluidType;
-import dragonshoard.forestry.core.fluids.ILiquidDefinition;
 import dragonshoard.forestry.core.items.EnumContainerType;
 
-import dragonshoard.binnie.extratrees.ExtraTrees;
-
 import net.minecraft.resources.ResourceLocation;
-
 import net.minecraftforge.fluids.FluidStack;
 
 public enum ExtraTreeLiquid implements ILiquidDefinition {
@@ -31,7 +26,7 @@ public enum ExtraTreeLiquid implements ILiquidDefinition {
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        ExtraTrees.instance.getModId(),
+                        Constants.EXTRA_TREES_MOD_ID,
                         "ExtraTreeLiquid",
                         this.name()
                 ),

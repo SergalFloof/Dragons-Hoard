@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.alcohol;
+package dragonshoard.forestry.food.drinks;
 
 import dragonshoard.forestry.core.fluids.FluidType;
 import dragonshoard.forestry.core.utils.Translator;

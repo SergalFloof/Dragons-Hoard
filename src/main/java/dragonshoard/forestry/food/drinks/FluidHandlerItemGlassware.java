@@ -1,7 +1,6 @@
 
-package dragonshoard.binnie.extratrees.alcohol.drink;
+package dragonshoard.forestry.food.drinks;
 
-import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
 import dragonshoard.forestry.core.fluids.DrinkManager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;

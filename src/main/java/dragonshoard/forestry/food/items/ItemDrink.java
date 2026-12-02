@@ -1,15 +1,14 @@
 
-package dragonshoard.binnie.extratrees.items;
+package dragonshoard.forestry.food.items;
 
-import dragonshoard.binnie.extratrees.alcohol.GlasswareType;
-import dragonshoard.binnie.extratrees.alcohol.drink.FluidHandlerItemGlassware;
-import dragonshoard.binnie.extratrees.liquid.Alcohol;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.fluids.AlcoholEffect;
 import dragonshoard.forestry.core.fluids.DrinkManager;
 import dragonshoard.forestry.core.fluids.IDrinkLiquid;
-
+import dragonshoard.forestry.food.drinks.FluidHandlerItemGlassware;
+import dragonshoard.forestry.food.drinks.GlasswareType;
+import dragonshoard.forestry.food.fluids.Alcohol;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

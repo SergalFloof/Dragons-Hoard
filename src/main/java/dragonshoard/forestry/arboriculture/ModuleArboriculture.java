@@ -15,7 +15,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import dragonshoard.binnie.extratrees.liquid.Juice;
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.ITree;
@@ -47,7 +46,7 @@ import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.core.network.IPacketRegistry;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
-
+import dragonshoard.forestry.food.fluids.Juice;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;

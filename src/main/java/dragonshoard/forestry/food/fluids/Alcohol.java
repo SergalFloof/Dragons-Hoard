@@ -1,12 +1,12 @@
 
-package dragonshoard.binnie.extratrees.liquid;
+package dragonshoard.forestry.food.fluids;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.EnumContainerType;
+import dragonshoard.forestry.food.drinks.CocktailLiquid;
+import dragonshoard.forestry.food.drinks.ICocktailIngredient;
+import dragonshoard.forestry.food.drinks.ICocktailIngredientProvider;
 import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.alcohol.CocktailLiquid;
-import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredient;
-import dragonshoard.binnie.extratrees.alcohol.ICocktailIngredientProvider;
 import dragonshoard.forestry.core.fluids.FluidType;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 

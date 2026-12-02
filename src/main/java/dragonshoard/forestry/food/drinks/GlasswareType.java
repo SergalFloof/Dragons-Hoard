@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.alcohol;
+package dragonshoard.forestry.food.drinks;
 
 import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
 import dragonshoard.forestry.core.config.Constants;
