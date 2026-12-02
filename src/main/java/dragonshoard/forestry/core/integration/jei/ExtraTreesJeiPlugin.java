@@ -1,9 +1,7 @@
 
-package dragonshoard.binnie.extratrees.integration.jei;
+package dragonshoard.forestry.core.integration.jei;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.integration.jei.Drawables;
-
 import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
 
