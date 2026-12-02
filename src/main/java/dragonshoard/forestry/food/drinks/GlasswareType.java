@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.food.drinks;
 
-import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -102,7 +102,7 @@ public enum GlasswareType {
     }
 
     public ItemStack get(int i) {
-        return ModuleAlcohol.drink.getStack(this, null);
+        return ItemRegistration.DRINK.get().getStack(this, null);
     }
 
     public float getContentBottom() {

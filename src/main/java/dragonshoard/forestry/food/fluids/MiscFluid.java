@@ -4,7 +4,6 @@ package dragonshoard.forestry.food.fluids;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.food.drinks.ICocktailLiquid;
-import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.forestry.core.fluids.FluidType;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 
@@ -38,7 +37,7 @@ public enum MiscFluid implements IFluidDefinition, ICocktailLiquid {
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        ExtraTrees.instance.getModId(),
+                        Constants.EXTRA_TREES_MOD_ID,
                         "MiscFluid",
                         this.name()
                 ),

@@ -56,6 +56,8 @@ import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemPigment;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemDatabase;
+import dragonshoard.forestry.food.items.ItemDrink;
+import dragonshoard.forestry.food.drinks.GlasswareType;
 
 public final class CreativeTabForestry {
 
@@ -204,7 +206,7 @@ public final class CreativeTabForestry {
                                 "resources_apatite", "resources_copper", "resources_tin", 
                                 "resource_storage_apatite", "resource_storage_copper", 
                                 "resource_storage_tin", "resource_storage_bronze", "ash_brick", 
-                                "ash_stairs"
+                                "drink", "ash_stairs"
                         ));
                         addFluidContainersInOrder(output);
                         addItemsInOrder(output, List.of(
@@ -333,6 +335,10 @@ public final class CreativeTabForestry {
                                         output.accept(combBlock.get(comb));
                                     }
                                 }
+                            } else if (registeredItem instanceof ItemDrink drinkItem) {
+                                List<ItemStack> drinkStacks = new ArrayList<>();
+                                drinkItem.addCreativeVariants(drinkStacks);
+                                drinkStacks.forEach(output::accept);
                             } else {
                                 output.accept(registeredItem);
                             }
@@ -489,6 +495,11 @@ public final class CreativeTabForestry {
                     List<ItemStack> frames = new ArrayList<>();
                     industrialFrame.addCreativeItems(frames);
                     frames.forEach(output::accept);
+                    
+                } else if (registeredItem instanceof ItemDrink drinkItem) {
+                    List<ItemStack> drinkStacks = new ArrayList<>();
+                    drinkItem.addCreativeVariants(drinkStacks);
+                    drinkStacks.forEach(output::accept);
 
                 } else {
                     output.accept(registeredItem);

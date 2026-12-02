@@ -6,7 +6,6 @@ import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.food.drinks.CocktailLiquid;
 import dragonshoard.forestry.food.drinks.ICocktailIngredient;
 import dragonshoard.forestry.food.drinks.ICocktailIngredientProvider;
-import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.forestry.core.fluids.FluidType;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 
@@ -151,7 +150,7 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        ExtraTrees.instance.getModId(),
+                        Constants.EXTRA_TREES_MOD_ID,
                         "Alcohol",
                         this.name()
                 ),
