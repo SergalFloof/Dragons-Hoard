@@ -22,8 +22,14 @@ import net.minecraft.client.gui.screens.MenuScreens;
 
 import dragonshoard.forestry.apiculture.VillageCreationApiculture;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyFrame;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyHatchery;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyMutator;
 import dragonshoard.forestry.apiculture.gui.ContainerAlvearyStimulator;
 import dragonshoard.forestry.apiculture.gui.GuiAlveary;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyFrame;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyHatchery;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyMutator;
 import dragonshoard.forestry.apiculture.gui.GuiAlvearyStimulator;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
 import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
@@ -445,6 +451,32 @@ public class Forestry {
 				MenuScreens.<ContainerAlvearyStimulator, GuiAlvearyStimulator>register(
 				        MenuRegistry.ALVEARY_STIMULATOR.get(),
 				        (menu, inventory, title) -> new GuiAlvearyStimulator(
+				                inventory,
+				                menu.getTile(),
+				                menu
+				        )
+				);
+				MenuScreens.<ContainerAlvearyFrame, GuiAlvearyFrame>register(
+				        MenuRegistry.ALVEARY_FRAME.get(),
+				        (menu, inventory, title) -> new GuiAlvearyFrame(
+				                inventory,
+				                menu.getTile(),
+				                menu
+				        )
+				);
+
+				MenuScreens.<ContainerAlvearyHatchery, GuiAlvearyHatchery>register(
+				        MenuRegistry.ALVEARY_HATCHERY.get(),
+				        (menu, inventory, title) -> new GuiAlvearyHatchery(
+				                inventory,
+				                menu.getTile(),
+				                menu
+				        )
+				);
+
+				MenuScreens.<ContainerAlvearyMutator, GuiAlvearyMutator>register(
+				        MenuRegistry.ALVEARY_MUTATOR.get(),
+				        (menu, inventory, title) -> new GuiAlvearyMutator(
 				                inventory,
 				                menu.getTile(),
 				                menu

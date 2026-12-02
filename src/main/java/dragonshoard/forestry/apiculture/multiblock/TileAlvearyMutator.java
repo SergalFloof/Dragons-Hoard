@@ -9,7 +9,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyMutator;
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -18,9 +20,11 @@ import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.api.multiblock.IAlvearyComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyMutator;
 import dragonshoard.forestry.apiculture.inventory.AlvearyMutationHandler;
 import dragonshoard.forestry.apiculture.inventory.InventoryAlvearyMutator;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class TileAlvearyMutator extends TileAlveary
         implements IAlvearyComponent.BeeModifier,
@@ -59,14 +63,41 @@ public class TileAlvearyMutator extends TileAlveary
 
     @Nullable
     @Override
+    @OnlyIn(Dist.CLIENT)
     public AbstractContainerScreen<?> getGui(Player player, int data) {
-        return null;
+    	ContainerAlvearyMutator container = new ContainerAlvearyMutator(
+                MenuRegistry.ALVEARY_MUTATOR.get(),
+                player.containerMenu.containerId,
+                player.getInventory(),
+                this
+        );
+
+        return new GuiAlvearyMutator(
+                player.getInventory(),
+                this,
+                container
+        );
     }
 
     @Nullable
     @Override
     public AbstractContainerMenu getContainer(Player player, int data) {
-        return null;
+        return getContainer(player, player.containerMenu.containerId, data);
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu getContainer(
+            Player player,
+            int containerId,
+            int data) {
+
+        return new ContainerAlvearyMutator(
+                MenuRegistry.ALVEARY_MUTATOR.get(),
+                containerId,
+                player.getInventory(),
+                this
+        );
     }
 
     private static class MutatorBeeModifier extends DefaultBeeModifier {

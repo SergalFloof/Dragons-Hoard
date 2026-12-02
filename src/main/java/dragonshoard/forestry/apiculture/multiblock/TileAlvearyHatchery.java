@@ -11,7 +11,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyHatchery;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
@@ -21,9 +23,11 @@ import dragonshoard.forestry.api.apiculture.IBeeModifier;
 import dragonshoard.forestry.api.multiblock.IAlvearyComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyHatchery;
 import dragonshoard.forestry.apiculture.inventory.InventoryAlvearyHatchery;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import dragonshoard.forestry.core.machines.transfer.TransferRequest;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class TileAlvearyHatchery extends TileAlveary
         implements IAlvearyComponent.Active,
@@ -111,13 +115,40 @@ public class TileAlvearyHatchery extends TileAlveary
 
     @Nullable
     @Override
+    @OnlyIn(Dist.CLIENT)
     public AbstractContainerScreen<?> getGui(Player player, int data) {
-        return null;
+    	ContainerAlvearyHatchery container = new ContainerAlvearyHatchery(
+                MenuRegistry.ALVEARY_FRAME.get(),
+                player.containerMenu.containerId,
+                player.getInventory(),
+                this
+        );
+
+        return new GuiAlvearyHatchery(
+                player.getInventory(),
+                this,
+                container
+        );
     }
 
     @Nullable
     @Override
     public AbstractContainerMenu getContainer(Player player, int data) {
-        return null;
+        return getContainer(player, player.containerMenu.containerId, data);
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu getContainer(
+            Player player,
+            int containerId,
+            int data) {
+
+        return new ContainerAlvearyHatchery(
+                MenuRegistry.ALVEARY_HATCHERY.get(),
+                containerId,
+                player.getInventory(),
+                this
+        );
     }
 }

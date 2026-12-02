@@ -11,7 +11,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import dragonshoard.forestry.apiculture.gui.GuiAlvearyFrame;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
@@ -26,8 +28,10 @@ import dragonshoard.forestry.api.multiblock.IAlvearyController;
 import dragonshoard.forestry.api.multiblock.IAlvearyComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyFrame;
 import dragonshoard.forestry.apiculture.inventory.InventoryAlvearyFrame;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
+import dragonshoard.forestry.registration.MenuRegistry;
 
 public class TileAlvearyFrame extends TileAlveary
         implements IAlvearyComponent.BeeModifier,
@@ -67,14 +71,41 @@ public class TileAlvearyFrame extends TileAlveary
 
     @Nullable
     @Override
+    @OnlyIn(Dist.CLIENT)
     public AbstractContainerScreen<?> getGui(Player player, int data) {
-        return null;
+        ContainerAlvearyFrame container = new ContainerAlvearyFrame(
+                MenuRegistry.ALVEARY_FRAME.get(),
+                player.containerMenu.containerId,
+                player.getInventory(),
+                this
+        );
+
+        return new GuiAlvearyFrame(
+                player.getInventory(),
+                this,
+                container
+        );
     }
 
     @Nullable
     @Override
     public AbstractContainerMenu getContainer(Player player, int data) {
-        return null;
+        return getContainer(player, player.containerMenu.containerId, data);
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu getContainer(
+            Player player,
+            int containerId,
+            int data) {
+
+        return new ContainerAlvearyFrame(
+                MenuRegistry.ALVEARY_FRAME.get(),
+                containerId,
+                player.getInventory(),
+                this
+        );
     }
 
     @Nullable

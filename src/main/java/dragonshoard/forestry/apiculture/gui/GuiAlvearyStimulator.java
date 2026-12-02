@@ -18,7 +18,7 @@ public class GuiAlvearyStimulator
             ContainerAlvearyStimulator container) {
 
         super(
-                Constants.TEXTURE_PATH_GUI + "/stimulator.png",
+                Constants.TEXTURE_PATH_GUI + "/guistimulator.png",
                 container,
                 inventory,
                 Component.empty(),

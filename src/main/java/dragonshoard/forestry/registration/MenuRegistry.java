@@ -31,8 +31,14 @@ import dragonshoard.forestry.core.items.ItemGenesis;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyFrame;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyHatchery;
+import dragonshoard.forestry.apiculture.gui.ContainerAlvearyMutator;
 import dragonshoard.forestry.apiculture.gui.ContainerAlvearyStimulator;
 import dragonshoard.forestry.apiculture.gui.ContainerBeeHousing;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFrame;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHatchery;
+import dragonshoard.forestry.apiculture.multiblock.TileAlvearyMutator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStimulator;
 import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
 import dragonshoard.forestry.energy.gui.ContainerEngineBiogas;
@@ -84,6 +90,15 @@ public final class MenuRegistry {
     
     public static final RegistryObject<MenuType<ContainerAlvearyStimulator>> ALVEARY_STIMULATOR =
             register("alveary_stimulator", MenuRegistry::createAlvearyStimulator);
+    
+    public static final RegistryObject<MenuType<ContainerAlvearyFrame>> ALVEARY_FRAME =
+            register("alveary_frame", MenuRegistry::createAlvearyFrame);
+
+    public static final RegistryObject<MenuType<ContainerAlvearyHatchery>> ALVEARY_HATCHERY =
+            register("alveary_hatchery", MenuRegistry::createAlvearyHatchery);
+
+    public static final RegistryObject<MenuType<ContainerAlvearyMutator>> ALVEARY_MUTATOR =
+            register("alveary_mutator", MenuRegistry::createAlvearyMutator);
 
     public static final RegistryObject<MenuType<ContainerBeeHousing>> APIARY =
             register("apiary", MenuRegistry::createApiary);
@@ -227,6 +242,54 @@ public final class MenuRegistry {
 
         return new ContainerAlvearyStimulator(
                 ALVEARY_STIMULATOR.get(),
+                containerId,
+                playerInventory,
+                tile
+        );
+    }
+    
+    private static ContainerAlvearyFrame createAlvearyFrame(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer) {
+
+        TileAlvearyFrame tile =
+                getTile(playerInventory, buffer, TileAlvearyFrame.class);
+
+        return new ContainerAlvearyFrame(
+                ALVEARY_FRAME.get(),
+                containerId,
+                playerInventory,
+                tile
+        );
+    }
+
+    private static ContainerAlvearyHatchery createAlvearyHatchery(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer) {
+
+        TileAlvearyHatchery tile =
+                getTile(playerInventory, buffer, TileAlvearyHatchery.class);
+
+        return new ContainerAlvearyHatchery(
+                ALVEARY_HATCHERY.get(),
+                containerId,
+                playerInventory,
+                tile
+        );
+    }
+
+    private static ContainerAlvearyMutator createAlvearyMutator(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer) {
+
+        TileAlvearyMutator tile =
+                getTile(playerInventory, buffer, TileAlvearyMutator.class);
+
+        return new ContainerAlvearyMutator(
+                ALVEARY_MUTATOR.get(),
                 containerId,
                 playerInventory,
                 tile
