@@ -28,6 +28,7 @@ import dragonshoard.forestry.apiculture.items.ItemHabitatLocator;
 import dragonshoard.forestry.apiculture.items.ItemHiveFrame;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
 import dragonshoard.forestry.apiculture.items.ItemImprinter;
+import dragonshoard.forestry.apiculture.items.ItemIndustrialHiveFrame;
 import dragonshoard.forestry.apiculture.items.ItemPollenCluster;
 import dragonshoard.forestry.apiculture.items.ItemPropolis;
 import dragonshoard.forestry.apiculture.items.ItemSmoker;
@@ -333,6 +334,8 @@ public final class ItemRegistration {
     public static final RegistryObject<Item> FRAME_CLAY =
             register("frame_clay",
                     () -> new ItemHiveFrame(BeeFrameType.CLAY));
+    public static final RegistryObject<Item> FRAME_INDUSTRIAL =
+            register("frame_industrial", ItemIndustrialHiveFrame::new);
 
     /* Apiculture: Resources */
 

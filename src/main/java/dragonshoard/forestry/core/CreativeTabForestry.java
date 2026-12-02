@@ -29,6 +29,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
+import dragonshoard.forestry.apiculture.items.ItemIndustrialHiveFrame;
 import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
 import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
 import dragonshoard.forestry.core.items.ItemOverlay;
@@ -484,6 +485,10 @@ public final class CreativeTabForestry {
                         stack.setDamageValue(color.ordinal());
                         output.accept(stack);
                     }
+                } else if (registeredItem instanceof ItemIndustrialHiveFrame industrialFrame) {
+                    List<ItemStack> frames = new ArrayList<>();
+                    industrialFrame.addCreativeItems(frames);
+                    frames.forEach(output::accept);
 
                 } else {
                     output.accept(registeredItem);
