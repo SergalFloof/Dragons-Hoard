@@ -101,13 +101,15 @@ public class AnalystPageBeeProducts extends Control
 
         products.putAll(genome.getPrimary().getProductChances());
 
-        genome.getSecondary().getProductChances().forEach(
-                (stack, chance) -> products.merge(
-                        stack,
-                        chance,
-                        Float::sum
-                )
-        );
+        for (Map.Entry<ItemStack, Float> entry :
+                genome.getSecondary().getProductChances().entrySet()) {
+
+            products.merge(
+                    entry.getKey(),
+                    entry.getValue(),
+                    Float::sum
+            );
+        }
 
         if (!products.isEmpty()) {
             new ControlTextCentered(

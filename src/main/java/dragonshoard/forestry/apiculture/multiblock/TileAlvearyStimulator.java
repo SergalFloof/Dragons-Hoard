@@ -14,7 +14,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -53,8 +52,8 @@ IMultiblockComponent.HasInventory {
     private static final String TAG_POWERED = "StimulatorPowered";
     private static final String TAG_CIRCUITS = "StimulatorCircuits";
 
-    private static final IBeeListener BEE_LISTENER =
-            new DefaultBeeListener();
+    private final IBeeListener beeListener =
+            new StimulatorBeeListener();
 
     private final InventoryAlvearyStimulator inventory;
     private final EnergyManager energyManager;
@@ -100,7 +99,7 @@ IMultiblockComponent.HasInventory {
 
     @Override
     public IBeeListener getBeeListener() {
-        return BEE_LISTENER;
+        return beeListener;
     }
 
     /* Updating */
@@ -194,7 +193,7 @@ IMultiblockComponent.HasInventory {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
 
         energyManager.writeToNBT(tag);
@@ -354,6 +353,9 @@ IMultiblockComponent.HasInventory {
 
             return false;
         }
+    }
+    
+    private class StimulatorBeeListener extends DefaultBeeListener {
 
         @Override
         public void wearOutEquipment(int amount) {

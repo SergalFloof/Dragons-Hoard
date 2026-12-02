@@ -3,9 +3,12 @@ package dragonshoard.forestry.apiculture.multiblock;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,8 +36,8 @@ public class TileAlvearyTransmission extends TileAlveary
     private static final int ENERGY_CAPACITY = 10_000;
     private static final int MAX_OUTPUT = 500;
 
-    private final EnergyStorage energyStorage =
-            new EnergyStorage(ENERGY_CAPACITY);
+    private final TransmissionEnergyStorage energyStorage =
+            new TransmissionEnergyStorage(ENERGY_CAPACITY);
 
     private LazyOptional<IEnergyStorage> energyCapability =
             LazyOptional.of(() -> energyStorage);
@@ -155,7 +158,7 @@ public class TileAlvearyTransmission extends TileAlveary
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
 
         tag.putInt(
@@ -174,5 +177,26 @@ public class TileAlvearyTransmission extends TileAlveary
     public void reviveCaps() {
         super.reviveCaps();
         energyCapability = LazyOptional.of(() -> energyStorage);
+    }
+    
+    private static class TransmissionEnergyStorage extends EnergyStorage {
+
+        public TransmissionEnergyStorage(int capacity) {
+            super(capacity);
+        }
+
+        public void setEnergy(int energy) {
+            this.energy = Math.max(0, Math.min(energy, capacity));
+        }
+    }
+    
+    @Override
+    public AbstractContainerScreen<?> getGui(Player player, int data) {
+        return null;
+    }
+
+    @Override
+    public AbstractContainerMenu getContainer(Player player, int data) {
+        return null;
     }
 }

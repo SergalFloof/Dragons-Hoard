@@ -920,6 +920,10 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.SEED), 0.10f);
         }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -974,7 +978,9 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.40f)
                     .addProduct(new ItemStack(Items.SUGAR), 0.10f);
         }
-
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
         @Override
         protected void registerMutations() {
             registerMutation(VALIANT, DILIGENT, 15);
@@ -986,6 +992,10 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.40f)
                     .addProduct(new ItemStack(Items.SUGAR), 0.20f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1059,6 +1069,10 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.MILK), 0.10f);
         }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -1072,6 +1086,10 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.COFFEE), 0.08f);
         }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -1084,6 +1102,10 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.WHEATEN), 0.30f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.CITRUS), 0.10f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1469,6 +1491,14 @@ public enum BeeDefinition implements IBeeDefinition {
     
     ROCK(BeeBranchDefinition.ROCKY, "saxum", true,
             new Color(0xa8a8a8), new Color(0x999999)) {
+    	
+    	@Override
+    	protected void registerMutations() {
+    	    // No mutations. Basalt is obtained through other means.
+    	}
+    	@Override
+    	protected void setAlleles(IAllele[] template) {
+    	}
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
@@ -1480,6 +1510,9 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1548,7 +1581,11 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(new ItemStack(Items.COPPER_INGOT), 0.06f)
-                    .addSpecialty(EnumHoneyComb.COPPER.get(1), 0.06f);
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.COPPER), 0.06f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1563,7 +1600,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.TIN.get(1), 0.06f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.TIN), 0.06f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1579,7 +1619,10 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(new ItemStack(Items.IRON_INGOT), 0.05f)
-                    .addSpecialty(EnumHoneyComb.IRON.get(1), 0.05f);
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.IRON), 0.05f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1594,7 +1637,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.LEAD.get(1), 0.05f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.LEAD), 0.05f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1609,7 +1655,11 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.ZINC.get(1), 0.05f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.ZINC), 0.05f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1624,7 +1674,11 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.TITANIUM.get(1), 0.02f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.TITANIUM), 0.02f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1638,7 +1692,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.TUNGSTEN.get(1), 0.01f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.TUNGSTEN), 0.01f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1652,7 +1709,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.NICKEL.get(1), 0.05f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.NICKEL), 0.05f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1668,6 +1728,9 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.ELECTRUM), 0.06f);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -1680,6 +1743,9 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.INVAR), 0.06f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1694,6 +1760,9 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.BRONZE), 0.06f);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -1706,6 +1775,9 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.BRASS), 0.06f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1720,6 +1792,9 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.STEEL), 0.06f);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -1733,7 +1808,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.GOLD.get(1), 0.02f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.GOLD), 0.02f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1750,7 +1828,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.SILVER.get(1), 0.02f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.SILVER), 0.02f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1767,7 +1848,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.PLATINUM.get(1), 0.01f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.PLATINUM), 0.01f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1781,7 +1865,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.LAPIS.get(1), 0.05f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.LAPIS), 0.05f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1795,7 +1882,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.EMERALD.get(1), 0.04f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.EMERALD), 0.04f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1809,7 +1899,11 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            .addSpecialty(EnumHoneyComb.RUBY.get(1), 0.03f);
+            .addSpecialty(getHoneyComb(EnumHoneyComb.RUBY), 0.03f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1823,7 +1917,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-        	.addSpecialty(EnumHoneyComb.SAPPHIRE.get(1), 0.03f);
+        	.addSpecialty(getHoneyComb(EnumHoneyComb.SAPPHIRE), 0.03f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1837,7 +1934,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-        	.addSpecialty(EnumHoneyComb.DIAMOND.get(1), 0.01f);
+        	.addSpecialty(getHoneyComb(EnumHoneyComb.DIAMOND), 0.01f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1851,6 +1951,9 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1936,7 +2039,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            		  .addSpecialty(EnumHoneyComb.COAL.get(1), 0.08f);
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.COAL), 0.08f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1951,7 +2057,10 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.20f)
-            		  .addSpecialty(EnumHoneyComb.RESIN.get(1), 0.05f);
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.RESIN), 0.05f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1962,6 +2071,13 @@ public enum BeeDefinition implements IBeeDefinition {
     
     DISTILLED(BeeBranchDefinition.REFINED, "distilli", false,
             new Color(0x356356), new Color(0xffdc16)) {
+    	@Override
+    	protected void registerMutations() {
+    	    // No mutations. Basalt is obtained through other means.
+    	}
+    	@Override
+    	protected void setAlleles(IAllele[] template) {
+    	}
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f);
@@ -1976,6 +2092,9 @@ public enum BeeDefinition implements IBeeDefinition {
             .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
             .addSpecialty(getHoneyComb(EnumHoneyComb.CREOSOTE), 0.07f)
             .setHasEffect();
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -1993,6 +2112,9 @@ public enum BeeDefinition implements IBeeDefinition {
             .addSpecialty(getHoneyComb(EnumHoneyComb.LATEX), 0.05f)
             .setHasEffect();
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -2008,6 +2130,14 @@ public enum BeeDefinition implements IBeeDefinition {
                     .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
                     .setHumidity(EnumHumidity.DAMP);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
+        @Override
+        protected void registerMutations() {
+            // No mutations. Basalt is obtained through other means.
+        }
+        
 
         @Override
         protected boolean isSecret() {
@@ -2024,6 +2154,9 @@ public enum BeeDefinition implements IBeeDefinition {
                     .addSpecialty(getHoneyComb(EnumHoneyComb.CLAY), 0.20f)
                     .setHumidity(EnumHumidity.DAMP);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -2039,6 +2172,9 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies
                     .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.30f)
                     .setHumidity(EnumHumidity.DAMP);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2057,6 +2193,9 @@ public enum BeeDefinition implements IBeeDefinition {
                     .addSpecialty(new ItemStack(Items.WHITE_DYE), 0.10f)
                     .setHumidity(EnumHumidity.DAMP);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -2072,6 +2211,16 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(
                     getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
         }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
+        
+        @Override
+        protected void registerMutations() {
+            // No mutations. Basalt is obtained through other means.
+        }
+        
 
         @Override
         protected boolean isSecret() {
@@ -2086,6 +2235,9 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies.addProduct(
                     getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -2099,6 +2251,9 @@ public enum BeeDefinition implements IBeeDefinition {
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies.addProduct(
                     getHoneyComb(EnumHoneyComb.HONEY), 0.30f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2118,6 +2273,9 @@ public enum BeeDefinition implements IBeeDefinition {
                             0.25f)
                     .setHasEffect();
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -2136,12 +2294,18 @@ public enum BeeDefinition implements IBeeDefinition {
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID);
         }
+        
 
         @Override
         protected void setAlleles(IAllele[] template) {
             AlleleHelper.getInstance().set(
                     template, EnumBeeChromosome.EFFECT,
                     AlleleEffects.effectAggressive);
+        }
+        
+        @Override
+        protected void registerMutations() {
+            // No mutations. Basalt is obtained through other means.
         }
 
         @Override
@@ -2160,6 +2324,9 @@ public enum BeeDefinition implements IBeeDefinition {
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID);
         }
+        @Override
+        protected void setAlleles(IAllele[] template) {
+        }
 
         @Override
         protected void registerMutations() {
@@ -2175,10 +2342,13 @@ public enum BeeDefinition implements IBeeDefinition {
             beeSpecies
                     .addProduct(getHoneyComb(EnumHoneyComb.SIMMERING), 0.25f)
                     .setNocturnal()
-                    .addSpecialty(EnumHoneyComb.BLAZE.get(1), 0.10f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.BLAZE), 0.10f)
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID)
                     .setHasEffect();
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2193,7 +2363,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.GLOWSTONE.get(1), 0.15f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.GLOWSTONE), 0.15f)
                     .setNocturnal()
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID);
@@ -2218,9 +2388,12 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2233,7 +2406,7 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xb82eb5), new Color(0x069764)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.SILKY.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f);
         }
 
         @Override
@@ -2256,7 +2429,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.VENOMOUS), 0.12f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM)
@@ -2284,9 +2457,12 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2300,7 +2476,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM);
         }
@@ -2325,7 +2501,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.SLIME), 0.12f)
                     .setHasEffect();
         }
@@ -2350,9 +2526,12 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.20f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.20f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2365,10 +2544,13 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.25f)
-                    .addSpecialty(EnumHoneyComb.ACIDIC.get(1), 0.03f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.25f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.ACIDIC), 0.03f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2381,11 +2563,14 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.SILKY.get(1), 0.20f)
-                    .addSpecialty(EnumHoneyComb.ACIDIC.get(1), 0.16f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.SILKY), 0.20f)
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.ACIDIC), 0.16f)
                     .setHumidity(EnumHumidity.DAMP)
                     .setTemperature(EnumTemperature.WARM)
                     .setHasEffect();
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2398,7 +2583,10 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff4545), new Color(0xffdc16)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.REDSTONE.get(1), 0.10f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.REDSTONE), 0.10f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2410,7 +2598,10 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xe835c7), new Color(0xffdc16)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.REDSTONE.get(1), 0.12f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.REDSTONE), 0.12f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2423,7 +2614,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.REDSTONE.get(1), 0.20f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.REDSTONE), 0.20f)
                     .setHasEffect();
         }
 
@@ -2447,7 +2638,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.FROZEN.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.FROZEN), 0.25f)
                     .setTemperature(EnumTemperature.ICY);
         }
 
@@ -2471,7 +2662,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.FROZEN.get(1), 0.20f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.FROZEN), 0.20f)
                     .addSpecialty(getHoneyComb(EnumHoneyComb.GLACIAL), 0.10f)
                     .setTemperature(EnumTemperature.ICY);
         }
@@ -2497,11 +2688,14 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.STONE.get(1), 0.05f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.05f)
                     .setNocturnal()
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID)
-                    .addSpecialty(EnumHoneyComb.SHADOW.get(1), 0.05f);
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.SHADOW), 0.05f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2514,10 +2708,13 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.STONE.get(1), 0.10f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.10f)
                     .setNocturnal()
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2530,7 +2727,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.STONE.get(1), 0.25f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.STONE), 0.25f)
                     .setNocturnal()
                     .setTemperature(EnumTemperature.HELLISH)
                     .setHumidity(EnumHumidity.ARID)
@@ -2556,8 +2753,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff0000), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.RED.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.RED), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2569,8 +2769,12 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xffdd00), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.YELLOW.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.YELLOW), 0.25f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2582,8 +2786,12 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x0022ff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.BLUE.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.BLUE), 0.25f);
+        }
+        
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2595,8 +2803,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x009900), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.GREEN.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.GREEN), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2608,8 +2819,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x575757), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.BLACK.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.BLACK), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2621,8 +2835,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xffffff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.WHITE.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.WHITE), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2635,8 +2852,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x5c350f), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.BROWN.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.BROWN), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2649,8 +2869,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff9d00), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.ORANGE.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.ORANGE), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2662,8 +2885,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x00ffe5), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.CYAN.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.CYAN), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2675,8 +2901,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xae00ff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.PURPLE.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.PURPLE), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2688,8 +2917,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xbababa), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.GRAY.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.GRAY), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2701,8 +2933,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x009dff), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.LIGHTBLUE.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.LIGHTBLUE), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2714,8 +2949,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff80df), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.PINK.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.PINK), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2727,8 +2965,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0x00ff08), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.LIMEGREEN.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.LIMEGREEN), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2741,8 +2982,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xff00cc), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.MAGENTA.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.MAGENTA), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2754,8 +2998,11 @@ public enum BeeDefinition implements IBeeDefinition {
             new Color(0xc9c9c9), new Color(0x8cff00)) {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
-            beeSpecies.addProduct(EnumHoneyComb.HONEY.get(1), 0.75f)
-            		  .addSpecialty(EnumHoneyComb.LIGHTGRAY.get(1), 0.25f);
+            beeSpecies.addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.75f)
+            		  .addSpecialty(getHoneyComb(EnumHoneyComb.LIGHTGRAY), 0.25f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
@@ -2793,7 +3040,7 @@ public enum BeeDefinition implements IBeeDefinition {
         @Override
         protected void setSpeciesProperties(IAlleleBeeSpeciesBuilder beeSpecies) {
             beeSpecies
-                    .addProduct(EnumHoneyComb.HONEY.get(1), 0.30f)
+                    .addProduct(getHoneyComb(EnumHoneyComb.HONEY), 0.30f)
                     .addSpecialty(
                             ((ItemPollenCluster) ItemRegistration.POLLEN.get())
                                     .get(EnumPollenCluster.NORMAL, 1),
@@ -2801,7 +3048,10 @@ public enum BeeDefinition implements IBeeDefinition {
                     )
                     .setIsNotCounted()
                     .setHasEffect()
-                    .addSpecialty(EnumHoneyComb.PURPLE.get(1), 0.15f);
+                    .addSpecialty(getHoneyComb(EnumHoneyComb.PURPLE), 0.15f);
+        }
+        @Override
+        protected void setAlleles(IAllele[] template) {
         }
 
         @Override
