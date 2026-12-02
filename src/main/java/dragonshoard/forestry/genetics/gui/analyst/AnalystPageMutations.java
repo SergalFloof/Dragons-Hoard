@@ -1,7 +1,5 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
-import dragonshoard.binnie.core.integration.extrabees.ExtraBeesIntegration;
-
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
@@ -12,6 +10,7 @@ import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
+import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -20,15 +19,16 @@ import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.EnumColor;
-import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
 
 import dragonshoard.forestry.registration.BlockRegistration;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
@@ -327,50 +327,73 @@ public class AnalystPageMutations extends Control implements ITitledWidget {
         return EnumColor.DARK_RED;
     }
 
-    protected ItemStack getHive(IAlleleSpecies speciesCurrent) {
 
-        if (ExtraBeesIntegration.isLoaded()) {
-            ItemStack hive = ExtraBeesIntegration.getHive(speciesCurrent);
+protected ItemStack getHive(IAlleleSpecies speciesCurrent) {
 
-            if (!hive.isEmpty()) {
-                return hive;
-            }
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Forest.getAllele()) {
-            return createHiveStack(1);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Meadows.getAllele()) {
-            return createHiveStack(2);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Modest.getAllele()) {
-            return createHiveStack(3);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Tropical.getAllele()) {
-            return createHiveStack(4);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Ended.getAllele()) {
-            return createHiveStack(5);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Wintry.getAllele()) {
-            return createHiveStack(6);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Marshy.getAllele()) {
-            return createHiveStack(7);
-        }
-
-        if (speciesCurrent == ForestryAllele.BeeSpecies.Steadfast.getAllele()) {
-            return new ItemStack(Blocks.CHEST);
-        }
-
-        return ItemStack.EMPTY;
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Forest.getAllele()) {
+        return createHiveStack(HiveType.FOREST);
     }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Meadows.getAllele()) {
+        return createHiveStack(HiveType.MEADOWS);
+    }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Modest.getAllele()) {
+        return createHiveStack(HiveType.DESERT);
+    }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Tropical.getAllele()) {
+        return createHiveStack(HiveType.JUNGLE);
+    }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Ended.getAllele()) {
+        return createHiveStack(HiveType.END);
+    }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Wintry.getAllele()) {
+        return createHiveStack(HiveType.SNOW);
+    }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Marshy.getAllele()) {
+        return createHiveStack(HiveType.SWAMP);
+    }
+
+    // Migrated ExtraBees species
+    if (speciesCurrent == BeeDefinition.WATER.getIndividual().getGenome().getPrimary()) {
+        return createHiveStack(HiveType.WATER);
+    }
+
+    if (speciesCurrent == BeeDefinition.ROCK.getIndividual().getGenome().getPrimary()) {
+        return createHiveStack(HiveType.ROCK);
+    }
+
+    if (speciesCurrent == BeeDefinition.BASALT.getIndividual().getGenome().getPrimary()) {
+        return createHiveStack(HiveType.NETHER);
+    }
+
+    if (speciesCurrent == BeeDefinition.MARBLE.getIndividual().getGenome().getPrimary()) {
+        return createHiveStack(HiveType.MARBLE);
+    }
+
+    if (speciesCurrent == ForestryAllele.BeeSpecies.Steadfast.getAllele()) {
+        return new ItemStack(Blocks.CHEST);
+    }
+
+    return ItemStack.EMPTY;
+}
+
+private static ItemStack createHiveStack(HiveType type) {
+    ItemStack stack = new ItemStack(BlockRegistration.BEEHIVES.get());
+
+    stack.setDamageValue(type.ordinal());
+
+    CompoundTag stateTag = new CompoundTag();
+    stateTag.putString("hive", type.getSerializedName());
+
+    stack.getOrCreateTag().put("BlockStateTag", stateTag);
+
+    return stack;
+}
 
     private static ItemStack createHiveStack(int variant) {
         ItemStack stack = new ItemStack(BlockRegistration.BEEHIVES.get());
