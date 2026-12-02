@@ -40,7 +40,6 @@ public class Config {
     public static final String CATEGORY_FLUIDS = "fluids";
     public static final String CATEGORY_FARM = "farm";
  // Binnie module settings
-    public static boolean extraBees = true;
     public static boolean extraTrees = true;
 
     private static final String[] GAME_MODES = {
@@ -229,7 +228,6 @@ public class Config {
         forceRetrogen = COMMON.forceRetrogen.get();
         
      // Binnie module settings
-        extraBees = COMMON.extraBees.get();
         extraTrees = COMMON.extraTrees.get();
 
         if (forceRetrogen) {
@@ -479,7 +477,6 @@ public class Config {
         private final ForgeConfigSpec.BooleanValue generateTinOre;
         
      // Binnie module settings
-        private final ForgeConfigSpec.BooleanValue extraBees;
         private final ForgeConfigSpec.BooleanValue extraTrees;
 
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionBlacklist;
@@ -763,9 +760,6 @@ public class Config {
             );
             
             builder.push("modules");
-
-            builder.comment("Enables the Extra Bees module.");
-            extraBees = builder.define("extraBees", true);
 
             builder.comment("Enables the Extra Trees module.");
             extraTrees = builder.define("extraTrees", true);

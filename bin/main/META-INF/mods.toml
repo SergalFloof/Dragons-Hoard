@@ -52,13 +52,6 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.dragons_hoard]]
-modId="extrabees"
-mandatory=true
-versionRange="[0.2.0,)"
-ordering="AFTER"
-side="BOTH"
-
-[[dependencies.dragons_hoard]]
 modId="extratrees"
 mandatory=true
 versionRange="[0.2.0,)"
