@@ -118,11 +118,11 @@ public class TileAlvearyHatchery extends TileAlveary
     @OnlyIn(Dist.CLIENT)
     public AbstractContainerScreen<?> getGui(Player player, int data) {
     	ContainerAlvearyHatchery container = new ContainerAlvearyHatchery(
-                MenuRegistry.ALVEARY_FRAME.get(),
-                player.containerMenu.containerId,
-                player.getInventory(),
-                this
-        );
+    	        MenuRegistry.ALVEARY_HATCHERY.get(),
+    	        player.containerMenu.containerId,
+    	        player.getInventory(),
+    	        this
+    	);
 
         return new GuiAlvearyHatchery(
                 player.getInventory(),
