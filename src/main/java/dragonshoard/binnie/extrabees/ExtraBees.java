@@ -1,11 +1,8 @@
 
 package dragonshoard.binnie.extrabees;
 
-import dragonshoard.binnie.extrabees.modules.ModuleCore;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesClientProxy;
 import dragonshoard.binnie.extrabees.proxy.ExtraBeesCommonProxy;
-import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockEntityRegistration;
-import dragonshoard.binnie.extrabees.registration.ExtraBeesBlockRegistration;
 import dragonshoard.binnie.extrabees.utils.config.ConfigHandler;
 import dragonshoard.binnie.extrabees.utils.config.ConfigurationMain;
 import dragonshoard.forestry.core.config.TemporaryModDisable;
@@ -57,15 +54,14 @@ public class ExtraBees extends BlankModuleContainer {
 
         instance = this;
         
-        ExtraBeesBlockRegistration.register(modEventBus);
-        ExtraBeesBlockEntityRegistration.register(modEventBus);
+     
 
         proxy = DistExecutor.safeRunForDist(
                 () -> ExtraBeesClientProxy::new,
                 () -> ExtraBeesCommonProxy::new
         );
 
-        MinecraftForge.EVENT_BUS.register(ModuleCore.class);
+       
 
         registerLifecycle(modEventBus);
         modEventBus.addListener(this::onExtraBeesCommonSetup);
