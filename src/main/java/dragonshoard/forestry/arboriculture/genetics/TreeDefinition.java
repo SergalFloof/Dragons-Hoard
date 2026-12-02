@@ -173,7 +173,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
     },
 
-    Lime(TreeBranchDefinition.TILIA, "silverLime", "pendula", true,
+    SilverLime(TreeBranchDefinition.TILIA, "silverLime", "pendula", true,
             EnumLeafType.DECIDUOUS, new Color(0x5ea107),
             new Color(0x5ea107).brighter(), EnumForestryWoodType.LIME) {
         @Override
@@ -229,7 +229,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         @Override
         protected void registerMutations() {
-            registerMutation(Lime, Cherry, 10);
+            registerMutation(SilverLime, Cherry, 10);
         }
 
         @Override
@@ -264,7 +264,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         @Override
         protected void registerMutations() {
-            registerMutation(Walnut, Lime, 10);
+            registerMutation(Walnut, SilverLime, 10);
             registerMutation(Walnut, Cherry, 10);
         }
 
@@ -300,8 +300,8 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         @Override
         protected void registerMutations() {
-            registerMutation(Lime, Oak, 10);
-            registerMutation(Lime, Birch, 10);
+            registerMutation(SilverLime, Oak, 10);
+            registerMutation(SilverLime, Birch, 10);
         }
 
         @Override
@@ -334,7 +334,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         @Override
         protected void registerMutations() {
-            registerMutation(Lime, Cherry, 5);
+            registerMutation(SilverLime, Cherry, 5);
         }
 
         @Override
@@ -989,11 +989,11 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
                     .restrictTemperature(EnumTemperature.WARM, EnumTemperature.HOT)
                     .restrictHumidity(EnumHumidity.DAMP);
 
-            registerMutation(Oak, Lime, 10)
+            registerMutation(Oak, SilverLime, 10)
                     .restrictTemperature(EnumTemperature.WARM, EnumTemperature.HOT)
                     .restrictHumidity(EnumHumidity.DAMP);
 
-            registerMutation(Lime, Birch, 10)
+            registerMutation(SilverLime, Birch, 10)
                     .restrictTemperature(EnumTemperature.WARM, EnumTemperature.HOT)
                     .restrictHumidity(EnumHumidity.DAMP);
         }
@@ -1118,7 +1118,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void registerMutations() {
             registerMutation(Birch, Willow, 5);
             registerMutation(Oak, Willow, 5);
-            registerMutation(Lime, Willow, 5);
+            registerMutation(SilverLime, Willow, 5);
         }
     };
 
