@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "forestry:block/hive/water.1",
-    "side": "forestry:block/hive/water.0"
-  }
-}

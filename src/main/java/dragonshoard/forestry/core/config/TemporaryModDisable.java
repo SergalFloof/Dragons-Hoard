@@ -9,7 +9,6 @@ package dragonshoard.forestry.core.config;
 public final class TemporaryModDisable {
 
 	public static final boolean EXTRA_TREES = true;
-	public static final boolean EXTRA_BEES = true;
 	public static final boolean BINNIE_CORE = true;
 
     private TemporaryModDisable() {

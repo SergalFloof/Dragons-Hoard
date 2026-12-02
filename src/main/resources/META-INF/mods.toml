@@ -17,13 +17,6 @@ authors="A Kobold"
 description="Shared core functionality for Binnie modules."
 
 [[mods]]
-modId="extrabees"
-version="${mod_version}"
-displayName="Extra Bees"
-authors="A Kobold"
-description="Additional bee species and apiculture content."
-
-[[mods]]
 modId="extratrees"
 version="${mod_version}"
 displayName="Extra Trees"

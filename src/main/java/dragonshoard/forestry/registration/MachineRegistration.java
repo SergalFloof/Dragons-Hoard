@@ -27,8 +27,8 @@ public final class MachineRegistration {
 	                Constants.ASSETS, createBlocks(Constants.ASSETS),
 	                Constants.CORE_MOD_ID, createBlocks(Constants.CORE_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createBlocks(Constants.GENETICS_MOD_ID),
-	                Constants.EXTRA_TREES_MOD_ID, createBlocks(Constants.EXTRA_TREES_MOD_ID),
-	                Constants.EXTRA_BEES_MOD_ID, createBlocks(Constants.EXTRA_BEES_MOD_ID)
+	                Constants.EXTRA_TREES_MOD_ID, createBlocks(Constants.EXTRA_TREES_MOD_ID)
+	                
 	        );
 
 	private static final Map<String, DeferredRegister<Item>> ITEMS =
@@ -36,8 +36,8 @@ public final class MachineRegistration {
 	                Constants.ASSETS, createItems(Constants.ASSETS),
 	                Constants.CORE_MOD_ID, createItems(Constants.CORE_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createItems(Constants.GENETICS_MOD_ID),
-	                Constants.EXTRA_TREES_MOD_ID, createItems(Constants.EXTRA_TREES_MOD_ID),
-	                Constants.EXTRA_BEES_MOD_ID, createItems(Constants.EXTRA_BEES_MOD_ID)
+	                Constants.EXTRA_TREES_MOD_ID, createItems(Constants.EXTRA_TREES_MOD_ID)
+	                
 	        );
 
 	private static final Map<String, DeferredRegister<BlockEntityType<?>>> BLOCK_ENTITIES =
@@ -45,8 +45,8 @@ public final class MachineRegistration {
 	                Constants.ASSETS, createBlockEntities(Constants.ASSETS),
 	                Constants.CORE_MOD_ID, createBlockEntities(Constants.CORE_MOD_ID),
 	                Constants.GENETICS_MOD_ID, createBlockEntities(Constants.GENETICS_MOD_ID),
-	                Constants.EXTRA_TREES_MOD_ID, createBlockEntities(Constants.EXTRA_TREES_MOD_ID),
-	                Constants.EXTRA_BEES_MOD_ID, createBlockEntities(Constants.EXTRA_BEES_MOD_ID)
+	                Constants.EXTRA_TREES_MOD_ID, createBlockEntities(Constants.EXTRA_TREES_MOD_ID)
+	               
 	        );
 
 	private static final Map<String,Map<String, RegistryObject<BlockEntityType<TileEntityMachine>>>
