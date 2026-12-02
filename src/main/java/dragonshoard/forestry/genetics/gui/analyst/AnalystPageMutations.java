@@ -395,12 +395,6 @@ private static ItemStack createHiveStack(HiveType type) {
     return stack;
 }
 
-    private static ItemStack createHiveStack(int variant) {
-        ItemStack stack = new ItemStack(BlockRegistration.BEEHIVES.get());
-        stack.setDamageValue(variant);
-        return stack;
-    }
-
     static class ControlUnknownMutation extends Control {
 
         public ControlUnknownMutation(
