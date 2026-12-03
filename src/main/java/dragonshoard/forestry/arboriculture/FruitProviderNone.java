@@ -46,7 +46,7 @@ public class FruitProviderNone implements IFruitProvider {
     }
 
     private final String unlocalizedDescription;
-    private final IFruitFamily family;
+    private IFruitFamily family;
 
     protected int ripeningPeriod = 10;
 
@@ -60,6 +60,11 @@ public class FruitProviderNone implements IFruitProvider {
 
     public IFruitProvider setOverlay(String ident) {
         overlay = overlayTypes.get(ident);
+        return this;
+    }
+    
+    public FruitProviderNone setFamily(IFruitFamily family) {
+        this.family = family;
         return this;
     }
 

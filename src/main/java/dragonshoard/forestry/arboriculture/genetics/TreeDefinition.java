@@ -84,6 +84,7 @@ import dragonshoard.forestry.arboriculture.worldgen.WorldGenWenge;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWillow;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenZebrawood;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
@@ -91,8 +92,11 @@ import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.binnie.extratrees.genetics.EnumSaplingType;
+import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
+import dragonshoard.binnie.extratrees.wood.EnumETLog;
+import dragonshoard.binnie.extratrees.gen.WorldGenApple;
+import dragonshoard.binnie.extratrees.genetics.AlleleETFruitDefinition;
 import dragonshoard.binnie.extratrees.genetics.ETLeafProvider;
-import dragonshoard.binnie.extratrees.wood.WoodProvider;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
 public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRepresentable {
@@ -1125,17 +1129,63 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             registerMutation(Oak, Willow, 5);
             registerMutation(SilverLime, Willow, 5);
         }
+    },
+    OrchardApple(
+            "malus",
+            "domestica",
+            EnumLeafType.DECIDUOUS,
+            new Color(0x09E67E),
+            new Color(0xFF9CF3),
+            EnumSaplingType.Default,
+            EnumETLog.Apple,
+            new Color(0x7B7A7B)
+    ) {
+        @Override
+        public WorldGenBase getWorldGenerator(ITreeGenData tree) {
+            return new WorldGenApple.OrchardApple(tree);
+        }
+
+        @Override
+        protected void setExtraTreeAlleles(AlleleTemplate template) {
+            template.set(
+                    EnumTreeChromosome.FRUITS,
+                    AlleleETFruitDefinition.Apple.getAllele()
+            );
+            template.set(
+                    EnumTreeChromosome.YIELD,
+                    ForestryAllele.Yield.Higher.getAllele()
+            );
+        }
+
+        @Override
+        protected void setSpeciesProperties(
+                IAlleleTreeSpeciesBuilder species
+        ) {
+            species.addFruitFamily(
+                    AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes")
+            );
+            species.addFruitFamily(
+                    AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes")
+            );
+            species.addFruitFamily(ETFruitFamily.CITRUS);
+        }
+
+        @Override
+        public boolean hasFruitLeaves() {
+            return true;
+        }
     };
 
-    public static final TreeDefinition[] VALUES = values();
+	public static final TreeDefinition[] VALUES = values();
 
-    private final TreeBranchDefinition branch;
-    private final IClassification classification;
-    private final IAlleleTreeSpecies species;
-    private final IWoodType woodType;
+	private final TreeBranchDefinition branch;
+	private IClassification classification;
+	private IAlleleTreeSpecies species;
+	private final IWoodType woodType;
+	private final ExtraTreeData extraTreeData;
 
-    private IAllele[] template;
-    private ITreeGenome genome;
+	private IAllele[] template;
+	private ITreeGenome genome;
 
     TreeDefinition(
             TreeBranchDefinition branch,
@@ -1153,6 +1203,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         this.branch = branch;
         this.classification = branch.getBranch();
+        this.extraTreeData = null;
 
         ILeafSpriteProvider leafIconProvider =
                 TreeManager.treeFactory.getLeafIconProvider(
@@ -1195,45 +1246,29 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     }
 
     TreeDefinition(
-            TreeBranchDefinition templateBranch,
-            IClassification classification,
-            String uid,
-            String unlocalizedName,
-            String authority,
-            String unlocalizedDescription,
-            boolean dominant,
+            String branchName,
             String binomial,
-            String modId,
-            ILeafSpriteProvider leafIconProvider,
-            IGermlingModelProvider germlingIconProvider,
-            IWoodProvider woodProvider,
-            ILeafProvider leafProvider,
-            IWoodType woodType
+            EnumLeafType leafType,
+            Color leafColor,
+            Color leafPollinatedColor,
+            EnumSaplingType saplingType,
+            IWoodType woodType,
+            Color woodColor
     ) {
-        this.branch = templateBranch;
-        this.classification = classification;
-
-        IAlleleTreeSpeciesBuilder speciesBuilder =
-                TreeManager.treeFactory.createSpecies(
-                        uid,
-                        unlocalizedName,
-                        authority,
-                        unlocalizedDescription,
-                        dominant,
-                        classification,
-                        binomial,
-                        modId,
-                        leafIconProvider,
-                        germlingIconProvider,
-                        woodProvider,
-                        this,
-                        leafProvider
-                );
-
-        setSpeciesProperties(speciesBuilder);
-
-        this.species = speciesBuilder.build();
+        this.branch = null;
+        this.classification = null;
+        this.species = null;
         this.woodType = woodType;
+
+        this.extraTreeData = new ExtraTreeData(
+                branchName,
+                binomial,
+                leafType,
+                leafColor,
+                leafPollinatedColor,
+                saplingType,
+                woodColor
+        );
     }
     
     protected void setSpeciesProperties(
@@ -1376,12 +1411,24 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     }
 
     public static void initTrees() {
-        for (TreeDefinition tree : values()) {
-            tree.init();
+        initTrees(false);
+    }
+
+    public static void initExtraTrees() {
+        initTrees(true);
+    }
+
+    private static void initTrees(boolean extraTrees) {
+        for (TreeDefinition tree : VALUES) {
+            if ((tree.extraTreeData != null) == extraTrees) {
+                tree.init();
+            }
         }
 
-        for (TreeDefinition tree : values()) {
-            tree.registerMutations();
+        for (TreeDefinition tree : VALUES) {
+            if ((tree.extraTreeData != null) == extraTrees) {
+                tree.registerMutations();
+            }
         }
     }
 
@@ -1464,6 +1511,77 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
                         IAlleleTreeSpecies.class
                 )
         );
+
+        preInitExtraTrees();
+    }
+    
+    public static void preInitExtraTrees() {
+        for (TreeDefinition tree : VALUES) {
+            if (tree.extraTreeData != null && tree.species == null) {
+                tree.preInitExtraTree();
+            }
+        }
+    }
+
+    private void preInitExtraTree() {
+        ExtraTreeData data = extraTreeData;
+
+        String scientificName = data.branchName().substring(0, 1)
+                .toUpperCase(Locale.ENGLISH)
+                + data.branchName().substring(1);
+
+        String classificationUid = "trees." + data.branchName();
+
+        classification = AlleleManager.alleleRegistry.getClassification(
+                "genus." + classificationUid
+        );
+
+        if (classification == null) {
+            classification = AlleleManager.alleleRegistry
+                    .createAndRegisterClassification(
+                            IClassification.EnumClassLevel.GENUS,
+                            classificationUid,
+                            scientificName
+                    );
+        }
+
+        String uid = name().toLowerCase(Locale.ENGLISH);
+
+        ILeafSpriteProvider leafSpriteProvider =
+                TreeManager.treeFactory.getLeafIconProvider(
+                        data.leafType(),
+                        data.leafColor(),
+                        data.leafPollinatedColor()
+                );
+
+        IGermlingModelProvider germlingModelProvider =
+                data.saplingType().getGermlingModelProvider(
+                        data.leafColor(),
+                        data.woodColor()
+                );
+
+        IWoodProvider woodProvider = WoodProviderFactory.create(woodType);
+
+        IAlleleTreeSpeciesBuilder speciesBuilder =
+                TreeManager.treeFactory.createSpecies(
+                        uid,
+                        String.format("extratrees.species.%s.name", uid),
+                        "Binnie",
+                        String.format("extratrees.species.%s.desc", uid),
+                        true,
+                        classification,
+                        data.binomial(),
+                        Constants.EXTRA_TREES_MOD_ID,
+                        leafSpriteProvider,
+                        germlingModelProvider,
+                        woodProvider,
+                        this,
+                        new ETLeafProvider()
+                );
+
+        setSpeciesProperties(speciesBuilder);
+        species = speciesBuilder.build();
+        classification.addMemberSpecies(species);
     }
 
     public String getName() {
@@ -1486,6 +1604,16 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         return VALUES[meta];
     }
+    
+    private record ExtraTreeData(
+            String branchName,
+            String binomial,
+            EnumLeafType leafType,
+            Color leafColor,
+            Color leafPollinatedColor,
+            EnumSaplingType saplingType,
+            Color woodColor
+    ) {}
     
     protected static class AlleleTemplate {
         private final IAllele[] alleles;

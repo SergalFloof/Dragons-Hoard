@@ -27,15 +27,23 @@ import dragonshoard.forestry.core.utils.BlockUtil;
 
 public class FruitProviderPod extends FruitProviderNone {
 
-    public enum EnumPodType {
-        COCOA,
-        DATES,
-        PAPAYA;
+	public enum EnumPodType {
+	    COCOA,
+	    DATES,
+	    PAPAYA,
+	    BANANA,
+	    COCONUT,
+	    PLANTAIN,
+	    RED_BANANA,
+	    PAPAYIMAR;
 
-        public String getModelName() {
-            return toString().toLowerCase(Locale.ENGLISH);
-        }
-    }
+	    public String getModelName() {
+	        return toString().toLowerCase(Locale.ENGLISH);
+	    }
+	}
+	
+    @Nullable
+    private String modID;
 
     private final EnumPodType type;
     private final List<Supplier<ItemStack>> drops =
@@ -165,5 +173,15 @@ public class FruitProviderPod extends FruitProviderNone {
     @Override
     public String getModelName() {
         return type.getModelName();
+    }
+    
+    public FruitProviderPod setModID(String modID) {
+        this.modID = modID;
+        return this;
+    }
+    
+    @Override
+    public String getModID() {
+        return modID != null ? modID : super.getModID();
     }
 }

@@ -6,11 +6,13 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IFruitFamily;
 
 public enum EnumFruitFamily implements IFruitFamily {
-	PRUNES("prunes", "Prunus domestica"),
-	POMES("pomes", "Pomum"),
-	JUNGLE("jungle", "Tropicus"),
-	NUX("nuts", "Nux"),
-	NONE("none", "None");
+    PRUNES("prunes", "Prunus domestica"),
+    POMES("pomes", "Pomum"),
+    JUNGLE("jungle", "Tropicus"),
+    NUX("nuts", "Nux"),
+    BERRY("berry", "berri"),
+    CITRUS("citrus", "citrus"),
+    NONE("none", "None");
 
 	private final String uid;
 	private final String scientific;

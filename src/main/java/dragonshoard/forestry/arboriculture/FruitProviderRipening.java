@@ -7,8 +7,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -25,6 +28,12 @@ public class FruitProviderRipening extends FruitProviderNone {
     private int diffR;
     private int diffG;
     private int diffB;
+    
+    @Nullable
+    private ResourceLocation sprite;
+    
+    @Nullable
+    private String modID;
 
     public FruitProviderRipening(
             String unlocalizedDescription,
@@ -63,6 +72,11 @@ public class FruitProviderRipening extends FruitProviderNone {
 
     public FruitProviderRipening setRipeningPeriod(int period) {
         ripeningPeriod = period;
+        return this;
+    }
+    
+    public FruitProviderRipening setSprite(ResourceLocation sprite) {
+        this.sprite = sprite;
         return this;
     }
 
@@ -145,5 +159,36 @@ public class FruitProviderRipening extends FruitProviderNone {
     @Override
     public int getDecorativeColor() {
         return getColour(1.0F);
+    }
+    
+    @Nullable
+    @Override
+    public ResourceLocation getSprite(
+            ITreeGenome genome,
+            BlockGetter level,
+            BlockPos pos,
+            int ripeningTime) {
+
+        return sprite != null
+                ? sprite
+                : super.getSprite(genome, level, pos, ripeningTime);
+    }
+
+    @Nullable
+    @Override
+    public ResourceLocation getDecorativeSprite() {
+        return sprite != null
+                ? sprite
+                : super.getDecorativeSprite();
+    }
+    
+    public FruitProviderRipening setModID(String modID) {
+        this.modID = modID;
+        return this;
+    }
+    
+    @Override
+    public String getModID() {
+        return modID != null ? modID : super.getModID();
     }
 }
