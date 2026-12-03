@@ -90,6 +90,7 @@ import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
+import dragonshoard.forestry.core.genetics.mutations.MutationConditionMinimumHeight;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
@@ -2619,7 +2620,40 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(ETFruitFamily.CITRUS);
         }
     },
+    AcornOak(
+            "quercus", "robur",
+            EnumLeafType.DECIDUOUS,
+            new Color(0x66733E), new Color(0x9EA231),
+            EnumSaplingType.Default,
+            EnumVanillaWoodType.OAK,
+            new Color(0x614D30)
+    ) {
+        @Override
+        public WorldGenBase getWorldGenerator(ITreeGenData tree) {
+            return new WorldGenTree3.AcornOak(tree);
+        }
 
+        @Override
+        protected void setExtraTreeAlleles(AlleleTemplate template) {
+            template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitAcorn);
+            template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
+            template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
+            template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
+            template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
+        }
+
+        @Override
+        protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
+            species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
+            species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+            species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
+        }
+
+        @Override
+        public boolean hasFruitLeaves() {
+            return true;
+        }
+    },
     Fir(
             "abies", "alba",
             EnumLeafType.CONIFERS,
@@ -4472,8 +4506,9 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	}
 
 	public static void initExtraTrees() {
-		initTrees(true);
-		addCitrusToPruneTrees();
+	    initTrees(true);
+	    registerExtraTreeMutations();
+	    addCitrusToPruneTrees();
 	}
 
 	private static void initTrees(boolean extraTrees) {
@@ -4528,6 +4563,140 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 				chance
 				);
 	}
+	
+
+private static void registerExtraTreeMutations() {
+    // Citrus mutations
+    KeyLime.registerMutation(Cherry, Lemon, 10);
+    FingerLime.registerMutation(KeyLime, Lemon, 10);
+    Pomelo.registerMutation(Cherry, Lemon, 10);
+    Manderin.registerMutation(Pomelo, Cherry, 10);
+    Citron.registerMutation(Pomelo, Lemon, 10);
+    Kumquat.registerMutation(Manderin, Cherry, 10);
+    Orange.registerMutation(Pomelo, Manderin, 10);
+    BuddhaHand.registerMutation(Citron, Manderin, 10);
+    Tangerine.registerMutation(Kumquat, Manderin, 10);
+    Satsuma.registerMutation(Kumquat, Manderin, 10);
+    Grapefruit.registerMutation(Pomelo, Orange, 10);
+    Lime.registerMutation(Pomelo, KeyLime, 10);
+    
+    // Apple mutations
+    OrchardApple.registerMutation(Oak, Cherry, 10);
+    SweetCrabapple.registerMutation(OrchardApple, Maple, 10);
+    FloweringCrabapple.registerMutation(OrchardApple, SweetCrabapple, 10);
+    PrairieCrabapple.registerMutation(OrchardApple, Birch, 10);
+
+    // Stone-fruit mutations
+    Blackthorn.registerMutation(Plum, OrchardApple, 10);
+    CherryPlum.registerMutation(Plum, Cherry, 10);
+    Peach.registerMutation(Plum, Chestnut, 10);
+    Nectarine.registerMutation(Plum, Peach, 10);
+    Apricot.registerMutation(Plum, Peach, 10);
+    Almond.registerMutation(Plum, Walnut, 10);
+    WildCherry.registerMutation(Lime, Cherry, 10);
+    SourCherry.registerMutation(Willow, Cherry, 10);
+    BlackCherry.registerMutation(Ebony, Cherry, 10);
+    
+    // Banana mutations
+    Banana.registerMutation(Balsa, Jungle, 10);
+    RedBanana.registerMutation(Banana, Kapok, 10);
+    Plantain.registerMutation(Banana, Teak, 10);
+
+    // Woodland mutations
+    Beech.registerMutation(Birch, Oak, 10);
+    Alder.registerMutation(Birch, Beech, 10);
+    Aspen.registerMutation(Alder, Beech, 10);
+    Rowan.registerMutation(Aspen, Alder, 10);
+    Hazel.registerMutation(Beech, Aspen, 10);
+    Hawthorn.registerMutation(Beech, Rowan, 10);
+    Elder.registerMutation(Alder, Aspen, 10);
+    Holly.registerMutation(Alder, Rowan, 10);
+    Sallow.registerMutation(Willow, Aspen, 10);
+    Pecan.registerMutation(Beech, Birch, 10);
+    CopperBeech.registerMutation(Beech, Spruce, 10);
+    
+    // Ash and woodland mutations
+    Ash.registerMutation(Lime, Spruce, 10);
+    Whitebeam.registerMutation(Ash, Birch, 10);
+    Elm.registerMutation(Ash, Pine, 10);
+    Hornbeam.registerMutation(Ash, Larch, 10);
+    Sycamore.registerMutation(Ash, Maple, 10);
+
+    // Conifer mutations
+    Yew.registerMutation(Larch, Spruce, 10);
+    BalsamFir.registerMutation(Larch, Alder, 10);
+    Fir.registerMutation(Pine, BalsamFir, 10);
+
+    Hemlock.registerMutation(Pine, Fir, 10)
+            .addMutationCondition(new MutationConditionMinimumHeight(80));
+
+    Cedar.registerMutation(Fir, Larch, 10)
+            .addMutationCondition(new MutationConditionMinimumHeight(60));
+
+    DouglasFir.registerMutation(Fir, Spruce, 10)
+            .addMutationCondition(new MutationConditionMinimumHeight(60));
+
+    Cypress.registerMutation(Pine, Spruce, 10);
+    LoblollyPine.registerMutation(Pine, Spruce, 10);
+    
+    // Walnut and nut-tree mutations
+    Butternut.registerMutation(Walnut, Cherry, 10);
+    AcornOak.registerMutation(Walnut, Oak, 10);
+
+    // Olive and maple mutations
+    Olive.registerMutation(Cherry, Alder, 10);
+    RedMaple.registerMutation(Maple, Lime, 10);
+    Sweetgum.registerMutation(Maple, Larch, 10);
+
+    // Other woodland mutations
+    Locust.registerMutation(Balsa, Lime, 10);
+    Iroko.registerMutation(Balsa, Teak, 10);
+    Pear.registerMutation(OrchardApple, Birch, 10);
+    
+ // Tropical timber mutations
+    OldFustic.registerMutation(Ebony, Teak, 10);
+    OsangeOrange.registerMutation(OldFustic, Kapok, 10);
+    Brazilwood.registerMutation(Ebony, Teak, 10);
+    Purpleheart.registerMutation(Brazilwood, Kapok, 10);
+    Rosewood.registerMutation(Ebony, Teak, 10);
+    Logwood.registerMutation(Rosewood, Kapok, 10);
+    Gingko.registerMutation(Wenge, Lime, 10);
+    Brazilnut.registerMutation(Beech, Jungle, 10);
+    RoseGum.registerMutation(Balsa, Jungle, 10);
+    SwampGum.registerMutation(RoseGum, Mahogony, 10);
+    Clove.registerMutation(Coffee, Teak, 10);
+    Coffee.registerMutation(Cherry, Jungle, 10);
+    Box.registerMutation(Holly, Alder, 10);
+    MonkeyPuzzle.registerMutation(Hemlock, Jungle, 10);
+    RainbowGum.registerMutation(RoseGum, Balsa, 10);
+    PinkIvory.registerMutation(RoseGum, Brazilwood, 10);
+    Cinnamon.registerMutation(Teak, Rosewood, 10);
+    
+ // Berry and fruit mutations
+    Raspberry.registerMutation(Cherry, Elder, 10);
+    Redcurrant.registerMutation(Cherry, Elder, 10);
+    Blackcurrant.registerMutation(BlackCherry, Redcurrant, 10);
+    Blackberry.registerMutation(BlackCherry, Raspberry, 10);
+    Blueberry.registerMutation(Blackberry, Raspberry, 10);
+    Cranberry.registerMutation(Blackberry, CherryPlum, 10);
+    Juniper.registerMutation(Raspberry, Fir, 10);
+    Gooseberry.registerMutation(Raspberry, Lime, 10);
+    GoldenRaspberry.registerMutation(Raspberry, Orange, 10);
+    
+ // Tropical fruit, nut, and spice mutations
+    Coconut.registerMutation(Balsa, Brazilnut, 10);
+    Cashew.registerMutation(Teak, Oak, 10);
+    Avocado.registerMutation(Wenge, Oak, 10);
+    Nutmeg.registerMutation(Teak, Clove, 10);
+    Allspice.registerMutation(Teak, Clove, 10);
+    StarAnise.registerMutation(Allspice, Clove, 10);
+    Mango.registerMutation(Jungle, Orange, 10);
+    Starfruit.registerMutation(StarAnise, Mango, 10);
+    Candlenut.registerMutation(Hazel, Gingko, 10);
+    Chilli.registerMutation(Hazel, Gingko, 10);
+    DwarfHazel.registerMutation(Hazel, Alder, 10);
+}
+
 
 	@Override
 	public final IAllele[] getTemplate() {
