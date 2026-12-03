@@ -48,6 +48,7 @@ import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.arboriculture.models.ModelProviderFactory;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleTreeSpecies;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenAcacia;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenAcaciaVanilla;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenBalsa;
@@ -95,7 +96,6 @@ import dragonshoard.binnie.extratrees.genetics.EnumSaplingType;
 import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
 import dragonshoard.binnie.extratrees.gen.WorldGenApple;
-import dragonshoard.binnie.extratrees.genetics.AlleleETFruitDefinition;
 import dragonshoard.binnie.extratrees.genetics.ETLeafProvider;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
@@ -1149,7 +1149,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setExtraTreeAlleles(AlleleTemplate template) {
             template.set(
                     EnumTreeChromosome.FRUITS,
-                    AlleleETFruitDefinition.Apple.getAllele()
+                    AlleleFruits.fruitApple
             );
             template.set(
                     EnumTreeChromosome.YIELD,
@@ -1416,6 +1416,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
     public static void initExtraTrees() {
         initTrees(true);
+        addCitrusToPruneTrees();
     }
 
     private static void initTrees(boolean extraTrees) {
@@ -1595,6 +1596,17 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
     public int getMetadata() {
         return ordinal();
+    }
+    
+    private static void addCitrusToPruneTrees() {
+        for (IAllele allele : AlleleManager.alleleRegistry
+                .getRegisteredAlleles(EnumTreeChromosome.SPECIES)) {
+
+            if (allele instanceof AlleleTreeSpecies tree
+                    && tree.getSuitableFruit().contains(EnumFruitFamily.PRUNES)) {
+                tree.addFruitFamily(ETFruitFamily.CITRUS);
+            }
+        }
     }
 
     public static TreeDefinition byMetadata(int meta) {

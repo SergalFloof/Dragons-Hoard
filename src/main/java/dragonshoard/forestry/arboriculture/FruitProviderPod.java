@@ -97,7 +97,21 @@ public class FruitProviderPod extends FruitProviderNone {
         for (Supplier<ItemStack> supplier : drops) {
             ItemStack stack = supplier.get();
 
-            if (!stack.isEmpty()) {
+            if (stack.isEmpty()) {
+                continue;
+            }
+
+            if (type == EnumPodType.BANANA
+                    || type == EnumPodType.RED_BANANA
+                    || type == EnumPodType.PLANTAIN) {
+
+                ItemStack single = stack.copy();
+                single.setCount(1);
+
+                for (int i = 0; i < stack.getCount(); i++) {
+                    products.add(single.copy());
+                }
+            } else {
                 products.add(stack.copy());
             }
         }
