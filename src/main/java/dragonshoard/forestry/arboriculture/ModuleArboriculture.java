@@ -6,15 +6,20 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
+
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.ITree;
@@ -58,7 +63,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.ARBORICULTURE,
         name = "Arboriculture",
-        author = "Binnie & SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.arboriculture.description",
         lootTable = "arboriculture"
@@ -143,8 +147,8 @@ public class ModuleArboriculture extends BlankForestryModule {
         // Do not manually register the wood lists a second time.
 
         // Register custom client models.
-        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
-                net.minecraftforge.api.distmarker.Dist.CLIENT,
+        DistExecutor.unsafeRunWhenOn(
+                Dist.CLIENT,
                 () -> () -> new ProxyArboricultureClient().initializeModels()
         );
 
@@ -525,7 +529,7 @@ public class ModuleArboriculture extends BlankForestryModule {
             RecipeManagers.squeezerManager.addRecipe(
                     60,
                     ItemFruit.EnumFruit.WALNUT.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
+                    new FluidStack(
                             seedOil,
                             18 * seedOilMultiplier
                     ),
@@ -536,7 +540,7 @@ public class ModuleArboriculture extends BlankForestryModule {
             RecipeManagers.squeezerManager.addRecipe(
                     70,
                     ItemFruit.EnumFruit.CHESTNUT.getStack(),
-                    new net.minecraftforge.fluids.FluidStack(
+                    new FluidStack(
                             seedOil,
                             22 * seedOilMultiplier
                     ),
@@ -665,7 +669,7 @@ public class ModuleArboriculture extends BlankForestryModule {
     }
 
     private static void registerVanillaSaplingTranslator(
-            net.minecraft.world.item.Item item,
+            Item item,
             TreeDefinition treeDefinition) {
 
         TreeManager.treeRoot.registerTranslator(

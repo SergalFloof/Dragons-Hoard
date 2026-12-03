@@ -27,7 +27,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.fluids.FluidStack;
-import dragonshoard.binnie.extratrees.items.Food;
+
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.apiculture.IArmorApiarist;
@@ -1391,7 +1391,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 Map.of(
                         beeswax, 0.90F,
                         honeyDrop, 0.75F,
-                        Food.COFFEE.get(1), 0.75F
+                        ItemFruit.EnumFruit.COFFEE.getStack(), 0.75F
                 )
         );
         
@@ -1401,9 +1401,9 @@ public class ModuleApiculture extends BlankForestryModule {
                 20,
                 combs.get(EnumHoneyComb.CITRUS, 1),
                 Map.of(
-                        Food.ORANGE.get(1), 1.00F,
-                        ItemFruit.EnumFruit.LEMON.getStack(), 1.00F,
-                        Food.LIME.get(1), 0.50F
+                		ItemFruit.EnumFruit.ORANGE.getStack(), 1.00F,
+                		ItemFruit.EnumFruit.LEMON.getStack(), 1.00F,
+                		ItemFruit.EnumFruit.LIME.getStack(), 0.50F
                 )
         );
 
