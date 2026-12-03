@@ -69,7 +69,9 @@
     { "predicate": { "custom_model_data": 62 }, "model": "forestry:item/fruits/cranberry" },
     { "predicate": { "custom_model_data": 63 }, "model": "forestry:item/fruits/juniper" },
     { "predicate": { "custom_model_data": 64 }, "model": "forestry:item/fruits/gooseberry" },
-    { "predicate": { "custom_model_data": 65 }, "model": "forestry:item/fruits/golden_raspberry" }
+    { "predicate": { "custom_model_data": 65 }, "model": "forestry:item/fruits/golden_raspberry" },
+    { "predicate": { "custom_model_data": 66 }, "model": "forestry:item/fruits/sand_pear" },
+    { "predicate": { "custom_model_data": 67 }, "model": "forestry:item/fruits/papayimar" }
   ]
 }
 

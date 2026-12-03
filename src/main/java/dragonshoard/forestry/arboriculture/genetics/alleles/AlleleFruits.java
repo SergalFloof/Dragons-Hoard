@@ -569,7 +569,7 @@ public class AlleleFruits {
 				family,
 				type,
 				product
-				).setModID(Constants.EXTRA_TREES_MOD_ID);
+				).setModID(Constants.ASSETS);
 
 		return new AlleleFruit(name, provider);
 	}

@@ -87,7 +87,9 @@ public class ItemFruit extends ItemForestry {
         CRANBERRY("cropCranberry"),
         JUNIPER("cropJuniper"),
         GOOSEBERRY("cropGooseberry"),
-        GOLDEN_RASPBERRY("cropGoldenRaspberry");
+        GOLDEN_RASPBERRY("cropGoldenRaspberry"),
+        SAND_PEAR("cropSandPear"),
+        PAPAYIMAR("cropPapayimar");
 
         public static final EnumFruit[] VALUES = values();
 
