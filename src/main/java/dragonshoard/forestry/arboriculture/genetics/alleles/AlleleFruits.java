@@ -11,7 +11,6 @@ import java.util.function.Supplier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import dragonshoard.binnie.extratrees.items.Food;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -250,243 +249,243 @@ public class AlleleFruits {
 
 				fruitBlackthorn = createExtraFruit(
 						"blackthorn", 10, 7180062, 14561129,
-						"small", PRUNES, () -> Food.Blackthorn.get(1)
+						"small", PRUNES, () -> EnumFruit.BLACKTHORN.getStack(1)
 						),
 				fruitCherryPlum = createExtraFruit(
 						"cherry_plum", 10, 7180062, 15211595,
-						"small", PRUNES, () -> Food.CHERRY_PLUM.get(1)
+						"small", PRUNES, () -> EnumFruit.CHERRY_PLUM.getStack(1)
 						),
 				fruitPeach = createExtraFruit(
 						"peach", 10, 7180062, 16424995,
-						"average", PRUNES, () -> Food.PEACH.get(1)
+						"average", PRUNES, () -> EnumFruit.PEACH.getStack(1)
 						),
 				fruitNectarine = createExtraFruit(
 						"nectarine", 10, 7180062, 16405795,
-						"average", PRUNES, () -> Food.NECTARINE.get(1)
+						"average", PRUNES, () -> EnumFruit.NECTARINE.getStack(1)
 						),
 				fruitApricot = createExtraFruit(
 						"apricot", 10, 7180062, 16437027,
-						"average", PRUNES, () -> Food.APRICOT.get(1)
+						"average", PRUNES, () -> EnumFruit.APRICOT.getStack(1)
 						),
 				fruitAlmond = createExtraFruit(
 						"almond", 10, 7180062, 9364342,
-						"small", PRUNES, () -> Food.ALMOND.get(1)
+						"small", PRUNES, () -> EnumFruit.ALMOND.getStack(1)
 						),
 				fruitWildCherry = createExtraFruit(
 						"wild_cherry", 10, 7180062, 16711680,
-						"tiny", PRUNES, () -> Food.WILD_CHERRY.get(1)
+						"tiny", PRUNES, () -> EnumFruit.WILD_CHERRY.getStack(1)
 						),
 				fruitSourCherry = createExtraFruit(
 						"sour_cherry", 10, 7180062, 10225963,
-						"tiny", PRUNES, () -> Food.SOUR_CHERRY.get(1)
+						"tiny", PRUNES, () -> EnumFruit.SOUR_CHERRY.getStack(1)
 						),
 				fruitBlackCherry = createExtraFruit(
 						"black_cherry", 10, 7180062, 4852249,
-						"tiny", PRUNES, () -> Food.BLACK_CHERRY.get(1)
+						"tiny", PRUNES, () -> EnumFruit.BLACK_CHERRY.getStack(1)
 						),
 				fruitFig = createExtraFruit(
 						"fig", 9, 14201186, 7094086,
-						"small", PRUNES, () -> Food.FIG.get(1)
+						"small", PRUNES, () -> EnumFruit.FIG.getStack(1)
 						),
 				fruitElderberry = createExtraFruit(
 						"elderberry", 9, 7444317, 5331779,
-						"tiny", PRUNES, () -> Food.ELDERBERRY.get(1)
+						"tiny", PRUNES, () -> EnumFruit.ELDERBERRY.getStack(1)
 						),
 				fruitOlive = createExtraFruit(
 						"olive", 9, 8887861, 6444842,
-						"small", PRUNES, () -> Food.OLIVE.get(1)
+						"small", PRUNES, () -> EnumFruit.OLIVE.getStack(1)
 						),
 				fruitOrange = createExtraFruit(
 						"orange", 10, 3665987, 16749578,
-						"average", CITRUS, () -> Food.ORANGE.get(1)
+						"average", CITRUS, () -> EnumFruit.ORANGE.getStack(1)
 						),
 				fruitManderin = createExtraFruit(
 						"manderin", 10, 3665987, 16749578,
-						"average", CITRUS, () -> Food.MANDERIN.get(1)
+						"average", CITRUS, () -> EnumFruit.MANDERIN.getStack(1)
 						),
 				fruitTangerine = createExtraFruit(
 						"tangerine", 10, 3665987, 16749578,
-						"average", CITRUS, () -> Food.TANGERINE.get(1)
+						"average", CITRUS, () -> EnumFruit.TANGERINE.getStack(1)
 						),
 				fruitSatsuma = createExtraFruit(
 						"satsuma", 10, 3665987, 16749578,
-						"average", CITRUS, () -> Food.SATSUMA.get(1)
+						"average", CITRUS, () -> EnumFruit.SATSUMA.getStack(1)
 						),
 				fruitKeyLime = createExtraFruit(
 						"key_lime", 10, 3665987, 10223428,
-						"small", CITRUS, () -> Food.KEY_LIME.get(1)
+						"small", CITRUS, () -> EnumFruit.KEY_LIME.getStack(1)
 						),
 				fruitLime = createExtraFruit(
 						"lime", 10, 3665987, 10223428,
-						"average", CITRUS, () -> Food.LIME.get(1)
+						"average", CITRUS, () -> EnumFruit.LIME.getStack(1)
 						),
 				fruitFingerLime = createExtraFruit(
 						"finger_lime", 10, 3665987, 11156280,
-						"small", CITRUS, () -> Food.FINGER_LIME.get(1)
+						"small", CITRUS, () -> EnumFruit.FINGER_LIME.getStack(1)
 						),
 				fruitPomelo = createExtraFruit(
 						"pomelo", 10, 3665987, 6083402,
-						"larger", CITRUS, () -> Food.POMELO.get(1)
+						"larger", CITRUS, () -> EnumFruit.POMELO.getStack(1)
 						),
 				fruitGrapefruit = createExtraFruit(
 						"grapefruit", 10, 3665987, 16749578,
-						"large", CITRUS, () -> Food.GRAPEFRUIT.get(1)
+						"large", CITRUS, () -> EnumFruit.GRAPEFRUIT.getStack(1)
 						),
 				fruitKumquat = createExtraFruit(
 						"kumquat", 10, 3665987, 16749578,
-						"small", CITRUS, () -> Food.KUMQUAT.get(1)
+						"small", CITRUS, () -> EnumFruit.KUMQUAT.getStack(1)
 						),
 				fruitCitron = createExtraFruit(
 						"citron", 10, 3665987, 16772192,
-						"large", CITRUS, () -> Food.CITRON.get(1)
+						"large", CITRUS, () -> EnumFruit.CITRON.getStack(1)
 						),
 				fruitBuddhaHand = createExtraFruit(
 						"buddha_hand", 10, 3665987, 16772192,
-						"large", CITRUS, () -> Food.BUDDHA_HAND.get(1)
+						"large", CITRUS, () -> EnumFruit.BUDDHA_HAND.getStack(1)
 						),
 				fruitCrabapple = createExtraFruit(
 						"crabapple", 10, 7915859, 16760140,
-						"average", POMES, () -> Food.CRABAPPLE.get(1)
+						"average", POMES, () -> EnumFruit.CRABAPPLE.getStack(1)
 						),
 				fruitMango = createExtraFruit(
 						"mango", 10, 6654997, 15902262,
-						"average", POMES, () -> Food.MANGO.get(1)
+						"average", POMES, () -> EnumFruit.MANGO.getStack(1)
 						),
 				fruitPear = createExtraFruit(
 						"pear", 10, 10456913, 10474833,
-						"pear", POMES, () -> Food.PEAR.get(1)
+						"pear", POMES, () -> EnumFruit.PEAR.getStack(1)
 						),
 				fruitOsageOrange = createExtraFruit(
 						"osange_orange", 10, 9934674, 10665767,
-						"larger", POMES, () -> Food.OSANGE_ORANGE.get(1)
+						"larger", POMES, () -> EnumFruit.OSANGE_ORANGE.getStack(1)
 						),
 				fruitBanana = createExtraPod(
 						"banana",
 						EnumPodType.BANANA,
 						JUNGLE,
-						() -> Food.BANANA.get(2)
+						() -> EnumFruit.BANANA.getStack(2)
 						),
 				fruitRedBanana = createExtraPod(
 						"red_banana",
 						EnumPodType.RED_BANANA,
 						JUNGLE,
-						() -> Food.RED_BANANA.get(2)
+						() -> EnumFruit.RED_BANANA.getStack(2)
 						),
 				fruitPlantain = createExtraPod(
 						"platain",
 						EnumPodType.PLANTAIN,
 						JUNGLE,
-						() -> Food.PLANTAIN.get(2)
+						() -> EnumFruit.PLANTAIN.getStack(2)
 						),
 				fruitCoffee = createExtraFruit(
 						"coffee", 8, 7433501, 16273254,
-						"tiny", JUNGLE, () -> Food.COFFEE.get(1)
+						"tiny", JUNGLE, () -> EnumFruit.COFFEE.getStack(1)
 						),
 				fruitCoconut = createExtraPod(
 						"coconut",
 						EnumPodType.COCONUT,
 						JUNGLE,
-						() -> Food.COCONUT.get(1)
+						() -> EnumFruit.COCONUT.getStack(1)
 						),
 				fruitCashew = createExtraFruit(
 						"cashew", 8, 12879132, 15289111,
-						"average", JUNGLE, () -> Food.CASHEW.get(1)
+						"average", JUNGLE, () -> EnumFruit.CASHEW.getStack(1)
 						),
 				fruitAvocado = createExtraFruit(
 						"avocado", 10, 10272370, 2170640,
-						"pear", JUNGLE, () -> Food.AVOCADO.get(1)
+						"pear", JUNGLE, () -> EnumFruit.AVOCADO.getStack(1)
 						),
 				fruitNutmeg = createExtraFruit(
 						"nutmeg", 9, 14861101, 11305813,
-						"tiny", JUNGLE, () -> Food.NUTMEG.get(1)
+						"tiny", JUNGLE, () -> EnumFruit.NUTMEG.getStack(1)
 						),
 				fruitAllspice = createExtraFruit(
 						"allspice", 9, 15180922, 7423542,
-						"tiny", JUNGLE, () -> Food.ALLSPICE.get(1)
+						"tiny", JUNGLE, () -> EnumFruit.ALLSPICE.getStack(1)
 						),
 				fruitChilli = createExtraFruit(
 						"chilli", 10, 7430757, 15145010,
-						"small", JUNGLE, () -> Food.CHILLI.get(1)
+						"small", JUNGLE, () -> EnumFruit.CHILLI.getStack(1)
 						),
 				fruitStarAnise = createExtraFruit(
 						"star_anise", 8, 8733742, 13917189,
-						"tiny", JUNGLE, () -> Food.STAR_ANISE.get(1)
+						"tiny", JUNGLE, () -> EnumFruit.STAR_ANISE.getStack(1)
 						),
 				fruitStarfruit = createExtraFruit(
 						"starfruit", 10, 9814541, 15061550,
-						"average", JUNGLE, () -> Food.STARFRUIT.get(1)
+						"average", JUNGLE, () -> EnumFruit.STARFRUIT.getStack(1)
 						),
 				fruitCandlenut = createExtraFruit(
 						"candlenut", 8, 8235123, 14600882,
-						"small", JUNGLE, () -> Food.CANDLENUT.get(1)
+						"small", JUNGLE, () -> EnumFruit.CANDLENUT.getStack(1)
 						),
 				fruitHazelnut = createExtraFruit(
 						"hazelnut", 7, 8223006, 14463606,
-						"small", NUX, () -> Food.HAZELNUT.get(1)
+						"small", NUX, () -> EnumFruit.HAZELNUT.getStack(1)
 						),
 				fruitButternut = createExtraFruit(
 						"butternut", 7, 11712336, 16102498,
-						"small", NUX, () -> Food.BUTTERNUT.get(1)
+						"small", NUX, () -> EnumFruit.BUTTERNUT.getStack(1)
 						),
 				fruitBeechnut = createExtraFruit(
 						"beechnut", 8, 14401148, 6241845,
-						"tiny", NUX, () -> Food.BEECHNUT.get(1)
+						"tiny", NUX, () -> EnumFruit.BEECHNUT.getStack(1)
 						),
 				fruitPecan = createExtraFruit(
 						"pecan", 8, 10660940, 15781769,
-						"small", NUX, () -> Food.PECAN.get(1)
+						"small", NUX, () -> EnumFruit.PECAN.getStack(1)
 						),
 				fruitBrazilNut = createExtraFruit(
 						"brazil_nut", 10, 5875561, 9852208,
-						"large", NUX, () -> Food.BRAZIL_NUT.get(4)
+						"large", NUX, () -> EnumFruit.BRAZIL_NUT.getStack(4)
 						),
 				fruitAcorn = createExtraFruit(
 						"acorn", 6, 7516710, 11364893,
-						"tiny", NUX, () -> Food.ACORN.get(1)
+						"tiny", NUX, () -> EnumFruit.ACORN.getStack(1)
 						),
 				fruitGingkoNut = createExtraFruit(
 						"gingko_nut", 7, 9213787, 15063725,
-						"tiny", NUX, () -> Food.GINGKO_NUT.get(1)
+						"tiny", NUX, () -> EnumFruit.GINGKO_NUT.getStack(1)
 						),
 				fruitClove = createExtraFruit(
 						"clove", 9, 6847532, 11224133,
-						"tiny", NUX, () -> Food.CLOVE.get(1)
+						"tiny", NUX, () -> EnumFruit.CLOVE.getStack(1)
 						),
 				fruitBlackcurrant = createExtraFruit(
 						"blackcurrant", 8, 9407571, 4935251,
-						"tiny", BERRY, () -> Food.BLACKCURRANT.get(2)
+						"tiny", BERRY, () -> EnumFruit.BLACKCURRANT.getStack(2)
 						),
 				fruitRedcurrant = createExtraFruit(
 						"redcurrant", 8, 13008910, 15080974,
-						"tiny", BERRY, () -> Food.REDCURRANT.get(2)
+						"tiny", BERRY, () -> EnumFruit.REDCURRANT.getStack(2)
 						),
 				fruitBlackberry = createExtraFruit(
 						"blackberry", 8, 9399665, 4801393,
-						"tiny", BERRY, () -> Food.BLACKBERRY.get(2)
+						"tiny", BERRY, () -> EnumFruit.BLACKBERRY.getStack(2)
 						),
 				fruitRaspberry = createExtraFruit(
 						"raspberry", 8, 15520197, 14510449,
-						"tiny", BERRY, () -> Food.RASPBERRY.get(2)
+						"tiny", BERRY, () -> EnumFruit.RASPBERRY.getStack(2)
 						),
 				fruitBlueberry = createExtraFruit(
 						"blueberry", 8, 10203799, 6329278,
-						"tiny", BERRY, () -> Food.BLUEBERRY.get(2)
+						"tiny", BERRY, () -> EnumFruit.BLUEBERRY.getStack(2)
 						),
 				fruitCranberry = createExtraFruit(
 						"cranberry", 8, 12232496, 14555696,
-						"tiny", BERRY, () -> Food.CRANBERRY.get(2)
+						"tiny", BERRY, () -> EnumFruit.CRANBERRY.getStack(2)
 						),
 				fruitJuniper = createExtraFruit(
 						"juniper", 8, 10194034, 6316914,
-						"tiny", BERRY, () -> Food.JUNIPER.get(2)
+						"tiny", BERRY, () -> EnumFruit.JUNIPER.getStack(2)
 						),
 				fruitGooseberry = createExtraFruit(
 						"gooseberry", 8, 12164944, 12177232,
-						"tiny", BERRY, () -> Food.GOOSEBERRY.get(2)
+						"tiny", BERRY, () -> EnumFruit.GOOSEBERRY.getStack(2)
 						),
 				fruitGoldenRaspberry = createExtraFruit(
 						"golden_raspberry", 8, 12496955, 15970363,
-						"tiny", BERRY, () -> Food.GOLDEN_RASPBERRY.get(2)
+						"tiny", BERRY, () -> EnumFruit.GOLDEN_RASPBERRY.getStack(2)
 						)
 
 				);
@@ -549,12 +548,12 @@ public class AlleleFruits {
 						new Color(unripeColor)
 						)
 				.setSprite(
-						new ResourceLocation(
-								Constants.EXTRA_TREES_MOD_ID,
-								"blocks/fruit/" + sprite
-								)
-						)
-				.setModID(Constants.EXTRA_TREES_MOD_ID);
+					    new ResourceLocation(
+					        Constants.ASSETS,
+					        "block/fruit/" + sprite
+					    )
+					)
+					.setModID(Constants.ASSETS);
 
 		return new AlleleFruit(name, provider);
 	}

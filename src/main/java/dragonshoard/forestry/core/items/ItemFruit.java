@@ -23,7 +23,71 @@ public class ItemFruit extends ItemForestry {
         LEMON(OreDictUtil.CROP_LEMON),
         PLUM(OreDictUtil.CROP_PLUM),
         DATES(OreDictUtil.CROP_DATE),
-        PAPAYA(OreDictUtil.CROP_PAPAYA);
+        PAPAYA(OreDictUtil.CROP_PAPAYA),
+
+        BLACKTHORN("cropBlackthorn"),
+        CHERRY_PLUM("cropPlum"),
+        PEACH("cropPeach"),
+        NECTARINE("cropPeach"),
+        APRICOT("cropApricot"),
+        ALMOND("cropAlmond"),
+        WILD_CHERRY("cropCherry"),
+        SOUR_CHERRY("cropCherry"),
+        BLACK_CHERRY("cropCherry"),
+        FIG("cropFig"),
+        ELDERBERRY("cropElderberry"),
+        OLIVE("cropOlive"),
+
+        ORANGE("cropOrange"),
+        MANDERIN("cropOrange"),
+        TANGERINE("cropTangerine"),
+        SATSUMA("cropSatsuma"),
+        KEY_LIME("cropKeyLime"),
+        LIME("cropLime"),
+        FINGER_LIME("cropLime"),
+        POMELO("cropPomelo"),
+        GRAPEFRUIT("cropGrapefruit"),
+        KUMQUAT("cropKumquat"),
+        CITRON("cropCitron"),
+        BUDDHA_HAND("cropBuddhaHand"),
+
+        CRABAPPLE("cropApple"),
+        MANGO("cropMango"),
+        PEAR("cropPear"),
+        OSANGE_ORANGE("cropOsangeOrange"),
+
+        BANANA("cropBanana"),
+        RED_BANANA("cropBanana"),
+        PLANTAIN("cropPlantain"),
+        COFFEE("cropCoffee"),
+        COCONUT("cropCoconut"),
+        CASHEW("cropCashew"),
+        AVOCADO("cropAvocado"),
+        NUTMEG("cropNutmeg"),
+        ALLSPICE("cropAllspice"),
+        CHILLI("cropChilli"),
+        STAR_ANISE("cropStarAnise"),
+        STARFRUIT("cropStarfruit"),
+        CANDLENUT("cropCandlenut"),
+
+        HAZELNUT("cropHazelnut"),
+        BUTTERNUT("cropButternut"),
+        BEECHNUT("cropBeechnut"),
+        PECAN("cropPecan"),
+        BRAZIL_NUT("cropBrazilNut"),
+        ACORN("cropAcorn"),
+        GINGKO_NUT("cropGingkoNut"),
+        CLOVE("cropClove"),
+
+        BLACKCURRANT("cropBlackcurrant"),
+        REDCURRANT("cropRedcurrant"),
+        BLACKBERRY("cropBlackberry"),
+        RASPBERRY("cropRaspberry"),
+        BLUEBERRY("cropBlueberry"),
+        CRANBERRY("cropCranberry"),
+        JUNIPER("cropJuniper"),
+        GOOSEBERRY("cropGooseberry"),
+        GOLDEN_RASPBERRY("cropGoldenRaspberry");
 
         public static final EnumFruit[] VALUES = values();
 
@@ -49,7 +113,6 @@ public class ItemFruit extends ItemForestry {
             return name().toLowerCase(Locale.ROOT);
         }
     }
-
     public ItemFruit() {
         super(new Item.Properties().food(
                 new FoodProperties.Builder()

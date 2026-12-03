@@ -3,8 +3,10 @@ package dragonshoard.forestry.core.render;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -19,10 +21,12 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
+import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
+import dragonshoard.forestry.arboriculture.models.TextureLeaves;
 import dragonshoard.forestry.core.config.Constants;
 
 @OnlyIn(Dist.CLIENT)
@@ -44,6 +48,9 @@ public class TextureManagerForestry implements ITextureManager {
 
 	private final Map<ResourceLocation, ForestrySprite> resourceSprites =
 			new LinkedHashMap<>();
+	
+	private final Set<ResourceLocation> pendingSprites =
+	        new LinkedHashSet<>();
 
 	private final List<ISpriteRegister> spriteRegisters = new ArrayList<>();
 
@@ -100,9 +107,11 @@ public class TextureManagerForestry implements ITextureManager {
 	 * Sprite registration must occur before the atlas is stitched.
 	 */
 	public static TextureAtlasSprite registerSprite(ResourceLocation location) {
-		return Minecraft.getInstance()
-				.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-				.apply(location);
+	    INSTANCE.pendingSprites.add(location);
+
+	    return Minecraft.getInstance()
+	            .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+	            .apply(location);
 	}
 
 	@Override
@@ -127,10 +136,11 @@ public class TextureManagerForestry implements ITextureManager {
 
 	@Override
 	public TextureAtlasSprite registerGuiSprite(ResourceLocation location) {
+	    pendingSprites.add(location);
 
-		return Minecraft.getInstance()
-				.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-				.apply(location);
+	    return Minecraft.getInstance()
+	            .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+	            .apply(location);
 	}
 
 	public void registerBlock(Block block) {
@@ -146,20 +156,31 @@ public class TextureManagerForestry implements ITextureManager {
 	}
 
 	public void registerSprites() {
-		// Leaf textures are selected dynamically by species and graphics mode,
-		// so they are not referenced by ordinary block model JSON files.
-		dragonshoard.forestry.arboriculture.models.TextureLeaves.registerSprites();
+	    // Dynamic leaf textures are not referenced by ordinary block models.
+	    TextureLeaves.registerSprites();
 
-		for (ISpriteRegister spriteRegister : spriteRegisters) {
-			spriteRegister.registerSprites(this);
-		}
+	    // Register decorative fruit overlays, including Extra Trees fruits.
+	    for (IAlleleFruit fruit : AlleleFruits.getFruitAlleles()) {
+	        ResourceLocation sprite =
+	                fruit.getProvider().getDecorativeSprite();
+
+	        if (sprite != null) {
+	            registerSprite(sprite);
+	        }
+	    }
+
+	    // Register sprites requested by Forestry blocks and items.
+	    for (ISpriteRegister spriteRegister : spriteRegisters) {
+	        spriteRegister.registerSprites(this);
+	    }
 	}
 
 	/**
 	 * Adds a resource sprite to the block atlas registration list.
 	 */
 	public void registerSpriteResource(ForestrySprite sprite) {
-		resourceSprites.put(sprite, sprite);
+	    resourceSprites.put(sprite, sprite);
+	    pendingSprites.add(sprite);
 	}
 	
 
