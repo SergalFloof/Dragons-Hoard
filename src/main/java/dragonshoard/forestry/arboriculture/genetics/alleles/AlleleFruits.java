@@ -534,7 +534,7 @@ public class AlleleFruits {
 			Supplier<ItemStack> product
 			) {
 		FruitProviderRipening provider = new FruitProviderRipening(
-				"extratrees.fruits." + name,
+				"for.fruits." + name,
 				family,
 				product,
 				1.0F
@@ -563,7 +563,7 @@ public class AlleleFruits {
 	        ) {
 
 	    FruitProviderPod provider = new FruitProviderPod(
-	            "extratrees.fruits." + name,
+	            "for.fruits." + name,
 	            family,
 	            type,
 	            product
