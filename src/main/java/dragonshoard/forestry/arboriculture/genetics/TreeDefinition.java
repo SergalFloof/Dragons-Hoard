@@ -4837,6 +4837,39 @@ private static void registerExtraTreeMutations() {
 		return name().toLowerCase(Locale.ENGLISH);
 	}
 
+	/**
+	 * Returns whether this species was migrated from Extra Trees.
+	 */
+	public boolean isExtraTree() {
+		return extraTreeData != null;
+	}
+
+	/**
+	 * Returns the original leaf tint used by Extra Trees germling models.
+	 */
+	public Color getLeafColor() {
+		if (extraTreeData == null) {
+			throw new IllegalStateException(
+					"Tree species has no Extra Trees leaf color: " + name()
+			);
+		}
+
+		return extraTreeData.leafColor();
+	}
+
+	/**
+	 * Returns the original wood tint used by Extra Trees germling models.
+	 */
+	public Color getWoodColor() {
+		if (extraTreeData == null) {
+			throw new IllegalStateException(
+					"Tree species has no Extra Trees wood color: " + name()
+			);
+		}
+
+		return extraTreeData.woodColor();
+	}
+
 	@Override
 	public String getSerializedName() {
 		return getName();
