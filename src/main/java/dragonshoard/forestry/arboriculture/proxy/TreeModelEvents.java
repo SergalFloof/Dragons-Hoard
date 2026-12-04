@@ -13,7 +13,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
+import dragonshoard.DragonsHoard;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.models.baker.DoublePassBakedModel;
@@ -23,7 +23,7 @@ import dragonshoard.forestry.core.models.baker.DoublePassBakedModel;
  * germling model families that remain in the Extra Trees asset namespace.
  */
 @Mod.EventBusSubscriber(
-        modid = Constants.ASSETS,
+        modid = DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )

@@ -54,6 +54,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -74,6 +75,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 @SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)
@@ -319,15 +321,6 @@ public void initRendering() {
                 BlockRegistration.ANALYZER.get().asItem(), 0
         );
 
-        /*
-         * Escritoire inventory model registration remains disabled,
-         * matching the current working setup.
-         */
-        /*
-        ModelManager.getInstance().registerItemModel(
-                BlockRegistration.ESCRITOIRE.get().asItem(), 0
-        );
-        */
 
         // Bee genetics items.
         ModelManager.getInstance().registerItemModel(
@@ -372,7 +365,7 @@ public void initRendering() {
                 refractoryCapsule, 0, "liquids/refractory_empty"
         );
 
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 fluidCan,
                 new ResourceLocation(Constants.MOD_ID, "filled"),
                 (stack, level, entity, seed) ->
@@ -382,7 +375,7 @@ public void initRendering() {
                         ).getFluidInTank(0).isEmpty() ? 0.0F : 1.0F
         );
 
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 waxCapsule,
                 new ResourceLocation(Constants.MOD_ID, "filled"),
                 (stack, level, entity, seed) ->
@@ -392,7 +385,7 @@ public void initRendering() {
                         ).getFluidInTank(0).isEmpty() ? 0.0F : 1.0F
         );
 
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 refractoryCapsule,
                 new ResourceLocation(Constants.MOD_ID, "filled"),
                 (stack, level, entity, seed) ->
@@ -403,7 +396,7 @@ public void initRendering() {
         );
 
         // Cocoon growth-stage predicate.
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 ItemRegistration.COCOON_GE.get(),
                 new ResourceLocation(Constants.MOD_ID, "cocoon"),
                 (stack, level, entity, seed) ->
@@ -420,9 +413,9 @@ public void initRendering() {
                 pollenItem, 0, "pollen"
         );
 
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 saplingItem,
-                new ResourceLocation(Constants.MOD_ID, "tree"),
+                new ResourceLocation(Constants.ASSETS, "tree"),
                 (stack, level, entity, seed) -> {
                     if (!TreeManager.treeRoot.isMember(stack)) {
                         return 1.0F / TreeDefinition.VALUES.length;
@@ -443,7 +436,7 @@ public void initRendering() {
         );
 
         // Honeycomb damage predicate.
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 ItemRegistration.BEE_COMBS.get(),
                 new ResourceLocation(Constants.MOD_ID, "comb"),
                 (stack, level, entity, seed) ->
@@ -455,7 +448,7 @@ public void initRendering() {
 
         ModelManager.getInstance().registerItemModel(hiveItem, 0);
 
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 hiveItem,
                 new ResourceLocation(Constants.MOD_ID, "hive"),
                 (stack, level, entity, seed) -> {
@@ -479,7 +472,7 @@ public void initRendering() {
         );
 
         // Pipette filled-state predicate.
-        net.minecraft.client.renderer.item.ItemProperties.register(
+        ItemProperties.register(
                 ItemRegistration.PIPETTE.get(),
                 new ResourceLocation(Constants.MOD_ID, "filled"),
                 (stack, level, entity, seed) ->
@@ -788,7 +781,7 @@ public void initRendering() {
             }
 
             ResourceLocation fluidId =
-                    net.minecraftforge.registries.ForgeRegistries.FLUIDS
+                    ForgeRegistries.FLUIDS
                             .getKey(fluidStack.getFluid());
 
             if (fluidId == null) {

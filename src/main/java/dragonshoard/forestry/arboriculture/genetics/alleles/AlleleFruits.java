@@ -556,18 +556,21 @@ public class AlleleFruits {
 	}
 
 	private static IAlleleFruit createExtraPod(
-			String name,
-			EnumPodType type,
-			IFruitFamily family,
-			Supplier<ItemStack> product
-			) {
-		FruitProviderPod provider = new FruitProviderPod(
-				"extratrees.fruits." + name,
-				family,
-				type,
-				product
-				).setModID(Constants.ASSETS);
+	        String name,
+	        EnumPodType type,
+	        IFruitFamily family,
+	        Supplier<ItemStack> product
+	        ) {
 
-		return new AlleleFruit(name, provider);
+	    FruitProviderPod provider = new FruitProviderPod(
+	            "extratrees.fruits." + name,
+	            family,
+	            type,
+	            product
+	    )
+	            .setModID(Constants.ASSETS)
+	            .setUseSappinessForSpawn(true);
+
+	    return new AlleleFruit(name, provider);
 	}
 }

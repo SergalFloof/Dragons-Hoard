@@ -49,6 +49,8 @@ public class FruitProviderPod extends FruitProviderNone {
     private final List<Supplier<ItemStack>> drops =
             new ArrayList<>();
 
+    private boolean useSappinessForSpawn;
+
     public FruitProviderPod(
             String unlocalizedDescription,
             IFruitFamily family,
@@ -75,7 +77,10 @@ public class FruitProviderPod extends FruitProviderNone {
         this.type = type;
         drops.add(dropOnMature);
     }
-
+    public FruitProviderPod setUseSappinessForSpawn(boolean enabled) {
+        this.useSappinessForSpawn = enabled;
+        return this;
+    }
     @Override
     public boolean requiresFruitBlocks() {
         return true;
@@ -126,9 +131,13 @@ public class FruitProviderPod extends FruitProviderNone {
             Random random,
             BlockPos pos) {
 
-        if (random.nextFloat() > getFruitChance(genome, level, pos)) {
-            return false;
-        }
+    	float fruitChance = useSappinessForSpawn
+    	        ? genome.getSappiness()
+    	        : getFruitChance(genome, level, pos);
+
+    	if (random.nextFloat() > fruitChance) {
+    	    return false;
+    	}
 
         if (type == EnumPodType.COCOA) {
             return BlockUtil.tryPlantCocoaPod(level, pos);
