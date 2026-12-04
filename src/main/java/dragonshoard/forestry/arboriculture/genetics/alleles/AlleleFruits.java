@@ -105,6 +105,8 @@ public class AlleleFruits {
 
 	private static final List<IAlleleFruit> fruitAlleles;
 
+	public static final IAlleleFruit fruitExtraApple;
+
 	@Nullable
 	private static List<IAlleleFruit> fruitAllelesWithModels;
 
@@ -130,6 +132,27 @@ public class AlleleFruits {
 								new Color(0xE3F49C)
 								)
 						.setOverlay("pomes")
+						),
+				fruitExtraApple = new AlleleFruit(
+						"extra_apple",
+						new FruitProviderRipening(
+								"for.fruits.apple",
+								POMES,
+								new ItemStack(Items.APPLE),
+								1.0F
+								)
+						.setRipeningPeriod(10)
+						.setColours(
+								new Color(16193046),
+								new Color(7915859)
+								)
+						.setSprite(
+								new ResourceLocation(
+										Constants.ASSETS,
+										"block/fruit/average"
+										)
+								)
+						.setModID(Constants.ASSETS)
 						),
 
 				fruitCocoa = new AlleleFruit(
@@ -489,18 +512,18 @@ public class AlleleFruits {
 	}
 
 	public static void registerAlleles() {
-	    for (IAlleleFruit fruitAllele : fruitAlleles) {
-	        AlleleManager.alleleRegistry.registerAllele(
-	                fruitAllele,
-	                EnumTreeChromosome.FRUITS
-	        );
-	    }
+		for (IAlleleFruit fruitAllele : fruitAlleles) {
+			AlleleManager.alleleRegistry.registerAllele(
+					fruitAllele,
+					EnumTreeChromosome.FRUITS
+					);
+		}
 
-	    AlleleManager.alleleRegistry.registerFruitFamily(BERRY);
-	    AlleleManager.alleleRegistry.registerFruitFamily(CITRUS);
-	    if (Config.alterLemon) {
-	        ((FruitProviderNone) fruitLemon.getProvider()).setFamily(CITRUS);
-	    }
+		AlleleManager.alleleRegistry.registerFruitFamily(BERRY);
+		AlleleManager.alleleRegistry.registerFruitFamily(CITRUS);
+		if (Config.alterLemon) {
+			((FruitProviderNone) fruitLemon.getProvider()).setFamily(CITRUS);
+		}
 	}
 
 	public static List<IAlleleFruit> getFruitAlleles() {
@@ -545,32 +568,32 @@ public class AlleleFruits {
 						new Color(unripeColor)
 						)
 				.setSprite(
-					    new ResourceLocation(
-					        Constants.ASSETS,
-					        "block/fruit/" + sprite
-					    )
-					)
-					.setModID(Constants.ASSETS);
+						new ResourceLocation(
+								Constants.ASSETS,
+								"block/fruit/" + sprite
+								)
+						)
+				.setModID(Constants.ASSETS);
 
 		return new AlleleFruit(name, provider);
 	}
 
 	private static IAlleleFruit createExtraPod(
-	        String name,
-	        EnumPodType type,
-	        IFruitFamily family,
-	        Supplier<ItemStack> product
-	        ) {
+			String name,
+			EnumPodType type,
+			IFruitFamily family,
+			Supplier<ItemStack> product
+			) {
 
-	    FruitProviderPod provider = new FruitProviderPod(
-	            "for.fruits." + name,
-	            family,
-	            type,
-	            product
-	    )
-	            .setModID(Constants.ASSETS)
-	            .setUseSappinessForSpawn(true);
+		FruitProviderPod provider = new FruitProviderPod(
+				"for.fruits." + name,
+				family,
+				type,
+				product
+				)
+				.setModID(Constants.ASSETS)
+				.setUseSappinessForSpawn(true);
 
-	    return new AlleleFruit(name, provider);
+		return new AlleleFruit(name, provider);
 	}
 }

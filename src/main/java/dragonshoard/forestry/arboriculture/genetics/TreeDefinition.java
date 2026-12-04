@@ -1161,10 +1161,10 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
         @Override
         protected void setExtraTreeAlleles(AlleleTemplate template) {
-            template.set(
-                    EnumTreeChromosome.FRUITS,
-                    AlleleFruits.fruitApple
-            );
+        	template.set(
+        	        EnumTreeChromosome.FRUITS,
+        	        AlleleFruits.fruitExtraApple
+        	);
             template.set(
                     EnumTreeChromosome.YIELD,
                     ForestryAllele.Yield.Higher.getAllele()
