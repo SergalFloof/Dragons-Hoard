@@ -4,7 +4,6 @@ package dragonshoard.forestry.arboriculture.genetics.alleles;
 import javax.annotation.Nullable;
 import java.awt.Color;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -23,8 +22,6 @@ import dragonshoard.forestry.arboriculture.FruitProviderRipening;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemFruit.EnumFruit;
 import dragonshoard.binnie.extratrees.config.ConfigurationMain;
-import dragonshoard.forestry.arboriculture.FruitProviderNone;
-
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.JUNGLE;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NONE;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NUX;
@@ -118,7 +115,7 @@ public class AlleleFruits {
 				fruitNone = new AlleleFruit(
 						"none",
 						new FruitProviderNone("for.fruits.none", NONE)
-						)),
+						),
 
 				fruitApple = new AlleleFruit(
 						"apple",
@@ -488,7 +485,7 @@ public class AlleleFruits {
 						"tiny", BERRY, () -> EnumFruit.GOLDEN_RASPBERRY.getStack(2)
 						)
 
-				);
+				));
 	}
 
 	public static void registerAlleles() {

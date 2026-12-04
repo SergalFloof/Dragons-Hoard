@@ -1,112 +1,204 @@
+
 package dragonshoard.forestry.api.arboriculture;
 
 import java.util.Locale;
 import java.util.Random;
 
+import dragonshoard.forestry.core.config.Constants;
+
 public enum EnumForestryWoodType implements IWoodType {
-	LARCH,
-	TEAK,
-	ACACIA,
-	LIME,
-	CHESTNUT,
-	WENGE,
-	BAOBAB,
-	SEQUOIA(4.0f),
+    // Forestry woods
+    LARCH,
+    TEAK,
+    ACACIA,
+    LIME,
+    CHESTNUT,
+    WENGE,
+    BAOBAB,
+    SEQUOIA(4.0F),
+    KAPOK,
+    EBONY,
+    MAHOGANY,
+    BALSA(1.0F),
+    WILLOW,
+    WALNUT,
+    GREENHEART(7.5F),
+    CHERRY,
+    MAHOE,
+    POPLAR,
+    PALM,
+    PAPAYA,
+    PINE(3.0F),
+    PLUM,
+    MAPLE,
+    CITRUS,
+    GIGANTEUM(4.0F),
+    IPE,
+    PADAUK,
+    COCOBOLO,
+    ZEBRAWOOD,
 
-	KAPOK,
-	EBONY,
-	MAHOGANY,
-	BALSA(1.0f),
-	WILLOW,
-	WALNUT,
-	GREENHEART(7.5f),
-	CHERRY,
+    // Extra Trees woods
+    APPLE(true),
+    FIG(true),
+    BUTTERNUT(true),
+    WHITEBEAM(true),
+    ROWAN(true),
+    HEMLOCK(true),
+    ASH(true),
+    ALDER(true),
+    BEECH(true),
+    HAWTHORN(true),
+    BANANA(true),
+    YEW(true),
+    CYPRESS(true),
+    FIR(true),
+    HAZEL(true),
+    HICKORY(true),
+    ELM(true),
+    ELDER(true),
+    HOLLY(true),
+    HORNBEAM(true),
+    CEDAR(true),
+    OLIVE(true),
+    SWEETGUM(true),
+    LOCUST(true),
+    PEAR(true),
+    MACLURA(true),
+    BRAZILWOOD(true),
+    LOGWOOD(true),
+    ROSEWOOD(true),
+    PURPLEHEART(true),
+    IROKO(true),
+    GINGKO(true),
+    EUCALYPTUS(true),
+    BOX(true),
+    SYZGIUM(true),
+    PINKIVORY(true),
 
-	MAHOE,
-	POPLAR,
-	PALM,
-	PAPAYA,
-	PINE(3.0f),
-	PLUM,
-	MAPLE,
-	CITRUS,
+    // Alternate Eucalyptus log variants
+    EUCALYPTUS2(true, false),
+    EUCALYPTUS3(true, false);
 
-	GIGANTEUM(4.0f),
-	IPE,
-	PADAUK,
-	COCOBOLO,
-	ZEBRAWOOD;
+    public static final float DEFAULT_HARDNESS = 2.0F;
+    public static final EnumForestryWoodType[] VALUES = values();
 
-	public static final float DEFAULT_HARDNESS = 2.0f;
-	public static final EnumForestryWoodType[] VALUES = values();
+    private final float hardness;
+    private final boolean extraTrees;
+    private final boolean hasProducts;
 
-	private final float hardness;
+    EnumForestryWoodType() {
+        this(DEFAULT_HARDNESS, false, true);
+    }
 
-	EnumForestryWoodType() {
-		this(DEFAULT_HARDNESS);
-	}
+    EnumForestryWoodType(float hardness) {
+        this(hardness, false, true);
+    }
 
-	EnumForestryWoodType(float hardness) {
-		this.hardness = hardness;
-	}
+    EnumForestryWoodType(boolean extraTrees) {
+        this(DEFAULT_HARDNESS, extraTrees, true);
+    }
 
-	@Override
-	public float getHardness() {
-		return hardness;
-	}
+    EnumForestryWoodType(boolean extraTrees, boolean hasProducts) {
+        this(DEFAULT_HARDNESS, extraTrees, hasProducts);
+    }
 
-	public static EnumForestryWoodType getRandom(Random random) {
-		return VALUES[random.nextInt(VALUES.length)];
-	}
+    EnumForestryWoodType(float hardness, boolean extraTrees, boolean hasProducts) {
+        this.hardness = hardness;
+        this.extraTrees = extraTrees;
+        this.hasProducts = hasProducts;
+    }
 
-	@Override
-	public String toString() {
-		return super.toString().toLowerCase(Locale.ENGLISH);
-	}
+    @Override
+    public float getHardness() {
+        return hardness;
+    }
 
-	public String getName() {
-		return toString();
-	}
+    public boolean isExtraTrees() {
+        return extraTrees;
+    }
 
-	@Override
-	public int getMetadata() {
-		return ordinal();
-	}
+    public boolean hasProducts() {
+        return hasProducts;
+    }
 
-	public static EnumForestryWoodType byMetadata(int meta) {
-		if (meta < 0 || meta >= VALUES.length) {
-			meta = 0;
-		}
-		return VALUES[meta];
-	}
+    public static EnumForestryWoodType getRandom(Random random) {
+        return VALUES[random.nextInt(VALUES.length)];
+    }
 
-	@Override
-	public String getPlankTexture() {
-		return "forestry:blocks/wood/planks." + getName();
-	}
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase(Locale.ENGLISH);
+    }
 
-	@Override
-	public String getDoorLowerTexture() {
-		return "forestry:blocks/doors/" + getName() + "_lower";
-	}
+    public String getName() {
+        return toString();
+    }
 
-	@Override
-	public String getDoorUpperTexture() {
-		return "forestry:blocks/doors/" + getName() + "_upper";
-	}
+    @Override
+    public int getMetadata() {
+        return ordinal();
+    }
 
-	@Override
-	public String getBarkTexture() {
-		return "forestry:blocks/wood/bark." + getName();
-	}
+    public static EnumForestryWoodType byMetadata(int meta) {
+        if (meta < 0 || meta >= VALUES.length) {
+            meta = 0;
+        }
+        return VALUES[meta];
+    }
 
-	@Override
-	public String getHeartTexture() {
-		return "forestry:blocks/wood/heart." + getName();
-	}
+    @Override
+    public String getPlankTexture() {
+        if (extraTrees) {
+            String plankName = getName();
+            if (plankName.equals("eucalyptus2") || plankName.equals("eucalyptus3")) {
+                plankName = "eucalyptus";
+            }
+            return Constants.EXTRA_TREES_MOD_ID + ":blocks/planks/" + plankName;
+        }
+        return "forestry:blocks/wood/planks." + getName();
+    }
 
-	@Override
-	public String getSerializedName() {
-		return getName();
-	}
+    @Override
+    public String getDoorLowerTexture() {
+        return extraTrees
+                ? Constants.EXTRA_TREES_MOD_ID + ":blocks/door.standard.lower"
+                : "forestry:blocks/doors/" + getName() + "_lower";
+    }
+
+    @Override
+    public String getDoorUpperTexture() {
+        return extraTrees
+                ? Constants.EXTRA_TREES_MOD_ID + ":blocks/door.standard.upper"
+                : "forestry:blocks/doors/" + getName() + "_upper";
+    }
+
+    @Override
+    public String getBarkTexture() {
+        if (extraTrees) {
+            String logName = getName();
+            if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
+                logName = "eucalyptus";
+            }
+            return Constants.EXTRA_TREES_MOD_ID + ":blocks/logs/" + logName + "_bark";
+        }
+        return "forestry:blocks/wood/bark." + getName();
+    }
+
+    @Override
+    public String getHeartTexture() {
+        if (extraTrees) {
+            String logName = getName();
+            if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
+                logName = "eucalyptus";
+            }
+            return Constants.EXTRA_TREES_MOD_ID + ":blocks/logs/" + logName + "_trunk";
+        }
+        return "forestry:blocks/wood/heart." + getName();
+    }
+
+    @Override
+    public String getSerializedName() {
+        return getName();
+    }
 }
