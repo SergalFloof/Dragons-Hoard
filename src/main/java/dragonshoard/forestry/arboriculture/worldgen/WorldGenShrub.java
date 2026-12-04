@@ -1,12 +1,9 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.arboriculture.ITreeModifier;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLog;
-import dragonshoard.forestry.arboriculture.worldgen.WorldGenArboriculture;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 import java.util.Collections;

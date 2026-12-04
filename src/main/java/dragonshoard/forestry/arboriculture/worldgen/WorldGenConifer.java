@@ -1,10 +1,9 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
 import net.minecraft.core.BlockPos;
@@ -16,7 +15,7 @@ public class WorldGenConifer {
     private static final float BUSHINESS = 0.0F;
     private static final EnumReplaceMode REPLACE_MODE = EnumReplaceMode.AIR;
 
-    public static class WesternHemlock extends BinnieWorldGenTree {
+    public static class WesternHemlock extends WorldGenExtraTree {
 
         public WesternHemlock(ITreeGenData tree) {
             super(tree, 7, 3);
@@ -55,7 +54,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class Cypress extends BinnieWorldGenTree {
+    public static class Cypress extends WorldGenExtraTree {
 
         public Cypress(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -96,7 +95,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class Yew extends BinnieWorldGenTree {
+    public static class Yew extends WorldGenExtraTree {
 
         public Yew(ITreeGenData tree) {
             super(tree, 5, 2);
@@ -134,7 +133,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class Cedar extends BinnieWorldGenTree {
+    public static class Cedar extends WorldGenExtraTree {
 
         public Cedar(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -205,7 +204,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class LoblollyPine extends BinnieWorldGenTree {
+    public static class LoblollyPine extends WorldGenExtraTree {
 
         public LoblollyPine(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -240,7 +239,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class MonkeyPuzzle extends BinnieWorldGenTree {
+    public static class MonkeyPuzzle extends WorldGenExtraTree {
 
         public MonkeyPuzzle(ITreeGenData tree) {
             super(tree, 9, 2);

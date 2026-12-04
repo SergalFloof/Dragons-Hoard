@@ -1,8 +1,7 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTree2 {
 
-    public static class Olive extends BinnieWorldGenTree {
+    public static class Olive extends WorldGenExtraTree {
 
         public Olive(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -43,7 +42,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Sweetgum extends BinnieWorldGenTree {
+    public static class Sweetgum extends WorldGenExtraTree {
 
         public Sweetgum(ITreeGenData tree) {
             super(tree, 5, 1);
@@ -82,7 +81,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Locust extends BinnieWorldGenTree {
+    public static class Locust extends WorldGenExtraTree {
 
         public Locust(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -124,7 +123,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Pear extends BinnieWorldGenTree {
+    public static class Pear extends WorldGenExtraTree {
 
         public Pear(ITreeGenData tree) {
             super(tree, 3, 1);
@@ -157,7 +156,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Iroko extends BinnieWorldGenTree {
+    public static class Iroko extends WorldGenExtraTree {
 
         public Iroko(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -195,7 +194,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Gingko extends BinnieWorldGenTree {
+    public static class Gingko extends WorldGenExtraTree {
 
         public Gingko(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -245,7 +244,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Box extends BinnieWorldGenTree {
+    public static class Box extends WorldGenExtraTree {
 
         public Box(ITreeGenData tree) {
             super(tree, 3, 1);
@@ -271,7 +270,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Clove extends BinnieWorldGenTree {
+    public static class Clove extends WorldGenExtraTree {
 
         public Clove(ITreeGenData tree) {
             super(tree, 4, 1);

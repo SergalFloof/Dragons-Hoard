@@ -3,6 +3,8 @@ package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenUtils;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTilia {
 
-    public static class Basswood extends BinnieWorldGenTree {
+    public static class Basswood extends WorldGenExtraTree {
 
         public Basswood(final ITree tree) {
             super(tree, 6, 3);
@@ -55,7 +57,7 @@ public class WorldGenTilia {
         }
     }
 
-    public static class WhiteBasswood extends BinnieWorldGenTree {
+    public static class WhiteBasswood extends WorldGenExtraTree {
 
         public WhiteBasswood(final ITree tree) {
             super(tree, 6, 3);
@@ -94,7 +96,7 @@ public class WorldGenTilia {
         }
     }
 
-    public static class CommonLime extends BinnieWorldGenTree {
+    public static class CommonLime extends WorldGenExtraTree {
 
         public CommonLime(final ITree tree) {
             super(tree, 7, 4);

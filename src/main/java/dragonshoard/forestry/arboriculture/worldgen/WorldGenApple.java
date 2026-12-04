@@ -1,10 +1,9 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
 import net.minecraft.core.BlockPos;
@@ -16,7 +15,7 @@ public class WorldGenApple {
     private static final float BUSHINESS = 0.0F;
     private static final EnumReplaceMode REPLACE_MODE = EnumReplaceMode.AIR;
 
-    public static class OrchardApple extends BinnieWorldGenTree {
+    public static class OrchardApple extends WorldGenExtraTree {
 
         public OrchardApple(ITreeGenData tree) {
             super(tree, 3, 6);
@@ -42,7 +41,7 @@ public class WorldGenApple {
         }
     }
 
-    public static class SweetCrabapple extends BinnieWorldGenTree {
+    public static class SweetCrabapple extends WorldGenExtraTree {
 
         public SweetCrabapple(ITreeGenData tree) {
             super(tree, 4, 4);
@@ -70,7 +69,7 @@ public class WorldGenApple {
         }
     }
 
-    public static class FloweringCrabapple extends BinnieWorldGenTree {
+    public static class FloweringCrabapple extends WorldGenExtraTree {
 
         public FloweringCrabapple(ITreeGenData tree) {
             super(tree, 3, 6);
@@ -97,7 +96,7 @@ public class WorldGenApple {
         }
     }
 
-    public static class PrairieCrabapple extends BinnieWorldGenTree {
+    public static class PrairieCrabapple extends WorldGenExtraTree {
 
         public PrairieCrabapple(ITreeGenData tree) {
             super(tree, 4, 4);

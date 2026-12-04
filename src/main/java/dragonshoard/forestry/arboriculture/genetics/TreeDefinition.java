@@ -52,35 +52,51 @@ import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleTreeSpecies;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenAcacia;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenAcaciaVanilla;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenAlder;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenApple;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenAsh;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenBalsa;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenBanana;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenBaobab;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenBeech;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenBirch;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenCherry;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenChestnut;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenCocobolo;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenConifer;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenDarkOak;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenDate;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenEbony;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenEucalyptus;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenFir;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenGiganteum;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenGreenheart;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenHolly;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenIpe;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenJungle;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenKapok;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenLarch;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenLazy;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenLemon;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenMahoe;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenMahogany;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenMaple;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenOak;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPadauk;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenPalm;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPapaya;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPine;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPlum;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPoplar;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenSequoia;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenShrub;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenSilverLime;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenSorbus;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenSpruce;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenTeak;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree2;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree3;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWalnut;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWenge;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWillow;
@@ -98,23 +114,6 @@ import dragonshoard.binnie.extratrees.genetics.EnumSaplingType;
 import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
 import dragonshoard.binnie.extratrees.wood.EnumShrubLog;
-import dragonshoard.binnie.extratrees.gen.BinnieWorldGenTree;
-import dragonshoard.binnie.extratrees.gen.WorldGenAlder;
-import dragonshoard.binnie.extratrees.gen.WorldGenApple;
-import dragonshoard.binnie.extratrees.gen.WorldGenAsh;
-import dragonshoard.binnie.extratrees.gen.WorldGenBanana;
-import dragonshoard.binnie.extratrees.gen.WorldGenBeech;
-import dragonshoard.binnie.extratrees.gen.WorldGenConifer;
-import dragonshoard.binnie.extratrees.gen.WorldGenEucalyptus;
-import dragonshoard.binnie.extratrees.gen.WorldGenFir;
-import dragonshoard.binnie.extratrees.gen.WorldGenHolly;
-import dragonshoard.binnie.extratrees.gen.WorldGenLazy;
-import dragonshoard.binnie.extratrees.gen.WorldGenPalm;
-import dragonshoard.binnie.extratrees.gen.WorldGenShrub;
-import dragonshoard.binnie.extratrees.gen.WorldGenSorbus;
-import dragonshoard.binnie.extratrees.gen.WorldGenTree2;
-import dragonshoard.binnie.extratrees.gen.WorldGenTree3;
-import dragonshoard.binnie.extratrees.gen.WorldGenTropical;
 import dragonshoard.binnie.extratrees.genetics.ETLeafProvider;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
@@ -2803,7 +2802,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.OldFustic(tree);
+            return new WorldGenJungle.OldFustic(tree);
         }
 
         @Override
@@ -2828,7 +2827,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.Brazilwood(tree);
+            return new WorldGenJungle.Brazilwood(tree);
         }
 
         @Override
@@ -2855,7 +2854,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.Logwood(tree);
+            return new WorldGenJungle.Logwood(tree);
         }
 
         @Override
@@ -2881,7 +2880,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.Rosewood(tree);
+            return new WorldGenJungle.Rosewood(tree);
         }
 
         @Override
@@ -2906,7 +2905,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.Purpleheart(tree);
+            return new WorldGenJungle.Purpleheart(tree);
         }
 
         @Override
@@ -3094,7 +3093,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new BinnieWorldGenTree(tree, 5, 3);
+            return new WorldGenExtraTree(tree, 5, 3);
         }
 
         @Override
@@ -3106,6 +3105,38 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
+        }
+    },
+    
+    Olive(
+            "olea", "europaea",
+            EnumLeafType.DECIDUOUS,
+            new Color(0x3C4834), new Color(0x3C4834),
+            EnumSaplingType.Default,
+            EnumETLog.Olive,
+            new Color(0x7B706A)
+    ) {
+        @Override
+        public WorldGenBase getWorldGenerator(ITreeGenData tree) {
+            return new WorldGenTree2.Olive(tree);
+        }
+
+        @Override
+        protected void setExtraTreeAlleles(AlleleTemplate template) {
+            template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitOlive);
+            template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
+        }
+
+        @Override
+        protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
+            species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
+            species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
+            species.addFruitFamily(ETFruitFamily.CITRUS);
+        }
+
+        @Override
+        public boolean hasFruitLeaves() {
+            return true;
         }
     },
 

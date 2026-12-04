@@ -1,8 +1,7 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTree3 {
 
-    public static class Hazel extends BinnieWorldGenTree {
+    public static class Hazel extends WorldGenExtraTree {
 
         public Hazel(ITreeGenData tree) {
             super(tree, 5, 1);
@@ -42,7 +41,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Sycamore extends BinnieWorldGenTree {
+    public static class Sycamore extends WorldGenExtraTree {
 
         public Sycamore(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -72,7 +71,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Hawthorn extends BinnieWorldGenTree {
+    public static class Hawthorn extends WorldGenExtraTree {
 
         public Hawthorn(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -102,7 +101,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Pecan extends BinnieWorldGenTree {
+    public static class Pecan extends WorldGenExtraTree {
 
         public Pecan(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -134,7 +133,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Elm extends BinnieWorldGenTree {
+    public static class Elm extends WorldGenExtraTree {
 
         public Elm(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -164,7 +163,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Elder extends BinnieWorldGenTree {
+    public static class Elder extends WorldGenExtraTree {
 
         public Elder(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -195,7 +194,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Hornbeam extends BinnieWorldGenTree {
+    public static class Hornbeam extends WorldGenExtraTree {
 
         public Hornbeam(ITreeGenData tree) {
             super(tree, 5, 2);
@@ -223,7 +222,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Sallow extends BinnieWorldGenTree {
+    public static class Sallow extends WorldGenExtraTree {
 
         public Sallow(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -255,7 +254,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class AcornOak extends BinnieWorldGenTree {
+    public static class AcornOak extends WorldGenExtraTree {
 
         public AcornOak(ITreeGenData tree) {
             super(tree, 6, 2);

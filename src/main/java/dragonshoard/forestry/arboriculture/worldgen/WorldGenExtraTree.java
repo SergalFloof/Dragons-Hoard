@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.Collections;
 import java.util.List;
@@ -7,12 +7,7 @@ import java.util.Set;
 
 import javax.annotation.Nullable;
 
-import com.mojang.authlib.GameProfile;
-
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLog;
-import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
@@ -21,7 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class BinnieWorldGenTree extends WorldGenTree {
+public class WorldGenExtraTree extends WorldGenTree {
 
     protected final ITreeGenData treeGen;
 
@@ -35,7 +30,7 @@ public class BinnieWorldGenTree extends WorldGenTree {
 
     protected float bushiness;
 
-    public BinnieWorldGenTree(
+    public WorldGenExtraTree(
             ITreeGenData tree,
             int requiredHeight,
             int variation

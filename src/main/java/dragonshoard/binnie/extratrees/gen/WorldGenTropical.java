@@ -3,6 +3,8 @@ package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenUtils;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTropical {
 
-    public static class Mango extends BinnieWorldGenTree {
+    public static class Mango extends WorldGenExtraTree {
 
         public Mango(ITreeGenData tree) {
             super(tree, 5, 1);

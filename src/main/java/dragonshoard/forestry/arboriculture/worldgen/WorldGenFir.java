@@ -1,8 +1,7 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenFir {
 
-    public static class DouglasFir extends BinnieWorldGenTree {
+    public static class DouglasFir extends WorldGenExtraTree {
 
         public DouglasFir(ITreeGenData tree) {
             super(tree, 7, 3);
@@ -61,7 +60,7 @@ public class WorldGenFir {
         }
     }
 
-    public static class SilverFir extends BinnieWorldGenTree {
+    public static class SilverFir extends WorldGenExtraTree {
 
         public SilverFir(ITreeGenData tree) {
             super(tree, 7, 3);
@@ -100,7 +99,7 @@ public class WorldGenFir {
         }
     }
 
-    public static class BalsamFir extends BinnieWorldGenTree {
+    public static class BalsamFir extends WorldGenExtraTree {
 
         public BalsamFir(ITreeGenData tree) {
             super(tree, 6, 2);

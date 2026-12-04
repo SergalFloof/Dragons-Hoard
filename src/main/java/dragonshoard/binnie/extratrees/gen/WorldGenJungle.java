@@ -3,6 +3,8 @@ package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenUtils;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenJungle {
 
-    public static class Brazilwood extends BinnieWorldGenTree {
+    public static class Brazilwood extends WorldGenExtraTree {
 
         public Brazilwood(ITreeGenData tree) {
             super(tree, 4, 2);
@@ -39,7 +41,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class Logwood extends BinnieWorldGenTree {
+    public static class Logwood extends WorldGenExtraTree {
 
         public Logwood(ITreeGenData tree) {
             super(tree, 4, 2);
@@ -70,7 +72,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class Rosewood extends BinnieWorldGenTree {
+    public static class Rosewood extends WorldGenExtraTree {
 
         public Rosewood(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -104,7 +106,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class Purpleheart extends BinnieWorldGenTree {
+    public static class Purpleheart extends WorldGenExtraTree {
 
         public Purpleheart(ITreeGenData tree) {
             super(tree, 7, 2);
@@ -135,7 +137,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class OsangeOrange extends BinnieWorldGenTree {
+    public static class OsangeOrange extends WorldGenExtraTree {
 
         public OsangeOrange(ITreeGenData tree) {
             super(tree, 5, 1);
@@ -166,7 +168,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class OldFustic extends BinnieWorldGenTree {
+    public static class OldFustic extends WorldGenExtraTree {
 
         public OldFustic(ITreeGenData tree) {
             super(tree, 5, 2);
@@ -197,7 +199,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class Coffee extends BinnieWorldGenTree {
+    public static class Coffee extends WorldGenExtraTree {
 
         public Coffee(ITreeGenData tree) {
             super(tree, 3, 1);
@@ -228,7 +230,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class BrazilNut extends BinnieWorldGenTree {
+    public static class BrazilNut extends WorldGenExtraTree {
 
         public BrazilNut(ITreeGenData tree) {
             super(tree, 7, 1);
@@ -262,7 +264,7 @@ public class WorldGenJungle {
         }
     }
 
-    public static class Shrub15 extends BinnieWorldGenTree {
+    public static class Shrub15 extends WorldGenExtraTree {
 
         public Shrub15(ITreeGenData tree) {
             super(tree, 4, 1);

@@ -1,7 +1,6 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
-import dragonshoard.forestry.arboriculture.worldgen.ITreeBlockType;
 import dragonshoard.forestry.core.utils.VectUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 

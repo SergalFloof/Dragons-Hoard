@@ -5,6 +5,7 @@ import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
@@ -16,7 +17,7 @@ public class WorldGenWalnut {
 
     // TODO: Check whether these generators are still used.
 
-    public static class BlackWalnut extends BinnieWorldGenTree {
+    public static class BlackWalnut extends WorldGenExtraTree {
 
         public BlackWalnut(ITreeGenData tree) {
             super(tree, 9, 6);
@@ -61,7 +62,7 @@ public class WorldGenWalnut {
         }
     }
 
-    public static class Butternut extends BinnieWorldGenTree {
+    public static class Butternut extends WorldGenExtraTree {
 
         public Butternut(ITreeGenData tree) {
             super(tree, 6, 3);

@@ -1,22 +1,21 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenAsh {
+public class WorldGenBeech {
 
-    public static class CommonAsh extends BinnieWorldGenTree {
+    public static class CommonBeech extends WorldGenExtraTree {
 
-        public CommonAsh(ITreeGenData tree) {
-            super(tree, 5, 2);
+        public CommonBeech(ITreeGenData tree) {
+            super(tree, 5, 3);
         }
 
         @Override
@@ -30,13 +29,15 @@ public class WorldGenAsh {
             float leafSpawn = this.height + 1;
             float bottom = WorldGenUtils.randBetween(random, 2, 3);
 
-            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth + 0.75F);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth + 1.5F);
 
             while (leafSpawn > bottom) {
-                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth + 1.25F);
+                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth + 2.5F);
+                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth + 1.85F);
             }
 
-            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth + 0.25F);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn, this.girth + 1.5F);
         }
 
         private void generateLayer(
@@ -44,20 +45,27 @@ public class WorldGenAsh {
                 RandomSource random,
                 TreeBlockTypeLeaf leaf,
                 BlockPos startPos,
-                int height,
+                int layerHeight,
                 float radius
         ) {
             WorldGenUtils.generateCylinderFromTreeStartPos(
                     level,
                     random,
                     leaf,
-                    startPos,
+                    startPos.above(layerHeight),
                     this.girth,
                     radius,
                     1,
                     0.0F,
                     EnumReplaceMode.AIR
             );
+        }
+    }
+
+    public static class CopperBeech extends CommonBeech {
+
+        public CopperBeech(ITreeGenData tree) {
+            super(tree);
         }
     }
 }

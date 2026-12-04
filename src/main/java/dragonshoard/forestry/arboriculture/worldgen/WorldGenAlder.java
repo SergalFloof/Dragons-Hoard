@@ -1,18 +1,16 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
 public class WorldGenAlder {
 
-    public static class CommonAlder extends BinnieWorldGenTree {
+    public static class CommonAlder extends WorldGenExtraTree {
 
         public CommonAlder(ITreeGenData tree) {
             super(tree, 5, 2);

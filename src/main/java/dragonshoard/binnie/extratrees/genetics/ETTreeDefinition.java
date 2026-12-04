@@ -1,25 +1,9 @@
 package dragonshoard.binnie.extratrees.genetics;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.binnie.extratrees.gen.BinnieWorldGenTree;
-import dragonshoard.binnie.extratrees.gen.WorldGenAlder;
-import dragonshoard.binnie.extratrees.gen.WorldGenApple;
-import dragonshoard.binnie.extratrees.gen.WorldGenAsh;
-import dragonshoard.binnie.extratrees.gen.WorldGenBanana;
-import dragonshoard.binnie.extratrees.gen.WorldGenBeech;
-import dragonshoard.binnie.extratrees.gen.WorldGenConifer;
-import dragonshoard.binnie.extratrees.gen.WorldGenEucalyptus;
-import dragonshoard.binnie.extratrees.gen.WorldGenFir;
-import dragonshoard.binnie.extratrees.gen.WorldGenHolly;
 import dragonshoard.binnie.extratrees.gen.WorldGenJungle;
-import dragonshoard.binnie.extratrees.gen.WorldGenLazy;
 import dragonshoard.binnie.extratrees.gen.WorldGenMaple;
-import dragonshoard.binnie.extratrees.gen.WorldGenPalm;
 import dragonshoard.binnie.extratrees.gen.WorldGenPoplar;
-import dragonshoard.binnie.extratrees.gen.WorldGenShrub;
-import dragonshoard.binnie.extratrees.gen.WorldGenSorbus;
-import dragonshoard.binnie.extratrees.gen.WorldGenTree2;
-import dragonshoard.binnie.extratrees.gen.WorldGenTree3;
 import dragonshoard.binnie.extratrees.gen.WorldGenTropical;
 import dragonshoard.binnie.extratrees.gen.WorldGenWalnut;
 import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
@@ -56,8 +40,24 @@ import dragonshoard.forestry.arboriculture.genetics.ClimateGrowthProvider;
 import dragonshoard.forestry.arboriculture.genetics.ITreeDefinition;
 import dragonshoard.forestry.arboriculture.genetics.Tree;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenAlder;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenApple;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenAsh;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenBanana;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenBeech;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenConifer;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenEucalyptus;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenFir;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenHolly;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenLazy;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenLemon;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenPalm;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenPlum;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenShrub;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenSorbus;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree2;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree3;
 import dragonshoard.forestry.core.genetics.ForestryAllele;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.tiles.TileUtil;
@@ -1748,7 +1748,7 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 	PinkIvory("berchemia", "zeyheri", EnumLeafType.DECIDUOUS, new Color(0x7C9159), new Color(0x7C9159), EnumSaplingType.Default, EnumETLog.PinkIvory, new Color(0x7F6554)) {
 		@Override
 		public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-			return new BinnieWorldGenTree(tree, 5, 3);
+			return new WorldGenExtraTree(tree, 5, 3);
 		}
 
 		@Override

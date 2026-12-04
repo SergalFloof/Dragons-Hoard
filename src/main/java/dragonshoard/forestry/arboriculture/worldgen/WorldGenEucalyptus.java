@@ -1,8 +1,7 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenEucalyptus {
 
-    public static class SwampGum extends BinnieWorldGenTree {
+    public static class SwampGum extends WorldGenExtraTree {
 
         public SwampGum(ITreeGenData tree) {
             super(tree, 14, 3);
@@ -64,7 +63,7 @@ public class WorldGenEucalyptus {
         }
     }
 
-    public static class RoseGum extends BinnieWorldGenTree {
+    public static class RoseGum extends WorldGenExtraTree {
 
         public RoseGum(ITreeGenData tree) {
             super(tree, 9, 3);
@@ -100,7 +99,7 @@ public class WorldGenEucalyptus {
         }
     }
 
-    public static class RainbowGum extends BinnieWorldGenTree {
+    public static class RainbowGum extends WorldGenExtraTree {
 
         public RainbowGum(ITreeGenData tree) {
             super(tree, 7, 3);

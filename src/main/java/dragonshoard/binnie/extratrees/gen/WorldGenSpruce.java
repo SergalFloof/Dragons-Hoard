@@ -3,6 +3,8 @@ package dragonshoard.binnie.extratrees.gen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenUtils;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenSpruce {
 
-    public static class GiantSpruce extends BinnieWorldGenTree {
+    public static class GiantSpruce extends WorldGenExtraTree {
 
         public GiantSpruce(final ITree tree) {
             super(tree, 15, 4);
@@ -48,7 +50,7 @@ public class WorldGenSpruce {
         }
     }
 
-    public static class AlpineSpruce extends BinnieWorldGenTree {
+    public static class AlpineSpruce extends WorldGenExtraTree {
 
         public AlpineSpruce(final ITree tree) {
             super(tree, 5, 3);
@@ -87,7 +89,7 @@ public class WorldGenSpruce {
         }
     }
 
-    public static class WhiteSpruce extends BinnieWorldGenTree {
+    public static class WhiteSpruce extends WorldGenExtraTree {
 
         public WhiteSpruce(final ITree tree) {
             super(tree, 6, 2);
@@ -121,7 +123,7 @@ public class WorldGenSpruce {
         }
     }
 
-    public static class BlackSpruce extends BinnieWorldGenTree {
+    public static class BlackSpruce extends WorldGenExtraTree {
 
         public BlackSpruce(final ITree tree) {
             super(tree, 6, 2);

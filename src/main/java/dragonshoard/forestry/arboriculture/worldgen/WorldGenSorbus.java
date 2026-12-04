@@ -1,8 +1,7 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenSorbus {
 
-    public static class Whitebeam extends BinnieWorldGenTree {
+    public static class Whitebeam extends WorldGenExtraTree {
 
         public Whitebeam(ITreeGenData tree) {
             super(tree, 5, 3);
@@ -50,7 +49,7 @@ public class WorldGenSorbus {
         }
     }
 
-    public static class Rowan extends BinnieWorldGenTree {
+    public static class Rowan extends WorldGenExtraTree {
 
         public Rowan(ITreeGenData tree) {
             super(tree, 5, 3);
@@ -83,7 +82,7 @@ public class WorldGenSorbus {
         }
     }
 
-    public static class ServiceTree extends BinnieWorldGenTree {
+    public static class ServiceTree extends WorldGenExtraTree {
 
         public ServiceTree(ITreeGenData tree) {
             super(tree, 8, 6);

@@ -1,20 +1,19 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenPalm {
+public class WorldGenLazy {
 
-    public static class Coconut extends BinnieWorldGenTree {
+    public static class Tree extends WorldGenExtraTree {
 
-        public Coconut(ITreeGenData tree) {
-            super(tree, 6, 1);
+        public Tree(ITreeGenData tree) {
+            super(tree, 4, 1);
         }
 
         @Override
@@ -25,16 +24,16 @@ public class WorldGenPalm {
                 List<BlockPos> branchEnds,
                 BlockPos startPos) {
 
-            float leafSpawn = this.height + 1;
+            float leafSpawn = this.height;
 
-            generateLayer(level, random, leaf, startPos,
-                    (int) leafSpawn--, this.girth, this.girth - 1.0F);
+            float width = this.height * randBetween(0.35F, 0.4F, random);
+            if (width < 1.2F) {
+                width = 1.55F;
+            }
 
-            generateLayer(level, random, leaf, startPos,
-                    (int) leafSpawn--, this.girth, this.girth + 0.5F);
-
-            generateLayer(level, random, leaf, startPos,
-                    (int) leafSpawn, this.girth, this.girth - 0.6F);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, width - 1.0F);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, width);
+            generateLayer(level, random, leaf, startPos, (int) leafSpawn, width - 0.5F);
         }
 
         private void generateLayer(
@@ -43,7 +42,6 @@ public class WorldGenPalm {
                 TreeBlockTypeLeaf leaf,
                 BlockPos startPos,
                 int layerHeight,
-                int girth,
                 float radius) {
 
             WorldGenUtils.generateCylinderFromTreeStartPos(
@@ -51,7 +49,7 @@ public class WorldGenPalm {
                     random,
                     leaf,
                     startPos.above(layerHeight),
-                    girth,
+                    this.girth,
                     radius,
                     1,
                     0.0F,

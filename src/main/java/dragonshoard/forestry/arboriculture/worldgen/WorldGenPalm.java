@@ -1,20 +1,19 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenHolly {
+public class WorldGenPalm {
 
-    public static class Holly extends BinnieWorldGenTree {
+    public static class Coconut extends WorldGenExtraTree {
 
-        public Holly(ITreeGenData tree) {
-            super(tree, 4, 2);
+        public Coconut(ITreeGenData tree) {
+            super(tree, 6, 1);
         }
 
         @Override
@@ -26,21 +25,15 @@ public class WorldGenHolly {
                 BlockPos startPos) {
 
             float leafSpawn = this.height + 1;
-            final float bottom = 1.0F;
 
-            float width = this.height * randBetween(0.4F, 0.45F, random);
-            if (width < 1.5F) {
-                width = 1.5F;
-            }
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, this.girth - 1.0F);
 
-            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth, 0.4F * width);
-            generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth, 0.8F * width);
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, this.girth + 0.5F);
 
-            while (leafSpawn > bottom) {
-                generateLayer(level, random, leaf, startPos, (int) leafSpawn--, this.girth, width);
-            }
-
-            generateLayer(level, random, leaf, startPos, (int) leafSpawn, this.girth, 1.0F);
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, this.girth - 0.6F);
         }
 
         private void generateLayer(

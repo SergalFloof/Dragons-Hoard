@@ -1,17 +1,16 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import java.util.List;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper.EnumReplaceMode;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenBanana extends BinnieWorldGenTree {
+public class WorldGenBanana extends WorldGenExtraTree {
 
     public WorldGenBanana(ITreeGenData tree) {
         super(tree, 6, 1);

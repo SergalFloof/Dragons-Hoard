@@ -1,15 +1,14 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenPrune extends BinnieWorldGenTree {
+public class WorldGenPrune extends WorldGenExtraTree {
 
     public WorldGenPrune(final ITree tree) {
         super(tree, 6, 2);

@@ -5,13 +5,15 @@ import dragonshoard.binnie.extratrees.worldgen.BlockTypeLog;
 import dragonshoard.binnie.extratrees.worldgen.WorldGenBlockType;
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenUtils;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenDefault extends BinnieWorldGenTree {
+public class WorldGenDefault extends WorldGenExtraTree {
 
     public WorldGenDefault(final ITreeGenData tree) {
         super(tree, 5, 2);
