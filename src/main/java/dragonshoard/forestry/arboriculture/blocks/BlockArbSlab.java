@@ -47,17 +47,40 @@ public abstract class BlockArbSlab
         super(fireproof, blockNumber, fixedWoodType);
     }
 
-    public static List<BlockArbSlab> createIndividual(boolean fireproof, boolean doubleSlab) {
-        List<BlockArbSlab> blocks = new ArrayList<>();
-        for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
-            blocks.add(new BlockArbSlab(fireproof, 0, woodType) {
-                @Override public PropertyForestryWoodType getVariant() { return null; }
-                @Override public boolean isDouble() { return doubleSlab; }
-            });
-        }
-        return blocks;
+    public static List<BlockArbSlab> createIndividual(
+            boolean fireproof,
+            boolean doubleSlab) {
+
+        return createIndividual(
+                fireproof,
+                doubleSlab,
+                EnumForestryWoodType.VALUES
+        );
     }
 
+    public static List<BlockArbSlab> createIndividual(
+            boolean fireproof,
+            boolean doubleSlab,
+            EnumForestryWoodType[] woodTypes) {
+
+        List<BlockArbSlab> blocks = new ArrayList<>();
+
+        for (EnumForestryWoodType woodType : woodTypes) {
+            blocks.add(new BlockArbSlab(fireproof, 0, woodType) {
+                @Override
+                public PropertyForestryWoodType getVariant() {
+                    return null;
+                }
+
+                @Override
+                public boolean isDouble() {
+                    return doubleSlab;
+                }
+            });
+        }
+
+        return blocks;
+    }
     @Override
     public EnumForestryWoodType getWoodType(int meta) {
         if (getFixedWoodType() != null) return getFixedWoodType();

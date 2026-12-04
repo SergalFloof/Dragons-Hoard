@@ -60,6 +60,7 @@ import dragonshoard.forestry.arboriculture.blocks.BlockForestrySlab;
 import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;
 import dragonshoard.forestry.arboriculture.blocks.BlockFruitPod;
 import dragonshoard.forestry.arboriculture.blocks.BlockSapling;
+import dragonshoard.forestry.arboriculture.blocks.BlockShrubLog;
 import dragonshoard.forestry.arboriculture.blocks.PropertyTreeType;
 import dragonshoard.forestry.arboriculture.blocks.PropertyTreeTypeFruit;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
@@ -261,6 +262,12 @@ public final class BlockRegistration {
 							wood -> wood + "_fireproof_log",
 							ItemBlockWood::new
 							);
+			public static final RegistryObject<BlockShrubLog> SHRUB_LOG =
+			        registerArboricultureBlock(
+			                "shrub_log",
+			                BlockShrubLog::new,
+			                ItemBlockWood::new
+			        );
 
 			public static final List<RegistryObject<BlockFireproofVanillaLog>> LOGS_VANILLA_FIREPROOF =
 					registerIndividualWoodBlocks(
@@ -275,20 +282,22 @@ public final class BlockRegistration {
 			 * ========================================================= */
 
 			public static final List<RegistryObject<BlockArbPlanks>> PLANKS =
-					registerIndividualWoodBlocks(
-							() -> BlockArbPlanks.createIndividual(false),
-							EnumForestryWoodType.VALUES,
-							wood -> wood + "_planks",
-							ItemBlockWood::new
-							);
+			        registerIndividualWoodBlocks(
+			                () -> BlockArbPlanks.createIndividual(
+			                        false, EnumForestryWoodType.PRODUCT_VALUES),
+			                EnumForestryWoodType.PRODUCT_VALUES,
+			                wood -> wood + "_planks",
+			                ItemBlockWood::new
+			        );
 
 			public static final List<RegistryObject<BlockArbPlanks>> PLANKS_FIREPROOF =
-					registerIndividualWoodBlocks(
-							() -> BlockArbPlanks.createIndividual(true),
-							EnumForestryWoodType.VALUES,
-							wood -> wood + "_fireproof_planks",
-							ItemBlockWood::new
-							);
+			        registerIndividualWoodBlocks(
+			                () -> BlockArbPlanks.createIndividual(
+			                        true, EnumForestryWoodType.PRODUCT_VALUES),
+			                EnumForestryWoodType.PRODUCT_VALUES,
+			                wood -> wood + "_fireproof_planks",
+			                ItemBlockWood::new
+			        );
 
 			public static final List<RegistryObject<BlockFireproofVanillaPlanks>> PLANKS_VANILLA_FIREPROOF =
 					registerIndividualWoodBlocks(
@@ -310,18 +319,41 @@ public final class BlockRegistration {
             public static final List<RegistryObject<BlockFireproofVanillaSlab>> SLABS_VANILLA_DOUBLE_FIREPROOF = new ArrayList<>();
 
             static {
-                registerIndividualSlabPairs(() -> BlockArbSlab.createIndividual(false, false),
-                        () -> BlockArbSlab.createIndividual(false, true), EnumForestryWoodType.VALUES,
-                        wood -> wood + "_slab", wood -> wood + "_double_slab", SLABS, SLABS_DOUBLE);
-                registerIndividualSlabPairs(() -> BlockArbSlab.createIndividual(true, false),
-                        () -> BlockArbSlab.createIndividual(true, true), EnumForestryWoodType.VALUES,
-                        wood -> wood + "_fireproof_slab", wood -> wood + "_fireproof_double_slab",
-                        SLABS_FIREPROOF, SLABS_DOUBLE_FIREPROOF);
-                registerIndividualSlabPairs(() -> BlockFireproofVanillaSlab.createIndividual(false),
-                        () -> BlockFireproofVanillaSlab.createIndividual(true), EnumVanillaWoodType.VALUES,
-                        wood -> wood + "_vanilla_fireproof_slab",
-                        wood -> wood + "_vanilla_fireproof_double_slab",
-                        SLABS_VANILLA_FIREPROOF, SLABS_VANILLA_DOUBLE_FIREPROOF);
+            
+            	    registerIndividualSlabPairs(
+            	            () -> BlockArbSlab.createIndividual(
+            	                    false, false, EnumForestryWoodType.PRODUCT_VALUES),
+            	            () -> BlockArbSlab.createIndividual(
+            	                    false, true, EnumForestryWoodType.PRODUCT_VALUES),
+            	            EnumForestryWoodType.PRODUCT_VALUES,
+            	            wood -> wood + "_slab",
+            	            wood -> wood + "_double_slab",
+            	            SLABS,
+            	            SLABS_DOUBLE
+            	    );
+
+            	    registerIndividualSlabPairs(
+            	            () -> BlockArbSlab.createIndividual(
+            	                    true, false, EnumForestryWoodType.PRODUCT_VALUES),
+            	            () -> BlockArbSlab.createIndividual(
+            	                    true, true, EnumForestryWoodType.PRODUCT_VALUES),
+            	            EnumForestryWoodType.PRODUCT_VALUES,
+            	            wood -> wood + "_fireproof_slab",
+            	            wood -> wood + "_fireproof_double_slab",
+            	            SLABS_FIREPROOF,
+            	            SLABS_DOUBLE_FIREPROOF
+            	    );
+
+            	    registerIndividualSlabPairs(
+            	            () -> BlockFireproofVanillaSlab.createIndividual(false),
+            	            () -> BlockFireproofVanillaSlab.createIndividual(true),
+            	            EnumVanillaWoodType.VALUES,
+            	            wood -> wood + "_vanilla_fireproof_slab",
+            	            wood -> wood + "_vanilla_fireproof_double_slab",
+            	            SLABS_VANILLA_FIREPROOF,
+            	            SLABS_VANILLA_DOUBLE_FIREPROOF
+            	    );
+            	
             }
 
 
@@ -330,13 +362,23 @@ public final class BlockRegistration {
 			 * Arboriculture: Fences
 			 * ========================================================= */
 
-			public static final List<RegistryObject<BlockArbFence>> FENCES =
-                    registerIndividualWoodBlocks(() -> BlockArbFence.createIndividual(false),
-                            EnumForestryWoodType.VALUES, wood -> wood + "_fence", ItemBlockWood::new);
+            public static final List<RegistryObject<BlockArbFence>> FENCES =
+                    registerIndividualWoodBlocks(
+                            () -> BlockArbFence.createIndividual(
+                                    false, EnumForestryWoodType.PRODUCT_VALUES),
+                            EnumForestryWoodType.PRODUCT_VALUES,
+                            wood -> wood + "_fence",
+                            ItemBlockWood::new
+                    );
 
             public static final List<RegistryObject<BlockArbFence>> FENCES_FIREPROOF =
-                    registerIndividualWoodBlocks(() -> BlockArbFence.createIndividual(true),
-                            EnumForestryWoodType.VALUES, wood -> wood + "_fireproof_fence", ItemBlockWood::new);
+                    registerIndividualWoodBlocks(
+                            () -> BlockArbFence.createIndividual(
+                                    true, EnumForestryWoodType.PRODUCT_VALUES),
+                            EnumForestryWoodType.PRODUCT_VALUES,
+                            wood -> wood + "_fireproof_fence",
+                            ItemBlockWood::new
+                    );
 
             public static final List<RegistryObject<BlockFireproofVanillaFence>> FENCES_VANILLA_FIREPROOF =
                     registerIndividualWoodBlocks(BlockFireproofVanillaFence::createIndividual,
@@ -970,7 +1012,7 @@ public final class BlockRegistration {
 				List<RegistryObject<BlockForestryFenceGate<EnumForestryWoodType>>> registered =
 						new ArrayList<>();
 
-				for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+				for (EnumForestryWoodType woodType : EnumForestryWoodType.PRODUCT_VALUES) {
 					String name = fireproof
 							? "fence_gates_fireproof_" + woodType
 									: "fence_gates_" + woodType;
@@ -1008,7 +1050,7 @@ public final class BlockRegistration {
 				List<RegistryObject<BlockForestryStairs<EnumForestryWoodType>>> registered =
 						new ArrayList<>();
 
-				for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+				for (EnumForestryWoodType woodType : EnumForestryWoodType.PRODUCT_VALUES) {
 					String name = fireproof
 							? "stairs_fireproof_" + woodType
 									: "stairs_" + woodType;
@@ -1051,7 +1093,7 @@ public final class BlockRegistration {
 			private static List<RegistryObject<BlockArbDoor>> registerDoors() {
 				List<RegistryObject<BlockArbDoor>> registered = new ArrayList<>();
 
-				for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+				for (EnumForestryWoodType woodType : EnumForestryWoodType.PRODUCT_VALUES) {
 					registered.add(registerArboricultureBlock(
 							"doors_" + woodType,
 							() -> new BlockArbDoor(woodType),

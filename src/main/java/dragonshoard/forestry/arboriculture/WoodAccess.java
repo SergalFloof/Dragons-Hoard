@@ -15,11 +15,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.IWoodAccess;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
+import dragonshoard.forestry.arboriculture.blocks.BlockShrubLog;
 import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -28,7 +29,7 @@ public class WoodAccess implements IWoodAccess {
     @Nullable
     private static WoodAccess INSTANCE;
     
-    private boolean forestryBlocksRegistered;
+    //private boolean forestryBlocksRegistered;
 
     public static WoodAccess getInstance() {
         if (INSTANCE == null) {
@@ -83,6 +84,25 @@ public class WoodAccess implements IWoodAccess {
         registerBlocks(BlockRegistration.STAIRS_VANILLA_FIREPROOF, WoodBlockKind.STAIRS);
 
         registerBlocks(BlockRegistration.DOORS, WoodBlockKind.DOOR);
+        
+        BlockShrubLog shrubLog = BlockRegistration.SHRUB_LOG.get();
+        BlockState shrubState = shrubLog.defaultBlockState();
+
+        register(
+                EnumForestryWoodType.SHRUB_LOG,
+                WoodBlockKind.LOG,
+                false,
+                shrubState.setValue(BlockShrubLog.FIREPROOF, false),
+                new ItemStack(shrubLog)
+        );
+
+        register(
+                EnumForestryWoodType.SHRUB_LOG,
+                WoodBlockKind.LOG,
+                true,
+                shrubState.setValue(BlockShrubLog.FIREPROOF, true),
+                new ItemStack(shrubLog)
+        );
     }
 
     private void registerVariantBlocks(

@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.api.arboriculture;
 
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Random;
 
@@ -84,6 +85,11 @@ public enum EnumForestryWoodType implements IWoodType {
 
     public static final float DEFAULT_HARDNESS = 2.0F;
     public static final EnumForestryWoodType[] VALUES = values();
+    
+    public static final EnumForestryWoodType[] PRODUCT_VALUES =
+            Arrays.stream(VALUES)
+                    .filter(EnumForestryWoodType::hasProducts)
+                    .toArray(EnumForestryWoodType[]::new);
 
     private final float hardness;
     private final boolean extraTrees;

@@ -42,12 +42,24 @@ public abstract class BlockArbFence
     }
 
     public static List<BlockArbFence> createIndividual(boolean fireproof) {
+        return createIndividual(fireproof, EnumForestryWoodType.VALUES);
+    }
+
+    public static List<BlockArbFence> createIndividual(
+            boolean fireproof,
+            EnumForestryWoodType[] woodTypes) {
+
         List<BlockArbFence> blocks = new ArrayList<>();
-        for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+
+        for (EnumForestryWoodType woodType : woodTypes) {
             blocks.add(new BlockArbFence(fireproof, 0, woodType) {
-                @Override public PropertyForestryWoodType getVariant() { return null; }
+                @Override
+                public PropertyForestryWoodType getVariant() {
+                    return null;
+                }
             });
         }
+
         return blocks;
     }
 

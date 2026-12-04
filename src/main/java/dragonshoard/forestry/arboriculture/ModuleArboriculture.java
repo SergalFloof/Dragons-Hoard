@@ -174,7 +174,6 @@ public class ModuleArboriculture extends BlankForestryModule {
         registerAlleles();
 
         TreeDefinition.initTrees();
-        TreeDefinition.initExtraTrees();
         registerErsatzGenomes();
 
         BlockRegistration.TREE_CHEST.get().init();

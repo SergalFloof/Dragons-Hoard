@@ -1,14 +1,13 @@
 
-package dragonshoard.binnie.extratrees.blocks.wood;
+package dragonshoard.forestry.arboriculture.blocks;
 
-import dragonshoard.binnie.extratrees.wood.EnumShrubLog;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
-import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -67,7 +66,7 @@ public class BlockShrubLog extends Block
         super(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.WOOD)
                 .sound(SoundType.WOOD)
-                .strength(EnumShrubLog.INSTANCE.getHardness())
+                .strength(EnumForestryWoodType.SHRUB_LOG.getHardness())
                 .noOcclusion());
 
         registerDefaultState(defaultBlockState()
@@ -238,13 +237,13 @@ public class BlockShrubLog extends Block
     }
 
     @Override
-    public IWoodType getWoodType(int meta) {
-        return EnumShrubLog.INSTANCE;
+    public EnumForestryWoodType getWoodType(int meta) {
+        return EnumForestryWoodType.SHRUB_LOG;
     }
 
     @Override
     public Collection<? extends IWoodType> getWoodTypes() {
-        return Collections.singletonList(EnumShrubLog.INSTANCE);
+        return Collections.singletonList(EnumForestryWoodType.SHRUB_LOG);
     }
 
     @Override

@@ -36,9 +36,6 @@ import dragonshoard.forestry.apiculture.gui.GuiBeeHousing;
 
 import dragonshoard.forestry.arboriculture.WoodAccess;
 
-import dragonshoard.binnie.extratrees.modules.ModuleWood;
-import dragonshoard.binnie.extratrees.village.VillageCreationExtraTrees;
-
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.ForestryEvent;
@@ -305,8 +302,7 @@ public class Forestry {
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
 		MinecraftForge.EVENT_BUS.register(new VillageCreationApiculture());
-		MinecraftForge.EVENT_BUS.register(new VillageCreationExtraTrees());
-		MinecraftForge.EVENT_BUS.register(ModuleWood.class);
+
 
 		Proxies.common.registerEventHandlers();
 
@@ -340,7 +336,6 @@ public class Forestry {
 			ModuleWorktable.initializeRegistries();
 
 			WoodAccess.getInstance().registerForestryBlocks();
-			ModuleWood.registerWoodAccess();
 
 			// Initialize the active game mode before module pre-initialization.
 			String gameMode = Config.gameMode;

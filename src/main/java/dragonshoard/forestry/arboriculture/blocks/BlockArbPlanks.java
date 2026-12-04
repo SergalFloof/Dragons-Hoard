@@ -26,8 +26,16 @@ public abstract class BlockArbPlanks extends BlockForestryPlanks<EnumForestryWoo
 
     /** Creates one metadata-free block for every Forestry wood type. */
     public static List<BlockArbPlanks> createIndividual(boolean fireproof) {
+        return createIndividual(fireproof, EnumForestryWoodType.VALUES);
+    }
+
+    public static List<BlockArbPlanks> createIndividual(
+            boolean fireproof,
+            EnumForestryWoodType[] woodTypes) {
+
         List<BlockArbPlanks> blocks = new ArrayList<>();
-        for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+
+        for (EnumForestryWoodType woodType : woodTypes) {
             blocks.add(new BlockArbPlanks(fireproof, woodType) {
                 @Override
                 public PropertyForestryWoodType getVariant() {
@@ -40,6 +48,7 @@ public abstract class BlockArbPlanks extends BlockForestryPlanks<EnumForestryWoo
                 }
             });
         }
+
         return blocks;
     }
 

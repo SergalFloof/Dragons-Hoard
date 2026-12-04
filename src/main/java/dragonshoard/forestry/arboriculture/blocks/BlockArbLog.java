@@ -28,6 +28,10 @@ public abstract class BlockArbLog extends BlockForestryLog<EnumForestryWoodType>
     public static List<BlockArbLog> createIndividual(boolean fireproof) {
         List<BlockArbLog> blocks = new ArrayList<>();
         for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+            if (woodType == EnumForestryWoodType.SHRUB_LOG) {
+                continue;
+            }
+
             blocks.add(new BlockArbLog(fireproof, woodType) {
                 @Override
                 public PropertyForestryWoodType getVariant() {
@@ -39,6 +43,7 @@ public abstract class BlockArbLog extends BlockForestryLog<EnumForestryWoodType>
                     return getFixedWoodType();
                 }
             });
+        
         }
         return blocks;
     }

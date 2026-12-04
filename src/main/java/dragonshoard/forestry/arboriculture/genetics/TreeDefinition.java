@@ -111,9 +111,7 @@ import dragonshoard.forestry.core.genetics.mutations.MutationConditionMinimumHei
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
-import dragonshoard.binnie.extratrees.genetics.EnumSaplingType;
 import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
-import dragonshoard.binnie.extratrees.genetics.ETLeafProvider;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
 public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRepresentable {
@@ -4834,7 +4832,7 @@ private static void registerExtraTreeMutations() {
 						germlingModelProvider,
 						woodProvider,
 						this,
-						new ETLeafProvider()
+						new LeafProvider()
 						);
 
 		setSpeciesProperties(speciesBuilder);
