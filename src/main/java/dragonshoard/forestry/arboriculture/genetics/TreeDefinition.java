@@ -97,6 +97,7 @@ import dragonshoard.forestry.arboriculture.worldgen.WorldGenSpruce;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenTeak;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree2;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenTree3;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenTropical;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWalnut;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWenge;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenWillow;
@@ -2204,7 +2205,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenWalnut.Butternut(tree);
+            return new WorldGenWalnut.Butternut(tree);
         }
 
         @Override
@@ -2707,7 +2708,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenMaple.RedMaple(tree);
+            return new WorldGenMaple.RedMaple(tree);
         }
 
         @Override
@@ -3612,7 +3613,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenPoplar.Aspen(tree);
+            return new WorldGenPoplar.Aspen(tree);
         }
 
         @Override
@@ -3779,7 +3780,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.OsangeOrange(tree);
+            return new WorldGenJungle.OsangeOrange(tree);
         }
 
         @Override
@@ -3845,7 +3846,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.BrazilNut(tree);
+            return new WorldGenJungle.BrazilNut(tree);
         }
 
         @Override
@@ -3913,7 +3914,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new dragonshoard.binnie.extratrees.gen.WorldGenJungle.Coffee(tree);
+            return new WorldGenJungle.Coffee(tree);
         }
 
         @Override

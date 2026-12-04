@@ -159,4 +159,135 @@ public class WorldGenSpruce extends WorldGenTree {
                     (int) leafSpawn, this.girth, 0.4F * width);
         }
     }
+    
+
+    public static class AlpineSpruce extends WorldGenExtraTree {
+
+        public AlpineSpruce(ITreeGenData tree) {
+            super(tree, 5, 3);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 5;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height / randBetween(2.0F, 2.5F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            leafSpawn -= 2.0F;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius *= radius;
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.7F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.4F * width);
+        }
+    }
+
+    public static class WhiteSpruce extends WorldGenExtraTree {
+
+        public WhiteSpruce(ITreeGenData tree) {
+            super(tree, 6, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 2;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height / randBetween(2.2F, 2.5F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius = (float) Math.sqrt(radius);
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.7F * width);
+        }
+    }
+
+    public static class BlackSpruce extends WorldGenExtraTree {
+
+        public BlackSpruce(ITreeGenData tree) {
+            super(tree, 6, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 2;
+
+            final float bottom = randBetween(2.0F, 3.0F, random);
+            final float width = this.height / randBetween(2.2F, 2.5F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius = (float) Math.sqrt(radius);
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.7F * width);
+        }
+    }
+
+    private static void generateLayer(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int layerHeight,
+            int girth,
+            float radius) {
+
+        WorldGenUtils.generateCylinderFromTreeStartPos(
+                level,
+                random,
+                leaf,
+                startPos.above(layerHeight),
+                girth,
+                radius,
+                1,
+                0.0F,
+                WorldGenHelper.EnumReplaceMode.AIR
+        );
+    }
+
 }
