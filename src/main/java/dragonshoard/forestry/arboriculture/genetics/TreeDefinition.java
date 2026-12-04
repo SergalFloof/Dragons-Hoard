@@ -3940,7 +3940,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0xA6DA5C), new Color(0xA6DA5C),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -3981,7 +3981,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x74AC00), new Color(0x74AC00),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4022,7 +4022,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x92C15B), new Color(0x92C15B),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4057,7 +4057,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x83B96E), new Color(0x83B96E),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4098,7 +4098,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x72C750), new Color(0x72C750),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4139,7 +4139,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x96D179), new Color(0x96D179),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4180,7 +4180,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x90B149), new Color(0x90B149),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4221,7 +4221,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x79BB00), new Color(0x79BB00),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
@@ -4256,7 +4256,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x83B96E), new Color(0x83B96E),
             EnumSaplingType.Shrub,
-            EnumShrubLog.INSTANCE,
+            EnumForestryWoodType.SHRUB_LOG,
             new Color(0xFFFFFF)
     ) {
         @Override
