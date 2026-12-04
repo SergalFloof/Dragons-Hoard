@@ -1,7 +1,7 @@
 {
-  "parent": "extratrees:block/saplings/base_sapling",
+  "parent": "forestry:block/saplings/base_sapling",
   "textures": {
-    "leaves": "extratrees:blocks/saplings/default.leaves",
-    "trunk": "extratrees:blocks/saplings/default.trunk"
+    "leaves": "forestry:block/saplings/default.leaves",
+    "trunk": "forestry:block/saplings/default.trunk"
   }
 }
