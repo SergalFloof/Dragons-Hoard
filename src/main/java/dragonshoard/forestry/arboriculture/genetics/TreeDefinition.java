@@ -113,8 +113,6 @@ import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.binnie.extratrees.genetics.EnumSaplingType;
 import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
-import dragonshoard.binnie.extratrees.wood.EnumETLog;
-import dragonshoard.binnie.extratrees.wood.EnumShrubLog;
 import dragonshoard.binnie.extratrees.genetics.ETLeafProvider;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
@@ -1156,7 +1154,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x09E67E),
             new Color(0xFF9CF3),
             EnumSaplingType.Default,
-            EnumETLog.Apple,
+            EnumForestryWoodType.APPLE,
             new Color(0x7B7A7B)
     ) {
         @Override
@@ -1202,7 +1200,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x7A9953),
             new Color(0xFC359F),
             EnumSaplingType.Default,
-            EnumETLog.Apple,
+            EnumForestryWoodType.APPLE,
             new Color(0x7B7A7B)
     ) {
         @Override
@@ -1256,7 +1254,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x7A9953),
             new Color(0xFC359F),
             EnumSaplingType.Default,
-            EnumETLog.Apple,
+            EnumForestryWoodType.APPLE,
             new Color(0x7B7A7B)
     ) {
         @Override
@@ -1314,7 +1312,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x7A9953),
             new Color(0xFC359F),
             EnumSaplingType.Default,
-            EnumETLog.Apple,
+            EnumForestryWoodType.APPLE,
             new Color(0x7B7A7B)
     ) {
         @Override
@@ -1585,7 +1583,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x6D8F1E),
             new Color(0xF7EBF6),
             EnumSaplingType.Fruit,
-            EnumETLog.Cherry,
+            EnumForestryWoodType.CHERRY,
             new Color(0x716850)
     ) {
         @Override
@@ -1630,7 +1628,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x6D8F1E),
             new Color(0xF7EBF6),
             EnumSaplingType.Fruit,
-            EnumETLog.Cherry,
+            EnumForestryWoodType.CHERRY,
             new Color(0x716850)
     ) {
         @Override
@@ -1664,7 +1662,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             new Color(0x6D8F1E),
             new Color(0xFAE1F8),
             EnumSaplingType.Fruit,
-            EnumETLog.Cherry,
+            EnumForestryWoodType.CHERRY,
             new Color(0x716850)
     ) {
         @Override
@@ -2120,7 +2118,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.PALM,
             new Color(0xA1CD8E), new Color(0x44E500),
             EnumSaplingType.Default,
-            EnumETLog.Banana,
+            EnumForestryWoodType.BANANA,
             new Color(0x85924F)
     ) {
         @Override
@@ -2148,7 +2146,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.PALM,
             new Color(0xA1CD8E), new Color(0x44E500),
             EnumSaplingType.Default,
-            EnumETLog.Banana,
+            EnumForestryWoodType.BANANA,
             new Color(0x85924F)
     ) {
         @Override
@@ -2173,7 +2171,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.PALM,
             new Color(0xA1CD8E), new Color(0x44E500),
             EnumSaplingType.Default,
-            EnumETLog.Banana,
+            EnumForestryWoodType.BANANA,
             new Color(0x85924F)
     ) {
         @Override
@@ -2200,7 +2198,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x82B58C), new Color(0x82DD8C),
             EnumSaplingType.Default,
-            EnumETLog.Butternut,
+            EnumForestryWoodType.BUTTERNUT,
             new Color(0xB7ADA0)
     ) {
         @Override
@@ -2235,7 +2233,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x83A04C), new Color(0x83C64C),
             EnumSaplingType.Default,
-            EnumETLog.Beech,
+            EnumForestryWoodType.BEECH,
             new Color(0xB2917E)
     ) {
         @Override
@@ -2267,7 +2265,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x801318), new Color(0xD15B4D),
             EnumSaplingType.Default,
-            EnumETLog.Beech,
+            EnumForestryWoodType.BEECH,
             new Color(0xB2917E)
     ) {
         @Override
@@ -2298,7 +2296,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x9BB552), new Color(0x9BE152),
             EnumSaplingType.Default,
-            EnumETLog.Hazel,
+            EnumForestryWoodType.HAZEL,
             new Color(0xAA986F)
     ) {
         @Override
@@ -2332,7 +2330,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0xA0A52F), new Color(0xB4D55C),
             EnumSaplingType.Default,
-            EnumETLog.Fig,
+            EnumForestryWoodType.FIG,
             new Color(0x807357)
     ) {
         @Override
@@ -2365,7 +2363,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x85B674), new Color(0x2C581B),
             EnumSaplingType.Default,
-            EnumETLog.Hickory,
+            EnumForestryWoodType.HICKORY,
             new Color(0x3E3530)
     ) {
         @Override
@@ -2400,7 +2398,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x9BB552), new Color(0x9BE152),
             EnumSaplingType.Shrub,
-            EnumETLog.Hazel,
+            EnumForestryWoodType.HAZEL,
             new Color(0xAA986F)
     ) {
         @Override
@@ -2434,7 +2432,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0xBACE99), new Color(0x72863F),
             EnumSaplingType.Default,
-            EnumETLog.Whitebeam,
+            EnumForestryWoodType.WHITEBEAM,
             new Color(0x786A6D)
     ) {
         @Override
@@ -2459,7 +2457,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x6BA84A), new Color(0x98B77B),
             EnumSaplingType.Default,
-            EnumETLog.Hawthorn,
+            EnumForestryWoodType.HAWTHORN,
             new Color(0x5F5745)
     ) {
         @Override
@@ -2484,7 +2482,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x7C9048), new Color(0x7CBE48),
             EnumSaplingType.Default,
-            EnumETLog.Elm,
+            EnumForestryWoodType.ELM,
             new Color(0x848386)
     ) {
         @Override
@@ -2511,7 +2509,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0xAEB873), new Color(0xE0E7BD),
             EnumSaplingType.Default,
-            EnumETLog.Elder,
+            EnumForestryWoodType.ELDER,
             new Color(0xD8B874)
     ) {
         @Override
@@ -2545,7 +2543,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x254B4C), new Color(0x6E9284),
             EnumSaplingType.Default,
-            EnumETLog.Holly,
+            EnumForestryWoodType.HOLLY,
             new Color(0xB5AA85)
     ) {
         @Override
@@ -2572,7 +2570,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x96A71B), new Color(0x96DD1B),
             EnumSaplingType.Default,
-            EnumETLog.Hornbeam,
+            EnumForestryWoodType.HORNBEAM,
             new Color(0xA39276)
     ) {
         @Override
@@ -2660,7 +2658,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x6F7C20), new Color(0x6FD120),
             EnumSaplingType.Default,
-            EnumETLog.Fir,
+            EnumForestryWoodType.FIR,
             new Color(0x828382)
     ) {
         @Override
@@ -2681,7 +2679,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x95A370), new Color(0x95E870),
             EnumSaplingType.Default,
-            EnumETLog.Cedar,
+            EnumForestryWoodType.CEDAR,
             new Color(0xAD764F)
     ) {
         @Override
@@ -2730,7 +2728,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x74A07C), new Color(0x74A07C),
             EnumSaplingType.Default,
-            EnumETLog.Fir,
+            EnumForestryWoodType.FIR,
             new Color(0x828382)
     ) {
         @Override
@@ -2772,7 +2770,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x887300), new Color(0x887300),
             EnumSaplingType.Default,
-            EnumETLog.Locust,
+            EnumForestryWoodType.LOCUST,
             new Color(0xADACBC)
     ) {
         @Override
@@ -2798,7 +2796,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x687A50), new Color(0x687A50),
             EnumSaplingType.Default,
-            EnumETLog.Maclura,
+            EnumForestryWoodType.MACLURA,
             new Color(0x8B5734)
     ) {
         @Override
@@ -2823,7 +2821,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x607459), new Color(0x607459),
             EnumSaplingType.Default,
-            EnumETLog.Brazilwood,
+            EnumForestryWoodType.BRAZILWOOD,
             new Color(0x9E8068)
     ) {
         @Override
@@ -2850,7 +2848,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x889F6B), new Color(0x889F6B),
             EnumSaplingType.Default,
-            EnumETLog.Logwood,
+            EnumForestryWoodType.LOGWOOD,
             new Color(0xF9E2D2)
     ) {
         @Override
@@ -2876,7 +2874,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x879B22), new Color(0x879B22),
             EnumSaplingType.Default,
-            EnumETLog.Rosewood,
+            EnumForestryWoodType.ROSEWOOD,
             new Color(0x998666)
     ) {
         @Override
@@ -2901,7 +2899,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x778F55), new Color(0x778F55),
             EnumSaplingType.Default,
-            EnumETLog.Purpleheart,
+            EnumForestryWoodType.PURPLEHEART,
             new Color(0x9392A2)
     ) {
         @Override
@@ -2926,7 +2924,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0xAFC86C), new Color(0xAFC86C),
             EnumSaplingType.Default,
-            EnumETLog.Iroko,
+            EnumForestryWoodType.IROKO,
             new Color(0x605C5B)
     ) {
         @Override
@@ -2952,7 +2950,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x9CA258), new Color(0x9CA258),
             EnumSaplingType.Default,
-            EnumETLog.Eucalyptus,
+            EnumForestryWoodType.EUCALYPTUS,
             new Color(0xEADEDA)
     ) {
         @Override
@@ -2980,7 +2978,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0xA2C686), new Color(0xA2C686),
             EnumSaplingType.Default,
-            EnumETLog.Eucalyptus2,
+            EnumForestryWoodType.EUCALYPTUS2,
             new Color(0x867E65)
     ) {
         @Override
@@ -3007,7 +3005,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x72996D), new Color(0x72996D),
             EnumSaplingType.Default,
-            EnumETLog.Box,
+            EnumForestryWoodType.BOX,
             new Color(0xAB6F57)
     ) {
         @Override
@@ -3063,7 +3061,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0xB7F025), new Color(0xB7F025),
             EnumSaplingType.Default,
-            EnumETLog.Eucalyptus3,
+            EnumForestryWoodType.EUCALYPTUS3,
             new Color(0x6CB03F)
     ) {
         @Override
@@ -3089,7 +3087,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x7C9159), new Color(0x7C9159),
             EnumSaplingType.Default,
-            EnumETLog.PinkIvory,
+            EnumForestryWoodType.PINKIVORY,
             new Color(0x7F6554)
     ) {
         @Override
@@ -3114,7 +3112,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x3C4834), new Color(0x3C4834),
             EnumSaplingType.Default,
-            EnumETLog.Olive,
+            EnumForestryWoodType.OLIVE,
             new Color(0x7B706A)
     ) {
         @Override
@@ -3146,7 +3144,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x738E0B), new Color(0x738E0B),
             EnumSaplingType.Default,
-            EnumETLog.Cinnamon,
+            EnumForestryWoodType.CINNAMON,
             new Color(0x86583C)
     ) {
         @Override
@@ -3504,7 +3502,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x9EC79B), new Color(0x9EE8B2),
             EnumSaplingType.Default,
-            EnumETLog.Rowan,
+            EnumForestryWoodType.ROWAN,
             new Color(0xB6B09B)
     ) {
         @Override
@@ -3531,7 +3529,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x5CAC72), new Color(0x5CD172),
             EnumSaplingType.Default,
-            EnumETLog.Hemlock,
+            EnumForestryWoodType.HEMLOCK,
             new Color(0xADA39B)
     ) {
         @Override
@@ -3553,7 +3551,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x488E2B), new Color(0x48E42B),
             EnumSaplingType.Default,
-            EnumETLog.Ash,
+            EnumForestryWoodType.ASH,
             new Color(0x898982)
     ) {
         @Override
@@ -3581,7 +3579,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x698A33), new Color(0x69AE33),
             EnumSaplingType.Default,
-            EnumETLog.Alder,
+            EnumForestryWoodType.ALDER,
             new Color(0xC6C0B8)
     ) {
         @Override
@@ -3634,7 +3632,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x948A4D), new Color(0x94AE4D),
             EnumSaplingType.Default,
-            EnumETLog.Yew,
+            EnumForestryWoodType.YEW,
             new Color(0xD1BBC1)
     ) {
         @Override
@@ -3654,7 +3652,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x89C9A7), new Color(0x89DDC6),
             EnumSaplingType.Poplar,
-            EnumETLog.Cypress,
+            EnumForestryWoodType.CYPRESS,
             new Color(0x9A8483)
     ) {
         @Override
@@ -3676,7 +3674,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.CONIFERS,
             new Color(0x99B582), new Color(0x99D1AA),
             EnumSaplingType.Default,
-            EnumETLog.Fir,
+            EnumForestryWoodType.FIR,
             new Color(0x828382)
     ) {
         @Override
@@ -3698,7 +3696,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x8B8762), new Color(0x8B8762),
             EnumSaplingType.Default,
-            EnumETLog.Sweetgum,
+            EnumForestryWoodType.SWEETGUM,
             new Color(0xA1A19C)
     ) {
         @Override
@@ -3739,7 +3737,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x5E8826), new Color(0x5E8826),
             EnumSaplingType.Default,
-            EnumETLog.Pear,
+            EnumForestryWoodType.PEAR,
             new Color(0xA89779)
     ) {
         @Override
@@ -3775,7 +3773,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x687A50), new Color(0x687A50),
             EnumSaplingType.Default,
-            EnumETLog.Maclura,
+            EnumForestryWoodType.MACLURA,
             new Color(0x8B5734)
     ) {
         @Override
@@ -3808,7 +3806,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.JUNGLE,
             new Color(0x719651), new Color(0x719651),
             EnumSaplingType.Default,
-            EnumETLog.Gingko,
+            EnumForestryWoodType.GINGKO,
             new Color(0xADAE9C)
     ) {
         @Override
@@ -3874,7 +3872,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             EnumLeafType.DECIDUOUS,
             new Color(0x7A821F), new Color(0x7A821F),
             EnumSaplingType.Default,
-            EnumETLog.Syzgium,
+            EnumForestryWoodType.SYZGIUM,
             new Color(0xAB6F57)
     ) {
         @Override

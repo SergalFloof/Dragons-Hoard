@@ -75,6 +75,7 @@ public enum EnumForestryWoodType implements IWoodType {
     BOX(true),
     SYZGIUM(true),
     PINKIVORY(true),
+    CINNAMON(true, false),
 
     // Alternate Eucalyptus log variants
     EUCALYPTUS2(true, false),
