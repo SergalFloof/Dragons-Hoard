@@ -13,10 +13,8 @@ import dragonshoard.binnie.extratrees.blocks.wood.BlockETSlab;
 import dragonshoard.binnie.extratrees.blocks.wood.ItemBlockETWood;
 import dragonshoard.binnie.extratrees.blocks.wood.ItemBlockETWoodDoor;
 import dragonshoard.binnie.extratrees.blocks.wood.ItemETSlab;
-import dragonshoard.binnie.extratrees.genetics.AlleleETFruitDefinition;
 import dragonshoard.binnie.extratrees.genetics.ButterflySpecies;
 import dragonshoard.binnie.extratrees.genetics.ETTreeDefinition;
-import dragonshoard.binnie.extratrees.genetics.ExtraTreeMutation;
 import dragonshoard.binnie.extratrees.items.ItemBlockETDecorativeLeaves;
 import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.binnie.extratrees.wood.EnumETLog;
@@ -27,14 +25,12 @@ import dragonshoard.binnie.extratrees.wood.planks.VanillaPlanks;
 
 import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
-import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.api.arboriculture.ITreeRoot;
 import dragonshoard.forestry.api.arboriculture.IWoodAccess;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.api.genetics.AlleleRegisterEvent;
 import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
 import dragonshoard.forestry.api.lepidopterology.IButterflyRoot;
 import dragonshoard.forestry.api.modules.ForestryModule;
@@ -49,7 +45,6 @@ import dragonshoard.forestry.arboriculture.items.ItemBlockLeaves;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.ExtraTreeLiquid;
 import dragonshoard.forestry.core.fluids.Fluids;
-import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.models.baker.DoublePassBakedModel;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.core.utils.RecipeUtil;
@@ -717,9 +712,6 @@ public class ModuleWood extends BlankForestryModule {
 
     @Override
     public void doInit() {
-    	
-    	AlleleHelper.getInstance();
-    	
     	if (dragonshoard.forestry.api.genetics.AlleleManager
     	        .alleleRegistry.getAllele(
     	                "forestry.yieldHigher"
@@ -743,12 +735,12 @@ public class ModuleWood extends BlankForestryModule {
     		);
     	}
     	
-    	
-    	AlleleETFruitDefinition.preInit();
-        AlleleETFruitDefinition.init();
+        // Extra Trees species, genomes, and mutations are initialized by
+        // Forestry's TreeDefinition. Link the legacy Extra Trees block
+        // variants to those migrated definitions for metadata compatibility.
         ETTreeDefinition.preInitTrees();
         ETTreeDefinition.initTrees();
-        ExtraTreeMutation.init();
+
 
         if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
             ButterflySpecies.initButterflies();
@@ -1001,22 +993,6 @@ public class ModuleWood extends BlankForestryModule {
     }
 
     @SubscribeEvent
-    public void onRegisterAllele(
-            AlleleRegisterEvent<IAlleleFruit> event
-    ) {
-        if (!ForestryAPI.moduleManager.isModuleEnabled(
-                Constants.EXTRA_TREES_MOD_ID,
-                ExtraTreesModuleUIDs.WOOD
-        )) {
-            return;
-        }
-
-        if (event.getAlleleClass() == IAlleleFruit.class) {
-            AlleleETFruitDefinition.preInit();
-        }
-    }
-
-    @SubscribeEvent
     public void speciesRegister(
             AlleleSpeciesRegisterEvent<?> event
     ) {
@@ -1028,7 +1004,7 @@ public class ModuleWood extends BlankForestryModule {
         }
 
         if (event.getRoot() instanceof ITreeRoot) {
-            ETTreeDefinition.preInitTrees();
+            // Forestry owns Extra Trees species registration now.
             ExtraTreePlanks.initWoodTypes();
         } else if (event.getRoot() instanceof IButterflyRoot
                 && ModuleHelper.isEnabled(
