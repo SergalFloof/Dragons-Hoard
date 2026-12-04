@@ -138,4 +138,156 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
             WorldGenHelper.EnumReplaceMode.SOFT
         );
     }
+    
+    public static class Brazilwood extends WorldGenExtraTree {
+
+        public Brazilwood(ITreeGenData tree) {
+            super(tree, 4, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height;
+            final float bottom = 1.0F;
+
+            float width = this.height * randBetween(0.15F, 0.2F, random);
+            if (width < 2.0F) {
+                width = 2.0F;
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth,
+                    (int) leafSpawn--, width - 0.8F);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos, this.girth,
+                        (int) leafSpawn--, width);
+            }
+        }
+        
+       
+    }
+    
+    public static class Logwood extends WorldGenExtraTree {
+
+        public Logwood(ITreeGenData tree) {
+            super(tree, 4, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height;
+            final float bottom = 1.0F;
+
+            float width = this.height * randBetween(0.15F, 0.2F, random);
+            if (width < 2.0F) {
+                width = 2.0F;
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth,
+                    (int) leafSpawn--, width - 0.8F);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos, this.girth,
+                        (int) leafSpawn--, width);
+            }
+        }
+    }
+    
+    public static class Rosewood extends WorldGenExtraTree {
+
+        public Rosewood(ITreeGenData tree) {
+            super(tree, 4, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height;
+            final float bottom = 1.0F;
+
+            float width = this.height * randBetween(0.15F, 0.2F, random);
+            if (width < 2.0F) {
+                width = 2.0F;
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth,
+                    (int) leafSpawn--, width - 0.8F);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos, this.girth,
+                        (int) leafSpawn--, width);
+            }
+        }
+    }
+    
+    public static class Purpleheart extends WorldGenExtraTree {
+
+        public Purpleheart(ITreeGenData tree) {
+            super(tree, 4, 2);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height;
+            final float bottom = 1.0F;
+
+            float width = this.height * randBetween(0.15F, 0.2F, random);
+            if (width < 2.0F) {
+                width = 2.0F;
+            }
+
+            generateLayer(level, random, leaf, startPos, this.girth,
+                    (int) leafSpawn--, width - 0.8F);
+
+            while (leafSpawn > bottom) {
+                generateLayer(level, random, leaf, startPos, this.girth,
+                        (int) leafSpawn--, width);
+            }
+        }
+    }
+    
+    private static void generateLayer(
+            Level level,
+            RandomSource random,
+            TreeBlockTypeLeaf leaf,
+            BlockPos startPos,
+            int girth,
+            int layerHeight,
+            float radius) {
+
+        WorldGenUtils.generateCylinderFromTreeStartPos(
+                level,
+                random,
+                leaf,
+                startPos.above(layerHeight),
+                girth,
+                radius,
+                1,
+                0.0F,
+                WorldGenHelper.EnumReplaceMode.AIR
+        );
+    }
 }

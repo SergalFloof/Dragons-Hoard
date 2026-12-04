@@ -1,10 +1,7 @@
 
-package dragonshoard.binnie.extratrees.gen;
+package dragonshoard.forestry.arboriculture.worldgen;
 
 import dragonshoard.forestry.api.arboriculture.ITree;
-import dragonshoard.forestry.arboriculture.worldgen.TreeBlockTypeLeaf;
-import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
-import dragonshoard.forestry.arboriculture.worldgen.WorldGenUtils;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 import java.util.List;
 import net.minecraft.core.BlockPos;
