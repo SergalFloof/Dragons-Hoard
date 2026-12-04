@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "extratrees:blocks/saplings/poplar.trunk",
-    "layer1": "extratrees:blocks/saplings/poplar.leaves"
+    "layer0": "forestry:block/saplings/poplar.trunk",
+    "layer1": "forestry:block/saplings/poplar.leaves"
   }
 }
