@@ -4814,13 +4814,13 @@ private static void registerExtraTreeMutations() {
 		IAlleleTreeSpeciesBuilder speciesBuilder =
 				TreeManager.treeFactory.createSpecies(
 						uid,
-						String.format("extratrees.species.%s.name", uid),
-						"Binnie",
-						String.format("extratrees.species.%s.desc", uid),
+						String.format("for.trees.species.%s", uid),
+						"Forestry",
+						"for.description.tree" + name(),
 						true,
 						classification,
 						data.binomial(),
-						Constants.EXTRA_TREES_MOD_ID,
+						Constants.MOD_ID,
 						leafSpriteProvider,
 						germlingModelProvider,
 						woodProvider,
