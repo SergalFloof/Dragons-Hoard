@@ -1,6 +1,7 @@
 package dragonshoard.binnie.extratrees.genetics;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.binnie.extratrees.gen.WorldGenJungle;
 import dragonshoard.binnie.extratrees.gen.WorldGenMaple;
 import dragonshoard.binnie.extratrees.gen.WorldGenPoplar;
@@ -2350,21 +2351,22 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 		this.branchName = branch;
 	}
 
+	/*
+	 * These enum values remain as compatibility adapters for Extra Trees'
+	 * legacy leaf blocks and model metadata. Forestry's TreeDefinition is
+	 * now the sole owner of species registration, genomes, and mutations.
+	 */
+
 	public static void initTrees() {
 		for (ETTreeDefinition tree : values()) {
 			tree.init();
 		}
-		for (ETTreeDefinition tree : values()) {
-			tree.registerMutations();
-		}
 	}
 
 	public static void preInitTrees() {
-	    for (ETTreeDefinition tree : values()) {
-	        if (tree.species == null) {
-	            tree.preInit();
-	        }
-	    }
+		for (ETTreeDefinition tree : values()) {
+			tree.preInit();
+		}
 	}
 
 	public static ETTreeDefinition byMetadata(int meta) {
@@ -2375,26 +2377,28 @@ public enum ETTreeDefinition implements StringRepresentable, ITreeDefinition, IT
 	}
 
 	public void preInit() {
-		final String scientific = StringUtils.capitalize(branchName);
-		final String uid = "trees." + branchName;
-		branch = AlleleManager.alleleRegistry.getClassification("genus." + uid);
-		if (branch == null) {
-			branch = AlleleManager.alleleRegistry.createAndRegisterClassification(IClassification.EnumClassLevel.GENUS, uid, scientific);
+		TreeDefinition definition = TreeDefinition.valueOf(name());
+		species = definition.getSpecies();
+
+		if (species == null) {
+			throw new IllegalStateException(
+					"Forestry tree species has not been registered: " + name()
+			);
 		}
-		IAlleleTreeSpeciesBuilder speciesBuilder = TreeManager.treeFactory.createSpecies(getUID(), String.format(unlocalizedName, getUID()), getAuthority(), String.format(unlocalizedDesc, getUID()), isDominant(),
-				branch, getBinomial(), Constants.EXTRA_TREES_MOD_ID, leafSpriteProvider, saplingType.getGermlingModelProvider(leafColor, woodColor), woodProvider, this, new ETLeafProvider()
-				);
-		setSpeciesProperties(speciesBuilder);
-		species = speciesBuilder.build();
-		branch.addMemberSpecies(species);
 	}
 
 	public void init() {
-		template = new AlleleTemplate();
-		template.set(EnumTreeChromosome.SPECIES, species);
-		setAlleles(template);
-		genome = TreeManager.treeRoot.templateAsGenome(template.getAlleles());
-		TreeManager.treeRoot.registerTemplate(template.getAlleles());
+		TreeDefinition definition = TreeDefinition.valueOf(name());
+		species = definition.getSpecies();
+		genome = definition.getGenome();
+
+		if (species == null || genome == null) {
+			throw new IllegalStateException(
+					"Forestry tree definition has not been initialized: " + name()
+			);
+		}
+
+		template = new AlleleTemplate(definition.getTemplate());
 	}
 
 	@Override
