@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
 
 public class WorldGenSpruce extends WorldGenTree {
 
@@ -120,5 +121,42 @@ public class WorldGenSpruce extends WorldGenTree {
             1,
             WorldGenHelper.EnumReplaceMode.SOFT
         );
+    }
+    
+    public static class GiantSpruce extends WorldGenExtraTree {
+
+        public GiantSpruce(ITreeGenData tree) {
+            super(tree, 15, 4);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            float leafSpawn = this.height + 3;
+
+            final float bottom = randBetween(3.0F, 4.0F, random);
+            final float width = this.height / randBetween(2.5F, 3.0F, random);
+            final float coneHeight = leafSpawn - bottom;
+
+            while (leafSpawn > bottom) {
+                float radius = 1.0F - (leafSpawn - bottom) / coneHeight;
+                radius = 0.15F + 0.85F * radius;
+                radius *= width;
+
+                generateLayer(level, random, leaf, startPos,
+                        (int) leafSpawn--, this.girth, radius);
+            }
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn--, this.girth, 0.7F * width);
+
+            generateLayer(level, random, leaf, startPos,
+                    (int) leafSpawn, this.girth, 0.4F * width);
+        }
     }
 }

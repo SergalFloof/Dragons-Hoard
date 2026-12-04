@@ -108,4 +108,101 @@ public class WorldGenWalnut extends WorldGenTree {
             branchSize += 0.25f;
         }
     }
+    
+    public static class BlackWalnut extends WorldGenExtraTree {
+
+        public BlackWalnut(ITreeGenData tree) {
+            super(tree, 9, 6);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            int leafSpawn = this.height + 1;
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth + 1.6F, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            while (leafSpawn > 3) {
+                WorldGenHelper.generateCylinderFromTreeStartPos(
+                        level, leaf, startPos.offset(0, leafSpawn--, 0),
+                        this.girth, this.girth + 1.8F, 1, WorldGenHelper.EnumReplaceMode.AIR
+                );
+            }
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth + 0.7F, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn, 0),
+                    this.girth, this.girth - 0.2F, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+        }
+    }
+    
+    public static class Butternut extends WorldGenExtraTree {
+
+        public Butternut(ITreeGenData tree) {
+            super(tree, 6, 3);
+        }
+
+        @Override
+        protected void generateLeaves(
+                Level level,
+                RandomSource random,
+                TreeBlockTypeLeaf leaf,
+                List<BlockPos> branchEnds,
+                BlockPos startPos) {
+
+            int leafSpawn = this.height + 1;
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth + 0.9F, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth + 1.9F, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            WorldGenHelper.generateCylinderFromTreeStartPos(
+                    level, leaf, startPos.offset(0, leafSpawn--, 0),
+                    this.girth, this.girth + 2.9F, 1, WorldGenHelper.EnumReplaceMode.AIR
+            );
+
+            while (leafSpawn > 3) {
+                WorldGenHelper.generateCylinderFromTreeStartPos(
+                        level, leaf, startPos.offset(0, leafSpawn--, 0),
+                        this.girth, this.girth + 2.9F, 1, WorldGenHelper.EnumReplaceMode.AIR
+                );
+            }
+
+            if (random.nextBoolean()) {
+                WorldGenHelper.generateCylinderFromTreeStartPos(
+                        level, leaf, startPos.offset(0, leafSpawn, 0),
+                        this.girth, this.girth + 1.9F, 1, WorldGenHelper.EnumReplaceMode.AIR
+                );
+            }
+        }
+    }
 }
