@@ -111,7 +111,6 @@ import dragonshoard.forestry.core.genetics.mutations.MutationConditionMinimumHei
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
-import dragonshoard.binnie.extratrees.genetics.fruits.ETFruitFamily;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 
 public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRepresentable {
@@ -1182,7 +1181,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(
                     AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes")
             );
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1236,7 +1235,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(
                     AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes")
             );
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1294,7 +1293,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(
                     AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes")
             );
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1352,7 +1351,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(
                     AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes")
             );
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1389,7 +1388,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1425,7 +1424,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1461,7 +1460,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1496,7 +1495,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1531,7 +1530,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1566,7 +1565,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1603,7 +1602,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
             species.setTemperature(EnumTemperature.NORMAL);
             species.setRarity(0.0015F);
             species.setGrowthProvider(new ClimateGrowthProvider(
@@ -1645,7 +1644,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1682,7 +1681,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1718,7 +1717,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1753,7 +1752,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1788,7 +1787,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1824,7 +1823,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1858,7 +1857,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1894,7 +1893,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1929,7 +1928,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -1964,7 +1963,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2000,7 +1999,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2034,7 +2033,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2068,7 +2067,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2101,7 +2100,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2217,7 +2216,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2347,7 +2346,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2382,7 +2381,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2526,8 +2525,8 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -2559,7 +2558,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
     },
 
@@ -2614,7 +2613,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
     },
     AcornOak(
@@ -2717,7 +2716,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
     },
 
@@ -2785,7 +2784,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
     },
 
@@ -3022,7 +3021,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
     },
 
@@ -3128,7 +3127,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -3351,7 +3350,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -3384,7 +3383,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -3452,7 +3451,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -3518,7 +3517,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         @Override
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
         }
     },
 
@@ -3568,7 +3567,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
     },
 
@@ -3757,7 +3756,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -3790,7 +3789,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.pomes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.jungle"));
-            species.addFruitFamily(ETFruitFamily.CITRUS);
+            species.addFruitFamily(EnumFruitFamily.CITRUS);
         }
 
         @Override
@@ -3960,7 +3959,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4001,7 +4000,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4041,7 +4040,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
         }
 
         @Override
@@ -4077,7 +4076,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4118,7 +4117,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4159,7 +4158,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4200,7 +4199,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4240,7 +4239,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
         }
 
         @Override
@@ -4276,7 +4275,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         protected void setSpeciesProperties(IAlleleTreeSpeciesBuilder species) {
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.prunes"));
             species.addFruitFamily(AlleleManager.alleleRegistry.getFruitFamily("forestry.nuts"));
-            species.addFruitFamily(ETFruitFamily.BERRY);
+            species.addFruitFamily(EnumFruitFamily.BERRY);
             species.setRarity(0.0025F);
             species.setGrowthProvider(new ClimateGrowthProvider(
                     EnumTemperature.NORMAL, EnumTolerance.BOTH_1,
@@ -4531,11 +4530,9 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	}
 
 	public static void initTrees() {
-		initTrees(false);
-	}
-
-	public static void initExtraTrees() {
+	    initTrees(false);
 	    initTrees(true);
+
 	    registerExtraTreeMutations();
 	    addCitrusToPruneTrees();
 	}
@@ -4761,22 +4758,18 @@ private static void registerExtraTreeMutations() {
 	}
 
 	public static void preInit() {
-		MinecraftForge.EVENT_BUS.post(
-				new AlleleSpeciesRegisterEvent(
-						TreeManager.treeRoot,
-						IAlleleTreeSpecies.class
-						)
-				);
+	    MinecraftForge.EVENT_BUS.post(
+	            new AlleleSpeciesRegisterEvent(
+	                    TreeManager.treeRoot,
+	                    IAlleleTreeSpecies.class
+	            )
+	    );
 
-		preInitExtraTrees();
-	}
-
-	public static void preInitExtraTrees() {
-		for (TreeDefinition tree : VALUES) {
-			if (tree.extraTreeData != null && tree.species == null) {
-				tree.preInitExtraTree();
-			}
-		}
+	    for (TreeDefinition tree : VALUES) {
+	        if (tree.extraTreeData != null && tree.species == null) {
+	            tree.preInitExtraTree();
+	        }
+	    }
 	}
 
 	private void preInitExtraTree() {
@@ -4859,7 +4852,7 @@ private static void registerExtraTreeMutations() {
 
 			if (allele instanceof AlleleTreeSpecies tree
 					&& tree.getSuitableFruit().contains(EnumFruitFamily.PRUNES)) {
-				tree.addFruitFamily(ETFruitFamily.CITRUS);
+				tree.addFruitFamily(EnumFruitFamily.CITRUS);
 			}
 		}
 	}

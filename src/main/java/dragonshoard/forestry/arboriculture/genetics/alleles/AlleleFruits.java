@@ -19,9 +19,9 @@ import dragonshoard.forestry.arboriculture.FruitProviderNone;
 import dragonshoard.forestry.arboriculture.FruitProviderPod;
 import dragonshoard.forestry.arboriculture.FruitProviderPod.EnumPodType;
 import dragonshoard.forestry.arboriculture.FruitProviderRipening;
+import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemFruit.EnumFruit;
-import dragonshoard.binnie.extratrees.config.ConfigurationMain;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.JUNGLE;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NONE;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NUX;
@@ -498,7 +498,7 @@ public class AlleleFruits {
 
 	    AlleleManager.alleleRegistry.registerFruitFamily(BERRY);
 	    AlleleManager.alleleRegistry.registerFruitFamily(CITRUS);
-	    if (ConfigurationMain.alterLemon) {
+	    if (Config.alterLemon) {
 	        ((FruitProviderNone) fruitLemon.getProvider()).setFamily(CITRUS);
 	    }
 	}

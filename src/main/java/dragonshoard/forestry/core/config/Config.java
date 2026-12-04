@@ -90,6 +90,7 @@ public class Config {
     public static int analyzerEnergyPerWork = 20320;
     public static float researchMutationBoostMultiplier = 1.5F;
     public static float maxResearchMutationBoostPercent = 5.0F;
+    public static boolean alterLemon = true;
 
     // World generation
     public static boolean generateApatiteOre = true;
@@ -229,6 +230,7 @@ public class Config {
         
      // Binnie module settings
         extraTrees = COMMON.extraTrees.get();
+        alterLemon = COMMON.alterLemon.get();
 
         if (forceRetrogen) {
             Log.info("Enabled force retrogen.");
@@ -478,6 +480,7 @@ public class Config {
         
      // Binnie module settings
         private final ForgeConfigSpec.BooleanValue extraTrees;
+        private final ForgeConfigSpec.BooleanValue alterLemon;
 
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionBlacklist;
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionWhitelist;
@@ -626,6 +629,12 @@ public class Config {
             analyzerEnergyPerWork = LocalizedConfiguration.defineInt(
                     builder, "genetics", "analyzerblock.energy.use",
                     20320, 0, 100000);
+            alterLemon = LocalizedConfiguration.defineBoolean(
+                    builder,
+                    "genetics",
+                    "alter.lemon",
+                    true
+            );
 
             builder.push("research.boost");
             researchMutationBoostMultiplier = LocalizedConfiguration.defineDouble(

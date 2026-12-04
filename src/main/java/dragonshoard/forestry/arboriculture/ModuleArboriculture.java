@@ -43,6 +43,7 @@ import dragonshoard.forestry.arboriculture.genetics.TreeFactory;
 import dragonshoard.forestry.arboriculture.genetics.TreeMutationFactory;
 import dragonshoard.forestry.arboriculture.genetics.TreeRoot;
 import dragonshoard.forestry.arboriculture.genetics.TreekeepingMode;
+import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleLeafEffects;
 import dragonshoard.forestry.arboriculture.network.PacketRegistryArboriculture;
 import dragonshoard.forestry.arboriculture.proxy.ProxyArboricultureClient;
@@ -180,6 +181,7 @@ public class ModuleArboriculture extends BlankForestryModule {
     }
 
     private static void registerAlleles() {
+        AlleleFruits.registerAlleles();
         TreeBranchDefinition.registerAlleles();
         AlleleLeafEffects.registerAlleles();
     }
