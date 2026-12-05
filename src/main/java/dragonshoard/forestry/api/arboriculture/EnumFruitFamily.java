@@ -9,7 +9,7 @@ public enum EnumFruitFamily implements IFruitFamily {
     PRUNES("prunes", "Prunus domestica"),
     POMES("pomes", "Pomum"),
     JUNGLE("jungle", "Tropicus"),
-    NUX("nuts", "Nux"),
+    NUTS("nuts", "Nux"),
     BERRY("berry", "berri"),
     CITRUS("citrus", "citrus"),
     NONE("none", "None");

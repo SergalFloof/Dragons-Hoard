@@ -24,7 +24,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemFruit.EnumFruit;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.JUNGLE;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NONE;
-import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NUX;
+import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.NUTS;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.POMES;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.PRUNES;
 import static dragonshoard.forestry.api.arboriculture.EnumFruitFamily.BERRY;
@@ -169,7 +169,7 @@ public class AlleleFruits {
 						"chestnut",
 						new FruitProviderRipening(
 								"for.fruits.chestnut",
-								NUX,
+								NUTS,
 								() -> EnumFruit.CHESTNUT.getStack(),
 								1.0F
 								)
@@ -186,7 +186,7 @@ public class AlleleFruits {
 						"walnut",
 						new FruitProviderRipening(
 								"for.fruits.walnut",
-								NUX,
+								NUTS,
 								() -> EnumFruit.WALNUT.getStack(),
 								1.0F
 								)
@@ -441,35 +441,35 @@ public class AlleleFruits {
 						),
 				fruitHazelnut = createExtraFruit(
 						"hazelnut", 7, 8223006, 14463606,
-						"small", NUX, () -> EnumFruit.HAZELNUT.getStack(1)
+						"small", NUTS, () -> EnumFruit.HAZELNUT.getStack(1)
 						),
 				fruitButternut = createExtraFruit(
 						"butternut", 7, 11712336, 16102498,
-						"small", NUX, () -> EnumFruit.BUTTERNUT.getStack(1)
+						"small", NUTS, () -> EnumFruit.BUTTERNUT.getStack(1)
 						),
 				fruitBeechnut = createExtraFruit(
 						"beechnut", 8, 14401148, 6241845,
-						"tiny", NUX, () -> EnumFruit.BEECHNUT.getStack(1)
+						"tiny", NUTS, () -> EnumFruit.BEECHNUT.getStack(1)
 						),
 				fruitPecan = createExtraFruit(
 						"pecan", 8, 10660940, 15781769,
-						"small", NUX, () -> EnumFruit.PECAN.getStack(1)
+						"small", NUTS, () -> EnumFruit.PECAN.getStack(1)
 						),
 				fruitBrazilNut = createExtraFruit(
 						"brazil_nut", 10, 5875561, 9852208,
-						"large", NUX, () -> EnumFruit.BRAZIL_NUT.getStack(4)
+						"large", NUTS, () -> EnumFruit.BRAZIL_NUT.getStack(4)
 						),
 				fruitAcorn = createExtraFruit(
 						"acorn", 6, 7516710, 11364893,
-						"tiny", NUX, () -> EnumFruit.ACORN.getStack(1)
+						"tiny", NUTS, () -> EnumFruit.ACORN.getStack(1)
 						),
 				fruitGingkoNut = createExtraFruit(
 						"gingko_nut", 7, 9213787, 15063725,
-						"tiny", NUX, () -> EnumFruit.GINGKO_NUT.getStack(1)
+						"tiny", NUTS, () -> EnumFruit.GINGKO_NUT.getStack(1)
 						),
 				fruitClove = createExtraFruit(
 						"clove", 9, 6847532, 11224133,
-						"tiny", NUX, () -> EnumFruit.CLOVE.getStack(1)
+						"tiny", NUTS, () -> EnumFruit.CLOVE.getStack(1)
 						),
 				fruitBlackcurrant = createExtraFruit(
 						"blackcurrant", 8, 9407571, 4935251,
@@ -511,6 +511,7 @@ public class AlleleFruits {
 				));
 	}
 
+
 	public static void registerAlleles() {
 		for (IAlleleFruit fruitAllele : fruitAlleles) {
 			AlleleManager.alleleRegistry.registerAllele(
@@ -519,12 +520,12 @@ public class AlleleFruits {
 					);
 		}
 
-		AlleleManager.alleleRegistry.registerFruitFamily(BERRY);
-		AlleleManager.alleleRegistry.registerFruitFamily(CITRUS);
 		if (Config.alterLemon) {
-			((FruitProviderNone) fruitLemon.getProvider()).setFamily(CITRUS);
+			((FruitProviderNone) fruitLemon.getProvider())
+			.setFamily(CITRUS);
 		}
 	}
+
 
 	public static List<IAlleleFruit> getFruitAlleles() {
 		return fruitAlleles;
