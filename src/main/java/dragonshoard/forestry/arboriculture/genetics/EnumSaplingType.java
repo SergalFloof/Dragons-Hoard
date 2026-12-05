@@ -4,6 +4,7 @@ package dragonshoard.forestry.arboriculture.genetics;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.IGermlingModelProvider;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.config.Constants;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
@@ -63,11 +64,11 @@ public enum EnumSaplingType {
                 EnumGermlingType type
         ) {
             if (type == EnumGermlingType.SAPLING) {
-                ResourceLocation location = new ResourceLocation(
-                        "extratrees",
-                        "saplings/tree_" +
-                                enumSaplingType.name().toLowerCase()
-                );
+            	ResourceLocation location = new ResourceLocation(
+            	        Constants.ASSETS,
+            	        "saplings/tree_" +
+            	                enumSaplingType.name().toLowerCase()
+            	);
 
                 germlingModel =
                         new ModelResourceLocation(location, "inventory");

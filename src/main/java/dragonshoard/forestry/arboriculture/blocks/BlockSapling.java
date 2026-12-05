@@ -13,6 +13,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -36,13 +37,14 @@ import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.models.IItemModelProvider;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class BlockSapling extends BlockTreeContainer
-implements EntityBlock, BonemealableBlock, IItemModelProvider {
+implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
 
     protected static final VoxelShape SAPLING_SHAPE =
             Block.box(1.6D, 0.0D, 1.6D, 14.4D, 12.8D, 14.4D);
@@ -99,6 +101,48 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+    
+    @Override
+    public int colorMultiplier(
+            BlockState state,
+            @Nullable BlockAndTintGetter level,
+            @Nullable BlockPos pos,
+            int tintIndex
+    ) {
+        if (level == null || pos == null) {
+            return 0xFFFFFF;
+        }
+
+        TileSapling sapling = TileUtil.getTile(
+                level,
+                pos,
+                TileSapling.class
+        );
+
+        if (sapling == null || sapling.getTree() == null) {
+            return 0xFFFFFF;
+        }
+
+        // The block model uses tint 0 for leaves and tint 1 for wood.
+        // The item model uses the opposite layer order.
+        int germlingTintIndex = switch (tintIndex) {
+            case 0 -> 1;
+            case 1 -> 0;
+            default -> -1;
+        };
+
+        if (germlingTintIndex < 0) {
+            return 0xFFFFFF;
+        }
+
+        return sapling.getTree()
+                .getGenome()
+                .getPrimary()
+                .getGermlingColour(
+                        EnumGermlingType.SAPLING,
+                        germlingTintIndex
+                );
     }
 
     /* STATES */
