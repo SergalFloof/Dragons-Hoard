@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.lepidopterology.genetics.gui.database;
 
-import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.gui.database.PageSpeciesImage;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageBranchOverview;
 import dragonshoard.forestry.core.gui.database.PageBranchSpecies;
@@ -13,6 +11,7 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesOverview;
 import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.core.config.Constants;
 
 import net.minecraft.world.entity.player.Player;
@@ -31,7 +30,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
                 player,
                 side,
                 master,
-                ExtraTrees.mothBreedingSystem,
+                Genetics.butterflyBreedingSystem,
                 160
         );
     }
@@ -50,7 +49,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesOverview(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.species.overview"
                 )
         );
@@ -58,7 +57,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesClassification(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.species.classification"
                 )
         );
@@ -66,7 +65,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesImage(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.species.specimen"
                 )
         );
@@ -74,7 +73,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesResultant(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.species.resultant"
                 )
         );
@@ -82,7 +81,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageSpeciesMutations(
                 this.getInfoPages(Mode.SPECIES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.species.further"
                 )
         );
@@ -90,7 +89,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageBranchOverview(
                 this.getInfoPages(Mode.BRANCHES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.branches.overview"
                 )
         );
@@ -98,7 +97,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
         new PageBranchSpecies(
                 this.getInfoPages(Mode.BRANCHES),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.branches.species"
                 )
         );
@@ -107,7 +106,7 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
                 this.getInfoPages(Mode.BREEDER),
                 this.getUsername(),
                 new DatabaseTab(
-                        Constants.EXTRA_TREES_MOD_ID,
+                		Constants.ASSETS,
                         "butterfly.breeder"
                 )
         );
@@ -115,11 +114,11 @@ public class WindowLepidopteristDatabase extends WindowAbstractDatabase {
 
     @Override
     protected String getModId() {
-        return ExtraTrees.instance.getModId();
+        return Constants.ASSETS;
     }
 
     @Override
     protected String getBackgroundTextureName() {
-        return "MothDatabase";
+        return "moth_database";
     }
 }

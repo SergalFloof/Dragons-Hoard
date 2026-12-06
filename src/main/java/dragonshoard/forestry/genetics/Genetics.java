@@ -30,6 +30,7 @@ import dragonshoard.forestry.genetics.proxy.Proxy;
 import dragonshoard.forestry.genetics.proxy.ProxyClient;
 import dragonshoard.forestry.genetics.proxy.ProxyServer;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyBreedingSystem;
+import dragonshoard.forestry.lepidopterology.genetics.gui.analyst.ButterflyAnalystPagePlugin;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -103,6 +104,10 @@ public class Genetics extends BlankModuleContainer {
                     GeneticsApi.analystManager = analystManager;
             analystManager.registerAnalystPagePlugin(
                     new AnalystPagePlugin()
+                    
+            );
+            analystManager.registerAnalystPagePlugin(
+                    new ButterflyAnalystPagePlugin()
             );
 
             AcclimatiserManager acclimatiserManager =

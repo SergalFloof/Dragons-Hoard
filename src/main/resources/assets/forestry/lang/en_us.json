@@ -2424,6 +2424,15 @@
   "for.description.treeCopperBeech": "Beautiful purple brown leaves make this tree a favourite of gardeners.|Arborist Manual",
   "forestry.item.database.lepi.name": "Lepidopterist Database",
 "forestry.item.database.lepi.master.name": "Master Lepidopterist Database",
-"forestry.item.database.lepi.master.tooltip": "Dragon's Emporium of Lepidopterans"
+"forestry.item.database.lepi.master.tooltip": "Dragon's Emporium of Lepidopterans",
+
+"forestry.gui.database.tab.butterfly.species.overview": "Overview",
+"forestry.gui.database.tab.butterfly.species.classification": "Classification",
+"forestry.gui.database.tab.butterfly.species.specimen": "Specimen",
+"forestry.gui.database.tab.butterfly.species.resultant": "Resultant Mutations",
+"forestry.gui.database.tab.butterfly.species.further": "Further Mutations",
+"forestry.gui.database.tab.butterfly.branches.overview": "Overview",
+"forestry.gui.database.tab.butterfly.branches.species": "Species",
+"forestry.gui.database.tab.butterfly.breeder": "Breeder"
 
 }

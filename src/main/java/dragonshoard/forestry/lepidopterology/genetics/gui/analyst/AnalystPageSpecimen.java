@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.genetics.gui.analyst;
+package dragonshoard.forestry.lepidopterology.genetics.gui.analyst;
 
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;

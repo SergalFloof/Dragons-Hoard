@@ -26,8 +26,7 @@ import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlIconDisplay;
 import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.genetics.gui.analyst.AnalystPageSpecimen;
+import dragonshoard.forestry.genetics.Genetics;
 import net.minecraft.ChatFormatting;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -257,7 +256,7 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
             IButterflyGenome genome = individual.getGenome();
 
             String metabolismAlleleName =
-                    ExtraTrees.mothBreedingSystem.getAlleleName(
+                    Genetics.butterflyBreedingSystem.getAlleleName(
                             EnumButterflyChromosome.METABOLISM,
                             genome.getActiveAllele(
                                     EnumButterflyChromosome.METABOLISM
