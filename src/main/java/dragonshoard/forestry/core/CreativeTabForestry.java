@@ -58,6 +58,7 @@ import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemDatabase;
 import dragonshoard.forestry.food.items.ItemDrink;
 import dragonshoard.forestry.food.drinks.GlasswareType;
+import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
 
 public final class CreativeTabForestry {
 
@@ -181,6 +182,7 @@ public final class CreativeTabForestry {
 
                     Set<String> lepidopterologyOpeningItems = Set.of(
                             "lepidopterist_bag",
+                            "lepi_database",
                             "butterfly_ge",
                             "serum_ge",
                             "caterpillar_ge",
@@ -231,12 +233,14 @@ public final class CreativeTabForestry {
                     } else if (name.equals("lepidopterology")) {
                         addItemsInOrder(output, List.of(
                                 "lepidopterist_bag",
+                                "lepi_database",
                                 "butterfly_ge",
                                 "serum_ge",
                                 "caterpillar_ge",
                                 "cocoon_ge",
                                 "butterfly_chest"
                         ));
+                    
                     }
 
                     for (RegistryObject<Item> item :
@@ -483,6 +487,12 @@ public final class CreativeTabForestry {
                     }
 
                     butterflyStacks.forEach(output::accept);
+                    
+                } else if (registeredItem instanceof ItemMothDatabase databaseItem) {
+                    List<ItemStack> databaseStacks = new ArrayList<>();
+                    databaseStacks.add(new ItemStack(databaseItem));
+                    databaseItem.addCreativeVariants(databaseStacks);
+                    databaseStacks.forEach(output::accept);
                 } else if (registeredItem instanceof ItemClay
                         || registeredItem instanceof ItemPigment) {
 

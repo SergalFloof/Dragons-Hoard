@@ -8,7 +8,9 @@ import java.util.Set;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
@@ -16,6 +18,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fluids.FluidStack;
 
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -23,9 +26,11 @@ import dragonshoard.forestry.api.genetics.AlleleSpeciesRegisterEvent;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
 import dragonshoard.forestry.api.modules.ForestryModule;
-
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
+
+import dragonshoard.forestry.genetics.Genetics;
 
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyBranchDefinition;
@@ -35,6 +40,7 @@ import dragonshoard.forestry.lepidopterology.genetics.ButterflyMutationFactory;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyRoot;
 import dragonshoard.forestry.lepidopterology.genetics.MothDefinition;
 import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
+import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
@@ -46,7 +52,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.LEPIDOPTEROLOGY,
         name = "Lepidopterology",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.lepidopterology.description"
 )
@@ -70,6 +75,8 @@ public class ModuleLepidopterology extends BlankForestryModule {
 
     private static float serumChance = 0.55F;
     private static float secondSerumChance = 0.0F;
+    
+    public static ItemMothDatabase lepidopteristDatabase;
 
     private static final LepidopterologyConfig CONFIG =
             new LepidopterologyConfig();
@@ -178,6 +185,11 @@ public class ModuleLepidopterology extends BlankForestryModule {
                         IAlleleButterflySpecies.class
                 )
         );
+        
+        lepidopteristDatabase =
+                ItemRegistration.LEPIDOPTERIST_DATABASE.get();
+
+        Genetics.proxy.registerItem(lepidopteristDatabase);
 
         BlockRegistration.BUTTERFLY_CHEST.get().init();
 
@@ -203,6 +215,22 @@ public class ModuleLepidopterology extends BlankForestryModule {
                 '#', "blockGlass",
                 'X', ItemRegistration.BUTTERFLY_GE.get(),
                 'Y', "chestWood"
+        );
+        
+        RecipeManagers.carpenterManager.addRecipe(
+                100,
+                new FluidStack(Fluids.WATER, 2000),
+                ItemStack.EMPTY,
+                new ItemStack(lepidopteristDatabase),
+                "X#X",
+                "YEY",
+                "RDR",
+                '#', Blocks.GLASS_PANE,
+                'X', Items.GOLD_INGOT,
+                'Y', "ingotBronze",
+                'R', Items.REDSTONE,
+                'D', Items.DIAMOND,
+                'E', Items.EMERALD
         );
     }
 

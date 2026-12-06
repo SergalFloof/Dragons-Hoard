@@ -50,7 +50,7 @@ public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiIt
             tooltip.add(
                     Component.literal(
                             Translator.translateToLocal(
-                                    "extratrees.item.database.lepi.master.tooltip"
+                            		"forestry.item.database.lepi.master.tooltip"
                             )
                     ).withStyle(ChatFormatting.DARK_PURPLE)
             );
@@ -100,7 +100,7 @@ public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiIt
     @Override
     public Component getName(ItemStack itemStack) {
         return Component.translatable(
-                "extratrees.item.database.lepi."
+                "forestry.item.database.lepi."
                         + (isMaster(itemStack) ? "master.name" : "name")
         );
     }
