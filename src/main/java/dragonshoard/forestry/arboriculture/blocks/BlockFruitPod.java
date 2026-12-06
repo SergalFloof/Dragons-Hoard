@@ -148,15 +148,9 @@ public class BlockFruitPod extends CocoaBlock implements EntityBlock, Bonemealab
             BlockPos pos) {
 
         Direction facing = state.getValue(HorizontalDirectionalBlock.FACING);
-
-        if (level instanceof Level actualLevel) {
-            return BlockUtil.isValidPodLocation(actualLevel, pos, facing);
-        }
-
         BlockPos supportPos = pos.relative(facing);
 
-        return level.getBlockState(supportPos)
-                .is(net.minecraft.tags.BlockTags.JUNGLE_LOGS);
+        return BlockUtil.isPodSupport(level.getBlockState(supportPos));
     }
 
     @Override

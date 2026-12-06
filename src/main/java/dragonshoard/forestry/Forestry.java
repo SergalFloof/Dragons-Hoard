@@ -74,6 +74,7 @@ import dragonshoard.forestry.core.network.PacketHandler;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.render.ColourProperties;
 import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.forestry.core.worldgen.WorldgenTestHandler;
 import dragonshoard.forestry.core.items.ModuleItems;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.core.machines.storage.GuiCompartment;
@@ -302,6 +303,7 @@ public class Forestry {
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
 		MinecraftForge.EVENT_BUS.register(new VillageCreationApiculture());
+		MinecraftForge.EVENT_BUS.register(new WorldgenTestHandler());
 
 
 		Proxies.common.registerEventHandlers();

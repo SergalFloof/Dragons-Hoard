@@ -8,6 +8,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryLog;
+
 public final class LeafDecayHelper {
 
     private static final byte SUSTAINS_LEAVES = 0;
@@ -77,10 +79,12 @@ public final class LeafDecayHelper {
                     int arrayY = y + ARRAY_OFFSET;
                     int arrayZ = z + ARRAY_OFFSET;
 
-                    if (checkState.is(BlockTags.LOGS)) {
+                    if (checkState.is(BlockTags.LOGS)
+                            || checkState.getBlock() instanceof BlockForestryLog<?>) {
                         decayValues[arrayX][arrayY][arrayZ] =
                                 SUSTAINS_LEAVES;
-                    } else if (checkState.is(BlockTags.LEAVES)) {
+                    } else if (checkState.is(BlockTags.LEAVES)
+                            || checkState.getBlock() instanceof BlockAbstractLeaves) {
                         decayValues[arrayX][arrayY][arrayZ] =
                                 IS_LEAVES;
                     } else {

@@ -8,28 +8,22 @@ import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.SoundType;
+
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryLog;
 
 public abstract class BlockUtil {
 
@@ -88,7 +82,7 @@ public abstract class BlockUtil {
 
         BlockState state = level.getBlockState(supportPos);
 
-        return state.is(BlockTags.JUNGLE_LOGS);
+        return isPodSupport(state);
     }
 
     public static boolean isWoodSlabBlock(
@@ -418,5 +412,10 @@ public abstract class BlockUtil {
         }
 
         return null;
+    }
+    
+    public static boolean isPodSupport(BlockState state) {
+        return state.is(BlockTags.JUNGLE_LOGS)
+                || state.getBlock() instanceof BlockForestryLog<?>;
     }
 }

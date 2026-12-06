@@ -290,7 +290,179 @@ public enum ButterflyDefinition implements IButterflyDefinition {
 			AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOWER);
 			AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.SMALLER);
 		}
-	};
+	},
+
+    WhiteAdmiral(ButterflyBranchDefinition.Limenitis, "whiteAdmiral", "camilla", new Color(0xfafafa), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOW);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
+        }
+    },
+    PurpleEmperor(ButterflyBranchDefinition.Apatura, "purpleEmperor", "iris", new Color(0x4232c6), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.LARGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.METABOLISM, 4);
+        }
+    },
+    RedAdmiral(ButterflyBranchDefinition.Vanessa, "redAdmiral", "atalanta", new Color(0xe66f44), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.FERTILITY, 5);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TOLERANT_FLYER, true);
+        }
+    },
+    PaintedLady(ButterflyBranchDefinition.Vanessa, "paintedLady", "cardui", new Color(0xeda048), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.FERTILITY, 5);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.METABOLISM, 4);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TOLERANT_FLYER, true);
+        }
+    },
+    SmallTortoiseshell(ButterflyBranchDefinition.Aglais, "smallTortoiseshell", "urticae", new Color(0xea750b), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.BOTH_1);
+        }
+    },
+    CamberwellBeauty(ButterflyBranchDefinition.Aglais, "camberwellBeauty", "antiopa", new Color(0x95a2cc), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.LARGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOW);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.LONG);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.BOTH_1);
+        }
+    },
+    Peacock(ButterflyBranchDefinition.Inachis, "peacock", "io", new Color(0xd33802), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.UP_1);
+        }
+    },
+    Wall(ButterflyBranchDefinition.Lasiommata, "wall", "megera", new Color(0xefae1e), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
+        }
+    },
+    CrimsonRose(ButterflyBranchDefinition.Atrophaneura, "crimsonRose", "hector", new Color(0xff627b), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.LARGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.METABOLISM, 4);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.DOWN_1);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.DOWN_1);
+        }
+    },
+    KaiserIHind(ButterflyBranchDefinition.Teinopalpus, "kaiserIHind", "imperialis", new Color(0x77a040), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.LARGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOW);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.BOTH_1);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.UP_1);
+        }
+    },
+    GoldenBirdwing(ButterflyBranchDefinition.Troides, "goldenBirdwing", "aeacus", new Color(0xf9dc1e), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.LARGEST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.METABOLISM, 5);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.FERTILITY, 2);
+        }
+    },
+    MarshFritillary(ButterflyBranchDefinition.Euphydryas, "marshFritillary", "aurinia", new Color(0xff8c00), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.SMALL);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOW);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.UP_1);
+        }
+    },
+    PearlBorderedFritillary(ButterflyBranchDefinition.Boloria, "pearlBorderedFritillary", "euphrosyne", new Color(0xff8b03), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.SMALL);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
+        }
+    },
+    QueenOfSpainFritillary(ButterflyBranchDefinition.Issoria, "queenOfSpainFritillary", "lathonia", new Color(0xffd13f), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.FERTILITY, 5);
+        }
+    },
+    ScotchAngus(ButterflyBranchDefinition.Erebia, "scotchAngus", "aethiops", new Color(0xc25423), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOW);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.TEMPERATURE_TOLERANCE, EnumAllele.Tolerance.BOTH_1);
+        }
+    },
+    Gatekeeper(ButterflyBranchDefinition.Pyronia, "gatekeeper", "tithonus", new Color(0xfac32a), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.FERTILITY, 3);
+        }
+    },
+    MeadowBrown(ButterflyBranchDefinition.Maniola, "meadowBrown", "jurtina", new Color(0xe39519), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.LONG);
+        }
+    },
+    SmallHeath(ButterflyBranchDefinition.Coenonympha, "smallHeath", "pamphilus", new Color(0xffa632), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.SMALLEST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.FAST);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.SHORT);
+        }
+    },
+    Ringlet(ButterflyBranchDefinition.Aphantopus, "ringlet", "hyperantus", new Color(0x975d37), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOWER);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.LONG);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.HUMIDITY_TOLERANCE, EnumAllele.Tolerance.UP_1);
+        }
+    },
+    MarbledWhite(ButterflyBranchDefinition.Melanargia, "marbledWhite", "galathea", new Color(0xececec), true, 0.5f) {
+        @Override
+        protected void setAlleles(IAllele[] alleles) {
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SIZE, EnumAllele.Size.AVERAGE);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.SPEED, EnumAllele.Speed.SLOW);
+            AlleleHelper.getInstance().set(alleles, EnumButterflyChromosome.LIFESPAN, EnumAllele.Lifespan.NORMAL);
+        }
+    };
 
 	private final IAlleleButterflySpecies species;
 	private final ButterflyBranchDefinition branch;

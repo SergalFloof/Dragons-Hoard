@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
@@ -132,5 +135,45 @@ public abstract class BlockForestryLog<T extends Enum<T> & IWoodType>
     public final int getFlammability(
             BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return fireproof ? 0 : 5;
+    }
+    
+    @Override
+    public void onRemove(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            BlockState newState,
+            boolean isMoving) {
+
+        if (!state.is(newState.getBlock())
+                && level instanceof ServerLevel serverLevel) {
+
+            BlockPos min = pos.offset(-5, -5, -5);
+            BlockPos max = pos.offset(5, 5, 5);
+
+            if (serverLevel.hasChunksAt(min, max)) {
+                BlockPos.betweenClosedStream(
+                        pos.offset(-4, -4, -4),
+                        pos.offset(4, 4, 4)
+                ).forEach(leafPos -> {
+                    BlockState leafState =
+                            serverLevel.getBlockState(leafPos);
+
+                    if (leafState.getBlock() instanceof BlockAbstractLeaves
+                            && leafState.hasProperty(
+                                    BlockAbstractLeaves.CHECK_DECAY)) {
+
+                        serverLevel.setBlock(
+                                leafPos,
+                                leafState.setValue(
+                                        BlockAbstractLeaves.CHECK_DECAY, true),
+                                Block.UPDATE_ALL
+                        );
+                    }
+                });
+            }
+        }
+
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 }

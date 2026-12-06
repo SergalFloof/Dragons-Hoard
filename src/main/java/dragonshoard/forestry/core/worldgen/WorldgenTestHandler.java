@@ -33,9 +33,9 @@ public final class WorldgenTestHandler {
 
     @SubscribeEvent
     public void onChunkLoad(ChunkEvent.Load event) {
-        if (!WorldGenerator.TEST_MODE || !event.isNewChunk()) {
-            return;
-        }
+    	if (!event.isNewChunk()) {
+    	    return;
+    	}
 
         if (!(event.getChunk() instanceof LevelChunk chunk)
                 || !(chunk.getLevel() instanceof ServerLevel level)) {
@@ -48,11 +48,10 @@ public final class WorldgenTestHandler {
 
     @SubscribeEvent
     public void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (!WorldGenerator.TEST_MODE
-                || event.phase != TickEvent.Phase.END
-                || !(event.level instanceof ServerLevel level)) {
-            return;
-        }
+    	if (event.phase != TickEvent.Phase.END
+    	        || !(event.level instanceof ServerLevel level)) {
+    	    return;
+    	}
 
         int pendingCount = PENDING.size();
 
