@@ -1,8 +1,8 @@
 
-package dragonshoard.binnie.extratrees.items;
+package dragonshoard.forestry.lepidopterology.items;
 
-import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+import dragonshoard.forestry.genetics.Genetics;
+import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.gui.IGuiItem;
@@ -82,11 +82,19 @@ public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiIt
             Level world,
             Player player
     ) {
-        ExtraTreesGUID id = isMaster(itemStack)
-                ? ExtraTreesGUID.MOTH_DATABASE_MASTER
-                : ExtraTreesGUID.MOTH_DATABASE;
+        if (world.isClientSide) {
+            return;
+        }
 
-        ExtraTrees.proxy.openGui(id, player, player.blockPosition());
+        GeneticsGUI id = isMaster(itemStack)
+                ? GeneticsGUI.LEPIDOPTERIST_DATABASE_MASTER
+                : GeneticsGUI.LEPIDOPTERIST_DATABASE;
+
+        Genetics.proxy.openGui(
+                id,
+                player,
+                player.blockPosition()
+        );
     }
 
     @Override

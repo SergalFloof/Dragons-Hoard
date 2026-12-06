@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.genetics.gui.analyst;
+package dragonshoard.forestry.lepidopterology.genetics.gui.analyst;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.core.gui.IArea;
@@ -27,7 +27,7 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlIconDisplay;
 import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.binnie.extratrees.ExtraTrees;
-
+import dragonshoard.binnie.extratrees.genetics.gui.analyst.AnalystPageSpecimen;
 import net.minecraft.ChatFormatting;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;

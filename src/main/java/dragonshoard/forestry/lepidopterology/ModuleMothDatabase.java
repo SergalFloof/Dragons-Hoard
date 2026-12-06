@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.modules;
+package dragonshoard.forestry.lepidopterology;
 
 import java.util.Set;
 
@@ -8,10 +8,9 @@ import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.ICarpenterManager;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.items.ItemMothDatabase;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

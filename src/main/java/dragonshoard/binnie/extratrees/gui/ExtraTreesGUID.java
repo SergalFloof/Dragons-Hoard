@@ -2,7 +2,6 @@
 package dragonshoard.binnie.extratrees.gui;
 
 import dragonshoard.binnie.extratrees.gui.database.WindowArboristDatabase;
-import dragonshoard.binnie.extratrees.gui.database.WindowLepidopteristDatabase;
 import dragonshoard.binnie.extratrees.gui.WindowSetSquare;
 import dragonshoard.binnie.extratrees.kitchen.craftgui.WindowBottleRack;
 import dragonshoard.binnie.extratrees.machines.brewery.window.WindowBrewery;
@@ -13,7 +12,7 @@ import dragonshoard.binnie.extratrees.machines.lumbermill.window.WindowLumbermil
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.design.gui.WindowDesigner;
-
+import dragonshoard.forestry.lepidopterology.genetics.gui.database.WindowLepidopteristDatabase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;

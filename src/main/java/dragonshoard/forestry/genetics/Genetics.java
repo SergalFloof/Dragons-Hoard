@@ -8,6 +8,7 @@ import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.apiculture.genetics.BeeBreedingSystem;
 import dragonshoard.forestry.apiculture.genetics.gui.analyst.AnalystPagePlugin;
 import dragonshoard.forestry.core.config.Constants;
@@ -28,7 +29,7 @@ import dragonshoard.forestry.genetics.machine.sequencer.Sequencer;
 import dragonshoard.forestry.genetics.proxy.Proxy;
 import dragonshoard.forestry.genetics.proxy.ProxyClient;
 import dragonshoard.forestry.genetics.proxy.ProxyServer;
-
+import dragonshoard.forestry.lepidopterology.genetics.ButterflyBreedingSystem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -45,6 +46,8 @@ public class Genetics extends BlankModuleContainer {
             () -> ProxyClient::new,
             () -> ProxyServer::new
     );
+    
+    public static ButterflyBreedingSystem butterflyBreedingSystem;
 
     @Nullable
     private static IAnalystManager analystManager;
@@ -78,6 +81,13 @@ public class Genetics extends BlankModuleContainer {
 
     private void onGeneticsCommonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+        	if (ButterflyManager.butterflyRoot != null) {
+        	    butterflyBreedingSystem = new ButterflyBreedingSystem();
+
+        	    ForestryManagerBase
+        	            .getManager(ManagerGenetics.class)
+        	            .registerBreedingSystem(butterflyBreedingSystem);
+        	}
             if (TreeManager.treeRoot != null) {
                 TreeBreedingSystem treeBreedingSystem =
                         new TreeBreedingSystem();

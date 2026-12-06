@@ -17,7 +17,7 @@ import dragonshoard.forestry.genetics.machine.isolator.WindowIsolator;
 import dragonshoard.forestry.genetics.machine.polymeriser.WindowPolymeriser;
 import dragonshoard.forestry.genetics.machine.sequencer.WindowSequencer;
 import dragonshoard.forestry.genetics.machine.splicer.WindowSplicer;
-
+import dragonshoard.forestry.lepidopterology.genetics.gui.database.WindowLepidopteristDatabase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -43,6 +43,10 @@ public enum GeneticsGUI implements IGUID {
             WindowApiaristDatabase.create(player, side, false)),
     APIARIST_DATABASE_MASTER((player, inventory, side) ->
             WindowApiaristDatabase.create(player, side, true)),
+    LEPIDOPTERIST_DATABASE((player, inventory, side) ->
+    WindowLepidopteristDatabase.create(player, side, false)),
+LEPIDOPTERIST_DATABASE_MASTER((player, inventory, side) ->
+    WindowLepidopteristDatabase.create(player, side, true)),
     ACCLIMATISER(WindowAcclimatiser::new),
     SPLICER(WindowSplicer::new),
     ANALYST(WindowAnalyst.create(false, false)),

@@ -80,6 +80,7 @@ import dragonshoard.forestry.core.items.ItemWrench;
 import dragonshoard.forestry.food.items.ItemAmbrosia;
 import dragonshoard.forestry.food.items.ItemDrink;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
+import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
 
 import dragonshoard.forestry.storage.items.ItemCrated;
 
@@ -438,6 +439,10 @@ public final class ItemRegistration {
     public static final RegistryObject<ItemButterflyGE> COCOON_GE =
             register("cocoon_ge",
                     () -> new ItemButterflyGE(EnumFlutterType.COCOON));
+    
+    public static final RegistryObject<ItemMothDatabase>
+    LEPIDOPTERIST_DATABASE =
+    register("lepi_database", ItemMothDatabase::new);
     
     /* Botany: Ceramic */
 

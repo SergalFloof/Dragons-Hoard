@@ -1,8 +1,8 @@
 
-package dragonshoard.binnie.extratrees.gui.database;
+package dragonshoard.forestry.lepidopterology.genetics.gui.database;
 
 import dragonshoard.binnie.extratrees.ExtraTrees;
-
+import dragonshoard.binnie.extratrees.gui.database.PageSpeciesImage;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageBranchOverview;
 import dragonshoard.forestry.core.gui.database.PageBranchSpecies;
