@@ -21,7 +21,6 @@ import dragonshoard.forestry.registration.BlockRegistration;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.ENERGY,
         name = "Energy",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.energy.description"
 )

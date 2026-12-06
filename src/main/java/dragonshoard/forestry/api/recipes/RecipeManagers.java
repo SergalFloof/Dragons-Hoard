@@ -1,5 +1,10 @@
 package dragonshoard.forestry.api.recipes;
 
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
+
 /**
  * Contains all available recipe managers for Forestry machines and items.
  */
@@ -41,4 +46,24 @@ public class RecipeManagers {
 	 * Allows you to add recipes to the hygroregulator and habitatformer. See {@link IHygroregulatorManager} for details.
 	 */
 	public static IHygroregulatorManager hygroregulatorManager;
+	
+    /**
+     * Allows you to add recipes to the brewery.
+     */
+    public static IBreweryManager breweryManager;
+
+    /**
+     * Allows you to add recipes to the distillery.
+     */
+    public static IDistilleryManager distilleryManager;
+
+    /**
+     * Allows you to add recipes to the fruit press.
+     */
+    public static IFruitPressManager fruitPressManager;
+
+    /**
+     * Allows you to add recipes to the lumbermill.
+     */
+    public static ILumbermillManager lumbermillManager;
 }

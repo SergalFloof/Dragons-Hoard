@@ -26,7 +26,7 @@ import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
-import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.IArmorNaturalist;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -477,30 +477,30 @@ public class ModuleArboriculture extends BlankForestryModule {
         /*
          * Fruit juices are handled by the Extra Trees Fruit Press.
          */
-        if (ExtraTreesRecipeManager.fruitPressManager != null) {
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        if (RecipeManagers.fruitPressManager != null) {
+        	RecipeManagers.fruitPressManager.addRecipe(
                     ItemFruit.EnumFruit.CHERRY.getStack(),
                     Juice.Cherry.get(5 * juiceMultiplier)
             );
 
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        	RecipeManagers.fruitPressManager.addRecipe(
                     ItemFruit.EnumFruit.LEMON.getStack(),
                     Juice.Lemon.get(juiceMultiplier * 2)
             );
 
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        	RecipeManagers.fruitPressManager.addRecipe(
                     ItemFruit.EnumFruit.PLUM.getStack(),
                     Juice.Plum.get(
                             (int) Math.floor(juiceMultiplier * 0.5F)
                     )
             );
 
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        	RecipeManagers.fruitPressManager.addRecipe(
                     ItemFruit.EnumFruit.PAPAYA.getStack(),
                     Juice.Papaya.get(juiceMultiplier * 3)
             );
 
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        	RecipeManagers.fruitPressManager.addRecipe(
                     ItemFruit.EnumFruit.DATES.getStack(),
                     Juice.Date.get(
                             (int) Math.floor(juiceMultiplier * 0.25F)

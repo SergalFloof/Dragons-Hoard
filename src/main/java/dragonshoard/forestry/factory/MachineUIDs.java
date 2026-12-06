@@ -19,7 +19,25 @@ public class MachineUIDs {
 	public static final String RAINTANK = "raintank";
 	public static final String SQUEEZER = "squeezer";
 	public static final String STILL = "still";
+	public static final String BREWERY = "brewery";
+	public static final String DISTILLERY = "distillery";
+	public static final String FRUIT_PRESS = "fruit_press";
+	public static final String LUMBERMILL = "lumbermill";
 
-	public static final Set<String> ALL = Sets.newHashSet(BOTTLER, CARPENTER, CENTRIFUGE, FABRICATOR,
-		FERMENTER, MOISTENER, RAINMAKER, RAINTANK, SQUEEZER, STILL);
+	public static final Set<String> ALL = Sets.newHashSet(
+	        BOTTLER,
+	        CARPENTER,
+	        CENTRIFUGE,
+	        FABRICATOR,
+	        FERMENTER,
+	        MOISTENER,
+	        RAINMAKER,
+	        RAINTANK,
+	        SQUEEZER,
+	        STILL,
+	        BREWERY,
+	        DISTILLERY,
+	        FRUIT_PRESS,
+	        LUMBERMILL
+	);
 }

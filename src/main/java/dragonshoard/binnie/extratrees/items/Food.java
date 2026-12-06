@@ -7,7 +7,6 @@ import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.food.fluids.Juice;
 import dragonshoard.forestry.registration.ItemRegistration;
-import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.core.fluids.Fluids;
 
 import net.minecraft.world.item.ItemStack;
@@ -155,7 +154,7 @@ public enum Food implements IItemMiscProvider {
     }
 
     public void addJuice(Juice juice, int amount) {
-        ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+    	RecipeManagers.fruitPressManager.addRecipe(
                 this.get(1),
                 juice.get(amount)
         );

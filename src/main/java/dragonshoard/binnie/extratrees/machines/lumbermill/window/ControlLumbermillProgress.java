@@ -3,7 +3,6 @@ package dragonshoard.binnie.extratrees.machines.lumbermill.window;
 
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillMachine;
-import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -15,7 +14,7 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.gui.window.Panel;
-
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.model.BakedModel;

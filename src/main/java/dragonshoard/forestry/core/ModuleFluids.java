@@ -31,7 +31,6 @@ import dragonshoard.forestry.modules.ForestryModuleUids;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.FLUIDS,
         name = "Fluids",
-        author = "mezz",
         url = Constants.URL,
         unlocalizedDescription = "for.module.fluids.description"
 )

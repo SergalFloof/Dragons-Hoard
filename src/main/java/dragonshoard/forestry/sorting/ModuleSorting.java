@@ -20,7 +20,6 @@ import dragonshoard.forestry.sorting.network.PacketRegistrySorting;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.SORTING,
         name = "Sorting",
-        author = "Nedelosk",
         url = Constants.URL,
         unlocalizedDescription = "for.module.sorting.description"
 )

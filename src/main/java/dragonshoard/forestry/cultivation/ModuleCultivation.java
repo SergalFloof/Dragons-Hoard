@@ -18,7 +18,6 @@ import dragonshoard.forestry.modules.ForestryModuleUids;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.CULTIVATION,
         name = "Cultivation",
-        author = "Nedelosk",
         url = Constants.URL,
         unlocalizedDescription = "for.module.cultivation.description"
 )

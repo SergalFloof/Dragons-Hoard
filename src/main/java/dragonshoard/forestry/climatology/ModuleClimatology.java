@@ -30,7 +30,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.CLIMATOLOGY,
         name = "Climatology",
-        author = "Nedelosk",
         url = Constants.URL,
         unlocalizedDescription = "for.module.greenhouse.description"
 )

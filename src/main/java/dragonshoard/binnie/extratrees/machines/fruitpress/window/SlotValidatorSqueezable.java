@@ -1,9 +1,9 @@
 package dragonshoard.binnie.extratrees.machines.fruitpress.window;
 
-import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
 import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorSqueezable extends SlotValidator {

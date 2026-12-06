@@ -21,7 +21,6 @@ import dragonshoard.forestry.worktable.network.PacketRegistryWorktable;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.WORKTABLE,
         name = "Worktable",
-        author = "Nedelosk",
         url = Constants.URL,
         unlocalizedDescription = "for.module.worktable.description"
 )

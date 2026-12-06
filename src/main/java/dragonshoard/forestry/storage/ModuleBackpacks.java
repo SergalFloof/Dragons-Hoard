@@ -37,7 +37,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.BACKPACKS,
         name = "Backpack",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.backpacks.description",
         lootTable = "storage"

@@ -66,7 +66,6 @@ import dragonshoard.forestry.modules.ModuleHelper;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.CORE,
         name = "Core",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.core.description",
         coreModule = true

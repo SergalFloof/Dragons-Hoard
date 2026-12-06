@@ -1,11 +1,10 @@
 
 package dragonshoard.binnie.extratrees.machines.lumbermill.window;
 
-import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.utils.Translator;
-
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 

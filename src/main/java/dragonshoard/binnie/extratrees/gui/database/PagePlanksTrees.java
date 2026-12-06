@@ -3,8 +3,6 @@ package dragonshoard.binnie.extratrees.gui.database;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
-
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.arboriculture.ITreeRoot;
@@ -20,6 +18,7 @@ import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.api.core.gui.IWidget;
 

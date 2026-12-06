@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.machines.distillery.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 
 
@@ -8,6 +8,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.binnie.extratrees.machines.distillery.recipes.DistilleryRecipe;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryRecipe;
 

@@ -1,10 +1,10 @@
 
 package dragonshoard.binnie.extratrees.genetics.gui.analyst;
 
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
-import dragonshoard.binnie.extratrees.machines.distillery.recipes.DistilleryRecipeManager;
-import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipeManager;
 import dragonshoard.forestry.api.genetics.analyst.IProducePlugin;
+import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
+import dragonshoard.forestry.factory.recipes.DistilleryRecipeManager;
+import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;

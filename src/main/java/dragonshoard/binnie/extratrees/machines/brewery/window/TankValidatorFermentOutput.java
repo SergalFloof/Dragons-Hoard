@@ -1,8 +1,8 @@
 package dragonshoard.binnie.extratrees.machines.brewery.window;
 
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.machines.inventory.TankValidator;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import net.minecraftforge.fluids.FluidStack;
 
 public class TankValidatorFermentOutput extends TankValidator {

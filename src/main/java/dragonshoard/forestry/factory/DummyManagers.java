@@ -30,212 +30,320 @@ import dragonshoard.forestry.api.recipes.ISqueezerManager;
 import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 import dragonshoard.forestry.api.recipes.IStillManager;
 import dragonshoard.forestry.api.recipes.IStillRecipe;
+import java.util.Collection;
+import java.util.Collections;
+
+import net.minecraftforge.fluids.FluidStack;
+
+import dragonshoard.forestry.api.core.IBinnieRecipe;
+import dragonshoard.forestry.api.core.ICraftingManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressRecipe;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
+import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
 
 public class DummyManagers {
 
-    public static abstract class DummyCraftingProvider<T extends IForestryRecipe>
-            implements ICraftingProvider<T> {
+	public static abstract class DummyCraftingProvider<T extends IForestryRecipe>
+	implements ICraftingProvider<T> {
 
-        @Override
-        public boolean addRecipe(T recipe) {
-            return false;
-        }
+		@Override
+		public boolean addRecipe(T recipe) {
+			return false;
+		}
 
-        @Override
-        public boolean removeRecipe(T recipe) {
-            return false;
-        }
+		@Override
+		public boolean removeRecipe(T recipe) {
+			return false;
+		}
 
-        @Override
-        public Set<T> recipes() {
-            return ImmutableSet.of();
-        }
-    }
+		@Override
+		public Set<T> recipes() {
+			return ImmutableSet.of();
+		}
+	}
 
-    public static class DummyCarpenterManager
-            extends DummyCraftingProvider<ICarpenterRecipe>
-            implements ICarpenterManager {
+	public static abstract class DummyBinnieManager<T extends IBinnieRecipe>
+	implements ICraftingManager<T> {
 
-        @Override
-        public void addRecipe(ItemStack box, ItemStack product, Object... materials) {
-        }
+		@Override
+		public boolean addRecipe(T recipe) {
+			return false;
+		}
 
-        @Override
-        public void addRecipe(
-                int packagingTime,
-                ItemStack box,
-                ItemStack product,
-                Object... materials
-        ) {
-        }
+		@Override
+		public boolean removeRecipe(T recipe) {
+			return false;
+		}
 
-        @Override
-        public void addRecipe(
-                int packagingTime,
-                @Nullable FluidStack liquid,
-                ItemStack box,
-                ItemStack product,
-                Object... materials
-        ) {
-        }
-    }
+		@Override
+		public Collection<T> recipes() {
+			return Collections.emptyList();
+		}
+	}
 
-    public static class DummyCentrifugeManager
-            extends DummyCraftingProvider<ICentrifugeRecipe>
-            implements ICentrifugeManager {
+	public static class DummyBreweryManager
+	extends DummyBinnieManager<IBreweryRecipe>
+	implements IBreweryManager {
 
-        @Override
-        public void addRecipe(
-                int timePerItem,
-                ItemStack resource,
-                Map<ItemStack, Float> products
-        ) {
-        }
-    }
+		@Override
+		public void addRecipe(FluidStack input, FluidStack output) {
+		}
 
-    public static class DummyFabricatorManager
-            extends DummyCraftingProvider<IFabricatorRecipe>
-            implements IFabricatorManager {
+		@Override
+		public void addRecipe(
+				FluidStack input,
+				FluidStack output,
+				ItemStack yeast
+				) {
+		}
 
-        @Override
-        public void addRecipe(
-                ItemStack plan,
-                FluidStack molten,
-                ItemStack result,
-                Object[] pattern
-        ) {
-        }
-    }
+		@Override
+		public void addGrainRecipe(String grainOreName, FluidStack output) {
+		}
 
-    public static class DummyFabricatorSmeltingManager
-            extends DummyCraftingProvider<IFabricatorSmeltingRecipe>
-            implements IFabricatorSmeltingManager {
+		@Override
+		public void addGrainRecipe(
+				String grainOreName,
+				FluidStack output,
+				String ingredientOreName
+				) {
+		}
 
-        @Override
-        public void addSmelting(
-                ItemStack resource,
-                FluidStack molten,
-                int meltingPoint
-        ) {
-        }
-    }
+		@Override
+		public void addGrainRecipe(
+				String grainOreName,
+				FluidStack output,
+				String ingredientOreName,
+				ItemStack yeast
+				) {
+		}
+	}
 
-    public static class DummyFermenterManager
-            extends DummyCraftingProvider<IFermenterRecipe>
-            implements IFermenterManager {
+	public static class DummyDistilleryManager
+	extends DummyBinnieManager<IDistilleryRecipe>
+	implements IDistilleryManager {
 
-        @Override
-        public void addRecipe(
-                ItemStack resource,
-                int fermentationValue,
-                float modifier,
-                FluidStack output,
-                FluidStack liquid
-        ) {
-        }
+		@Override
+		public void addRecipe(
+				FluidStack input,
+				FluidStack output,
+				int level
+				) {
+		}
 
-        @Override
-        public void addRecipe(
-                ItemStack resource,
-                int fermentationValue,
-                float modifier,
-                FluidStack output
-        ) {
-        }
+		@Override
+		public Collection<IDistilleryRecipe> recipes(int level) {
+			return Collections.emptyList();
+		}
+	}
 
-        @Override
-        public void addRecipe(
-                String resource,
-                int fermentationValue,
-                float modifier,
-                FluidStack output,
-                FluidStack liquid
-        ) {
-        }
+	public static class DummyFruitPressManager
+	extends DummyBinnieManager<IFruitPressRecipe>
+	implements IFruitPressManager {
 
-        @Override
-        public void addRecipe(
-                String resource,
-                int fermentationValue,
-                float modifier,
-                FluidStack output
-        ) {
-        }
-    }
+		@Override
+		public void addRecipe(ItemStack input, FluidStack output) {
+		}
+	}
 
-    public static class DummyMoistenerManager
-            extends DummyCraftingProvider<IMoistenerRecipe>
-            implements IMoistenerManager {
+	public static class DummyLumbermillManager
+	extends DummyBinnieManager<ILumbermillRecipe>
+	implements ILumbermillManager {
 
-        @Override
-        public void addRecipe(
-                ItemStack resource,
-                ItemStack product,
-                int timePerItem
-        ) {
-        }
-    }
+		@Override
+		public void addRecipe(ItemStack input, ItemStack output) {
+		}
+	}
 
-    public static class DummySqueezerManager
-            extends DummyCraftingProvider<ISqueezerRecipe>
-            implements ISqueezerManager {
+	public static class DummyCarpenterManager
+	extends DummyCraftingProvider<ICarpenterRecipe>
+	implements ICarpenterManager {
 
-        @Override
-        public void addRecipe(
-                int timePerItem,
-                NonNullList<ItemStack> resources,
-                FluidStack liquid,
-                ItemStack remnants,
-                int chance
-        ) {
-        }
+		@Override
+		public void addRecipe(ItemStack box, ItemStack product, Object... materials) {
+		}
 
-        @Override
-        public void addRecipe(
-                int timePerItem,
-                ItemStack resources,
-                FluidStack liquid,
-                ItemStack remnants,
-                int chance
-        ) {
-        }
+		@Override
+		public void addRecipe(
+				int packagingTime,
+				ItemStack box,
+				ItemStack product,
+				Object... materials
+				) {
+		}
 
-        @Override
-        public void addRecipe(
-                int timePerItem,
-                NonNullList<ItemStack> resources,
-                FluidStack liquid
-        ) {
-        }
+		@Override
+		public void addRecipe(
+				int packagingTime,
+				@Nullable FluidStack liquid,
+				ItemStack box,
+				ItemStack product,
+				Object... materials
+				) {
+		}
+	}
 
-        @Override
-        public void addRecipe(
-                int timePerItem,
-                ItemStack resources,
-                FluidStack liquid
-        ) {
-        }
+	public static class DummyCentrifugeManager
+	extends DummyCraftingProvider<ICentrifugeRecipe>
+	implements ICentrifugeManager {
 
-        @Override
-        public void addContainerRecipe(
-                int timePerItem,
-                ItemStack emptyContainer,
-                @Nullable ItemStack remnants,
-                float chance
-        ) {
-        }
-    }
+		@Override
+		public void addRecipe(
+				int timePerItem,
+				ItemStack resource,
+				Map<ItemStack, Float> products
+				) {
+		}
+	}
 
-    public static class DummyStillManager
-            extends DummyCraftingProvider<IStillRecipe>
-            implements IStillManager {
+	public static class DummyFabricatorManager
+	extends DummyCraftingProvider<IFabricatorRecipe>
+	implements IFabricatorManager {
 
-        @Override
-        public void addRecipe(
-                int cyclesPerUnit,
-                FluidStack input,
-                FluidStack output
-        ) {
-        }
-    }
+		@Override
+		public void addRecipe(
+				ItemStack plan,
+				FluidStack molten,
+				ItemStack result,
+				Object[] pattern
+				) {
+		}
+	}
+
+	public static class DummyFabricatorSmeltingManager
+	extends DummyCraftingProvider<IFabricatorSmeltingRecipe>
+	implements IFabricatorSmeltingManager {
+
+		@Override
+		public void addSmelting(
+				ItemStack resource,
+				FluidStack molten,
+				int meltingPoint
+				) {
+		}
+	}
+
+	public static class DummyFermenterManager
+	extends DummyCraftingProvider<IFermenterRecipe>
+	implements IFermenterManager {
+
+		@Override
+		public void addRecipe(
+				ItemStack resource,
+				int fermentationValue,
+				float modifier,
+				FluidStack output,
+				FluidStack liquid
+				) {
+		}
+
+		@Override
+		public void addRecipe(
+				ItemStack resource,
+				int fermentationValue,
+				float modifier,
+				FluidStack output
+				) {
+		}
+
+		@Override
+		public void addRecipe(
+				String resource,
+				int fermentationValue,
+				float modifier,
+				FluidStack output,
+				FluidStack liquid
+				) {
+		}
+
+		@Override
+		public void addRecipe(
+				String resource,
+				int fermentationValue,
+				float modifier,
+				FluidStack output
+				) {
+		}
+	}
+
+	public static class DummyMoistenerManager
+	extends DummyCraftingProvider<IMoistenerRecipe>
+	implements IMoistenerManager {
+
+		@Override
+		public void addRecipe(
+				ItemStack resource,
+				ItemStack product,
+				int timePerItem
+				) {
+		}
+	}
+
+	public static class DummySqueezerManager
+	extends DummyCraftingProvider<ISqueezerRecipe>
+	implements ISqueezerManager {
+
+		@Override
+		public void addRecipe(
+				int timePerItem,
+				NonNullList<ItemStack> resources,
+				FluidStack liquid,
+				ItemStack remnants,
+				int chance
+				) {
+		}
+
+		@Override
+		public void addRecipe(
+				int timePerItem,
+				ItemStack resources,
+				FluidStack liquid,
+				ItemStack remnants,
+				int chance
+				) {
+		}
+
+		@Override
+		public void addRecipe(
+				int timePerItem,
+				NonNullList<ItemStack> resources,
+				FluidStack liquid
+				) {
+		}
+
+		@Override
+		public void addRecipe(
+				int timePerItem,
+				ItemStack resources,
+				FluidStack liquid
+				) {
+		}
+
+		@Override
+		public void addContainerRecipe(
+				int timePerItem,
+				ItemStack emptyContainer,
+				@Nullable ItemStack remnants,
+				float chance
+				) {
+		}
+	}
+
+	public static class DummyStillManager
+	extends DummyCraftingProvider<IStillRecipe>
+	implements IStillManager {
+
+		@Override
+		public void addRecipe(
+				int cyclesPerUnit,
+				FluidStack input,
+				FluidStack output
+				) {
+		}
+	}
 }

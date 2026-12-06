@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.fluids.FluidStack;
-import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
+
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -306,13 +306,13 @@ public final class FactoryRecipeRegistration {
         /*
          * Vanilla fruit and vegetable juices use the Extra Trees Fruit Press.
          */
-        if (ExtraTreesRecipeManager.fruitPressManager != null) {
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        if (RecipeManagers.fruitPressManager != null) {
+        	RecipeManagers.fruitPressManager.addRecipe(
                     new ItemStack(Items.APPLE),
                     Juice.Apple.get(appleJuiceAmount)
             );
 
-            ExtraTreesRecipeManager.fruitPressManager.addRecipe(
+        	RecipeManagers.fruitPressManager.addRecipe(
                     new ItemStack(Items.CARROT),
                     Juice.Carrot.get(appleJuiceAmount)
             );

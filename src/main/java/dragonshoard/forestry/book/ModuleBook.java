@@ -23,7 +23,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.BOOK,
         name = "Book",
-        author = "Nedelosk",
         url = Constants.URL,
         unlocalizedDescription = "for.module.book.description"
 )

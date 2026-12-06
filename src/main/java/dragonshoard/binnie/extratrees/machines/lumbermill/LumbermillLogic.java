@@ -3,14 +3,12 @@ package dragonshoard.binnie.extratrees.machines.lumbermill;
 
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
 import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
-import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipeManager;
-
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
-
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import net.minecraft.world.item.ItemStack;
 
 public class LumbermillLogic extends ComponentProcessSetCost implements IProcess {

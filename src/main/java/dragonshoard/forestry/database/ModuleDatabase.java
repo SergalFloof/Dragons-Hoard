@@ -26,7 +26,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.DATABASE,
         name = "Database",
-        author = "Nedelosk",
         url = Constants.URL,
         unlocalizedDescription = "for.module.database.description"
 )

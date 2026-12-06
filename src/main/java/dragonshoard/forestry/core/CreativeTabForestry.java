@@ -656,6 +656,7 @@ public final class CreativeTabForestry {
                 || name.equals("serum_ge")
                 || name.equals("caterpillar_ge")
                 || name.equals("cocoon_ge")
+                || name.equals("lepi_database")
                 || name.equals("lepidopterist_bag");
     }
 

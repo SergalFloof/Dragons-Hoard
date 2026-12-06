@@ -6,7 +6,6 @@ import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
 import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
 import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
-import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
@@ -79,10 +78,10 @@ public class ModuleAlcohol extends BlankForestryModule {
     @Override
     public void doInit() {
         IBreweryManager breweryManager =
-                ExtraTreesRecipeManager.breweryManager;
+        		RecipeManagers.breweryManager;
 
         IFruitPressManager fruitPressManager =
-                ExtraTreesRecipeManager.fruitPressManager;
+        		RecipeManagers.fruitPressManager;
 
         if (ForestryAPI.moduleManager.isModuleEnabled("forestry", "apiculture")) {
         	ItemStack wax = new ItemStack(ItemRegistration.BEESWAX.get());
@@ -349,7 +348,7 @@ public class ModuleAlcohol extends BlankForestryModule {
         final int outAmount3 = inAmount / 5;
 
         IDistilleryManager distilleryManager =
-                ExtraTreesRecipeManager.distilleryManager;
+        		RecipeManagers.distilleryManager;
 
         distilleryManager.addRecipe(
                 source.get(inAmount),

@@ -3,7 +3,6 @@ package dragonshoard.binnie.extratrees.machines.brewery;
 
 import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryCrafting;
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
@@ -12,6 +11,7 @@ import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 
 import com.google.common.base.Preconditions;
 

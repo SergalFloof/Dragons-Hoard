@@ -7,6 +7,7 @@ import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.utils.datastructures.ItemStackSet;
+import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.geometry.Area;
@@ -16,8 +17,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlProgressBase;
 
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.binnie.extratrees.machines.brewery.BreweryLogic;
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 

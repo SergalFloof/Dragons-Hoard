@@ -19,7 +19,6 @@ import dragonshoard.forestry.api.fuels.MoistenerFuel;
 import dragonshoard.forestry.api.fuels.RainSubstrate;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.circuits.CircuitLayout;
 import dragonshoard.forestry.core.circuits.Circuits;
@@ -33,12 +32,15 @@ import dragonshoard.forestry.core.utils.datastructures.ItemStackMap;
 
 import dragonshoard.forestry.factory.circuits.CircuitSpeedUpgrade;
 import dragonshoard.forestry.factory.network.PacketRegistryFactory;
-
+import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.factory.recipes.CarpenterRecipeManager;
 import dragonshoard.forestry.factory.recipes.CentrifugeRecipeManager;
+import dragonshoard.forestry.factory.recipes.DistilleryRecipeManager;
 import dragonshoard.forestry.factory.recipes.FabricatorRecipeManager;
 import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
 import dragonshoard.forestry.factory.recipes.FermenterRecipeManager;
+import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import dragonshoard.forestry.factory.recipes.MoistenerRecipeManager;
 import dragonshoard.forestry.factory.recipes.SqueezerRecipeManager;
 import dragonshoard.forestry.factory.recipes.StillRecipeManager;
@@ -53,7 +55,6 @@ import dragonshoard.forestry.registration.recipes.FactoryRecipeRegistration;
         containerID = Constants.MOD_ID,
         moduleID = ForestryModuleUids.FACTORY,
         name = "Factory",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.factory.description",
         lootTable = "factory"
@@ -137,6 +138,25 @@ public class ModuleFactory extends BlankForestryModule {
                 machineEnabled(MachineUIDs.STILL)
                         ? new StillRecipeManager()
                         : new DummyManagers.DummyStillManager();
+        RecipeManagers.breweryManager =
+                machineEnabled(MachineUIDs.BREWERY)
+                        ? new BreweryRecipeManager()
+                        : new DummyManagers.DummyBreweryManager();
+
+        RecipeManagers.distilleryManager =
+                machineEnabled(MachineUIDs.DISTILLERY)
+                        ? new DistilleryRecipeManager()
+                        : new DummyManagers.DummyDistilleryManager();
+
+        RecipeManagers.fruitPressManager =
+                machineEnabled(MachineUIDs.FRUIT_PRESS)
+                        ? new FruitPressRecipeManager()
+                        : new DummyManagers.DummyFruitPressManager();
+
+        RecipeManagers.lumbermillManager =
+                machineEnabled(MachineUIDs.LUMBERMILL)
+                        ? new LumbermillRecipeManager()
+                        : new DummyManagers.DummyLumbermillManager();
     }
 
     @Override
@@ -164,6 +184,17 @@ public class ModuleFactory extends BlankForestryModule {
 
         RecipeManagers.stillManager =
                 new DummyManagers.DummyStillManager();
+        RecipeManagers.breweryManager =
+                new DummyManagers.DummyBreweryManager();
+
+        RecipeManagers.distilleryManager =
+                new DummyManagers.DummyDistilleryManager();
+
+        RecipeManagers.fruitPressManager =
+                new DummyManagers.DummyFruitPressManager();
+
+        RecipeManagers.lumbermillManager =
+                new DummyManagers.DummyLumbermillManager();
 
         setupFuelManager();
     }

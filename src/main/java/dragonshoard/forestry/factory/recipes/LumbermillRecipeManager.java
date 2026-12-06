@@ -1,9 +1,10 @@
 
-package dragonshoard.binnie.extratrees.machines.lumbermill.recipes;
+package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 
+import dragonshoard.binnie.extratrees.machines.lumbermill.recipes.LumbermillRecipe;
 import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
 import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
 

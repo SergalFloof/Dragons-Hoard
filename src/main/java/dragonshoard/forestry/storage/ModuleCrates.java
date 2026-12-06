@@ -22,7 +22,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
         moduleID = ForestryModuleUids.CRATE,
         containerID = Constants.MOD_ID,
         name = "Crate",
-        author = "SirSengir",
         url = Constants.URL,
         unlocalizedDescription = "for.module.crates.description"
 )
