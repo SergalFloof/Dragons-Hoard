@@ -63,6 +63,7 @@ public final class FactoryRecipeRegistration {
 		registerCarpenterRecipes();
 		registerMachineRecipes();
 		registerCircuitUpgradeRecipes();
+		registerCarpentryHammerRecipes();
 	}
 
 	private static void registerFabricatorRecipes() {
@@ -1145,6 +1146,30 @@ public final class FactoryRecipeRegistration {
 					);
 		}
 
+	}
+	
+	private static void registerCarpentryHammerRecipes() {
+	    RecipeUtil.addRecipe(
+	            "forestry:durable_hammer",
+	            ItemRegistration.DURABLE_CARPENTRY_HAMMER.get(),
+	            "wiw",
+	            " s ",
+	            " s ",
+	            'w', Blocks.OBSIDIAN,
+	            'i', Items.GOLD_INGOT,
+	            's', Items.STICK
+	    );
+
+	    RecipeUtil.addRecipe(
+	            "forestry:hammer",
+	            ItemRegistration.CARPENTRY_HAMMER.get(),
+	            "wiw",
+	            " s ",
+	            " s ",
+	            'w', OreDictUtil.PLANK_WOOD,
+	            'i', Items.IRON_INGOT,
+	            's', Items.STICK
+	    );
 	}
 
 	private static void registerCircuitUpgradeRecipes() {
