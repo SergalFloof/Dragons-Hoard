@@ -42,6 +42,10 @@ import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
+import dragonshoard.forestry.factory.FactoryMachine;
+import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
+
 public final class FactoryRecipeRegistration {
 
     private static final int BUCKET_VOLUME = 1000;
@@ -1036,6 +1040,103 @@ public final class FactoryRecipeRegistration {
                     'Y', coreItems.sturdyCasing
             );
         }
+
+        // Migrated Extra Trees machines
+
+        RecipeUtil.addRecipe(
+                MachineUIDs.LUMBERMILL,
+                FactoryMachine.LUMBERMILL.get(1),
+                "gAg",
+                "GsG",
+                "gPg",
+                'G', Blocks.GLASS,
+                'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+                'A', Items.IRON_AXE,
+                's', ItemRegistration.STURDY_CASING.get(),
+                'P', OreDictUtil.GEAR_BRONZE
+        );
+
+        RecipeUtil.addRecipe(
+                MachineUIDs.FRUIT_PRESS,
+                FactoryMachine.FRUIT_PRESS.get(1),
+                "iGi",
+                "tSt",
+                "tPt",
+                'i', OreDictUtil.INGOT_IRON,
+                'G', Blocks.GLASS,
+                't', OreDictUtil.INGOT_TIN,
+                'S', ItemRegistration.STURDY_CASING.get(),
+                'P', OreDictUtil.GEAR_BRONZE
+        );
+
+        RecipeUtil.addRecipe(
+                MachineUIDs.BREWERY,
+                FactoryMachine.BREWERY.get(1),
+                "bGb",
+                "iSi",
+                "bPb",
+                'i', OreDictUtil.INGOT_IRON,
+                'G', Blocks.GLASS,
+                'b', OreDictUtil.GEAR_BRONZE,
+                'S', ItemRegistration.STURDY_CASING.get(),
+                'P', OreDictUtil.GEAR_BRONZE
+        );
+
+        RecipeUtil.addRecipe(
+                MachineUIDs.DISTILLERY,
+                FactoryMachine.DISTILLERY.get(1),
+                "rGr",
+                "iSi",
+                "rPr",
+                'i', OreDictUtil.INGOT_IRON,
+                'G', Blocks.GLASS,
+                'r', OreDictUtil.DUST_REDSTONE,
+                'S', ItemRegistration.STURDY_CASING.get(),
+                'P', OreDictUtil.GEAR_BRONZE
+        );
+
+        // Designer machines require the Extra Trees Carpentry module.
+        if (ForestryAPI.moduleManager.isModuleEnabled(
+                Constants.EXTRA_TREES_MOD_ID,
+                ExtraTreesModuleUIDs.CARPENTRY
+        )) {
+            RecipeUtil.addRecipe(
+                    MachineUIDs.WOODWORKER,
+                    FactoryMachine.WOODWORKER.get(1),
+                    "wGw",
+                    "GsG",
+                    "ggg",
+                    'G', Blocks.GLASS,
+                    'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+                    'w', OreDictUtil.PLANK_WOOD,
+                    's', ItemRegistration.IMPREGNATED_CASING.get()
+            );
+
+            RecipeUtil.addRecipe(
+                    MachineUIDs.PANELWORKER,
+                    FactoryMachine.PANELWORKER.get(1),
+                    "wGw",
+                    "GsG",
+                    "ggg",
+                    'G', Blocks.GLASS,
+                    'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+                    'w', OreDictUtil.SLAB_WOOD,
+                    's', ItemRegistration.IMPREGNATED_CASING.get()
+            );
+
+            RecipeUtil.addRecipe(
+                    MachineUIDs.GLASSWORKER,
+                    FactoryMachine.GLASSWORKER.get(1),
+                    "wGw",
+                    "GsG",
+                    "ggg",
+                    'G', Blocks.GLASS,
+                    'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+                    'w', Blocks.GLASS,
+                    's', ItemRegistration.IMPREGNATED_CASING.get()
+            );
+        }
+
     }
 
     private static void registerCircuitUpgradeRecipes() {

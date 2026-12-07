@@ -12,12 +12,14 @@
     ],
     "machine_type": {
       "0": {
-        "textures": {
-          "texture": "forestry:block/tileworker"
-        }
+  "model": "forestry:block/lumbermill"
       },
-      "1": {},
-      "2": {},
+      "1": {
+  "model": "forestry:block/machines/extratrees/fruit_press"
+},
+      "2": {
+  "model": "forestry:block/machines/extratrees/brewery"
+},
       "3": {},
       "4": {},
       "5": {},
