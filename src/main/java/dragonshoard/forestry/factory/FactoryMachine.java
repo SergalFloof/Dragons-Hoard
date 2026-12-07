@@ -16,9 +16,6 @@ import dragonshoard.forestry.factory.machines.distillery.DistilleryMachine;
 import dragonshoard.forestry.factory.machines.fruitpress.FruitPressMachine;
 import dragonshoard.forestry.factory.machines.lumbermill.LumbermillMachine;
 import dragonshoard.forestry.factory.machines.nursery.Nursery;
-import dragonshoard.forestry.core.machines.BlockMachine;
-import dragonshoard.forestry.core.machines.ItemMachine;
-
 import net.minecraft.world.item.ItemStack;
 
 public enum FactoryMachine implements IMachineType {
@@ -64,8 +61,6 @@ public enum FactoryMachine implements IMachineType {
 	});
 
 	private final Supplier<MachinePackage> supplier;
-
-	public static BlockMachine blockMachine;
 
 	FactoryMachine(Supplier<MachinePackage> supplier) {
 		this.supplier = supplier;
