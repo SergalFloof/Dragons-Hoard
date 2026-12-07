@@ -49,6 +49,7 @@ import dragonshoard.forestry.botany.items.ItemSoilMeter;
 import dragonshoard.forestry.botany.items.ItemStainedGlass;
 import dragonshoard.forestry.botany.items.ItemTrowel;
 import dragonshoard.forestry.design.items.ItemDesign;
+import dragonshoard.forestry.design.items.ItemHammer;
 import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
 import dragonshoard.forestry.botany.items.ItemInsulatedTube;
 
@@ -77,6 +78,7 @@ import dragonshoard.forestry.core.items.ItemScoop;
 import dragonshoard.forestry.core.items.ItemSolderingIron;
 import dragonshoard.forestry.core.items.ItemWrench;
 import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.farming.items.ItemHops;
 import dragonshoard.forestry.food.items.ItemAmbrosia;
 import dragonshoard.forestry.food.items.ItemDrink;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
@@ -539,6 +541,16 @@ public final class ItemRegistration {
     public static final RegistryObject<ItemDesign> STAINED_GLASS =
             register("stained_glass",
                     () -> new ItemDesign(BlockRegistration.STAINED_GLASS.get()));
+    
+    public static final RegistryObject<ItemHops> HOPS =
+            register("hops",
+                    () -> new ItemHops(BlockRegistration.HOPS.get()));
+    
+    public static final RegistryObject<ItemHammer> CARPENTRY_HAMMER =
+            register("hammer", () -> new ItemHammer(false));
+
+    public static final RegistryObject<ItemHammer> DURABLE_CARPENTRY_HAMMER =
+            register("durable_hammer", () -> new ItemHammer(true));
 
     private ItemRegistration() {
     }

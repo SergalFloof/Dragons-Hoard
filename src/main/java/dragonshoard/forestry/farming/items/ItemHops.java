@@ -1,18 +1,17 @@
 
-package dragonshoard.binnie.extratrees.items;
+package dragonshoard.forestry.farming.items;
 
-import dragonshoard.binnie.extratrees.blocks.BlockHops;
-
+import dragonshoard.forestry.farming.blocks.BlockHops;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -109,9 +108,7 @@ public class ItemHops extends Item implements IPlantable {
     }
 
     @Override
-    public Component getName(
-            net.minecraft.world.item.ItemStack stack
-    ) {
-        return Component.translatable("extratrees.item.hops.name");
+    public Component getName(ItemStack stack) {
+        return Component.translatable("item.forestry.hops");
     }
 }

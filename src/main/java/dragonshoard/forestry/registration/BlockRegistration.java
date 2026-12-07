@@ -117,6 +117,7 @@ import dragonshoard.forestry.factory.blocks.BlockTypeFactoryPlain;
 import dragonshoard.forestry.factory.blocks.BlockTypeFactoryTesr;
 
 import dragonshoard.forestry.farming.blocks.BlockFarm;
+import dragonshoard.forestry.farming.blocks.BlockHops;
 import dragonshoard.forestry.farming.blocks.BlockMushroom;
 import dragonshoard.forestry.farming.items.ItemBlockFarm;
 
@@ -876,6 +877,9 @@ public final class BlockRegistration {
 
 			public static final RegistryObject<BlockStainedDesign> STAINED_GLASS =
 			        BLOCKS.register("stained_glass", BlockStainedDesign::new);
+			
+			public static final RegistryObject<BlockHops> HOPS =
+			        BLOCKS.register("hops", BlockHops::new);
 			
 
 			/* =========================================================

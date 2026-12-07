@@ -1,7 +1,7 @@
 
-package dragonshoard.binnie.extratrees.blocks;
+package dragonshoard.forestry.farming.blocks;
 
-import dragonshoard.binnie.extratrees.modules.ModuleCore;
+import dragonshoard.forestry.registration.ItemRegistration;
 
 import java.util.List;
 import java.util.Locale;
@@ -84,7 +84,7 @@ public class BlockHops extends CropBlock {
                     && below.getValue(HALF) == HopsHalf.DOWN;
         }
 
-        if (!(ModuleCore.itemHops instanceof IPlantable plantable)) {
+        if (!(ItemRegistration.HOPS.get() instanceof IPlantable plantable)) {
             return false;
         }
 
@@ -344,7 +344,7 @@ public class BlockHops extends CropBlock {
             BlockGetter level,
             BlockPos pos,
             Player player) {
-        return new ItemStack(ModuleCore.itemHops);
+        return new ItemStack(ItemRegistration.HOPS.get());
     }
 
     /**
@@ -366,7 +366,7 @@ public class BlockHops extends CropBlock {
 
     @Override
     protected ItemLike getBaseSeedId() {
-        return ModuleCore.itemHops;
+        return ItemRegistration.HOPS.get();
     }
 
     public enum HopsHalf implements net.minecraft.util.StringRepresentable {

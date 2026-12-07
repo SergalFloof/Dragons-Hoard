@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.items;
+package dragonshoard.forestry.design.items;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
@@ -37,8 +37,9 @@ public class ItemHammer extends Item implements IToolHammer, IItemModelRegister 
     @Override
     public Component getName(ItemStack itemStack) {
         return Component.translatable(
-                "extratrees.item.hammer."
-                        + (this.isDurableHammer ? "master.name" : "name")
+                this.isDurableHammer
+                        ? "item.forestry.durable_hammer"
+                        : "item.forestry.hammer"
         );
     }
 
