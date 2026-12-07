@@ -76,7 +76,7 @@ import dragonshoard.forestry.core.items.ItemPipette;
 import dragonshoard.forestry.core.items.ItemScoop;
 import dragonshoard.forestry.core.items.ItemSolderingIron;
 import dragonshoard.forestry.core.items.ItemWrench;
-
+import dragonshoard.forestry.factory.items.FactoryItems;
 import dragonshoard.forestry.food.items.ItemAmbrosia;
 import dragonshoard.forestry.food.items.ItemDrink;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
@@ -223,6 +223,13 @@ public final class ItemRegistration {
 
     public static final RegistryObject<Item> WOOD_PULP =
             register("wood_pulp", ItemForestry::new);
+    
+    public static final RegistryObject<ItemMisc> FACTORY_MISC =
+            register("factory_misc",
+                    () -> new ItemMisc(
+                            FactoryItems.values(),
+                            "factory_misc"
+                    ));
 
     /* Bronze tools and repair materials */
 

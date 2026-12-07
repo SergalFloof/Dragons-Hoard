@@ -4,31 +4,27 @@ package dragonshoard.forestry.core.integration.jei;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
 import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
-
-import dragonshoard.binnie.extratrees.integration.jei.brewery.BreweryRecipeCategory;
-import dragonshoard.binnie.extratrees.integration.jei.brewery.BreweryRecipeMaker;
-import dragonshoard.binnie.extratrees.integration.jei.distillery.DistilleryRecipeCategory;
-import dragonshoard.binnie.extratrees.integration.jei.distillery.DistilleryRecipeMaker;
-import dragonshoard.binnie.extratrees.integration.jei.fruitpress.FruitPressRecipeCategory;
-import dragonshoard.binnie.extratrees.integration.jei.fruitpress.FruitPressRecipeMaker;
-import dragonshoard.binnie.extratrees.integration.jei.lumbermill.LumbermillRecipeCategory;
-import dragonshoard.binnie.extratrees.integration.jei.lumbermill.LumbermillRecipeMaker;
-import dragonshoard.binnie.extratrees.integration.jei.multifence.MultiFenceRecipeRegistryPlugin;
-
-import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
 import dragonshoard.binnie.extratrees.modules.ModuleWood;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.forestry.factory.integration.jei.brewery.BreweryRecipeCategory;
+import dragonshoard.forestry.factory.integration.jei.brewery.BreweryRecipeMaker;
+import dragonshoard.forestry.factory.integration.jei.distillery.DistilleryRecipeCategory;
+import dragonshoard.forestry.factory.integration.jei.distillery.DistilleryRecipeMaker;
+import dragonshoard.forestry.factory.integration.jei.fruitpress.FruitPressRecipeCategory;
+import dragonshoard.forestry.factory.integration.jei.fruitpress.FruitPressRecipeMaker;
+import dragonshoard.forestry.factory.integration.jei.lumbermill.LumbermillRecipeCategory;
+import dragonshoard.forestry.factory.integration.jei.lumbermill.LumbermillRecipeMaker;
+import dragonshoard.forestry.integration.jei.multifence.MultiFenceRecipeRegistryPlugin;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
-import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IAdvancedRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -174,25 +170,25 @@ public class ExtraTreesJeiPlugin implements IModPlugin {
                 Constants.EXTRA_TREES_MOD_ID,
                 ExtraTreesModuleUIDs.MACHINES
         )) {
-            registration.addRecipeCatalyst(
-                    ExtraTreeMachine.Lumbermill.get(1),
-                    LumbermillRecipeCategory.RECIPE_TYPE
-            );
+        	registration.addRecipeCatalyst(
+        	        FactoryMachine.LUMBERMILL.get(1),
+        	        LumbermillRecipeCategory.RECIPE_TYPE
+        	);
 
-            registration.addRecipeCatalyst(
-                    ExtraTreeMachine.Press.get(1),
-                    FruitPressRecipeCategory.RECIPE_TYPE
-            );
+        	registration.addRecipeCatalyst(
+        	        FactoryMachine.FRUIT_PRESS.get(1),
+        	        FruitPressRecipeCategory.RECIPE_TYPE
+        	);
 
-            registration.addRecipeCatalyst(
-                    ExtraTreeMachine.BREWERY.get(1),
-                    BreweryRecipeCategory.RECIPE_TYPE
-            );
+        	registration.addRecipeCatalyst(
+        	        FactoryMachine.BREWERY.get(1),
+        	        BreweryRecipeCategory.RECIPE_TYPE
+        	);
 
-            registration.addRecipeCatalyst(
-                    ExtraTreeMachine.Distillery.get(1),
-                    DistilleryRecipeCategory.RECIPE_TYPE
-            );
+        	registration.addRecipeCatalyst(
+        	        FactoryMachine.DISTILLERY.get(1),
+        	        DistilleryRecipeCategory.RECIPE_TYPE
+        	);
         }
     }
 

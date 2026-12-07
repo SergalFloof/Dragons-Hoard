@@ -1,9 +1,9 @@
 
-package dragonshoard.binnie.extratrees.integration.jei.lumbermill;
+package dragonshoard.forestry.factory.integration.jei.lumbermill;
 
-import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillManager;
 import dragonshoard.forestry.api.arboriculture.recipes.ILumbermillRecipe;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +14,7 @@ public class LumbermillRecipeMaker {
         List<LumbermillRecipeWrapper> recipes = new ArrayList<>();
 
         ILumbermillManager lumbermillManager =
-                ExtraTreesRecipeManager.lumbermillManager;
+        		RecipeManagers.lumbermillManager;
 
         if (lumbermillManager == null) {
             return recipes;

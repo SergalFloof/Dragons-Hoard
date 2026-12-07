@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.factory.machines.lumbermill;
 
-import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
+import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
@@ -29,7 +29,7 @@ public class LumbermillLogic extends ComponentProcessSetCost implements IProcess
 
         if (logStack.isEmpty()) {
             return new ErrorState(
-                    ExtraTreesErrorCode.LUMBERMILL_NO_WOOD,
+                    ErrorCode.LUMBERMILL_NO_WOOD,
                     LumbermillMachine.SLOT_LOG
             );
         }
@@ -51,7 +51,7 @@ public class LumbermillLogic extends ComponentProcessSetCost implements IProcess
                     > currentPlank.getMaxStackSize()) {
 
                 return new ErrorState(
-                        ExtraTreesErrorCode.LUMBERMILL_NO_SPACE_PLANKS,
+                        ErrorCode.LUMBERMILL_NO_SPACE_PLANKS,
                         new int[]{LumbermillMachine.SLOT_PLANKS}
                 );
             }
@@ -63,7 +63,7 @@ public class LumbermillLogic extends ComponentProcessSetCost implements IProcess
 
             if (itemStack.getCount() + 2 > itemStack.getMaxStackSize()) {
                 return new ErrorState(
-                        ExtraTreesErrorCode.LUMBERMILL_NO_SPACE_BARK,
+                        ErrorCode.LUMBERMILL_NO_SPACE_BARK,
                         new int[]{LumbermillMachine.SLOT_BARK}
                 );
             }
@@ -75,7 +75,7 @@ public class LumbermillLogic extends ComponentProcessSetCost implements IProcess
 
             if (itemStack.getCount() + 2 > itemStack.getMaxStackSize()) {
                 return new ErrorState(
-                        ExtraTreesErrorCode.LUMBERMILL_NO_SPACE_SAW_DUST,
+                        ErrorCode.LUMBERMILL_NO_SPACE_SAW_DUST,
                         new int[]{LumbermillMachine.SLOT_SAWDUST}
                 );
             }
@@ -88,7 +88,7 @@ public class LumbermillLogic extends ComponentProcessSetCost implements IProcess
     public ErrorState canProgress() {
         if (!getUtil().liquidInTank(LumbermillMachine.TANK_WATER, 5)) {
             return new ErrorState(
-                    ExtraTreesErrorCode.LUMBERMILL_INSUFFICIENT_WATER,
+                    ErrorCode.LUMBERMILL_INSUFFICIENT_WATER,
                     LumbermillMachine.TANK_WATER
             );
         }
@@ -115,11 +115,11 @@ public class LumbermillLogic extends ComponentProcessSetCost implements IProcess
         util.addStack(LumbermillMachine.SLOT_PLANKS, result);
         util.addStack(
                 LumbermillMachine.SLOT_SAWDUST,
-                ExtraTreeItems.SAWDUST.get(2)
+                FactoryItems.SAWDUST.get(2)
         );
         util.addStack(
                 LumbermillMachine.SLOT_BARK,
-                ExtraTreeItems.Bark.get(2)
+                FactoryItems.BARK.get(2)
         );
 
         util.decreaseStack(LumbermillMachine.SLOT_LOG, 1);

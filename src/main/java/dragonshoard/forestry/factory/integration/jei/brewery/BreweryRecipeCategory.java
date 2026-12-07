@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.integration.jei.brewery;
+package dragonshoard.forestry.factory.integration.jei.brewery;
 
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
 import dragonshoard.forestry.factory.machines.brewery.BreweryMachine;

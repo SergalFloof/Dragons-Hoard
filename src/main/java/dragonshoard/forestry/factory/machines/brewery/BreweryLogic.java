@@ -1,7 +1,6 @@
 
 package dragonshoard.forestry.factory.machines.brewery;
 
-import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
@@ -10,6 +9,7 @@ import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.factory.machines.brewery.recipes.BreweryCrafting;
 import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 
@@ -48,7 +48,7 @@ public class BreweryLogic extends ComponentProcessSetCost
         if (BreweryRecipeManager.getOutput(this.getInputCrafting()) == null
                 && this.currentCrafting == null) {
             return new ErrorState(
-                    ExtraTreesErrorCode.BREWERY_NO_RECIPE
+                    ErrorCode.BREWERY_NO_RECIPE
             );
         }
 
@@ -57,7 +57,7 @@ public class BreweryLogic extends ComponentProcessSetCost
                 BreweryMachine.SLOTS_INVENTORY
         ) && this.currentCrafting == null) {
             return new ErrorState(
-                    ExtraTreesErrorCode.BREWERY_INSUFFICIENT_INGREDIENTS
+                    ErrorCode.BREWERY_INSUFFICIENT_INGREDIENTS
             );
         }
 

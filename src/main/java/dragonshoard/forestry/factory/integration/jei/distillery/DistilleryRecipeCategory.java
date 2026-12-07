@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.integration.jei.distillery;
+package dragonshoard.forestry.factory.integration.jei.distillery;
 
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;

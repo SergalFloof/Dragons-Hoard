@@ -43,7 +43,7 @@ import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import dragonshoard.forestry.factory.FactoryMachine;
-import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.forestry.factory.items.FactoryItems;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 
 public final class FactoryRecipeRegistration {
@@ -1051,7 +1051,7 @@ public final class FactoryRecipeRegistration {
 					"GsG",
 					"gPg",
 					'G', Blocks.GLASS,
-					'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+					'g', FactoryItems.PROVEN_GEAR.get(1),
 					'A', Items.IRON_AXE,
 					's', ItemRegistration.STURDY_CASING.get(),
 					'P', OreDictUtil.GEAR_BRONZE
@@ -1115,7 +1115,7 @@ public final class FactoryRecipeRegistration {
 					"GsG",
 					"ggg",
 					'G', Blocks.GLASS,
-					'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+					'g', FactoryItems.PROVEN_GEAR.get(1),
 					'w', OreDictUtil.PLANK_WOOD,
 					's', ItemRegistration.IMPREGNATED_CASING.get()
 					);
@@ -1127,7 +1127,7 @@ public final class FactoryRecipeRegistration {
 					"GsG",
 					"ggg",
 					'G', Blocks.GLASS,
-					'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+					'g', FactoryItems.PROVEN_GEAR.get(1),
 					'w', OreDictUtil.SLAB_WOOD,
 					's', ItemRegistration.IMPREGNATED_CASING.get()
 					);
@@ -1139,7 +1139,7 @@ public final class FactoryRecipeRegistration {
 					"GsG",
 					"ggg",
 					'G', Blocks.GLASS,
-					'g', ExtraTreeItems.PROVEN_GEAR.get(1),
+					'g', FactoryItems.PROVEN_GEAR.get(1),
 					'w', Blocks.GLASS,
 					's', ItemRegistration.IMPREGNATED_CASING.get()
 					);

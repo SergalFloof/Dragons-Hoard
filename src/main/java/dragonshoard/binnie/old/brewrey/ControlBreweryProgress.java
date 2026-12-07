@@ -1,4 +1,4 @@
-package binnie.extratrees.machines.brewery.window;
+package dragonshoard.binnie.old.brewrey;
 
 import binnie.core.api.gui.IWidget;
 import binnie.core.gui.Attribute;

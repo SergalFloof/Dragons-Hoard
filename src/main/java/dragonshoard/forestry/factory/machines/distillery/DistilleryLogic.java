@@ -1,7 +1,6 @@
 
 package dragonshoard.forestry.factory.machines.distillery;
 
-import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
@@ -11,6 +10,7 @@ import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.factory.recipes.DistilleryRecipeManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
@@ -81,7 +81,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
         if (this.getUtil().isTankEmpty(DistilleryMachine.TANK_INPUT)
                 && this.currentFluid == null) {
             return new ErrorState(
-                    ExtraTreesErrorCode.DISTILLERY_INSUFFICIENT_LIQUID,
+                    ErrorCode.DISTILLERY_INSUFFICIENT_LIQUID,
                     DistilleryMachine.TANK_INPUT
             );
         }

@@ -1,20 +1,19 @@
-package dragonshoard.binnie.extratrees.integration.jei.distillery;
-
+package dragonshoard.forestry.factory.integration.jei.distillery;
 
 import net.minecraftforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryRecipe;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 
 public class DistilleryRecipeMaker {
 	public static List<DistilleryRecipeWrapper> create() {
 		List<DistilleryRecipeWrapper> recipes = new ArrayList<>();
 
-		IDistilleryManager distilleryManager = ExtraTreesRecipeManager.distilleryManager;
+		IDistilleryManager distilleryManager = RecipeManagers.distilleryManager;
 		if (distilleryManager == null) {
 			return recipes;
 		}

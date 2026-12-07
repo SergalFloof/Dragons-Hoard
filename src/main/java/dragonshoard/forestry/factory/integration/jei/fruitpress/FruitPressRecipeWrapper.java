@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
+package dragonshoard.forestry.factory.integration.jei.fruitpress;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;

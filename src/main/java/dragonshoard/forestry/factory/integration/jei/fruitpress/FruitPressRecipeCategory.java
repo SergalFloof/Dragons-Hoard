@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
+package dragonshoard.forestry.factory.integration.jei.fruitpress;
 
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
 import dragonshoard.forestry.factory.machines.fruitpress.FruitPressMachine;

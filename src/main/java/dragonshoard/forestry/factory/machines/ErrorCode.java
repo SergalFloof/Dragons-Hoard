@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extratrees.machines;
+package dragonshoard.forestry.factory.machines;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.utils.Translator;
 
 import javax.annotation.Nullable;
 
-public enum ExtraTreesErrorCode implements IErrorStateDefinition {
+public enum ErrorCode implements IErrorStateDefinition {
 	BREWERY_NO_RECIPE("brewery.no.recipe", CoreErrorCode.NO_RECIPE),
 	BREWERY_INSUFFICIENT_INGREDIENTS("brewery.insufficient.ingredients"),
 	DISTILLERY_INSUFFICIENT_LIQUID("distillery.insufficient.liquid", CoreErrorCode.INSUFFICIENT_LIQUID),
@@ -25,15 +25,15 @@ public enum ExtraTreesErrorCode implements IErrorStateDefinition {
 	@Nullable
 	private final EnumErrorType type;
 
-	ExtraTreesErrorCode(String name) {
+	ErrorCode(String name) {
 		this(name, null, EnumErrorType.NONE);
 	}
 
-	ExtraTreesErrorCode(String name, IErrorStateDefinition parent) {
+	ErrorCode(String name, IErrorStateDefinition parent) {
 		this(name, parent, EnumErrorType.NONE);
 	}
 
-	ExtraTreesErrorCode(String name, IErrorStateDefinition parent, EnumErrorType type) {
+	ErrorCode(String name, IErrorStateDefinition parent, EnumErrorType type) {
 		this.name = name;
 		this.parent = parent;
 		this.type = type;

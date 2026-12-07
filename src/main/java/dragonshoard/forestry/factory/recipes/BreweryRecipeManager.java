@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
 import dragonshoard.forestry.factory.machines.brewery.recipes.BrewedGrainRecipe;
 import dragonshoard.forestry.factory.machines.brewery.recipes.BreweryCrafting;
 import dragonshoard.forestry.factory.machines.brewery.recipes.BreweryRecipe;
-import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.forestry.factory.items.FactoryItems;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -121,7 +121,7 @@ public class BreweryRecipeManager implements IBreweryManager {
 
     @Override
     public void addRecipe(final FluidStack input, final FluidStack output) {
-        this.addRecipe(input, output, ExtraTreeItems.YEAST.get(1));
+        this.addRecipe(input, output, FactoryItems.YEAST.get(1));
     }
 
     @Override
@@ -151,7 +151,7 @@ public class BreweryRecipeManager implements IBreweryManager {
                 grainOreName,
                 output,
                 ingredientOreName,
-                ExtraTreeItems.YEAST.get(1)
+                FactoryItems.YEAST.get(1)
         );
     }
 

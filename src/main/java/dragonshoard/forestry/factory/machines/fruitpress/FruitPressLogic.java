@@ -1,11 +1,11 @@
 package dragonshoard.forestry.factory.machines.fruitpress;
 
-import dragonshoard.binnie.extratrees.machines.ExtraTreesErrorCode;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
+import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -24,7 +24,7 @@ public class FruitPressLogic extends ComponentProcessSetCost implements IProcess
 	@Override
 	public ErrorState canWork() {
 		if (this.getUtil().isSlotEmpty(FruitPressMachine.SLOT_CURRENT)) {
-			return new ErrorState(ExtraTreesErrorCode.FRUITPRESS_NO_FRUIT, FruitPressMachine.SLOT_CURRENT);
+			return new ErrorState(ErrorCode.FRUITPRESS_NO_FRUIT, FruitPressMachine.SLOT_CURRENT);
 		}
 		return super.canWork();
 	}

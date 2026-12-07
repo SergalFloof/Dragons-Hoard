@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.integration.jei.lumbermill;
+package dragonshoard.forestry.factory.integration.jei.lumbermill;
 
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
 import dragonshoard.forestry.factory.machines.lumbermill.LumbermillLogic;
