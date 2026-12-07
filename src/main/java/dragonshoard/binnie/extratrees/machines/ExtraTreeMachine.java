@@ -11,18 +11,17 @@ import dragonshoard.forestry.core.machines.ItemMachine;
 
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
-import dragonshoard.binnie.extratrees.machines.brewery.BreweryMachine;
-import dragonshoard.binnie.extratrees.machines.designer.DesignerType;
-import dragonshoard.binnie.extratrees.machines.designer.PackageDesigner;
-import dragonshoard.binnie.extratrees.machines.distillery.DistilleryMachine;
-import dragonshoard.binnie.extratrees.machines.fruitpress.FruitPressMachine;
-import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillMachine;
-import dragonshoard.binnie.extratrees.machines.nursery.Nursery;
 import dragonshoard.binnie.extratrees.modules.ModuleMachine;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
-
+import dragonshoard.forestry.factory.machines.brewery.BreweryMachine;
+import dragonshoard.forestry.factory.machines.designer.DesignerType;
+import dragonshoard.forestry.factory.machines.designer.PackageDesigner;
+import dragonshoard.forestry.factory.machines.distillery.DistilleryMachine;
+import dragonshoard.forestry.factory.machines.fruitpress.FruitPressMachine;
+import dragonshoard.forestry.factory.machines.lumbermill.LumbermillMachine;
+import dragonshoard.forestry.factory.machines.nursery.Nursery;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;

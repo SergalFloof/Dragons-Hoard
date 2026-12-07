@@ -2,7 +2,7 @@
 package dragonshoard.binnie.extratrees.integration.jei.lumbermill;
 
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import dragonshoard.binnie.extratrees.machines.lumbermill.LumbermillLogic;
+import dragonshoard.forestry.factory.machines.lumbermill.LumbermillLogic;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;

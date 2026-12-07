@@ -17,7 +17,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.api.arboriculture.recipes.ExtraTreesRecipeManager;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
@@ -72,7 +72,7 @@ public class ModuleMachine extends BlankForestryModule {
     	        ExtraTrees.instance.getProxy(),
     	        "machine",
     	        "machine",
-    	        ExtraTreeMachine.values()
+    	        FactoryMachine.values()
     	);
 
         blockMachine = machineGroup.getBlock();
@@ -88,7 +88,7 @@ public class ModuleMachine extends BlankForestryModule {
         // Lumbermill
         recipeUtil.addRecipe(
                 "lumbermill",
-                ExtraTreeMachine.Lumbermill.get(1),
+                FactoryMachine.LUMBERMILL.get(1),
                 "gAg",
                 "GsG",
                 "gPg",
@@ -102,7 +102,7 @@ public class ModuleMachine extends BlankForestryModule {
         // Fruit press
         recipeUtil.addRecipe(
                 "press",
-                ExtraTreeMachine.Press.get(1),
+                FactoryMachine.FRUIT_PRESS.get(1),
                 "iGi",
                 "tSt",
                 "tPt",
@@ -116,7 +116,7 @@ public class ModuleMachine extends BlankForestryModule {
         // Brewery
         recipeUtil.addRecipe(
                 "brewery",
-                ExtraTreeMachine.BREWERY.get(1),
+                FactoryMachine.BREWERY.get(1),
                 "bGb",
                 "iSi",
                 "bPb",
@@ -130,7 +130,7 @@ public class ModuleMachine extends BlankForestryModule {
         // Distillery
         recipeUtil.addRecipe(
                 "distillery",
-                ExtraTreeMachine.Distillery.get(1),
+                FactoryMachine.DISTILLERY.get(1),
                 "rGr",
                 "iSi",
                 "rPr",
@@ -150,7 +150,7 @@ public class ModuleMachine extends BlankForestryModule {
             // Woodworker
             recipeUtil.addRecipe(
                     "woodworker",
-                    ExtraTreeMachine.Woodworker.get(1),
+                    FactoryMachine.Woodworker.get(1),
                     "wGw",
                     "GsG",
                     "ggg",
@@ -163,7 +163,7 @@ public class ModuleMachine extends BlankForestryModule {
             // Panelworker
             recipeUtil.addRecipe(
                     "panelworker",
-                    ExtraTreeMachine.Panelworker.get(1),
+                    FactoryMachine.Panelworker.get(1),
                     "wGw",
                     "GsG",
                     "ggg",
@@ -176,7 +176,7 @@ public class ModuleMachine extends BlankForestryModule {
             // Glassworker
             recipeUtil.addRecipe(
                     "glassworker",
-                    ExtraTreeMachine.Glassworker.get(1),
+                    FactoryMachine.Glassworker.get(1),
                     "wGw",
                     "GsG",
                     "ggg",

@@ -5,9 +5,9 @@ package dragonshoard.forestry.factory.recipes;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 
-import dragonshoard.binnie.extratrees.machines.fruitpress.recipes.FruitPressRecipe;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressRecipe;
+import dragonshoard.forestry.factory.machines.fruitpress.recipes.FruitPressRecipe;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 

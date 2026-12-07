@@ -2,8 +2,8 @@
 package dragonshoard.binnie.extratrees.integration.jei.distillery;
 
 import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
-import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
+import dragonshoard.forestry.factory.machines.distillery.DistilleryLogic;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;

@@ -3,11 +3,10 @@ package dragonshoard.forestry.factory.recipes;
 
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
-
+import dragonshoard.forestry.factory.machines.brewery.recipes.BrewedGrainRecipe;
+import dragonshoard.forestry.factory.machines.brewery.recipes.BreweryCrafting;
+import dragonshoard.forestry.factory.machines.brewery.recipes.BreweryRecipe;
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BrewedGrainRecipe;
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryCrafting;
-import dragonshoard.binnie.extratrees.machines.brewery.recipes.BreweryRecipe;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;

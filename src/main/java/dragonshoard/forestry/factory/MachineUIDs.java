@@ -23,6 +23,10 @@ public class MachineUIDs {
 	public static final String DISTILLERY = "distillery";
 	public static final String FRUIT_PRESS = "fruit_press";
 	public static final String LUMBERMILL = "lumbermill";
+	public static final String WOODWORKER = "woodworker";
+	public static final String PANELWORKER = "panelworker";
+	public static final String NURSERY = "nursery";
+	public static final String GLASSWORKER = "glassworker";
 
 	public static final Set<String> ALL = Sets.newHashSet(
 	        BOTTLER,
@@ -38,6 +42,10 @@ public class MachineUIDs {
 	        BREWERY,
 	        DISTILLERY,
 	        FRUIT_PRESS,
-	        LUMBERMILL
+	        LUMBERMILL,
+	        WOODWORKER,
+	        PANELWORKER,
+	        NURSERY,
+	        GLASSWORKER
 	);
 }

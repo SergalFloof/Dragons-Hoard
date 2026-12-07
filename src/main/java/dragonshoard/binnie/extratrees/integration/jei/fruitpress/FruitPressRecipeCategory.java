@@ -1,8 +1,8 @@
 
 package dragonshoard.binnie.extratrees.integration.jei.fruitpress;
 
-import dragonshoard.binnie.extratrees.machines.fruitpress.FruitPressMachine;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
+import dragonshoard.forestry.factory.machines.fruitpress.FruitPressMachine;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;

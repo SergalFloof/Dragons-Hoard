@@ -29,6 +29,8 @@ import dragonshoard.forestry.core.network.IPacketRegistry;
 import dragonshoard.forestry.core.utils.datastructures.DummyMap;
 import dragonshoard.forestry.core.utils.datastructures.FluidMap;
 import dragonshoard.forestry.core.utils.datastructures.ItemStackMap;
+import dragonshoard.forestry.core.machines.BlockMachine;
+import dragonshoard.forestry.core.machines.MachineGroup;
 
 import dragonshoard.forestry.factory.circuits.CircuitSpeedUpgrade;
 import dragonshoard.forestry.factory.network.PacketRegistryFactory;
@@ -70,6 +72,8 @@ public class ModuleFactory extends BlankForestryModule {
     }
 
     private static boolean recipeManagersRefreshedFromConfig;
+    
+    public static BlockMachine blockMachine;
 
     @Override
     public void setupAPI() {
@@ -381,6 +385,18 @@ public class ModuleFactory extends BlankForestryModule {
                         0.075F
                 )
         );
+    }
+    
+    @Override
+    public void registerItemsAndBlocks() {
+        MachineGroup machineGroup = new MachineGroup(
+                Constants.ASSETS,
+                "machine",
+                "machine",
+                FactoryMachine.values()
+        );
+
+        blockMachine = machineGroup.getBlock();
     }
 
     @Override

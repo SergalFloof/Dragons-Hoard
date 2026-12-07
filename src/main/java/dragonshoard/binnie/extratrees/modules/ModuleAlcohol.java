@@ -4,7 +4,6 @@ package dragonshoard.binnie.extratrees.modules;
 
 import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
-import dragonshoard.binnie.extratrees.machines.distillery.DistilleryLogic;
 import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
@@ -19,6 +18,7 @@ import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.factory.machines.distillery.DistilleryLogic;
 import dragonshoard.forestry.food.drinks.DrinkLiquid;
 import dragonshoard.forestry.food.drinks.GlasswareType;
 import dragonshoard.forestry.food.drinks.ICocktailIngredientProvider;
