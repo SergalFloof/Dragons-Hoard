@@ -2433,6 +2433,14 @@
 "forestry.gui.database.tab.butterfly.species.further": "Further Mutations",
 "forestry.gui.database.tab.butterfly.branches.overview": "Overview",
 "forestry.gui.database.tab.butterfly.branches.species": "Species",
-"forestry.gui.database.tab.butterfly.breeder": "Breeder"
+"forestry.gui.database.tab.butterfly.breeder": "Breeder",
+"forestry.machine.lumbermill": "Lumbermill",
+"forestry.machine.press": "Fruit Press",
+"forestry.machine.brewery": "Brewery",
+"forestry.machine.distillery": "Distillery",
+"forestry.machine.woodworker": "Woodworker",
+"forestry.machine.panelworker": "Panelworker",
+"forestry.machine.nursery": "Nursery",
+"forestry.machine.glassworker": "Glassworker"
 
 }
