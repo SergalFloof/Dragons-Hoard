@@ -1,16 +1,12 @@
 
-package dragonshoard.binnie.extratrees.blocks;
+package dragonshoard.forestry.design.blocks;
 
-import dragonshoard.binnie.extratrees.carpentry.DesignSystem;
 import dragonshoard.binnie.extratrees.wood.planks.ExtraTreePlanks;
 import dragonshoard.binnie.extratrees.wood.planks.VanillaPlanks;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
-
-import dragonshoard.forestry.design.blocks.BlockDesign;
-import dragonshoard.forestry.design.blocks.DesignBlock;
-
+import dragonshoard.forestry.design.carpentry.DesignSystem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;

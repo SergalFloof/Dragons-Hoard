@@ -1,19 +1,18 @@
 
-package dragonshoard.binnie.extratrees.modules;
+package dragonshoard.forestry.design;
 
 import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.blocks.BlockCarpentry;
-import dragonshoard.binnie.extratrees.blocks.BlockCarpentryPanel;
-import dragonshoard.binnie.extratrees.blocks.BlockStainedDesign;
-import dragonshoard.binnie.extratrees.carpentry.CarpentryInterface;
 import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
-import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.blocks.BlockCarpentry;
+import dragonshoard.forestry.design.blocks.BlockCarpentryPanel;
+import dragonshoard.forestry.design.blocks.BlockStainedDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
+import dragonshoard.forestry.design.carpentry.CarpentryInterface;
 import dragonshoard.forestry.design.items.ItemDesign;
 import dragonshoard.forestry.modules.BlankForestryModule;
 

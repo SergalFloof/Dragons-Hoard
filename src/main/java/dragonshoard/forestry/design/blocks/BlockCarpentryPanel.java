@@ -1,13 +1,11 @@
 
-package dragonshoard.binnie.extratrees.blocks;
+package dragonshoard.forestry.design.blocks;
 
-import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
-import dragonshoard.forestry.design.blocks.DesignBlock;
-
+import dragonshoard.forestry.design.ModuleCarpentry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;

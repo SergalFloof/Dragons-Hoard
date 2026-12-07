@@ -1,17 +1,16 @@
 
 package dragonshoard.forestry.factory.machines.designer;
 
-import dragonshoard.binnie.extratrees.carpentry.DesignSystem;
-import dragonshoard.binnie.extratrees.modules.ModuleCarpentry;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.EnumDesign;
+import dragonshoard.forestry.design.ModuleCarpentry;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.BlockDesign;
-
+import dragonshoard.forestry.design.carpentry.DesignSystem;
 import net.minecraft.world.item.ItemStack;
 
 public enum DesignerType implements IDesignerType {
