@@ -1,8 +1,9 @@
 
 package dragonshoard.forestry.factory.machines.distillery;
 
-import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+import dragonshoard.forestry.factory.FactoryGUI;
 import dragonshoard.forestry.factory.FactoryMachine;
+import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.factory.machines.distillery.window.TankValidatorDistilleryInput;
 import dragonshoard.forestry.factory.machines.distillery.window.TankValidatorDistilleryOutput;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
@@ -25,10 +26,7 @@ extends FactoryMachine.PackageFactoryMachine
 
     @Override
     public void createMachine(final Machine machine) {
-        new ExtraTreeMachine.ComponentExtraTreeGUI(
-                machine,
-                ExtraTreesGUID.DISTILLERY
-        );
+    	new ComponentFactoryGUI(machine, FactoryGUI.DISTILLERY);
 
         new ComponentInventorySlots(machine);
 

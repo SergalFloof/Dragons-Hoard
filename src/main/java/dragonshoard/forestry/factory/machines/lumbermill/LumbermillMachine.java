@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.factory.machines.lumbermill;
 
-import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
-import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
+import dragonshoard.forestry.factory.FactoryGUI;
+import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
@@ -11,11 +11,13 @@ import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.inventory.TankValidator;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
+import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.factory.machines.lumbermill.window.SlotValidatorLog;
 import net.minecraft.world.level.material.Fluids;
 
-public class LumbermillMachine extends ExtraTreeMachine.PackageExtraTreeMachine
-        implements IMachineInformation {
+public class LumbermillMachine
+extends FactoryMachine.PackageFactoryMachine
+implements IMachineInformation {
 
     public static final int SLOT_LOG = 0;
     public static final int SLOT_PLANKS = 1;
@@ -31,10 +33,7 @@ public class LumbermillMachine extends ExtraTreeMachine.PackageExtraTreeMachine
 
     @Override
     public void createMachine(final Machine machine) {
-        new ExtraTreeMachine.ComponentExtraTreeGUI(
-                machine,
-                ExtraTreesGUID.LUMBERMILL
-        );
+    	new ComponentFactoryGUI(machine, FactoryGUI.LUMBERMILL);
 
         final ComponentInventorySlots inventory =
                 new ComponentInventorySlots(machine);

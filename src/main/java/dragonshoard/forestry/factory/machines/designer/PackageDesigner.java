@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.factory.machines.designer;
 
-import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
-import dragonshoard.binnie.extratrees.machines.ExtraTreeMachine;
 import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
@@ -12,6 +10,8 @@ import dragonshoard.forestry.design.gui.ComponentDesignerRecipe;
 import dragonshoard.forestry.design.gui.DesignerSlots;
 import dragonshoard.forestry.design.gui.SlotValidatorDesignAdhesive;
 import dragonshoard.forestry.design.gui.SlotValidatorDesignMaterial;
+import dragonshoard.forestry.factory.FactoryGUI;
+import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 
 public final class PackageDesigner extends MachinePackage
         implements IMachineInformation {
@@ -25,10 +25,7 @@ public final class PackageDesigner extends MachinePackage
 
     @Override
     public void createMachine(final Machine machine) {
-        new ExtraTreeMachine.ComponentExtraTreeGUI(
-                machine,
-                ExtraTreesGUID.WOODWORKER
-        );
+    	new ComponentFactoryGUI(machine, FactoryGUI.WOODWORKER);
 
         final ComponentInventorySlots inventory =
                 new ComponentInventorySlots(machine);

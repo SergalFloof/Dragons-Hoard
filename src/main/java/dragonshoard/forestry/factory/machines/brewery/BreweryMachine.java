@@ -1,8 +1,9 @@
 
 package dragonshoard.forestry.factory.machines.brewery;
 
-import dragonshoard.binnie.extratrees.gui.ExtraTreesGUID;
+import dragonshoard.forestry.factory.FactoryGUI;
 import dragonshoard.forestry.factory.FactoryMachine;
+import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.factory.machines.brewery.window.SlotValidatorBreweryGrain;
 import dragonshoard.forestry.factory.machines.brewery.window.SlotValidatorBreweryIngredient;
 import dragonshoard.forestry.factory.machines.brewery.window.SlotValidatorBreweryYeast;
@@ -39,10 +40,7 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
 
     @Override
     public void createMachine(final Machine machine) {
-        new ExtraTreeMachine.ComponentExtraTreeGUI(
-                machine,
-                ExtraTreesGUID.BREWERY
-        );
+    	new ComponentFactoryGUI(machine, FactoryGUI.BREWERY);
 
         final ComponentInventorySlots inventory =
                 new ComponentInventorySlots(machine);
