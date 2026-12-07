@@ -1,20 +1,17 @@
 
 package dragonshoard.forestry.design;
 
-import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.registration.ExtraTreesBlockRegistration;
 import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 import dragonshoard.forestry.design.blocks.BlockCarpentry;
-import dragonshoard.forestry.design.blocks.BlockCarpentryPanel;
 import dragonshoard.forestry.design.blocks.BlockStainedDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
 import dragonshoard.forestry.design.carpentry.CarpentryInterface;
-import dragonshoard.forestry.design.items.ItemDesign;
 import dragonshoard.forestry.modules.BlankForestryModule;
+import dragonshoard.forestry.registration.BlockRegistration;
 
 import net.minecraftforge.common.MinecraftForge;
 
@@ -49,42 +46,9 @@ public class ModuleCarpentry extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
-        blockCarpentry = new BlockCarpentry("carpentry");
-        blockPanel = new BlockCarpentryPanel();
-        blockStained = new BlockStainedDesign();
-
-        ExtraTreesBlockRegistration.register(
-                "carpentry",
-                blockCarpentry,
-                new ItemDesign(blockCarpentry)
-        );
-
-        ExtraTreesBlockRegistration.register(
-                "carpentry_panel",
-                blockPanel,
-                new ItemDesign(blockPanel)
-        );
-
-        ExtraTreesBlockRegistration.register(
-                "stained_glass",
-                blockStained,
-                new ItemDesign(blockStained)
-        );
-
-        ExtraTrees.proxy.registerBlock(
-                blockCarpentry,
-                new ItemDesign(blockCarpentry)
-        );
-
-        ExtraTrees.proxy.registerBlock(
-                blockPanel,
-                new ItemDesign(blockPanel)
-        );
-
-        ExtraTrees.proxy.registerBlock(
-                blockStained,
-                new ItemDesign(blockStained)
-        );
+        blockCarpentry = BlockRegistration.CARPENTRY.get();
+        blockPanel = BlockRegistration.CARPENTRY_PANEL.get();
+        blockStained = BlockRegistration.STAINED_GLASS.get();
 
         MinecraftForge.EVENT_BUS.register(blockCarpentry);
     }

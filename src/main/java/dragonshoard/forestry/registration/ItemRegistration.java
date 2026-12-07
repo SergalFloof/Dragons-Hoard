@@ -525,6 +525,20 @@ public final class ItemRegistration {
 
     public static final RegistryObject<ItemInsulatedTube> BOTANY_INSULATED_TUBE =
             register("insulated_tube", ItemInsulatedTube::new);
+    
+    /* Carpentry */
+
+    public static final RegistryObject<ItemDesign> CARPENTRY =
+            register("carpentry",
+                    () -> new ItemDesign(BlockRegistration.CARPENTRY.get()));
+
+    public static final RegistryObject<ItemDesign> CARPENTRY_PANEL =
+            register("carpentry_panel",
+                    () -> new ItemDesign(BlockRegistration.CARPENTRY_PANEL.get()));
+
+    public static final RegistryObject<ItemDesign> STAINED_GLASS =
+            register("stained_glass",
+                    () -> new ItemDesign(BlockRegistration.STAINED_GLASS.get()));
 
     private ItemRegistration() {
     }

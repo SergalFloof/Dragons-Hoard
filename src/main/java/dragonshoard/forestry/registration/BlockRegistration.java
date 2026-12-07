@@ -105,7 +105,9 @@ import dragonshoard.forestry.climatology.blocks.BlockHabitatFormer;
 
 import dragonshoard.forestry.database.blocks.BlockDatabase;
 import dragonshoard.forestry.database.blocks.BlockTypeDatabase;
-
+import dragonshoard.forestry.design.blocks.BlockCarpentry;
+import dragonshoard.forestry.design.blocks.BlockCarpentryPanel;
+import dragonshoard.forestry.design.blocks.BlockStainedDesign;
 import dragonshoard.forestry.energy.blocks.BlockEngine;
 import dragonshoard.forestry.energy.blocks.BlockTypeEngine;
 
@@ -861,6 +863,19 @@ public final class BlockRegistration {
 			                        "flowerbed_no_weed",
 			                        true),
 			                ItemSoil::new);
+			
+			/* =========================================================
+			 * Carpentry
+			 * ========================================================= */
+
+			public static final RegistryObject<BlockCarpentry> CARPENTRY =
+			        BLOCKS.register("carpentry", () -> new BlockCarpentry("carpentry"));
+
+			public static final RegistryObject<BlockCarpentryPanel> CARPENTRY_PANEL =
+			        BLOCKS.register("carpentry_panel", BlockCarpentryPanel::new);
+
+			public static final RegistryObject<BlockStainedDesign> STAINED_GLASS =
+			        BLOCKS.register("stained_glass", BlockStainedDesign::new);
 			
 
 			/* =========================================================
