@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.factory.machines.distillery;
 
-import dragonshoard.forestry.factory.FactoryGUI;
 import dragonshoard.forestry.factory.FactoryMachine;
+import dragonshoard.forestry.factory.gui.FactoryGUI;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.factory.machines.distillery.window.TankValidatorDistilleryInput;
 import dragonshoard.forestry.factory.machines.distillery.window.TankValidatorDistilleryOutput;

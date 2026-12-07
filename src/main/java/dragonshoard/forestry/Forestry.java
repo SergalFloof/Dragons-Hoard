@@ -390,6 +390,14 @@ public class Forestry {
 						MenuRegistry.BOTTLER.get(),
 						GuiBottler::new
 						);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.GENESIS.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.FACTORY_MACHINE.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
 				MenuScreens.<ContainerCarpenter, GuiCarpenter>register(
 						MenuRegistry.CARPENTER.get(),
 						GuiCarpenter::new

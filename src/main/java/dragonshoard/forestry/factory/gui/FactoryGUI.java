@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.factory;
+package dragonshoard.forestry.factory.gui;
 
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;

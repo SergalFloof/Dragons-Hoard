@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -28,6 +29,7 @@ import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
 import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
 import dragonshoard.forestry.core.items.ItemFieldKit;
 import dragonshoard.forestry.core.items.ItemGenesis;
+import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
@@ -58,6 +60,7 @@ import dragonshoard.forestry.factory.gui.ContainerMoistener;
 import dragonshoard.forestry.factory.gui.ContainerRaintank;
 import dragonshoard.forestry.factory.gui.ContainerSqueezer;
 import dragonshoard.forestry.factory.gui.ContainerStill;
+import dragonshoard.forestry.factory.gui.FactoryGUI;
 import dragonshoard.forestry.factory.tiles.TileBottler;
 import dragonshoard.forestry.factory.tiles.TileCarpenter;
 import dragonshoard.forestry.factory.tiles.TileCentrifuge;
@@ -165,6 +168,8 @@ public final class MenuRegistry {
     public static final RegistryObject<MenuType<ContainerRaintank>> RAINTANK = register("raintank", MenuRegistry::createRaintank);
     public static final RegistryObject<MenuType<ContainerSqueezer>> SQUEEZER = register("squeezer", MenuRegistry::createSqueezer);
     public static final RegistryObject<MenuType<ContainerStill>> STILL = register("still", MenuRegistry::createStill);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> FACTORY_MACHINE =
+            register("factory_machine", MenuRegistry::createFactoryMachine);
 
     private static <T extends BlockEntity> T getTile(Inventory inv, FriendlyByteBuf buf, Class<T> type) {
         BlockPos pos = buf.readBlockPos();
@@ -447,6 +452,59 @@ public final class MenuRegistry {
     }
 
     private MenuRegistry() {
+    }
+    
+    private static ContainerCraftGUI createFactoryMachine(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        BlockPos pos = buffer.readBlockPos();
+        int guiId = buffer.readVarInt();
+
+        FactoryGUI[] guiTypes = FactoryGUI.values();
+
+        if (guiId < 0 || guiId >= guiTypes.length) {
+            throw new IllegalStateException(
+                    "Invalid Factory GUI ID: " + guiId
+            );
+        }
+
+        Player player = playerInventory.player;
+        Level world = player.level();
+
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileEntityMachine)) {
+            throw new IllegalStateException(
+                    "Expected a Forestry Factory machine at " + pos
+            );
+        }
+
+        Dist side = world.isClientSide
+                ? Dist.CLIENT
+                : Dist.DEDICATED_SERVER;
+
+        Window window = Window.createWithMenu(
+                FACTORY_MACHINE.get(),
+                containerId,
+                () -> guiTypes[guiId].getWindow(
+                        player,
+                        world,
+                        pos.getX(),
+                        pos.getY(),
+                        pos.getZ(),
+                        side
+                )
+        );
+
+        if (window == null) {
+            throw new IllegalStateException(
+                    "Could not create Factory GUI: " + guiTypes[guiId]
+            );
+        }
+
+        return window.getContainer();
     }
 
     public static <T extends AbstractContainerMenu>

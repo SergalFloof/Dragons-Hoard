@@ -10,7 +10,7 @@ import dragonshoard.forestry.design.gui.ComponentDesignerRecipe;
 import dragonshoard.forestry.design.gui.DesignerSlots;
 import dragonshoard.forestry.design.gui.SlotValidatorDesignAdhesive;
 import dragonshoard.forestry.design.gui.SlotValidatorDesignMaterial;
-import dragonshoard.forestry.factory.FactoryGUI;
+import dragonshoard.forestry.factory.gui.FactoryGUI;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 
 public final class PackageDesigner extends MachinePackage

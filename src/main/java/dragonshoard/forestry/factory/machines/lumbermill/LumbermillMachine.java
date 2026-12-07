@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.factory.machines.lumbermill;
 
-import dragonshoard.forestry.factory.FactoryGUI;
 import dragonshoard.forestry.factory.FactoryMachine;
+import dragonshoard.forestry.factory.gui.FactoryGUI;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;

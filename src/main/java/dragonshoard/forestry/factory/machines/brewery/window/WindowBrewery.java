@@ -1,9 +1,8 @@
 
 package dragonshoard.forestry.factory.machines.brewery.window;
 
-
-import dragonshoard.binnie.extratrees.ExtraTrees;
 import dragonshoard.forestry.api.core.gui.Alignment;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
@@ -47,7 +46,7 @@ public class WindowBrewery extends Window {
 
     @Override
     protected String getModId() {
-        return ExtraTrees.instance.getModId();
+        return Constants.ASSETS;
     }
 
     @Override

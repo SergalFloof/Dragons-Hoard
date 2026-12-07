@@ -10,8 +10,8 @@ import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.factory.machines.fruitpress.window.SlotValidatorSqueezable;
-import dragonshoard.forestry.factory.FactoryGUI;
 import dragonshoard.forestry.factory.FactoryMachine;
+import dragonshoard.forestry.factory.gui.FactoryGUI;
 
 public class FruitPressMachine
 extends FactoryMachine.PackageFactoryMachine
