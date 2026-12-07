@@ -25,28 +25,28 @@
       "model": "forestry:block/glassworker"
     },
     "machine_type=8": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=9": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=10": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=11": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=12": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=13": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=14": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     },
     "machine_type=15": {
-      "model": "forestry:block/machines/extratrees/lumbermill"
+      "model": "forestry:block/lumbermill"
     }
   }
 }
