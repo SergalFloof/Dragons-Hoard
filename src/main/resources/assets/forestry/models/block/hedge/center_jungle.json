@@ -1,0 +1,6 @@
+{
+  "parent": "extratrees:block/hedge/center_base",
+  "textures": {
+    "leaf": "forestry:block/leaves/jungle.plain"
+  }
+}

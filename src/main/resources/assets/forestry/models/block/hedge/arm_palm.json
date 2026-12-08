@@ -1,0 +1,6 @@
+{
+  "parent": "extratrees:block/hedge/arm_base",
+  "textures": {
+    "leaf": "forestry:block/leaves/palm.plain"
+  }
+}
