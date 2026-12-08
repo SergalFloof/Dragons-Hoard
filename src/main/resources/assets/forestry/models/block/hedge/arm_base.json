@@ -1,0 +1,23 @@
+
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#leaf",
+    "leaf": "minecraft:block/oak_leaves"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 0],
+      "to": [12, 16, 4],
+      "faces": {
+        "north": {"texture": "#leaf"},
+        "south": {"texture": "#leaf"},
+        "east": {"texture": "#leaf"},
+        "west": {"texture": "#leaf"},
+        "up": {"texture": "#leaf"},
+        "down": {"texture": "#leaf"}
+      }
+    }
+  ]
+}

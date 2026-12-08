@@ -447,6 +447,10 @@ public class Forestry {
 						BlockRegistration.BEE_COMBS_1.get(),
 						RenderType.cutout()
 						);
+				ItemBlockRenderTypes.setRenderLayer(
+				        BlockHedgeRegistration.HEDGE.get(),
+				        RenderType.cutout()
+				);
 				Proxies.common.initRendering();
 				Proxies.common.registerModels();
 				MenuScreens.register(MenuRegistry.FARM.get(), GuiFarm::new);
