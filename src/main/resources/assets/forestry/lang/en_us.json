@@ -2515,6 +2515,9 @@
   "dragonshoard.forestry.planks.ipe": "Ipe",
   "dragonshoard.forestry.planks.padauk": "Padauk",
   "dragonshoard.forestry.planks.cocobolo": "Cocobolo",
-  "dragonshoard.forestry.planks.zebrawood": "Zebrawood"
+  "dragonshoard.forestry.planks.zebrawood": "Zebrawood",
+  "dragonshoard.forestry.module.carpentry": "Adds decorative glass and wood blocks, plus the Woodworker, Panelworker and Glassworker.",
+  "dragonshoard.forestry.module.carpentry": "Adds decorative glass and wood blocks, plus the Woodworker, Panelworker and Glassworker.",
+"dragonshoard.forestry.planks.banana": "Banana"
 
 }
