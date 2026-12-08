@@ -34,6 +34,7 @@ import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
 import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
 import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.cultivation.items.ItemBlockPlanter;
+import dragonshoard.forestry.decor.BlockHedgeRegistration;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.core.items.ItemFruit;
@@ -230,6 +231,7 @@ public final class CreativeTabForestry {
                                 "wood_pile_decorative",
                                 "loam"
                         ));
+                        output.accept(BlockHedgeRegistration.HEDGE_ITEM.get());
                     } else if (name.equals("lepidopterology")) {
                         addItemsInOrder(output, List.of(
                                 "lepidopterist_bag",
