@@ -10,9 +10,10 @@ import net.minecraft.world.level.FoliageColor;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
-
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -22,9 +23,11 @@ import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
 import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
 
 import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.arboriculture.blocks.BlockArbLog;
 import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
+import dragonshoard.forestry.arboriculture.blocks.WoodTypeStateMapper;
 import dragonshoard.forestry.arboriculture.models.ModelDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeavesFruit;
@@ -125,6 +128,16 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
                     new ModelDefaultLeavesFruit()
             );
         }
+        
+     // Regular Extra Trees and Forestry logs
+        for (var logObject : BlockRegistration.LOGS) {
+            registerLogModels(logObject.get());
+        }
+
+        // Fireproof Extra Trees and Forestry logs
+        for (var logObject : BlockRegistration.LOGS_FIREPROOF) {
+            registerLogModels(logObject.get());
+        }
 
         // Double slabs need their wood models registered.
         for (var slabObject : BlockRegistration.SLABS_DOUBLE) {
@@ -134,6 +147,46 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         for (var slabObject : BlockRegistration.SLABS_DOUBLE_FIREPROOF) {
             registerWoodModel(slabObject.get(), true);
         }
+    }
+    
+    private void registerLogModels(BlockArbLog log) {
+        registerWoodModel(log, false);
+
+        registerWoodStateMapper(log, new IWoodStateMapper() {
+            @Override
+            public ModelResourceLocation getModelLocation(BlockState state) {
+                String woodName = log.getWoodType(state).getSerializedName();
+
+                return new ModelResourceLocation(
+                        new ResourceLocation(
+                                "forestry",
+                                "arboriculture/log/" + woodName
+                        ),
+                        "normal"
+                );
+            }
+
+            @Override
+            public ModelResourceLocation getDefaultModelResourceLocation(
+                    BlockState state) {
+
+                return new ModelResourceLocation(
+                        new ResourceLocation(
+                                "forestry",
+                                "arboriculture/log"
+                        ),
+                        "normal"
+                );
+            }
+        });
+
+        registerWoodMeshDefinition(
+                log.asItem(),
+                stack -> new ModelResourceLocation(
+                        new ResourceLocation("forestry", "log"),
+                        "inventory"
+                )
+        );
     }
 
     private void registerLeavesModel(

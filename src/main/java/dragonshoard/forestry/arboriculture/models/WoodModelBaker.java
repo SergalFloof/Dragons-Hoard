@@ -312,7 +312,7 @@ public final class WoodModelBaker {
             case STAIRS:
                 addReplacement(
                         replacements,
-                        "forestry:blocks/wood/planks.acacia",
+                        "forestry:block/wood/planks.acacia",
                         plank
                 );
                 addReplacement(
@@ -325,12 +325,12 @@ public final class WoodModelBaker {
             case LOG:
                 addReplacement(
                         replacements,
-                        "forestry:blocks/wood/bark.acacia",
+                        "forestry:block/wood/bark.acacia",
                         bark
                 );
                 addReplacement(
                         replacements,
-                        "forestry:blocks/wood/heart.acacia",
+                        "forestry:block/wood/heart.acacia",
                         heart
                 );
                 addReplacement(
@@ -348,12 +348,12 @@ public final class WoodModelBaker {
             case DOOR:
                 addReplacement(
                         replacements,
-                        "forestry:blocks/doors/acacia_lower",
+                        "forestry:block/doors/acacia_lower",
                         doorLower
                 );
                 addReplacement(
                         replacements,
-                        "forestry:blocks/doors/acacia_upper",
+                        "forestry:block/doors/acacia_upper",
                         doorUpper
                 );
                 break;
