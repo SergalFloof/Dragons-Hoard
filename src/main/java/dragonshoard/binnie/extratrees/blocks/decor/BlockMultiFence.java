@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extratrees.blocks.decor;
 
-import dragonshoard.binnie.extratrees.models.ModelMultiFence;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
 import dragonshoard.forestry.api.core.IItemModelRegister;
@@ -15,6 +14,7 @@ import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.decor.IBlockFence;
+import dragonshoard.forestry.decor.multifence.ModelMultiFence;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;

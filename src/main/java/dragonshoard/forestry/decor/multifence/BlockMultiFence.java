@@ -5,16 +5,25 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.forestry.api.core.IItemModelRegister;
+import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.IBlockMetadata;
 import dragonshoard.forestry.core.blocks.ItemMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.decor.IBlockFence;
-
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -30,9 +39,12 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
 
 public class BlockMultiFence extends FenceBlock
-implements EntityBlock, IBlockMetadata, IBlockFence {
+implements EntityBlock, IBlockMetadata,
+IStateMapperRegister, IItemModelRegister, IBlockFence {
 
     public BlockMultiFence() {
         super(
@@ -40,6 +52,42 @@ implements EntityBlock, IBlockMetadata, IBlockFence {
                         .mapColor(MapColor.WOOD)
                         .strength(2.0F, 5.0F)
                         .sound(SoundType.WOOD)
+        );
+    }
+    
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerStateMapper() {
+        ResourceLocation registryName =
+                BuiltInRegistries.BLOCK.getKey(this);
+
+        ModelResourceLocation blockModelLocation =
+                new ModelResourceLocation(registryName, "normal");
+
+        ModelResourceLocation itemModelLocation =
+                new ModelResourceLocation(registryName, "inventory");
+
+        ModelManager.registerCustomBlockModel(
+                new BlockModelEntry(
+                        blockModelLocation,
+                        itemModelLocation,
+                        new ModelMultiFence(),
+                        this
+                )
+        );
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerModel(
+            Item item,
+            IModelManager manager
+    ) {
+        manager.registerItemModel(
+                item,
+                0,
+                Constants.MOD_ID,
+                "multifence"
         );
     }
 

@@ -1,11 +1,12 @@
 
-package dragonshoard.binnie.extratrees.models;
+package dragonshoard.forestry.decor.multifence;
 
 import java.util.Objects;
 
-import dragonshoard.binnie.extratrees.blocks.decor.BlockMultiFence;
-import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
+import dragonshoard.forestry.decor.multifence.BlockMultiFence;
+import dragonshoard.forestry.decor.multifence.FenceType;
+import dragonshoard.forestry.decor.multifence.FenceDescription;
+import dragonshoard.forestry.decor.multifence.MultiFenceManager;
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.models.ModelBlockCached;
@@ -22,6 +23,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.model.data.ModelData;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.resources.ResourceLocation;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelMultiFence
@@ -224,7 +229,7 @@ public class ModelMultiFence
 
             modelBaker.addBlockModel(
                     null,
-                    block.getSprite(meta, secondary),
+                    getWoodSprite(block, meta, secondary),
                     0
             );
         }
@@ -242,10 +247,10 @@ public class ModelMultiFence
         final FenceType fenceType = key.type;
 
         final TextureAtlasSprite primarySprite =
-                block.getSprite(meta, false);
+        		getWoodSprite(block, meta, false);
 
         final TextureAtlasSprite secondarySprite =
-                block.getSprite(meta, true);
+        		getWoodSprite(block, meta, true);
 
         modelBaker.setModelBounds(new AABB(
                 minPostPos,
@@ -452,7 +457,14 @@ public class ModelMultiFence
                 final boolean south
         ) {
             this.meta = meta;
-            this.type = WoodManager.getFenceType(meta);
+
+            FenceDescription description =
+                    MultiFenceManager.getDescription(meta);
+
+            this.type = description == null
+                    ? new FenceType(0)
+                    : description.getFenceType();
+
             this.west = west;
             this.east = east;
             this.south = south;
@@ -491,5 +503,38 @@ public class ModelMultiFence
     @Override
     protected IModelBaker createModelBaker() {
         return new AABBModelBaker();
+    }
+    
+    private static TextureAtlasSprite getWoodSprite(
+            BlockMultiFence block,
+            int metadata,
+            boolean secondary
+    ) {
+        FenceDescription description =
+                MultiFenceManager.getDescription(metadata);
+
+        if (description == null) {
+            return Minecraft.getInstance()
+                    .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                    .apply(MissingTextureAtlasSprite.getLocation());
+        }
+
+        var material = secondary
+                ? description.getSecondaryMaterial()
+                : description.getPrimaryMaterial();
+
+        ResourceLocation texture = ResourceLocation.tryParse(
+                material.getWoodType().getPlankTexture()
+        );
+
+        if (texture == null) {
+            return Minecraft.getInstance()
+                    .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                    .apply(MissingTextureAtlasSprite.getLocation());
+        }
+
+        return Minecraft.getInstance()
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(texture);
     }
 }

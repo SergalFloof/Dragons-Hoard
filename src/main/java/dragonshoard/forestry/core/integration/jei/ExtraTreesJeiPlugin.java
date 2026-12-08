@@ -2,6 +2,7 @@
 package dragonshoard.forestry.core.integration.jei;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeRegistryPlugin;
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.binnie.extratrees.modules.ModuleAlcohol;
 import dragonshoard.binnie.extratrees.modules.ModuleWood;
@@ -19,8 +20,6 @@ import dragonshoard.forestry.factory.integration.jei.fruitpress.FruitPressRecipe
 import dragonshoard.forestry.factory.integration.jei.fruitpress.FruitPressRecipeMaker;
 import dragonshoard.forestry.factory.integration.jei.lumbermill.LumbermillRecipeCategory;
 import dragonshoard.forestry.factory.integration.jei.lumbermill.LumbermillRecipeMaker;
-import dragonshoard.forestry.integration.jei.multifence.MultiFenceRecipeRegistryPlugin;
-
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;

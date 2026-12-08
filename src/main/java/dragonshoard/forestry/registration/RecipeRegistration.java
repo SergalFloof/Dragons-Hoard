@@ -3,6 +3,9 @@ package dragonshoard.forestry.registration;
 
 import dragonshoard.forestry.lepidopterology.recipes.MatingRecipe;
 import dragonshoard.forestry.botany.recipes.PigmentRecipe;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipeEmbedded;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSize;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSolid;
 import dragonshoard.forestry.botany.recipes.CeramicTileRecipe;
 
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -35,6 +38,24 @@ public final class RecipeRegistration {
             RECIPE_SERIALIZERS.register(
                     "ceramic_tile",
                     () -> new SimpleCraftingRecipeSerializer<>(CeramicTileRecipe::new)
+            );
+    
+    public static final RegistryObject<RecipeSerializer<MultiFenceRecipeSize>> MULTIFENCE_SIZE =
+            RECIPE_SERIALIZERS.register(
+                    "multifence_size",
+                    () -> new SimpleCraftingRecipeSerializer<>(MultiFenceRecipeSize::new)
+            );
+    
+    public static final RegistryObject<RecipeSerializer<MultiFenceRecipeSolid>> MULTIFENCE_SOLID =
+            RECIPE_SERIALIZERS.register(
+                    "multifence_solid",
+                    () -> new SimpleCraftingRecipeSerializer<>(MultiFenceRecipeSolid::new)
+            );
+    
+    public static final RegistryObject<RecipeSerializer<MultiFenceRecipeEmbedded>> MULTIFENCE_EMBEDDED =
+            RECIPE_SERIALIZERS.register(
+                    "multifence_embedded",
+                    () -> new SimpleCraftingRecipeSerializer<>(MultiFenceRecipeEmbedded::new)
             );
 
     public static void register(IEventBus modEventBus) {

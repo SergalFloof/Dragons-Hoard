@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.integration.jei.multifence;
+package dragonshoard.forestry.core.integration.jei.multifence;
 
 import dragonshoard.binnie.extratrees.blocks.decor.MultiFenceRecipePattern;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
