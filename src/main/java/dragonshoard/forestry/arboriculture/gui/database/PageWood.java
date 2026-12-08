@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extratrees.gui.database;
+package dragonshoard.forestry.arboriculture.gui.database;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.database.PageAbstract;
@@ -13,12 +13,12 @@ import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.Collection;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class PageWood extends PageAbstract<ItemStack> {
 	public PageWood(final IWidget parent, final DatabaseTab tab) {
 		super(parent, tab);

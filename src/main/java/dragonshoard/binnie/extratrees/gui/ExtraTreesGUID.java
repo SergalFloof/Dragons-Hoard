@@ -1,9 +1,9 @@
 
 package dragonshoard.binnie.extratrees.gui;
 
-import dragonshoard.binnie.extratrees.gui.database.WindowArboristDatabase;
 import dragonshoard.binnie.extratrees.gui.WindowSetSquare;
 import dragonshoard.binnie.extratrees.kitchen.craftgui.WindowBottleRack;
+import dragonshoard.forestry.arboriculture.gui.database.WindowArboristDatabase;
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.design.gui.WindowDesigner;

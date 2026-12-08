@@ -403,6 +403,10 @@ public class Forestry {
 				        (menu, inventory, title) -> menu.getWindow().getGui()
 				);
 				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.ARBORIST_DATABASE.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
 				        MenuRegistry.FACTORY_MACHINE.get(),
 				        (menu, inventory, title) -> menu.getWindow().getGui()
 				);

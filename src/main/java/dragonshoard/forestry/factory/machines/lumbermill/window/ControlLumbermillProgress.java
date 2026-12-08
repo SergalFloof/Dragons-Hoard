@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.factory.machines.lumbermill.window;
 
-import dragonshoard.binnie.extratrees.core.ExtraTreeTexture;
+import dragonshoard.forestry.core.texture.ExtraTreesTexture;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -30,10 +30,10 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class ControlLumbermillProgress extends ControlProgressBase {
 
     private static final Texture SAW =
-            new StandardTexture(0, 0, 6, 32, ExtraTreeTexture.GUI);
+            new StandardTexture(0, 0, 6, 32, ExtraTreesTexture.GUI);
 
     private static final Texture SAW_2 =
-            new StandardTexture(2, 0, 4, 32, ExtraTreeTexture.GUI);
+            new StandardTexture(2, 0, 4, 32, ExtraTreesTexture.GUI);
 
     private float oldProgress;
     private float animation;

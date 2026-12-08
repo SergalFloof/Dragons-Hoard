@@ -42,6 +42,8 @@ import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFrame;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHatchery;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyMutator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStimulator;
+import dragonshoard.forestry.arboriculture.gui.database.WindowArboristDatabase;
+import dragonshoard.forestry.arboriculture.items.ItemArboristDatabase;
 import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
 import dragonshoard.forestry.energy.gui.ContainerEngineBiogas;
 import dragonshoard.forestry.sorting.gui.ContainerGeneticFilter;
@@ -136,6 +138,8 @@ public final class MenuRegistry {
             register("field_kit", MenuRegistry::createFieldKit);
     public static final RegistryObject<MenuType<ContainerCraftGUI>> GENESIS =
             register("genesis", MenuRegistry::createGenesis);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> ARBORIST_DATABASE =
+            register("arborist_database", MenuRegistry::createArboristDatabase);
 
    
 
@@ -577,6 +581,36 @@ public final class MenuRegistry {
                         player,
                         null,
                         Dist.CLIENT
+                )
+        );
+
+        return window.getContainer();
+    }
+    
+    private static ContainerCraftGUI createArboristDatabase(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        int data = buffer.readVarInt();
+
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        if (!(heldItem.getItem() instanceof ItemArboristDatabase)) {
+            throw new IllegalStateException(
+                    "Arborist Database menu opened without a valid database item."
+            );
+        }
+
+        Window window = Window.createWithMenu(
+                ARBORIST_DATABASE.get(),
+                containerId,
+                () -> new WindowArboristDatabase(
+                        player,
+                        Dist.CLIENT,
+                        data > 0
                 )
         );
 

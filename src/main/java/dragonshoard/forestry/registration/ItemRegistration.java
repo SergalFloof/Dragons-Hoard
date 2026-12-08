@@ -33,7 +33,7 @@ import dragonshoard.forestry.apiculture.items.ItemPollenCluster;
 import dragonshoard.forestry.apiculture.items.ItemPropolis;
 import dragonshoard.forestry.apiculture.items.ItemSmoker;
 import dragonshoard.forestry.apiculture.items.ItemWaxCast;
-
+import dragonshoard.forestry.arboriculture.items.ItemArboristDatabase;
 import dragonshoard.forestry.arboriculture.items.ItemGermlingGE;
 import dragonshoard.forestry.arboriculture.items.ItemGrafter;
 
@@ -162,6 +162,9 @@ public final class ItemRegistration {
     
     public static final RegistryObject<Item> GENESIS =
             register("genesis", ItemGenesis::new);
+    
+    public static final RegistryObject<ItemArboristDatabase> ARBORIST_DATABASE =
+            register("arborist_database", ItemArboristDatabase::new);
 
     /* Machine casings */
 

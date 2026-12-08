@@ -13,6 +13,7 @@ import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHygroregulator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySieve;
 import dragonshoard.forestry.apiculture.tiles.TileApiary;
 import dragonshoard.forestry.apiculture.tiles.TileBeeHouse;
+import dragonshoard.forestry.arboriculture.items.ItemArboristDatabase;
 import dragonshoard.forestry.book.items.ItemForesterBook;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
 import dragonshoard.forestry.core.items.ItemAlyzer;
@@ -94,16 +95,15 @@ public class GuiIdRegistry {
 		));
 
 		registerGuiHandlers(GuiType.Item, Arrays.asList(
-			ItemBackpack.class,
-			ItemBackpackNaturalist.class,
-			ItemAlyzer.class,
-
-			ItemHabitatLocator.class,
-			ItemImprinter.class,
-
-			ItemSolderingIron.class,
-			ItemForesterBook.class
-		));
+			    ItemBackpack.class,
+			    ItemBackpackNaturalist.class,
+			    ItemAlyzer.class,
+			    ItemHabitatLocator.class,
+			    ItemImprinter.class,
+			    ItemSolderingIron.class,
+			    ItemForesterBook.class,
+			    ItemArboristDatabase.class
+			));
 
 		
 	}

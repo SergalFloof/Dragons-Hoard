@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.gui.database;
+package dragonshoard.forestry.arboriculture.gui.database;
 
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;

@@ -1,13 +1,9 @@
 
-package dragonshoard.binnie.extratrees.gui.database;
-
-import dragonshoard.binnie.extratrees.ExtraTrees;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
+package dragonshoard.forestry.arboriculture.gui.database;
 
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
@@ -28,7 +24,7 @@ import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.utils.Translator;
-
+import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -43,7 +39,11 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
         return new WindowArboristDatabase(player, side, master);
     }
 
-    private WindowArboristDatabase(Player player, Dist side, boolean master) {
+    public WindowArboristDatabase(
+	        Player player,
+	        Dist side,
+	        boolean master
+	) {
         super(
                 player,
                 side,
@@ -137,9 +137,11 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
                     ControlListBox<ItemStack> controlListBox =
                             new ModeControlListBox(modePage, area);
 
-                    List<ItemStack> planks = WoodManager.getAllPlankTypes()
-                            .stream()
-                            .map(IDesignMaterial::getStack)
+                    List<ItemStack> planks = java.util.Arrays.stream(
+                            CarpentryWoodMaterial.values()
+                    )
+                            .map(CarpentryWoodMaterial::getStack)
+                            .filter(stack -> !stack.isEmpty())
                             .toList();
 
                     controlListBox.setOptions(planks);
@@ -177,7 +179,7 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
 
     @Override
     protected String getModId() {
-        return ExtraTrees.instance.getModId();
+        return Constants.EXTRA_TREES_MOD_ID;
     }
 
     @Override
