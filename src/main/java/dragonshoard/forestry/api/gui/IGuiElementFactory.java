@@ -2,8 +2,8 @@ package dragonshoard.forestry.api.gui;
 
 import javax.annotation.Nullable;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
@@ -18,7 +18,7 @@ import dragonshoard.forestry.api.gui.style.ITextStyle;
 /**
  * A helper interface to create gui elements.
  */
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public interface IGuiElementFactory {
 
 	IGeneticAnalyzer createAnalyzer(IWindowElement window, int xPos, int yPos, boolean rightBoarder, IGeneticAnalyzerProvider provider);

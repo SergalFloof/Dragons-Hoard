@@ -1,7 +1,7 @@
 package dragonshoard.forestry.api.core.gui;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
@@ -53,10 +53,10 @@ public interface IWidget {
 
 	void setColor(int color);
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void render(int guiWidth, int guiHeight);
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void updateClient();
 
 	void show();
@@ -128,6 +128,6 @@ public interface IWidget {
 	 */
 	boolean hasAttribute(IWidgetAttribute attribute);
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void onRender(RenderStage stage, int guiWidth, int guiHeight);
 }

@@ -2,8 +2,8 @@ package dragonshoard.forestry.book.gui.elements;
 
 import java.util.Collection;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
@@ -12,7 +12,7 @@ import dragonshoard.forestry.api.gui.GuiElementAlignment;
 import dragonshoard.forestry.book.gui.GuiForesterBook;
 import dragonshoard.forestry.core.gui.Drawable;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class MutationElement extends SelectionElement<IMutation> {
 	private static final Drawable SLOT = new Drawable(GuiForesterBook.TEXTURE, 0, 223, 18, 18);
 	private static final Drawable MUTATION_PLUS = new Drawable(GuiForesterBook.TEXTURE, 0, 241, 15, 15);

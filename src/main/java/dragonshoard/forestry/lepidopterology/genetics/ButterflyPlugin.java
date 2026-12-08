@@ -7,8 +7,8 @@ import java.util.Map;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.genetics.DatabaseMode;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
@@ -20,7 +20,7 @@ import dragonshoard.forestry.core.genetics.analyzer.MutationsTab;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.registration.ItemRegistration;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class ButterflyPlugin extends DatabasePlugin<IButterfly> {
 	public static final ButterflyPlugin INSTANCE = new ButterflyPlugin();
 

@@ -1,7 +1,7 @@
 package dragonshoard.forestry.climatology.network;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.climatology.network.packets.PacketSelectClimateTargeted;
 import dragonshoard.forestry.core.network.IPacketRegistry;
@@ -14,7 +14,7 @@ public class PacketRegistryClimatology implements IPacketRegistry {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void registerPacketsClient() {
 	}
 }

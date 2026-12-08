@@ -4,8 +4,8 @@ package dragonshoard.forestry.genetics.genetics;
 import dragonshoard.forestry.api.core.genetics.IGene;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -14,7 +14,7 @@ public interface IGeneItem {
 	@Nullable
 	ISpeciesRoot getSpeciesRoot();
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void getInfo(List<String> info);
 
 	int getColor(int renderPass);

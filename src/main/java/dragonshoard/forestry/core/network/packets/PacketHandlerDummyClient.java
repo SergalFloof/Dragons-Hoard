@@ -5,13 +5,13 @@ import java.io.IOException;
 
 import net.minecraft.world.entity.player.Player;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class PacketHandlerDummyClient extends PacketHandlerDummy implements IForestryPacketHandlerClient {
 
     public static final PacketHandlerDummyClient INSTANCE = new PacketHandlerDummyClient();

@@ -2,8 +2,8 @@ package dragonshoard.forestry.api.core;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface IErrorState {
 
@@ -15,13 +15,13 @@ public interface IErrorState {
 
 	String getUnlocalizedHelp();
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void registerSprite();
 
 	/**
 	 * Sprite registered to the Gui Texture Map at {@link ITextureManager}
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	TextureAtlasSprite getSprite();
 
 }

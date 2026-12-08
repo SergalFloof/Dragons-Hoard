@@ -6,8 +6,8 @@ import java.io.IOException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.climate.IClimateListener;
 import dragonshoard.forestry.api.climate.IClimateState;
@@ -39,7 +39,7 @@ public class PacketClimateListenerUpdate extends ForestryPacket implements IFore
         return PacketIdClient.CLIMATE_LISTENER_UPDATE;
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class Handler implements IForestryPacketHandlerClient {
 
         @Override

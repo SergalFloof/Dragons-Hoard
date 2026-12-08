@@ -11,8 +11,8 @@ import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 class ControlBreedingProgress extends Control {
 	private static final Texture Progress = new StandardTexture(80, 22, 4, 4, CraftGUITextureSheet.CONTROLS);
@@ -26,7 +26,7 @@ class ControlBreedingProgress extends Control {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		CraftGUI.RENDER.texture(CraftGUITexture.PANEL_BLACK, this.getArea());
 		final IArea area = this.getArea().inset(1);

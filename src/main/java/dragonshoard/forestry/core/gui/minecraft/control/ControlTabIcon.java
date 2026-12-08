@@ -5,8 +5,8 @@ import dragonshoard.forestry.core.gui.controls.tab.ControlTabBar;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.genetics.IItemStackRepresentitive;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlTabIcon<T> extends ControlTab<T> {
 	private final ControlItemDisplay item;
@@ -25,7 +25,7 @@ public class ControlTabIcon<T> extends ControlTab<T> {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onUpdateClient() {
 		super.onUpdateClient();
 		this.item.setItemStack(this.getItemStack());

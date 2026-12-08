@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.resource.stylesheet;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,13 +16,13 @@ public class StyleSheet implements IStyleSheet {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public boolean hasTexture(Object key) {
 		return this.textures.containsKey(key.toString());
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public Texture getTexture(Object key) {
 		return this.textures.get(key.toString());
 	}

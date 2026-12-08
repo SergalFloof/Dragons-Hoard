@@ -12,8 +12,8 @@ import binnie.extratrees.ExtraTrees;
 import binnie.extratrees.machines.lumbermill.LumbermillMachine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
@@ -41,7 +41,7 @@ public class WindowLumbermill extends Window {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void initialiseClient() {
 		this.setTitle(Machine.getMachine(this.getInventory()).getPackage().getDisplayName());
 		new ControlSlot.Builder(this, 42, 43).assign(LumbermillMachine.SLOT_LOG);

@@ -4,8 +4,8 @@ import binnie.core.gui.geometry.Area;
 import binnie.core.gui.geometry.Border;
 import binnie.core.resource.IBinnieTexture;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class StandardTexture extends Texture {
 	public StandardTexture(final int u, final int v, final int w, final int h, final IBinnieTexture textureFile) {
@@ -16,7 +16,7 @@ public class StandardTexture extends Texture {
 		super(new Area(u, v, w, h), Border.ZERO, new Border(padding), textureFile);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public ResourceLocation getTexture() {
 		return this.getResourceLocation();
 	}

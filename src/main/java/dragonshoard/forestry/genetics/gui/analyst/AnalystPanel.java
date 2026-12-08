@@ -9,8 +9,8 @@ import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollBar;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class AnalystPanel extends Panel {
 	public AnalystPanel(WindowAnalyst window) {
@@ -25,7 +25,7 @@ public class AnalystPanel extends Panel {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		RenderUtil.drawGradientRect(getArea(), 1157627903, 1728053247);
 		super.onRenderBackground(guiWidth, guiHeight);
@@ -37,7 +37,7 @@ public class AnalystPanel extends Panel {
 		}
 
 		@Override
-		@SideOnly(Side.CLIENT)
+		@OnlyIn(Dist.CLIENT)
 		public void onRenderBackground(int guiWidth, int guiHeight) {
 			if (getContent() == null) {
 				return;
@@ -56,7 +56,7 @@ public class AnalystPanel extends Panel {
 		}
 
 		@Override
-		@SideOnly(Side.CLIENT)
+		@OnlyIn(Dist.CLIENT)
 		public void onRenderBackground(int guiWidth, int guiHeight) {
 			if (!isEnabled()) {
 				return;
@@ -75,7 +75,7 @@ public class AnalystPanel extends Panel {
 		}
 
 		@Override
-		@SideOnly(Side.CLIENT)
+		@OnlyIn(Dist.CLIENT)
 		public void onRenderBackground(int guiWidth, int guiHeight) {
 			if (getContent() == null) {
 				return;
@@ -94,7 +94,7 @@ public class AnalystPanel extends Panel {
 		}
 
 		@Override
-		@SideOnly(Side.CLIENT)
+		@OnlyIn(Dist.CLIENT)
 		public void onRenderBackground(int guiWidth, int guiHeight) {
 			if (!isEnabled()) {
 				return;

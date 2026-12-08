@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.sounds.SoundSource;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
@@ -73,7 +73,7 @@ public class PacketFXSignal extends ForestryPacket implements IForestryPacketCli
         return PacketIdClient.FX_SIGNAL;
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class Handler implements IForestryPacketHandlerClient {
 
         @Override

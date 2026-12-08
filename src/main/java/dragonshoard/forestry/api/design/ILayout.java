@@ -1,8 +1,8 @@
 package dragonshoard.forestry.api.design;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface ILayout {
 	IPattern getPattern();
@@ -19,9 +19,9 @@ public interface ILayout {
 
 	ILayout invert();
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	TextureAtlasSprite getPrimarySprite(IDesignSystem system);
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	TextureAtlasSprite getSecondarySprite(IDesignSystem system);
 }

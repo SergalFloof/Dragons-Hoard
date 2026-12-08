@@ -25,8 +25,8 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import org.lwjgl.opengl.GL11;
 
 public class ControlLumbermillProgress extends ControlProgressBase {
@@ -52,7 +52,7 @@ public class ControlLumbermillProgress extends ControlProgressBase {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderForeground(int guiWidth, int guiHeight) {
 		GlStateManager.disableLighting();
 		final int sawX = (int) (63 * this.progress);
@@ -101,7 +101,7 @@ public class ControlLumbermillProgress extends ControlProgressBase {
 		CraftGUI.RENDER.texture(ControlLumbermillProgress.SAW_2, new Point(sawX + 2, -8 + Math.round(6 * (float) Math.sin(this.animation))));
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	private TextureAtlasSprite getWoodSprite(ItemStack stack) {
 		Minecraft mc = Minecraft.getMinecraft();
 		RenderItem renderItem = Minecraft.getMinecraft().getRenderItem();

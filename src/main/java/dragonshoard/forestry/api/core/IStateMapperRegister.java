@@ -1,7 +1,7 @@
 package dragonshoard.forestry.api.core;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
  * @deprecated TODO Remove in 1.13: Not needed in the api
@@ -9,7 +9,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @Deprecated
 public interface IStateMapperRegister {
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void registerStateMapper();
 
 }

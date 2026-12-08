@@ -2,8 +2,8 @@ package dragonshoard.forestry.book.data.content;
 
 import javax.annotation.Nullable;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.book.BookContent;
 import dragonshoard.forestry.api.gui.IElementGroup;
@@ -15,7 +15,7 @@ import dragonshoard.forestry.book.gui.elements.CarpenterElement;
 /**
  * A book content that displays a carpenter recipe.
  */
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class CarpenterContent extends BookContent<CraftingData> {
 
 	@Nullable

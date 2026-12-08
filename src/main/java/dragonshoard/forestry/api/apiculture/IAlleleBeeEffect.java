@@ -1,7 +1,7 @@
 package dragonshoard.forestry.api.apiculture;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.genetics.IAlleleEffect;
 import dragonshoard.forestry.api.genetics.IEffectData;
@@ -26,7 +26,7 @@ public interface IAlleleBeeEffect extends IAlleleEffect {
 	 * @param housing    {@link IBeeHousing} the bee currently resides in.
 	 * @return storedData, may have been manipulated.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	IEffectData doFX(IBeeGenome genome, IEffectData storedData, IBeeHousing housing);
 
 }

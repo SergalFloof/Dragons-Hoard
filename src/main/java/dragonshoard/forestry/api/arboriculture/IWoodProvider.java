@@ -4,8 +4,8 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.ITextureManager;
 
@@ -14,13 +14,13 @@ import dragonshoard.forestry.api.core.ITextureManager;
  */
 @Deprecated
 public interface IWoodProvider {
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void registerSprites(Item item, ITextureManager manager);
 
 	/**
 	 * @return The texture sprite of the wood.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	TextureAtlasSprite getSprite(boolean isTop);
 
 	/**

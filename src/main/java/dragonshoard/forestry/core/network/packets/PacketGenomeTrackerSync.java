@@ -7,8 +7,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.ForestryEvent;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -41,7 +41,7 @@ public class PacketGenomeTrackerSync extends ForestryPacket
         data.writeNbt(nbt);
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class Handler implements IForestryPacketHandlerClient {
 
         @Override

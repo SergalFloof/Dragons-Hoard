@@ -1,13 +1,13 @@
 package dragonshoard.forestry.core.gui.resource.stylesheet;
 
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface IStyleSheet {
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	boolean hasTexture(Object key);
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	Texture getTexture(Object key);
 }

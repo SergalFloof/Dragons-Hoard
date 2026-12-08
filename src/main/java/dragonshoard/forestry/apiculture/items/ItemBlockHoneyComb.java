@@ -2,8 +2,8 @@ package dragonshoard.forestry.apiculture.items;
 
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.core.items.IColoredItem;
@@ -15,7 +15,7 @@ public class ItemBlockHoneyComb extends ItemBlockForestry<BlockHoneyComb> implem
 		super(block);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public int getColorFromItemstack(ItemStack stack, int tintIndex) {
 		int meta = stack.getDamageValue();

@@ -6,8 +6,8 @@ import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.controls.core.IControlValue;
 import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlOption<T> extends Control implements IControlValue<T> {
 	private T value;
@@ -45,7 +45,7 @@ public class ControlOption<T> extends Control implements IControlValue<T> {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderForeground(int guiWidth, int guiHeight) {
 		if (this.isCurrentSelection()) {
 			CraftGUI.RENDER.texture(CraftGUITexture.OUTLINE, this.getArea());

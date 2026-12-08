@@ -4,8 +4,8 @@ import java.util.Set;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.climate.IClimateManager;
 import dragonshoard.forestry.api.farming.IFarmRegistry;
@@ -42,10 +42,10 @@ public class ForestryAPI {
 	/**
 	 * A {@link ITextureManager} needed for some things in the API.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public static ITextureManager textureManager;
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public static IModelManager modelManager;
 
 	/**

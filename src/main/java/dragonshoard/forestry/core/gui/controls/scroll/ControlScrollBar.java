@@ -7,8 +7,8 @@ import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlScrollBar extends Control {
 	protected final IControlScrollable scrollable;
@@ -59,7 +59,7 @@ public class ControlScrollBar extends Control {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		final Area renderArea = this.getRenderArea();
 		Object texture = CraftGUITexture.SCROLL_DISABLED;

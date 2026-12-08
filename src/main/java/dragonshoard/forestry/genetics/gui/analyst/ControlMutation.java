@@ -10,8 +10,8 @@ import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public abstract class ControlMutation extends Control {
 	protected final IMutation mutation;
@@ -48,7 +48,7 @@ public abstract class ControlMutation extends Control {
 		return EnumColor.DARK_RED;
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	protected void drawSprite(ForestrySprite sprite) {
 		RenderUtil.drawSprite(new Point(14, 0), sprite.getSprite());
 	}

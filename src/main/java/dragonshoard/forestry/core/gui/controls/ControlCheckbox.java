@@ -11,8 +11,8 @@ import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ControlCheckbox extends Control implements IControlValue<Boolean> {
 	private boolean value;
@@ -49,7 +49,7 @@ public class ControlCheckbox extends Control implements IControlValue<Boolean> {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		Object texture = this.getValue() ? CraftGUITexture.CHECKBOX_CHECKED : CraftGUITexture.CHECKBOX;
 		if (this.isMouseOver()) {

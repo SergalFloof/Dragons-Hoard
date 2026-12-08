@@ -5,8 +5,8 @@ import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.ILayout;
 import dragonshoard.forestry.api.design.IPattern;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public enum EnumPattern implements IPattern {
 	Blank,
@@ -361,7 +361,7 @@ public enum EnumPattern implements IPattern {
 		setupEdgedPattern(l, t, r, b);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public TextureAtlasSprite getPrimarySprite(IDesignSystem system) {
 		return system.getPrimarySprite(this);
@@ -372,7 +372,7 @@ public enum EnumPattern implements IPattern {
 		pattern.horizontalFlip = Layout.get(this, inverted);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public TextureAtlasSprite getSecondarySprite(IDesignSystem system) {
 		return system.getSecondarySprite(this);

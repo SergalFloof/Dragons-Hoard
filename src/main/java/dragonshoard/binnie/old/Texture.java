@@ -7,8 +7,8 @@ import binnie.core.gui.geometry.Area;
 import binnie.core.gui.geometry.Border;
 import binnie.core.resource.IBinnieTexture;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class Texture implements ITexture {
 	private final Area area;
@@ -34,7 +34,7 @@ public class Texture implements ITexture {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public ResourceLocation getResourceLocation() {
 		return this.binnieTexture.getTexture().getResourceLocation();
 	}

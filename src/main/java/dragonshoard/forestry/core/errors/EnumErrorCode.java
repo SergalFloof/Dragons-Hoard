@@ -3,8 +3,8 @@ package dragonshoard.forestry.core.errors;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.IErrorState;
@@ -85,7 +85,7 @@ public enum EnumErrorCode implements IErrorState {
 
 	private final String name;
 	private final String iconName;
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	private TextureAtlasSprite texture;
 
 	EnumErrorCode(String name) {
@@ -108,14 +108,14 @@ public enum EnumErrorCode implements IErrorState {
 	}
 
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public void registerSprite() {
 		ResourceLocation location = new ResourceLocation(Constants.ASSETS, "gui/errors/" + iconName);
 		texture = TextureManagerForestry.getInstance().registerGuiSprite(location);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public TextureAtlasSprite getSprite() {
 		return texture;

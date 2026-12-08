@@ -2,15 +2,15 @@ package dragonshoard.forestry.api.core.gui;
 
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public interface ITexture {
 	IArea getArea();
 
 	IBorder getBorder();
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	ResourceLocation getResourceLocation();
 
 	IBorder getTotalPadding();

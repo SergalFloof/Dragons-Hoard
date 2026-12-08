@@ -9,10 +9,10 @@ import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
 
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 class ControlSpeciesBoxOption extends ControlTextOption<IAlleleSpecies> {
 	private final ControlIndividualDisplay controlBee;
 

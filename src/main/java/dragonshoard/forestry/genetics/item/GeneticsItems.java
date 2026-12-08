@@ -4,8 +4,8 @@ import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.List;
 
@@ -36,7 +36,7 @@ public enum GeneticsItems implements IItemMiscProvider {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void addInformation(final List<String> tooltip) {
 	}
 

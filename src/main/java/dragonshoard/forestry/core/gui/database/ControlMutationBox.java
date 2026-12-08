@@ -8,6 +8,8 @@ import dragonshoard.forestry.core.gui.controls.listbox.ControlListBox;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 
 import javax.annotation.Nullable;
+
+import java.util.ArrayList;
 import java.util.List;
 
 class ControlMutationBox extends ControlListBox<IMutation> {
@@ -36,7 +38,8 @@ class ControlMutationBox extends ControlListBox<IMutation> {
 				if (this.type == Type.Resultant) {
 					this.setOptions(system.getResultantMutations(species));
 				} else {
-					final List<IMutation> mutations = system.getFurtherMutations(species);
+					final List<IMutation> mutations =
+					        new ArrayList<>(system.getFurtherMutations(species));
 					int i = 0;
 					while (i < mutations.size()) {
 						final IMutation mutation = mutations.get(i);

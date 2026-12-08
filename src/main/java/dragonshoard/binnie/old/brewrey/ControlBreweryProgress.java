@@ -17,8 +17,8 @@ import binnie.extratrees.machines.brewery.BreweryLogic;
 import binnie.extratrees.machines.brewery.recipes.BreweryRecipeManager;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import org.lwjgl.opengl.GL11;
 
 import java.util.Collections;
@@ -34,7 +34,7 @@ public class ControlBreweryProgress extends ControlProgressBase {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		CraftGUI.RENDER.texture(BREWERY, Point.ZERO);
 		final BreweryLogic logic = Machine.getInterface(BreweryLogic.class, Window.get(this).getInventory());

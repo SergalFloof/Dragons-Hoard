@@ -9,10 +9,10 @@ import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.events.EventMouse;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public abstract class Dialog extends Control {
 	public Dialog(final IWidget parent, final int w, final int h) {
 		super(parent, (parent.getWidth() - w) / 2, (parent.getHeight() - h) / 2, w, h);
@@ -27,7 +27,7 @@ public abstract class Dialog extends Control {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		RenderUtil.drawGradientRect(this.getArea().outset(400), -1442840576, -1442840576);
 		CraftGUI.RENDER.texture(CraftGUITexture.WINDOW, this.getArea());

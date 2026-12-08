@@ -7,8 +7,8 @@ import java.util.Map;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ITree;
@@ -22,7 +22,7 @@ import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 //TODO: Add support for the alyzer
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class TreePlugin extends DatabasePlugin<ITree> {
 	public static final TreePlugin INSTANCE = new TreePlugin();
 	protected final Map<String, ItemStack> iconStacks = new HashMap<>();

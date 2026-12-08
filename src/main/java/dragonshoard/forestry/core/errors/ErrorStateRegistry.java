@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.core.IErrorState;
@@ -73,7 +73,7 @@ public class ErrorStateRegistry implements IErrorStateRegistry {
 		return new ErrorLogic();
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public static void initSprites() {
 		for (IErrorState code : states.values()) {
 			code.registerSprite();

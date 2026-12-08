@@ -10,8 +10,8 @@ import dragonshoard.forestry.core.gui.events.EventButtonClicked;
 import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
@@ -55,7 +55,7 @@ public class ControlButton extends Control {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		Object texture = CraftGUITexture.BUTTON_DISABLED;
 		if (this.isMouseOver()) {

@@ -4,10 +4,10 @@ import com.google.gson.JsonObject;
 
 import java.util.Map;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class BlockData {
 	public int[] pos;
 	public int[] endPos;

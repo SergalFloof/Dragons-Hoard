@@ -6,8 +6,8 @@ import java.util.Map;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -20,7 +20,7 @@ import dragonshoard.forestry.core.genetics.analyzer.MutationsTab;
 import dragonshoard.forestry.core.genetics.analyzer.ProductsTab;
 import dragonshoard.forestry.registration.ItemRegistration;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class BeePlugin extends DatabasePlugin<IBee> {
 	public static final BeePlugin INSTANCE = new BeePlugin();
 

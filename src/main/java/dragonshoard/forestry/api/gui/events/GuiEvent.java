@@ -1,12 +1,12 @@
 package dragonshoard.forestry.api.gui.events;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.gui.IGuiElement;
 import dragonshoard.forestry.api.gui.IWindowElement;
 
-@SideOnly(Side.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class GuiEvent extends GuiElementEvent {
 	private GuiEvent(IGuiElement origin) {
 		super(origin);

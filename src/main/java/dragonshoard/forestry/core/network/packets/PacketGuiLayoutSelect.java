@@ -6,8 +6,8 @@ import java.io.IOException;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -36,7 +36,7 @@ public class PacketGuiLayoutSelect extends ForestryPacket implements IForestryPa
         data.writeUtf(layoutUid);
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class Handler implements IForestryPacketHandlerClient {
 
         @Override

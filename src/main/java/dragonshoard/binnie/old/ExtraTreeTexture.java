@@ -5,8 +5,8 @@ import binnie.core.resource.BinnieResource;
 import binnie.core.resource.IBinnieTexture;
 import binnie.core.resource.ResourceType;
 import binnie.extratrees.ExtraTrees;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 
@@ -16,7 +16,7 @@ public enum ExtraTreeTexture implements IBinnieTexture {
 	private final String texture;
 	private final ResourceType type;
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Nullable
 	private BinnieResource resource;
 
@@ -26,7 +26,7 @@ public enum ExtraTreeTexture implements IBinnieTexture {
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BinnieResource getTexture() {
 		if (resource == null) {
 			resource = Binnie.RESOURCE.getPNG(ExtraTrees.instance, this.type, this.texture);

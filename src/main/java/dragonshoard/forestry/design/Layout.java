@@ -4,8 +4,8 @@ import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.ILayout;
 import dragonshoard.forestry.api.design.IPattern;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class Layout implements ILayout {
 	private final IPattern pattern;
@@ -58,13 +58,13 @@ public class Layout implements ILayout {
 		return this.newLayout(this.pattern.getHorizontalFlip().rotateLeft().rotateLeft());
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public TextureAtlasSprite getPrimarySprite(IDesignSystem system) {
 		return this.inverted ? this.pattern.getSecondarySprite(system) : this.pattern.getPrimarySprite(system);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	@Override
 	public TextureAtlasSprite getSecondarySprite(IDesignSystem system) {
 		return this.inverted ? this.pattern.getPrimarySprite(system) : this.pattern.getSecondarySprite(system);

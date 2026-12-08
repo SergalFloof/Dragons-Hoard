@@ -40,8 +40,8 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -108,7 +108,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 		return (T) widget.getTopParent();
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void getTooltip(final Tooltip tooltip, ITooltipFlag tooltipFlag) {
 		final Deque<IWidget> queue = this.calculateMousedOverWidgets();
 		while (!queue.isEmpty()) {
@@ -171,7 +171,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 		(this.title = new ControlTextCentered(this, 12, title)).setColor(4210752);
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public final GuiCraftGUI getGui() {
 		Preconditions.checkState(this.gui != null, "tried to get gui on server-side, should not be possible");
 		return this.gui;
@@ -185,7 +185,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 		return this.windowInventory;
 	}
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public final void initGui() {
 		if (this.hasBeenInitialised) {
 			return;
@@ -205,7 +205,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 	/**
 	 * Initialise the window on the client side.
 	 */
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public abstract void initialiseClient();
 
 	/**
@@ -215,7 +215,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onRenderBackground(int guiWidth, int guiHeight) {
 		RenderUtil.setColour(0xffffff);
 		if (this.getBackground1() != null) {
@@ -229,7 +229,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 	}
 
 	@Override
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public void onUpdateClient() {
 		super.onUpdateClient();
 		ControlSlot.highlighting.get(EnumHighlighting.HELP).clear();
@@ -323,7 +323,7 @@ public abstract class Window extends TopLevelWidget implements INetwork.ReceiveG
 		}
 
 		@Override
-		@SideOnly(Side.CLIENT)
+		@OnlyIn(Dist.CLIENT)
 		public BinnieResource getTexture() {
 			return Binnie.RESOURCE.getPNG(window.getModId(), ResourceType.GUI, window.getBackgroundTextureName() + ((i == 1) ? "" : i));
 		}

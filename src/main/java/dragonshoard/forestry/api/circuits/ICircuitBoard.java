@@ -2,19 +2,19 @@ package dragonshoard.forestry.api.circuits;
 
 import java.util.List;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.INbtWritable;
 
 public interface ICircuitBoard extends INbtWritable {
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	int getPrimaryColor();
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	int getSecondaryColor();
 
-	@SideOnly(Side.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	void addTooltip(List<String> list);
 
 	void onInsertion(Object tile);

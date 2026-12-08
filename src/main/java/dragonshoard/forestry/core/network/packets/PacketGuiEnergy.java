@@ -6,8 +6,8 @@ import java.io.IOException;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.core.gui.ContainerTile;
 import dragonshoard.forestry.core.network.ForestryPacket;
@@ -37,7 +37,7 @@ public class PacketGuiEnergy extends ForestryPacket implements IForestryPacketCl
         data.writeVarInt(value);
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static class Handler implements IForestryPacketHandlerClient {
 
         @Override
