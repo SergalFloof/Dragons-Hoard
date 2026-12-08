@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "forestry:block/wood/planks.alder",
+    "side": "forestry:block/wood/planks.alder",
+    "top": "forestry:block/wood/planks.alder",
+    "bottom": "forestry:block/wood/planks.alder"
+  }
+}

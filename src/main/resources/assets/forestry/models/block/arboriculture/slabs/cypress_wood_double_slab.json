@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "particle": "forestry:block/wood/planks.cypress",
+    "all": "forestry:block/wood/planks.cypress"
+  }
+}

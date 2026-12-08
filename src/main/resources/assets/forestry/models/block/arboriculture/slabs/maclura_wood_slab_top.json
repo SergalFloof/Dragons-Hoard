@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "forestry:block/wood/planks.maclura",
+    "side": "forestry:block/wood/planks.maclura",
+    "top": "forestry:block/wood/planks.maclura",
+    "bottom": "forestry:block/wood/planks.maclura"
+  }
+}

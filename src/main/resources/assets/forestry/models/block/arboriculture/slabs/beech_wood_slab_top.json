@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "forestry:block/wood/planks.beech",
+    "side": "forestry:block/wood/planks.beech",
+    "top": "forestry:block/wood/planks.beech",
+    "bottom": "forestry:block/wood/planks.beech"
+  }
+}

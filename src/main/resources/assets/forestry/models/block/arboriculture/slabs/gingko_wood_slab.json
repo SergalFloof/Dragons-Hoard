@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "forestry:block/wood/planks.gingko",
+    "side": "forestry:block/wood/planks.gingko",
+    "top": "forestry:block/wood/planks.gingko",
+    "bottom": "forestry:block/wood/planks.gingko"
+  }
+}
