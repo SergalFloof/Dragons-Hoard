@@ -4,6 +4,8 @@ package dragonshoard.forestry.core.utils;
 import java.util.Collections;
 import java.util.List;
 
+import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -118,8 +120,26 @@ public final class OreDictUtil {
     public static final String GRAIN_CORN = "seedCorn";
     public static final String GRAIN_ROASTED = "seedRoasted";
     public static final String HOPS = "cropHops";
+    
+    private static ItemStack getLegacyBreweryItem(String name) {
+        return switch (name) {
+            case GRAIN_BARLEY -> FactoryItems.GRAIN_BARLEY.get(1);
+            case GRAIN_WHEAT -> FactoryItems.GRAIN_WHEAT.get(1);
+            case GRAIN_RYE -> FactoryItems.GRAIN_RYE.get(1);
+            case GRAIN_CORN -> FactoryItems.GRAIN_CORN.get(1);
+            case GRAIN_ROASTED -> FactoryItems.GRAIN_ROASTED.get(1);
+            case HOPS -> new ItemStack(ItemRegistration.HOPS.get());
+            default -> ItemStack.EMPTY;
+        };
+    }
 
     public static List<ItemStack> getOres(String tagName) {
+        ItemStack breweryItem = getLegacyBreweryItem(tagName);
+
+        if (!breweryItem.isEmpty()) {
+            return Collections.singletonList(breweryItem);
+        }
+
         TagKey<Item> tag = getItemTag(tagName);
 
         if (tag == null) {
@@ -142,6 +162,14 @@ public final class OreDictUtil {
     public static boolean hasOreName(ItemStack itemStack, String tagName) {
         if (itemStack.isEmpty()) {
             return false;
+        }
+
+        ItemStack breweryItem = getLegacyBreweryItem(tagName);
+
+        if (!breweryItem.isEmpty()) {
+            return itemStack.getItem() == breweryItem.getItem()
+                    && itemStack.getDamageValue()
+                    == breweryItem.getDamageValue();
         }
 
         TagKey<Item> tag = getItemTag(tagName);

@@ -5,14 +5,26 @@ import com.google.common.base.Preconditions;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
+import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
+import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.modules.ForestryModule;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.food.items.ItemRegistryFood;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
+import dragonshoard.forestry.registration.ItemRegistration;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 import dragonshoard.forestry.core.fluids.DrinkManager;
+import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
+import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.factory.machines.distillery.DistilleryLogic;
 import dragonshoard.forestry.food.drinks.DrinkLiquid;
+import dragonshoard.forestry.food.drinks.GlasswareType;
 import dragonshoard.forestry.food.drinks.ICocktailIngredientProvider;
 import dragonshoard.forestry.food.fluids.Alcohol;
 import dragonshoard.forestry.food.fluids.Cocktail;
@@ -62,4 +74,323 @@ public class ModuleFood extends BlankForestryModule {
     void registerLiquids(L[] liquids) {
         Cocktail.registerIngredients(liquids);
     }
+    
+
+@Override
+public void doInit() {
+    // Glassware crafting recipes
+    if (ForestryAPI.moduleManager.isModuleEnabled(
+            "forestry", "apiculture")) {
+
+        ItemStack wax = new ItemStack(ItemRegistration.BEESWAX.get());
+        ItemStack waxCast = new ItemStack(ItemRegistration.WAX_CAST.get());
+
+        for (GlasswareType glasswareType : GlasswareType.values()) {
+            ItemStack result = ItemRegistration.DRINK.get()
+                    .getStack(glasswareType, null, 8);
+
+            Object[] recipe =
+                    glasswareType.getRecipePattern(wax.getItem());
+
+            RecipeManagers.fabricatorManager.addRecipe(
+                    waxCast,
+                    Fluids.GLASS.getFluid(
+                            glasswareType.getRecipeGlassCost()
+                    ),
+                    result,
+                    recipe
+            );
+        }
+    }
+
+    // Brewery recipes
+    IBreweryManager breweryManager = RecipeManagers.breweryManager;
+
+    if (breweryManager != null) {
+        for (Alcohol alcohol : Alcohol.values()) {
+            for (IFluidDefinition fermentLiquid
+                    : alcohol.getFermentationLiquid()) {
+
+                FluidStack fluid = fermentLiquid.get();
+
+                if (!fluid.isEmpty()) {
+                    breweryManager.addRecipe(
+                            fluid,
+                            alcohol.getType().get()
+                    );
+                }
+            }
+        }
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_BARLEY,
+                Alcohol.Ale.get(),
+                OreDictUtil.HOPS
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_BARLEY,
+                Alcohol.Lager.get(),
+                OreDictUtil.HOPS,
+                FactoryItems.LAGER_YEAST.get(1)
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_ROASTED,
+                Alcohol.Stout.get(),
+                OreDictUtil.HOPS
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_CORN,
+                Alcohol.CornBeer.get(),
+                OreDictUtil.HOPS
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_RYE,
+                Alcohol.RyeBeer.get(),
+                OreDictUtil.HOPS
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_WHEAT,
+                Alcohol.WheatBeer.get(),
+                OreDictUtil.HOPS
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_BARLEY,
+                Alcohol.Barley.get()
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_CORN,
+                Alcohol.Corn.get()
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_RYE,
+                Alcohol.Rye.get()
+        );
+
+        breweryManager.addGrainRecipe(
+                OreDictUtil.GRAIN_WHEAT,
+                Alcohol.Wheat.get()
+        );
+    }
+
+    // Distillery recipes
+    addDistillery(
+            Alcohol.Apple,
+            Spirit.AppleBrandy,
+            Spirit.AppleLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Pear,
+            Spirit.PearBrandy,
+            Spirit.PearLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Apricot,
+            Spirit.ApricotBrandy,
+            Spirit.ApricotLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Banana,
+            Spirit.FruitBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Cherry,
+            Spirit.CherryBrandy,
+            Spirit.CherryLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Elderberry,
+            Spirit.ElderberryBrandy,
+            Spirit.ElderberryLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Peach,
+            Spirit.FruitBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Plum,
+            Spirit.PlumBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Carrot,
+            Spirit.FruitBrandy,
+            Spirit.Vodka,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.WhiteWine,
+            Spirit.Brandy,
+            Spirit.Brandy,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.RedWine,
+            Spirit.Brandy,
+            Spirit.Brandy,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.SparklingWine,
+            Spirit.Brandy,
+            Spirit.Brandy,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Agave,
+            Spirit.Tequila,
+            Spirit.Tequila,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Potato,
+            Spirit.FruitBrandy,
+            Spirit.Vodka,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Citrus,
+            Spirit.CitrusBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Cranberry,
+            Spirit.FruitBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Pineapple,
+            Spirit.FruitBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Tomato,
+            Spirit.FruitBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Fruit,
+            Spirit.FruitBrandy,
+            Spirit.FruitLiquor,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Barley,
+            Spirit.Whiskey,
+            Spirit.Vodka,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Wheat,
+            Spirit.WheatWhiskey,
+            Spirit.Vodka,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Rye,
+            Spirit.RyeWhiskey,
+            Spirit.Vodka,
+            Spirit.NeutralSpirit
+    );
+
+    addDistillery(
+            Alcohol.Corn,
+            Spirit.CornWhiskey,
+            Spirit.Vodka,
+            Spirit.NeutralSpirit
+    );
+}
+
+private static void addDistillery(
+        IFluidDefinition source,
+        IFluidDefinition singleDistilled,
+        IFluidDefinition doubleDistilled,
+        IFluidDefinition tripleDistilled) {
+
+    int inputAmount = DistilleryLogic.INPUT_FLUID_AMOUNT;
+    int outputAmount1 = inputAmount * 4 / 5;
+    int outputAmount2 = inputAmount * 2 / 5;
+    int outputAmount3 = inputAmount / 5;
+
+    IDistilleryManager manager = RecipeManagers.distilleryManager;
+
+    manager.addRecipe(
+            source.get(inputAmount),
+            singleDistilled.get(outputAmount1),
+            0
+    );
+
+    manager.addRecipe(
+            source.get(inputAmount),
+            doubleDistilled.get(outputAmount2),
+            1
+    );
+
+    manager.addRecipe(
+            source.get(inputAmount),
+            tripleDistilled.get(outputAmount3),
+            2
+    );
+
+    manager.addRecipe(
+            singleDistilled.get(inputAmount),
+            doubleDistilled.get(outputAmount2),
+            0
+    );
+
+    manager.addRecipe(
+            singleDistilled.get(inputAmount),
+            tripleDistilled.get(outputAmount3),
+            1
+    );
+
+    manager.addRecipe(
+            doubleDistilled.get(inputAmount),
+            tripleDistilled.get(outputAmount2),
+            0
+    );
+}
+
 }
