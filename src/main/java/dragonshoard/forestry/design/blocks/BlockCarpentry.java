@@ -1,11 +1,10 @@
 
 package dragonshoard.forestry.design.blocks;
 
-import dragonshoard.binnie.extratrees.wood.planks.ExtraTreePlanks;
-import dragonshoard.binnie.extratrees.wood.planks.VanillaPlanks;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 import dragonshoard.forestry.design.carpentry.DesignSystem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
@@ -26,8 +25,8 @@ public class BlockCarpentry extends BlockDesign {
     public ItemStack getCreativeStack(final IDesign design) {
         return DesignHelper.getItemStack(
                 this,
-                ExtraTreePlanks.Apple,
-                VanillaPlanks.BIRCH,
+                CarpentryWoodMaterial.APPLE,
+                CarpentryWoodMaterial.BIRCH,
                 design
         );
     }

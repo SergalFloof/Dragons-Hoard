@@ -6,7 +6,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -26,9 +28,11 @@ import dragonshoard.forestry.core.circuits.Circuits;
 import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.fluids.ExtraTreeLiquid;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.EnumElectronTube;
 import dragonshoard.forestry.core.items.ItemElectronTube;
+import dragonshoard.forestry.core.items.ItemFruit;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryFluids;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
@@ -64,6 +68,9 @@ public final class FactoryRecipeRegistration {
 		registerMachineRecipes();
 		registerCircuitUpgradeRecipes();
 		registerCarpentryHammerRecipes();
+		registerFactoryMiscRecipes();
+		registerExtraTreeFruitPressRecipes();
+		registerExtraTreeSeedOilRecipes();
 	}
 
 	private static void registerFabricatorRecipes() {
@@ -354,6 +361,25 @@ public final class FactoryRecipeRegistration {
 						500
 						)
 				);
+		
+		// Spruce logs produce resin and wood pulp.
+		ItemStack spruceLog = TreeManager.woodAccess.getStack(
+		        EnumVanillaWoodType.SPRUCE,
+		        WoodBlockKind.LOG,
+		        false
+		);
+
+		FluidStack resin = ExtraTreeLiquid.Resin.get(50);
+
+		if (!spruceLog.isEmpty() && !resin.isEmpty()) {
+		    RecipeManagers.squeezerManager.addRecipe(
+		            10,
+		            spruceLog,
+		            resin,
+		            new ItemStack(ItemRegistration.WOOD_PULP.get()),
+		            50
+		    );
+		}
 
 		NonNullList<ItemStack> lavaResources = NonNullList.create();
 		lavaResources.add(coreItems.phosphor.getItemStack(2));
@@ -380,6 +406,217 @@ public final class FactoryRecipeRegistration {
 					);
 		}
 	}
+	
+	private static void registerExtraTreeSeedOilRecipes() {
+
+	    // Cherries
+	    addSeedOilRecipe(ItemFruit.EnumFruit.WILD_CHERRY, 20, 50, 5);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.SOUR_CHERRY, 20, 50, 3);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.BLACK_CHERRY, 20, 50, 5);
+
+	    // Nuts
+	    addSeedOilRecipe(ItemFruit.EnumFruit.ALMOND, 20, 80, 5);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.HAZELNUT, 20, 150, 5);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.BUTTERNUT, 20, 180, 5);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.BEECHNUT, 20, 100, 4);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.PECAN, 29, 50, 2);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.BRAZIL_NUT, 20, 20, 2);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.COCONUT, 20, 300, 25);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.ACORN, 20, 50, 3);
+
+	    // Other crops and spices
+	    addSeedOilRecipe(ItemFruit.EnumFruit.FIG, 20, 50, 3);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.OLIVE, 20, 50, 3);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.GINGKO_NUT, 20, 50, 5);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.COFFEE, 15, 20, 2);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.CLOVE, 10, 25, 2);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.NUTMEG, 20, 50, 10);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.ALLSPICE, 20, 50, 10);
+	    addSeedOilRecipe(ItemFruit.EnumFruit.STAR_ANISE, 10, 100, 10);
+	}
+
+	private static void addSeedOilRecipe(
+	        ItemFruit.EnumFruit fruit,
+	        int time,
+	        int oilAmount,
+	        int mulchChance
+	) {
+	    RecipeManagers.squeezerManager.addRecipe(
+	            time,
+	            fruit.getStack(),
+	            Fluids.SEED_OIL.getFluid(oilAmount),
+	            new ItemStack(ItemRegistration.MULCH.get()),
+	            mulchChance
+	    );
+	}
+	
+	private static void registerExtraTreeFruitPressRecipes() {
+	    if (RecipeManagers.fruitPressManager == null) {
+	        return;
+	    }
+
+	    // Apples and citrus
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CRABAPPLE.getStack(),
+	            Juice.Apple.get(150)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.ORANGE.getStack(),
+	            Juice.Orange.get(400)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.KUMQUAT.getStack(),
+	            Juice.Kumquat.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.LIME.getStack(),
+	            Juice.Lime.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.BLACKTHORN.getStack(),
+	            Juice.Blackthorn.get(50)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CHERRY_PLUM.getStack(),
+	            Juice.CherryPlum.get(100)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.APRICOT.getStack(),
+	            Juice.Apricot.get(150)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.GRAPEFRUIT.getStack(),
+	            Juice.Grapefruit.get(500)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.PEACH.getStack(),
+	            Juice.Peach.get(150)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.SATSUMA.getStack(),
+	            Juice.Orange.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.BUDDHA_HAND.getStack(),
+	            Juice.BuddhaHand.get(400)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CITRON.getStack(),
+	            Juice.Citron.get(400)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.FINGER_LIME.getStack(),
+	            Juice.Lime.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.KEY_LIME.getStack(),
+	            Juice.Lime.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.MANDERIN.getStack(),
+	            Juice.Orange.get(400)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.NECTARINE.getStack(),
+	            Juice.Peach.get(150)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.POMELO.getStack(),
+	            Juice.Pomelo.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.TANGERINE.getStack(),
+	            Juice.Orange.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.PEAR.getStack(),
+	            Juice.Pear.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.SAND_PEAR.getStack(),
+	            Juice.Pear.get(200)
+	    );
+
+	    // Tropical fruits
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.BANANA.getStack(),
+	            Juice.Banana.get(100)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.RED_BANANA.getStack(),
+	            Juice.Banana.get(100)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.PLANTAIN.getStack(),
+	            Juice.Banana.get(100)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.ELDERBERRY.getStack(),
+	            Juice.Elderberry.get(100)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.OSANGE_ORANGE.getStack(),
+	            Juice.OsangeOrange.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CASHEW.getStack(),
+	            Juice.Cashew.get(150)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.AVOCADO.getStack(),
+	            Juice.Avocado.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CHILLI.getStack(),
+	            Juice.Chilli.get(100)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.MANGO.getStack(),
+	            Juice.Mango.get(400)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.STARFRUIT.getStack(),
+	            Juice.Starfruit.get(300)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CANDLENUT.getStack(),
+	            Juice.Candlenut.get(50)
+	    );
+
+	    RecipeManagers.fruitPressManager.addRecipe(
+	            ItemFruit.EnumFruit.CRANBERRY.getStack(),
+	            Juice.Cranberry.get(50)
+	    );
+	}
 
 	private static void registerStillRecipes() {
 		FluidStack biomass =
@@ -391,6 +628,16 @@ public final class FactoryRecipeRegistration {
 				Fluids.BIO_ETHANOL.getFluid(
 						Constants.STILL_DESTILLATION_OUTPUT
 						);
+		FluidStack resin = ExtraTreeLiquid.Resin.get(5);
+		FluidStack turpentine = ExtraTreeLiquid.Turpentine.get(3);
+
+		if (!resin.isEmpty() && !turpentine.isEmpty()) {
+		    RecipeManagers.stillManager.addRecipe(
+		            25,
+		            resin,
+		            turpentine
+		    );
+		}
 
 		if (biomass != null && ethanol != null) {
 			RecipeManagers.stillManager.addRecipe(
@@ -573,18 +820,7 @@ public final class FactoryRecipeRegistration {
 				"###",
 				'#', OreDictUtil.LOG_WOOD
 				);
-		/*
-        RecipeManagers.carpenterManager.addRecipe(
-                50,
-                Fluids.SEED_OIL.getFluid(500),
-                ItemStack.EMPTY,
-                new ItemStack(coreBlocks.escritoire),
-                "#  ",
-                "###",
-                "# #",
-                '#', OreDictUtil.PLANK_WOOD
-        );
-		 */
+		
 		RecipeManagers.carpenterManager.addRecipe(
 				10,
 				Fluids.SEED_OIL.getFluid(100),
@@ -668,6 +904,15 @@ public final class FactoryRecipeRegistration {
 				'#', OreDictUtil.GEM_DIAMOND,
 				'Y', coreItems.sturdyCasing
 				);
+		// Wood wax
+		RecipeManagers.carpenterManager.addRecipe(
+		        25,
+		        ExtraTreeLiquid.Turpentine.get(50),
+		        ItemStack.EMPTY,
+		        FactoryItems.WOOD_WAX.get(4),
+		        "x",
+		        'x', new ItemStack(ItemRegistration.BEESWAX.get())
+		);
 
 		registerCircuitBoardRecipes(coreItems);
 
@@ -1202,6 +1447,112 @@ public final class FactoryRecipeRegistration {
 				Circuits.machineEfficiencyUpgrade1
 				);
 	}
+	
+
+private static void registerFactoryMiscRecipes() {
+
+    // Yeast
+    RecipeUtil.addRecipe(
+            "yeast",
+            FactoryItems.YEAST.get(8),
+            " m ",
+            "mbm",
+            'b', Items.BREAD,
+            'm', Blocks.BROWN_MUSHROOM
+    );
+
+    RecipeUtil.addRecipe(
+            "lager_yeast",
+            FactoryItems.LAGER_YEAST.get(8),
+            "mbm",
+            " m ",
+            'b', Items.BREAD,
+            'm', Blocks.BROWN_MUSHROOM
+    );
+
+    // Grain
+    RecipeUtil.addRecipe(
+            "grain_wheat",
+            FactoryItems.GRAIN_WHEAT.get(5),
+            " s ",
+            "sss",
+            " s ",
+            's', Items.WHEAT_SEEDS
+    );
+
+    RecipeUtil.addRecipe(
+            "grain_barley",
+            FactoryItems.GRAIN_BARLEY.get(3),
+            " s ",
+            "s  ",
+            " s ",
+            's', FactoryItems.GRAIN_WHEAT.get(1)
+    );
+
+    RecipeUtil.addRecipe(
+            "grain_corn",
+            FactoryItems.GRAIN_CORN.get(3),
+            " s ",
+            "  s",
+            " s ",
+            's', FactoryItems.GRAIN_WHEAT.get(1)
+    );
+
+    RecipeUtil.addRecipe(
+            "grain_rye",
+            FactoryItems.GRAIN_RYE.get(3),
+            "   ",
+            "s s",
+            " s ",
+            's', FactoryItems.GRAIN_WHEAT.get(1)
+    );
+
+    // Other factory materials
+    RecipeUtil.addRecipe(
+            "proven_gear",
+            FactoryItems.PROVEN_GEAR.get(1),
+            " s ",
+            "s s",
+            " s ",
+            's', ItemRegistration.IMPREGNATED_STICK.get()
+    );
+
+    RecipeUtil.addRecipe(
+            "glass_fitting",
+            FactoryItems.GLASS_FITTING.get(6),
+            "s s",
+            " i ",
+            "s s",
+            'i', Items.IRON_INGOT,
+            's', Items.STICK
+    );
+
+    // Grain roasting
+    RecipeUtil.addSmelting(
+            FactoryItems.GRAIN_WHEAT.get(1),
+            FactoryItems.GRAIN_ROASTED.get(1),
+            0.0F
+    );
+
+    RecipeUtil.addSmelting(
+            FactoryItems.GRAIN_BARLEY.get(1),
+            FactoryItems.GRAIN_ROASTED.get(1),
+            0.0F
+    );
+
+    RecipeUtil.addSmelting(
+            FactoryItems.GRAIN_CORN.get(1),
+            FactoryItems.GRAIN_ROASTED.get(1),
+            0.0F
+    );
+
+    RecipeUtil.addSmelting(
+            FactoryItems.GRAIN_RYE.get(1),
+            FactoryItems.GRAIN_ROASTED.get(1),
+            0.0F
+    );
+}
+
 
 	private static FluidStack water(int amount) {
 		return new FluidStack(

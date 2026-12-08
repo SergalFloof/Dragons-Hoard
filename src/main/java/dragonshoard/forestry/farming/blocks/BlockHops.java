@@ -83,10 +83,8 @@ public class BlockHops extends CropBlock {
             return below.is(this)
                     && below.getValue(HALF) == HopsHalf.DOWN;
         }
-
-        if (!(ItemRegistration.HOPS.get() instanceof IPlantable plantable)) {
-            return false;
-        }
+        
+        IPlantable plantable = ItemRegistration.HOPS.get();
 
         BlockPos soilPos = pos.below();
         BlockState soil = level.getBlockState(soilPos);

@@ -16,6 +16,7 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
@@ -163,6 +164,39 @@ public final class FluidRegistration {
 							1
 							)
 					);
+		}
+		
+		// Extra Trees fluids
+		FluidStack sapStack = ExtraTreeLiquid.Sap.get(1);
+
+		if (!sapStack.isEmpty()) {
+		    Fluid sap = sapStack.getFluid();
+
+		    FuelManager.bronzeEngineFuel.put(
+		            sap,
+		            new EngineBronzeFuel(
+		                    sap,
+		                    20,
+		                    10000,
+		                    1
+		            )
+		    );
+		}
+
+		FluidStack resinStack = ExtraTreeLiquid.Resin.get(1);
+
+		if (!resinStack.isEmpty()) {
+		    Fluid resin = resinStack.getFluid();
+
+		    FuelManager.bronzeEngineFuel.put(
+		            resin,
+		            new EngineBronzeFuel(
+		                    resin,
+		                    30,
+		                    10000,
+		                    1
+		            )
+		    );
 		}
 
 	}

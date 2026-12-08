@@ -10,6 +10,7 @@ import dragonshoard.forestry.design.blocks.BlockCarpentry;
 import dragonshoard.forestry.design.blocks.BlockStainedDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
 import dragonshoard.forestry.design.carpentry.CarpentryInterface;
+import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.registration.BlockRegistration;
 
@@ -51,5 +52,10 @@ public class ModuleCarpentry extends BlankForestryModule {
         blockStained = BlockRegistration.STAINED_GLASS.get();
 
         MinecraftForge.EVENT_BUS.register(blockCarpentry);
+    }
+    
+    @Override
+    public void doInit() {
+        CarpentryWoodMaterial.registerAll();
     }
 }

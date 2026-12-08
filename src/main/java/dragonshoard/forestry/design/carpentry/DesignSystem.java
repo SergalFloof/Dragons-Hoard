@@ -3,7 +3,6 @@ package dragonshoard.forestry.design.carpentry;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.factory.items.FactoryItems;
-import dragonshoard.binnie.extratrees.wood.planks.ExtraTreePlanks;
 import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.design.DesignAPI;
 import dragonshoard.forestry.api.design.IDesignMaterial;
@@ -38,18 +37,18 @@ public enum DesignSystem implements IDesignSystem {
 
 	@Override
 	public IDesignMaterial getDefaultMaterial() {
-		return switch (this) {
-		case Glass -> GlassType.get(0);
-		case Wood -> ExtraTreePlanks.Fir;
-		};
+	    return switch (this) {
+	        case Glass -> GlassType.get(0);
+	        case Wood -> CarpentryWoodMaterial.FIR;
+	    };
 	}
 
 	@Override
 	public IDesignMaterial getDefaultMaterial2() {
-		return switch (this) {
-		case Glass -> GlassType.get(1);
-		case Wood -> ExtraTreePlanks.Whitebeam;
-		};
+	    return switch (this) {
+	        case Glass -> GlassType.get(1);
+	        case Wood -> CarpentryWoodMaterial.WHITEBEAM;
+	    };
 	}
 
 	@Override
