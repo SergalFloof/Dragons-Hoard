@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extratrees.blocks.decor;
+package dragonshoard.forestry.decor;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;

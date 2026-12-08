@@ -41,6 +41,8 @@ import dragonshoard.forestry.core.tiles.TileForestry;
 import dragonshoard.forestry.core.tiles.TileMill;
 import dragonshoard.forestry.core.tiles.TileNaturalistChest;
 import dragonshoard.forestry.core.utils.FactoryDiagnostics;
+import dragonshoard.forestry.decor.BlockHedge;
+import dragonshoard.forestry.decor.BlockHedgeRegistration;
 import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
@@ -723,6 +725,13 @@ public void initRendering() {
                 );
             }
         }
+        event.register(
+                (state, level, pos, tintIndex) ->
+                        BlockHedge.getColor(
+                                state.getValue(BlockHedge.VARIANT)
+                        ),
+                BlockHedgeRegistration.HEDGE.get()
+        );
     }
 
     @SubscribeEvent
@@ -772,6 +781,10 @@ public void initRendering() {
                 event,
                 ItemRegistration.REFRACTORY.get(),
                 EnumContainerType.REFRACTORY
+        );
+        event.register(
+                (stack, tintIndex) -> BlockHedge.getColor(0),
+                BlockHedgeRegistration.HEDGE_ITEM.get()
         );
     }
 

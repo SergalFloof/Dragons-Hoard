@@ -1,5 +1,5 @@
 
-package dragonshoard.binnie.extratrees.blocks.decor;
+package dragonshoard.forestry.decor;
 
 import dragonshoard.forestry.api.arboriculture.EnumLeafType;
 import dragonshoard.forestry.arboriculture.ModuleArboriculture;

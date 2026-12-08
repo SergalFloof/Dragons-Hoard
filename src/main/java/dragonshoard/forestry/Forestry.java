@@ -84,7 +84,7 @@ import dragonshoard.forestry.cultivation.ModuleCultivation;
 
 import dragonshoard.forestry.database.gui.ContainerDatabase;
 import dragonshoard.forestry.database.gui.GuiDatabase;
-
+import dragonshoard.forestry.decor.BlockHedgeRegistration;
 import dragonshoard.forestry.design.Design;
 
 import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
@@ -274,6 +274,7 @@ public class Forestry {
 		
 		// Register blocks after the genetics API has been initialized.
 		BlockRegistration.register(modEventBus);
+		BlockHedgeRegistration.register(modEventBus);
 
 		// Only register blocks after module APIs are initialized.
 

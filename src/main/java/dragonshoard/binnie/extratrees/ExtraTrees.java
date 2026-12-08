@@ -1,7 +1,6 @@
 
 package dragonshoard.binnie.extratrees;
 
-import dragonshoard.binnie.extratrees.blocks.decor.BlockHedgeRegistration;
 import dragonshoard.binnie.extratrees.config.ConfigurationMain;
 import dragonshoard.binnie.extratrees.genetics.MothBreedingSystem;
 import dragonshoard.binnie.extratrees.genetics.gui.analyst.TreeAnalystPagePlugin;
@@ -21,6 +20,7 @@ import dragonshoard.forestry.core.machines.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
+import dragonshoard.forestry.decor.BlockHedgeRegistration;
 import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.lepidopterology.genetics.gui.analyst.ButterflyAnalystPagePlugin;
 import dragonshoard.forestry.core.config.TemporaryModDisable;

@@ -1,4 +1,4 @@
-package dragonshoard.binnie.extratrees.blocks.decor;
+package dragonshoard.forestry.decor;
 
 import dragonshoard.forestry.core.config.Constants;
 

@@ -14,7 +14,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.utils.Translator;
-
+import dragonshoard.forestry.decor.IBlockFence;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
