@@ -327,9 +327,11 @@ public class ModelManager implements IModelManager {
         for (ModelEntry entry : customModels) {
             models.put(entry.modelLocation, entry.model);
         }
+        
+        WoodModelBaker.bakeModels(event);
 
         defaultFenceState = BlockModelRotation.X0_Y0;
-        WoodModelBaker.bakeModels(event);
+        
     }
 
     public void registerItemAndBlockColors() {
