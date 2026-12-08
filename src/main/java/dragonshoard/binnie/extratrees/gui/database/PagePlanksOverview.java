@@ -14,8 +14,7 @@ import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.utils.Translator;
-
-import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
+import dragonshoard.forestry.decor.multifence.FenceType;
 import dragonshoard.binnie.extratrees.wood.WoodManager;
 import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
 

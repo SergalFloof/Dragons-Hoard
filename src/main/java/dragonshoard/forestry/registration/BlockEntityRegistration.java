@@ -106,7 +106,8 @@ public final class BlockEntityRegistration {
                     "metadata",
                     () -> BlockEntityType.Builder.of(
                             TileEntityMetadata::new,
-                            BlockRegistration.BOTANY_STAINED_GLASS.get()
+                            BlockRegistration.BOTANY_STAINED_GLASS.get(),
+                            BlockRegistration.MULTIFENCE.get()
                     ).build(null)
             );
 

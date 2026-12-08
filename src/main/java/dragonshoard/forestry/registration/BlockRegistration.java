@@ -106,6 +106,8 @@ import dragonshoard.forestry.climatology.blocks.BlockHabitatFormer;
 
 import dragonshoard.forestry.database.blocks.BlockDatabase;
 import dragonshoard.forestry.database.blocks.BlockTypeDatabase;
+import dragonshoard.forestry.decor.multifence.BlockMultiFence;
+import dragonshoard.forestry.core.blocks.ItemMetadata;
 import dragonshoard.forestry.design.blocks.BlockCarpentry;
 import dragonshoard.forestry.design.blocks.BlockCarpentryPanel;
 import dragonshoard.forestry.design.blocks.BlockStainedDesign;
@@ -393,6 +395,13 @@ public final class BlockRegistration {
                     registerIndividualWoodBlocks(BlockFireproofVanillaFence::createIndividual,
                             EnumVanillaWoodType.VALUES, wood -> wood + "_vanilla_fireproof_fence",
                             ItemBlockWood::new);
+            
+            public static final RegistryObject<BlockMultiFence> MULTIFENCE =
+                    registerArboricultureBlock(
+                            "multifence",
+                            BlockMultiFence::new,
+                            ItemMetadata::new
+                    );
 
 			/* =========================================================
 			 * Arboriculture: Fence gates
@@ -886,6 +895,7 @@ public final class BlockRegistration {
 			
 			public static final RegistryObject<BlockHops> HOPS =
 			        BLOCKS.register("hops", BlockHops::new);
+		
 			
 
 			/* =========================================================

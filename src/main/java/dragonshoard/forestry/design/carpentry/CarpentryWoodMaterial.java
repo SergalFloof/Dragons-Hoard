@@ -141,6 +141,20 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
     public int getColour() {
         return colour;
     }
+    
+    public IWoodType getWoodType() {
+        return woodType;
+    }
+
+    public static CarpentryWoodMaterial getByIndex(int index) {
+        for (CarpentryWoodMaterial material : values()) {
+            if (material.getIndex() == index) {
+                return material;
+            }
+        }
+
+        return null;
+    }
 
     public static void registerAll() {
         if (CarpentryManager.carpentryInterface == null) {
