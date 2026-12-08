@@ -59,8 +59,6 @@ public class MultiFenceRecipeEmbedded extends CustomRecipe {
                 continue;
             }
 
-            MultiFenceManager.getPlankMaterial(middle);
-
             if (MultiFenceManager.getPlankMaterial(middle)
                     != description.getPrimaryMaterial()) {
                 continue;
