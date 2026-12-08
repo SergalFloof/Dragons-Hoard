@@ -20,7 +20,7 @@ import net.minecraftforge.common.MinecraftForge;
         moduleID = ForestryModuleUids.CARPENTRY,
         containerID = Constants.ASSETS,
         name = "Carpentry",
-        unlocalizedDescription = "extratrees.module.carpentry"
+        unlocalizedDescription = "dragonshoard.forestry.module.carpentry"
 )
 public class ModuleCarpentry extends BlankForestryModule {
 

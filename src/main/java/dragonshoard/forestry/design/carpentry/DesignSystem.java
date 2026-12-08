@@ -116,13 +116,13 @@ public enum DesignSystem implements IDesignSystem {
 		for (EnumPattern pattern : EnumPattern.values()) {
 			ResourceLocation primaryLocation = new ResourceLocation(
 					getModId(),
-					"blocks/" + getTexturePath() + '/'
+					"block/" + getTexturePath() + '/'
 					+ pattern.toString().toLowerCase() + ".0"
 					);
 
 			ResourceLocation secondaryLocation = new ResourceLocation(
 					getModId(),
-					"blocks/" + getTexturePath() + '/'
+					"block/" + getTexturePath() + '/'
 					+ pattern.toString().toLowerCase() + ".1"
 					);
 
@@ -140,6 +140,6 @@ public enum DesignSystem implements IDesignSystem {
 
 
 	public String getModId() {
-		return Constants.EXTRA_TREES_MOD_ID;
+	    return Constants.ASSETS;
 	}
 }

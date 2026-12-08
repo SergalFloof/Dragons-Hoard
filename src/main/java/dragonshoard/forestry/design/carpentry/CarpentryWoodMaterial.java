@@ -128,8 +128,12 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
 
     @Override
     public String getDesignMaterialName() {
+        String woodKey = translationKey.startsWith("dragonshoard.forestry.")
+                ? translationKey.substring("dragonshoard.forestry.".length())
+                : translationKey;
+
         return Translator.translateToLocal(
-                "extratrees.block.planks." + translationKey
+                "dragonshoard.forestry.planks." + woodKey
         );
     }
 

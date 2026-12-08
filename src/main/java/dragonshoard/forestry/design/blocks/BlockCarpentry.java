@@ -34,7 +34,7 @@ public class BlockCarpentry extends BlockDesign {
     @Override
     public String getBlockName(final DesignBlock design) {
         return Translator.translateToLocalFormatted(
-                "extratrees.block.woodentile.name",
+                "dragonshoard.forestry.block.woodentile.name",
                 design.getDesign().getName()
         );
     }
