@@ -15,6 +15,7 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
+import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
@@ -328,6 +329,7 @@ public class ModelManager implements IModelManager {
         }
 
         defaultFenceState = BlockModelRotation.X0_Y0;
+        WoodModelBaker.bakeModels(event);
     }
 
     public void registerItemAndBlockColors() {

@@ -25,13 +25,11 @@ import dragonshoard.forestry.arboriculture.IWoodTyped;
 import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
-import dragonshoard.forestry.arboriculture.blocks.BlockArbSlab;
-
 import dragonshoard.forestry.arboriculture.models.ModelDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeavesFruit;
 import dragonshoard.forestry.arboriculture.models.ModelLeaves;
-
+import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
 import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.WoodModelEntry;
@@ -175,7 +173,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             Item item,
             IWoodItemMeshDefinition definition) {
 
-        shapers.put(item, definition);
+        WoodModelBaker.registerItemModel(item, definition);
     }
 
     public static void registerWoodStateMapper(
@@ -183,7 +181,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             IWoodStateMapper stateMapper) {
 
         if (block instanceof IWoodTyped woodTyped) {
-            stateMappers.put(woodTyped, stateMapper);
+            WoodModelBaker.registerStateMapper(woodTyped, stateMapper);
         }
     }
 
@@ -192,9 +190,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             T woodTyped,
             boolean withVariants) {
 
-        woodModelEntries.add(
-                new WoodModelEntry<>(woodTyped, withVariants)
-        );
+        WoodModelBaker.registerWoodModel(woodTyped, withVariants);
     }
 
     @Override

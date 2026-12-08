@@ -2,6 +2,7 @@
 package dragonshoard.forestry.registration;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -135,6 +136,11 @@ import dragonshoard.forestry.worktable.blocks.BlockWorktable;
 public final class BlockRegistration {
 
 	public static final String MOD_ID = "forestry";
+	
+	private static final EnumForestryWoodType[] LOG_VALUES =
+	        Arrays.stream(EnumForestryWoodType.VALUES)
+	                .filter(wood -> wood != EnumForestryWoodType.SHRUB_LOG)
+	                .toArray(EnumForestryWoodType[]::new);
 
 	public static final DeferredRegister<Block> BLOCKS =
 			DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
@@ -253,7 +259,7 @@ public final class BlockRegistration {
 			public static final List<RegistryObject<BlockArbLog>> LOGS =
 					registerIndividualWoodBlocks(
 							() -> BlockArbLog.createIndividual(false),
-							EnumForestryWoodType.VALUES,
+							LOG_VALUES,
 							wood -> wood + "_log",
 							ItemBlockWood::new
 							);
@@ -261,7 +267,7 @@ public final class BlockRegistration {
 			public static final List<RegistryObject<BlockArbLog>> LOGS_FIREPROOF =
 					registerIndividualWoodBlocks(
 							() -> BlockArbLog.createIndividual(true),
-							EnumForestryWoodType.VALUES,
+							LOG_VALUES,
 							wood -> wood + "_fireproof_log",
 							ItemBlockWood::new
 							);
