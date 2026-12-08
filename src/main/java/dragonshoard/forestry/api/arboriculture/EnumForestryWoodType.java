@@ -157,14 +157,11 @@ public enum EnumForestryWoodType implements IWoodType {
 
     @Override
     public String getPlankTexture() {
-        if (extraTrees) {
-            String plankName = getName();
-            if (plankName.equals("eucalyptus2") || plankName.equals("eucalyptus3")) {
-                plankName = "eucalyptus";
-            }
-            return Constants.EXTRA_TREES_MOD_ID + ":blocks/planks/" + plankName;
+        String plankName = getName();
+        if (plankName.equals("eucalyptus2") || plankName.equals("eucalyptus3")) {
+            plankName = "eucalyptus";
         }
-        return "forestry:blocks/wood/planks." + getName();
+        return Constants.ASSETS + ":block/wood/planks." + plankName;
     }
 
     @Override
