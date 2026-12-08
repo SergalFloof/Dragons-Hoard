@@ -153,6 +153,11 @@ public final class WoodModelBaker {
         IWoodTyped woodBlock = entry.woodTyped;
         Block block = (Block) woodBlock;
         Item item = block.asItem();
+        
+        if (woodBlock.getBlockKind() == WoodBlockKind.LOG) {
+            bakeIndividualLogItem(woodBlock, item, models);
+            return;
+        }
 
         IWoodItemMeshDefinition definition = ITEM_DEFINITIONS.get(item);
 
@@ -198,6 +203,50 @@ public final class WoodModelBaker {
         models.put(
                 sourceLocation,
                 new WoodItemBakedModel(sourceModel, woodBlock, variants)
+        );
+    }
+    
+    private static void bakeIndividualLogItem(
+            IWoodTyped woodBlock,
+            Item item,
+            Map<ResourceLocation, BakedModel> models) {
+
+        ModelResourceLocation sourceLocation =
+                new ModelResourceLocation(
+                        new ResourceLocation("forestry", "log"),
+                        "inventory"
+                );
+
+        BakedModel sourceModel = models.get(sourceLocation);
+
+        if (sourceModel == null) {
+            return;
+        }
+
+        ResourceLocation itemLocation =
+                BuiltInRegistries.ITEM.getKey(item);
+
+        if (itemLocation == null) {
+            return;
+        }
+
+        IWoodType woodType = woodBlock.getWoodType(0);
+
+        ModelResourceLocation targetLocation =
+                new ModelResourceLocation(
+                        itemLocation,
+                        "inventory"
+                );
+
+        Map<ResourceLocation, ResourceLocation> replacements =
+                getTextureReplacements(
+                        woodType,
+                        WoodBlockKind.LOG
+                );
+
+        models.put(
+                targetLocation,
+                new RetexturedBakedModel(sourceModel, replacements)
         );
     }
 

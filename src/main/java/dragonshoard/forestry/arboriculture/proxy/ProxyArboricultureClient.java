@@ -183,7 +183,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         registerWoodMeshDefinition(
                 log.asItem(),
                 stack -> new ModelResourceLocation(
-                        new ResourceLocation("forestry", "log"),
+                        BuiltInRegistries.ITEM.getKey(stack.getItem()),
                         "inventory"
                 )
         );
