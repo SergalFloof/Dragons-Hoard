@@ -150,7 +150,7 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        Constants.EXTRA_TREES_MOD_ID,
+                        Constants.ASSETS,
                         "Alcohol",
                         this.name()
                 ),
@@ -159,12 +159,12 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 .setTransparency(transparency)
                 .setTextures(
                         new ResourceLocation(
-                                Constants.EXTRA_TREES_MOD_ID,
-                                "blocks/liquids/liquid"
+                        		Constants.ASSETS,
+                                "block/liquids/liquid"
                         ),
                         new ResourceLocation(
-                                Constants.EXTRA_TREES_MOD_ID,
-                                "blocks/liquids/liquid"
+                        		Constants.ASSETS,
+                                "block/liquids/liquid"
                         )
                 )
                 .setPlaceHandler(container ->

@@ -29,15 +29,15 @@ public enum MiscFluid implements IFluidDefinition, ICocktailLiquid {
             final double transparency
     ) {
         final ResourceLocation texture = new ResourceLocation(
-                Constants.EXTRA_TREES_MOD_ID,
-                "blocks/liquids/liquid"
+        		Constants.ASSETS,
+                "block/liquids/liquid"
         );
 
         this.type = new FluidType(
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        Constants.EXTRA_TREES_MOD_ID,
+                        Constants.ASSETS,
                         "MiscFluid",
                         this.name()
                 ),

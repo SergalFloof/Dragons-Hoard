@@ -66,7 +66,7 @@ public enum GlasswareType {
         this.name = name().toLowerCase(Locale.ENGLISH).replace("_", "");
 
         ResourceLocation modelResource = new ResourceLocation(
-                Constants.EXTRA_TREES_MOD_ID,
+        		Constants.ASSETS,
                 "glassware/" + name
         );
 

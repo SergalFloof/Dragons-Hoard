@@ -132,7 +132,7 @@ import dragonshoard.forestry.factory.gui.ContainerSqueezer;
 import dragonshoard.forestry.factory.gui.GuiSqueezer;
 import dragonshoard.forestry.factory.gui.ContainerStill;
 import dragonshoard.forestry.factory.gui.GuiStill;
-
+import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.registration.RecipeRegistration;
 
 import dragonshoard.forestry.worktable.ModuleWorktable;
@@ -202,6 +202,12 @@ public class Forestry {
 		for (CoreErrorCode errorCode : CoreErrorCode.values()) {
 			dragonshoard.forestry.core.machines.errors.ErrorStateRegistry
 	        .registerErrorState(errorCode);
+		}
+		
+		// Register factory machine error definitions.
+		for (ErrorCode errorCode : ErrorCode.values()) {
+		    dragonshoard.forestry.core.machines.errors.ErrorStateRegistry
+		            .registerErrorState(errorCode);
 		}
 
 		// Configuration.

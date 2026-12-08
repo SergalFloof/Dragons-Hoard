@@ -13,16 +13,14 @@ import dragonshoard.forestry.botany.Botany;
 import dragonshoard.forestry.botany.machines.BotanyMachine;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.core.utils.RecipeUtil;
+import dragonshoard.forestry.factory.items.FactoryItems;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-
-import net.minecraftforge.registries.ForgeRegistries;
 
 @ForestryModule(
         moduleID = BotanyModuleUIDs.MACHINES,
@@ -69,22 +67,7 @@ public class ModuleMachine extends BlankForestryModule {
     public void doInit() {
         RecipeUtil recipeUtil = new RecipeUtil(Constants.ASSETS);
 
-        ItemStack tileworkerBase;
-
-        Item provenGear = ForgeRegistries.ITEMS.getValue(
-                new ResourceLocation(
-                        Constants.EXTRA_TREES_MOD_ID,
-                        "proven_gear"
-                )
-        );
-
-        if (provenGear != null) {
-            tileworkerBase = new ItemStack(provenGear);
-        } else {
-            tileworkerBase = new ItemStack(
-                    ItemRegistration.IMPREGNATED_STICK.get()
-            );
-        }
+        ItemStack tileworkerBase = FactoryItems.PROVEN_GEAR.get(1);
 
         ItemStack tileworker = new ItemStack(blockMachine);
         ItemMachine.setMachineType(

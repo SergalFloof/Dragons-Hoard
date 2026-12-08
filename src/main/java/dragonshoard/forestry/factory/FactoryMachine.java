@@ -8,7 +8,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.ItemMachine;
 import dragonshoard.forestry.core.machines.MachinePackage;
-import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.factory.machines.brewery.BreweryMachine;
 import dragonshoard.forestry.factory.machines.designer.DesignerType;
 import dragonshoard.forestry.factory.machines.designer.PackageDesigner;
@@ -30,8 +30,8 @@ public enum FactoryMachine implements IMachineType {
 
 	WOODWORKER(() -> {
 		if (ForestryAPI.moduleManager.isModuleEnabled(
-				Constants.EXTRA_TREES_MOD_ID,
-				ExtraTreesModuleUIDs.CARPENTRY
+				Constants.ASSETS,
+				ForestryModuleUids.CARPENTRY
 				)) {
 			return new PackageDesigner(DesignerType.Woodworker);
 		}
@@ -40,8 +40,8 @@ public enum FactoryMachine implements IMachineType {
 
 	PANELWORKER(() -> {
 		if (ForestryAPI.moduleManager.isModuleEnabled(
-				Constants.EXTRA_TREES_MOD_ID,
-				ExtraTreesModuleUIDs.CARPENTRY
+				Constants.ASSETS,
+				ForestryModuleUids.CARPENTRY
 				)) {
 			return new PackageDesigner(DesignerType.Panelworker);
 		}
@@ -52,8 +52,8 @@ public enum FactoryMachine implements IMachineType {
 
 	GLASSWORKER(() -> {
 		if (ForestryAPI.moduleManager.isModuleEnabled(
-				Constants.EXTRA_TREES_MOD_ID,
-				ExtraTreesModuleUIDs.CARPENTRY
+				Constants.ASSETS,
+				ForestryModuleUids.CARPENTRY
 				)) {
 			return new PackageDesigner(DesignerType.GlassWorker);
 		}
