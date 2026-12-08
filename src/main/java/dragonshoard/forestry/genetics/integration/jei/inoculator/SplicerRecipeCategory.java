@@ -1,13 +1,14 @@
 
 package dragonshoard.forestry.genetics.integration.jei.inoculator;
 
+import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.network.chat.Component;
 
 public class SplicerRecipeCategory extends InoculatorRecipeCategory {
 
     public static final RecipeType<InoculatorRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "splicing", InoculatorRecipeWrapper.class);
+    		GeneticsJeiPlugin.SPLICER_TYPE;
 
     public SplicerRecipeCategory() {
         super(true);

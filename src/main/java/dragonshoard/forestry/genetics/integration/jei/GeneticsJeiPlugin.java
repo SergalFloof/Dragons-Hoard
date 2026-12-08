@@ -8,6 +8,7 @@ import dragonshoard.forestry.genetics.integration.jei.database.DatabaseRecipeCat
 import dragonshoard.forestry.genetics.integration.jei.database.DatabaseRecipeMaker;
 import dragonshoard.forestry.genetics.integration.jei.genepool.GenepoolRecipeCategory;
 import dragonshoard.forestry.genetics.integration.jei.genepool.GenepoolRecipeMaker;
+import dragonshoard.forestry.genetics.integration.jei.genepool.GenepoolRecipeWrapper;
 import dragonshoard.forestry.genetics.integration.jei.incubator.IncubatorRecipeCategory;
 import dragonshoard.forestry.genetics.integration.jei.incubator.IncubatorRecipeWrapper;
 import dragonshoard.forestry.genetics.integration.jei.incubator.LarvaeIncubatorRecipeCategory;
@@ -19,11 +20,13 @@ import dragonshoard.forestry.genetics.integration.jei.inoculator.SplicerRecipeCa
 import dragonshoard.forestry.genetics.integration.jei.inoculator.SplicerRecipeWrapper;
 import dragonshoard.forestry.genetics.integration.jei.isolator.IsolatorRecipeCategory;
 import dragonshoard.forestry.genetics.integration.jei.isolator.IsolatorRecipeMaker;
+import dragonshoard.forestry.genetics.integration.jei.isolator.IsolatorRecipeWrapper;
 import dragonshoard.forestry.genetics.integration.jei.polymeriser.PolymeriserRecipeCategory;
 import dragonshoard.forestry.genetics.integration.jei.polymeriser.PolymeriserRecipeMaker;
+import dragonshoard.forestry.genetics.integration.jei.polymeriser.PolymeriserRecipeWrapper;
 import dragonshoard.forestry.genetics.integration.jei.sequencer.SequencerRecipeCategory;
 import dragonshoard.forestry.genetics.integration.jei.sequencer.SequencerRecipeMaker;
-
+import dragonshoard.forestry.genetics.integration.jei.sequencer.SequencerRecipeWrapper;
 import dragonshoard.forestry.genetics.machine.AdvGeneticMachine;
 import dragonshoard.forestry.genetics.machine.GeneticMachine;
 import dragonshoard.forestry.genetics.machine.LaboratoryMachine;
@@ -37,6 +40,7 @@ import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.RecipeType;
@@ -58,37 +62,37 @@ public class GeneticsJeiPlugin implements IModPlugin {
             new ResourceLocation(Constants.GENETICS_MOD_ID, "jei");
 
     public static Drawables drawables;
-    public static mezz.jei.api.helpers.IGuiHelper guiHelper;
+    public static IGuiHelper guiHelper;
 
     public static final RecipeType<IncubatorRecipeWrapper> INCUBATOR_TYPE =
             RecipeType.create("genetics", "incubator", IncubatorRecipeWrapper.class);
 
-    public static final RecipeType<dragonshoard.forestry.genetics.integration.jei.incubator.LarvaeIncubatorRecipeWrapper> LARVAE_INCUBATOR_TYPE =
+    public static final RecipeType<IncubatorRecipeWrapper> LARVAE_INCUBATOR_TYPE =
             RecipeType.create(
                     "genetics",
                     "incubator_larvae",
-                    dragonshoard.forestry.genetics.integration.jei.incubator.LarvaeIncubatorRecipeWrapper.class
+                    IncubatorRecipeWrapper.class
             );
 
-    public static final RecipeType<dragonshoard.forestry.genetics.integration.jei.isolator.IsolatorRecipeWrapper> ISOLATOR_TYPE =
+    public static final RecipeType<IsolatorRecipeWrapper> ISOLATOR_TYPE =
             RecipeType.create(
                     "genetics",
                     "isolator",
-                    dragonshoard.forestry.genetics.integration.jei.isolator.IsolatorRecipeWrapper.class
+                    IsolatorRecipeWrapper.class
             );
 
-    public static final RecipeType<dragonshoard.forestry.genetics.integration.jei.polymeriser.PolymeriserRecipeWrapper> POLYMERISER_TYPE =
+    public static final RecipeType<PolymeriserRecipeWrapper> POLYMERISER_TYPE =
             RecipeType.create(
                     "genetics",
                     "polymeriser",
-                    dragonshoard.forestry.genetics.integration.jei.polymeriser.PolymeriserRecipeWrapper.class
+                    PolymeriserRecipeWrapper.class
             );
 
-    public static final RecipeType<dragonshoard.forestry.genetics.integration.jei.sequencer.SequencerRecipeWrapper> SEQUENCER_TYPE =
+    public static final RecipeType<SequencerRecipeWrapper> SEQUENCER_TYPE =
             RecipeType.create(
                     "genetics",
                     "sequencer",
-                    dragonshoard.forestry.genetics.integration.jei.sequencer.SequencerRecipeWrapper.class
+                    SequencerRecipeWrapper.class
             );
 
     public static final RecipeType<InoculatorRecipeWrapper> INOCULATOR_TYPE =
@@ -105,11 +109,11 @@ public class GeneticsJeiPlugin implements IModPlugin {
                     InoculatorRecipeWrapper.class
             );
 
-    public static final RecipeType<dragonshoard.forestry.genetics.integration.jei.genepool.GenepoolRecipeWrapper> GENEPOOL_TYPE =
+    public static final RecipeType<GenepoolRecipeWrapper> GENEPOOL_TYPE =
             RecipeType.create(
                     "genetics",
                     "genepool",
-                    dragonshoard.forestry.genetics.integration.jei.genepool.GenepoolRecipeWrapper.class
+                    GenepoolRecipeWrapper.class
             );
 
     @Override
@@ -200,7 +204,9 @@ public class GeneticsJeiPlugin implements IModPlugin {
                 LARVAE_INCUBATOR_TYPE,
                 LarvaeIncubatorRecipeMaker.create(
                         Incubator.getLarvaeRecipe()
-                )
+                ).stream()
+                        .map(recipe -> (IncubatorRecipeWrapper) recipe)
+                        .toList()
         );
 
         registration.addRecipes(

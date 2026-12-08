@@ -22,11 +22,7 @@ import net.minecraftforge.fluids.FluidType;
 public class GenepoolRecipeCategory implements IRecipeCategory<GenepoolRecipeWrapper> {
 
     public static final RecipeType<GenepoolRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create(
-                    Genetics.instance.getModId(),
-                    "genepool",
-                    GenepoolRecipeWrapper.class
-            );
+    		GeneticsJeiPlugin.GENEPOOL_TYPE;
 
     private final IDrawable background;
     private final IDrawable tank;

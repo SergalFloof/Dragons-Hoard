@@ -21,11 +21,7 @@ import net.minecraftforge.fluids.FluidType;
 public class PolymeriserRecipeCategory implements IRecipeCategory<PolymeriserRecipeWrapper> {
 
     public static final RecipeType<PolymeriserRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create(
-                    "forestry",
-                    "polymeriser",
-                    PolymeriserRecipeWrapper.class
-            );
+    		GeneticsJeiPlugin.POLYMERISER_TYPE;
 
     private final IDrawableAnimated arrowAnimated;
 

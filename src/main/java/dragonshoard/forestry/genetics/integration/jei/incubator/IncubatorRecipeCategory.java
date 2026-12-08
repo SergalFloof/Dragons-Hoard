@@ -19,11 +19,7 @@ import net.minecraft.network.chat.Component;
 public class IncubatorRecipeCategory implements IRecipeCategory<IncubatorRecipeWrapper> {
 
     public static final RecipeType<IncubatorRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create(
-                    "forestry",
-                    "incubation",
-                    IncubatorRecipeWrapper.class
-            );
+    		GeneticsJeiPlugin.INCUBATOR_TYPE;
 
     private final IDrawable background;
     private final IDrawable tank;

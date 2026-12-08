@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.integration.jei.incubator;
 
+import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
 
 import net.minecraft.network.chat.Component;
@@ -8,11 +9,7 @@ import net.minecraft.network.chat.Component;
 public class LarvaeIncubatorRecipeCategory extends IncubatorRecipeCategory {
 
     public static final RecipeType<IncubatorRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create(
-                    "forestry",
-                    "incubation_larvae",
-                    IncubatorRecipeWrapper.class
-            );
+    		GeneticsJeiPlugin.LARVAE_INCUBATOR_TYPE;
 
     @Override
     public RecipeType<IncubatorRecipeWrapper> getRecipeType() {

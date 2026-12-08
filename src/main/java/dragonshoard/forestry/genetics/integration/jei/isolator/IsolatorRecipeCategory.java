@@ -19,7 +19,7 @@ import net.minecraftforge.fluids.FluidType;
 public class IsolatorRecipeCategory implements IRecipeCategory<IsolatorRecipeWrapper> {
 
     public static final RecipeType<IsolatorRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "isolation", IsolatorRecipeWrapper.class);
+    		GeneticsJeiPlugin.ISOLATOR_TYPE;
 
     private final IDrawableAnimated arrowAnimated;
 

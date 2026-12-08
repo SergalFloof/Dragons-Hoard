@@ -20,11 +20,7 @@ import net.minecraft.world.item.ItemStack;
 public class SequencerRecipeCategory implements IRecipeCategory<SequencerRecipeWrapper> {
 
     public static final RecipeType<SequencerRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create(
-                    "forestry",
-                    "sequencing",
-                    SequencerRecipeWrapper.class
-            );
+    		GeneticsJeiPlugin.SEQUENCER_TYPE;
 
     private final IDrawable background;
     private final IDrawable arrow;

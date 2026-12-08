@@ -32,7 +32,7 @@ import java.util.Optional;
 public class InoculatorRecipeCategory implements IRecipeCategory<InoculatorRecipeWrapper> {
 
     public static final RecipeType<InoculatorRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "inoculation", InoculatorRecipeWrapper.class);
+    		GeneticsJeiPlugin.INOCULATOR_TYPE;
 
     private final IDrawableAnimated arrowAnimated;
     private final boolean splicer;
