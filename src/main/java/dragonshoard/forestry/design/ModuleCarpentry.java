@@ -5,7 +5,7 @@ import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
+import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.design.blocks.BlockCarpentry;
 import dragonshoard.forestry.design.blocks.BlockStainedDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
@@ -17,8 +17,8 @@ import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraftforge.common.MinecraftForge;
 
 @ForestryModule(
-        moduleID = ExtraTreesModuleUIDs.CARPENTRY,
-        containerID = Constants.EXTRA_TREES_MOD_ID,
+        moduleID = ForestryModuleUids.CARPENTRY,
+        containerID = Constants.ASSETS,
         name = "Carpentry",
         unlocalizedDescription = "extratrees.module.carpentry"
 )

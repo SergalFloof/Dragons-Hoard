@@ -9,9 +9,7 @@ import net.minecraftforge.fluids.FluidStack;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
-import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
-import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
 
@@ -24,7 +22,6 @@ import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.ModuleFluids;
 import dragonshoard.forestry.core.blocks.BlockBogEarth;
 import dragonshoard.forestry.core.blocks.BlockRegistryCore;
-import dragonshoard.forestry.core.circuits.Circuits;
 import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.config.Constants;
@@ -48,7 +45,6 @@ import dragonshoard.forestry.registration.ItemRegistration;
 
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.factory.items.FactoryItems;
-import dragonshoard.forestry.core.modules.ExtraTreesModuleUIDs;
 
 public final class FactoryRecipeRegistration {
 
@@ -66,7 +62,6 @@ public final class FactoryRecipeRegistration {
 		registerFabricatorSmeltingRecipes();
 		registerCarpenterRecipes();
 		registerMachineRecipes();
-		registerCircuitUpgradeRecipes();
 		registerCarpentryHammerRecipes();
 		registerFactoryMiscRecipes();
 		registerExtraTreeFruitPressRecipes();
@@ -1349,11 +1344,8 @@ public final class FactoryRecipeRegistration {
 					);
 		}
 
-		// Designer machines require the Extra Trees Carpentry module.
-		if (ForestryAPI.moduleManager.isModuleEnabled(
-				Constants.EXTRA_TREES_MOD_ID,
-				ExtraTreesModuleUIDs.CARPENTRY
-				)) {
+		// Woodworker
+		if (ModuleFactory.machineEnabled(MachineUIDs.WOODWORKER)) {
 			RecipeUtil.addRecipe(
 					MachineUIDs.WOODWORKER,
 					FactoryMachine.WOODWORKER.get(1),
@@ -1365,7 +1357,10 @@ public final class FactoryRecipeRegistration {
 					'w', OreDictUtil.PLANK_WOOD,
 					's', ItemRegistration.IMPREGNATED_CASING.get()
 					);
+		}
 
+		// Panelworker
+		if (ModuleFactory.machineEnabled(MachineUIDs.PANELWORKER)) {
 			RecipeUtil.addRecipe(
 					MachineUIDs.PANELWORKER,
 					FactoryMachine.PANELWORKER.get(1),
@@ -1377,7 +1372,10 @@ public final class FactoryRecipeRegistration {
 					'w', OreDictUtil.SLAB_WOOD,
 					's', ItemRegistration.IMPREGNATED_CASING.get()
 					);
+		}
 
+		// Glassworker
+		if (ModuleFactory.machineEnabled(MachineUIDs.GLASSWORKER)) {
 			RecipeUtil.addRecipe(
 					MachineUIDs.GLASSWORKER,
 					FactoryMachine.GLASSWORKER.get(1),
@@ -1415,37 +1413,6 @@ public final class FactoryRecipeRegistration {
 	            'i', Items.IRON_INGOT,
 	            's', Items.STICK
 	    );
-	}
-
-	private static void registerCircuitUpgradeRecipes() {
-		ICircuitLayout layout =
-				ChipsetManager.circuitRegistry.getLayout(
-						"dragonshoard.forestry.machine.upgrade"
-						);
-
-		if (layout == null) {
-			return;
-		}
-
-		ItemRegistryCore coreItems = ModuleCore.getItems();
-
-		ChipsetManager.solderManager.addRecipe(
-				layout,
-				coreItems.tubes.get(EnumElectronTube.EMERALD, 1),
-				Circuits.machineSpeedUpgrade1
-				);
-
-		ChipsetManager.solderManager.addRecipe(
-				layout,
-				coreItems.tubes.get(EnumElectronTube.BLAZE, 1),
-				Circuits.machineSpeedUpgrade2
-				);
-
-		ChipsetManager.solderManager.addRecipe(
-				layout,
-				coreItems.tubes.get(EnumElectronTube.GOLD, 1),
-				Circuits.machineEfficiencyUpgrade1
-				);
 	}
 	
 
