@@ -136,6 +136,14 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
                 "dragonshoard.forestry.planks." + woodKey
         );
     }
+    
+    public String getDescription() {
+        return Translator.translateToLocal(
+                "extratrees.block.planks."
+                        + translationKey
+                        + ".desc"
+        );
+    }
 
     @Override
     public int getColour() {

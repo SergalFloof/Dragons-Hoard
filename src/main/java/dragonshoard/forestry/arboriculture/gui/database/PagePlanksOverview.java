@@ -1,6 +1,8 @@
 
 package dragonshoard.forestry.arboriculture.gui.database;
 
+import dragonshoard.forestry.api.arboriculture.TreeManager;
+import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -11,12 +13,11 @@ import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.geometry.TextJustification;
-import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.decor.multifence.FenceType;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
-import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
+import dragonshoard.forestry.decor.multifence.MultiFenceManager;
+import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -55,32 +56,46 @@ public class PagePlanksOverview extends PageAbstract<ItemStack> {
                 TextJustification.MIDDLE_LEFT
         );
 
-        final IPlankType type = WoodManager.getPlankType(species);
+        final CarpentryWoodMaterial material =
+                MultiFenceManager.getPlankMaterial(species);
 
         int x = 12;
 
-        if (type != null) {
-            final ItemStack fence = WoodManager.getFence(
-                    type,
+        if (material != null) {
+            final ItemStack fence = MultiFenceManager.createFence(
+                    material,
+                    material,
                     new FenceType(0),
                     1
             );
 
-            final ItemStack gate = WoodManager.getGate(type);
-            final ItemStack door = WoodManager.getDoor(type);
+            final ItemStack gate = TreeManager.woodAccess.getStack(
+                    material.getWoodType(),
+                    WoodBlockKind.FENCE_GATE,
+                    false
+            );
+
+            final ItemStack door = TreeManager.woodAccess.getStack(
+                    material.getWoodType(),
+                    WoodBlockKind.DOOR,
+                    false
+            );
 
             if (!fence.isEmpty()) {
-                new ControlItemDisplay(this, x, 48).setItemStack(fence);
+                new ControlItemDisplay(this, x, 48)
+                        .setItemStack(fence);
                 x += 22;
             }
 
             if (!gate.isEmpty()) {
-                new ControlItemDisplay(this, x, 48).setItemStack(gate);
+                new ControlItemDisplay(this, x, 48)
+                        .setItemStack(gate);
                 x += 22;
             }
 
             if (!door.isEmpty()) {
-                new ControlItemDisplay(this, x, 48).setItemStack(door);
+                new ControlItemDisplay(this, x, 48)
+                        .setItemStack(door);
                 x += 22;
             }
         }
@@ -101,8 +116,8 @@ public class PagePlanksOverview extends PageAbstract<ItemStack> {
 
         String desc = "";
 
-        if (type != null) {
-            desc = type.getDescription();
+        if (material != null) {
+            desc = material.getDescription();
         }
 
         final StringBuilder descBody = new StringBuilder("§o");
