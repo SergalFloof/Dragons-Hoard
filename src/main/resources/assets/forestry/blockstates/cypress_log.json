@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "forestry:arboriculture/log/cypress"
+    },
+    "axis=z": {
+      "model": "forestry:arboriculture/log/cypress",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "forestry:arboriculture/log/cypress",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

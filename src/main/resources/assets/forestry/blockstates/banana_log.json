@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "forestry:arboriculture/log/banana"
+    },
+    "axis=z": {
+      "model": "forestry:arboriculture/log/banana",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "forestry:arboriculture/log/banana",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
