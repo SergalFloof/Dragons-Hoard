@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "binniecore:items/liquids/cylinder.bottle",
-    "layer1": "binniecore:items/liquids/cylinder.contents"
+    "layer0": "forestry:item/liquids/cylinder.bottle",
+    "layer1": "forestry:item/liquids/cylinder.contents"
   }
 }

@@ -41,6 +41,7 @@ public class Config {
     public static final String CATEGORY_FARM = "farm";
  // Binnie module settings
     public static boolean extraTrees = true;
+    public static boolean hopeField = true;
 
     private static final String[] GAME_MODES = {
             "EASY", "NORMAL", "HARD", "OP"
@@ -231,6 +232,7 @@ public class Config {
      // Binnie module settings
         extraTrees = COMMON.extraTrees.get();
         alterLemon = COMMON.alterLemon.get();
+        hopeField = COMMON.hopeField.get();
 
         if (forceRetrogen) {
             Log.info("Enabled force retrogen.");
@@ -481,6 +483,7 @@ public class Config {
      // Binnie module settings
         private final ForgeConfigSpec.BooleanValue extraTrees;
         private final ForgeConfigSpec.BooleanValue alterLemon;
+        private final ForgeConfigSpec.BooleanValue hopeField;
 
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionBlacklist;
         private final ForgeConfigSpec.ConfigValue<List<? extends Integer>> dimensionWhitelist;
@@ -600,6 +603,14 @@ public class Config {
 
             enableVillagers = LocalizedConfiguration.defineBoolean(
                     builder, "world.generate", "villagers", true);
+            
+            builder.push("village");
+
+            hopeField = builder
+                    .comment("Adds Hope Fields to village generation.")
+                    .define("hopeField", true);
+
+            builder.pop();
 
             builder.pop();
             builder.pop();

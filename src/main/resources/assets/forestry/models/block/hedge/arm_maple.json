@@ -1,5 +1,5 @@
 {
-  "parent": "extratrees:block/hedge/arm_base",
+  "parent": "forestry:block/hedge/arm_base",
   "textures": {
     "leaf": "forestry:block/leaves/maple.plain"
   }

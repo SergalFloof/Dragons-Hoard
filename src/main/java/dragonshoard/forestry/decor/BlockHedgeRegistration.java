@@ -3,6 +3,7 @@ package dragonshoard.forestry.decor;
 import dragonshoard.forestry.core.config.Constants;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -10,16 +11,16 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class BlockHedgeRegistration {
 
-    public static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS =
+    public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(
                     ForgeRegistries.BLOCKS,
-                    Constants.EXTRA_TREES_MOD_ID
+                    Constants.ASSETS
             );
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(
                     ForgeRegistries.ITEMS,
-                    Constants.EXTRA_TREES_MOD_ID
+                    Constants.ASSETS
             );
 
     public static final RegistryObject<BlockHedge> HEDGE =

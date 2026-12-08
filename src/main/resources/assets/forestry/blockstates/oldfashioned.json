@@ -4,8 +4,8 @@
         "inventory": {
             "model": "forge:forgebucket",
             "textures": {
-                "base": "binniecore:items/liquids/cylinder.bottle",
-                "fluid": "binniecore:items/liquids/cylinder.contents"
+                "base": "extratrees:items/glassware/oldfashioned.glass",
+                "fluid": "extratrees:items/glassware/oldfashioned.contents"
             },
             "transform": "forge:default-item"
         }

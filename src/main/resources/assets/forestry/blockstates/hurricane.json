@@ -4,11 +4,10 @@
         "inventory": {
             "model": "forge:forgebucket",
             "textures": {
-                "base": "binniecore:items/liquids/glass.bottle",
-                "fluid": "binniecore:items/liquids/glass.contents"
+                "base": "extratrees:items/glassware/hurricane.glass",
+                "fluid": "extratrees:items/glassware/hurricane.contents"
             },
             "transform": "forge:default-item"
         }
     }
 }
-

@@ -1,5 +1,5 @@
 {
-  "parent": "extratrees:block/hedge/center_deciduous",
+  "parent": "forestry:block/hedge/center_deciduous",
   "display": {
     "gui": {
       "rotation": [

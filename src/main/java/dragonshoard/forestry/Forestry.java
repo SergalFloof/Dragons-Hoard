@@ -111,7 +111,7 @@ import dragonshoard.forestry.registration.LootFunctionRegistration;
 import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.registration.MenuRegistry;
 import dragonshoard.forestry.registration.VillagerRegistration;
-
+import dragonshoard.forestry.farming.VillageCreationHopeField;
 import dragonshoard.forestry.farming.gui.GuiFarm;
 
 import dragonshoard.forestry.factory.gui.ContainerBottler;
@@ -304,6 +304,7 @@ public class Forestry {
 		MinecraftForge.EVENT_BUS.register(new EventHandlerCore());
 		MinecraftForge.EVENT_BUS.register(new MultiblockEventHandler());
 		MinecraftForge.EVENT_BUS.register(new VillageCreationApiculture());
+		MinecraftForge.EVENT_BUS.register(new VillageCreationHopeField());
 		MinecraftForge.EVENT_BUS.register(new WorldgenTestHandler());
 
 
