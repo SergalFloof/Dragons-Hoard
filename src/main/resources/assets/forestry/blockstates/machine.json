@@ -25,6 +25,9 @@
       "model": "forestry:block/glassworker"
     },
     "machine_type=8": {
+      "model": "forestry:block/tileworker"
+    },
+    "machine_type=8": {
       "model": "forestry:block/lumbermill"
     },
     "machine_type=9": {
