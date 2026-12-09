@@ -5,9 +5,7 @@ import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.api.core.ForestryAPI;
-import dragonshoard.forestry.botany.machines.designer.PackageDesigner;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
-import dragonshoard.forestry.botany.machines.designer.Tileworker;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -33,9 +31,7 @@ public enum BotanyMachine implements IMachineType {
 	}
 
 	public ItemStack get(final int i) {
-	    ItemStack stack = new ItemStack(ModuleMachine.blockMachine, i);
-	    stack.getOrCreateTag().putInt("MachineType", this.ordinal());
-	    return stack;
-	}
+        return FactoryMachine.TILEWORKER.get(i);
+    }
 
 }
