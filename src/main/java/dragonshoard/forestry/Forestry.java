@@ -364,7 +364,7 @@ public class Forestry {
 			    manager.preInit();
 			}
 
-			handler.runInit();
+			ItemRegistration.BEE_COMBS.get().registerResearchSuitability();
 			
 			STORAGE.init();
 			CRAFT_GUI.init();

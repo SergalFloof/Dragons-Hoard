@@ -34,7 +34,7 @@ import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+		containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.BACKPACKS,
         name = "Backpack",
         url = Constants.URL,

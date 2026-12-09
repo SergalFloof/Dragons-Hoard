@@ -57,6 +57,7 @@ import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 
 import dragonshoard.forestry.core.items.ItemForestryFood;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.ItemResearchNote;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.items.ItemAlyzer;
@@ -89,7 +90,7 @@ import dragonshoard.forestry.storage.items.ItemCrated;
 
 public final class ItemRegistration {
 
-    public static final String MOD_ID = "forestry";
+	public static final String MOD_ID = Constants.MOD_ID;
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);

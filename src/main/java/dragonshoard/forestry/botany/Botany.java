@@ -3,11 +3,13 @@ package dragonshoard.forestry.botany;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.genetics.gui.analyst.FlowerAnalystPagePlugin;
+import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.genetics.GeneticsApi;
 import dragonshoard.forestry.api.genetics.acclimatiser.IAcclimatiserManager;
 import dragonshoard.forestry.api.genetics.analyst.IAnalystManager;
+import dragonshoard.forestry.botany.genetics.FlowerFactory;
 import dragonshoard.forestry.botany.genetics.TolerancePh;
 import dragonshoard.forestry.botany.proxy.Proxy;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
@@ -28,6 +30,9 @@ public class Botany extends BlankModuleContainer {
         super();
 
         instance = this;
+
+        // Initialize the flower factory before flower blocks are registered.
+        BotanyAPI.flowerFactory = new FlowerFactory();
 
         registerLifecycle(modEventBus);
         modEventBus.addListener(this::onBotanyCommonSetup);

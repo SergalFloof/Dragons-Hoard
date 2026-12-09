@@ -62,7 +62,7 @@ public class ModuleCore extends BlankForestryModule {
         Genetics.proxy.registerItem(itemSerumArray);
 
         database = new ItemDatabase();
-        ItemRegistration.register("database", () -> database);
+        ItemRegistration.register("genetics_database", () -> database);
         Genetics.proxy.registerItem(database);
 
         analyst = new ItemAnalyst();

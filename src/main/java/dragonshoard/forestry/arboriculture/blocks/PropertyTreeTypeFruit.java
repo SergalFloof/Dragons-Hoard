@@ -48,8 +48,20 @@ public class PropertyTreeTypeFruit extends Property<PropertyTreeTypeFruit.LeafVa
             int blockNumber,
             int variantsPerBlock) {
 
+        int blockCount = getBlockCount(variantsPerBlock);
+        int totalVariants = getDefinitions().size();
+
         int minMeta = blockNumber * variantsPerBlock;
         int maxMeta = minMeta + variantsPerBlock - 1;
+
+        // Avoid creating a final block with only one variant.
+        if (totalVariants % variantsPerBlock == 1) {
+            if (blockNumber == blockCount - 2) {
+                maxMeta--;
+            } else if (blockNumber == blockCount - 1) {
+                minMeta--;
+            }
+        }
 
         List<LeafVariant> allowedValues = new ArrayList<>();
 

@@ -16,7 +16,7 @@ public final class GeneticsItemRegistration {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(
                     ForgeRegistries.ITEMS,
-                    Constants.GENETICS_MOD_ID
+                    Constants.MOD_ID
             );
 
     private GeneticsItemRegistration() {

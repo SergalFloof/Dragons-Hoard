@@ -108,6 +108,7 @@ import dragonshoard.forestry.database.blocks.BlockDatabase;
 import dragonshoard.forestry.database.blocks.BlockTypeDatabase;
 import dragonshoard.forestry.decor.multifence.BlockMultiFence;
 import dragonshoard.forestry.core.blocks.ItemMetadata;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.design.blocks.BlockCarpentry;
 import dragonshoard.forestry.design.blocks.BlockCarpentryPanel;
 import dragonshoard.forestry.design.blocks.BlockStainedDesign;
@@ -137,7 +138,7 @@ import dragonshoard.forestry.worktable.blocks.BlockWorktable;
 
 public final class BlockRegistration {
 
-	public static final String MOD_ID = "forestry";
+	public static final String MOD_ID = Constants.MOD_ID;
 	
 	private static final EnumForestryWoodType[] LOG_VALUES =
 	        Arrays.stream(EnumForestryWoodType.VALUES)
@@ -443,7 +444,7 @@ public final class BlockRegistration {
 			public static final RegistryObject<BlockSapling> SAPLING_GE =
 					registerArboricultureBlock(
 							"sapling_ge",
-							() -> new BlockSapling(BlockEntityRegistration.SAPLING::get),
+							BlockRegistration::createSapling,
 							ItemBlockForestry::new
 							);
 

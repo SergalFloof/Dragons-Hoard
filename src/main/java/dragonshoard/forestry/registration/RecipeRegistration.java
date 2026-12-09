@@ -3,6 +3,7 @@ package dragonshoard.forestry.registration;
 
 import dragonshoard.forestry.lepidopterology.recipes.MatingRecipe;
 import dragonshoard.forestry.botany.recipes.PigmentRecipe;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeEmbedded;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSize;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSolid;
@@ -20,7 +21,7 @@ public final class RecipeRegistration {
     private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(
                     ForgeRegistries.RECIPE_SERIALIZERS,
-                    "forestry"
+                    Constants.MOD_ID
             );
 
     public static final RegistryObject<RecipeSerializer<MatingRecipe>> MATING =

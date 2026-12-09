@@ -40,7 +40,7 @@ import dragonshoard.forestry.genetics.item.GeneticLiquid;
 
 public final class FluidRegistration {
 
-	public static final String MOD_ID = "forestry";
+	public static final String MOD_ID = Constants.MOD_ID;
 
 	public static final DeferredRegister<FluidType> FLUID_TYPES =
 			DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, MOD_ID);

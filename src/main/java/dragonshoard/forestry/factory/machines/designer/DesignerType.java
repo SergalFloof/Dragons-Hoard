@@ -7,10 +7,10 @@ import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.EnumDesign;
-import dragonshoard.forestry.design.ModuleCarpentry;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.carpentry.DesignSystem;
+import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraft.world.item.ItemStack;
 
 public enum DesignerType implements IDesignerType {
@@ -63,13 +63,13 @@ public enum DesignerType implements IDesignerType {
     private BlockDesign getBlock() {
         switch (this) {
             case GlassWorker:
-                return ModuleCarpentry.blockStained;
+                return BlockRegistration.STAINED_GLASS.get();
 
             case Panelworker:
-                return ModuleCarpentry.blockPanel;
+                return BlockRegistration.CARPENTRY_PANEL.get();
 
             default:
-                return ModuleCarpentry.blockCarpentry;
+                return BlockRegistration.CARPENTRY.get();
         }
     }
 

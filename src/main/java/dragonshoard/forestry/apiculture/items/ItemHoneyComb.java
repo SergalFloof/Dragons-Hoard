@@ -37,11 +37,7 @@ public class ItemHoneyComb extends ItemForestry implements IColoredItem {
         }
     }
 
-
-
-    public ItemHoneyComb() {
-        super();
-
+    public void registerResearchSuitability() {
         setResearchSuitability(BeeManager.beeRoot);
         setResearchSuitability(TreeManager.treeRoot);
         setResearchSuitability(ButterflyManager.butterflyRoot);
@@ -51,6 +47,10 @@ public class ItemHoneyComb extends ItemForestry implements IColoredItem {
                     AlleleManager.alleleRegistry.getSpeciesRoot(BOTANY_UID)
             );
         }
+    }
+
+    public ItemHoneyComb() {
+        super();
     }
 
 
