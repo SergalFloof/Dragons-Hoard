@@ -9,6 +9,7 @@ import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.acclimatiser.IToleranceType;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.Tolerance;
 import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
@@ -190,7 +191,7 @@ public class Acclimatiser {
     public static void setupRecipes() {
     	if (ForestryAPI.moduleManager != null
     	        && ForestryAPI.moduleManager.isModuleEnabled(
-    	                "forestry",
+    	        		Constants.MOD_ID,
     	                "apiculture"
     	        )) {
             addTolerance(
@@ -206,7 +207,7 @@ public class Acclimatiser {
 
     	if (ForestryAPI.moduleManager != null
     	        && ForestryAPI.moduleManager.isModuleEnabled(
-    	                "forestry",
+    	        		Constants.MOD_ID,
     	                "lepidopterology"
     	        )) {
             addTolerance(

@@ -80,7 +80,7 @@ public class ModuleFood extends BlankForestryModule {
 public void doInit() {
     // Glassware crafting recipes
     if (ForestryAPI.moduleManager.isModuleEnabled(
-            "forestry", "apiculture")) {
+    		Constants.MOD_ID, "apiculture")) {
 
         ItemStack wax = new ItemStack(ItemRegistration.BEESWAX.get());
         ItemStack waxCast = new ItemStack(ItemRegistration.WAX_CAST.get());

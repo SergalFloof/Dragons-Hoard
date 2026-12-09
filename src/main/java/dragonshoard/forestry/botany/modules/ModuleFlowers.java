@@ -219,7 +219,7 @@ public void registerItemsAndBlocks() {
     	// Preserve client-side block model registration.
     	Botany.proxy.registerBlock(flower);
         if (!ForestryAPI.moduleManager.isModuleEnabled(
-                "forestry",
+        		Constants.MOD_ID,
                 ForestryModuleUids.APICULTURE
         )) {
             try {
@@ -248,7 +248,7 @@ public void registerItemsAndBlocks() {
                 );
 
                 if (!ForestryAPI.moduleManager.isModuleEnabled(
-                        "forestry",
+                		Constants.MOD_ID,
                         ForestryModuleUids.LEPIDOPTEROLOGY
                 )) {
                     registerSharedAlleles(

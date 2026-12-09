@@ -26,6 +26,7 @@ import dragonshoard.forestry.botany.genetics.EnumFlowerType;
 import dragonshoard.forestry.botany.genetics.Flower;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 import net.minecraft.core.BlockPos;
@@ -132,7 +133,7 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
         if (tag.contains(TAG_CATERPILLAR, CompoundTag.TAG_COMPOUND)
         		&& ForestryAPI.moduleManager != null
                 && ForestryAPI.moduleManager.isModuleEnabled(
-                        "forestry",
+                		Constants.MOD_ID,
                         "lepidopterology"
                 )) {
             matureTime = tag.getInt(TAG_CATERPILLAR_TIME);
@@ -718,7 +719,7 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
     ) {
     	if (ForestryAPI.moduleManager != null
                 && ForestryAPI.moduleManager.isModuleEnabled(
-                        "forestry",
+                		Constants.MOD_ID,
                         "lepidopterology"
                 )) {
             ButterflyManager.butterflyRoot.spawnButterflyInWorld(
