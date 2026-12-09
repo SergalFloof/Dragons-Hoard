@@ -26,7 +26,7 @@ public class BottlerRecipeCategory extends ForestryRecipeCategory<BottlerRecipeW
     public BottlerRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createBlankDrawable(62, 60), "block.dragonshoard.forestry.bottler");
         ResourceLocation texture = new ResourceLocation(
-                Constants.MOD_ID, "textures/gui/bottler.png");
+        		Constants.ASSETS, "textures/gui/bottler.png");
         slot = guiHelper.getSlotDrawable();
         tank = guiHelper.createDrawable(texture, 79, 13, 18, 60);
         arrow = guiHelper.createDrawable(texture, 20, 25, 12, 8);

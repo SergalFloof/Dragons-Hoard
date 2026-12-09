@@ -44,7 +44,7 @@ public class GuiElementFactory implements IGuiElementFactory {
 	public static final ITextStyle GUI_STYLE = new TextStyleBuilder().color(() -> ColourProperties.INSTANCE.get("gui.screen")).build();
 	public static final ITextStyle GUI_TITLE_STYLE = new TextStyleBuilder().color(() -> ColourProperties.INSTANCE.get("gui.title")).build();
 	public static final ITextStyle DATABASE_TITLE = new TextStyleBuilder().color(0xcfb53b).build();
-	private static final ResourceLocation TEXTURE = new ResourceLocation(Constants.MOD_ID, Constants.TEXTURE_PATH_GUI + "/database_mutation_screen.png");
+	private static final ResourceLocation TEXTURE = new ResourceLocation(Constants.ASSETS, Constants.TEXTURE_PATH_GUI + "/database_mutation_screen.png");
 
 	/* Drawables */
 	private static final Drawable QUESTION_MARK = new Drawable(TEXTURE, 78, 240, 16, 16);

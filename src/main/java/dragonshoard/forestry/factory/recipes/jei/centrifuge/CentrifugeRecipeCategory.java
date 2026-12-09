@@ -47,7 +47,7 @@ public class CentrifugeRecipeCategory
         super(
                 guiHelper.createDrawable(
                         new ResourceLocation(
-                                Constants.MOD_ID,
+                        		Constants.ASSETS,
                                 "textures/gui/centrifugesocket2.png"
                         ),
                         11, 18, 154, 54
@@ -57,7 +57,7 @@ public class CentrifugeRecipeCategory
 
         IDrawableStatic arrowFrame = guiHelper.createDrawable(
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                		Constants.ASSETS,
                         "textures/gui/centrifugesocket2.png"
                 ),
                 176, 0, 4, 17

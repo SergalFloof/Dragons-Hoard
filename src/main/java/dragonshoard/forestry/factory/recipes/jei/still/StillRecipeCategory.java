@@ -32,7 +32,7 @@ public class StillRecipeCategory extends ForestryRecipeCategory<StillRecipeWrapp
         super(
                 guiHelper.createDrawable(
                         new ResourceLocation(
-                                Constants.MOD_ID,
+                        		Constants.ASSETS,
                                 "textures/gui/still.png"
                         ),
                         34, 14, 108, 60
@@ -41,7 +41,7 @@ public class StillRecipeCategory extends ForestryRecipeCategory<StillRecipeWrapp
         );
 
         ResourceLocation texture = new ResourceLocation(
-                Constants.MOD_ID,
+        		Constants.ASSETS,
                 "textures/gui/still.png"
         );
 

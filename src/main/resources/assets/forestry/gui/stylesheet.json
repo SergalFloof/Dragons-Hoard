@@ -2,17 +2,17 @@
     "texture-sheets": [
         {
             "name": "controls",
-            "modid": "binniecore",
+            "modid": "forestry",
             "path": "craftgui-controls.png"
         },
         {
             "name": "panels",
-            "modid": "binniecore",
+            "modid": "forestry",
             "path": "craftgui-panels.png"
         },
         {
             "name": "slots",
-            "modid": "binniecore",
+            "modid": "forestry",
             "path": "craftgui-slots.png"
         }
     ],

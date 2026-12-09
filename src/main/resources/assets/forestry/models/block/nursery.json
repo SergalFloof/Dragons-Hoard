@@ -1,6 +1,6 @@
 
 {
-  "parent": "binniecore:block/machine",
+  "parent": "forestry:block/machine",
   "textures": {
     "texture": "forestry:block/sawmill"
   }

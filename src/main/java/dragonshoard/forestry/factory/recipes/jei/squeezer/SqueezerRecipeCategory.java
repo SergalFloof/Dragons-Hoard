@@ -27,7 +27,7 @@ public class SqueezerRecipeCategory extends ForestryRecipeCategory<SqueezerRecip
 
     public SqueezerRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(
-                new ResourceLocation(Constants.MOD_ID, "textures/gui/squeezersocket.png"),
+                new ResourceLocation(Constants.ASSETS, "textures/gui/squeezersocket.png"),
                 9, 16, 158, 62), "block.dragonshoard.forestry.squeezer");
         ResourceLocation texture = new ResourceLocation(
                 Constants.MOD_ID, "textures/gui/squeezersocket.png");

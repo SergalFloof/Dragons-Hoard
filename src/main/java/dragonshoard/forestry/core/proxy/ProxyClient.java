@@ -378,14 +378,14 @@ public void initRendering() {
 
         ItemProperties.register(
                 factoryMachine,
-                new ResourceLocation(Constants.MOD_ID, "machine_type"),
+                new ResourceLocation(Constants.ASSETS, "machine_type"),
                 (stack, level, entity, seed) ->
                         stack.getOrCreateTag().getInt("machine_type")
         );
 
         ItemProperties.register(
                 fluidCan,
-                new ResourceLocation(Constants.MOD_ID, "filled"),
+                new ResourceLocation(Constants.ASSETS, "filled"),
                 (stack, level, entity, seed) ->
                         new FluidHandlerItemForestry(
                                 stack,
@@ -395,7 +395,7 @@ public void initRendering() {
 
         ItemProperties.register(
                 waxCapsule,
-                new ResourceLocation(Constants.MOD_ID, "filled"),
+                new ResourceLocation(Constants.ASSETS, "filled"),
                 (stack, level, entity, seed) ->
                         new FluidHandlerItemForestry(
                                 stack,
@@ -405,7 +405,7 @@ public void initRendering() {
 
         ItemProperties.register(
                 refractoryCapsule,
-                new ResourceLocation(Constants.MOD_ID, "filled"),
+                new ResourceLocation(Constants.ASSETS, "filled"),
                 (stack, level, entity, seed) ->
                         new FluidHandlerItemForestry(
                                 stack,
@@ -416,7 +416,7 @@ public void initRendering() {
         // Cocoon growth-stage predicate.
         ItemProperties.register(
                 ItemRegistration.COCOON_GE.get(),
-                new ResourceLocation(Constants.MOD_ID, "cocoon"),
+                new ResourceLocation(Constants.ASSETS, "cocoon"),
                 (stack, level, entity, seed) ->
                         dragonshoard.forestry.lepidopterology.items
                                 .ItemButterflyGE.getAge(stack) / 3.0F
@@ -433,7 +433,7 @@ public void initRendering() {
 
         ItemProperties.register(
                 saplingItem,
-                new ResourceLocation(Constants.MOD_ID, "tree"),
+                new ResourceLocation(Constants.ASSETS, "tree"),
                 (stack, level, entity, seed) -> {
                     if (!TreeManager.treeRoot.isMember(stack)) {
                         return 1.0F / TreeDefinition.VALUES.length;
@@ -456,7 +456,7 @@ public void initRendering() {
         // Honeycomb damage predicate.
         ItemProperties.register(
                 ItemRegistration.BEE_COMBS.get(),
-                new ResourceLocation(Constants.MOD_ID, "comb"),
+                new ResourceLocation(Constants.ASSETS, "comb"),
                 (stack, level, entity, seed) ->
                         stack.getDamageValue()
         );
@@ -468,7 +468,7 @@ public void initRendering() {
 
         ItemProperties.register(
                 hiveItem,
-                new ResourceLocation(Constants.MOD_ID, "hive"),
+                new ResourceLocation(Constants.ASSETS, "hive"),
                 (stack, level, entity, seed) -> {
                     CompoundTag stateTag =
                             stack.getTagElement("BlockStateTag");
@@ -492,7 +492,7 @@ public void initRendering() {
         // Pipette filled-state predicate.
         ItemProperties.register(
                 ItemRegistration.PIPETTE.get(),
-                new ResourceLocation(Constants.MOD_ID, "filled"),
+                new ResourceLocation(Constants.ASSETS, "filled"),
                 (stack, level, entity, seed) ->
                         FluidUtil.getFluidContained(stack)
                                 .filter(fluid -> !fluid.isEmpty())

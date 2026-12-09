@@ -36,7 +36,7 @@ public class MoistenerRecipeCategory
         super(
                 guiHelper.createDrawable(
                         new ResourceLocation(
-                                Constants.MOD_ID,
+                        		Constants.ASSETS,
                                 "textures/gui/moistener.png"
                         ),
                         15, 15, 145, 60
@@ -45,7 +45,7 @@ public class MoistenerRecipeCategory
         );
 
         ResourceLocation texture = new ResourceLocation(
-                Constants.MOD_ID,
+        		Constants.ASSETS,
                 "textures/gui/moistener.png"
         );
 

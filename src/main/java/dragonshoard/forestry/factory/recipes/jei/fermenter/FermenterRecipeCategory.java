@@ -26,7 +26,7 @@ public class FermenterRecipeCategory extends ForestryRecipeCategory<FermenterRec
 
     public FermenterRecipeCategory(IGuiHelper guiHelper) {
         super(guiHelper.createDrawable(
-                new ResourceLocation(Constants.MOD_ID, "textures/gui/fermenter.png"),
+                new ResourceLocation(Constants.ASSETS, "textures/gui/fermenter.png"),
                 34, 18, 108, 60), "block.dragonshoard.forestry.fermenter");
         ResourceLocation texture = new ResourceLocation(
                 Constants.MOD_ID, "textures/gui/fermenter.png");
