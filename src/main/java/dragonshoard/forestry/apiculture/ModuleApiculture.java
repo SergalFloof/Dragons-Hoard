@@ -83,7 +83,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.LegacyRecipeRegistry;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.APICULTURE,
         name = "Apiculture",
         url = Constants.URL,

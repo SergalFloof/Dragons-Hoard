@@ -79,7 +79,7 @@ public class ModuleGardening extends BlankForestryModule {
 	public Set<ResourceLocation> getDependencyUids() {
 		return Set.of(
 				new ResourceLocation(
-						Constants.MOD_ID,
+						Constants.BOTANY_MOD_ID,
 						BotanyModuleUIDs.CORE
 						)
 				);

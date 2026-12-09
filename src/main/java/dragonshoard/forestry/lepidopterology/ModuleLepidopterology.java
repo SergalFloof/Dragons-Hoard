@@ -49,7 +49,7 @@ import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.LEPIDOPTEROLOGY,
         name = "Lepidopterology",
         url = Constants.URL,
@@ -155,12 +155,15 @@ public class ModuleLepidopterology extends BlankForestryModule {
         Set<ResourceLocation> dependencies = new HashSet<>();
 
         dependencies.add(
-                new ResourceLocation(Constants.MOD_ID, ForestryModuleUids.CORE)
+                new ResourceLocation(
+                        Constants.ASSETS,
+                        ForestryModuleUids.CORE
+                )
         );
 
         dependencies.add(
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.ASSETS,
                         ForestryModuleUids.ARBORICULTURE
                 )
         );

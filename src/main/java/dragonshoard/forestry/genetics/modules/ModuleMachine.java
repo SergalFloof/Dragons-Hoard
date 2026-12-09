@@ -86,7 +86,7 @@ public class ModuleMachine extends BlankForestryModule {
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                		Constants.GENETICS_MOD_ID,
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(

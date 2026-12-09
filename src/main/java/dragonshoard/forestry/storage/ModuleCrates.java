@@ -20,7 +20,7 @@ import dragonshoard.forestry.registration.ItemRegistration;
 
 @ForestryModule(
         moduleID = ForestryModuleUids.CRATE,
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         name = "Crate",
         url = Constants.URL,
         unlocalizedDescription = "for.module.crates.description"
@@ -35,10 +35,10 @@ public class ModuleCrates extends BlankForestryModule {
     @Override
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
-                new ResourceLocation(
-                        Constants.MOD_ID,
-                        ForestryModuleUids.CORE
-                )
+        		new ResourceLocation(
+        		        Constants.ASSETS,
+        		        ForestryModuleUids.CORE
+        		)
         );
     }
 

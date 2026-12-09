@@ -191,7 +191,7 @@ public class Acclimatiser {
     public static void setupRecipes() {
     	if (ForestryAPI.moduleManager != null
     	        && ForestryAPI.moduleManager.isModuleEnabled(
-    	        		Constants.MOD_ID,
+    	        		Constants.ASSETS,
     	                "apiculture"
     	        )) {
             addTolerance(
@@ -207,7 +207,7 @@ public class Acclimatiser {
 
     	if (ForestryAPI.moduleManager != null
     	        && ForestryAPI.moduleManager.isModuleEnabled(
-    	        		Constants.MOD_ID,
+    	        		Constants.ASSETS,
     	                "lepidopterology"
     	        )) {
             addTolerance(

@@ -78,7 +78,7 @@ import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.BlockRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.FARMING,
         name = "Farming",
         url = Constants.URL,

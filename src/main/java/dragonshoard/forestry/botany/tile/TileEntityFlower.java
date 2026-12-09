@@ -133,7 +133,7 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
         if (tag.contains(TAG_CATERPILLAR, CompoundTag.TAG_COMPOUND)
         		&& ForestryAPI.moduleManager != null
                 && ForestryAPI.moduleManager.isModuleEnabled(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         "lepidopterology"
                 )) {
             matureTime = tag.getInt(TAG_CATERPILLAR_TIME);
@@ -719,7 +719,7 @@ public class TileEntityFlower extends BlockEntity implements IPollinatable, IBut
     ) {
     	if (ForestryAPI.moduleManager != null
                 && ForestryAPI.moduleManager.isModuleEnabled(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         "lepidopterology"
                 )) {
             ButterflyManager.butterflyRoot.spawnButterflyInWorld(

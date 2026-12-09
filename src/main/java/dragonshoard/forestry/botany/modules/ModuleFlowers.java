@@ -94,15 +94,15 @@ public class ModuleFlowers extends BlankForestryModule {
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.ASSETS,
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.BOTANY_MOD_ID,
                         BotanyModuleUIDs.CORE
                 ),
                 new ResourceLocation(
-                        Constants.MOD_ID,
+                        Constants.BOTANY_MOD_ID,
                         BotanyModuleUIDs.GARDENING
                 )
         );
@@ -219,7 +219,7 @@ public void registerItemsAndBlocks() {
     	// Preserve client-side block model registration.
     	Botany.proxy.registerBlock(flower);
         if (!ForestryAPI.moduleManager.isModuleEnabled(
-        		Constants.MOD_ID,
+        		Constants.ASSETS,
                 ForestryModuleUids.APICULTURE
         )) {
             try {
@@ -248,7 +248,7 @@ public void registerItemsAndBlocks() {
                 );
 
                 if (!ForestryAPI.moduleManager.isModuleEnabled(
-                		Constants.MOD_ID,
+                		Constants.ASSETS,
                         ForestryModuleUids.LEPIDOPTEROLOGY
                 )) {
                     registerSharedAlleles(

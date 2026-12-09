@@ -54,7 +54,7 @@ import dragonshoard.forestry.registration.FluidRegistration;
 import dragonshoard.forestry.registration.recipes.FactoryRecipeRegistration;
 
 @ForestryModule(
-        containerID = Constants.MOD_ID,
+        containerID = Constants.ASSETS,
         moduleID = ForestryModuleUids.FACTORY,
         name = "Factory",
         url = Constants.URL,

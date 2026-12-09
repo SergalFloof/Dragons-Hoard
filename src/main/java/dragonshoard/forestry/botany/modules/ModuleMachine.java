@@ -44,7 +44,7 @@ public class ModuleMachine extends BlankForestryModule {
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
-                        Constants.ASSETS,
+                        Constants.BOTANY_MOD_ID,
                         BotanyModuleUIDs.CORE
                 )
         );
