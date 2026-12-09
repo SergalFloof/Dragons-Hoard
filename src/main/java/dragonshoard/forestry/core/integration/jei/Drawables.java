@@ -11,11 +11,11 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 
 public class Drawables {
-    public static final ResourceLocation guiTank =
-        new ResourceLocation("binniecore", "textures/gui/craftgui-slots.png");
+	public static final ResourceLocation guiTank =
+	        new ResourceLocation("forestry", "textures/gui/craftgui-slots.png");
 
-    public static final ResourceLocation guiArrow =
-        new ResourceLocation("binniecore", "textures/gui/craftgui-panels.png");
+	public static final ResourceLocation guiArrow =
+	        new ResourceLocation("forestry", "textures/gui/craftgui-panels.png");
 
     @Nullable
     private static Drawables INSTANCE;

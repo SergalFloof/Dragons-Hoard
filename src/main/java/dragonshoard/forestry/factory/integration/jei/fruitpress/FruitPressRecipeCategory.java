@@ -20,7 +20,7 @@ public class FruitPressRecipeCategory implements IRecipeCategory<FruitPressRecip
 
     public static final RecipeType<FruitPressRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "extratrees",
+            		"forestry",
                     "fruit_press",
                     FruitPressRecipeWrapper.class
             );

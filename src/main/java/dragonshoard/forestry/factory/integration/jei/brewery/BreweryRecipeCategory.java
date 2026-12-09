@@ -2,7 +2,6 @@
 package dragonshoard.forestry.factory.integration.jei.brewery;
 
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
-import dragonshoard.forestry.factory.machines.brewery.BreweryMachine;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -15,14 +14,13 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.constants.VanillaTypes;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidType;
 
 public class BreweryRecipeCategory implements IRecipeCategory<BreweryRecipeWrapper> {
 
     public static final RecipeType<BreweryRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "extratrees",
+            		"forestry",
                     "brewing",
                     BreweryRecipeWrapper.class
             );
@@ -39,7 +37,7 @@ public class BreweryRecipeCategory implements IRecipeCategory<BreweryRecipeWrapp
         this.tankOverlay = ExtraTreesJeiPlugin.drawables.getTankOverlay();
 
         IDrawableStatic arrowDrawable = ExtraTreesJeiPlugin.guiHelper.createDrawable(
-                new net.minecraft.resources.ResourceLocation("extratrees", "textures/gui/arrow.png"),
+                new net.minecraft.resources.ResourceLocation("forestry", "textures/gui/arrow.png"),
                 0, 0, 24, 17
         );
 

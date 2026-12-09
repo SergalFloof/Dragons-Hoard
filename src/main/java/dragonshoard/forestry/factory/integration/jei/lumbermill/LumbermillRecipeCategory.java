@@ -14,13 +14,12 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.fluids.FluidType;
 
 public class LumbermillRecipeCategory implements IRecipeCategory<LumbermillRecipeWrapper> {
 
     public static final RecipeType<LumbermillRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "extratrees",
+            		"forestry",
                     "lumbermill",
                     LumbermillRecipeWrapper.class
             );

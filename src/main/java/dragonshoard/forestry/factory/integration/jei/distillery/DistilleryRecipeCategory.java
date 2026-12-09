@@ -21,7 +21,7 @@ public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecip
 
     public static final RecipeType<DistilleryRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "extratrees",
+            		"forestry",
                     "distilling",
                     DistilleryRecipeWrapper.class
             );
