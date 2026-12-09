@@ -3058,7 +3058,6 @@
   "dragonshoard.forestry.machine.glassworker.info": "The Glassworker creates patterned stained glass.",
   "dragonshoard.forestry.tab.carpentry": "Carpentry",
   "dragonshoard.forestry.module.alcohol": "",
-  "dragonshoard.forestry.module.carpentry": "Adds decorative glass and wood blocks. And the Woodworker, Panelworker and Glassworker.",
   "dragonshoard.forestry.module.crafttweaker": "Adds Craft Tweaker support for the machines.",
   "dragonshoard.forestry.module.database.moth": "Adds a database for butterflies.",
   "dragonshoard.forestry.module.database.tree": "Adds a database for trees.",
@@ -3800,12 +3799,5 @@
   "dragonshoard.forestry.gui.database.tab.butterfly.branches.species": "Species",
   "dragonshoard.forestry.gui.database.tab.butterfly.breeder": "Breeder",
   "dragonshoard.forestry.allele.metabolism.normal": "Normal",
-  "dragonshoard.forestry.allele.metabolism.highest": "Highest",
-  "dragonshoard.forestry.allele.metabolism.higher": "Higher",
-  "dragonshoard.forestry.allele.metabolism.high": "High",
-  "dragonshoard.forestry.allele.metabolism.average": "Average",
-  "dragonshoard.forestry.allele.metabolism.slow": "Slow",
-  "dragonshoard.forestry.allele.metabolism.slower": "Slower",
-  "dragonshoard.forestry.allele.metabolism.slowest": "Slowest",
   "dragonshoard.forestry.grammar.leaves.type": "Leaves"
 }
