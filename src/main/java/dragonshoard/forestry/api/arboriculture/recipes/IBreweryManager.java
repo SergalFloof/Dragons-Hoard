@@ -6,9 +6,9 @@ import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.api.core.ICraftingManager;
+import dragonshoard.forestry.api.recipes.IMachineRecipeManager;
 
-public interface IBreweryManager extends ICraftingManager<IBreweryRecipe> {
+public interface IBreweryManager extends IMachineRecipeManager<IBreweryRecipe> {
 
 	void addRecipe(FluidStack input, FluidStack output);
 

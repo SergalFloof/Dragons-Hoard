@@ -5,9 +5,9 @@ import net.minecraftforge.fluids.FluidStack;
 
 import java.util.Collection;
 
-import dragonshoard.forestry.api.core.ICraftingManager;
+import dragonshoard.forestry.api.recipes.IMachineRecipeManager;
 
-public interface IDistilleryManager extends ICraftingManager<IDistilleryRecipe> {
+public interface IDistilleryManager extends IMachineRecipeManager<IDistilleryRecipe> {
 
 	void addRecipe(FluidStack input, FluidStack output, int level);
 
