@@ -2,7 +2,6 @@ package dragonshoard.forestry.botany.modules;
 
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.machines.ItemMachine;
 
 import java.util.Set;
 
@@ -41,6 +40,10 @@ public class ModuleMachine extends BlankForestryModule {
                 new ResourceLocation(
                         Constants.BOTANY_MOD_ID,
                         BotanyModuleUIDs.CORE
+                ),
+                new ResourceLocation(
+                        Constants.ASSETS,
+                        ForestryModuleUids.FACTORY
                 )
         );
     }
