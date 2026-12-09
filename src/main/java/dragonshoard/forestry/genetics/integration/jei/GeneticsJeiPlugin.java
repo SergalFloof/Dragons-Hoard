@@ -61,7 +61,11 @@ public class GeneticsJeiPlugin implements IModPlugin {
     public static IGuiHelper guiHelper;
 
     public static final RecipeType<IncubatorRecipeWrapper> INCUBATOR_TYPE =
-            RecipeType.create("genetics", "incubator", IncubatorRecipeWrapper.class);
+            RecipeType.create(
+                    Constants.MOD_ID,
+                    "incubator",
+                    IncubatorRecipeWrapper.class
+            );
 
     public static final RecipeType<IncubatorRecipeWrapper> LARVAE_INCUBATOR_TYPE =
             RecipeType.create(
