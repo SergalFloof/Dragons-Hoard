@@ -22,10 +22,11 @@ public class DatabaseRecipeMaker {
         List<ItemStack> serumVariants = new ArrayList<>();
         ((ItemSerum) ModuleCore.itemSerum).addCreativeVariants(serumVariants);
 
-        for (ItemStack subtype : serumVariants) {
-            ItemStack result = subtype.copy();
-            result.setDamageValue(result.getMaxDamage());
-            serumVariants.set(serumVariants.indexOf(subtype), result);
+        for (int i = 0; i < serumVariants.size(); i++) {
+            ItemStack result = serumVariants.get(i).copy();
+            result.setDamageValue(0);
+            serumVariants.set(i, result);
+        
         }
 
         recipes.add(new DatabaseRecipeWrapper(emptySerum, serumVariants));
@@ -39,7 +40,7 @@ public class DatabaseRecipeMaker {
 
         for (int i = 0; i < serumArrayVariants.size(); i++) {
             ItemStack result = serumArrayVariants.get(i).copy();
-            result.setDamageValue(result.getMaxDamage());
+            result.setDamageValue(0);
             serumArrayVariants.set(i, result);
         }
 
