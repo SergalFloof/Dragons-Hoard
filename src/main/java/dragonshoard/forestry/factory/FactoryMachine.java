@@ -16,6 +16,9 @@ import dragonshoard.forestry.factory.machines.distillery.DistilleryMachine;
 import dragonshoard.forestry.factory.machines.fruitpress.FruitPressMachine;
 import dragonshoard.forestry.factory.machines.lumbermill.LumbermillMachine;
 import dragonshoard.forestry.factory.machines.nursery.Nursery;
+import dragonshoard.forestry.botany.machines.designer.Tileworker;
+import dragonshoard.forestry.botany.machines.designer.PackageDesigner;
+import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import net.minecraft.world.item.ItemStack;
 
 public enum FactoryMachine implements IMachineType {
@@ -56,6 +59,16 @@ public enum FactoryMachine implements IMachineType {
 				ForestryModuleUids.CARPENTRY
 				)) {
 			return new PackageDesigner(DesignerType.GlassWorker);
+		}
+		return null;
+	}),
+
+	TILEWORKER(() -> {
+		if (ForestryAPI.moduleManager.isModuleEnabled(
+				Constants.BOTANY_MOD_ID,
+				BotanyModuleUIDs.CERAMIC
+				)) {
+			return new PackageDesigner(new Tileworker());
 		}
 		return null;
 	});
