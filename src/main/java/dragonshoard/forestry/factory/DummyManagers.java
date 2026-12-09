@@ -24,19 +24,18 @@ import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
 import dragonshoard.forestry.api.recipes.IFermenterManager;
 import dragonshoard.forestry.api.recipes.IFermenterRecipe;
 import dragonshoard.forestry.api.recipes.IForestryRecipe;
+import dragonshoard.forestry.api.recipes.IMachineRecipe;
 import dragonshoard.forestry.api.recipes.IMoistenerManager;
 import dragonshoard.forestry.api.recipes.IMoistenerRecipe;
 import dragonshoard.forestry.api.recipes.ISqueezerManager;
 import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
 import dragonshoard.forestry.api.recipes.IStillManager;
 import dragonshoard.forestry.api.recipes.IStillRecipe;
+import dragonshoard.forestry.api.recipes.IMachineRecipeManager;
 import java.util.Collection;
 import java.util.Collections;
 
-import net.minecraftforge.fluids.FluidStack;
 
-import dragonshoard.forestry.api.core.IBinnieRecipe;
-import dragonshoard.forestry.api.core.ICraftingManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryManager;
@@ -67,8 +66,8 @@ public class DummyManagers {
 		}
 	}
 
-	public static abstract class DummyBinnieManager<T extends IBinnieRecipe>
-	implements ICraftingManager<T> {
+	public static abstract class DummyMachineRecipeManager<T extends IMachineRecipe>
+    implements IMachineRecipeManager<T> {
 
 		@Override
 		public boolean addRecipe(T recipe) {
@@ -87,7 +86,7 @@ public class DummyManagers {
 	}
 
 	public static class DummyBreweryManager
-	extends DummyBinnieManager<IBreweryRecipe>
+	extends DummyMachineRecipeManager<IBreweryRecipe>
 	implements IBreweryManager {
 
 		@Override
@@ -125,7 +124,7 @@ public class DummyManagers {
 	}
 
 	public static class DummyDistilleryManager
-	extends DummyBinnieManager<IDistilleryRecipe>
+	extends DummyMachineRecipeManager<IDistilleryRecipe>
 	implements IDistilleryManager {
 
 		@Override
@@ -143,7 +142,7 @@ public class DummyManagers {
 	}
 
 	public static class DummyFruitPressManager
-	extends DummyBinnieManager<IFruitPressRecipe>
+	extends DummyMachineRecipeManager<IFruitPressRecipe>
 	implements IFruitPressManager {
 
 		@Override
@@ -152,7 +151,7 @@ public class DummyManagers {
 	}
 
 	public static class DummyLumbermillManager
-	extends DummyBinnieManager<ILumbermillRecipe>
+	extends DummyMachineRecipeManager<ILumbermillRecipe>
 	implements ILumbermillManager {
 
 		@Override

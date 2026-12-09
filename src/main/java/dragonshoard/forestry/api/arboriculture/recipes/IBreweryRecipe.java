@@ -6,11 +6,11 @@ import net.minecraftforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.api.core.IBinnieRecipe;
+import dragonshoard.forestry.api.recipes.IMachineRecipe;
 
 import java.util.List;
 
-public interface IBreweryRecipe extends IBinnieRecipe {
+public interface IBreweryRecipe extends IMachineRecipe {
 	@Nullable
 	FluidStack getOutput(IBreweryCrafting crafting);
 

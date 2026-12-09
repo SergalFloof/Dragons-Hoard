@@ -2,7 +2,9 @@ package dragonshoard.forestry.api.core;
 
 import java.util.Collection;
 
-public interface ICraftingManager<T extends IBinnieRecipe> {
+import dragonshoard.forestry.api.recipes.IMachineRecipe;
+
+public interface ICraftingManager<T extends IMachineRecipe> {
 	/**
 	 * Add a new recipe to the crafting provider.
 	 *

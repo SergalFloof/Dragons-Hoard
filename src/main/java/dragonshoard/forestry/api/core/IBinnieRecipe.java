@@ -1,5 +1,5 @@
 package dragonshoard.forestry.api.core;
-
+/*
 import java.util.Collection;
 
 public interface IBinnieRecipe {
@@ -8,3 +8,4 @@ public interface IBinnieRecipe {
 
 	Collection<Object> getOutputs();
 }
+*/
