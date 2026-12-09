@@ -41,7 +41,7 @@ public enum ErrorCode implements IErrorStateDefinition {
 
 	@Override
 	public String getUID() {
-		return Constants.EXTRA_TREES_MOD_ID + ':' + name;
+	    return Constants.MOD_ID + ':' + name;
 	}
 
 	public String getDescription() {
