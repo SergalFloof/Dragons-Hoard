@@ -65,7 +65,7 @@ public class ModuleMachine extends BlankForestryModule {
 
     @Override
     public void doInit() {
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.ASSETS);
+    	RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
 
         ItemStack tileworkerBase = FactoryItems.PROVEN_GEAR.get(1);
 

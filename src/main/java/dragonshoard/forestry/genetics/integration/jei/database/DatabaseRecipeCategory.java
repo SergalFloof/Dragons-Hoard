@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.integration.jei.database;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 
 import mezz.jei.api.constants.VanillaTypes;
@@ -19,7 +20,11 @@ import java.awt.Color;
 public class DatabaseRecipeCategory implements IRecipeCategory<DatabaseRecipeWrapper> {
 
 	public static final RecipeType<DatabaseRecipeWrapper> RECIPE_TYPE =
-			RecipeType.create("genetics", "database", DatabaseRecipeWrapper.class);
+			RecipeType.create(
+			        Constants.MOD_ID,
+			        "database",
+			        DatabaseRecipeWrapper.class
+			);
 
 	private final IDrawable background;
 	private final IDrawableAnimated arrowAnimated;

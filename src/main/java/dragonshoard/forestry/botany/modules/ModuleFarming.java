@@ -108,7 +108,7 @@ public class ModuleFarming extends BlankForestryModule {
             }
         }
 
-        RecipeUtil recipeUtil = new RecipeUtil(Constants.ASSETS              );
+        RecipeUtil recipeUtil = new RecipeUtil(Constants.MOD_ID);
 
         for (EnumTubeMaterial mat : EnumTubeMaterial.VALUES) {
             for (EnumTubeInsulate insulate : EnumTubeInsulate.VALUES) {

@@ -141,7 +141,7 @@ public class ModuleMachine extends BlankForestryModule {
         Incubator.addRecipes();
 
         RecipeUtil recipeUtil =
-                new RecipeUtil(Constants.GENETICS_MOD_ID);
+                new RecipeUtil(Constants.MOD_ID);
 
         Acclimatiser.setupRecipes();
 

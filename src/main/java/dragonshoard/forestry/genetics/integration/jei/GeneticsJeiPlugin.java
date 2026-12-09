@@ -65,49 +65,49 @@ public class GeneticsJeiPlugin implements IModPlugin {
 
     public static final RecipeType<IncubatorRecipeWrapper> LARVAE_INCUBATOR_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "incubator_larvae",
                     IncubatorRecipeWrapper.class
             );
 
     public static final RecipeType<IsolatorRecipeWrapper> ISOLATOR_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "isolator",
                     IsolatorRecipeWrapper.class
             );
 
     public static final RecipeType<PolymeriserRecipeWrapper> POLYMERISER_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "polymeriser",
                     PolymeriserRecipeWrapper.class
             );
 
     public static final RecipeType<SequencerRecipeWrapper> SEQUENCER_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "sequencer",
                     SequencerRecipeWrapper.class
             );
 
     public static final RecipeType<InoculatorRecipeWrapper> INOCULATOR_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "inoculator",
                     InoculatorRecipeWrapper.class
             );
 
     public static final RecipeType<InoculatorRecipeWrapper> SPLICER_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "splicer",
                     InoculatorRecipeWrapper.class
             );
 
     public static final RecipeType<GenepoolRecipeWrapper> GENEPOOL_TYPE =
             RecipeType.create(
-                    "genetics",
+            		Constants.MOD_ID,
                     "genepool",
                     GenepoolRecipeWrapper.class
             );

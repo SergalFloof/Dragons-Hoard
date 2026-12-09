@@ -711,7 +711,7 @@ public class ModuleApiculture extends BlankForestryModule {
 
         // Cocoa Frame
         LegacyRecipeRegistry.addShaped(
-                "forestry:cocoa_frame",
+        		Constants.MOD_ID + ":cocoa_frame",
                 new ItemStack(ItemRegistration.FRAME_COCOA.get()),
                 " c ",
                 "cFc",
@@ -722,7 +722,7 @@ public class ModuleApiculture extends BlankForestryModule {
 
         // Cage Frame
         LegacyRecipeRegistry.addShapeless(
-                "forestry:cage_frame",
+        		Constants.MOD_ID + ":cage_frame",
                 new ItemStack(ItemRegistration.FRAME_CAGE.get()),
                 impregnatedFrame,
                 Blocks.IRON_BARS
@@ -730,7 +730,7 @@ public class ModuleApiculture extends BlankForestryModule {
 
         // Soul Frame
         LegacyRecipeRegistry.addShapeless(
-                "forestry:soul_frame",
+        		Constants.MOD_ID + ":soul_frame",
                 new ItemStack(ItemRegistration.FRAME_SOUL.get()),
                 impregnatedFrame,
                 Blocks.SOUL_SAND
@@ -738,7 +738,7 @@ public class ModuleApiculture extends BlankForestryModule {
 
         // Clay Frame
         LegacyRecipeRegistry.addShaped(
-                "forestry:clay_frame",
+        		Constants.MOD_ID + ":clay_frame",
                 new ItemStack(ItemRegistration.FRAME_CLAY.get()),
                 " c ",
                 "cFc",
@@ -1584,7 +1584,7 @@ public class ModuleApiculture extends BlankForestryModule {
         ItemStack lapisShard = BeeMiscItems.LAPIS_SHARD.get(1);
 
         LegacyRecipeRegistry.addShapeless(
-                "forestry:lapis_from_shards",
+        		Constants.MOD_ID + ":lapis_from_shards",
                 new ItemStack(Items.LAPIS_LAZULI),
                 lapisShard,
                 lapisShard,
@@ -1609,7 +1609,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 if (!dusts.isEmpty()) {
 
                     LegacyRecipeRegistry.addShapeless(
-                            "forestry:" + item.getModelPath() + "_dust",
+                    		Constants.MOD_ID + ":" + item.getModelPath() + "_dust",
                             dusts.get(0).copy(),
                             input, input, input, input
                     );
@@ -1617,7 +1617,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 } else if (!ingots.isEmpty()) {
 
                     LegacyRecipeRegistry.addShapeless(
-                            "forestry:" + item.getModelPath() + "_ingot",
+                    		Constants.MOD_ID + ":" + item.getModelPath() + "_ingot",
                             ingots.get(0).copy(),
                             input, input, input,
                             input, input, input,
@@ -1645,7 +1645,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 if (!gems.isEmpty()) {
 
                     LegacyRecipeRegistry.addShapeless(
-                            "forestry:" + item.getModelPath() + "_gem",
+                    		Constants.MOD_ID + ":" + item.getModelPath() + "_gem",
                             gems.get(0).copy(),
                             input, input, input,
                             input, input, input,

@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.factory.integration.jei.fruitpress;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
-import dragonshoard.forestry.factory.machines.fruitpress.FruitPressMachine;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -20,7 +20,7 @@ public class FruitPressRecipeCategory implements IRecipeCategory<FruitPressRecip
 
     public static final RecipeType<FruitPressRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-            		"forestry",
+            		Constants.MOD_ID,
                     "fruit_press",
                     FruitPressRecipeWrapper.class
             );

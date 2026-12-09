@@ -1,6 +1,7 @@
 package dragonshoard.forestry.arboriculture.charcoal.jei;
 
 import dragonshoard.forestry.api.arboriculture.ICharcoalPileWall;
+import dragonshoard.forestry.core.config.Constants;
 import mezz.jei.api.recipe.RecipeType;
 
 /**
@@ -12,7 +13,7 @@ public final class CharcoalJeiRecipeType {
 
     public static final RecipeType<ICharcoalPileWall> RECIPE_TYPE =
             RecipeType.create(
-                    "forestry",
+            		Constants.MOD_ID,
                     "charcoal.pile",
                     ICharcoalPileWall.class
             );

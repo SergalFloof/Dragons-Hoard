@@ -3,6 +3,7 @@ package dragonshoard.forestry.core.models.baker;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
@@ -293,7 +294,7 @@ public class AABBModelBaker implements IModelBaker {
                 modelState,
                 null,
                 true,
-                new ResourceLocation("dragonshoard", "aabb_model")
+                new ResourceLocation(Constants.MOD_ID, "aabb_model")
             );
 
             currentModel.addQuad(facing, bakedQuad);

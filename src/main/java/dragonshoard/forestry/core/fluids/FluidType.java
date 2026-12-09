@@ -38,7 +38,7 @@ public class FluidType {
 
     public FluidType(String identifier, String unlocalizedName, int color) {
     	this.identifier = new ResourceLocation(
-    	        Constants.ASSETS,
+    	        Constants.MOD_ID,
     	        identifier.toLowerCase(Locale.ROOT)
     	).toString();
         this.unlocalizedName = unlocalizedName.toLowerCase();

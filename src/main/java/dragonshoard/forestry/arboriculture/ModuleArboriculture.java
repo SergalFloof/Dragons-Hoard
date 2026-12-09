@@ -78,7 +78,7 @@ public class ModuleArboriculture extends BlankForestryModule {
      */
 
     @Mod.EventBusSubscriber(
-            modid = Constants.ASSETS,
+            modid = Constants.MOD_ID,
             bus = Mod.EventBusSubscriber.Bus.MOD
     )
     public static class CapabilityRegistration {

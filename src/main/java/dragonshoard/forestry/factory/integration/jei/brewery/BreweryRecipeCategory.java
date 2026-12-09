@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.factory.integration.jei.brewery;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -20,7 +21,7 @@ public class BreweryRecipeCategory implements IRecipeCategory<BreweryRecipeWrapp
 
     public static final RecipeType<BreweryRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-            		"forestry",
+            		Constants.MOD_ID,
                     "brewing",
                     BreweryRecipeWrapper.class
             );

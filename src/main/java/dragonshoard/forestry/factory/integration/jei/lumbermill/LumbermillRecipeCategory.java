@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.factory.integration.jei.lumbermill;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
 import dragonshoard.forestry.factory.machines.lumbermill.LumbermillMachine;
 import mezz.jei.api.constants.VanillaTypes;
@@ -19,7 +20,7 @@ public class LumbermillRecipeCategory implements IRecipeCategory<LumbermillRecip
 
     public static final RecipeType<LumbermillRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-            		"forestry",
+            		Constants.MOD_ID,
                     "lumbermill",
                     LumbermillRecipeWrapper.class
             );

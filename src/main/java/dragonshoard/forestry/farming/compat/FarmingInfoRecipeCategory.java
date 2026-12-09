@@ -20,7 +20,7 @@ public class FarmingInfoRecipeCategory
 
     public static final RecipeType<FarmingInfoRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "forestry",
+            		Constants.MOD_ID,
                     "farming",
                     FarmingInfoRecipeWrapper.class
             );

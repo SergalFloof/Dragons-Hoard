@@ -2,6 +2,7 @@
 package dragonshoard.forestry.factory.integration.jei.distillery;
 
 import dragonshoard.forestry.core.texture.ExtraTreesTexture;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
 import dragonshoard.forestry.factory.machines.distillery.DistilleryLogic;
 import mezz.jei.api.forge.ForgeTypes;
@@ -15,13 +16,12 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fluids.FluidType;
 
 public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecipeWrapper> {
 
     public static final RecipeType<DistilleryRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-            		"forestry",
+            		Constants.MOD_ID,
                     "distilling",
                     DistilleryRecipeWrapper.class
             );
