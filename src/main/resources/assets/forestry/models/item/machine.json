@@ -48,6 +48,12 @@
         "forestry:machine_type": 7.5
       },
       "model": "forestry:block/lumbermill"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 8.5
+      },
+      "model": "forestry:block/tileworker"
     }
   ]
 }
