@@ -1,0 +1,186 @@
+{
+  "pools": [
+    {
+      "name": "forestry_apiculture_items",
+      "rolls": 4,
+      "entries": [
+        {
+          "type": "item",
+          "name": "dragons_hoard:candle",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 7,
+                "max": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:bee_combs",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:scoop",
+          "weight": 5
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:smoker",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "forestry_apiculture_bees",
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "item",
+          "name": "dragons_hoard:bee_princess_ge",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.speciesForest"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:bee_drone_ge",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.speciesCommon"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:bee_princess_ge",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.speciesMeadows"
+            }
+          ]
+        },
+        {
+          "type": "empty",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "name": "forestry_arboriculture_items",
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "item",
+          "name": "dragons_hoard:grafter",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:sapling",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.treeLime"
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:sapling",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.treeCherry"
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:sapling",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.treeLarch"
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:sapling",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.treeTeak"
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "dragons_hoard:sapling",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "dragons_hoard:set_species_nbt",
+              "speciesUid": "dragonshoard.forestry.treePadauk"
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
