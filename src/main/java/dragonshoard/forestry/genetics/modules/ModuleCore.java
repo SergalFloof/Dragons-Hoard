@@ -96,14 +96,14 @@ public class ModuleCore extends BlankForestryModule {
     @Override
     public void doInit() {
         RecipeUtil.addShapelessRecipe(
-                Constants.GENETICS_MOD_ID + ":dna_dye_from_glowstone",
+        		Constants.MOD_ID + ":dna_dye_from_glowstone",
                 GeneticsItems.DNADye.get(8),
                 Items.GLOWSTONE_DUST,
                 Items.PURPLE_DYE
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":laboratory_casing",
+        		Constants.MOD_ID + ":laboratory_casing",
                 GeneticsItems.LaboratoryCasing.get(itemGenetics, 1),
                 "iii",
                 "iYi",
@@ -113,7 +113,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addShapelessRecipe(
-                Constants.GENETICS_MOD_ID + ":dna_dye",
+        		Constants.MOD_ID + ":dna_dye",
                 GeneticsItems.DNADye.get(itemGenetics, 2),
                 "dyePurple",
                 "dyeMagenta",
@@ -121,7 +121,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addShapelessRecipe(
-                Constants.GENETICS_MOD_ID + ":fluorescent_dye",
+        		Constants.MOD_ID + ":fluorescent_dye",
                 GeneticsItems.FluorescentDye.get(itemGenetics, 2),
                 "dyeOrange",
                 "dyeYellow",
@@ -129,14 +129,14 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addShapelessRecipe(
-                Constants.GENETICS_MOD_ID + ":growth_medium",
+        		Constants.MOD_ID + ":growth_medium",
                 GeneticsItems.GrowthMedium.get(itemGenetics, 2),
                 Items.BLACK_DYE,
                 Items.SUGAR
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":empty_sequencer",
+        		Constants.MOD_ID + ":empty_sequencer",
                 GeneticsItems.EmptySequencer.get(itemGenetics, 1),
                 " p ",
                 "iGi",
@@ -147,7 +147,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":empty_serum",
+        		Constants.MOD_ID + ":empty_serum",
                 GeneticsItems.EMPTY_SERUM.get(itemGenetics, 1),
                 " g ",
                 " G ",
@@ -157,7 +157,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":empty_genome",
+        		Constants.MOD_ID + ":empty_genome",
                 GeneticsItems.EMPTY_GENOME.get(itemGenetics, 1),
                 "sss",
                 "sss",
@@ -166,7 +166,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":cylinder",
+        		Constants.MOD_ID + ":cylinder",
                 EnumContainerType.CYLINDER.get(8),
                 " g ",
                 "g g",
@@ -175,7 +175,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":integrated_circuit",
+        		Constants.MOD_ID + ":integrated_circuit",
                 GeneticsItems.IntegratedCircuit.get(itemGenetics, 1),
                 "l g",
                 " c ",
@@ -186,7 +186,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":integrated_casing",
+        		Constants.MOD_ID + ":integrated_casing",
                 GeneticsItems.IntegratedCasing.get(itemGenetics, 1),
                 "ccc",
                 "cdc",
@@ -196,7 +196,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":integrated_cpu",
+        		Constants.MOD_ID + ":integrated_cpu",
                 GeneticsItems.IntegratedCPU.get(itemGenetics, 1),
                 "ccc",
                 "cdc",
@@ -243,7 +243,7 @@ public class ModuleCore extends BlankForestryModule {
         );
 
         RecipeUtil.addRecipe(
-                Constants.GENETICS_MOD_ID + ":analyst",
+        		Constants.MOD_ID + ":analyst",
                 new ItemStack(analyst),
                 " c ",
                 "cac",

@@ -29,7 +29,7 @@ public class RegistryRecipe extends ShapedRecipe {
 
     private static final ResourceLocation RECIPE_ID =
             new ResourceLocation(
-                    Constants.GENETICS_MOD_ID,
+            		Constants.MOD_ID,
                     "registry"
             );
 
