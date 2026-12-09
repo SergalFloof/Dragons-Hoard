@@ -33,17 +33,24 @@ public class Constants implements IForestryConstants {
 	public static final String TEXTURE_PATH_ITEMS = "textures/items";
 	public static final String TEXTURE_PATH_ENTITIES = "textures/entity";
 
-	public static final String TEXTURE_APIARIST_ARMOR_PRIMARY = TEXTURE_PATH_ITEMS + "/apiarist_armor_1.png";
-	public static final String TEXTURE_APIARIST_ARMOR_SECONDARY = TEXTURE_PATH_ITEMS + "/apiarist_armor_2.png";
-	public static final String TEXTURE_NATURALIST_ARMOR_PRIMARY = TEXTURE_PATH_ITEMS + "/naturalist_armor_1.png";
-	public static final String TEXTURE_SKIN_BEEKPEEPER = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/beekeeper.png";
-	public static final String TEXTURE_SKIN_ZOMBIE_BEEKPEEPER = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/zombie_beekeeper.png";
-	public static final String TEXTURE_SKIN_LUMBERJACK = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/lumberjack.png";
-	public static final String TEXTURE_SKIN_ZOMBIE_LUMBERJACK = Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/zombie_lumberjack.png";
+	public static final String TEXTURE_APIARIST_ARMOR_PRIMARY = 
+			TEXTURE_PATH_ITEMS + "/apiarist_armor_1.png";
+	public static final String TEXTURE_APIARIST_ARMOR_SECONDARY = 
+			TEXTURE_PATH_ITEMS + "/apiarist_armor_2.png";
+	public static final String TEXTURE_NATURALIST_ARMOR_PRIMARY = 
+			TEXTURE_PATH_ITEMS + "/naturalist_armor_1.png";
+	public static final String TEXTURE_SKIN_BEEKPEEPER = 
+			Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/beekeeper.png";
+	public static final String TEXTURE_SKIN_ZOMBIE_BEEKPEEPER = 
+			Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/zombie_beekeeper.png";
+	public static final String TEXTURE_SKIN_LUMBERJACK = 
+			Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/lumberjack.png";
+	public static final String TEXTURE_SKIN_ZOMBIE_LUMBERJACK = 
+			Constants.ASSETS + ":" + TEXTURE_PATH_ENTITIES + "/zombie_lumberjack.png";
 
 	// Villagers
-	public static final String ID_VILLAGER_APIARIST = Constants.ASSETS + ":apiarist";
-	public static final String ID_VILLAGER_ARBORIST = Constants.ASSETS + ":arborist";
+	public static final String ID_VILLAGER_APIARIST = Constants.MOD_ID + ":apiarist";
+	public static final String ID_VILLAGER_ARBORIST = Constants.MOD_ID + ":arborist";
 
 	// Binnie compatibility and module identifiers
 	public static final String CORE_MOD_ID = ASSETS;
@@ -59,7 +66,8 @@ public class Constants implements IForestryConstants {
 	
 	
 	// Village Loot Key
-	public static final ResourceLocation VILLAGE_NATURALIST_LOOT_KEY = new ResourceLocation(Constants.ASSETS, "chests/village_naturalist");
+	public static final ResourceLocation VILLAGE_NATURALIST_LOOT_KEY =
+	        new ResourceLocation(Constants.MOD_ID, "chests/village_naturalist");
 
 	// Item Ids
 
@@ -106,7 +114,7 @@ public class Constants implements IForestryConstants {
 	public static final int ENGINE_COPPER_ASH_FOR_ITEM = 7500;
 
 	public static final int ENGINE_ELECTRIC_HEAT_MAX = 3000;
-	public static final int ENGINE_TIN_EU_FOR_CYCLE = 5; //Reduced from 6 to 5, as per the 4 RF to 1 EU ratio
+	public static final int ENGINE_TIN_EU_FOR_CYCLE = 5;
 	public static final int ENGINE_TIN_ENERGY_PER_CYCLE = 20;
 	public static final int ENGINE_TIN_MAX_EU_STORED = 2 * ENGINE_TIN_EU_FOR_CYCLE;
 	public static final int ENGINE_TIN_MAX_EU_BATTERY = 100;
@@ -124,8 +132,9 @@ public class Constants implements IForestryConstants {
 
 	public static final int BOTTLER_FILLING_TIME = 20;
 	public static final int BOTTLER_FUELCAN_VOLUME = 2000;
-
-	public static final float ICE_COOLING_MULTIPLIER = 6f; // multiple of water's cooling value
+	
+	// multiple of water's cooling value
+	public static final float ICE_COOLING_MULTIPLIER = 6f; 
 
 	// Storage
 	public static final int RAINTANK_TANK_CAPACITY = 30 * FluidType.BUCKET_VOLUME;

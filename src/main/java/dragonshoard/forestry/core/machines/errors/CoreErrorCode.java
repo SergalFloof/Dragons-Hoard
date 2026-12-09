@@ -45,7 +45,7 @@ public enum CoreErrorCode implements IErrorStateDefinition {
 
 	@Override
 	public String getUID() {
-		return Constants.ASSETS + ':' + name;
+	    return Constants.MOD_ID + ':' + name;
 	}
 
 	@Override

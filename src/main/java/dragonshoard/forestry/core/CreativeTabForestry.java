@@ -58,7 +58,6 @@ import dragonshoard.forestry.botany.items.ItemPigment;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemDatabase;
 import dragonshoard.forestry.food.items.ItemDrink;
-import dragonshoard.forestry.food.drinks.GlasswareType;
 import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
 
 public final class CreativeTabForestry {
@@ -166,7 +165,7 @@ public final class CreativeTabForestry {
 
         if (name.equals("lepidopterology")) {
             builder.withTabsBefore(
-                    new ResourceLocation(Constants.ASSETS, "arboriculture")
+                    new ResourceLocation(Constants.MOD_ID, "arboriculture")
             );
         }
 

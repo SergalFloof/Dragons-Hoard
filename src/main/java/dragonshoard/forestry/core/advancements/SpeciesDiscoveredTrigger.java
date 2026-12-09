@@ -18,8 +18,8 @@ import dragonshoard.forestry.core.config.Constants;
 
 public class SpeciesDiscoveredTrigger extends SimpleCriterionTrigger<SpeciesDiscoveredTrigger.Instance> {
 
-    private static final ResourceLocation ID =
-            new ResourceLocation(Constants.ASSETS, "species_discovered");
+	private static final ResourceLocation ID =
+	        new ResourceLocation(Constants.MOD_ID, "species_discovered");
 
     public static final SpeciesDiscoveredTrigger INSTANCE = new SpeciesDiscoveredTrigger();
 

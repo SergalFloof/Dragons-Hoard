@@ -2,6 +2,7 @@
 package dragonshoard.forestry.core.integration.jei;
 
 import dragonshoard.forestry.api.core.gui.IWidget;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
 
 import mezz.jei.api.IModPlugin;
@@ -28,7 +29,7 @@ public class CoreJeiPlugin implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return new ResourceLocation("dragonshoard", "core_jei_plugin");
+        return new ResourceLocation(Constants.MOD_ID, "core_jei_plugin");
     }
 
     @Override

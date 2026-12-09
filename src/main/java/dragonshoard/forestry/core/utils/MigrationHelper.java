@@ -37,25 +37,6 @@ public class MigrationHelper {
     public static final Pattern underscores = Pattern.compile("_");
 
     static {
-        // Greenhouse
-        ignoredMappings.add("greenhouse.sprinkler");
-
-        itemRemappings.put("greenhouse.plain", "greenhouse");
-        blockRemappings.put("greenhouse.plain", "greenhouse");
-        itemRemappings.put("greenhouse.gearbox", "greenhouse");
-        blockRemappings.put("greenhouse.gearbox", "greenhouse");
-        itemRemappings.put("greenhouse.control", "greenhouse");
-        blockRemappings.put("greenhouse.control", "greenhouse");
-        itemRemappings.put("greenhouse.fan", "climatiser");
-        blockRemappings.put("greenhouse.fan", "climatiser");
-        itemRemappings.put("greenhouse.heater", "climatiser");
-        blockRemappings.put("greenhouse.heater", "climatiser");
-        blockRemappings.put("greenhouse.dehumidifier", "climatiser");
-        itemRemappings.put("greenhouse.dehumidifier", "climatiser");
-        blockRemappings.put("greenhouse.humidifier", "climatiser");
-        itemRemappings.put("greenhouse.humidifier", "climatiser");
-        itemRemappings.put("greenhouse.dryer", "climatiser");
-        blockRemappings.put("greenhouse.dryer", "climatiser");
 
         // Arboriculture
         itemRemappings.put("pile_dirt", "loam");
@@ -182,7 +163,7 @@ public class MigrationHelper {
         String replacement = tileRemappings.get(resourcePath);
 
         if (replacement != null) {
-            return Constants.ASSETS + ":" + replacement;
+            return Constants.MOD_ID + ":" + replacement;
         }
 
         return null;

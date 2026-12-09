@@ -13,15 +13,16 @@ import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
 
 public class AlleleEffectAggressive extends AlleleEffectThrottled {
 
-    private static final ResourceKey<DamageType> DAMAGE_TYPE =
-            ResourceKey.create(
-                    Registries.DAMAGE_TYPE,
-                    new ResourceLocation("forestry", "bee.aggressive")
-            );
+	private static final ResourceKey<DamageType> DAMAGE_TYPE =
+	        ResourceKey.create(
+	                Registries.DAMAGE_TYPE,
+	                new ResourceLocation(Constants.MOD_ID, "bee.aggressive")
+	        );
 
     public AlleleEffectAggressive() {
         super("aggressive", true, 40, false, false);

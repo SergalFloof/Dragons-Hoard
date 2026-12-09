@@ -12,15 +12,16 @@ import net.minecraft.world.entity.monster.Monster;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
 
 public class AlleleEffectHeroic extends AlleleEffectThrottled {
 
-    private static final ResourceKey<DamageType> DAMAGE_TYPE =
-            ResourceKey.create(
-                    Registries.DAMAGE_TYPE,
-                    new ResourceLocation("forestry", "bee.heroic")
-            );
+	private static final ResourceKey<DamageType> DAMAGE_TYPE =
+	        ResourceKey.create(
+	                Registries.DAMAGE_TYPE,
+	                new ResourceLocation(Constants.MOD_ID, "bee.heroic")
+	        );
 
     public AlleleEffectHeroic() {
         super("heroic", false, 40, true, false);

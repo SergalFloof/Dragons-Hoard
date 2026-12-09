@@ -1393,7 +1393,7 @@ public final class FactoryRecipeRegistration {
 	
 	private static void registerCarpentryHammerRecipes() {
 	    RecipeUtil.addRecipe(
-	            "forestry:durable_hammer",
+	    		Constants.MOD_ID + ":durable_hammer",
 	            ItemRegistration.DURABLE_CARPENTRY_HAMMER.get(),
 	            "wiw",
 	            " s ",
@@ -1404,7 +1404,7 @@ public final class FactoryRecipeRegistration {
 	    );
 
 	    RecipeUtil.addRecipe(
-	            "forestry:hammer",
+	    		Constants.MOD_ID + ":hammer",
 	            ItemRegistration.CARPENTRY_HAMMER.get(),
 	            "wiw",
 	            " s ",

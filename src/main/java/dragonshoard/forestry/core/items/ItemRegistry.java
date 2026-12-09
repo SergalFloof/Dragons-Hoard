@@ -7,8 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
-
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.utils.MigrationHelper;
@@ -27,8 +26,7 @@ public abstract class ItemRegistry {
             Log.error("Name must be lowercase");
         }
 
-        ResourceLocation id = new ResourceLocation(
-        		dragonshoard.forestry.core.config.Constants.ASSETS, name);
+        ResourceLocation id = new ResourceLocation(Constants.MOD_ID, name);
 
         MigrationHelper.addItemName(name);
 

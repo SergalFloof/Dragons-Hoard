@@ -31,6 +31,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
+import dragonshoard.forestry.core.config.Constants;
 
 /**
  * A model baker to make custom block models with more than one texture layer.
@@ -49,7 +50,7 @@ public final class ModelBaker implements IModelBaker {
     private static final Vector3f POS_TO = new Vector3f(16.0F, 16.0F, 16.0F);
 
     private static final ResourceLocation MODEL_LOCATION =
-        new ResourceLocation("forestry", "model_baker");
+    	    new ResourceLocation(Constants.MOD_ID, "model_baker");
 
     private final List<ModelBakerFace> faces = new ArrayList<>();
 

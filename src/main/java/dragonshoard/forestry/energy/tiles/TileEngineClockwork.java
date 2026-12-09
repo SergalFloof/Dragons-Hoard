@@ -1,8 +1,6 @@
 
 package dragonshoard.forestry.energy.tiles;
 
-import java.io.IOException;
-
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -41,7 +39,7 @@ public class TileEngineClockwork extends TileEngine {
     private static final ResourceKey<DamageType> DAMAGE_TYPE =
             ResourceKey.create(
                     Registries.DAMAGE_TYPE,
-                    new ResourceLocation("forestry", "engine.clockwork")
+                    new ResourceLocation(Constants.MOD_ID, "engine.clockwork")
             );
 
     private float tension = 0.0F;

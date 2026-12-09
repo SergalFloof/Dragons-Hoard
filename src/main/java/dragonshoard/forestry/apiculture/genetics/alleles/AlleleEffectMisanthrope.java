@@ -13,15 +13,16 @@ import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
 
 public class AlleleEffectMisanthrope extends AlleleEffectThrottled {
 
-    private static final ResourceKey<DamageType> DAMAGE_TYPE =
-            ResourceKey.create(
-                    Registries.DAMAGE_TYPE,
-                    new ResourceLocation("forestry", "bee.end")
-            );
+	private static final ResourceKey<DamageType> DAMAGE_TYPE =
+	        ResourceKey.create(
+	                Registries.DAMAGE_TYPE,
+	                new ResourceLocation(Constants.MOD_ID, "bee.end")
+	        );
 
     public AlleleEffectMisanthrope() {
         super("misanthrope", true, 20, false, false);

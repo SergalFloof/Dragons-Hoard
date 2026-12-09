@@ -12,7 +12,7 @@ import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
-
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Log;
 
 public final class PacketHandler {
@@ -21,7 +21,7 @@ public final class PacketHandler {
     private static final String PROTOCOL_VERSION = "1";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder
-            .named(new ResourceLocation("forestry", "main"))
+    		.named(new ResourceLocation(Constants.MOD_ID, "main"))
             .networkProtocolVersion(() -> PROTOCOL_VERSION)
             .clientAcceptedVersions(PROTOCOL_VERSION::equals)
             .serverAcceptedVersions(PROTOCOL_VERSION::equals)

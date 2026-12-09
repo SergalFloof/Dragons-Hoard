@@ -40,8 +40,8 @@ import java.util.Locale;
 @JeiPlugin
 public class ExtraTreesJeiPlugin implements IModPlugin {
 
-    private static final ResourceLocation ID =
-            new ResourceLocation(Constants.ASSETS, "jei");
+	private static final ResourceLocation ID =
+	        new ResourceLocation(Constants.MOD_ID, "extratrees_jei");
 
     public static mezz.jei.api.helpers.IGuiHelper guiHelper;
     public static Drawables drawables;

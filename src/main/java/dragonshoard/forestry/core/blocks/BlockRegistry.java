@@ -35,7 +35,7 @@ public abstract class BlockRegistry {
             Log.error("Name must be lowercase");
         }
 
-        ResourceLocation id = new ResourceLocation(Constants.ASSETS, name);
+        ResourceLocation id = new ResourceLocation(Constants.MOD_ID, name);
 
         MigrationHelper.addBlockName(name);
 

@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.items;
 
-import dragonshoard.forestry.api.core.gui.IGuiItem;
 import dragonshoard.forestry.core.gui.GuiHandler;
 import dragonshoard.forestry.core.gui.IGuiHandlerItem;
 import dragonshoard.forestry.core.gui.genesis.WindowGenesis;

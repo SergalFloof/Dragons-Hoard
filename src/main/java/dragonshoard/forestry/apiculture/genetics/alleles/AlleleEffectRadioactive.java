@@ -18,6 +18,7 @@ import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.blocks.BlockAlveary;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
@@ -25,11 +26,11 @@ import dragonshoard.forestry.core.utils.VectUtil;
 
 public class AlleleEffectRadioactive extends AlleleEffectThrottled {
 
-    private static final ResourceKey<DamageType> DAMAGE_TYPE =
-            ResourceKey.create(
-                    Registries.DAMAGE_TYPE,
-                    new ResourceLocation("forestry", "bee.radioactive")
-            );
+	private static final ResourceKey<DamageType> DAMAGE_TYPE =
+	        ResourceKey.create(
+	                Registries.DAMAGE_TYPE,
+	                new ResourceLocation(Constants.MOD_ID, "bee.radioactive")
+	        );
 
     public AlleleEffectRadioactive() {
         super("radioactive", true, 40, false, true);

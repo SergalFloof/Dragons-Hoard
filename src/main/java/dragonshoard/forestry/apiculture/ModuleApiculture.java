@@ -1627,7 +1627,7 @@ public class ModuleApiculture extends BlankForestryModule {
                 } else if (item == BeeMiscItems.COAL_DUST) {
 
                     LegacyRecipeRegistry.addShapeless(
-                            "forestry:coal_dust_to_coal",
+                    		Constants.MOD_ID + ":coal_dust_to_coal",
                             new ItemStack(Items.COAL),
                             input, input, input, input
                     );

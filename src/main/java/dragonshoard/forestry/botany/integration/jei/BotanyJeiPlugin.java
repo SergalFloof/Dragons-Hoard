@@ -20,10 +20,10 @@ import net.minecraft.world.item.ItemStack;
 @JeiPlugin
 public class BotanyJeiPlugin implements IModPlugin {
 
-    @Override
-    public ResourceLocation getPluginUid() {
-        return new ResourceLocation(Constants.BOTANY_MOD_ID, "botany");
-    }
+	@Override
+	public ResourceLocation getPluginUid() {
+	    return new ResourceLocation(Constants.MOD_ID, "botany");
+	}
 
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {

@@ -39,17 +39,13 @@ import dragonshoard.forestry.api.genetics.IItemChargeable;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
-import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
-import mezz.jei.api.recipe.category.IRecipeCategory;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -58,8 +54,8 @@ import java.util.List;
 @JeiPlugin
 public class GeneticsJeiPlugin implements IModPlugin {
 
-    private static final ResourceLocation ID =
-            new ResourceLocation(Constants.GENETICS_MOD_ID, "jei");
+	private static final ResourceLocation ID =
+	        new ResourceLocation(Constants.MOD_ID, "jei");
 
     public static Drawables drawables;
     public static IGuiHelper guiHelper;

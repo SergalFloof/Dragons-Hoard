@@ -7,24 +7,25 @@ import java.util.Locale;
 import net.minecraft.util.StringRepresentable;
 
 import dragonshoard.forestry.api.apiculture.IHiveDrop;
+import dragonshoard.forestry.core.config.Constants;
 
 public interface IHiveRegistry {
 
-    /* Forestry Hive Names */
-    enum HiveType implements StringRepresentable {
-    	FOREST("forestry:forest", "dragonshoard.forestry.speciesForest"),
-    	MEADOWS("forestry:meadows", "dragonshoard.forestry.speciesMeadows"),
-    	DESERT("forestry:desert", "dragonshoard.forestry.speciesModest"),
-    	JUNGLE("forestry:jungle", "dragonshoard.forestry.speciesTropical"),
-    	END("forestry:end", "dragonshoard.forestry.speciesEnded"),
-    	SNOW("forestry:snow", "dragonshoard.forestry.speciesWintry"),
-    	SWAMP("forestry:swamp", "dragonshoard.forestry.speciesMarshy"),
-    	SWARM("forestry:swarm", "dragonshoard.forestry.speciesForest"),
+    /* Hive Names */
+	enum HiveType implements StringRepresentable {
+	    FOREST(Constants.MOD_ID + ":forest", "dragonshoard.forestry.speciesForest"),
+	    MEADOWS(Constants.MOD_ID + ":meadows", "dragonshoard.forestry.speciesMeadows"),
+	    DESERT(Constants.MOD_ID + ":desert", "dragonshoard.forestry.speciesModest"),
+	    JUNGLE(Constants.MOD_ID + ":jungle", "dragonshoard.forestry.speciesTropical"),
+	    END(Constants.MOD_ID + ":end", "dragonshoard.forestry.speciesEnded"),
+	    SNOW(Constants.MOD_ID + ":snow", "dragonshoard.forestry.speciesWintry"),
+	    SWAMP(Constants.MOD_ID + ":swamp", "dragonshoard.forestry.speciesMarshy"),
+	    SWARM(Constants.MOD_ID + ":swarm", "dragonshoard.forestry.speciesForest"),
 
-    	WATER("forestry:water", "dragonshoard.forestry.speciesWater"),
-    	ROCK("forestry:rock", "dragonshoard.forestry.speciesRock"),
-    	NETHER("forestry:nether", "dragonshoard.forestry.speciesBasalt"),
-    	MARBLE("forestry:marble", "dragonshoard.forestry.speciesMarble");
+	    WATER(Constants.MOD_ID + ":water", "dragonshoard.forestry.speciesWater"),
+	    ROCK(Constants.MOD_ID + ":rock", "dragonshoard.forestry.speciesRock"),
+	    NETHER(Constants.MOD_ID + ":nether", "dragonshoard.forestry.speciesBasalt"),
+	    MARBLE(Constants.MOD_ID + ":marble", "dragonshoard.forestry.speciesMarble");
 
         public static final HiveType[] VALUES = values();
 
