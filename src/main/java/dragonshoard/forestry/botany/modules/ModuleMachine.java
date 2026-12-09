@@ -2,18 +2,15 @@ package dragonshoard.forestry.botany.modules;
 
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.machines.BlockMachine;
 import dragonshoard.forestry.core.machines.ItemMachine;
-import dragonshoard.forestry.core.machines.MachineGroup;
 
 import java.util.Set;
 
 import dragonshoard.forestry.api.modules.ForestryModule;
-import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.botany.machines.BotanyMachine;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
@@ -29,8 +26,6 @@ import net.minecraft.world.level.block.Blocks;
         unlocalizedDescription = "botany.module.machines"
 )
 public class ModuleMachine extends BlankForestryModule {
-
-    public static BlockMachine blockMachine;
 
     public ModuleMachine() {
         super();
@@ -52,15 +47,7 @@ public class ModuleMachine extends BlankForestryModule {
 
     @Override
     public void registerItemsAndBlocks() {
-        MachineGroup machineGroup = new MachineGroup(
-                Constants.MOD_ID,
-                Botany.instance.getProxy(),
-                "machine",
-                "machine",
-                BotanyMachine.values()
-        );
-
-        blockMachine = machineGroup.getBlock();
+        // The Tileworker is registered as part of Forestry's shared machine block.
     }
 
     @Override
@@ -69,11 +56,7 @@ public class ModuleMachine extends BlankForestryModule {
 
         ItemStack tileworkerBase = FactoryItems.PROVEN_GEAR.get(1);
 
-        ItemStack tileworker = new ItemStack(blockMachine);
-        ItemMachine.setMachineType(
-                tileworker,
-                BotanyMachine.Tileworker.ordinal()
-        );
+        ItemStack tileworker = FactoryMachine.TILEWORKER.get(1);
 
         recipeUtil.addRecipe(
                 "tileworker",
