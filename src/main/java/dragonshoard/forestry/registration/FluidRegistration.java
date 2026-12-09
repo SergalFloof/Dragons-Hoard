@@ -426,9 +426,9 @@ public final class FluidRegistration {
 						Consumer<IClientFluidTypeExtensions> consumer
 						) {
 					ResourceLocation stillTexture = new ResourceLocation(
-							FluidRegistration.MOD_ID,
-							"block/liquid/" + FluidEntry.this.name + "_still"
-							);
+					        Constants.ASSETS,
+					        "block/liquid/" + FluidEntry.this.name + "_still"
+					);
 
 					// Forestry currently supplies still sprites only.
 					consumer.accept(new IClientFluidTypeExtensions() {

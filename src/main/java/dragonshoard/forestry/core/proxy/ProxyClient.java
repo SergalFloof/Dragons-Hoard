@@ -151,7 +151,7 @@ public class ProxyClient extends ProxyCommon {
         if (item instanceof ItemBackpack) {
             net.minecraft.client.renderer.item.ItemProperties.register(
                     item,
-                    new ResourceLocation(Constants.MOD_ID, "backpack_mode"),
+                    new ResourceLocation(Constants.ASSETS, "backpack_mode"),
                     (stack, level, entity, seed) ->
                             ItemBackpack.getMode(stack).ordinal()
             );

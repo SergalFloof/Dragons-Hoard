@@ -11,7 +11,7 @@ import dragonshoard.forestry.core.config.Constants;
 public class SlotFilterFacing extends Slot {
 
     private static final ResourceLocation BEE_SLOT_TEXTURE =
-            new ResourceLocation(Constants.MOD_ID, "gui/slots/bee");
+    		new ResourceLocation(Constants.ASSETS, "gui/slots/bee");
 
     public SlotFilterFacing(
             Container inventory,

@@ -30,36 +30,40 @@ public class WoodProvider implements IWoodProvider {
     @OnlyIn(Dist.CLIENT)
     private TextureAtlasSprite woodBark;
 
-    public WoodProvider(EnumForestryWoodType woodType) {
+    @Deprecated
+	public WoodProvider(EnumForestryWoodType woodType) {
         this.name = woodType.toString().toLowerCase(Locale.ENGLISH);
         this.woodType = woodType;
     }
 
-    @Override
+    @Deprecated
+	@Override
     @OnlyIn(Dist.CLIENT)
     public void registerSprites(Item item, ITextureManager manager) {
-        woodTop = manager.registerGuiSprite(
-                new ResourceLocation(
-                        Constants.MOD_ID,
-                        "blocks/wood/heart." + name
-                )
-        );
+    	woodTop = manager.registerGuiSprite(
+    	        new ResourceLocation(
+    	                Constants.ASSETS,
+    	                "block/wood/heart." + name
+    	        )
+    	);
 
-        woodBark = manager.registerGuiSprite(
-                new ResourceLocation(
-                        Constants.MOD_ID,
-                        "blocks/wood/bark." + name
-                )
-        );
+    	woodBark = manager.registerGuiSprite(
+    	        new ResourceLocation(
+    	                Constants.ASSETS,
+    	                "block/wood/bark." + name
+    	        )
+    	);
     }
 
-    @Override
+    @Deprecated
+	@Override
     @OnlyIn(Dist.CLIENT)
     public TextureAtlasSprite getSprite(boolean isTop) {
         return isTop ? woodTop : woodBark;
     }
 
-    @Override
+    @Deprecated
+	@Override
     public ItemStack getWoodStack() {
         return TreeManager.woodAccess.getStack(
                 woodType,

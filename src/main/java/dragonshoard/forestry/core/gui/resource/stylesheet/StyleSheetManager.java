@@ -30,12 +30,12 @@ public class StyleSheetManager implements ResourceManagerReloadListener {
 
         registerLocation(
                 DEFAULT_SHEET,
-                new ResourceLocation(Constants.MOD_ID, "gui/stylesheet.json")
+                new ResourceLocation(Constants.ASSETS, "gui/stylesheet.json")
         );
 
         registerLocation(
                 PUNNETT_SHEET,
-                new ResourceLocation(Constants.MOD_ID, "gui/punnett_stylesheet.json")
+                new ResourceLocation(Constants.ASSETS, "gui/punnett_stylesheet.json")
         );
     }
 

@@ -15,10 +15,10 @@ import dragonshoard.forestry.sorting.gui.GuiGeneticFilter;
 import dragonshoard.forestry.sorting.gui.ISelectableProvider;
 
 public class SelectionWidget extends Widget {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(
-            Constants.MOD_ID,
-            Constants.TEXTURE_PATH_GUI + "/filter_selection.png"
-    );
+	public static final ResourceLocation TEXTURE = new ResourceLocation(
+	        Constants.ASSETS,
+	        Constants.TEXTURE_PATH_GUI + "/filter_selection.png"
+	);
 
     final WidgetScrollBar scrollBar;
 
