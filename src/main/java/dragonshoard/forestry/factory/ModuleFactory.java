@@ -390,7 +390,7 @@ public class ModuleFactory extends BlankForestryModule {
     @Override
     public void registerItemsAndBlocks() {
         MachineGroup machineGroup = new MachineGroup(
-                Constants.ASSETS,
+                Constants.MOD_ID,
                 "machine",
                 "machine",
                 FactoryMachine.values()

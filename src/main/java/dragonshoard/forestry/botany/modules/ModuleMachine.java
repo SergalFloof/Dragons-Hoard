@@ -53,7 +53,7 @@ public class ModuleMachine extends BlankForestryModule {
     @Override
     public void registerItemsAndBlocks() {
         MachineGroup machineGroup = new MachineGroup(
-                Constants.ASSETS,
+                Constants.MOD_ID,
                 Botany.instance.getProxy(),
                 "machine",
                 "machine",
