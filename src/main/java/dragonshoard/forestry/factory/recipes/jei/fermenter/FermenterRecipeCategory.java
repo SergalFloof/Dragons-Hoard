@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class FermenterRecipeCategory extends ForestryRecipeCategory<FermenterRecipeWrapper> {
     public static final RecipeType<FermenterRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "fermenter", FermenterRecipeWrapper.class);
+            RecipeType.create(Constants.MOD_ID, "fermenter", FermenterRecipeWrapper.class);
 
     private final IDrawable tankOverlay;
     private final IDrawableAnimated fermentProgress;

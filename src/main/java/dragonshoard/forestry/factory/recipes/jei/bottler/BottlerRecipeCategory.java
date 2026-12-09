@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class BottlerRecipeCategory extends ForestryRecipeCategory<BottlerRecipeWrapper> {
     public static final RecipeType<BottlerRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "bottler", BottlerRecipeWrapper.class);
+            RecipeType.create(Constants.MOD_ID, "bottler", BottlerRecipeWrapper.class);
 
     private final IDrawable slot;
     private final IDrawable tank;

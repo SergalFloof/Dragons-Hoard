@@ -26,7 +26,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorRecipeWrapper> {
     public static final RecipeType<FabricatorRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "fabricator", FabricatorRecipeWrapper.class);
+            RecipeType.create(Constants.MOD_ID, "fabricator", FabricatorRecipeWrapper.class);
 
     private final IDrawable icon;
 

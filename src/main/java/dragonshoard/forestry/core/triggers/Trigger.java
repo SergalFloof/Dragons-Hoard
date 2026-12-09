@@ -2,7 +2,7 @@
 package dragonshoard.forestry.core.triggers;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class Trigger {
@@ -15,7 +15,7 @@ public abstract class Trigger {
     }
 
     protected Trigger(String uid, String localization, String textureName) {
-        this.uid = "forestry:" + uid;
+    	this.uid = Constants.MOD_ID + ":" + uid;
         this.localization = localization;
     }
 

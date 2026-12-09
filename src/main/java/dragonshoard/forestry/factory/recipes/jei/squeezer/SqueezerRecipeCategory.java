@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class SqueezerRecipeCategory extends ForestryRecipeCategory<SqueezerRecipeWrapper> {
     public static final RecipeType<SqueezerRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "squeezer", SqueezerRecipeWrapper.class);
+            RecipeType.create(Constants.MOD_ID, "squeezer", SqueezerRecipeWrapper.class);
 
     private final IDrawableAnimated arrow;
     private final IDrawable tankOverlay;

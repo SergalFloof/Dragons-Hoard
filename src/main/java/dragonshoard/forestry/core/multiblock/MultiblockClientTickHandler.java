@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.core.multiblock;
 
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.client.Minecraft;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -9,7 +10,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(
-        modid = "forestry",
+        modid = Constants.MOD_ID,
         value = Dist.CLIENT
 )
 public class MultiblockClientTickHandler {

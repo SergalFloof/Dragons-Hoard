@@ -22,7 +22,7 @@ public class MoistenerRecipeCategory
 
     public static final RecipeType<MoistenerRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "forestry",
+            		Constants.MOD_ID,
                     "moistener",
                     MoistenerRecipeWrapper.class
             );

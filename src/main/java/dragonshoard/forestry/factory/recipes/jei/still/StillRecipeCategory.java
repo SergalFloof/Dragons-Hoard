@@ -19,7 +19,7 @@ public class StillRecipeCategory extends ForestryRecipeCategory<StillRecipeWrapp
 
     public static final RecipeType<StillRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "forestry",
+            		Constants.MOD_ID,
                     "still",
                     StillRecipeWrapper.class
             );

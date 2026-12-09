@@ -26,7 +26,7 @@ import net.minecraft.world.item.Item;
 
 public class CarpenterRecipeCategory extends ForestryRecipeCategory<CarpenterRecipeWrapper> {
     public static final RecipeType<CarpenterRecipeWrapper> RECIPE_TYPE =
-            RecipeType.create("forestry", "carpenter", CarpenterRecipeWrapper.class);
+            RecipeType.create(Constants.MOD_ID, "carpenter", CarpenterRecipeWrapper.class);
 
     private final IDrawable tankOverlay;
     private final IDrawableAnimated progressArrow;

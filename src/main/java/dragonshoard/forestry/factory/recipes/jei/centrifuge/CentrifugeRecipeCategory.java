@@ -29,7 +29,7 @@ public class CentrifugeRecipeCategory
 
     public static final RecipeType<CentrifugeRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "forestry",
+            		Constants.MOD_ID,
                     "centrifuge",
                     CentrifugeRecipeWrapper.class
             );

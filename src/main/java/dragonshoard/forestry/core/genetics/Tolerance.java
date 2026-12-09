@@ -34,7 +34,7 @@ public enum Tolerance {
 
     Tolerance(int lowerBound, int upperBound) {
         this.bounds = new int[]{lowerBound, upperBound};
-        this.uid = Constants.ASSETS + ".tolerance" + capitalize(toString());
+        this.uid = Constants.MOD_ID + ".tolerance" + capitalize(toString());;
     }
 
     public static Tolerance get(EnumTolerance tolerance) {

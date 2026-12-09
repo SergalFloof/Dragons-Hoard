@@ -128,7 +128,7 @@ public enum EnumErrorCode implements IErrorState {
 
 	@Override
 	public String getUniqueName() {
-		return Constants.ASSETS + ":" + name;
+		return Constants.MOD_ID + ":" + name;
 	}
 
 	public static void init() {

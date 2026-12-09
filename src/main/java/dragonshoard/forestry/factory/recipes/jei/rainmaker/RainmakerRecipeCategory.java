@@ -1,5 +1,6 @@
 package dragonshoard.forestry.factory.recipes.jei.rainmaker;
 
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
 import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.registration.BlockRegistration;
@@ -18,7 +19,7 @@ public class RainmakerRecipeCategory
 
     public static final RecipeType<RainmakerRecipeWrapper> RECIPE_TYPE =
             RecipeType.create(
-                    "forestry",
+            		Constants.MOD_ID,
                     "rainmaker",
                     RainmakerRecipeWrapper.class
             );
