@@ -1,9 +1,9 @@
 
 package dragonshoard.forestry.core.integration.jei.multifence;
 
-import dragonshoard.binnie.extratrees.blocks.decor.MultiFenceRecipePattern;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
-import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
+import dragonshoard.forestry.decor.multifence.MultiFenceManager;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipePattern;
+import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -15,10 +15,10 @@ import net.minecraft.world.item.ItemStack;
 public class MultiFenceRecipeSizeWrapper {
 
     @Nullable
-    private final IPlankType plankType;
+    private final CarpentryWoodMaterial plankType;
 
     @Nullable
-    private final IPlankType plankTypeSecond;
+    private final CarpentryWoodMaterial plankTypeSecond;
 
     private final MultiFenceRecipePattern pattern;
     private final String[] recipePattern;
@@ -32,15 +32,15 @@ public class MultiFenceRecipeSizeWrapper {
 
     public MultiFenceRecipeSizeWrapper(
             MultiFenceRecipePattern pattern,
-            @Nullable IPlankType plankType
+            @Nullable CarpentryWoodMaterial plankType
     ) {
         this(pattern, plankType, null);
     }
 
     public MultiFenceRecipeSizeWrapper(
             MultiFenceRecipePattern pattern,
-            @Nullable IPlankType plankType,
-            @Nullable IPlankType plankTypeSecond
+            @Nullable CarpentryWoodMaterial plankType,
+            @Nullable CarpentryWoodMaterial plankTypeSecond
     ) {
         this.pattern = pattern;
         this.plankType = plankType;
@@ -66,10 +66,20 @@ public class MultiFenceRecipeSizeWrapper {
         List<List<ItemStack>> types = new ArrayList<>();
 
         if (plankType != null) {
-            types.add(Collections.singletonList(plankType.getStack(false)));
+            types.add(Collections.singletonList(
+                    plankType.getStack(false)
+            ));
         } else {
-            List<ItemStack> planks =
-                    new ArrayList<>(WoodManager.getAllPlankStacks().values());
+            List<ItemStack> planks = new ArrayList<>();
+
+            for (CarpentryWoodMaterial material :
+                    CarpentryWoodMaterial.values()) {
+                ItemStack stack = material.getStack(false);
+
+                if (!stack.isEmpty()) {
+                    planks.add(stack);
+                }
+            }
 
             Collections.shuffle(planks);
             types.add(planks);
@@ -81,16 +91,20 @@ public class MultiFenceRecipeSizeWrapper {
                         plankTypeSecond.getStack(false)
                 ));
             } else {
-                List<ItemStack> planks;
+                List<ItemStack> planks = new ArrayList<>();
 
                 if (plankType != null) {
-                    planks = new ArrayList<>(
-                            WoodManager.getAllPlankStacks(plankType)
-                    );
+                    for (CarpentryWoodMaterial material :
+                            CarpentryWoodMaterial.values()) {
+                        ItemStack stack = material.getStack(false);
+
+                        if (!stack.isEmpty()
+                                && material != plankType) {
+                            planks.add(stack);
+                        }
+                    }
                 } else {
-                    planks = new ArrayList<>(
-                            WoodManager.getAllPlankStacks().values()
-                    );
+                    planks.addAll(types.get(0));
                 }
 
                 Collections.shuffle(planks);
@@ -100,7 +114,6 @@ public class MultiFenceRecipeSizeWrapper {
             types.add(types.get(0));
         }
 
-        // Build the nine crafting-grid ingredient positions.
         for (int row = 0; row < 3; row++) {
             String rowPattern = recipePattern[row];
 
@@ -117,22 +130,25 @@ public class MultiFenceRecipeSizeWrapper {
             }
         }
 
-        // Generate the possible fence outputs.
         int size = typeCount > 1 || plankType == null
                 ? types.get(1).size()
                 : 1;
 
         for (int i = 0; i < size; i++) {
-            IPlankType primary = plankType;
+            CarpentryWoodMaterial primary = plankType;
 
             if (primary == null) {
-                primary = WoodManager.getPlankType(types.get(0).get(i));
+                primary = MultiFenceManager.getPlankMaterial(
+                        types.get(0).get(i)
+                );
             }
 
-            IPlankType secondary = plankTypeSecond;
+            CarpentryWoodMaterial secondary = plankTypeSecond;
 
             if (secondary == null) {
-                secondary = WoodManager.getPlankType(types.get(1).get(i));
+                secondary = MultiFenceManager.getPlankMaterial(
+                        types.get(1).get(i)
+                );
             }
 
             if (primary != null && secondary != null) {
@@ -146,12 +162,12 @@ public class MultiFenceRecipeSizeWrapper {
     }
 
     @Nullable
-    public IPlankType getPlankType() {
+    public CarpentryWoodMaterial getPlankType() {
         return plankType;
     }
 
     @Nullable
-    public IPlankType getPlankTypeSecond() {
+    public CarpentryWoodMaterial getPlankTypeSecond() {
         return plankTypeSecond;
     }
 

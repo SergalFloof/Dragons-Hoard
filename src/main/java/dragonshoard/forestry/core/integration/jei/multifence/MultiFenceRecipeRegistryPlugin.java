@@ -1,11 +1,10 @@
 
 package dragonshoard.forestry.core.integration.jei.multifence;
 
-import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
-import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
-import dragonshoard.binnie.extratrees.blocks.decor.MultiFenceRecipePattern;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
-import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
+import dragonshoard.forestry.decor.multifence.FenceDescription;
+import dragonshoard.forestry.decor.multifence.FenceType;
+import dragonshoard.forestry.decor.multifence.MultiFenceManager;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipePattern;
 
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.recipe.IFocus;
@@ -32,26 +31,24 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
             return Collections.emptyList();
         }
 
-        FenceDescription desc;
+        FenceDescription description =
+                MultiFenceManager.getDescription(itemStack);
 
         switch (focus.getRole()) {
             case INPUT:
-                desc = WoodManager.getFenceDescription(itemStack);
-                IPlankType plankType = WoodManager.getPlankType(itemStack);
+                boolean isPlank =
+                        MultiFenceManager.getPlankMaterial(itemStack) != null;
 
-                if (plankType != null
-                        || desc != null
-                        && (!desc.getFenceType().isEmbossed()
-                        || !desc.getFenceType().isSolid())) {
+                if (isPlank || description != null
+                        && (!description.getFenceType().isEmbossed()
+                        || !description.getFenceType().isSolid())) {
                     return Collections.singletonList(RecipeTypes.CRAFTING);
                 }
 
                 return Collections.emptyList();
 
             case OUTPUT:
-                desc = WoodManager.getFenceDescription(itemStack);
-
-                if (desc != null) {
+                if (description != null) {
                     return Collections.singletonList(RecipeTypes.CRAFTING);
                 }
 
@@ -91,9 +88,21 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
                 recipes.add(new MultiFenceRecipeSizeWrapper(pattern));
             }
 
-            for (FenceType fenceType : FenceType.getValues()) {
-                recipes.add(new MultiFenceRecipeEmbeddedWrapper(fenceType));
-                recipes.add(new MultiFenceRecipeSolidWrapper(fenceType));
+            for (int size = 0; size < 3; size++) {
+                for (boolean solid : new boolean[]{false, true}) {
+                    for (boolean embossed : new boolean[]{false, true}) {
+                        FenceType fenceType =
+                                new FenceType(size, solid, embossed);
+
+                        recipes.add(
+                                new MultiFenceRecipeEmbeddedWrapper(fenceType)
+                        );
+
+                        recipes.add(
+                                new MultiFenceRecipeSolidWrapper(fenceType)
+                        );
+                    }
+                }
             }
         }
 
@@ -107,12 +116,13 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
         List<Object> matchingRecipes = new ArrayList<>();
 
         if (focus.getRole() == RecipeIngredientRole.INPUT) {
-            IPlankType plankType = WoodManager.getPlankType(ingredient);
+            var plankMaterial =
+                    MultiFenceManager.getPlankMaterial(ingredient);
 
-            if (plankType != null) {
+            if (plankMaterial != null) {
                 for (MultiFenceRecipePattern pattern : MultiFenceRecipePattern.VALUES) {
                     matchingRecipes.add(
-                            new MultiFenceRecipeSizeWrapper(pattern, plankType)
+                            new MultiFenceRecipeSizeWrapper(pattern, plankMaterial)
                     );
                 }
 
@@ -120,67 +130,62 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
                     for (boolean solid : new boolean[]{false, true}) {
                         matchingRecipes.add(
                                 new MultiFenceRecipeEmbeddedWrapper(
-                                        plankType,
+                                        plankMaterial,
                                         new FenceType(size, solid, false)
                                 )
                         );
                     }
                 }
             } else {
-                FenceDescription desc =
-                        WoodManager.getFenceDescription(ingredient);
+                FenceDescription description =
+                        MultiFenceManager.getDescription(ingredient);
 
-                if (desc != null) {
-                    if (!desc.getFenceType().isEmbossed()) {
+                if (description != null) {
+                    if (!description.getFenceType().isEmbossed()) {
                         matchingRecipes.add(
-                                new MultiFenceRecipeEmbeddedWrapper(desc)
+                                new MultiFenceRecipeEmbeddedWrapper(description)
                         );
                     }
 
-                    if (!desc.getFenceType().isSolid()) {
+                    if (!description.getFenceType().isSolid()) {
                         matchingRecipes.add(
-                                new MultiFenceRecipeSolidWrapper(desc)
+                                new MultiFenceRecipeSolidWrapper(description)
                         );
                     }
                 }
             }
         } else if (focus.getRole() == RecipeIngredientRole.OUTPUT) {
-            FenceDescription desc =
-                    WoodManager.getFenceDescription(ingredient);
+            FenceDescription description =
+                    MultiFenceManager.getDescription(ingredient);
 
-            if (desc != null) {
-                int size = desc.getFenceType().getSize();
+            if (description != null) {
+                FenceType fenceType = description.getFenceType();
+                int size = fenceType.getSize();
 
-                if (!desc.getFenceType().isEmbossed()
-                        && !desc.getFenceType().isSolid()) {
+                if (!fenceType.isEmbossed() && !fenceType.isSolid()) {
+                    boolean sameMaterial =
+                            description.getPrimaryMaterial()
+                                    == description.getSecondaryMaterial();
 
-                    if (desc.getPlankType() == desc.getSecondaryPlankType()) {
-                        matchingRecipes.add(
-                                new MultiFenceRecipeSizeWrapper(
-                                        MultiFenceRecipePattern.VALUES[size * 2 + 1],
-                                        desc.getPlankType(),
-                                        desc.getSecondaryPlankType()
-                                )
-                        );
-                    } else {
-                        matchingRecipes.add(
-                                new MultiFenceRecipeSizeWrapper(
-                                        MultiFenceRecipePattern.VALUES[size * 2],
-                                        desc.getPlankType(),
-                                        desc.getSecondaryPlankType()
-                                )
-                        );
-                    }
+                    int patternIndex = size * 2 + (sameMaterial ? 1 : 0);
+
+                    matchingRecipes.add(
+                            new MultiFenceRecipeSizeWrapper(
+                                    MultiFenceRecipePattern.VALUES[patternIndex],
+                                    description.getPrimaryMaterial(),
+                                    description.getSecondaryMaterial()
+                            )
+                    );
                 } else {
-                    if (desc.getFenceType().isEmbossed()) {
+                    if (fenceType.isEmbossed()) {
                         matchingRecipes.add(
-                                new MultiFenceRecipeEmbeddedWrapper(desc)
+                                new MultiFenceRecipeEmbeddedWrapper(description)
                         );
                     }
 
-                    if (desc.getFenceType().isSolid()) {
+                    if (fenceType.isSolid()) {
                         matchingRecipes.add(
-                                new MultiFenceRecipeSolidWrapper(desc)
+                                new MultiFenceRecipeSolidWrapper(description)
                         );
                     }
                 }

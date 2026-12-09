@@ -1,15 +1,14 @@
 
 package dragonshoard.forestry.core.integration.jei.multifence;
 
-import dragonshoard.binnie.extratrees.blocks.decor.FenceDescription;
-import dragonshoard.binnie.extratrees.blocks.decor.FenceType;
-import dragonshoard.binnie.extratrees.wood.WoodManager;
-import dragonshoard.binnie.extratrees.wood.planks.IPlankType;
+import dragonshoard.forestry.decor.multifence.FenceDescription;
+import dragonshoard.forestry.decor.multifence.FenceType;
+import dragonshoard.forestry.decor.multifence.MultiFenceManager;
+import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map.Entry;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -18,10 +17,10 @@ public class MultiFenceRecipeEmbeddedWrapper {
     private final FenceType fenceType;
 
     @Nullable
-    private final IPlankType plankType;
+    private final CarpentryWoodMaterial plankType;
 
     @Nullable
-    private final IPlankType plankTypeSecondary;
+    private final CarpentryWoodMaterial plankTypeSecondary;
 
     public MultiFenceRecipeEmbeddedWrapper(FenceType fenceType) {
         this.fenceType = fenceType;
@@ -30,7 +29,7 @@ public class MultiFenceRecipeEmbeddedWrapper {
     }
 
     public MultiFenceRecipeEmbeddedWrapper(
-            IPlankType plankType,
+            CarpentryWoodMaterial plankType,
             FenceType fenceType
     ) {
         this.plankType = plankType;
@@ -39,18 +38,18 @@ public class MultiFenceRecipeEmbeddedWrapper {
     }
 
     public MultiFenceRecipeEmbeddedWrapper(FenceDescription fenceDesc) {
-        this.plankType = fenceDesc.getPlankType();
-        this.plankTypeSecondary = fenceDesc.getSecondaryPlankType();
+        this.plankType = fenceDesc.getPrimaryMaterial();
+        this.plankTypeSecondary = fenceDesc.getSecondaryMaterial();
         this.fenceType = fenceDesc.getFenceType();
     }
 
     @Nullable
-    public IPlankType getPlankType() {
+    public CarpentryWoodMaterial getPlankType() {
         return plankType;
     }
 
     @Nullable
-    public IPlankType getPlankTypeSecondary() {
+    public CarpentryWoodMaterial getPlankTypeSecondary() {
         return plankTypeSecondary;
     }
 
@@ -62,34 +61,14 @@ public class MultiFenceRecipeEmbeddedWrapper {
         List<ItemStack> fences = new ArrayList<>();
         List<ItemStack> planks = new ArrayList<>();
 
-        if (plankType != null) {
-            if (plankTypeSecondary == null) {
-                for (Entry<IPlankType, ItemStack> secondary
-                        : WoodManager.getAllPlankStacks().entrySet()) {
+        for (CarpentryWoodMaterial primary :
+                getPrimaryMaterials()) {
+            for (CarpentryWoodMaterial secondary :
+                    getSecondaryMaterials(primary)) {
 
-                    IPlankType secondaryType = secondary.getKey();
-
-                    if (plankType != secondaryType) {
-                        planks.add(plankType.getStack(false));
-
-                        fences.add(WoodManager.getFence(
-                                plankType,
-                                secondaryType,
-                                new FenceType(
-                                        fenceType.getSize(),
-                                        fenceType.isSolid(),
-                                        false
-                                ),
-                                1
-                        ));
-                    }
-                }
-            } else {
-                planks.add(plankType.getStack(false));
-
-                fences.add(WoodManager.getFence(
-                        plankType,
-                        plankTypeSecondary,
+                fences.add(MultiFenceManager.createFence(
+                        primary,
+                        secondary,
                         new FenceType(
                                 fenceType.getSize(),
                                 fenceType.isSolid(),
@@ -97,25 +76,8 @@ public class MultiFenceRecipeEmbeddedWrapper {
                         ),
                         1
                 ));
-            }
-        } else {
-            for (IPlankType secondaryType : WoodManager.getAllPlankTypes()) {
-                for (IPlankType primaryType : WoodManager.getAllPlankTypes()) {
-                    if (primaryType != secondaryType) {
-                        planks.add(primaryType.getStack(false));
 
-                        fences.add(WoodManager.getFence(
-                                primaryType,
-                                secondaryType,
-                                new FenceType(
-                                        fenceType.getSize(),
-                                        fenceType.isSolid(),
-                                        false
-                                ),
-                                1
-                        ));
-                    }
-                }
+                planks.add(primary.getStack(false));
             }
         }
 
@@ -128,28 +90,16 @@ public class MultiFenceRecipeEmbeddedWrapper {
     }
 
     public List<ItemStack> getOutputs() {
-        List<ItemStack> outputFences = new ArrayList<>();
+        List<ItemStack> fences = new ArrayList<>();
 
-        if (plankType != null) {
-            if (plankTypeSecondary == null) {
-                for (IPlankType secondary : WoodManager.getAllPlankTypes()) {
-                    if (plankType != secondary) {
-                        outputFences.add(WoodManager.getFence(
-                                plankType,
-                                secondary,
-                                new FenceType(
-                                        fenceType.getSize(),
-                                        fenceType.isSolid(),
-                                        true
-                                ),
-                                2
-                        ));
-                    }
-                }
-            } else {
-                outputFences.add(WoodManager.getFence(
-                        plankType,
-                        plankTypeSecondary,
+        for (CarpentryWoodMaterial primary :
+                getPrimaryMaterials()) {
+            for (CarpentryWoodMaterial secondary :
+                    getSecondaryMaterials(primary)) {
+
+                fences.add(MultiFenceManager.createFence(
+                        primary,
+                        secondary,
                         new FenceType(
                                 fenceType.getSize(),
                                 fenceType.isSolid(),
@@ -158,26 +108,36 @@ public class MultiFenceRecipeEmbeddedWrapper {
                         2
                 ));
             }
-        } else {
-            for (IPlankType secondary : WoodManager.getAllPlankTypes()) {
-                for (IPlankType primary : WoodManager.getAllPlankTypes()) {
-                    if (primary != secondary) {
-                        outputFences.add(WoodManager.getFence(
-                                primary,
-                                secondary,
-                                new FenceType(
-                                        fenceType.getSize(),
-                                        fenceType.isSolid(),
-                                        true
-                                ),
-                                2
-                        ));
-                    }
-                }
+        }
+
+        return fences;
+    }
+
+    private List<CarpentryWoodMaterial> getPrimaryMaterials() {
+        if (plankType != null) {
+            return List.of(plankType);
+        }
+
+        return List.of(CarpentryWoodMaterial.values());
+    }
+
+    private List<CarpentryWoodMaterial> getSecondaryMaterials(
+            CarpentryWoodMaterial primary
+    ) {
+        if (plankTypeSecondary != null) {
+            return List.of(plankTypeSecondary);
+        }
+
+        List<CarpentryWoodMaterial> materials = new ArrayList<>();
+
+        for (CarpentryWoodMaterial material :
+                CarpentryWoodMaterial.values()) {
+            if (material != primary) {
+                materials.add(material);
             }
         }
 
-        return outputFences;
+        return materials;
     }
 
     public int getWidth() {

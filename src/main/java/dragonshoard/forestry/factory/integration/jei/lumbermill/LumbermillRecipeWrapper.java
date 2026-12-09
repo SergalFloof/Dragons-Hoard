@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.factory.integration.jei.lumbermill;
 
-import dragonshoard.binnie.extratrees.items.ExtraTreeItems;
+import dragonshoard.forestry.factory.items.FactoryItems;
 import dragonshoard.forestry.factory.machines.lumbermill.LumbermillLogic;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
@@ -31,7 +31,7 @@ public class LumbermillRecipeWrapper {
     }
 
     public ItemStack getBark() {
-        return ExtraTreeItems.Bark.get(2);
+        return FactoryItems.BARK.get(2);
     }
 
     public ItemStack getOutputPlanks() {
@@ -39,6 +39,6 @@ public class LumbermillRecipeWrapper {
     }
 
     public ItemStack getSawdust() {
-        return ExtraTreeItems.SAWDUST.get(2);
+        return FactoryItems.SAWDUST.get(2);
     }
 }
