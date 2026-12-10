@@ -2,11 +2,11 @@
 package dragonshoard.forestry.core.render;
 
 public enum ResourceType {
-    ITEM("items"),
-    Block("blocks"),
+    ITEM("item"),
+    Block("block"),
     GUI("gui"),
     FX("fx"),
-    ENTITY("entities");
+    ENTITY("entity");
 
     private final String name;
 

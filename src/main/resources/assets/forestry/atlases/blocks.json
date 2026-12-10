@@ -1,21 +1,17 @@
+
 {
   "sources": [
     {
-      "type": "directory",
-      "source": "gui",
-      "prefix": "gui/"
+      "type": "minecraft:directory",
+      "source": "block",
+      "prefix": "block/"
     },
     {
-      "type": "directory",
-      "source": "block/leaves",
-      "prefix": "block/leaves/"
+      "type": "minecraft:directory",
+      "source": "item",
+      "prefix": "item/"
     },
     {
-      "type": "directory",
-      "source": "block/farm",
-      "prefix": "block/farm/"
-    },
-{
       "type": "minecraft:directory",
       "source": "items",
       "prefix": "items/"
@@ -34,11 +30,6 @@
       "type": "minecraft:directory",
       "source": "fx",
       "prefix": "fx/"
-    },
-    {
-      "type": "minecraft:directory",
-      "source": "entities",
-      "prefix": "entities/"
     }
   ]
 }

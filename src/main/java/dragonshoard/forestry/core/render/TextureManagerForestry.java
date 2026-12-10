@@ -3,10 +3,8 @@ package dragonshoard.forestry.core.render;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -49,8 +47,6 @@ public class TextureManagerForestry implements ITextureManager {
 	private final Map<ResourceLocation, ForestrySprite> resourceSprites =
 			new LinkedHashMap<>();
 	
-	private final Set<ResourceLocation> pendingSprites =
-	        new LinkedHashSet<>();
 
 	private final List<ISpriteRegister> spriteRegisters = new ArrayList<>();
 
@@ -106,9 +102,9 @@ public class TextureManagerForestry implements ITextureManager {
 	 *
 	 * Sprite registration must occur before the atlas is stitched.
 	 */
-	public static TextureAtlasSprite registerSprite(ResourceLocation location) {
-	    INSTANCE.pendingSprites.add(location);
-
+	public static TextureAtlasSprite registerSprite(
+	        ResourceLocation location
+	) {
 	    return Minecraft.getInstance()
 	            .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 	            .apply(location);
@@ -135,9 +131,9 @@ public class TextureManagerForestry implements ITextureManager {
 	}
 
 	@Override
-	public TextureAtlasSprite registerGuiSprite(ResourceLocation location) {
-	    pendingSprites.add(location);
-
+	public TextureAtlasSprite registerGuiSprite(
+	        ResourceLocation location
+	) {
 	    return Minecraft.getInstance()
 	            .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
 	            .apply(location);
@@ -180,7 +176,6 @@ public class TextureManagerForestry implements ITextureManager {
 	 */
 	public void registerSpriteResource(ForestrySprite sprite) {
 	    resourceSprites.put(sprite, sprite);
-	    pendingSprites.add(sprite);
 	}
 	
 
