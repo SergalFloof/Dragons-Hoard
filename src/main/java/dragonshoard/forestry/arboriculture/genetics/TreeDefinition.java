@@ -4838,19 +4838,19 @@ private static void registerExtendedTreeMutations() {
 	}
 
 	/**
-	 * Returns whether this species was migrated from additional Forestry.
+	 * Returns whether this species has extended arboriculture data.
 	 */
 	public boolean hasExtendedTreeData() {
 		return extendedTreeData != null;
 	}
 
 	/**
-	 * Returns the original leaf tint used by additional Forestry germling models.
+	 * Returns the leaf tint used by this species' germling model.
 	 */
 	public Color getLeafColor() {
 		if (extendedTreeData == null) {
 			throw new IllegalStateException(
-					"Tree species has no additional Forestry leaf color: " + name()
+					"Tree species has no extended leaf color: " + name()
 			);
 		}
 
@@ -4858,12 +4858,12 @@ private static void registerExtendedTreeMutations() {
 	}
 
 	/**
-	 * Returns the original wood tint used by additional Forestry germling models.
+	 * Returns the wood tint used by this species' germling model.
 	 */
 	public Color getWoodColor() {
 		if (extendedTreeData == null) {
 			throw new IllegalStateException(
-					"Tree species has no additional Forestry wood color: " + name()
+					"Tree species has no extended wood color: " + name()
 			);
 		}
 
