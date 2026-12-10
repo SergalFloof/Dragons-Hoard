@@ -131,7 +131,7 @@ IStateMapperRegister, IItemModelRegister, IBlockFence {
         boolean twoTypes = primary != secondary;
 
         return Translator.translateToLocalFormatted(
-                "extratrees.block.multifence"
+                "dragonshoard.forestry.block.multifence"
                         + (twoTypes ? "2" : "")
                         + ".grammar",
                 description.getFenceType().getPrefix(),
