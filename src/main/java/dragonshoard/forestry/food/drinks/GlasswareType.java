@@ -83,12 +83,12 @@ public enum GlasswareType {
     public String getName(@Nullable String liquid) {
         if (liquid == null) {
             return Translator.translateToLocal(
-                    "extratrees.item.glassware." + name
+                    "dragonshoard.forestry.item.glassware." + name
             );
         }
 
         return Translator.translateToLocalFormatted(
-                "extratrees.item.glassware." + name + ".usage",
+                "dragonshoard.forestry.item.glassware." + name + ".usage",
                 liquid
         );
     }
