@@ -172,7 +172,7 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister {
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.BOTANY_MOD_ID,
+    	        Constants.ASSETS,
     	        "ceramic_brick"
     	);
     }

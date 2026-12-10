@@ -227,7 +227,7 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
         manager.registerItemModel(
                 item,
                 0,
-                Constants.BOTANY_MOD_ID,
+                Constants.ASSETS,
                 BuiltInRegistries.ITEM.getKey(item).getPath()
         );
     }

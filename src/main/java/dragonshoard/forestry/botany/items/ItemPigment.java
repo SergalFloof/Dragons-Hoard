@@ -25,7 +25,7 @@ public class ItemPigment extends Item implements IItemModelRegister, IColoredIte
         	manager.registerItemModel(
         	        item,
         	        color.ordinal(),
-        	        Constants.BOTANY_MOD_ID,
+        	        Constants.ASSETS,
         	        "pigment"
         	);
         }

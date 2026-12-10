@@ -64,7 +64,7 @@ public class BlockPlant extends BushBlock implements IItemModelRegister {
             manager.registerItemModel(
                     item,
                     i,
-                    Constants.BOTANY_MOD_ID,
+                    Constants.ASSETS,
                     type.getSerializedName()
             );
         }

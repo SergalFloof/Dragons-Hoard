@@ -82,7 +82,7 @@ public class ItemInsulatedTube extends ItemCore implements IColoredItem {
                 manager.registerItemModel(
                         item,
                         damage,
-                        Constants.BOTANY_MOD_ID,
+                        Constants.ASSETS,
                         "insulated_tube"
                 );
             }

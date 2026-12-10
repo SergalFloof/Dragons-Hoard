@@ -21,7 +21,7 @@ public class ItemClay extends ItemBotany implements IColoredItem {
         	manager.registerItemModel(
         	        item,
         	        color.ordinal(),
-        	        Constants.BOTANY_MOD_ID,
+        	        Constants.ASSETS,
         	        "clay" // ItemClay
         	);
         }

@@ -47,7 +47,7 @@ public class BlockCeramic extends Block implements IColoredBlock, IItemModelRegi
         	manager.registerItemModel(
         	        item,
         	        color.ordinal(),
-        	        Constants.BOTANY_MOD_ID,
+        	        Constants.ASSETS,
         	        "ceramic"
         	);
         }
