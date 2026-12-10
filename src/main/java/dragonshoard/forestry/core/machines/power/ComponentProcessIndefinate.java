@@ -129,7 +129,7 @@ public abstract class ComponentProcessIndefinate extends MachineComponent
 
     @Override
     public String getTooltip() {
-        return Translator.translateToLocal("binniecore.machine.tooltips.processing");
+        return Translator.translateToLocal("dragonshoard.forestry.machine.tooltips.processing");
     }
 
     @Override
