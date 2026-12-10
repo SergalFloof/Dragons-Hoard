@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenFir {
 
-    public static class DouglasFir extends WorldGenExtraTree {
+    public static class DouglasFir extends WorldGenExtendedTree {
 
         public DouglasFir(ITreeGenData tree) {
             super(tree, 7, 3);
@@ -60,7 +60,7 @@ public class WorldGenFir {
         }
     }
 
-    public static class SilverFir extends WorldGenExtraTree {
+    public static class SilverFir extends WorldGenExtendedTree {
 
         public SilverFir(ITreeGenData tree) {
             super(tree, 7, 3);
@@ -99,7 +99,7 @@ public class WorldGenFir {
         }
     }
 
-    public static class BalsamFir extends WorldGenExtraTree {
+    public static class BalsamFir extends WorldGenExtendedTree {
 
         public BalsamFir(ITreeGenData tree) {
             super(tree, 6, 2);
