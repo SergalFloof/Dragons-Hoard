@@ -154,7 +154,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                 contents,
                 new Area(0, y, labelWidth, itemHeight),
                 Translator.translateToLocal(
-                        "extratrees.gui.database.leaves"
+                        "dragonshoard.forestry.gui.database.leaves"
                 ) + " : ",
                 TextJustification.MIDDLE_RIGHT
         );
@@ -213,7 +213,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                     contents,
                     new Area(0, y, labelWidth, itemHeight),
                     Translator.translateToLocal(
-                            "extratrees.gui.database.log"
+                            "dragonshoard.forestry.gui.database.log"
                     ) + " : ",
                     TextJustification.MIDDLE_RIGHT
             );
