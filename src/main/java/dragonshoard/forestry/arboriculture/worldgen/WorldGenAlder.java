@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenAlder {
 
-    public static class CommonAlder extends WorldGenExtraTree {
+    public static class CommonAlder extends WorldGenExtendedTree {
 
         public CommonAlder(ITreeGenData tree) {
             super(tree, 5, 2);
