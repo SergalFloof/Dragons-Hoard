@@ -43,8 +43,8 @@ public class CocktailLiquid implements ICocktailLiquid {
     @Override
     public String getTooltip(int ratio) {
         String translationKey = ratio > 1
-                ? "extratrees.cocktail.liquids.tooltip"
-                : "extratrees.cocktail.liquid.tooltip";
+                ? "dragonshoard.forestry.cocktail.liquids.tooltip"
+                : "dragonshoard.forestry.cocktail.liquid.tooltip";
 
         return Translator.translateToLocalFormatted(
                 translationKey,
