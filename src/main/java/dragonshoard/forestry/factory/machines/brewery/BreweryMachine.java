@@ -48,7 +48,7 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
         for (final InventorySlot slot : inventory.addSlotArray(
                 SLOT_RECIPE_GRAINS,
                 new ResourceLocation(
-                        Constants.CORE_MOD_ID,
+                        Constants.ASSETS,
                         "gui.slot.grain"
                 )
         )) {
@@ -59,7 +59,7 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
         for (final InventorySlot slot : inventory.addSlotArray(
                 SLOTS_INVENTORY,
                 new ResourceLocation(
-                        Constants.CORE_MOD_ID,
+                        Constants.ASSETS,
                         "gui.slot.inventory"
                 )
         )) {

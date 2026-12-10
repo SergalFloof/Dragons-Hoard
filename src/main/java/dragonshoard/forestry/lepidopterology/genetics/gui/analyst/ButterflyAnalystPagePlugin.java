@@ -192,7 +192,7 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
 
             y += 32;
 
-            float caterpillarMatureTime = Constants.SPAWN_KOEF
+            float caterpillarMatureTime = Constants.SPAWN_COEFFICIENT
                     * Math.round(
                             butterfly.getGenome().getLifespan()
                                     / (butterfly.getGenome().getFertility() * 2)

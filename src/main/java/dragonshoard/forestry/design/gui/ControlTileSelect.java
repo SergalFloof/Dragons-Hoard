@@ -221,7 +221,7 @@ public class ControlTileSelect extends Control
             tooltip.add(
                     Translator.translateToLocalFormatted(
                             new ResourceLocation(
-                                    Constants.DESIGN_MOD_ID,
+                                    Constants.ASSETS,
                                     "gui.designer.pattern"
                             ),
                             this.getValue().getName()

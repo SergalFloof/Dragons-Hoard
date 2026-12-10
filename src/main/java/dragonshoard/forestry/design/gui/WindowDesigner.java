@@ -67,7 +67,7 @@ public class WindowDesigner extends Window {
                 this,
                 new Area(190, 36, 114, 10),
                 Translator.translateToLocal(new ResourceLocation(
-                        Constants.DESIGN_MOD_ID,
+                        Constants.ASSETS,
                         "gui.design"
                 )),
                 TextJustification.TOP_CENTER
@@ -104,7 +104,7 @@ public class WindowDesigner extends Window {
 
     @Override
     protected String getModId() {
-        return Constants.DESIGN_MOD_ID;
+        return Constants.ASSETS;
     }
 
     @Override

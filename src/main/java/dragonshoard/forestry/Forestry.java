@@ -198,7 +198,7 @@ public class Forestry {
 
 		EnumErrorCode.init();
 		
-		// Register the shared Binnie Core machine error definitions.
+		// Register Forestry machine error definitions.
 		for (CoreErrorCode errorCode : CoreErrorCode.values()) {
 			dragonshoard.forestry.core.machines.errors.ErrorStateRegistry
 	        .registerErrorState(errorCode);
@@ -269,7 +269,7 @@ public class Forestry {
 		// Register all enabled fluid definitions through Forestry.
 		FluidRegistration.registerDefinitions();
 
-		// Register Binnie Core's storage machine before machine registries attach.
+		// Register Forestry's storage machine before machine registries attach.
 		ModuleStorage.registerMachine();
 
 		if (dragonshoard.forestry.api.genetics.AlleleManager.alleleRegistry == null) {

@@ -90,20 +90,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 		)
 public class ProxyClient extends ProxyCommon {
 
-	/*
-	 * Binnie model handling is being kept separate for now.
-	 * It will be merged with Forestry's ModelManager later.
-	 */
-	public static final ModelManager binnieModelManager =
-			ModelManager.getInstance();
-
-	private static final Set<ResourceLocation> pendingSprites =
-			new HashSet<>();
-
-	public static ModelManager getBinnieModelManager() {
-		return binnieModelManager;
-	}
-
 	private static Minecraft getMinecraft() {
 		return Minecraft.getInstance();
 	}
@@ -137,7 +123,7 @@ public class ProxyClient extends ProxyCommon {
 		ModelManager.getInstance().registerBlockClient(block);
 		TextureManagerForestry.getInstance().registerBlock(block);
 
-		binnieModelManager.registerBlockClient(block);
+		
 
 		return super.registerBlock(block);
 	}
@@ -147,7 +133,7 @@ public class ProxyClient extends ProxyCommon {
 		ModelManager.getInstance().registerItemClient(item);
 		TextureManagerForestry.getInstance().registerItem(item);
 
-		binnieModelManager.registerItemClient(item);
+		
 
 		if (item instanceof ItemBackpack) {
 			net.minecraft.client.renderer.item.ItemProperties.register(
@@ -284,7 +270,7 @@ public class ProxyClient extends ProxyCommon {
 
 	    registerDefaultForestryItemModels();
 
-	    binnieModelManager.registerModels();
+	   
 	    ModelManager.getInstance().registerModels();
 
 		// Deferred-registered resource storage block items.
@@ -828,14 +814,6 @@ public class ProxyClient extends ProxyCommon {
 			default -> 0xFFFFFF;
 			};
 		}, item);
-	}
-
-	// ---------------------------------------------------------------------
-	// Binnie compatibility and client-side proxy methods
-	// ---------------------------------------------------------------------
-
-	public static Set<ResourceLocation> getPendingSprites() {
-		return Set.copyOf(pendingSprites);
 	}
 
 	public void registerModel(

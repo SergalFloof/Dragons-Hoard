@@ -45,7 +45,7 @@ public class ProxyCommon extends ModProxy implements IProxy {
     }
 
     /*
-     * Binnie and Forestry common proxy functionality.
+     * Common proxy functionality.
      */
 
     public boolean checkTexture(ResourceLocation location) {

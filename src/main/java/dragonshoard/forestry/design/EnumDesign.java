@@ -391,7 +391,7 @@ public enum EnumDesign implements IDesign {
 
 	@Override
 	public String getName() {
-		return Translator.translateToLocal(new ResourceLocation(Constants.DESIGN_MOD_ID, "pattern." + this.name));
+		return Translator.translateToLocal(new ResourceLocation(Constants.ASSETS, "pattern." + this.name));
 	}
 
 	public void setName(final String name) {

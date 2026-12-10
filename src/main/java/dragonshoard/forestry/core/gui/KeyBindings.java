@@ -16,7 +16,7 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 public final class KeyBindings {
 
-    private static final String CATEGORY_NAME = "Binnie's Mods";
+	private static final String CATEGORY_NAME = "Forestry";
 
     public static final KeyMapping holdForHelpTooltips;
 
@@ -25,7 +25,7 @@ public final class KeyBindings {
     static {
         allBindings = ImmutableList.of(
                 holdForHelpTooltips = new KeyMapping(
-                        "binniecore.key.hold.for.help.tooltips",
+                		"key.forestry.hold_for_help_tooltips",
                         KeyConflictContext.GUI,
                         InputConstants.Type.KEYSYM,
                         GLFW.GLFW_KEY_TAB,

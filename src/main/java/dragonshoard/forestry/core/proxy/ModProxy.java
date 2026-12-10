@@ -53,14 +53,6 @@ public class ModProxy implements IModProxy {
         );
     }
 
-    public void registerModel(
-            final Item item,
-            final int meta,
-            final net.minecraft.client.resources.model.ModelResourceLocation modelResourceLocation
-    ) {
-        // Model registration is handled by the client model system.
-    }
-
     @Override
     public void preInit() {
     }

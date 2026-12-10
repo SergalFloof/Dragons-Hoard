@@ -26,7 +26,7 @@ public final class Icons implements IAnalystIcons {
 
     private static ForestrySprite getSprite(String path) {
         return ForestryResourceManager.getInstance()
-                .getItemSprite(Constants.CORE_MOD_ID, path);
+                .getItemSprite(Constants.ASSETS, path);
     }
 
     @Override

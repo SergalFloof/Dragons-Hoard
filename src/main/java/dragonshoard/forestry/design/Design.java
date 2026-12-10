@@ -61,7 +61,7 @@ public final class Design {
 
         // Initialize the polish validator sprites.
         spritePolish = new ValidatorSprite(
-                Constants.DESIGN_MOD_ID,
+                Constants.ASSETS,
                 "validator/polish.0",
                 "validator/polish.1"
         );

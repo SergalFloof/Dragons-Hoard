@@ -52,17 +52,13 @@ public class Constants implements IForestryConstants {
 	public static final String ID_VILLAGER_APIARIST = Constants.MOD_ID + ":apiarist";
 	public static final String ID_VILLAGER_ARBORIST = Constants.MOD_ID + ":arborist";
 
-	// Binnie compatibility and module identifiers
-	public static final String CORE_MOD_ID = ASSETS;
+	// Module identifiers
 	public static final String BOTANY_MOD_ID = "botany";
-	public static final String DESIGN_MOD_ID = ASSETS;
 	public static final String EXTRA_TREES_MOD_ID = "extratrees";
 	public static final String GENETICS_MOD_ID = "genetics";
 
-	public static final String BCLIB_MOD_ID = "buildcraftlib";
-
-	// Shared Binnie and Forestry values
-	public static final float SPAWN_KOEF = 1365.3999f;
+	// Forestry values
+	public static final float SPAWN_COEFFICIENT = 1365.3999f;
 	
 	
 	// Village Loot Key

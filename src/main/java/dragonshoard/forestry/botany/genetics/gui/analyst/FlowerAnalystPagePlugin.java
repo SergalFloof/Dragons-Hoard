@@ -71,7 +71,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
             y += 10;
 
             int butterflySpawn = Math.round(
-                    Constants.SPAWN_KOEF
+                    Constants.SPAWN_COEFFICIENT
                             / (flower.getGenome().getSappiness() * 0.2f)
             );
 
@@ -105,14 +105,14 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
             float maxAge = flower.getMaxAge();
             float ageChance = flower.getGenome().getAgeChance();
 
-            float dispersalTime = Constants.SPAWN_KOEF / chanceDispersal;
-            float pollinateTime = Constants.SPAWN_KOEF / chancePollinate;
+            float dispersalTime = Constants.SPAWN_COEFFICIENT / chanceDispersal;
+            float pollinateTime = Constants.SPAWN_COEFFICIENT / chancePollinate;
 
             float lifespan = maxAge * 20.0f * 68.27f / ageChance;
 
             float floweringLifespan =
                     (maxAge - 1) * 20.0f * 68.27f / ageChance
-                            - Constants.SPAWN_KOEF;
+                            - Constants.SPAWN_COEFFICIENT;
 
             new ControlTextCentered(
                     parent,
