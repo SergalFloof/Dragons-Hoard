@@ -145,23 +145,23 @@ public class Genetics extends BlankModuleContainer {
     private void initializeClientResources() {
         GeneticsTexture.dnaIcon =
                 ForestryResourceManager.getInstance()
-                        .getItemSprite(Constants.GENETICS_MOD_ID, "dna");
+                        .getItemSprite(Constants.ASSETS, "dna");
 
         Sequencer.fxSeqA =
                 ForestryResourceManager.getInstance()
-                        .getBlockSprite(Constants.GENETICS_MOD_ID, "fx/sequencer.a");
+                        .getBlockSprite(Constants.ASSETS, "fx/sequencer.a");
 
         Sequencer.fxSeqG =
                 ForestryResourceManager.getInstance()
-                        .getBlockSprite(Constants.GENETICS_MOD_ID, "fx/sequencer.g");
+                        .getBlockSprite(Constants.ASSETS, "fx/sequencer.g");
 
         Sequencer.fxSeqT =
                 ForestryResourceManager.getInstance()
-                        .getBlockSprite(Constants.GENETICS_MOD_ID, "fx/sequencer.t");
+                        .getBlockSprite(Constants.ASSETS, "fx/sequencer.t");
 
         Sequencer.fxSeqC =
                 ForestryResourceManager.getInstance()
-                        .getBlockSprite(Constants.GENETICS_MOD_ID, "fx/sequencer.c");
+                        .getBlockSprite(Constants.ASSETS, "fx/sequencer.c");
     }
 
     @Override

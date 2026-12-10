@@ -90,7 +90,7 @@ import dragonshoard.forestry.storage.items.ItemCrated;
 
 public final class ItemRegistration {
 
-	public static final String MOD_ID = Constants.MOD_ID;
+	public static final String MOD_ID = Constants.ASSETS;
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);

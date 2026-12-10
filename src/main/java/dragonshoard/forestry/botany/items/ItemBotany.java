@@ -19,7 +19,7 @@ public class ItemBotany extends Item implements IItemModelRegister {
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.BOTANY_MOD_ID,
+    	        Constants.ASSETS,
     	        registryName
     	);
     }

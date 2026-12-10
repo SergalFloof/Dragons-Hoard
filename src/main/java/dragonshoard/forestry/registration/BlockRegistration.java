@@ -138,7 +138,7 @@ import dragonshoard.forestry.worktable.blocks.BlockWorktable;
 
 public final class BlockRegistration {
 
-	public static final String MOD_ID = Constants.MOD_ID;
+	public static final String MOD_ID = Constants.ASSETS;
 	
 	private static final EnumForestryWoodType[] LOG_VALUES =
 	        Arrays.stream(EnumForestryWoodType.VALUES)

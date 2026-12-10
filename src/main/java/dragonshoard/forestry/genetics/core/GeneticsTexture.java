@@ -7,8 +7,6 @@ import dragonshoard.forestry.core.render.ForestryResource;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.render.ForestrySprite;
 import dragonshoard.forestry.core.render.ResourceType;
-import dragonshoard.forestry.genetics.Genetics;
-
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -38,7 +36,7 @@ public enum GeneticsTexture implements IForestryTexture {
     public ForestryResource getTexture() {
         if (resource == null) {
             resource = ForestryResourceManager.getInstance()
-                    .getPNG(Constants.GENETICS_MOD_ID, type, texture);
+            		.getPNG(Constants.ASSETS, type, texture);
         }
 
         return resource;

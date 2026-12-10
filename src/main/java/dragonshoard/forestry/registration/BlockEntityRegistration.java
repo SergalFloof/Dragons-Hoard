@@ -63,11 +63,11 @@ import dragonshoard.forestry.sorting.tiles.TileGeneticFilter;
 
 public final class BlockEntityRegistration {
 
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(
-                    ForgeRegistries.BLOCK_ENTITY_TYPES,
-                    Constants.MOD_ID
-            );
+	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+	        DeferredRegister.create(
+	                ForgeRegistries.BLOCK_ENTITY_TYPES,
+	                Constants.ASSETS
+	        );
 
     public static final RegistryObject<BlockEntityType<TileSapling>> SAPLING =
             BLOCK_ENTITIES.register(

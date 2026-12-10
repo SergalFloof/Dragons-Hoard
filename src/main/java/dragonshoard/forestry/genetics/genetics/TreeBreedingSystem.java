@@ -35,9 +35,6 @@ import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
-import dragonshoard.forestry.genetics.Genetics;
-
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -68,9 +65,10 @@ public class TreeBreedingSystem extends BreedingSystem implements ITreeBreedingS
         this.discoveredPlanks = new UniqueItemStackSet();
 
         this.iconUndiscovered = ForestryResourceManager.getInstance()
-                .getItemSprite(Constants.GENETICS_MOD_ID, "icon/undiscovered_tree");
+                .getItemSprite(Constants.ASSETS, "icon/undiscovered_tree");
+
         this.iconDiscovered = ForestryResourceManager.getInstance()
-                .getItemSprite(Constants.GENETICS_MOD_ID, "icon/discovered_tree");
+                .getItemSprite(Constants.ASSETS, "icon/discovered_tree");
     }
 
     @Override
