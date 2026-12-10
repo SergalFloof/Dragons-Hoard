@@ -39,7 +39,7 @@ public enum EnumForestryWoodType implements IWoodType {
     COCOBOLO,
     ZEBRAWOOD,
 
-    // Extra Trees woods
+    // Additional Forestry wood species
     APPLE(true),
     FIG(true),
     BUTTERNUT(true),
