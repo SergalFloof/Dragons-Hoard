@@ -47,8 +47,8 @@ public class ItemBeeDictionary extends Item
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
-        manager.registerItemModel(item, 1, "forestry", "dictionary_master");
+        manager.registerItemModel(item, 0, "dictionary");
+        manager.registerItemModel(item, 1, "dictionary_master");
     }
 
     @Override
