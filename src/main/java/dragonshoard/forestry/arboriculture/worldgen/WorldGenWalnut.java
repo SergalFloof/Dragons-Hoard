@@ -109,7 +109,7 @@ public class WorldGenWalnut extends WorldGenTree {
         }
     }
     
-    public static class BlackWalnut extends WorldGenExtraTree {
+    public static class BlackWalnut extends WorldGenExtendedTree {
 
         public BlackWalnut(ITreeGenData tree) {
             super(tree, 9, 6);
@@ -154,7 +154,7 @@ public class WorldGenWalnut extends WorldGenTree {
         }
     }
     
-    public static class Butternut extends WorldGenExtraTree {
+    public static class Butternut extends WorldGenExtendedTree {
 
         public Butternut(ITreeGenData tree) {
             super(tree, 6, 3);
