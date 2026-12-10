@@ -19,8 +19,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.models.baker.DoublePassBakedModel;
 
 /**
- * Applies the migrated Extra Trees leaf and wood colors to the legacy
- * germling model families that remain in the Extra Trees asset namespace.
+ * Applies Forestry leaf and wood colors to the migrated germling model families.
  */
 @Mod.EventBusSubscriber(
         modid = DragonsHoard.MOD_ID,
@@ -48,7 +47,7 @@ public final class TreeModelEvents {
         Map<ResourceLocation, BakedModel> models = event.getModels();
 
         for (ResourceLocation location : new ArrayList<>(models.keySet())) {
-            if (!location.getNamespace().equals(Constants.EXTRA_TREES_MOD_ID)
+            if (!location.getNamespace().equals(Constants.ASSETS)
                     || !location.getPath().startsWith("germlings")) {
                 continue;
             }
