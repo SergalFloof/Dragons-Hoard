@@ -92,7 +92,7 @@ public enum EnumForestryWoodType implements IWoodType {
                     .toArray(EnumForestryWoodType[]::new);
 
     private final float hardness;
-    private final boolean extraTrees;
+    private final boolean usesAdditionalWoodTextures;
     private final boolean hasProducts;
 
     EnumForestryWoodType() {
@@ -103,17 +103,17 @@ public enum EnumForestryWoodType implements IWoodType {
         this(hardness, false, true);
     }
 
-    EnumForestryWoodType(boolean extraTrees) {
-        this(DEFAULT_HARDNESS, extraTrees, true);
+    EnumForestryWoodType(boolean usesAdditionalWoodTextures) {
+        this(DEFAULT_HARDNESS, usesAdditionalWoodTextures, true);
     }
 
-    EnumForestryWoodType(boolean extraTrees, boolean hasProducts) {
-        this(DEFAULT_HARDNESS, extraTrees, hasProducts);
+    EnumForestryWoodType(boolean usesAdditionalWoodTextures, boolean hasProducts) {
+        this(DEFAULT_HARDNESS, usesAdditionalWoodTextures, hasProducts);
     }
 
-    EnumForestryWoodType(float hardness, boolean extraTrees, boolean hasProducts) {
+    EnumForestryWoodType(float hardness, boolean usesAdditionalWoodTextures, boolean hasProducts) {
         this.hardness = hardness;
-        this.extraTrees = extraTrees;
+        this.usesAdditionalWoodTextures = usesAdditionalWoodTextures;
         this.hasProducts = hasProducts;
     }
 
@@ -122,8 +122,8 @@ public enum EnumForestryWoodType implements IWoodType {
         return hardness;
     }
 
-    public boolean isExtraTrees() {
-        return extraTrees;
+    public boolean usesAdditionalWoodTextures() {
+        return usesAdditionalWoodTextures;
     }
 
     public boolean hasProducts() {
@@ -166,21 +166,21 @@ public enum EnumForestryWoodType implements IWoodType {
 
     @Override
     public String getDoorLowerTexture() {
-        return extraTrees
+        return usesAdditionalWoodTextures
                 ? Constants.ASSETS + ":block/door.standard.lower"
                 : Constants.ASSETS + ":block/doors/" + getName() + "_lower";
     }
 
     @Override
     public String getDoorUpperTexture() {
-        return extraTrees
+        return usesAdditionalWoodTextures
                 ? Constants.ASSETS + ":block/door.standard.upper"
                 : Constants.ASSETS + ":block/doors/" + getName() + "_upper";
     }
 
     @Override
     public String getBarkTexture() {
-        if (extraTrees) {
+        if (usesAdditionalWoodTextures) {
             String logName = getName();
             if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
                 logName = "eucalyptus";
@@ -192,7 +192,7 @@ public enum EnumForestryWoodType implements IWoodType {
 
     @Override
     public String getHeartTexture() {
-        if (extraTrees) {
+        if (usesAdditionalWoodTextures) {
             String logName = getName();
             if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
                 logName = "eucalyptus";
