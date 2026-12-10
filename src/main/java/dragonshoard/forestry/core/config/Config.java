@@ -39,7 +39,7 @@ public class Config {
     public static final String CATEGORY_COMMON = "common";
     public static final String CATEGORY_FLUIDS = "fluids";
     public static final String CATEGORY_FARM = "farm";
- // Binnie module settings
+ // Forestry module settings
     public static boolean additionalTrees = true;
     public static boolean hopeField = true;
 
