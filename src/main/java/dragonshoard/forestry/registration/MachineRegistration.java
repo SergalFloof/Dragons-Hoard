@@ -22,20 +22,25 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class MachineRegistration {
 
-	private static final Map<String, DeferredRegister<Block>> BLOCKS =
-	        Map.of(
-	                Constants.MOD_ID, createBlocks(Constants.MOD_ID)
-	        );
 
-	private static final Map<String, DeferredRegister<Item>> ITEMS =
-	        Map.of(
-	                Constants.MOD_ID, createItems(Constants.MOD_ID)
-	        );
+private static final Map<String, DeferredRegister<Block>> BLOCKS =
+        Map.of(
+                Constants.MOD_ID, createBlocks(Constants.MOD_ID),
+                Constants.GENETICS_MOD_ID, createBlocks(Constants.GENETICS_MOD_ID)
+        );
 
-	private static final Map<String, DeferredRegister<BlockEntityType<?>>> BLOCK_ENTITIES =
-	        Map.of(
-	                Constants.MOD_ID, createBlockEntities(Constants.MOD_ID)
-	        );
+private static final Map<String, DeferredRegister<Item>> ITEMS =
+        Map.of(
+                Constants.MOD_ID, createItems(Constants.MOD_ID),
+                Constants.GENETICS_MOD_ID, createItems(Constants.GENETICS_MOD_ID)
+        );
+
+private static final Map<String, DeferredRegister<BlockEntityType<?>>> BLOCK_ENTITIES =
+        Map.of(
+                Constants.MOD_ID, createBlockEntities(Constants.MOD_ID),
+                Constants.GENETICS_MOD_ID, createBlockEntities(Constants.GENETICS_MOD_ID)
+        );
+
 
 	private static final Map<String,Map<String, RegistryObject<BlockEntityType<TileEntityMachine>>>
 		> MACHINE_BLOCK_ENTITIES = new HashMap<>();
