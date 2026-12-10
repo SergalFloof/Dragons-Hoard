@@ -2,7 +2,7 @@
 package dragonshoard.forestry.factory.integration.jei.fruitpress;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
+import dragonshoard.forestry.core.integration.jei.ForestryJeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -34,15 +34,15 @@ public class FruitPressRecipeCategory implements IRecipeCategory<FruitPressRecip
 
     public FruitPressRecipeCategory() {
         this.background =
-                ExtraTreesJeiPlugin.guiHelper.createBlankDrawable(74, 60);
+                ForestryJeiPlugin.guiHelper.createBlankDrawable(74, 60);
 
-        this.arrow = ExtraTreesJeiPlugin.drawables.getArrow();
+        this.arrow = ForestryJeiPlugin.drawables.getArrow();
         this.arrowAnimated =
-                ExtraTreesJeiPlugin.drawables.createArrowAnimated(56);
+                ForestryJeiPlugin.drawables.createArrowAnimated(56);
 
-        this.tank = ExtraTreesJeiPlugin.drawables.getTank();
-        this.tankOverlay = ExtraTreesJeiPlugin.drawables.getTankOverlay();
-        this.slot = ExtraTreesJeiPlugin.guiHelper.getSlotDrawable();
+        this.tank = ForestryJeiPlugin.drawables.getTank();
+        this.tankOverlay = ForestryJeiPlugin.drawables.getTankOverlay();
+        this.slot = ForestryJeiPlugin.guiHelper.getSlotDrawable();
     }
 
     @Override
