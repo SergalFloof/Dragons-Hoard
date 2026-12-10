@@ -13,6 +13,7 @@ import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.genetics.TreeGenome;
+import dragonshoard.forestry.botany.genetics.EnumFlowerType;
 import dragonshoard.forestry.core.ClimateHandlerClient;
 import dragonshoard.forestry.core.TickHandlerCoreClient;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
@@ -581,6 +582,35 @@ public class ProxyClient extends ProxyCommon {
 		    "damp",
 		    "dry"
 		};
+		
+		// Botany flower item models.
+		for (EnumFlowerType flowerType : EnumFlowerType.VALUES) {
+		    String folder = flowerType.getSections() > 1
+		            ? "double/"
+		            : "";
+
+		    event.register(
+		            new ResourceLocation(
+		                    Constants.ASSETS,
+		                    "item/flowers/" + folder + flowerType.getName()
+		            )
+		    );
+		}
+
+		// Shared seed and pollen item models.
+		event.register(
+		        new ResourceLocation(
+		                Constants.ASSETS,
+		                "item/flowers/seed"
+		        )
+		);
+
+		event.register(
+		        new ResourceLocation(
+		                Constants.ASSETS,
+		                "item/flowers/pollen"
+		        )
+		);
 
 		for (String folder : soilFolders) {
 		    for (String variant : soilVariants) {

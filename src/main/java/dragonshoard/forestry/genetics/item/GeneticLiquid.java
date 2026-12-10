@@ -23,7 +23,7 @@ public enum GeneticLiquid implements IFluidDefinition {
     GeneticLiquid(final String ident, final int color) {
         ResourceLocation texture = new ResourceLocation(
                 Genetics.instance.getModId(),
-                "blocks/liquids/" + ident.replace(".", "_")
+                "block/liquids/" + ident.replace(".", "_")
         );
 
         type = new FluidType(

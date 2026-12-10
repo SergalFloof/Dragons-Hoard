@@ -36,7 +36,7 @@ public enum BlockTypeApicultureTesr implements IBlockTypeTesr {
                 teClass,
                 name,
                 boundingBox,
-                Constants.ASSETS + ":blocks/" + name + ".0",
+                Constants.ASSETS + ":block/" + name + ".0",
                 false
         );
 

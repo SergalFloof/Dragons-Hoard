@@ -56,7 +56,7 @@ public class CeramicDesignSystem implements IDesignSystem {
     }
 
     public String getTexturePath() {
-        return "blocks/ceramic";
+        return "block/ceramic";
     }
 
     @Override

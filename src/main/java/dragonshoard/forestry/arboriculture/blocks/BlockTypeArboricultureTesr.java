@@ -38,7 +38,7 @@ public enum BlockTypeArboricultureTesr implements IBlockTypeTesr {
                         tileClass,
                         name,
                         boundingBox,
-                        Constants.MOD_ID + ":blocks/" + name + ".0",
+                        Constants.ASSETS + ":block/" + name + ".0",
                         false
                 );
 

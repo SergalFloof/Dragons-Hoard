@@ -21,6 +21,7 @@ import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
+import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
@@ -313,6 +314,19 @@ public class ModelManager implements IModelManager {
     public void onBakeModels(ModelEvent.ModifyBakingResult event) {
         var models = event.getModels();
 
+        BotanyModelDebug.log("========== MODEL BAKE EVENT STARTED ==========");
+        BotanyModelDebug.log("Registered item model entries: "
+                + itemModelRegisters.size());
+
+        for (Object register : itemModelRegisters) {
+            BotanyModelDebug.log(
+                    "Registered entry: "
+                    + register.getClass().getName()
+                    + " | Is BlockSoil: " + (register instanceof BlockSoil)
+                    + " | Is BlockPlant: " + (register instanceof BlockPlant)
+            );
+        }
+
         for (BlockModelEntry entry : customBlockModels) {
             if (entry.addStateMapper) {
                 for (BlockState state :
@@ -339,10 +353,11 @@ public class ModelManager implements IModelManager {
         
      // Botany item model selectors.
         for (Object register : itemModelRegisters) {
-            if (!(register instanceof BlockSoil)
-                    && !(register instanceof BlockPlant)) {
-                continue;
-            }
+        	if (!(register instanceof BlockSoil)
+        	        && !(register instanceof BlockPlant)
+        	        && !(register instanceof ItemFlowerGE)) {
+        	    continue;
+        	}
 
             Item item = getRegisteredItem(register);
 

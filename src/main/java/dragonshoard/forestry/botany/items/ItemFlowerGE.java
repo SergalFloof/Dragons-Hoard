@@ -345,4 +345,8 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
 
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
+    
+    public EnumFlowerStage getFlowerStage() {
+        return type;
+    }
 }

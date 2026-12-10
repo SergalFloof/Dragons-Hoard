@@ -1,6 +1,7 @@
+
 {
   "variants": {
-    "normal": {
+    "": {
       "model": "forestry:block/ceramic"
     }
   }

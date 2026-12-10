@@ -19,7 +19,7 @@ public enum ArboricultureLiquid implements ILiquidDefinition {
     ArboricultureLiquid(String ident, int color) {
         ResourceLocation texture = new ResourceLocation(
                 Constants.ASSETS,
-                "blocks/liquids/blank"
+                "block/liquids/blank"
         );
 
         this.type = new FluidType(

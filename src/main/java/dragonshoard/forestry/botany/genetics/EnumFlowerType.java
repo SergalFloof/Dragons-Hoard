@@ -82,31 +82,29 @@ public enum EnumFlowerType implements IFlowerType<EnumFlowerType>, StringReprese
 
     @Override
     public void registerModels(Item item, IModelManager manager, EnumFlowerStage type) {
-        String prefix = sections == 1 ? "" : "double/";
+        String modelPath;
 
-        flower = new ModelResourceLocation(
-        		new ResourceLocation(
-        				Constants.ASSETS,
-        		        "flowers/" + prefix + getName()
-        		),
+        if (type == EnumFlowerStage.SEED) {
+            modelPath = "item/flowers/seed";
+        } else if (type == EnumFlowerStage.POLLEN) {
+            modelPath = "item/flowers/pollen";
+        } else {
+            String prefix = sections > 1 ? "double/" : "";
+            modelPath = "item/flowers/" + prefix + getName();
+        }
+
+        ModelResourceLocation model = new ModelResourceLocation(
+                new ResourceLocation(Constants.ASSETS, modelPath),
                 "inventory"
         );
 
-        seed = new ModelResourceLocation(
-        		new ResourceLocation(
-        				Constants.ASSETS,
-        		        "flowers/" + prefix + getName()
-        		),
-                "inventory"
-        );
-
-        pollen = new ModelResourceLocation(
-        		new ResourceLocation(
-        				Constants.ASSETS,
-        		        "flowers/" + prefix + getName()
-        		),
-                "inventory"
-        );
+        if (type == EnumFlowerStage.SEED) {
+            seed = model;
+        } else if (type == EnumFlowerStage.POLLEN) {
+            pollen = model;
+        } else {
+            flower = model;
+        }
     }
 
     @Override

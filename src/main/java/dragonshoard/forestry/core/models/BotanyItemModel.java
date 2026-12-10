@@ -13,8 +13,12 @@ import com.mojang.logging.LogUtils;
 
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
+import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
+import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.blocks.PlantType;
+import dragonshoard.forestry.botany.core.BotanyCore;
+import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.botany.items.ItemSoil;
 import dragonshoard.forestry.botany.items.ItemWeed;
 import dragonshoard.forestry.core.config.Constants;
@@ -58,10 +62,7 @@ public class BotanyItemModel implements BakedModel {
     	    }
 
     	    ResourceLocation location =
-    	            new ModelResourceLocation(
-    	                    new ResourceLocation(Constants.ASSETS, modelPath),
-    	                    "inventory"
-    	            );
+    	            new ResourceLocation(Constants.ASSETS, modelPath);
 
     	    BakedModel foundModel = models.get(location);
 
@@ -137,6 +138,32 @@ if (LOGGED_LOOKUPS.add(logKey)) {
                     PlantType.getType(stack.getDamageValue());
 
             return "item/" + type.getSerializedName();
+        }
+        
+        if (stack.getItem() instanceof ItemFlowerGE flowerItem) {
+            EnumFlowerStage stage = flowerItem.getFlowerStage();
+
+            if (stage == EnumFlowerStage.SEED) {
+                return "item/flowers/seed";
+            }
+
+            if (stage == EnumFlowerStage.POLLEN) {
+                return "item/flowers/pollen";
+            }
+
+            IFlower flower = BotanyCore.getFlowerRoot().getMember(stack);
+
+            if (flower == null) {
+                return "item/flowers/dandelion";
+            }
+
+            var flowerType = flower.getGenome().getPrimary().getType();
+
+            String folder = flowerType.getSections() > 1
+                    ? "double/"
+                    : "";
+
+            return "item/flowers/" + folder + flowerType.getName();
         }
 
         return null;

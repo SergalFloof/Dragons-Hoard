@@ -49,7 +49,7 @@ public enum BlockTypeFactoryTesr implements IBlockTypeTesr {
 		MachinePropertiesTesr<T> machineProperties = new MachinePropertiesTesr<>(
                 teClass,
                 name,
-                Constants.MOD_ID + ":blocks/" + name + ".0",
+                Constants.ASSETS + ":block/" + name + ".0",
                 false
         );
 		machineProperties.setBlockEntityType(blockEntityType);

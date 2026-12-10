@@ -46,7 +46,7 @@ public class FluidType {
         this.containerColor = color;
 
         ResourceLocation texture =
-                new ResourceLocation(Constants.ASSETS, "blocks/liquids/blank");
+                new ResourceLocation(Constants.ASSETS, "block/liquids/blank");
 
         this.textureFlowing = texture;
         this.textureStill = texture;

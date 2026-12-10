@@ -15,8 +15,10 @@ import dragonshoard.forestry.botany.proxy.Proxy;
 import dragonshoard.forestry.core.modules.BlankModuleContainer;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.core.proxy.IProxyCore;
+import dragonshoard.forestry.botany.proxy.ProxyClient;
 
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 public class Botany extends BlankModuleContainer {
@@ -24,7 +26,11 @@ public class Botany extends BlankModuleContainer {
     public static final float AGE_CHANCE = 0.2f;
 
     public static Botany instance;
-    public static Proxy proxy = new Proxy();
+
+    public static Proxy proxy = DistExecutor.safeRunForDist(
+            () -> ProxyClient::new,
+            () -> Proxy::new
+    );
 
     public Botany(IEventBus modEventBus) {
         super();
