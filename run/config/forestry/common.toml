@@ -193,8 +193,8 @@
 		blacklist = []
 
 		[genetics.hives.modules]
-			#Enables the Extra Trees module.
-			extraTrees = true
+			#Enables the additional Forestry tree species.
+			additionalTrees = true
 
 	[genetics.alter]
 		# [default: true]
