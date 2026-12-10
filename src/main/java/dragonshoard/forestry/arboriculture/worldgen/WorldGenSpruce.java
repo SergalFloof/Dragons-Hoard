@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
-import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtendedTree;
 
 public class WorldGenSpruce extends WorldGenTree {
 
@@ -123,7 +123,7 @@ public class WorldGenSpruce extends WorldGenTree {
         );
     }
     
-    public static class GiantSpruce extends WorldGenExtraTree {
+    public static class GiantSpruce extends WorldGenExtendedTree {
 
         public GiantSpruce(ITreeGenData tree) {
             super(tree, 15, 4);
@@ -161,7 +161,7 @@ public class WorldGenSpruce extends WorldGenTree {
     }
     
 
-    public static class AlpineSpruce extends WorldGenExtraTree {
+    public static class AlpineSpruce extends WorldGenExtendedTree {
 
         public AlpineSpruce(ITreeGenData tree) {
             super(tree, 5, 3);
@@ -200,7 +200,7 @@ public class WorldGenSpruce extends WorldGenTree {
         }
     }
 
-    public static class WhiteSpruce extends WorldGenExtraTree {
+    public static class WhiteSpruce extends WorldGenExtendedTree {
 
         public WhiteSpruce(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -234,7 +234,7 @@ public class WorldGenSpruce extends WorldGenTree {
         }
     }
 
-    public static class BlackSpruce extends WorldGenExtraTree {
+    public static class BlackSpruce extends WorldGenExtendedTree {
 
         public BlackSpruce(ITreeGenData tree) {
             super(tree, 6, 2);
