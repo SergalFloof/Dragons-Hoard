@@ -25,7 +25,7 @@ public class ModelNursery {
     public static final ModelLayerLocation LAYER_LOCATION =
             new ModelLayerLocation(
                     new ResourceLocation(
-                            Constants.EXTRA_TREES_MOD_ID,
+                            Constants.ASSETS,
                             "nursery"
                     ),
                     "main"
