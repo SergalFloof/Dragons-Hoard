@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenAsh {
 
-    public static class CommonAsh extends WorldGenExtraTree {
+    public static class CommonAsh extends WorldGenExtendedTree {
 
         public CommonAsh(ITreeGenData tree) {
             super(tree, 5, 2);
