@@ -6,6 +6,7 @@ import dragonshoard.forestry.api.botany.gardening.IBlockSoil;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.core.BotanyCore;
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -60,7 +61,12 @@ public class BlockPlant extends BushBlock implements IItemModelRegister {
     public void registerModel(Item item, IModelManager manager) {
         for (int i = 0; i < PlantType.values().length; i++) {
             PlantType type = PlantType.values()[i];
-            manager.registerItemModel(item, i, type.getSerializedName());
+            manager.registerItemModel(
+                    item,
+                    i,
+                    Constants.BOTANY_MOD_ID,
+                    type.getSerializedName()
+            );
         }
     }
 

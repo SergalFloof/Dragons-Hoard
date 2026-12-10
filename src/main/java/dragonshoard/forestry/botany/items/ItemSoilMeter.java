@@ -10,6 +10,7 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.core.BotanyCore;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -51,7 +52,12 @@ public class ItemSoilMeter extends Item implements IItemModelRegister {
 
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.BOTANY_MOD_ID,
+    	        "soil_meter"
+    	);
     }
 
     @Override

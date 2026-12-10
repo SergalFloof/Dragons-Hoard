@@ -72,14 +72,13 @@ public class AlleleHelper implements IAlleleHelper {
 			);
 		}
 
-		if (ModuleHelper.isEnabled(ForestryModuleUids.ARBORICULTURE)) {
-			createAlleles(EnumAllele.Height.class, EnumTreeChromosome.HEIGHT);
-			createAlleles(EnumAllele.Saplings.class, EnumTreeChromosome.FERTILITY);
-			createAlleles(EnumAllele.Yield.class, EnumTreeChromosome.YIELD);
-			createAlleles(EnumAllele.Fireproof.class, EnumTreeChromosome.FIREPROOF);
-			createAlleles(EnumAllele.Maturation.class, EnumTreeChromosome.MATURATION);
-			createAlleles(EnumAllele.Sappiness.class, EnumTreeChromosome.SAPPINESS);
-		}
+		// Tree alleles
+		createAlleles(EnumAllele.Height.class, EnumTreeChromosome.HEIGHT);
+		createAlleles(EnumAllele.Saplings.class, EnumTreeChromosome.FERTILITY);
+		createAlleles(EnumAllele.Yield.class, EnumTreeChromosome.YIELD);
+		createAlleles(EnumAllele.Fireproof.class, EnumTreeChromosome.FIREPROOF);
+		createAlleles(EnumAllele.Maturation.class, EnumTreeChromosome.MATURATION);
+		createAlleles(EnumAllele.Sappiness.class, EnumTreeChromosome.SAPPINESS);
 //stupid AI
 		if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
 			createAlleles(EnumAllele.Size.class, EnumButterflyChromosome.SIZE);
@@ -314,22 +313,10 @@ public class AlleleHelper implements IAlleleHelper {
     }
 
     public static String getUid(EnumAllele.Saplings value) {
-        if (value == EnumAllele.Saplings.AVERAGE) {
-            return getUid("saplings", "Default", false);
-        }
-        if (value == EnumAllele.Saplings.HIGH) {
-            return getUid("saplings", "Double", false);
-        }
-        if (value == EnumAllele.Saplings.HIGHER) {
-            return getUid("saplings", "Triple", false);
-        }
         return getUid("saplings", value.name());
     }
 
     public static String getUid(EnumAllele.Height value) {
-        if (value == EnumAllele.Height.AVERAGE) {
-            return getUid("height", "Max10", false);
-        }
         return getUid("height", value.name());
     }
 
@@ -342,9 +329,6 @@ public class AlleleHelper implements IAlleleHelper {
     }
 
     public static String getUid(EnumAllele.Yield value) {
-        if (value == EnumAllele.Yield.AVERAGE) {
-            return getUid("yield", "Default", false);
-        }
         return getUid("yield", value.name());
     }
 

@@ -4,6 +4,7 @@ package dragonshoard.forestry.genetics.item;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.gui.IGuiItem;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
 
@@ -26,8 +27,19 @@ public class ItemDatabase extends Item implements IGuiItem, IItemModelRegister {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-    	manager.registerItemModel(item, 0, "geneticdatabase");
-    	manager.registerItemModel(item, 1, "geneticdatabase_master");
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.GENETICS_MOD_ID,
+    	        "geneticdatabase"
+    	);
+
+    	manager.registerItemModel(
+    	        item,
+    	        1,
+    	        Constants.GENETICS_MOD_ID,
+    	        "geneticdatabase_master"
+    	);
     }
 
     @Override

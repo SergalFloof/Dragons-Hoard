@@ -11,6 +11,7 @@ import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,7 +44,12 @@ public class ItemTrowel extends Item implements IItemModelRegister {
 
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "tools/" + modelName);
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.BOTANY_MOD_ID,
+    	        "tools/" + modelName
+    	);
     }
 
     @Override

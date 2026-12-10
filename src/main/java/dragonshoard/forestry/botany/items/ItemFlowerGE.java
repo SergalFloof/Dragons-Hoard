@@ -18,12 +18,14 @@ import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.genetics.Flower;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.core.config.Config;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
@@ -222,7 +224,12 @@ public class ItemFlowerGE extends Item implements IColoredItem, IItemModelRegist
             flowerType.registerModels(item, manager, type);
         }
 
-        manager.registerItemModel(item, 0);
+        manager.registerItemModel(
+                item,
+                0,
+                Constants.BOTANY_MOD_ID,
+                BuiltInRegistries.ITEM.getKey(item).getPath()
+        );
     }
 
     @Override

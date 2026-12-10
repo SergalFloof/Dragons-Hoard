@@ -7,6 +7,7 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.botany.tile.TileCeramic;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.tiles.TileUtil;
 
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,12 @@ public class BlockCeramic extends Block implements IColoredBlock, IItemModelRegi
     @OnlyIn(Dist.CLIENT)
     public void registerModel(Item item, IModelManager manager) {
         for (EnumFlowerColor color : EnumFlowerColor.values()) {
-            manager.registerItemModel(item, color.ordinal());
+        	manager.registerItemModel(
+        	        item,
+        	        color.ordinal(),
+        	        Constants.BOTANY_MOD_ID,
+        	        "ceramic"
+        	);
         }
     }
 

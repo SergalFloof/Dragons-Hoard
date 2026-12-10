@@ -111,7 +111,7 @@ public class ModelManager implements IModelManager {
             int meta,
             String identifier
     ) {
-        registerItemModel(item, meta, Constants.MOD_ID, identifier);
+    	registerItemModel(item, meta, Constants.ASSETS, identifier);
     }
 
     @Override
@@ -140,7 +140,7 @@ public class ModelManager implements IModelManager {
         registerItemModel(
                 item,
                 meta,
-                location.getNamespace(),
+                Constants.ASSETS,
                 location.getPath()
         );
     }

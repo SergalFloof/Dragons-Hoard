@@ -5,6 +5,7 @@ import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.circuits.SolderManager;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemCore;
 import dragonshoard.forestry.core.utils.Translator;
@@ -78,7 +79,12 @@ public class ItemInsulatedTube extends ItemCore implements IColoredItem {
         for (EnumTubeMaterial material : EnumTubeMaterial.values()) {
             for (EnumTubeInsulate insulation : EnumTubeInsulate.values()) {
                 int damage = material.ordinal() + insulation.ordinal() * 128;
-                manager.registerItemModel(item, damage);
+                manager.registerItemModel(
+                        item,
+                        damage,
+                        Constants.BOTANY_MOD_ID,
+                        "insulated_tube"
+                );
             }
         }
     }

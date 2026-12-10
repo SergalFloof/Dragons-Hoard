@@ -2,7 +2,7 @@ package dragonshoard.forestry.botany.items;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.world.item.Item;
 
 public class ItemBotany extends Item implements IItemModelRegister {
@@ -16,6 +16,11 @@ public class ItemBotany extends Item implements IItemModelRegister {
 
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.BOTANY_MOD_ID,
+    	        registryName
+    	);
     }
 }

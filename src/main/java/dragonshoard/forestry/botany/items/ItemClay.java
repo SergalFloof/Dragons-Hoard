@@ -2,6 +2,7 @@ package dragonshoard.forestry.botany.items;
 
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,12 @@ public class ItemClay extends ItemBotany implements IColoredItem {
     @Override
     public void registerModel(Item item, IModelManager manager) {
         for (EnumFlowerColor color : EnumFlowerColor.values()) {
-            manager.registerItemModel(item, color.ordinal());
+        	manager.registerItemModel(
+        	        item,
+        	        color.ordinal(),
+        	        Constants.BOTANY_MOD_ID,
+        	        "clay" // ItemClay
+        	);
         }
     }
 

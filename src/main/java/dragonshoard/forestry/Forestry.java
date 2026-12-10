@@ -372,6 +372,9 @@ public class Forestry {
 			for (ForestryManagerBase manager : ForestryManagerBase.getManagers()) {
 			    manager.init();
 			}
+			
+			// Run module initialization and recipe registration.
+			handler.runInit();
 
 			AdvancementManager.registerTriggers();
 

@@ -2,37 +2,28 @@
 package dragonshoard.forestry.botany.blocks;
 
 
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickPair;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.forestry.botany.tile.TileCeramicBrick;
+import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -178,7 +169,12 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister {
 
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.BOTANY_MOD_ID,
+    	        "ceramic_brick"
+    	);
     }
 
     @OnlyIn(Dist.CLIENT)

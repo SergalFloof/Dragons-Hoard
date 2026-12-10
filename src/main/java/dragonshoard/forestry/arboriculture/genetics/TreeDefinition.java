@@ -4555,9 +4555,9 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 		if (branch != null) {
 			template = branch.getTemplate();
 		} else {
-			template = TreeManager.treeRoot.getDefaultTemplate();
-			template[EnumTreeChromosome.FRUITS.ordinal()] =
-					AlleleManager.alleleRegistry.getAllele("forestry.fruitNone");
+		    template = TreeManager.treeRoot.getDefaultTemplate();
+		    template[EnumTreeChromosome.FRUITS.ordinal()] =
+		            AlleleFruits.fruitNone;
 		}
 
 		AlleleHelper.getInstance().set(

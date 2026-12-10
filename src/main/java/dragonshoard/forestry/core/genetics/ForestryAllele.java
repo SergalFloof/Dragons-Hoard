@@ -36,7 +36,10 @@ public class ForestryAllele {
 		Longest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.lifespan" + this.toString());
+		    EnumAllele.Lifespan value =
+		            EnumAllele.Lifespan.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -50,7 +53,10 @@ public class ForestryAllele {
 		Fastest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.speed" + this.toString());
+		    EnumAllele.Speed value =
+		            EnumAllele.Speed.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -61,7 +67,10 @@ public class ForestryAllele {
 		Maximum;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.fertility" + this.toString());
+		    EnumAllele.Fertility value =
+		            EnumAllele.Fertility.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -76,7 +85,10 @@ public class ForestryAllele {
 		Maximum;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.flowering" + this.toString());
+		    EnumAllele.Flowering value =
+		            EnumAllele.Flowering.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -87,7 +99,10 @@ public class ForestryAllele {
 		Largest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.territory" + this.toString());
+		    EnumAllele.Territory value =
+		            EnumAllele.Territory.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 

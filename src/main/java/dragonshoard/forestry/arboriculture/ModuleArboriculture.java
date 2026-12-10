@@ -32,7 +32,6 @@ import dragonshoard.forestry.api.core.IArmorNaturalist;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IBlockTranslator;
 import dragonshoard.forestry.api.modules.ForestryModule;
-import dragonshoard.forestry.api.recipes.RecipeManagers;
 import dragonshoard.forestry.api.storage.ICrateRegistry;
 import dragonshoard.forestry.api.storage.StorageManager;
 
@@ -226,7 +225,7 @@ public class ModuleArboriculture extends BlankForestryModule {
 
         Collections.addAll(
                 allWoodTypes,
-                EnumForestryWoodType.VALUES
+                EnumForestryWoodType.PRODUCT_VALUES
         );
 
         Collections.addAll(

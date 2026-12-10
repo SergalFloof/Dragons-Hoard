@@ -7,11 +7,12 @@ import dragonshoard.forestry.api.core.genetics.IGene;
 import dragonshoard.forestry.api.core.genetics.IItemAnalysable;
 import dragonshoard.forestry.api.genetics.IItemChargeable;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.GeneItem;
 import dragonshoard.forestry.genetics.genetics.SequencerItem;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
-
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -175,6 +176,11 @@ public class ItemSequence extends Item implements IItemAnalysable, IItemChargeab
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.GENETICS_MOD_ID,
+    	        BuiltInRegistries.ITEM.getKey(item).getPath()
+    	);
     }
 }

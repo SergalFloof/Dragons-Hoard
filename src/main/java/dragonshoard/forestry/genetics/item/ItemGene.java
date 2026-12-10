@@ -3,10 +3,11 @@ package dragonshoard.forestry.genetics.item;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.IGeneItem;
-
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +30,12 @@ public abstract class ItemGene extends Item implements IColoredItem, IItemModelR
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0);
+    	manager.registerItemModel(
+    	        item,
+    	        0,
+    	        Constants.GENETICS_MOD_ID,
+    	        BuiltInRegistries.ITEM.getKey(item).getPath()
+    	);
     }
 
     @OnlyIn(Dist.CLIENT)

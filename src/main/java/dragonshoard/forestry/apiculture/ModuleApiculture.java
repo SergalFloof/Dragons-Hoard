@@ -44,6 +44,7 @@ import dragonshoard.forestry.apiculture.commands.CommandBee;
 import dragonshoard.forestry.apiculture.flowers.FlowerRegistry;
 import dragonshoard.forestry.apiculture.genetics.BeeBranchDefinition;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
+import dragonshoard.forestry.apiculture.genetics.BeeEffect;
 import dragonshoard.forestry.apiculture.genetics.BeeFactory;
 import dragonshoard.forestry.apiculture.genetics.BeeFlowerProvider;
 import dragonshoard.forestry.apiculture.genetics.BeeMutationFactory;
@@ -222,6 +223,7 @@ public class ModuleApiculture extends BlankForestryModule {
          * Bee genetics
          */
         createAlleles();
+        BeeEffect.doInit();
         BeeDefinition.initBees();
         
         // Register the Bee Dictionary with Forestry's model system.
