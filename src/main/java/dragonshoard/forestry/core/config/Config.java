@@ -100,7 +100,7 @@ public class Config {
 
     private static float generateBeehivesAmount = 1.0F;
     
- // Extra hive spawn rates
+ // Forestry hive spawn rates
     public static float waterHiveRate = 2.0F;
     public static float rockHiveRate = 2.0F;
     public static float netherHiveRate = 2.0F;
