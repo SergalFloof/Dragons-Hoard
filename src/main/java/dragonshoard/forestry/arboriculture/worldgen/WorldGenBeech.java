@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenBeech {
 
-    public static class CommonBeech extends WorldGenExtraTree {
+    public static class CommonBeech extends WorldGenExtendedTree {
 
         public CommonBeech(ITreeGenData tree) {
             super(tree, 5, 3);
