@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTree3 {
 
-    public static class Hazel extends WorldGenExtraTree {
+    public static class Hazel extends WorldGenExtendedTree {
 
         public Hazel(ITreeGenData tree) {
             super(tree, 5, 1);
@@ -41,7 +41,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Sycamore extends WorldGenExtraTree {
+    public static class Sycamore extends WorldGenExtendedTree {
 
         public Sycamore(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -71,7 +71,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Hawthorn extends WorldGenExtraTree {
+    public static class Hawthorn extends WorldGenExtendedTree {
 
         public Hawthorn(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -101,7 +101,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Pecan extends WorldGenExtraTree {
+    public static class Pecan extends WorldGenExtendedTree {
 
         public Pecan(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -133,7 +133,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Elm extends WorldGenExtraTree {
+    public static class Elm extends WorldGenExtendedTree {
 
         public Elm(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -163,7 +163,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Elder extends WorldGenExtraTree {
+    public static class Elder extends WorldGenExtendedTree {
 
         public Elder(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -194,7 +194,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Hornbeam extends WorldGenExtraTree {
+    public static class Hornbeam extends WorldGenExtendedTree {
 
         public Hornbeam(ITreeGenData tree) {
             super(tree, 5, 2);
@@ -222,7 +222,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class Sallow extends WorldGenExtraTree {
+    public static class Sallow extends WorldGenExtendedTree {
 
         public Sallow(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -254,7 +254,7 @@ public class WorldGenTree3 {
         }
     }
 
-    public static class AcornOak extends WorldGenExtraTree {
+    public static class AcornOak extends WorldGenExtendedTree {
 
         public AcornOak(ITreeGenData tree) {
             super(tree, 6, 2);
