@@ -139,7 +139,7 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
     
     public String getDescription() {
         return Translator.translateToLocal(
-                "extratrees.block.planks."
+                "dragonshoard.forestry.block.planks."
                         + translationKey
                         + ".desc"
         );
