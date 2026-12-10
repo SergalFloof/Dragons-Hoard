@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenLazy {
 
-    public static class Tree extends WorldGenExtraTree {
+    public static class Tree extends WorldGenExtendedTree {
 
         public Tree(ITreeGenData tree) {
             super(tree, 4, 1);
