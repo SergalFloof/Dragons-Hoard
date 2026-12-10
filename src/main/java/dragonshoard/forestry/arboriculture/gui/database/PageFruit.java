@@ -1,6 +1,8 @@
 
 package dragonshoard.forestry.arboriculture.gui.database;
 
+import dragonshoard.forestry.core.config.Constants;
+
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.ITreeBreedingSystem;
@@ -45,7 +47,7 @@ public class PageFruit extends PageAbstract<ItemStack> {
                 this,
                 new Area(0, 0, this.getSize().xPos(), 24),
                 Translator.translateToLocal(
-                        "extratrees.gui.database.tab.fruit."
+                        Constants.FORESTRY_LANG_PREFIX + ".gui.database.tab.fruit."
                                 + (this.treesThatBearFruit ? "natural" : "potential")
                 ),
                 TextJustification.MIDDLE_CENTER
