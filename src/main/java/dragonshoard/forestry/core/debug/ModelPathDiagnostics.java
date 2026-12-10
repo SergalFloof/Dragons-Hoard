@@ -91,6 +91,10 @@ public final class ModelPathDiagnostics {
 
         logResource("TEXTURE FILE", textureLocation);
     }
+    
+    public static void logMessage(String message) {
+        write(message);
+    }
 
     private static synchronized void write(String message) {
         start();

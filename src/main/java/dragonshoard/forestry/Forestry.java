@@ -53,6 +53,7 @@ import dragonshoard.forestry.core.climate.ClimateStateHelper;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.config.GameMode;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
@@ -388,6 +389,9 @@ public class Forestry {
 	 */
 	private void clientSetup(FMLClientSetupEvent event) {
 		if (FMLEnvironment.dist == Dist.CLIENT) {
+			
+			ModelPathDiagnostics.start();
+			
 			event.enqueueWork(() -> {
 				MenuScreens.<ContainerWorktable, GuiWorktable>register(
 						MenuRegistry.WORKTABLE.get(),
