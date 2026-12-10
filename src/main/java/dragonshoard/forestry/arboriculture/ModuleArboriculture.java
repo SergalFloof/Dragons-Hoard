@@ -474,7 +474,7 @@ public class ModuleArboriculture extends BlankForestryModule {
                         "squeezer.liquid.apple");
 
         /*
-         * Fruit juices are handled by the Extra Trees Fruit Press.
+         * Fruit juices are handled by the Forestry Fruit Press.
          */
         if (RecipeManagers.fruitPressManager != null) {
         	RecipeManagers.fruitPressManager.addRecipe(
