@@ -29,7 +29,7 @@ import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.fluids.BlockForestryFluid;
-import dragonshoard.forestry.core.fluids.ExtraTreeLiquid;
+import dragonshoard.forestry.core.fluids.ArboricultureLiquid;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.food.fluids.Alcohol;
 import dragonshoard.forestry.food.fluids.Juice;
@@ -166,8 +166,8 @@ public final class FluidRegistration {
 					);
 		}
 		
-		// Extra Trees fluids
-		FluidStack sapStack = ExtraTreeLiquid.Sap.get(1);
+		// Arboriculture fluids
+		FluidStack sapStack = ArboricultureLiquid.Sap.get(1);
 
 		if (!sapStack.isEmpty()) {
 		    Fluid sap = sapStack.getFluid();
@@ -183,7 +183,7 @@ public final class FluidRegistration {
 		    );
 		}
 
-		FluidStack resinStack = ExtraTreeLiquid.Resin.get(1);
+		FluidStack resinStack = ArboricultureLiquid.Resin.get(1);
 
 		if (!resinStack.isEmpty()) {
 		    Fluid resin = resinStack.getFluid();
@@ -340,7 +340,7 @@ public final class FluidRegistration {
 	
 	public static void registerDefinitions() {
 	    // Core fluids.
-	    registerDefinitions(ExtraTreeLiquid.values());
+	    registerDefinitions(ArboricultureLiquid.values());
 
 	    // Beverage fluids.
 	    registerDefinitions(Juice.values());
