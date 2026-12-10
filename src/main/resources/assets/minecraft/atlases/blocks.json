@@ -9,6 +9,11 @@
       "type": "minecraft:directory",
       "source": "block/farm",
       "prefix": "block/farm/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "tile/alveary",
+      "prefix": "tile/alveary/"
     }
   ]
 }
