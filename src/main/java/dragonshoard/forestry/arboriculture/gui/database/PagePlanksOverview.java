@@ -51,7 +51,7 @@ public class PagePlanksOverview extends PageAbstract<ItemStack> {
                 this,
                 new Area(12, 24, size.xPos() - 24, 24),
                 Translator.translateToLocal(
-                        DatabaseConstants.EXTRATREES_KEY + ".planks.use"
+                        DatabaseConstants.FORESTRY_KEY + ".planks.use"
                 ),
                 TextJustification.MIDDLE_LEFT
         );
