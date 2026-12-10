@@ -6,7 +6,8 @@ import dragonshoard.forestry.api.design.DesignAPI;
 import dragonshoard.forestry.api.design.IDesignMaterial;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IPattern;
-import dragonshoard.forestry.botany.Botany;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.design.EnumPattern;
@@ -91,6 +92,9 @@ public class CeramicDesignSystem implements IDesignSystem {
                     getModId(),
                     getTexturePath() + "/" + patternName + ".1"
             );
+            
+            ModelPathDiagnostics.logSprite(primary);
+            ModelPathDiagnostics.logSprite(secondary);
 
             primary.put(pattern.getIndex(), textureAtlas.apply(primaryLocation));
             secondary.put(pattern.getIndex(), textureAtlas.apply(secondaryLocation));
@@ -98,7 +102,7 @@ public class CeramicDesignSystem implements IDesignSystem {
     }
 
     public String getModId() {
-        return Botany.instance.getModId();
+        return Constants.ASSETS;
     }
 
     @Override

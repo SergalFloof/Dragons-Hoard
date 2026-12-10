@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.models;
+package dragonshoard.forestry.core.debug;
 
 import java.io.IOException;
 import java.nio.file.Files;
