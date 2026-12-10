@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.factory.integration.jei.distillery;
 
-import dragonshoard.forestry.core.texture.ExtraTreesTexture;
+import dragonshoard.forestry.core.texture.ForestryTexture;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.integration.jei.ForestryJeiPlugin;
 import dragonshoard.forestry.factory.machines.distillery.DistilleryLogic;
@@ -33,7 +33,7 @@ public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecip
 
     public DistilleryRecipeCategory() {
         ResourceLocation texture =
-        		ExtraTreesTexture.GUI.getTexture().getResourceLocation();
+        		ForestryTexture.GUI.getTexture().getResourceLocation();
 
         this.background =
                 ForestryJeiPlugin.guiHelper.createBlankDrawable(84, 60);
