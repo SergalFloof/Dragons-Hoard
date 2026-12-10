@@ -13,6 +13,6 @@ public class TankValidatorDistilleryOutput extends TankValidator {
 
 	@Override
 	public String getTooltip() {
-		return Translator.translateToLocal("extratrees.machine.distillery.tooltips.tank.distilled");
+		return Translator.translateToLocal("dragonshoard.forestry.machine.distillery.tooltips.tank.distilled");
 	}
 }
