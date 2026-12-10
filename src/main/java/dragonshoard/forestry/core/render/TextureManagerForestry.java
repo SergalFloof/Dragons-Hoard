@@ -159,7 +159,7 @@ public class TextureManagerForestry implements ITextureManager {
 	    // Dynamic leaf textures are not referenced by ordinary block models.
 	    TextureLeaves.registerSprites();
 
-	    // Register decorative fruit overlays, including Extra Trees fruits.
+	    // Register decorative fruit overlays for Forestry fruits.
 	    for (IAlleleFruit fruit : AlleleFruits.getFruitAlleles()) {
 	        ResourceLocation sprite =
 	                fruit.getProvider().getDecorativeSprite();
