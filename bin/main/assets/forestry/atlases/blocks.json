@@ -1,4 +1,3 @@
-
 {
   "sources": [
     {
@@ -30,6 +29,11 @@
       "type": "minecraft:directory",
       "source": "fx",
       "prefix": "fx/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "tile/alveary",
+      "prefix": "tile/alveary/"
     }
   ]
 }

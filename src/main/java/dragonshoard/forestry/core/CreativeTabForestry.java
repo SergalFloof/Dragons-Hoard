@@ -35,9 +35,11 @@ import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
 import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.cultivation.items.ItemBlockPlanter;
 import dragonshoard.forestry.decor.BlockHedgeRegistration;
+import dragonshoard.forestry.design.Design;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.core.items.ItemFruit;
+import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.arboriculture.items.ItemGermlingGE;
 import dragonshoard.forestry.arboriculture.items.ItemBlockLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
@@ -52,9 +54,22 @@ import dragonshoard.forestry.core.items.EnumContainerType;
 import dragonshoard.forestry.farming.blocks.EnumFarmBlockType;
 import dragonshoard.forestry.farming.items.ItemBlockFarm;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
+import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
+import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
+import dragonshoard.forestry.botany.blocks.BlockSoil;
+import dragonshoard.forestry.botany.blocks.PlantType;
+import dragonshoard.forestry.botany.items.BotanyItems;
+import dragonshoard.forestry.botany.items.CeramicItems;
+import dragonshoard.forestry.botany.items.ItemCeramic;
+import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.botany.items.ItemClay;
+import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.botany.items.ItemInsulatedTube;
 import dragonshoard.forestry.botany.items.ItemPigment;
+import dragonshoard.forestry.botany.items.ItemSoil;
+import dragonshoard.forestry.botany.items.ItemStainedGlass;
+import dragonshoard.forestry.botany.items.ItemWeed;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.genetics.item.ItemDatabase;
 import dragonshoard.forestry.food.items.ItemDrink;
@@ -259,13 +274,102 @@ public final class CreativeTabForestry {
                         }
 
                         if (itemFilter.test(itemName)) {
-                            if (registeredItem instanceof ItemBlockFarm) {
-                                // The original farm block is one item with metadata
-                                // for its five selectable parts and NBT for its material.
-                                for (EnumFarmBlockType type : EnumFarmBlockType.values()) {
-                                    if (type == EnumFarmBlockType.BAND) {
-                                        continue;
-                                    }
+                        	if (itemFilter.test(itemName)) {
+
+                        	    // Botany flower, pollen and seed species.
+                        	    if (registeredItem instanceof ItemFlowerGE flowerItem) {
+                        	        NonNullList<ItemStack> flowerStacks =
+                        	                NonNullList.create();
+
+                        	        flowerItem.addCreativeItems(flowerStacks, true);
+                        	        flowerStacks.forEach(output::accept);
+
+                        	    // Botany insulated tube material and insulation combinations.
+                        	    } else if (registeredItem instanceof ItemInsulatedTube tubeItem) {
+                        	        List<ItemStack> tubeStacks = new ArrayList<>();
+
+                        	        tubeItem.addCreativeItems(tubeStacks);
+                        	        tubeStacks.forEach(output::accept);
+
+                        	    // All soil acidity and moisture combinations.
+                        	    } else if (registeredItem instanceof ItemSoil) {
+                        	        for (EnumAcidity acidity : EnumAcidity.values()) {
+                        	            for (EnumMoisture moisture : EnumMoisture.values()) {
+                        	                ItemStack stack = new ItemStack(registeredItem);
+
+                        	                BlockSoil.applySoilState(
+                        	                        stack,
+                        	                        acidity,
+                        	                        moisture
+                        	                );
+
+                        	                output.accept(stack);
+                        	            }
+                        	        }
+
+                        	    // All plant types.
+                        	    } else if (registeredItem instanceof ItemWeed) {
+                        	        for (PlantType type : PlantType.values()) {
+                        	            ItemStack stack = new ItemStack(registeredItem);
+                        	            stack.setDamageValue(type.ordinal());
+                        	            output.accept(stack);
+                        	        }
+
+                        	    // Regular and Master Botanist Databases.
+                        	    } else if (registeredItem instanceof ItemDatabaseBotany) {
+                        	        output.accept(ItemDatabaseBotany.createStack(false));
+                        	        output.accept(ItemDatabaseBotany.createStack(true));
+
+                        	    // Botany miscellaneous materials.
+                        	    } else if (registeredItem instanceof ItemMisc
+                        	            && itemName.equals("botany_misc")) {
+                        	        for (BotanyItems type : BotanyItems.values()) {
+                        	            output.accept(type.get(1));
+                        	        }
+
+                        	    // Ceramic mortar.
+                        	    } else if (registeredItem instanceof ItemMisc
+                        	            && itemName.equals("misc_ceramic")) {
+                        	        for (CeramicItems type : CeramicItems.values()) {
+                        	            output.accept(type.get(1));
+                        	        }
+
+                        	    // Colored ceramic.
+                        	    } else if (registeredItem instanceof ItemCeramic) {
+                        	        for (EnumFlowerColor color : EnumFlowerColor.values()) {
+                        	            ItemStack stack = new ItemStack(registeredItem);
+                        	            stack.setDamageValue(color.ordinal());
+                        	            output.accept(stack);
+                        	        }
+
+                        	    // Colored stained glass.
+                        	    } else if (registeredItem instanceof ItemStainedGlass) {
+                        	        for (EnumFlowerColor color : EnumFlowerColor.values()) {
+                        	            ItemStack stack = new ItemStack(registeredItem);
+                        	            stack.setDamageValue(color.ordinal());
+                        	            output.accept(stack);
+                        	        }
+
+                        	    // Ceramic brick designs and color combinations.
+                        	    } else if (itemName.equals("ceramic_brick")) {
+                        	        NonNullList<ItemStack> brickStacks =
+                        	                NonNullList.create();
+
+                        	        BlockRegistration.BOTANY_CERAMIC_BRICK.get()
+                        	                .addCreativeItems(brickStacks);
+
+                        	        brickStacks.forEach(output::accept);
+
+                        	    // Every available ceramic pattern.
+                        	    } else if (itemName.equals("ceramic_pattern")) {
+                        	        for (var design : Design.getDesignManager().getSortedDesigns()) {
+                        	            output.accept(
+                        	                    BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
+                        	                            .getCreativeStack(design)
+                        	            );
+                        	        }
+
+                        	    } else if (registeredItem instanceof ItemBlockFarm) {
 
                                     for (EnumFarmBlockTexture texture : EnumFarmBlockTexture.values()) {
                                         ItemStack stack = new ItemStack(registeredItem);
@@ -576,8 +680,15 @@ public final class CreativeTabForestry {
                 || name.equals("insulated_tube")
                 || name.startsWith("botany_")
                 || name.equals("flower")
+                || name.equals("itemflower")
+                || name.equals("seed")
+                || name.equals("botanist_bag")
                 || name.equals("plant")
                 || name.equals("soil")
+                || name.equals("flowerbed")
+                || name.equals("soil_no_weed")
+                || name.equals("loam_no_weed")
+                || name.equals("flowerbed_no_weed")
                 || name.equals("weed");
     }
     
