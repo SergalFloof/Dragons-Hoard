@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenHolly {
 
-    public static class Holly extends WorldGenExtraTree {
+    public static class Holly extends WorldGenExtendedTree {
 
         public Holly(ITreeGenData tree) {
             super(tree, 4, 2);
