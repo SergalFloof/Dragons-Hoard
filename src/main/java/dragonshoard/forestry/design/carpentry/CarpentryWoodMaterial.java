@@ -22,7 +22,7 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
     ACACIA(4, EnumVanillaWoodType.ACACIA, 12215095, "vanilla.acacia"),
     DARK_OAK(5, EnumVanillaWoodType.DARK_OAK, 4599061, "vanilla.big_oak"),
 
-    // Extra Trees woods: indexes 32-67
+    // Additional Forestry woods: indexes 32-67
     FIR(32, EnumForestryWoodType.FIR, 12815444, "fir"),
     CEDAR(33, EnumForestryWoodType.CEDAR, 14181940, "cedar"),
     HEMLOCK(34, EnumForestryWoodType.HEMLOCK, 13088108, "hemlock"),
