@@ -129,12 +129,12 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             );
         }
         
-     // Regular Extra Trees and Forestry logs
+     // Regular Forestry logs
         for (var logObject : BlockRegistration.LOGS) {
             registerLogModels(logObject.get());
         }
 
-        // Fireproof Extra Trees and Forestry logs
+        // Fireproof Forestry logs
         for (var logObject : BlockRegistration.LOGS_FIREPROOF) {
             registerLogModels(logObject.get());
         }
