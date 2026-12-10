@@ -17,7 +17,7 @@ public class SlotValidatorIndividual extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return Translator.translateToLocal("binniecore.gui.fieldkit.individual");
+		return Translator.translateToLocal("dragonshoard.forestry.gui.fieldkit.individual");
 	}
 
 	@Override
