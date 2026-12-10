@@ -14,6 +14,7 @@ import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.blocks.IMultipassBlock;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
@@ -294,6 +295,14 @@ public abstract class BlockDesign extends BlockMetadata
 
         final ModelResourceLocation itemLocation =
                 new ModelResourceLocation(registryName, "inventory");
+        
+        ModelPathDiagnostics.logMessage(
+                "CUSTOM MODEL REGISTRATION REQUESTED: " + registryName
+        );
+
+        ModelPathDiagnostics.logMessage(
+                "CUSTOM MODEL ITEM LOCATION: " + itemLocation
+        );
 
         ModelManager.registerCustomBlockModel(
                 new BlockModelEntry(

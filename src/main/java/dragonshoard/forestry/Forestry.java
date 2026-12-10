@@ -70,10 +70,12 @@ import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandler;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.storage.ModuleStorage;
+import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.network.PacketHandler;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.render.ColourProperties;
+import dragonshoard.forestry.core.render.TextureManagerForestry;
 import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.worldgen.WorldgenTestHandler;
 import dragonshoard.forestry.core.items.ModuleItems;
@@ -465,6 +467,16 @@ public class Forestry {
 				        BlockHedgeRegistration.HEDGE.get(),
 				        RenderType.cutout()
 				);
+				// Register the ceramic pattern block with Forestry's sprite manager.
+				TextureManagerForestry.getInstance().registerBlock(
+				        BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
+				);
+				
+				ModelManager.getInstance().registerBlockClient(
+				        BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
+				);
+
+				// Initialize Forestry's rendering resources.
 				Proxies.common.initRendering();
 				Proxies.common.registerModels();
 				MenuScreens.register(MenuRegistry.FARM.get(), GuiFarm::new);
