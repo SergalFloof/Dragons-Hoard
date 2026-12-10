@@ -607,6 +607,7 @@ public final class CreativeTabForestry {
                 || name.equals("habitat_locator")
                 || name.equals("imprinter")
                 || name.equals("bee_dictionary")
+                || name.equals("genesis")
                 || name.startsWith("frame_")
                 || name.equals("honey_drop")
                 || name.equals("honeydew")
