@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenPrune extends WorldGenExtraTree {
+public class WorldGenPrune extends WorldGenExtendedTree {
 
     public WorldGenPrune(final ITree tree) {
         super(tree, 6, 2);
