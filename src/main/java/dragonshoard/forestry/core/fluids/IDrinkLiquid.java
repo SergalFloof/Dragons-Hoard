@@ -2,7 +2,7 @@ package dragonshoard.forestry.core.fluids;
 
 import net.minecraftforge.fluids.FluidStack;
 
-//ToDo: Why is this in the core mod and not in extra trees ?
+// Shared fluid-consumption interface used by Forestry.
 public interface IDrinkLiquid {
 	boolean isConsumable();
 
