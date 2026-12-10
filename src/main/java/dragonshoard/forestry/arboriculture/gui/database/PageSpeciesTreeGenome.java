@@ -121,7 +121,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                 contents,
                 new Area(0, y, labelWidth, textHeight),
                 Translator.translateToLocal(
-                        "binniecore.gui.temperature.short"
+                        "dragonshoard.forestry.gui.temperature.short"
                 ) + " : ",
                 TextJustification.MIDDLE_RIGHT
         );
