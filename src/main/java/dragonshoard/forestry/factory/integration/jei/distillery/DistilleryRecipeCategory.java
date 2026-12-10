@@ -3,7 +3,7 @@ package dragonshoard.forestry.factory.integration.jei.distillery;
 
 import dragonshoard.forestry.core.texture.ExtraTreesTexture;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
+import dragonshoard.forestry.core.integration.jei.ForestryJeiPlugin;
 import dragonshoard.forestry.factory.machines.distillery.DistilleryLogic;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -36,22 +36,22 @@ public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecip
         		ExtraTreesTexture.GUI.getTexture().getResourceLocation();
 
         this.background =
-                ExtraTreesJeiPlugin.guiHelper.createBlankDrawable(84, 60);
+                ForestryJeiPlugin.guiHelper.createBlankDrawable(84, 60);
 
         this.distilleryBase =
-                ExtraTreesJeiPlugin.guiHelper.createDrawable(
+                ForestryJeiPlugin.guiHelper.createDrawable(
                         texture,
                         43, 0, 58, 60
                 );
 
         IDrawableStatic flowDrawable =
-                ExtraTreesJeiPlugin.guiHelper.createDrawable(
+                ForestryJeiPlugin.guiHelper.createDrawable(
                         texture,
                         101, 0, 38, 60
                 );
 
         this.liquidFlow =
-                ExtraTreesJeiPlugin.guiHelper.createAnimatedDrawable(
+                ForestryJeiPlugin.guiHelper.createAnimatedDrawable(
                         flowDrawable,
                         200,
                         IDrawableAnimated.StartDirection.LEFT,
@@ -59,7 +59,7 @@ public class DistilleryRecipeCategory implements IRecipeCategory<DistilleryRecip
                 );
 
         this.outputIndicator =
-                ExtraTreesJeiPlugin.guiHelper.createDrawable(
+                ForestryJeiPlugin.guiHelper.createDrawable(
                         texture,
                         68, 66, 17, 7
                 );
