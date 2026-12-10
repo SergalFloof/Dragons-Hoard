@@ -2,7 +2,7 @@
 package dragonshoard.forestry.factory.integration.jei.brewery;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
+import dragonshoard.forestry.core.integration.jei.ForestryJeiPlugin;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -33,17 +33,17 @@ public class BreweryRecipeCategory implements IRecipeCategory<BreweryRecipeWrapp
     private final IDrawable arrow;
 
     public BreweryRecipeCategory() {
-        this.background = ExtraTreesJeiPlugin.guiHelper.createBlankDrawable(130, 60);
-        this.tank = ExtraTreesJeiPlugin.drawables.getTank();
-        this.tankOverlay = ExtraTreesJeiPlugin.drawables.getTankOverlay();
+        this.background = ForestryJeiPlugin.guiHelper.createBlankDrawable(130, 60);
+        this.tank = ForestryJeiPlugin.drawables.getTank();
+        this.tankOverlay = ForestryJeiPlugin.drawables.getTankOverlay();
 
-        IDrawableStatic arrowDrawable = ExtraTreesJeiPlugin.guiHelper.createDrawable(
+        IDrawableStatic arrowDrawable = ForestryJeiPlugin.guiHelper.createDrawable(
                 new net.minecraft.resources.ResourceLocation("forestry", "textures/gui/arrow.png"),
                 0, 0, 24, 17
         );
 
-        this.arrowAnimated = ExtraTreesJeiPlugin.drawables.createArrowAnimated(56);
-        this.arrow = ExtraTreesJeiPlugin.drawables.getArrow();
+        this.arrowAnimated = ForestryJeiPlugin.drawables.createArrowAnimated(56);
+        this.arrow = ForestryJeiPlugin.drawables.getArrow();
     }
 
     @Override
