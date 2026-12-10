@@ -16,7 +16,7 @@ import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlProgressBase;
 
-import dragonshoard.forestry.core.texture.ExtraTreesTexture;
+import dragonshoard.forestry.core.texture.ForestryTexture;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
@@ -29,11 +29,11 @@ import java.util.Collections;
 public class ControlBreweryProgress extends ControlProgressBase {
 
     private static final Texture BREWERY =
-            new StandardTexture(0, 69, 34, 39, ExtraTreesTexture.GUI);
+            new StandardTexture(0, 69, 34, 39, ForestryTexture.GUI);
 
     // TODO: Determine whether this overlay is still needed.
     private static final Texture BREWERY_OVERLAY =
-            new StandardTexture(34, 69, 34, 39, ExtraTreesTexture.GUI);
+            new StandardTexture(34, 69, 34, 39, ForestryTexture.GUI);
 
     protected ControlBreweryProgress(
             final IWidget parent,
