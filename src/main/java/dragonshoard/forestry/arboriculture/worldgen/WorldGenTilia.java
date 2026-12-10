@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTilia {
 
-    public static class Basswood extends WorldGenExtraTree {
+    public static class Basswood extends WorldGenExtendedTree {
 
         public Basswood(final ITree tree) {
             super(tree, 6, 3);
@@ -54,7 +54,7 @@ public class WorldGenTilia {
         }
     }
 
-    public static class WhiteBasswood extends WorldGenExtraTree {
+    public static class WhiteBasswood extends WorldGenExtendedTree {
 
         public WhiteBasswood(final ITree tree) {
             super(tree, 6, 3);
@@ -93,7 +93,7 @@ public class WorldGenTilia {
         }
     }
 
-    public static class CommonLime extends WorldGenExtraTree {
+    public static class CommonLime extends WorldGenExtendedTree {
 
         public CommonLime(final ITree tree) {
             super(tree, 7, 4);
