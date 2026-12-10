@@ -2,7 +2,7 @@
 package dragonshoard.forestry.factory.machines.fruitpress.window;
 
 
-import dragonshoard.forestry.core.texture.ExtraTreesTexture;
+import dragonshoard.forestry.core.texture.ForestryTexture;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -28,12 +28,12 @@ public class ControlFruitPressProgress extends ControlProgressBase {
 
     private static final Texture PRESS_TEXTURE =
             new StandardTexture(
-                    6, 0, 24, 52, ExtraTreesTexture.GUI
+                    6, 0, 24, 52, ForestryTexture.GUI
             );
 
     private static final Texture PRESS_SLOT =
             new StandardTexture(
-                    9, 52, 34, 17, ExtraTreesTexture.GUI
+                    9, 52, 34, 17, ForestryTexture.GUI
             );
 
     protected ControlFruitPressProgress(
