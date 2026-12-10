@@ -15,7 +15,7 @@ public class WorldGenConifer {
     private static final float BUSHINESS = 0.0F;
     private static final EnumReplaceMode REPLACE_MODE = EnumReplaceMode.AIR;
 
-    public static class WesternHemlock extends WorldGenExtraTree {
+    public static class WesternHemlock extends WorldGenExtendedTree {
 
         public WesternHemlock(ITreeGenData tree) {
             super(tree, 7, 3);
@@ -54,7 +54,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class Cypress extends WorldGenExtraTree {
+    public static class Cypress extends WorldGenExtendedTree {
 
         public Cypress(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -95,7 +95,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class Yew extends WorldGenExtraTree {
+    public static class Yew extends WorldGenExtendedTree {
 
         public Yew(ITreeGenData tree) {
             super(tree, 5, 2);
@@ -133,7 +133,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class Cedar extends WorldGenExtraTree {
+    public static class Cedar extends WorldGenExtendedTree {
 
         public Cedar(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -204,7 +204,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class LoblollyPine extends WorldGenExtraTree {
+    public static class LoblollyPine extends WorldGenExtendedTree {
 
         public LoblollyPine(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -239,7 +239,7 @@ public class WorldGenConifer {
         }
     }
 
-    public static class MonkeyPuzzle extends WorldGenExtraTree {
+    public static class MonkeyPuzzle extends WorldGenExtendedTree {
 
         public MonkeyPuzzle(ITreeGenData tree) {
             super(tree, 9, 2);
