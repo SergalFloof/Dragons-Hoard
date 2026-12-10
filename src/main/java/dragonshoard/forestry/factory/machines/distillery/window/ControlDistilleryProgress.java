@@ -2,7 +2,7 @@
 package dragonshoard.forestry.factory.machines.distillery.window;
 
 
-import dragonshoard.forestry.core.texture.ExtraTreesTexture;
+import dragonshoard.forestry.core.texture.ForestryTexture;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -25,16 +25,16 @@ import net.minecraftforge.fluids.FluidStack;
 public class ControlDistilleryProgress extends ControlProgressBase {
 
     public static final Texture DISTILLERY_BASE =
-            new StandardTexture(43, 0, 58, 66, ExtraTreesTexture.GUI);
+            new StandardTexture(43, 0, 58, 66, ForestryTexture.GUI);
 
     public static final Texture DISTILLERY_OVERLAY =
-            new StandardTexture(139, 0, 18, 66, ExtraTreesTexture.GUI);
+            new StandardTexture(139, 0, 18, 66, ForestryTexture.GUI);
 
     public static final Texture LIQUID_FLOW =
-            new StandardTexture(101, 0, 38, 66, ExtraTreesTexture.GUI);
+            new StandardTexture(101, 0, 38, 66, ForestryTexture.GUI);
 
     public static final Texture OUTPUT =
-            new StandardTexture(68, 66, 17, 7, ExtraTreesTexture.GUI);
+            new StandardTexture(68, 66, 17, 7, ForestryTexture.GUI);
 
     protected ControlDistilleryProgress(
             final IWidget parent,
