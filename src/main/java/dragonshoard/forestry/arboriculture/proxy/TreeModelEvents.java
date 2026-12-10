@@ -36,7 +36,7 @@ public final class TreeModelEvents {
         Map<String, TreeDefinition> treeDefinitions = new HashMap<>();
 
         for (TreeDefinition definition : TreeDefinition.values()) {
-            if (definition.isExtraTree()) {
+            if (definition.hasExtendedTreeData()) {
                 treeDefinitions.put(
                         definition.getName().toLowerCase(Locale.ROOT),
                         definition
