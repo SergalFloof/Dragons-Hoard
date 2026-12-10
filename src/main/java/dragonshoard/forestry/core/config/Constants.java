@@ -54,7 +54,7 @@ public class Constants implements IForestryConstants {
 
 	// Module identifiers
 	public static final String BOTANY_MOD_ID = "botany";
-	public static final String EXTRA_TREES_MOD_ID = "extratrees";
+	public static final String FORESTRY_LANG_PREFIX = "dragonshoard.forestry";
 	public static final String GENETICS_MOD_ID = "genetics";
 
 	// Forestry values
