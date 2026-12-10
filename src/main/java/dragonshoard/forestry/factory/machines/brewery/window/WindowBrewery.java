@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
 
 public class WindowBrewery extends Window {
 
-    public static final String LANG_KEY = "extratrees.machine.brewery";
+    public static final String LANG_KEY = "dragonshoard.forestry.machine.brewery";
 
     public WindowBrewery(
             final Player player,
