@@ -80,7 +80,7 @@ public class AlleleHelper implements IAlleleHelper {
 			createAlleles(EnumAllele.Maturation.class, EnumTreeChromosome.MATURATION);
 			createAlleles(EnumAllele.Sappiness.class, EnumTreeChromosome.SAPPINESS);
 		}
-
+//stupid AI
 		if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
 			createAlleles(EnumAllele.Size.class, EnumButterflyChromosome.SIZE);
 		}
