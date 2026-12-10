@@ -47,6 +47,7 @@ import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryFluids;
 import dragonshoard.forestry.core.loot.SetSpeciesNBT;
 import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.core.multiblock.MultiblockLogicFactory;
 import dragonshoard.forestry.core.network.IPacketRegistry;
 import dragonshoard.forestry.core.network.PacketRegistryCore;
@@ -148,6 +149,9 @@ public class ModuleCore extends BlankForestryModule {
     @Override
     public void doInit() {
         BlockRegistryCore blockRegistry = getBlocks();
+
+        // Register Genesis with the client model manager.
+        Proxies.common.registerItem(ItemRegistration.GENESIS.get());
 
         blockRegistry.analyzer.init();
 
