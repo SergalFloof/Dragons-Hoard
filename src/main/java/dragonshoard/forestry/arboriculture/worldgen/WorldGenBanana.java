@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 
-public class WorldGenBanana extends WorldGenExtraTree {
+public class WorldGenBanana extends WorldGenExtendedTree {
 
     public WorldGenBanana(ITreeGenData tree) {
         super(tree, 6, 1);
