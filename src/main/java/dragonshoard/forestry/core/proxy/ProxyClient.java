@@ -65,6 +65,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -279,10 +280,12 @@ public class ProxyClient extends ProxyCommon {
 
 	@Override
 	public void registerModels() {
-		super.registerModels();
-		binnieModelManager.registerModels();
+	    super.registerModels();
 
-		ModelManager.getInstance().registerModels();
+	    registerDefaultForestryItemModels();
+
+	    binnieModelManager.registerModels();
+	    ModelManager.getInstance().registerModels();
 
 		// Deferred-registered resource storage block items.
 		ModelManager.getInstance().registerItemModel(
@@ -956,4 +959,30 @@ public class ProxyClient extends ProxyCommon {
 		(BlockEntityRenderer<T>) rendererFactory.apply(context)
 				);
 	}
+	
+
+private void registerDefaultForestryItemModels() {
+    for (var entry : ItemRegistration.ITEMS.getEntries()) {
+        ModelManager.getInstance().registerItemModel(
+                entry.get(),
+                0,
+                Constants.ASSETS,
+                entry.getId().getPath()
+        );
+    }
+
+    for (var entry : BlockRegistration.BLOCKS.getEntries()) {
+        Item item = entry.get().asItem();
+
+        if (item != Items.AIR) {
+            ModelManager.getInstance().registerItemModel(
+                    item,
+                    0,
+                    Constants.ASSETS,
+                    entry.getId().getPath()
+            );
+        }
+    }
+}
+
 }
