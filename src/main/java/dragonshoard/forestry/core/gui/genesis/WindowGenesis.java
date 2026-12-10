@@ -76,7 +76,7 @@ public class WindowGenesis extends Window {
     public void initialiseClient() {
         new ControlPlayerInventory(this);
 
-        this.setTitle(Translator.translateToLocal("binniecore.gui.genesis.title"));
+        this.setTitle(Translator.translateToLocal("dragonshoard.forestry.gui.genesis.title"));
 
         final ControlTabBar<IBreedingSystem> tabSystems =
                 new GenesisTabSystems(this);
