@@ -64,8 +64,8 @@ public final class FactoryRecipeRegistration {
 		registerMachineRecipes();
 		registerCarpentryHammerRecipes();
 		registerFactoryMiscRecipes();
-		registerExtraTreeFruitPressRecipes();
-		registerExtraTreeSeedOilRecipes();
+		registerExtendedFruitPressRecipes();
+		registerExtendedSeedOilRecipes();
 	}
 
 	private static void registerFabricatorRecipes() {
@@ -311,7 +311,7 @@ public final class FactoryRecipeRegistration {
 						);
 
 		/*
-		 * Vanilla fruit and vegetable juices use the Extra Trees Fruit Press.
+		 * Vanilla fruit and vegetable juices use the Forestry Fruit Press.
 		 */
 		if (RecipeManagers.fruitPressManager != null) {
 			RecipeManagers.fruitPressManager.addRecipe(
@@ -402,7 +402,7 @@ public final class FactoryRecipeRegistration {
 		}
 	}
 	
-	private static void registerExtraTreeSeedOilRecipes() {
+	private static void registerExtendedSeedOilRecipes() {
 
 	    // Cherries
 	    addSeedOilRecipe(ItemFruit.EnumFruit.WILD_CHERRY, 20, 50, 5);
@@ -445,7 +445,7 @@ public final class FactoryRecipeRegistration {
 	    );
 	}
 	
-	private static void registerExtraTreeFruitPressRecipes() {
+	private static void registerExtendedFruitPressRecipes() {
 	    if (RecipeManagers.fruitPressManager == null) {
 	        return;
 	    }
