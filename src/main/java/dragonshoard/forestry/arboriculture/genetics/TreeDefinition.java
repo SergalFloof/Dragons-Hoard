@@ -1160,7 +1160,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
         	template.set(
         	        EnumTreeChromosome.FRUITS,
         	        AlleleFruits.fruitExtraApple
@@ -1206,7 +1206,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(
                     EnumTreeChromosome.FRUITS,
                     AlleleFruits.fruitCrabapple
@@ -1260,7 +1260,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(
                     EnumTreeChromosome.FRUITS,
                     AlleleFruits.fruitCrabapple
@@ -1318,7 +1318,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(
                     EnumTreeChromosome.FRUITS,
                     AlleleFruits.fruitCrabapple
@@ -1376,7 +1376,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBlackthorn);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
@@ -1412,7 +1412,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCherryPlum);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -1448,7 +1448,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitPeach);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -1484,7 +1484,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitNectarine);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
@@ -1519,7 +1519,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitApricot);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
@@ -1554,7 +1554,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitAlmond);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -1589,7 +1589,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitWildCherry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -1634,7 +1634,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitSourCherry);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Low.getAllele());
@@ -1668,7 +1668,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBlackCherry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Lowest.getAllele());
@@ -1705,7 +1705,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitOrange);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
@@ -1740,7 +1740,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitManderin);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -1775,7 +1775,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitSatsuma);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
@@ -1810,7 +1810,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitTangerine);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -1846,7 +1846,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitLime);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
@@ -1880,7 +1880,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitKeyLime);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Lowest.getAllele());
@@ -1916,7 +1916,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitFingerLime);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.High.getAllele());
@@ -1951,7 +1951,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitPomelo);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -1986,7 +1986,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitGrapefruit);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -2022,7 +2022,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitKumquat);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.High.getAllele());
@@ -2056,7 +2056,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCitron);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.High.getAllele());
@@ -2090,7 +2090,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBuddhaHand);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Low.getAllele());
@@ -2124,7 +2124,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBanana);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Low.getAllele());
@@ -2152,7 +2152,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitRedBanana);
         }
 
@@ -2177,7 +2177,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitPlantain);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -2204,7 +2204,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitButternut);
             template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
@@ -2239,7 +2239,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBeechnut);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -2271,7 +2271,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBeechnut);
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Slow.getAllele());
         }
@@ -2302,7 +2302,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitHazelnut);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -2336,7 +2336,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitFig);
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Lowest.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -2369,7 +2369,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitPecan);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -2404,7 +2404,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitHazelnut);
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -2438,7 +2438,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
         }
 
@@ -2463,7 +2463,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
         }
 
@@ -2488,7 +2488,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Average.getAllele());
@@ -2515,7 +2515,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitElderberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Low.getAllele());
@@ -2549,7 +2549,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Low.getAllele());
         }
@@ -2576,7 +2576,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -2604,7 +2604,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
         }
@@ -2630,7 +2630,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitAcorn);
             template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
@@ -2664,7 +2664,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Slow.getAllele());
@@ -2685,7 +2685,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -2707,7 +2707,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.High.getAllele());
         }
@@ -2734,7 +2734,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Slow.getAllele());
@@ -2755,7 +2755,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Slow.getAllele());
@@ -2776,7 +2776,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
         }
 
@@ -2802,7 +2802,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
         }
@@ -2827,7 +2827,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -2854,7 +2854,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -2880,7 +2880,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lowest.getAllele());
         }
@@ -2905,7 +2905,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
         }
@@ -2930,7 +2930,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
         }
@@ -2956,7 +2956,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Largest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -2984,7 +2984,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Largest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Lowest.getAllele());
@@ -3011,7 +3011,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Faster.getAllele());
         }
@@ -3039,7 +3039,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -3067,7 +3067,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
         }
@@ -3093,7 +3093,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
         }
 
@@ -3118,7 +3118,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitOlive);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
         }
@@ -3150,7 +3150,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Fast.getAllele());
@@ -3177,7 +3177,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCoconut);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Small.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3205,7 +3205,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCashew);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
         }
@@ -3237,7 +3237,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitAllspice);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3270,7 +3270,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitChilli);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Higher.getAllele());
@@ -3304,7 +3304,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitStarAnise);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.High.getAllele());
@@ -3336,7 +3336,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitMango);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3373,7 +3373,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitStarfruit);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Fast.getAllele());
@@ -3406,7 +3406,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCandlenut);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Lowest.getAllele());
@@ -3441,7 +3441,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitAvocado);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
@@ -3474,7 +3474,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitNutmeg);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.High.getAllele());
@@ -3508,7 +3508,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Larger.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -3535,7 +3535,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.MATURATION, ForestryAllele.Maturation.Slower.getAllele());
@@ -3557,7 +3557,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
         }
@@ -3585,7 +3585,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
         }
@@ -3612,7 +3612,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Average.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
         }
@@ -3638,7 +3638,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
         }
@@ -3658,7 +3658,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Larger.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
             template.set(EnumTreeChromosome.SAPPINESS, ForestryAllele.Sappiness.Lower.getAllele());
@@ -3680,7 +3680,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.GIRTH, ForestryAllele.Int.Int2.getAllele());
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Larger.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3702,7 +3702,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(
                     EnumTreeChromosome.HEIGHT,
                     ForestryAllele.TreeHeight.Average.getAllele()
@@ -3743,7 +3743,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitPear);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3779,7 +3779,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
         	template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitOsageOrange);
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
         }
@@ -3812,7 +3812,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitGingkoNut);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Lower.getAllele());
@@ -3845,7 +3845,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBrazilNut);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Larger.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Low.getAllele());
@@ -3878,7 +3878,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitClove);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3913,7 +3913,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCoffee);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Large.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.Average.getAllele());
@@ -3946,7 +3946,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBlackcurrant);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -3987,7 +3987,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitRedcurrant);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Average.getAllele());
@@ -4028,7 +4028,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBlackberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.YIELD, ForestryAllele.Yield.High.getAllele());
@@ -4063,7 +4063,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitRaspberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -4104,7 +4104,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitBlueberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Average.getAllele());
@@ -4145,7 +4145,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitCranberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Average.getAllele());
@@ -4186,7 +4186,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitJuniper);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -4227,7 +4227,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitGooseberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smallest.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.High.getAllele());
@@ -4262,7 +4262,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
         }
 
         @Override
-        protected void setExtraTreeAlleles(AlleleTemplate template) {
+        protected void setExtendedTreeAlleles(AlleleTemplate template) {
             template.set(EnumTreeChromosome.FRUITS, AlleleFruits.fruitGoldenRaspberry);
             template.set(EnumTreeChromosome.HEIGHT, ForestryAllele.TreeHeight.Smaller.getAllele());
             template.set(EnumTreeChromosome.FERTILITY, ForestryAllele.Saplings.Low.getAllele());
@@ -4301,7 +4301,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	private IClassification classification;
 	private IAlleleTreeSpecies species;
 	private final IWoodType woodType;
-	private final ExtraTreeData extraTreeData;
+	private final ExtendedTreeData extendedTreeData;
 
 	private IAllele[] template;
 	private ITreeGenome genome;
@@ -4322,7 +4322,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 
 		this.branch = branch;
 		this.classification = branch.getBranch();
-		this.extraTreeData = null;
+		this.extendedTreeData = null;
 
 		ILeafSpriteProvider leafIconProvider =
 				TreeManager.treeFactory.getLeafIconProvider(
@@ -4379,7 +4379,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 		this.species = null;
 		this.woodType = woodType;
 
-		this.extraTreeData = new ExtraTreeData(
+		this.extendedTreeData = new ExtendedTreeData(
 				branchName,
 				binomial,
 				leafType,
@@ -4398,7 +4398,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	protected void setAlleles(IAllele[] alleles) {
 	}
 
-	protected void setExtraTreeAlleles(AlleleTemplate template) {
+	protected void setExtendedTreeAlleles(AlleleTemplate template) {
 	}
 
 	protected void registerMutations() {
@@ -4537,15 +4537,15 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	    addCitrusToPruneTrees();
 	}
 
-	private static void initTrees(boolean extraTrees) {
+	private static void initTrees(boolean includeExtendedSpecies) {
 		for (TreeDefinition tree : VALUES) {
-			if ((tree.extraTreeData != null) == extraTrees) {
+			if ((tree.extendedTreeData != null) == includeExtendedSpecies) {
 				tree.init();
 			}
 		}
 
 		for (TreeDefinition tree : VALUES) {
-			if ((tree.extraTreeData != null) == extraTrees) {
+			if ((tree.extendedTreeData != null) == includeExtendedSpecies) {
 				tree.registerMutations();
 			}
 		}
@@ -4569,7 +4569,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 		setAlleles(template);
 
 		if (branch == null) {
-			setExtraTreeAlleles(new AlleleTemplate(template));
+			setExtendedTreeAlleles(new AlleleTemplate(template));
 		}
 
 		genome = TreeManager.treeRoot.templateAsGenome(template);
@@ -4766,14 +4766,14 @@ private static void registerExtraTreeMutations() {
 	    );
 
 	    for (TreeDefinition tree : VALUES) {
-	        if (tree.extraTreeData != null && tree.species == null) {
-	            tree.preInitExtraTree();
+	        if (tree.extendedTreeData != null && tree.species == null) {
+	            tree.preInitExtendedTree();
 	        }
 	    }
 	}
 
-	private void preInitExtraTree() {
-		ExtraTreeData data = extraTreeData;
+	private void preInitExtendedTree() {
+		ExtendedTreeData data = extendedTreeData;
 
 		String scientificName = data.branchName().substring(0, 1)
 				.toUpperCase(Locale.ENGLISH)
@@ -4838,36 +4838,36 @@ private static void registerExtraTreeMutations() {
 	}
 
 	/**
-	 * Returns whether this species was migrated from Extra Trees.
+	 * Returns whether this species was migrated from additional Forestry.
 	 */
-	public boolean isExtraTree() {
-		return extraTreeData != null;
+	public boolean hasExtendedTreeData() {
+		return extendedTreeData != null;
 	}
 
 	/**
-	 * Returns the original leaf tint used by Extra Trees germling models.
+	 * Returns the original leaf tint used by additional Forestry germling models.
 	 */
 	public Color getLeafColor() {
-		if (extraTreeData == null) {
+		if (extendedTreeData == null) {
 			throw new IllegalStateException(
-					"Tree species has no Extra Trees leaf color: " + name()
+					"Tree species has no additional Forestry leaf color: " + name()
 			);
 		}
 
-		return extraTreeData.leafColor();
+		return extendedTreeData.leafColor();
 	}
 
 	/**
-	 * Returns the original wood tint used by Extra Trees germling models.
+	 * Returns the original wood tint used by additional Forestry germling models.
 	 */
 	public Color getWoodColor() {
-		if (extraTreeData == null) {
+		if (extendedTreeData == null) {
 			throw new IllegalStateException(
-					"Tree species has no Extra Trees wood color: " + name()
+					"Tree species has no additional Forestry wood color: " + name()
 			);
 		}
 
-		return extraTreeData.woodColor();
+		return extendedTreeData.woodColor();
 	}
 
 	@Override
@@ -4898,7 +4898,7 @@ private static void registerExtraTreeMutations() {
 		return VALUES[meta];
 	}
 
-	private record ExtraTreeData(
+	private record ExtendedTreeData(
 			String branchName,
 			String binomial,
 			EnumLeafType leafType,
