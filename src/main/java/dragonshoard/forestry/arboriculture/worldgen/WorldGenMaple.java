@@ -94,7 +94,7 @@ public class WorldGenMaple extends WorldGenTree {
         }
     }
     
-    public static class RedMaple extends WorldGenExtraTree {
+    public static class RedMaple extends WorldGenExtendedTree {
 
         public RedMaple(ITreeGenData tree) {
             super(tree, 5, 2);
