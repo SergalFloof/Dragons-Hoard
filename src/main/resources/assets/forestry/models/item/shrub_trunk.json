@@ -1,5 +1,5 @@
 {
-    "parent": "extratrees:block/shrub_trunk",
+    "parent": "forestry:block/shrub_trunk",
 	"display": {
         "thirdperson": {
             "rotation": [ 10, -45, 170 ],
