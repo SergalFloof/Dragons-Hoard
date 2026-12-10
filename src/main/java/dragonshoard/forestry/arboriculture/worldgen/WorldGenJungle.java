@@ -139,7 +139,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         );
     }
     
-    public static class Brazilwood extends WorldGenExtraTree {
+    public static class Brazilwood extends WorldGenExtendedTree {
 
         public Brazilwood(ITreeGenData tree) {
             super(tree, 4, 2);
@@ -173,7 +173,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
        
     }
     
-    public static class Logwood extends WorldGenExtraTree {
+    public static class Logwood extends WorldGenExtendedTree {
 
         public Logwood(ITreeGenData tree) {
             super(tree, 4, 2);
@@ -208,7 +208,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class Rosewood extends WorldGenExtraTree {
+    public static class Rosewood extends WorldGenExtendedTree {
 
         public Rosewood(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -246,7 +246,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class Purpleheart extends WorldGenExtraTree {
+    public static class Purpleheart extends WorldGenExtendedTree {
 
         public Purpleheart(ITreeGenData tree) {
             super(tree, 7, 2);
@@ -281,7 +281,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class OsangeOrange extends WorldGenExtraTree {
+    public static class OsangeOrange extends WorldGenExtendedTree {
 
         public OsangeOrange(ITreeGenData tree) {
             super(tree, 5, 1);
@@ -316,7 +316,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class OldFustic extends WorldGenExtraTree {
+    public static class OldFustic extends WorldGenExtendedTree {
 
         public OldFustic(ITreeGenData tree) {
             super(tree, 5, 2);
@@ -351,7 +351,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class Coffee extends WorldGenExtraTree {
+    public static class Coffee extends WorldGenExtendedTree {
 
         public Coffee(ITreeGenData tree) {
             super(tree, 3, 1);
@@ -386,7 +386,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class BrazilNut extends WorldGenExtraTree {
+    public static class BrazilNut extends WorldGenExtendedTree {
 
         public BrazilNut(ITreeGenData tree) {
             super(tree, 7, 1);
@@ -424,7 +424,7 @@ public class WorldGenJungle extends WorldGenTreeVanilla {
         }
     }
     
-    public static class Shrub15 extends WorldGenExtraTree {
+    public static class Shrub15 extends WorldGenExtendedTree {
 
         public Shrub15(ITreeGenData tree) {
             super(tree, 4, 1);
