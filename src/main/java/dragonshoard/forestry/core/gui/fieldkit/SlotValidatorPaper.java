@@ -22,7 +22,7 @@ public class SlotValidatorPaper extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return Translator.translateToLocal("binniecore.gui.fieldkit.paper");
+		return Translator.translateToLocal("dragonshoard.forestry.gui.fieldkit.paper");
 	}
 
 }
