@@ -25,7 +25,7 @@ import dragonshoard.forestry.core.blocks.BlockRegistryCore;
 import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.fluids.ExtraTreeLiquid;
+import dragonshoard.forestry.core.fluids.ArboricultureLiquid;
 import dragonshoard.forestry.core.fluids.Fluids;
 import dragonshoard.forestry.core.items.EnumElectronTube;
 import dragonshoard.forestry.core.items.ItemElectronTube;
@@ -364,7 +364,7 @@ public final class FactoryRecipeRegistration {
 		        false
 		);
 
-		FluidStack resin = ExtraTreeLiquid.Resin.get(50);
+		FluidStack resin = ArboricultureLiquid.Resin.get(50);
 
 		if (!spruceLog.isEmpty() && !resin.isEmpty()) {
 		    RecipeManagers.squeezerManager.addRecipe(
@@ -623,8 +623,8 @@ public final class FactoryRecipeRegistration {
 				Fluids.BIO_ETHANOL.getFluid(
 						Constants.STILL_DESTILLATION_OUTPUT
 						);
-		FluidStack resin = ExtraTreeLiquid.Resin.get(5);
-		FluidStack turpentine = ExtraTreeLiquid.Turpentine.get(3);
+		FluidStack resin = ArboricultureLiquid.Resin.get(5);
+		FluidStack turpentine = ArboricultureLiquid.Turpentine.get(3);
 
 		if (!resin.isEmpty() && !turpentine.isEmpty()) {
 		    RecipeManagers.stillManager.addRecipe(
@@ -902,7 +902,7 @@ public final class FactoryRecipeRegistration {
 		// Wood wax
 		RecipeManagers.carpenterManager.addRecipe(
 		        25,
-		        ExtraTreeLiquid.Turpentine.get(50),
+		        ArboricultureLiquid.Turpentine.get(50),
 		        ItemStack.EMPTY,
 		        FactoryItems.WOOD_WAX.get(4),
 		        "x",
