@@ -298,7 +298,7 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
             IAlleleButterflyEffect effect = genome.getEffect();
 
             if (!effect.getUID().contains("None")) {
-            	String effectKey = "binniecore.allele." + effect.getUID() + ".desc";
+            	String effectKey = "dragonshoard.forestry.allele." + effect.getUID() + ".desc";
 
             	String effectDescription = Translator.canTranslateToLocal(effectKey)
             	        ? Translator.translateToLocal(effectKey)
