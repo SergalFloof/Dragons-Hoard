@@ -126,7 +126,7 @@ public class TreeBreedingSystem extends BreedingSystem implements ITreeBreedingS
             IFruitProvider provider = ((IAlleleFruit) allele).getProvider();
 
             return provider.getProducts().isEmpty()
-                    ? Translator.translateToLocal("binniecore.allele.none")
+                    ? Translator.translateToLocal("dragonshoard.forestry.allele.none")
                     : provider.getProducts().keySet().iterator().next()
                             .getHoverName().getString();
         }
