@@ -90,7 +90,7 @@ public abstract class BreedingSystem implements IBreedingSystem {
     @Override
     public String getChromosomeName(final IChromosomeType chromo) {
         return Translator.translateToLocal(
-                "binniecore." + this.getSpeciesRoot().getUID()
+                "dragonshoard.forestry." + this.getSpeciesRoot().getUID()
                         + ".chromosome." + chromo.getName()
         );
     }
@@ -98,7 +98,7 @@ public abstract class BreedingSystem implements IBreedingSystem {
     @Override
     public String getChromosomeShortName(final IChromosomeType chromo) {
         return Translator.translateToLocal(
-                "binniecore." + this.getSpeciesRoot().getUID()
+                "dragonshoard.forestry." + this.getSpeciesRoot().getUID()
                         + ".chromosome." + chromo.getName() + ".short"
         );
     }
@@ -124,7 +124,7 @@ public abstract class BreedingSystem implements IBreedingSystem {
         }
 
         return Translator.translateToLocal(
-                "binniecore." + this.getSpeciesRoot().getUID() + ".epitome." + i
+                "dragonshoard.forestry." + this.getSpeciesRoot().getUID() + ".epitome." + i
         );
     }
 
@@ -548,7 +548,7 @@ public abstract class BreedingSystem implements IBreedingSystem {
     @Override
     public final String getDescriptor() {
         return Translator.translateToLocal(
-                "binniecore." + this.getSpeciesRoot().getUID() + ".descriptor"
+                "dragonshoard.forestry." + this.getSpeciesRoot().getUID() + ".descriptor"
         );
     }
 
@@ -567,12 +567,12 @@ public abstract class BreedingSystem implements IBreedingSystem {
     ) {
         if (allele instanceof IAlleleBoolean alleleBoolean) {
             return alleleBoolean.getValue()
-                    ? Translator.translateToLocal("binniecore.allele.true")
-                    : Translator.translateToLocal("binniecore.allele.false");
+                    ? Translator.translateToLocal("dragonshoard.forestry.allele.true")
+                    : Translator.translateToLocal("dragonshoard.forestry.allele.false");
         }
 
         if (Objects.equals(allele.getAlleleName(), "for.gui.maximum")) {
-            return Translator.translateToLocal("binniecore.allele.fertility.maximum");
+            return Translator.translateToLocal("dragonshoard.forestry.allele.fertility.maximum");
         }
 
         return allele.getAlleleName();
@@ -581,7 +581,7 @@ public abstract class BreedingSystem implements IBreedingSystem {
     @Override
     public String getName() {
         return Translator.translateToLocal(
-                "binniecore." + this.getSpeciesRoot().getUID() + ".shortName"
+                "dragonshoard.forestry." + this.getSpeciesRoot().getUID() + ".shortName"
         );
     }
 
