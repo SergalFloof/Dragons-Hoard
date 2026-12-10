@@ -86,7 +86,7 @@ public class ModuleMachine extends BlankForestryModule {
     public Set<ResourceLocation> getDependencyUids() {
         return Set.of(
                 new ResourceLocation(
-                		Constants.GENETICS_MOD_ID,
+                        Constants.ASSETS,
                         ForestryModuleUids.CORE
                 ),
                 new ResourceLocation(
@@ -309,7 +309,7 @@ public class ModuleMachine extends BlankForestryModule {
 
         MachineRegistrationDebug.log("Creating dragons_hoard:machine");
         packageGenetic = new MachineGroup(
-                Constants.MOD_ID,
+        		Constants.GENETICS_MOD_ID,
                 Genetics.instance.getProxy(),
                 "machine",
                 "machine",
@@ -318,7 +318,7 @@ public class ModuleMachine extends BlankForestryModule {
 
         MachineRegistrationDebug.log("Creating dragons_hoard:lab_machine");
         packageLabMachine = new MachineGroup(
-                Constants.MOD_ID,
+        		Constants.GENETICS_MOD_ID,
                 Genetics.instance.getProxy(),
                 "machine.lab_machine",
                 "lab_machine",
@@ -327,7 +327,7 @@ public class ModuleMachine extends BlankForestryModule {
 
         MachineRegistrationDebug.log("Creating dragons_hoard:adv_machine");
         packageAdvGenetic = new MachineGroup(
-                Constants.MOD_ID,
+        		Constants.GENETICS_MOD_ID,
                 Genetics.instance.getProxy(),
                 "machine.adv_machine",
                 "adv_machine",

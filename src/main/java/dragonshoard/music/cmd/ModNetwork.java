@@ -14,7 +14,7 @@ public final class ModNetwork {
 
     public static final SimpleChannel CHANNEL =
             NetworkRegistry.newSimpleChannel(
-                    new ResourceLocation(DragonsHoard.MOD_ID, "main"),
+                    new ResourceLocation(DragonsHoard.MOD_ID, "cmd"),
                     () -> PROTOCOL_VERSION,
                     PROTOCOL_VERSION::equals,
                     PROTOCOL_VERSION::equals
