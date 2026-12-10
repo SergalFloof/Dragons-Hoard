@@ -40,7 +40,7 @@ public class WorldGenPoplar extends WorldGenTree {
         }
     }
     
-    public static class Aspen extends WorldGenExtraTree {
+    public static class Aspen extends WorldGenExtendedTree {
 
         public Aspen(ITreeGenData tree) {
             super(tree, 5, 2);
