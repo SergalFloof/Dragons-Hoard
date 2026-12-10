@@ -1,11 +1,29 @@
 package dragonshoard.forestry.core.genetics;
 
+import java.util.Locale;
+
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
+import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 
 public class ForestryAllele {
+	
+	private static IAllele requireAllele(String uid) {
+	    IAllele allele = AlleleManager.alleleRegistry.getAllele(uid);
+
+	    if (allele == null) {
+	        throw new IllegalStateException(
+	                "Missing Forestry allele registration: " + uid
+	        );
+	    }
+
+	    return allele;
+	}
+	
 	public enum Lifespan {
 		Shortest,
 		Shorter,
@@ -83,7 +101,10 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.sappiness" + this.toString());
+		    EnumAllele.Sappiness value =
+		            EnumAllele.Sappiness.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -98,7 +119,10 @@ public class ForestryAllele {
 		Gigantic;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.height" + this.toString());
+		    EnumAllele.Height value =
+		            EnumAllele.Height.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -126,7 +150,10 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.saplings" + name());
+		    EnumAllele.Saplings value =
+		            EnumAllele.Saplings.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -140,9 +167,10 @@ public class ForestryAllele {
 		Highest;
 
 		public IAllele getAllele() {
-		    return AlleleManager.alleleRegistry.getAllele(
-		            "forestry.yield" + name()
-		    );
+		    EnumAllele.Yield value =
+		            EnumAllele.Yield.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -156,7 +184,10 @@ public class ForestryAllele {
 		Fastest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.maturation" + this.toString());
+		    EnumAllele.Maturation value =
+		            EnumAllele.Maturation.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -169,7 +200,10 @@ public class ForestryAllele {
 		}
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.bool" + this.toString());
+		    EnumAllele.Fireproof value =
+		            EnumAllele.Fireproof.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
@@ -194,7 +228,9 @@ public class ForestryAllele {
 		Int10;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.i" + (this.ordinal() + 1) + 'd');
+		    return requireAllele(
+		            Constants.MOD_ID + ".i" + (ordinal() + 1) + "d"
+		    );
 		}
 	}
 

@@ -23,6 +23,18 @@
 			amount = 1.0
 			# [default: false]
 			debug = false
+			#Spawn chance for water hives.
+			#Range: 0.0 ~ 10.0
+			waterHiveRate = 2.0
+			#Spawn chance for rock hives.
+			#Range: 0.0 ~ 10.0
+			rockHiveRate = 2.0
+			#Spawn chance for nether hives.
+			#Range: 0.0 ~ 10.0
+			netherHiveRate = 2.0
+			#Spawn chance for marble hives.
+			#Range: 0.0 ~ 10.0
+			marbleHiveRate = 2.0
 
 		[world.generate.ore]
 			# [default: true]
@@ -33,6 +45,10 @@
 			tin = true
 			dimBlacklist = []
 			dimWhitelist = []
+
+		[world.generate.village]
+			#Adds Hope Fields to village generation.
+			hopeField = true
 
 [crafting]
 	# [default: true]
@@ -169,7 +185,7 @@
 			mode = "RF"
 
 	[genetics.machines]
-		# [default: [still, fabricator, centrifuge, bottler, fermenter, rainmaker, carpenter, moistener, raintank, squeezer]]
+		# [default: [panelworker, still, fabricator, distillery, woodworker, bottler, rainmaker, carpenter, raintank, nursery, centrifuge, brewery, glassworker, fermenter, fruit_press, moistener, squeezer, lumbermill]]
 		enabled = ["still", "fabricator", "centrifuge", "bottler", "fermenter", "rainmaker", "carpenter", "moistener", "raintank", "squeezer"]
 
 	[genetics.hives]
@@ -177,8 +193,10 @@
 		blacklist = []
 
 		[genetics.hives.modules]
-			#Enables the Extra Bees module.
-			extraBees = true
 			#Enables the Extra Trees module.
 			extraTrees = true
+
+	[genetics.alter]
+		# [default: true]
+		lemon = true
 

@@ -446,10 +446,6 @@ public class Forestry {
 				        MenuRegistry.FIELD_KIT.get(),
 				        (menu, inventory, title) -> menu.getWindow().getGui()
 				);
-				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
-				        MenuRegistry.GENESIS.get(),
-				        (menu, inventory, title) -> menu.getWindow().getGui()
-				);
 				ItemBlockRenderTypes.setRenderLayer(
 						BlockRegistration.BEE_COMBS_0.get(),
 						RenderType.cutout()
