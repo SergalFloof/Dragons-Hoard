@@ -15,7 +15,7 @@ public class WorldGenApple {
     private static final float BUSHINESS = 0.0F;
     private static final EnumReplaceMode REPLACE_MODE = EnumReplaceMode.AIR;
 
-    public static class OrchardApple extends WorldGenExtraTree {
+    public static class OrchardApple extends WorldGenExtendedTree {
 
         public OrchardApple(ITreeGenData tree) {
             super(tree, 3, 6);
@@ -41,7 +41,7 @@ public class WorldGenApple {
         }
     }
 
-    public static class SweetCrabapple extends WorldGenExtraTree {
+    public static class SweetCrabapple extends WorldGenExtendedTree {
 
         public SweetCrabapple(ITreeGenData tree) {
             super(tree, 4, 4);
@@ -69,7 +69,7 @@ public class WorldGenApple {
         }
     }
 
-    public static class FloweringCrabapple extends WorldGenExtraTree {
+    public static class FloweringCrabapple extends WorldGenExtendedTree {
 
         public FloweringCrabapple(ITreeGenData tree) {
             super(tree, 3, 6);
@@ -96,7 +96,7 @@ public class WorldGenApple {
         }
     }
 
-    public static class PrairieCrabapple extends WorldGenExtraTree {
+    public static class PrairieCrabapple extends WorldGenExtendedTree {
 
         public PrairieCrabapple(ITreeGenData tree) {
             super(tree, 4, 4);
