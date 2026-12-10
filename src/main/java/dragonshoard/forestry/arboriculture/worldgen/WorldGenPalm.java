@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenPalm {
 
-    public static class Coconut extends WorldGenExtraTree {
+    public static class Coconut extends WorldGenExtendedTree {
 
         public Coconut(ITreeGenData tree) {
             super(tree, 6, 1);
