@@ -2,6 +2,7 @@
 package dragonshoard.forestry.core.models;
 
 import com.google.common.base.Preconditions;
+import com.mojang.logging.LogUtils;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -9,6 +10,8 @@ import java.util.List;
 import java.util.Set;
 
 import javax.annotation.Nullable;
+
+import org.slf4j.Logger;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.IItemModelRegister;
@@ -52,6 +55,7 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 public class ModelManager implements IModelManager {
 
     private static final ModelManager INSTANCE = new ModelManager();
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     /*
      * Shared model registrations.
@@ -91,6 +95,8 @@ public class ModelManager implements IModelManager {
     }
 
     private ModelManager() {
+        BotanyModelDebug.initialize();
+        BotanyModelDebug.log("Botany model manager initialized.");
     }
 
     public static ModelManager getInstance() {
@@ -353,11 +359,23 @@ public class ModelManager implements IModelManager {
             ModelResourceLocation rootLocation =
                     new ModelResourceLocation(itemKey, "inventory");
 
-            BakedModel baseModel = models.get(rootLocation);
 
-            if (baseModel == null) {
-                continue;
-            }
+BakedModel baseModel = models.get(rootLocation);
+
+BotanyModelDebug.log(
+        "Root lookup: item=" + itemKey
+        + " | requested=" + rootLocation
+        + " | found=" + (baseModel != null)
+);
+
+if (baseModel == null) {
+    BotanyModelDebug.log(
+            "ERROR: Cannot install variant selector for "
+            + itemKey + " because its root model is missing."
+    );
+    continue;
+}
+
 
             models.put(
                     rootLocation,

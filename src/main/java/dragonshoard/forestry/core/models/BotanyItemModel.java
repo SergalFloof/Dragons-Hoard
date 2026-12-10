@@ -2,7 +2,14 @@ package dragonshoard.forestry.core.models;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
 import javax.annotation.Nullable;
+
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
 
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -30,29 +37,56 @@ public class BotanyItemModel implements BakedModel {
 
     private final BakedModel baseModel;
     private final Map<ResourceLocation, BakedModel> models;
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    private static final Set<String> LOGGED_LOOKUPS =
+            ConcurrentHashMap.newKeySet();
 
     private final ItemOverrides overrides = new ItemOverrides() {
-        @Override
-        public BakedModel resolve(
-                BakedModel original,
-                ItemStack stack,
-                @Nullable ClientLevel level,
-                @Nullable LivingEntity entity,
-                int seed
-        ) {
-            String modelPath = getModelPath(stack);
+    	@Override
+    	public BakedModel resolve(
+    	        BakedModel original,
+    	        ItemStack stack,
+    	        @Nullable ClientLevel level,
+    	        @Nullable LivingEntity entity,
+    	        int seed
+    	) {
+    	    String modelPath = getModelPath(stack);
 
-            if (modelPath == null) {
-                return baseModel;
-            }
+    	    if (modelPath == null) {
+    	        return baseModel;
+    	    }
 
-            ResourceLocation location =
-                    new ModelResourceLocation(
-                            new ResourceLocation(Constants.ASSETS, modelPath),
-                            "inventory"
-                    );
-            return models.getOrDefault(location, baseModel);
-        }
+    	    ResourceLocation location =
+    	            new ModelResourceLocation(
+    	                    new ResourceLocation(Constants.ASSETS, modelPath),
+    	                    "inventory"
+    	            );
+
+    	    BakedModel foundModel = models.get(location);
+
+
+String itemName =
+        net.minecraft.core.registries.BuiltInRegistries.ITEM
+                .getKey(stack.getItem()).toString();
+
+String logKey = itemName + " -> " + location;
+
+if (LOGGED_LOOKUPS.add(logKey)) {
+    BotanyModelDebug.log(
+            "Item: " + itemName
+            + " | Requested model: " + location
+            + " | Found: " + (foundModel != null)
+            + " | Result: "
+            + (foundModel != null
+                    ? "USING VARIANT"
+                    : "USING BASE MODEL")
+    );
+}
+
+
+    	    return foundModel != null ? foundModel : baseModel;
+    	}
     };
 
     public BotanyItemModel(
