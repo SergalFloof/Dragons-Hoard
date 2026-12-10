@@ -173,7 +173,7 @@ public class ModelManager implements IModelManager {
 
     @Override
     public ModelResourceLocation getModelLocation(String identifier) {
-        return getModelLocation(Constants.MOD_ID, identifier);
+        return getModelLocation(Constants.ASSETS, identifier);
     }
 
     @Override

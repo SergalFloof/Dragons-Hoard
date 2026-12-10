@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "extratrees:blocks/saplings/jungle.trunk",
-    "layer1": "extratrees:blocks/saplings/jungle.leaves"
-  }
-}
