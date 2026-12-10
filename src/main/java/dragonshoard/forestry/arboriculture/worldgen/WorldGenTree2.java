@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTree2 {
 
-    public static class Olive extends WorldGenExtraTree {
+    public static class Olive extends WorldGenExtendedTree {
 
         public Olive(ITreeGenData tree) {
             super(tree, 4, 1);
@@ -42,7 +42,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Sweetgum extends WorldGenExtraTree {
+    public static class Sweetgum extends WorldGenExtendedTree {
 
         public Sweetgum(ITreeGenData tree) {
             super(tree, 5, 1);
@@ -81,7 +81,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Locust extends WorldGenExtraTree {
+    public static class Locust extends WorldGenExtendedTree {
 
         public Locust(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -123,7 +123,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Pear extends WorldGenExtraTree {
+    public static class Pear extends WorldGenExtendedTree {
 
         public Pear(ITreeGenData tree) {
             super(tree, 3, 1);
@@ -156,7 +156,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Iroko extends WorldGenExtraTree {
+    public static class Iroko extends WorldGenExtendedTree {
 
         public Iroko(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -194,7 +194,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Gingko extends WorldGenExtraTree {
+    public static class Gingko extends WorldGenExtendedTree {
 
         public Gingko(ITreeGenData tree) {
             super(tree, 6, 2);
@@ -244,7 +244,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Box extends WorldGenExtraTree {
+    public static class Box extends WorldGenExtendedTree {
 
         public Box(ITreeGenData tree) {
             super(tree, 3, 1);
@@ -270,7 +270,7 @@ public class WorldGenTree2 {
         }
     }
 
-    public static class Clove extends WorldGenExtraTree {
+    public static class Clove extends WorldGenExtendedTree {
 
         public Clove(ITreeGenData tree) {
             super(tree, 4, 1);
