@@ -2,7 +2,7 @@
 package dragonshoard.forestry.factory.integration.jei.lumbermill;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.integration.jei.ExtraTreesJeiPlugin;
+import dragonshoard.forestry.core.integration.jei.ForestryJeiPlugin;
 import dragonshoard.forestry.factory.machines.lumbermill.LumbermillMachine;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
@@ -34,15 +34,15 @@ public class LumbermillRecipeCategory implements IRecipeCategory<LumbermillRecip
 
     public LumbermillRecipeCategory() {
         this.background =
-                ExtraTreesJeiPlugin.guiHelper.createBlankDrawable(130, 60);
+                ForestryJeiPlugin.guiHelper.createBlankDrawable(130, 60);
 
-        this.tank = ExtraTreesJeiPlugin.drawables.getTank();
-        this.tankOverlay = ExtraTreesJeiPlugin.drawables.getTankOverlay();
-        this.slot = ExtraTreesJeiPlugin.guiHelper.getSlotDrawable();
+        this.tank = ForestryJeiPlugin.drawables.getTank();
+        this.tankOverlay = ForestryJeiPlugin.drawables.getTankOverlay();
+        this.slot = ForestryJeiPlugin.guiHelper.getSlotDrawable();
 
-        this.arrow = ExtraTreesJeiPlugin.drawables.getArrow();
+        this.arrow = ForestryJeiPlugin.drawables.getArrow();
         this.arrowAnimated =
-                ExtraTreesJeiPlugin.drawables.createArrowAnimated(56);
+                ForestryJeiPlugin.drawables.createArrowAnimated(56);
     }
 
     @Override
