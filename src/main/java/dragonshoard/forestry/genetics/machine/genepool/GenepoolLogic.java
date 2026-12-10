@@ -6,7 +6,7 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.inventory.IChargedSlots;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
@@ -72,7 +72,7 @@ public class GenepoolLogic extends ComponentProcessSetCost implements IProcess {
                 getDNAAmount(individual)
         )) {
             return new ErrorState(
-                    CoreErrorCode.NO_SPACE_TANK,
+                    MachineErrorCode.NO_SPACE_TANK,
                     new int[]{Genepool.SLOT_BEE}
             );
         }

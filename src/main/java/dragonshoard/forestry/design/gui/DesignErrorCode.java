@@ -1,7 +1,7 @@
 package dragonshoard.forestry.design.gui;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.EnumErrorType;
 import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
 import dragonshoard.forestry.core.utils.Translator;
@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 
 public enum DesignErrorCode implements IErrorStateDefinition {
-	DESIGNER_NO_ADHESIVE("designer.no.adhesive", CoreErrorCode.NO_ITEM);
+	DESIGNER_NO_ADHESIVE("designer.no.adhesive", MachineErrorCode.NO_ITEM);
 
 	private final String name;
 	@Nullable

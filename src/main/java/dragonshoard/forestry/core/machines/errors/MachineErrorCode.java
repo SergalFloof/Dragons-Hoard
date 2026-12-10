@@ -5,7 +5,7 @@ import dragonshoard.forestry.core.utils.Translator;
 
 import javax.annotation.Nullable;
 
-public enum CoreErrorCode implements IErrorStateDefinition {
+public enum MachineErrorCode implements IErrorStateDefinition {
 	UNKNOWN("unknown"),
 	NO_ITEM("no.item", EnumErrorType.ITEM),
 	NO_SPACE("no.space", EnumErrorType.ITEM),
@@ -18,7 +18,7 @@ public enum CoreErrorCode implements IErrorStateDefinition {
 	INSUFFICIENT_LIQUID("insufficient.liquid", EnumErrorType.TANK),
 	NO_RECIPE("no.recipe"),
 	INVALID_RECIPE("invalid.recipe"),
-	//Buildcraft
+	
 	TASK_CANCELLED("task.cancelled"),
 	TASK_PAUSED("task.paused");
 
@@ -26,11 +26,11 @@ public enum CoreErrorCode implements IErrorStateDefinition {
 	private final String name;
 	private final EnumErrorType type;
 
-	CoreErrorCode(String name) {
+	MachineErrorCode(String name) {
 		this(name, EnumErrorType.NONE);
 	}
 
-	CoreErrorCode(String name, EnumErrorType type) {
+	MachineErrorCode(String name, EnumErrorType type) {
 		this.name = name;
 		this.type = type;
 	}

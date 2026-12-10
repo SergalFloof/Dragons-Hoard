@@ -3,7 +3,7 @@ package dragonshoard.forestry.genetics.machine.incubator;
 
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessIndefinate;
 import dragonshoard.forestry.core.machines.power.IProcess;
@@ -50,7 +50,7 @@ public class IncubatorLogic extends ComponentProcessIndefinate implements IProce
     @Override
     public ErrorState canWork() {
         if (this.recipe == null) {
-            return new ErrorState(CoreErrorCode.NO_RECIPE);
+            return new ErrorState(MachineErrorCode.NO_RECIPE);
         }
 
         return super.canWork();
@@ -70,7 +70,7 @@ public class IncubatorLogic extends ComponentProcessIndefinate implements IProce
 
             if (!this.roomForOutput) {
                 return new ErrorState(
-                        CoreErrorCode.NO_SPACE_TANK,
+                        MachineErrorCode.NO_SPACE_TANK,
                         Incubator.TANK_OUTPUT
                 );
             }

@@ -144,7 +144,7 @@ import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpackT2;
 import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 
 
 public class Forestry {
@@ -199,7 +199,7 @@ public class Forestry {
 		EnumErrorCode.init();
 		
 		// Register Forestry machine error definitions.
-		for (CoreErrorCode errorCode : CoreErrorCode.values()) {
+		for (MachineErrorCode errorCode : MachineErrorCode.values()) {
 			dragonshoard.forestry.core.machines.errors.ErrorStateRegistry
 	        .registerErrorState(errorCode);
 		}

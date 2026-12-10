@@ -1,7 +1,7 @@
 package dragonshoard.forestry.factory.machines;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.EnumErrorType;
 import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
 import dragonshoard.forestry.core.utils.Translator;
@@ -9,15 +9,15 @@ import dragonshoard.forestry.core.utils.Translator;
 import javax.annotation.Nullable;
 
 public enum ErrorCode implements IErrorStateDefinition {
-	BREWERY_NO_RECIPE("brewery.no.recipe", CoreErrorCode.NO_RECIPE),
+	BREWERY_NO_RECIPE("brewery.no.recipe", MachineErrorCode.NO_RECIPE),
 	BREWERY_INSUFFICIENT_INGREDIENTS("brewery.insufficient.ingredients"),
-	DISTILLERY_INSUFFICIENT_LIQUID("distillery.insufficient.liquid", CoreErrorCode.INSUFFICIENT_LIQUID),
-	FRUITPRESS_NO_FRUIT("press.no.fruit", CoreErrorCode.NO_ITEM),
-	LUMBERMILL_INSUFFICIENT_WATER("lumbermill.insufficient.water", CoreErrorCode.INSUFFICIENT_LIQUID),
-	LUMBERMILL_NO_WOOD("lumbermill.no.wood", CoreErrorCode.NO_ITEM),
-	LUMBERMILL_NO_SPACE_BARK("lumbermill.space.bark", CoreErrorCode.NO_SPACE),
-	LUMBERMILL_NO_SPACE_PLANKS("lumbermill.space.planks", CoreErrorCode.NO_SPACE),
-	LUMBERMILL_NO_SPACE_SAW_DUST("lumbermill.space.saw_dust", CoreErrorCode.NO_SPACE);
+	DISTILLERY_INSUFFICIENT_LIQUID("distillery.insufficient.liquid", MachineErrorCode.INSUFFICIENT_LIQUID),
+	FRUITPRESS_NO_FRUIT("press.no.fruit", MachineErrorCode.NO_ITEM),
+	LUMBERMILL_INSUFFICIENT_WATER("lumbermill.insufficient.water", MachineErrorCode.INSUFFICIENT_LIQUID),
+	LUMBERMILL_NO_WOOD("lumbermill.no.wood", MachineErrorCode.NO_ITEM),
+	LUMBERMILL_NO_SPACE_BARK("lumbermill.space.bark", MachineErrorCode.NO_SPACE),
+	LUMBERMILL_NO_SPACE_PLANKS("lumbermill.space.planks", MachineErrorCode.NO_SPACE),
+	LUMBERMILL_NO_SPACE_SAW_DUST("lumbermill.space.saw_dust", MachineErrorCode.NO_SPACE);
 
 	private final String name;
 	@Nullable

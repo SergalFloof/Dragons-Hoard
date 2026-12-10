@@ -21,7 +21,7 @@ public class ErrorStateRegistry {
 
 	public static IErrorStateDefinition getErrorState(String name) {
 		if (name == null || name.isEmpty()) {
-			return CoreErrorCode.UNKNOWN;
+			return MachineErrorCode.UNKNOWN;
 		}
 		return states.get(name);
 	}

@@ -4,7 +4,7 @@ package dragonshoard.forestry.factory.machines.distillery;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineUtil;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
@@ -92,7 +92,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
     @Override
     public ErrorState canProgress() {
         if (this.currentFluid == null) {
-            return new ErrorState(CoreErrorCode.TANK_EMPTY);
+            return new ErrorState(MachineErrorCode.TANK_EMPTY);
         }
 
         final MachineUtil util = this.getUtil();
@@ -110,7 +110,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
             if (recipeOutput != null) {
                 if (!recipeOutput.isFluidEqual(fluidInOutputTank)) {
                     return new ErrorState(
-                            CoreErrorCode.TANK_DIFFRENT_FLUID,
+                            MachineErrorCode.TANK_DIFFRENT_FLUID,
                             DistilleryMachine.TANK_OUTPUT
                     );
                 } else if (!util.spaceInTank(
@@ -118,7 +118,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
                         recipeOutput.getAmount()
                 )) {
                     return new ErrorState(
-                            CoreErrorCode.NO_SPACE_TANK,
+                            MachineErrorCode.NO_SPACE_TANK,
                             DistilleryMachine.TANK_OUTPUT
                     );
                 }

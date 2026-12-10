@@ -3,7 +3,7 @@ package dragonshoard.forestry.factory.machines.brewery;
 
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
@@ -40,7 +40,7 @@ public class BreweryLogic extends ComponentProcessSetCost
         if (this.getUtil().isTankEmpty(BreweryMachine.TANK_INPUT)
                 && this.currentCrafting == null) {
             return new ErrorState(
-                    CoreErrorCode.TANK_EMPTY,
+                    MachineErrorCode.TANK_EMPTY,
                     BreweryMachine.TANK_INPUT
             );
         }
@@ -88,7 +88,7 @@ public class BreweryLogic extends ComponentProcessSetCost
     @Override
     public ErrorState canProgress() {
         if (this.currentCrafting == null) {
-            return new ErrorState(CoreErrorCode.TANK_EMPTY);
+            return new ErrorState(MachineErrorCode.TANK_EMPTY);
         }
 
         if (!this.getUtil().spaceInTank(
@@ -96,7 +96,7 @@ public class BreweryLogic extends ComponentProcessSetCost
                 IFluidDefinition.BUCKET_VOLUME
         )) {
             return new ErrorState(
-                    CoreErrorCode.NO_SPACE_TANK,
+                    MachineErrorCode.NO_SPACE_TANK,
                     BreweryMachine.TANK_OUTPUT
             );
         }
@@ -111,7 +111,7 @@ public class BreweryLogic extends ComponentProcessSetCost
             if (craftingOutputFluid == null
                     || !outputFluid.isFluidEqual(craftingOutputFluid)) {
                 return new ErrorState(
-                        CoreErrorCode.TANK_DIFFRENT_FLUID,
+                        MachineErrorCode.TANK_DIFFRENT_FLUID,
                         BreweryMachine.TANK_OUTPUT
                 );
             }

@@ -1,7 +1,7 @@
 package dragonshoard.forestry.factory.machines.fruitpress;
 
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
@@ -32,12 +32,12 @@ public class FruitPressLogic extends ComponentProcessSetCost implements IProcess
 	@Override
 	public ErrorState canProgress() {
 		if (!this.getUtil().spaceInTank(FruitPressMachine.TANK_OUTPUT, 5)) {
-			return new ErrorState(CoreErrorCode.NO_SPACE_TANK, FruitPressMachine.TANK_OUTPUT);
+			return new ErrorState(MachineErrorCode.NO_SPACE_TANK, FruitPressMachine.TANK_OUTPUT);
 		}
 		FluidStack fluidOutputTank = this.getUtil().getFluid(FruitPressMachine.TANK_OUTPUT);
 		FluidStack recipeOutput = FruitPressRecipeManager.getOutput(this.getUtil().getStack(FruitPressMachine.SLOT_CURRENT));
 		if (fluidOutputTank != null && !fluidOutputTank.isFluidEqual(recipeOutput)) {
-			return new ErrorState(CoreErrorCode.TANK_DIFFRENT_FLUID, FruitPressMachine.TANK_OUTPUT);
+			return new ErrorState(MachineErrorCode.TANK_DIFFRENT_FLUID, FruitPressMachine.TANK_OUTPUT);
 		}
 		return super.canProgress();
 	}

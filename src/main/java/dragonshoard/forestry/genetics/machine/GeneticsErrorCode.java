@@ -1,7 +1,7 @@
 package dragonshoard.forestry.genetics.machine;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.EnumErrorType;
 import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
 import dragonshoard.forestry.core.utils.Translator;
@@ -9,41 +9,41 @@ import javax.annotation.Nullable;
 
 public enum GeneticsErrorCode implements IErrorStateDefinition {
 	NO_OWNER("no.owner"),
-	NO_INDIVIDUAL("no.individual", CoreErrorCode.NO_ITEM),
-	NO_SERUM("no.serum", CoreErrorCode.NO_ITEM),
-	INVALID_SERUM("invalid.serum", CoreErrorCode.INVALID_ITEM),
+	NO_INDIVIDUAL("no.individual", MachineErrorCode.NO_ITEM),
+	NO_SERUM("no.serum", MachineErrorCode.NO_ITEM),
+	INVALID_SERUM("invalid.serum", MachineErrorCode.INVALID_ITEM),
 	INVALID_SERUM_MISMATCH("invalid.serum.mismatch", INVALID_SERUM),
 	INVALID_SERUM_NO("invalid.serum.no.genes", INVALID_SERUM),
-	DEFUNCT_SERUM("defunct.serum", CoreErrorCode.INVALID_ITEM),
-	EMPTY_SERUM("empty.serum", CoreErrorCode.INVALID_ITEM),
-	NO_ENZYME("no.enzyme", CoreErrorCode.NO_ITEM),
+	DEFUNCT_SERUM("defunct.serum", MachineErrorCode.INVALID_ITEM),
+	EMPTY_SERUM("empty.serum", MachineErrorCode.INVALID_ITEM),
+	NO_ENZYME("no.enzyme", MachineErrorCode.NO_ITEM),
 	//Acclimatiser
-	ACCLIMATISER_NO_ITEM("acclimatiser.no.item", CoreErrorCode.NO_ITEM),
-	ACCLIMATISER_CAN_NOT_WORK(".acclimatiser.can.not.acclimatise", CoreErrorCode.INVALID_ITEM),
+	ACCLIMATISER_NO_ITEM("acclimatiser.no.item", MachineErrorCode.NO_ITEM),
+	ACCLIMATISER_CAN_NOT_WORK(".acclimatiser.can.not.acclimatise", MachineErrorCode.INVALID_ITEM),
 	//Analyser
-	ANALYSER_NO_ITEM("analyser.no.item", CoreErrorCode.NO_ITEM),
+	ANALYSER_NO_ITEM("analyser.no.item", MachineErrorCode.NO_ITEM),
 	ANALYSER_ALREADY_ANALYSED("analyser.already.analysed", EnumErrorType.ITEM),
 	ANALYSER_INSUFFICIENT_DYE("analyser.insufficient.dye", EnumErrorType.ITEM),
 	//Genepool
-	GENEPOOL_INSUFFICIENT_ETHANOL("genepool.insufficient.ethanol", CoreErrorCode.INSUFFICIENT_LIQUID),
-	GENEPOOL_INSUFFICIENT_ENZYME("genepool.insufficient.enzyme", CoreErrorCode.NO_ITEM),
+	GENEPOOL_INSUFFICIENT_ETHANOL("genepool.insufficient.ethanol", MachineErrorCode.INSUFFICIENT_LIQUID),
+	GENEPOOL_INSUFFICIENT_ENZYME("genepool.insufficient.enzyme", MachineErrorCode.NO_ITEM),
 	//Incubator
-	INCUBATOR_INSUFFICIENT_LIQUID("incubator.insufficient.liquid", CoreErrorCode.INSUFFICIENT_LIQUID),
+	INCUBATOR_INSUFFICIENT_LIQUID("incubator.insufficient.liquid", MachineErrorCode.INSUFFICIENT_LIQUID),
 	//Inoculator
-	INOCULATOR_INSUFFICIENT_VECTOR("insufficient.vector", CoreErrorCode.INSUFFICIENT_LIQUID),
+	INOCULATOR_INSUFFICIENT_VECTOR("insufficient.vector", MachineErrorCode.INSUFFICIENT_LIQUID),
 	//Isolator
-	ISOLATOR_INSUFFICIENT_ETHANOL("isolator.insufficient.ethanol", CoreErrorCode.INSUFFICIENT_LIQUID),
-	ISOLATOR_NO_ROOM("isolator.no.room", CoreErrorCode.NO_SPACE),
-	ISOLATOR_NO_EMPTY_SEQUENCER("isolator.no.empty.sequencer", CoreErrorCode.NO_ITEM),
+	ISOLATOR_INSUFFICIENT_ETHANOL("isolator.insufficient.ethanol", MachineErrorCode.INSUFFICIENT_LIQUID),
+	ISOLATOR_NO_ROOM("isolator.no.room", MachineErrorCode.NO_SPACE),
+	ISOLATOR_NO_EMPTY_SEQUENCER("isolator.no.empty.sequencer", MachineErrorCode.NO_ITEM),
 	//Polymeriser
-	POLYMERISER_NO_ITEM("polymeriser.no.item", CoreErrorCode.NO_ITEM),
-	POLYMERISER_ITEM_FILLED("polymeriser.item.filled", CoreErrorCode.INVALID_ITEM),
-	POLYMERISER_INSUFFICIENT_DNA("polymeriser.insufficient.dna", CoreErrorCode.INSUFFICIENT_LIQUID),
-	POLYMERISER_INSUFFICIENT_BACTERIA("polymeriser.insufficient.bacteria", CoreErrorCode.INSUFFICIENT_LIQUID),
+	POLYMERISER_NO_ITEM("polymeriser.no.item", MachineErrorCode.NO_ITEM),
+	POLYMERISER_ITEM_FILLED("polymeriser.item.filled", MachineErrorCode.INVALID_ITEM),
+	POLYMERISER_INSUFFICIENT_DNA("polymeriser.insufficient.dna", MachineErrorCode.INSUFFICIENT_LIQUID),
+	POLYMERISER_INSUFFICIENT_BACTERIA("polymeriser.insufficient.bacteria", MachineErrorCode.INSUFFICIENT_LIQUID),
 	//Sequencer
-	SEQUENCER_INSUFFICIENT_DYE("sequencer.insufficient.dye", CoreErrorCode.NO_ITEM),
-	SEQUENCER_NO_SPACE("sequencer.no.space", CoreErrorCode.NO_SPACE),
-	SEQUENCER_NO_DNA("sequencer.no.dna", CoreErrorCode.NO_ITEM);
+	SEQUENCER_INSUFFICIENT_DYE("sequencer.insufficient.dye", MachineErrorCode.NO_ITEM),
+	SEQUENCER_NO_SPACE("sequencer.no.space", MachineErrorCode.NO_SPACE),
+	SEQUENCER_NO_DNA("sequencer.no.dna", MachineErrorCode.NO_ITEM);
 
 	private final String name;
 	@Nullable

@@ -3,7 +3,7 @@ package dragonshoard.forestry.core.machines.power;
 
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
-import dragonshoard.forestry.core.machines.errors.CoreErrorCode;
+import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.utils.Translator;
@@ -93,19 +93,19 @@ public abstract class ComponentProcessIndefinate extends MachineComponent
             return null;
         }
 
-        return new ErrorState(CoreErrorCode.TASK_CANCELLED);
+        return new ErrorState(MachineErrorCode.TASK_CANCELLED);
     }
 
     @Override
     @Nullable
     public ErrorState canProgress() {
         if (this.actionPauseProcess != 0.0f) {
-            return new ErrorState(CoreErrorCode.TASK_PAUSED);
+            return new ErrorState(MachineErrorCode.TASK_PAUSED);
         }
 
         if (this.getPower().getInterface().getEnergy(PowerSystem.RF)
                 < this.getEnergyPerTick()) {
-            return new ErrorState(CoreErrorCode.INSUFFICIENT_POWER);
+            return new ErrorState(MachineErrorCode.INSUFFICIENT_POWER);
         }
 
         return null;

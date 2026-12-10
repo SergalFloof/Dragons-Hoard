@@ -66,8 +66,8 @@ public class ErrorState implements INbtReadable, INbtWritable {
         this.itemError = false;
         this.tankError = false;
         this.powerError = false;
-        this.definition = CoreErrorCode.UNKNOWN;
-        this.nameDefinition = CoreErrorCode.UNKNOWN;
+        this.definition = MachineErrorCode.UNKNOWN;
+        this.nameDefinition = MachineErrorCode.UNKNOWN;
 
         this.readFromNBT(tag);
     }
