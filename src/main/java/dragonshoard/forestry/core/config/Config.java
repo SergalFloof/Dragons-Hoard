@@ -40,7 +40,7 @@ public class Config {
     public static final String CATEGORY_FLUIDS = "fluids";
     public static final String CATEGORY_FARM = "farm";
  // Binnie module settings
-    public static boolean extraTrees = true;
+    public static boolean additionalTrees = true;
     public static boolean hopeField = true;
 
     private static final String[] GAME_MODES = {
@@ -230,7 +230,7 @@ public class Config {
         forceRetrogen = COMMON.forceRetrogen.get();
         
      // Binnie module settings
-        extraTrees = COMMON.extraTrees.get();
+        additionalTrees = COMMON.additionalTrees.get();
         alterLemon = COMMON.alterLemon.get();
         hopeField = COMMON.hopeField.get();
 
@@ -481,7 +481,7 @@ public class Config {
         private final ForgeConfigSpec.BooleanValue generateTinOre;
         
      // Binnie module settings
-        private final ForgeConfigSpec.BooleanValue extraTrees;
+        private final ForgeConfigSpec.BooleanValue additionalTrees;
         private final ForgeConfigSpec.BooleanValue alterLemon;
         private final ForgeConfigSpec.BooleanValue hopeField;
 
@@ -781,8 +781,8 @@ public class Config {
             
             builder.push("modules");
 
-            builder.comment("Enables the Extra Trees module.");
-            extraTrees = builder.define("extraTrees", true);
+            builder.comment("Enables the additional Forestry tree species.");
+            additionalTrees = builder.define("additionalTrees", true);
 
             builder.pop();
 
