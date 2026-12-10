@@ -35,6 +35,7 @@ public class ItemBeeDictionary extends Item
 
         if (master) {
             stack.setDamageValue(1);
+            stack.getOrCreateTag().putInt("CustomModelData", 1);
         }
 
         return stack;
@@ -47,8 +48,10 @@ public class ItemBeeDictionary extends Item
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-        manager.registerItemModel(item, 0, "dictionary");
-        manager.registerItemModel(item, 1, "dictionary_master");
+        // Modern item model registration selects one base model per item.
+        // The master database variant is selected by CustomModelData in the
+        // bee_dictionary item model's override list.
+        manager.registerItemModel(item, 0, "bee_dictionary");
     }
 
     @Override
