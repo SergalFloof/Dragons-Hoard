@@ -68,7 +68,7 @@ import dragonshoard.forestry.arboriculture.worldgen.WorldGenDarkOak;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenDate;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenEbony;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenEucalyptus;
-import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtraTree;
+import dragonshoard.forestry.arboriculture.worldgen.WorldGenExtendedTree;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenFir;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenGiganteum;
 import dragonshoard.forestry.arboriculture.worldgen.WorldGenGreenheart;
@@ -3089,7 +3089,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
     ) {
         @Override
         public WorldGenBase getWorldGenerator(ITreeGenData tree) {
-            return new WorldGenExtraTree(tree, 5, 3);
+            return new WorldGenExtendedTree(tree, 5, 3);
         }
 
         @Override
@@ -4533,7 +4533,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	    initTrees(false);
 	    initTrees(true);
 
-	    registerExtraTreeMutations();
+	    registerExtendedTreeMutations();
 	    addCitrusToPruneTrees();
 	}
 
@@ -4591,7 +4591,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 	}
 	
 
-private static void registerExtraTreeMutations() {
+private static void registerExtendedTreeMutations() {
     // Citrus mutations
     KeyLime.registerMutation(Cherry, Lemon, 10);
     FingerLime.registerMutation(KeyLime, Lemon, 10);
