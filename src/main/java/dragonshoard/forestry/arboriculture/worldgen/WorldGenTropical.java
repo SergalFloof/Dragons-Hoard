@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenTropical {
 
-    public static class Mango extends WorldGenExtraTree {
+    public static class Mango extends WorldGenExtendedTree {
 
         public Mango(ITreeGenData tree) {
             super(tree, 5, 1);
