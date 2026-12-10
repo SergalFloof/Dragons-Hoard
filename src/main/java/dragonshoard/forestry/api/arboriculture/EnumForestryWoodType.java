@@ -167,15 +167,15 @@ public enum EnumForestryWoodType implements IWoodType {
     @Override
     public String getDoorLowerTexture() {
         return extraTrees
-                ? Constants.EXTRA_TREES_MOD_ID + ":blocks/door.standard.lower"
-                : "forestry:blocks/doors/" + getName() + "_lower";
+                ? Constants.ASSETS + ":block/door.standard.lower"
+                : Constants.ASSETS + ":block/doors/" + getName() + "_lower";
     }
 
     @Override
     public String getDoorUpperTexture() {
         return extraTrees
-                ? Constants.EXTRA_TREES_MOD_ID + ":blocks/door.standard.upper"
-                : "forestry:blocks/doors/" + getName() + "_upper";
+                ? Constants.ASSETS + ":block/door.standard.upper"
+                : Constants.ASSETS + ":block/doors/" + getName() + "_upper";
     }
 
     @Override
@@ -185,7 +185,7 @@ public enum EnumForestryWoodType implements IWoodType {
             if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
                 logName = "eucalyptus";
             }
-            return Constants.EXTRA_TREES_MOD_ID + ":blocks/logs/" + logName + "_bark";
+            return Constants.ASSETS + ":block/logs/" + logName + "_bark";
         }
         return "forestry:blocks/wood/bark." + getName();
     }
@@ -197,7 +197,7 @@ public enum EnumForestryWoodType implements IWoodType {
             if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
                 logName = "eucalyptus";
             }
-            return Constants.EXTRA_TREES_MOD_ID + ":blocks/logs/" + logName + "_trunk";
+            return Constants.ASSETS + ":block/logs/" + logName + "_trunk";
         }
         return "forestry:blocks/wood/heart." + getName();
     }
