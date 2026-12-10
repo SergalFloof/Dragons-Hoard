@@ -23,7 +23,7 @@ public class ItemSoil extends BlockItem {
     public ItemSoil(BlockSoil block) {
         super(block, new Item.Properties());
 
-        this.type = block.getType();
+        this.type = block.getSoilType();
         this.noWeed = block.isWeedKilled();
     }
 

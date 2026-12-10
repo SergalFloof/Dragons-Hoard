@@ -2,13 +2,10 @@ package dragonshoard.forestry.core.models;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Collections;
-
 import javax.annotation.Nullable;
 
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
-import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.blocks.PlantType;
 import dragonshoard.forestry.botany.items.ItemSoil;
@@ -32,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class BotanyItemModel implements BakedModel {
 
     private final BakedModel baseModel;
-    private final Map<ModelResourceLocation, BakedModel> models;
+    private final Map<ResourceLocation, BakedModel> models;
 
     private final ItemOverrides overrides = new ItemOverrides() {
         @Override
@@ -49,19 +46,18 @@ public class BotanyItemModel implements BakedModel {
                 return baseModel;
             }
 
-            ModelResourceLocation location =
+            ResourceLocation location =
                     new ModelResourceLocation(
                             new ResourceLocation(Constants.ASSETS, modelPath),
                             "inventory"
                     );
-
             return models.getOrDefault(location, baseModel);
         }
     };
 
     public BotanyItemModel(
             BakedModel baseModel,
-            Map<ModelResourceLocation, BakedModel> models
+            Map<ResourceLocation, BakedModel> models
     ) {
         this.baseModel = baseModel;
         this.models = models;
@@ -93,7 +89,7 @@ public class BotanyItemModel implements BakedModel {
                 variant = "normal";
             }
 
-            String folder = soil.getType().getSerializedName();
+            String folder = soil.getSoilType().getSerializedName();
 
             if (soil.isWeedKilled()) {
                 folder += "_no_weed";

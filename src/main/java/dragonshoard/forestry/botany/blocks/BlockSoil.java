@@ -372,6 +372,10 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
     public boolean isWeedKilled() {
         return weedKilled;
     }
+    
+    public EnumSoilType getSoilType() {
+        return type;
+    }
 
     /**
      * Forge plant-support hook. Allows Botany flowers and plants to grow
