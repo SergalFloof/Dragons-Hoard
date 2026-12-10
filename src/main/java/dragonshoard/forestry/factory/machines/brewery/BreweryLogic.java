@@ -209,7 +209,7 @@ public class BreweryLogic extends ComponentProcessSetCost
     public String getTooltip() {
         if (this.currentCrafting == null) {
             return Translator.translateToLocal(
-                    "extratrees.machine.brewery.tooltips.empty"
+                    "dragonshoard.forestry.machine.brewery.tooltips.empty"
             );
         }
 
@@ -218,12 +218,12 @@ public class BreweryLogic extends ComponentProcessSetCost
 
         if (output == null) {
             return Translator.translateToLocal(
-                    "extratrees.machine.brewery.tooltips.empty"
+                    "dragonshoard.forestry.machine.brewery.tooltips.empty"
             );
         }
 
         return Translator.translateToLocalFormatted(
-                "extratrees.machine.brewery.tooltips.creating",
+                "dragonshoard.forestry.machine.brewery.tooltips.creating",
                 output.getFluid()
                         .getFluidType()
                         .getDescription()
