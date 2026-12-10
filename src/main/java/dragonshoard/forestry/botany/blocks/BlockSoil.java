@@ -97,17 +97,29 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
      * Stores the soil variant in an ItemStack using modern item NBT.
      */
     public static void applySoilState(
-        ItemStack stack,
-        EnumAcidity acidity,
-        EnumMoisture moisture
-    ) {
-        if (stack.isEmpty()) {
-            return;
-        }
+    	    ItemStack stack,
+    	    EnumAcidity acidity,
+    	    EnumMoisture moisture
+    	) {
+    	    if (stack.isEmpty()) {
+    	        return;
+    	    }
 
-        stack.getOrCreateTag().putString(TAG_ACIDITY, acidity.getSerializedName());
-        stack.getOrCreateTag().putString(TAG_MOISTURE, moisture.getSerializedName());
-    }
+    	    stack.getOrCreateTag().putString(
+    	        TAG_ACIDITY,
+    	        acidity.getSerializedName()
+    	    );
+
+    	    stack.getOrCreateTag().putString(
+    	        TAG_MOISTURE,
+    	        moisture.getSerializedName()
+    	    );
+
+    	    stack.getOrCreateTag().putInt(
+    	        "CustomModelData",
+    	        getMeta(acidity, moisture) + 1
+    	    );
+    	}
 
     public static EnumAcidity getStackAcidity(ItemStack stack) {
         if (!stack.hasTag()) {
@@ -216,40 +228,7 @@ public class BlockSoil extends Block implements IBlockSoil, IItemModelRegister {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void registerModel(Item item, IModelManager manager) {
-        for (EnumAcidity acidity : EnumAcidity.values()) {
-            for (EnumMoisture moisture : EnumMoisture.values()) {
-                String modelName = "";
-
-                if (acidity != EnumAcidity.NEUTRAL) {
-                    modelName += acidity.getSerializedName();
-                }
-
-                if (moisture != EnumMoisture.NORMAL) {
-                    if (!modelName.isEmpty()) {
-                        modelName += "_";
-                    }
-                    modelName += moisture.getSerializedName();
-                }
-
-                if (modelName.isEmpty()) {
-                    modelName = "normal";
-                }
-
-                String identifier = weedKilled
-                    ? type.getSerializedName() + "_no_weed/" + modelName
-                    : type.getSerializedName() + "/" + modelName;
-
-                manager.registerItemModel(
-                    item,
-                    getMeta(acidity, moisture),
-                    identifier
-                );
-            }
-        }
-    }
-
-    public EnumSoilType getType() {
-        return type;
+        manager.registerItemModel(item, 0);
     }
 
     @Override

@@ -542,6 +542,56 @@ public class ProxyClient extends ProxyCommon {
 				Constants.ASSETS,
 				"item/refractory"
 				));
+		// Botany plant item models.
+		String[] plantModels = {
+		    "weeds",
+		    "weeds_long",
+		    "weeds_very_long",
+		    "dead_flower",
+		    "decaying_flower"
+		};
+
+		for (String model : plantModels) {
+		    event.register(
+		            new ResourceLocation(
+		                    Constants.ASSETS,
+		                    "item/" + model
+		            )
+		    );
+		}
+
+		// Botany soil item models.
+		String[] soilFolders = {
+		    "soil",
+		    "loam",
+		    "flowerbed",
+		    "soil_no_weed",
+		    "loam_no_weed",
+		    "flowerbed_no_weed"
+		};
+
+		String[] soilVariants = {
+		    "normal",
+		    "acid",
+		    "acid_damp",
+		    "acid_dry",
+		    "alkaline",
+		    "alkaline_damp",
+		    "alkaline_dry",
+		    "damp",
+		    "dry"
+		};
+
+		for (String folder : soilFolders) {
+		    for (String variant : soilVariants) {
+		        event.register(
+		                new ResourceLocation(
+		                        Constants.ASSETS,
+		                        "item/" + folder + "/" + variant
+		                )
+		        );
+		    }
+		}
 	}
 
 	@SubscribeEvent

@@ -16,6 +16,8 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
+import dragonshoard.forestry.botany.blocks.BlockPlant;
+import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
@@ -25,6 +27,7 @@ import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.renderer.block.BlockModelShaper;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.ModelState;
@@ -326,6 +329,40 @@ public class ModelManager implements IModelManager {
 
         for (ModelEntry entry : customModels) {
             models.put(entry.modelLocation, entry.model);
+        }
+        
+     // Botany item model selectors.
+        for (Object register : itemModelRegisters) {
+            if (!(register instanceof BlockSoil)
+                    && !(register instanceof BlockPlant)) {
+                continue;
+            }
+
+            Item item = getRegisteredItem(register);
+
+            if (item == null || item == Items.AIR) {
+                continue;
+            }
+
+            ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(item);
+
+            if (itemKey == null) {
+                continue;
+            }
+
+            ModelResourceLocation rootLocation =
+                    new ModelResourceLocation(itemKey, "inventory");
+
+            BakedModel baseModel = models.get(rootLocation);
+
+            if (baseModel == null) {
+                continue;
+            }
+
+            models.put(
+                    rootLocation,
+                    new BotanyItemModel(baseModel, models)
+            );
         }
         
         WoodModelBaker.bakeModels(event);

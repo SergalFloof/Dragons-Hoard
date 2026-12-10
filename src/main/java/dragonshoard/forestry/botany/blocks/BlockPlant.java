@@ -59,15 +59,7 @@ public class BlockPlant extends BushBlock implements IItemModelRegister {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void registerModel(Item item, IModelManager manager) {
-        for (int i = 0; i < PlantType.values().length; i++) {
-            PlantType type = PlantType.values()[i];
-            manager.registerItemModel(
-                    item,
-                    i,
-                    Constants.ASSETS,
-                    type.getSerializedName()
-            );
-        }
+        manager.registerItemModel(item, 0);
     }
 
     @Override
