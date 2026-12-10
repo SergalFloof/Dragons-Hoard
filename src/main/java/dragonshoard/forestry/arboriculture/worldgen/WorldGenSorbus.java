@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenSorbus {
 
-    public static class Whitebeam extends WorldGenExtraTree {
+    public static class Whitebeam extends WorldGenExtendedTree {
 
         public Whitebeam(ITreeGenData tree) {
             super(tree, 5, 3);
@@ -49,7 +49,7 @@ public class WorldGenSorbus {
         }
     }
 
-    public static class Rowan extends WorldGenExtraTree {
+    public static class Rowan extends WorldGenExtendedTree {
 
         public Rowan(ITreeGenData tree) {
             super(tree, 5, 3);
@@ -82,7 +82,7 @@ public class WorldGenSorbus {
         }
     }
 
-    public static class ServiceTree extends WorldGenExtraTree {
+    public static class ServiceTree extends WorldGenExtendedTree {
 
         public ServiceTree(ITreeGenData tree) {
             super(tree, 8, 6);
