@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class WorldGenEucalyptus {
 
-    public static class SwampGum extends WorldGenExtraTree {
+    public static class SwampGum extends WorldGenExtendedTree {
 
         public SwampGum(ITreeGenData tree) {
             super(tree, 14, 3);
@@ -63,7 +63,7 @@ public class WorldGenEucalyptus {
         }
     }
 
-    public static class RoseGum extends WorldGenExtraTree {
+    public static class RoseGum extends WorldGenExtendedTree {
 
         public RoseGum(ITreeGenData tree) {
             super(tree, 9, 3);
@@ -99,7 +99,7 @@ public class WorldGenEucalyptus {
         }
     }
 
-    public static class RainbowGum extends WorldGenExtraTree {
+    public static class RainbowGum extends WorldGenExtendedTree {
 
         public RainbowGum(ITreeGenData tree) {
             super(tree, 7, 3);
