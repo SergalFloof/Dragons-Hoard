@@ -67,29 +67,7 @@ public class TextureManagerForestry implements ITextureManager {
 	 * block atlas. These assets predate the modern textures/block directory,
 	 * so model references alone do not make them atlas sources in 1.20.1.
 	 */
-	@SubscribeEvent
-	public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
-		if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-			return;
-		}
-
-		String[] alvearyTextures = {
-				"alveary_frame_side", "alveary_frame_top",
-				"alveary_hatchery_side", "alveary_hatchery_top",
-				"alveary_lighting_side", "alveary_lighting_top",
-				"alveary_mutator_side", "alveary_mutator_top",
-				"alveary_rainshield_side", "alveary_rainshield_top",
-				"alveary_stimulator_side", "alveary_stimulator_top",
-				"alveary_transmission_side", "alveary_transmission_top"
-		};
-
-		for (String texture : alvearyTextures) {
-			event.addSprite(new ResourceLocation(
-					Constants.ASSETS,
-					"tile/alveary/" + texture
-			));
-		}
-	}
+	
 
 	private static String[] getDefaultIconNames() {
 		return new String[] {
