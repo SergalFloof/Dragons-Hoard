@@ -4120,5 +4120,21 @@
   "item.forestry.fruits.gooseberry": "Gooseberry",
   "item.forestry.fruits.golden_raspberry": "Golden Raspberry",
   "item.forestry.fruits.sand_pear": "Sand Pear",
-  "item.forestry.fruits.papayimar": "Papayimar"
+  "item.forestry.fruits.papayimar": "Papayimar",
+  "genetics.item.database.master.name": "Master Gene Database",
+  "genetics.item.database.name": "Gene Database",
+  "genetics.item.gene.empty": "No charges remaining",
+  "genetics.item.gene.charge": "charge",
+  "genetics.item.gene.charges": "charges",
+  "genetics.item.gene.serum": "Serum",
+  "genetics.item.gene.serum.corrupted": "Corrupted Serum",
+  "genetics.item.gene.serum.array": "Serum Array",
+  "genetics.item.gene.serum.array.corrupted": "Corrupted Serum Array",
+  "genetics.machine.sequencer": "Sequencer",
+  "genetics.machine.sequencer.texts.sequenced.by": "Sequenced by %s",
+  "genetics.machine.sequencer.texts.userless": "Not yet sequenced",
+  "genetics.machine.sequencer.tooltips.slots.unsequenced.dna": "Unsequenced DNA",
+  "genetics.machine.polymeriser.tooltips.slots.unfilled": "Unfilled Serum",
+  "genetics.machine.isolator": "Isolator",
+  "genetics.gui.analyst.biology.mcDays": "%s Minecraft days"
 }
