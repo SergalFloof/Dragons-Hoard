@@ -4447,5 +4447,19 @@
   "dragonshoard.forestry.item.field_kit.paper.one": "%s sheet of paper",
   "dragonshoard.forestry.item.field_kit.paper.many": "%s sheets of paper",
   "item.forestry.field_kit": "Field Kit",
-  "dragonshoard.forestry.machine.unnamed": "Unnamed Machine"
+  "dragonshoard.forestry.machine.unnamed": "Unnamed Machine",
+  "dragonshoard.forestry.gui.compartment.tab_help.title": "Compartment Tab",
+  "dragonshoard.forestry.gui.compartment.tab_help.description": "Tabs that divide the inventory into sections. Each one can be labelled separately.",
+  "dragonshoard.forestry.gui.compartment.properties": "Tab Properties",
+  "dragonshoard.forestry.gui.compartment.properties_help": "The label, colour and icon of the tab can be altered here. Clicking on the icon with a held item will change it.",
+  "dragonshoard.forestry.gui.compartment.tab_name_label": "Tab Name:",
+  "dragonshoard.forestry.gui.compartment.tab_icon_label": "Tab Icon:",
+  "dragonshoard.forestry.gui.compartment.current_tab_icon": "Icon for Current Tab",
+  "dragonshoard.forestry.gui.compartment.change_icon_help": "Click here with an item to change",
+  "dragonshoard.forestry.gui.compartment.color_label": "Colour:",
+  "dragonshoard.forestry.gui.compartment.color_selector": "Colour Selector",
+  "dragonshoard.forestry.gui.compartment.color_help": "Select a colour to highlight the current tab",
+  "dragonshoard.forestry.gui.compartment.search": "Search",
+  "dragonshoard.forestry.gui.compartment.search_help": "Clicking this will open the Search dialog. This allows you to search the inventory for specific items.",
+  "dragonshoard.forestry.gui.compartment.title": "Compartment"
 }
