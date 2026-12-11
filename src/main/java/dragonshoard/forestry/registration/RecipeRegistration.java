@@ -8,6 +8,8 @@ import dragonshoard.forestry.decor.multifence.MultiFenceRecipeEmbedded;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSize;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSolid;
 import dragonshoard.forestry.botany.recipes.CeramicTileRecipe;
+import dragonshoard.forestry.botany.recipes.ClayRecipe;
+import dragonshoard.forestry.botany.recipes.PigmentBlackRecipe;
 import dragonshoard.forestry.botany.recipes.StainedGlassRecipe;
 
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -46,6 +48,18 @@ public final class RecipeRegistration {
             RECIPE_SERIALIZERS.register(
                     "botany_stained_glass",
                     () -> new SimpleCraftingRecipeSerializer<>(StainedGlassRecipe::new)
+            );
+
+    public static final RegistryObject<RecipeSerializer<ClayRecipe>> BOTANY_CLAY =
+            RECIPE_SERIALIZERS.register(
+                    "botany_clay",
+                    () -> new SimpleCraftingRecipeSerializer<>(ClayRecipe::new)
+            );
+
+    public static final RegistryObject<RecipeSerializer<PigmentBlackRecipe>> BOTANY_PIGMENT_BLACK =
+            RECIPE_SERIALIZERS.register(
+                    "botany_pigment_black",
+                    () -> new SimpleCraftingRecipeSerializer<>(PigmentBlackRecipe::new)
             );
     
     public static final RegistryObject<RecipeSerializer<MultiFenceRecipeSize>> MULTIFENCE_SIZE =
