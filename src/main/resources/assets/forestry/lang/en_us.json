@@ -2797,7 +2797,7 @@
   "dragonshoard.forestry.gui.breedingmessage.branch": "Branch Discovered",
   "dragonshoard.forestry.gui.breedingmessage.epithet": "Epithet Gained",
   "dragonshoard.forestry.item.container.capsule": "Capsule",
-  "dragonshoard.forestry.item.container.refractory": "Capsule",
+  "dragonshoard.forestry.item.container.refractory": "Refractory Capsule",
   "dragonshoard.forestry.item.container.can": "Can",
   "dragonshoard.forestry.item.container.bucket": "Bucket",
   "dragonshoard.forestry.item.container.glass": "Bottle",
@@ -4315,5 +4315,12 @@
   "botany.description.flowerAlthea": "A althea flower species.",
   "botany.description.flowerPenstemon": "A penstemon flower species.",
   "botany.description.flowerDelphinium": "A delphinium flower species.",
-  "botany.description.flowerHollyhock": "A hollyhock flower species."
+  "botany.description.flowerHollyhock": "A hollyhock flower species.",
+  "genetics.item.sequence.0": "0 charges remaining",
+  "genetics.item.sequence.1": "1 charge remaining",
+  "genetics.item.sequence.2": "2 charges remaining",
+  "genetics.item.sequence.3": "3 charges remaining",
+  "genetics.item.sequence.4": "4 charges remaining",
+  "genetics.item.sequence.5": "5 charges remaining",
+  "dragonshoard.forestry.item.container.jar": "Jar"
 }
