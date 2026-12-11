@@ -61,7 +61,7 @@ public class ItemAnalyst extends Item implements IGuiItem, IItemModelRegister {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal("Analyst");
+        return Component.translatable("genetics.item.analyst.name");
     }
 
     @OnlyIn(Dist.CLIENT)
