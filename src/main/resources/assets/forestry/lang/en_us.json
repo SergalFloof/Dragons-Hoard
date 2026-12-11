@@ -4136,5 +4136,14 @@
   "genetics.machine.sequencer.tooltips.slots.unsequenced.dna": "Unsequenced DNA",
   "genetics.machine.polymeriser.tooltips.slots.unfilled": "Unfilled Serum",
   "genetics.machine.isolator": "Isolator",
-  "genetics.gui.analyst.biology.mcDays": "%s Minecraft days"
+  "genetics.gui.analyst.biology.mcDays": "%s Minecraft days",
+  "genetics.item.sequence.name": "Gene Sequence",
+  "genetics.item.sequence.corrupted.name": "Corrupted Gene Sequence",
+  "genetics.item.sequence.unknown": "Unknown",
+  "genetics.item.sequence.unsequenced": "Not sequenced",
+  "genetics.item.sequence.partially": "Partially sequenced: %s",
+  "genetics.item.sequence.sequenced": "Fully sequenced",
+  "genetics.machine.polymeriser": "Polymeriser",
+  "genetics.machine.polymeriser.tooltips.logic.gene": "Processing one gene",
+  "genetics.machine.polymeriser.tooltips.logic.genes": "Processing %s genes"
 }
