@@ -37,7 +37,7 @@ public class ItemPunnettSquare extends Item implements IItemModelRegister {
 
     @Override
     public Component getName(ItemStack itemStack) {
-        return Component.literal("Punnett Square");
+        return Component.translatable("genetics.item.punnett_square.name");
     }
 
     @Override
