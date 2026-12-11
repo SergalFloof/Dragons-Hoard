@@ -21,6 +21,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -40,6 +42,15 @@ public class BlockStainedGlass extends BlockMetadata
             .sound(SoundType.GLASS)
             .noOcclusion()
         );
+    }
+
+    /**
+     * Stained glass must use the translucent render layer.
+     */
+    @Override
+    public void registerStateMapper() {
+        super.registerStateMapper();
+        ItemBlockRenderTypes.setRenderLayer(this, RenderType.translucent());
     }
 
     @Override
