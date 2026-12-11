@@ -476,7 +476,8 @@ public final class ItemRegistration {
     // Ceramic materials are intentionally disabled and are not registered.
     public static final RegistryObject<ItemClay> BOTANY_CLAY = null;
 
-    public static final RegistryObject<ItemPigment> BOTANY_PIGMENT = null;
+    public static final RegistryObject<ItemPigment> BOTANY_PIGMENT =
+            register("pigment", ItemPigment::new);
 
     public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC = null;
     
