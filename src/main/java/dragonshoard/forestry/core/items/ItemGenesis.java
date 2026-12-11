@@ -91,6 +91,6 @@ public class ItemGenesis extends ItemCore implements IGuiHandlerItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal("Genesis");
+        return Component.translatable("item.forestry.genesis");
     }
 }
