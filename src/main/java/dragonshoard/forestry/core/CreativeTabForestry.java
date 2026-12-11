@@ -358,6 +358,12 @@ public final class CreativeTabForestry {
 								}
 
 								// Colored stained glass.
+							} else if (registeredItem instanceof ItemPigment) {
+								for (EnumFlowerColor color : EnumFlowerColor.values()) {
+									ItemStack stack = new ItemStack(registeredItem);
+									stack.setDamageValue(color.ordinal());
+									output.accept(stack);
+									}
 							} else if (registeredItem instanceof ItemStainedGlass) {
 								for (EnumFlowerColor color : EnumFlowerColor.values()) {
 									ItemStack stack = new ItemStack(registeredItem);
@@ -667,6 +673,7 @@ public final class CreativeTabForestry {
 
 	private static boolean belongsInBotany(String name) {
 		return name.equals("stained")
+				|| name.equals("pigment")
 				|| name.equals("botany_database")
 				|| name.equals("soil_meter")
 				|| name.startsWith("trowel_")
