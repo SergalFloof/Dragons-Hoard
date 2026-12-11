@@ -4446,5 +4446,6 @@
   "dragonshoard.forestry.item.field_kit.no_paper": "No paper",
   "dragonshoard.forestry.item.field_kit.paper.one": "%s sheet of paper",
   "dragonshoard.forestry.item.field_kit.paper.many": "%s sheets of paper",
-  "item.forestry.field_kit": "Field Kit"
+  "item.forestry.field_kit": "Field Kit",
+  "dragonshoard.forestry.machine.unnamed": "Unnamed Machine"
 }
