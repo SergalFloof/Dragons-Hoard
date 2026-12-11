@@ -9,6 +9,7 @@ import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.core.blocks.IMultipassBlock;
+import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
@@ -46,7 +47,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class BlockCeramicBrick extends Block implements IItemModelRegister, IMultipassBlock<CeramicBrickPair>, ISpriteRegister, IStateMapperRegister {
+public class BlockCeramicBrick extends Block implements IItemModelRegister, IMultipassBlock<CeramicBrickPair>, ISpriteRegister, IStateMapperRegister, IColoredBlock {
 
     public static final EnumProperty<CeramicBrickType> TYPE =
             EnumProperty.create("type", CeramicBrickType.class);
@@ -220,13 +221,13 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister, IMul
                 : pair.getType();
         TextureAtlasSprite[] sprites = type.getSprites();
 
-        if (sprites == null || pass < 0 || pass >= sprites.length) {
+        if (sprites == null || pass >= sprites.length) {
             return net.minecraft.client.Minecraft.getInstance()
                     .getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
                     .apply(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation());
         }
 
-        return sprites[pass];
+        return sprites[Math.max(0, pass)];
     }
 
     @Override
@@ -263,27 +264,23 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister, IMul
     	);
     }
 
+    @Override
     @OnlyIn(Dist.CLIENT)
-    public int getTintColor(
+    public int colorMultiplier(
             BlockState state,
-            @Nullable BlockGetter level,
+            @Nullable net.minecraft.world.level.BlockAndTintGetter level,
             @Nullable BlockPos pos,
             int tintIndex
     ) {
         if (level != null && pos != null
                 && level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
-
             if (tintIndex == 1) {
-                return ceramic.getColorFirst()
-                        .getFlowerColorAllele().getColor(false);
+                return ceramic.getColorFirst().getFlowerColorAllele().getColor(false);
             }
-
             if (tintIndex == 2) {
-                return ceramic.getColorSecond()
-                        .getFlowerColorAllele().getColor(false);
+                return ceramic.getColorSecond().getFlowerColorAllele().getColor(false);
             }
         }
-
         return 0xFFFFFF;
     }
-}
+}}
