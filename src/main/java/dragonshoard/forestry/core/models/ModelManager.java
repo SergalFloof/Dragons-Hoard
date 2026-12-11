@@ -395,17 +395,6 @@ public class ModelManager implements IModelManager {
             }
         }
         
-        ModelPathDiagnostics.logMessage(
-                "CERAMIC FINAL BAKE CHECK: "
-                + "BLOCK MODEL: "
-                + models.containsKey(new ModelResourceLocation(
-                        BuiltInRegistries.BLOCK.getKey(
-                                BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
-                        ),
-                        "inventory"
-                ))
-        );
-
         for (ModelEntry entry : customModels) {
             models.put(entry.modelLocation, entry.model);
         }
