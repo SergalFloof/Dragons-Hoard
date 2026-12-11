@@ -46,6 +46,20 @@ public final class Translator {
 	}
 
 	/**
+	 * Returns a localized translation without applying String.format.
+	 * Use this for translation strings that contain literal placeholders
+	 * such as %SPECIES or %TYPE.
+	 */
+	public static String translateToLocalUnformatted(String key) {
+		String translation = DistExecutor.unsafeCallWhenOn(
+				Dist.CLIENT,
+				() -> () -> ClientTranslator.translateUnformatted(key)
+				);
+
+		return translation != null ? translation : key;
+	}
+
+	/**
 	 * Returns a localized translation with formatting arguments.
 	 */
 	public static String translateToLocalFormatted(
@@ -146,6 +160,10 @@ public final class Translator {
 
 		private static String translate(String key) {
 			return net.minecraft.client.resources.language.I18n.get(key);
+		}
+
+		private static String translateUnformatted(String key) {
+			return net.minecraft.locale.Language.getInstance().getOrDefault(key);
 		}
 
 		private static boolean hasTranslation(String key) {
