@@ -4430,5 +4430,13 @@
   "item.forestry.factory_misc.grain_roasted": "Roasted Grain",
   "item.forestry.factory_misc.glass_fitting": "Glass Fitting",
   "for.gui.database.tab.analyze.name": "Analyze",
-  "for.gui.imprinter.name": "Genetic Imprinter"
+  "for.gui.imprinter.name": "Genetic Imprinter",
+  "dragonshoard.forestry.gui.alveary.mutagens": "Possible Mutagens:",
+  "dragonshoard.forestry.gui.alveary.multiplier": "Multiplier: %s",
+  "dragonshoard.forestry.gui.alveary.energy": "Energy: %s / %s RF",
+  "dragonshoard.forestry.gui.compartment.tab_name": "Tab name",
+  "dragonshoard.forestry.gui.compartment.apply": "Apply",
+  "dragonshoard.forestry.gui.compartment.icon": "Icon",
+  "dragonshoard.forestry.gui.compartment.color": "Color",
+  "dragonshoard.forestry.gui.compartment.inventory": "Inventory"
 }
