@@ -466,6 +466,11 @@ public class Forestry {
 						BlockRegistration.BEE_COMBS_1.get(),
 						RenderType.cutout()
 						);
+				// Botany stained glass uses the translucent render layer.
+				ItemBlockRenderTypes.setRenderLayer(
+						BlockRegistration.BOTANY_STAINED_GLASS.get(),
+						RenderType.translucent()
+						);
 				ItemBlockRenderTypes.setRenderLayer(
 				        BlockHedgeRegistration.HEDGE.get(),
 				        RenderType.cutout()
