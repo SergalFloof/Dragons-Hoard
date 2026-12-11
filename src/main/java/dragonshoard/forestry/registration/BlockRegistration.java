@@ -821,17 +821,17 @@ public final class BlockRegistration {
 			 * Botany
 			 * ========================================================= */
 
-			// Ceramic blocks are intentionally disabled. Keep the references
-			// null so the dormant ceramic implementation still compiles without
-			// adding these blocks to the registry.
-			public static final RegistryObject<BlockCeramic> BOTANY_CERAMIC = null;
+			public static final RegistryObject<BlockCeramic> BOTANY_CERAMIC =
+                    BLOCKS.register("ceramic", BlockCeramic::new);
 
-			public static final RegistryObject<BlockCeramicPatterned> BOTANY_CERAMIC_PATTERN = null;
+            public static final RegistryObject<BlockCeramicPatterned> BOTANY_CERAMIC_PATTERN =
+                    BLOCKS.register("ceramic_tile", BlockCeramicPatterned::new);
 
-			public static final RegistryObject<BlockStainedGlass> BOTANY_STAINED_GLASS =
-			        BLOCKS.register("stained", BlockStainedGlass::new);
+            public static final RegistryObject<BlockStainedGlass> BOTANY_STAINED_GLASS =
+                    BLOCKS.register("stained", BlockStainedGlass::new);
 
-			public static final RegistryObject<BlockCeramicBrick> BOTANY_CERAMIC_BRICK = null;
+            public static final RegistryObject<BlockCeramicBrick> BOTANY_CERAMIC_BRICK =
+                    BLOCKS.register("ceramic_brick", BlockCeramicBrick::new);
 
 			public static final RegistryObject<BlockFlower> BOTANY_FLOWER =
 			        BLOCKS.register("flower", BlockFlower::new);
