@@ -631,7 +631,7 @@ public final class CreativeTabForestry {
 				&& !(belongsInLepidopterology(name) && LEPIDOPTEROLOGY_ENABLED)
 				&& !belongsInGenetics(name)
 				&& !belongsInBotany(name)
-				&& !belongsInCeramics(name)
+				//&& !belongsInCeramics(name)
 				&& !belongsInCarpentry(name);
 	}
 
