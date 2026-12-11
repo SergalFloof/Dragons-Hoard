@@ -23,6 +23,7 @@ import net.minecraftforge.client.model.data.ModelData;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickPair;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.forestry.botany.tile.TileCeramicBrick;
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.core.config.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -33,6 +34,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -47,7 +50,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class BlockCeramicBrick extends Block implements IItemModelRegister, IMultipassBlock<CeramicBrickPair>, ISpriteRegister, IStateMapperRegister, IColoredBlock {
+public class BlockCeramicBrick extends Block implements EntityBlock, IItemModelRegister, IMultipassBlock<CeramicBrickPair>, ISpriteRegister, IStateMapperRegister, IColoredBlock {
 
     public static final EnumProperty<CeramicBrickType> TYPE =
             EnumProperty.create("type", CeramicBrickType.class);
@@ -60,6 +63,16 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister, IMul
 
         registerDefaultState(
                 stateDefinition.any().setValue(TYPE, CeramicBrickType.TILE)
+        );
+    }
+
+    @Override
+    @Nullable
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TileCeramicBrick(
+                BlockEntityRegistration.TILE_CERAMIC_BRICK.get(),
+                pos,
+                state
         );
     }
 
