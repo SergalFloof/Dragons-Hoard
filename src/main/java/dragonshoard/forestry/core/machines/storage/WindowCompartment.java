@@ -30,6 +30,7 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotArray;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlTabIcon;
 import dragonshoard.forestry.core.machines.transfer.TransferRequest;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
+import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.gui.window.Panel;
 import dragonshoard.forestry.core.gui.window.WindowMachine;
@@ -124,8 +125,8 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
         );
 
         final String[] tabHelp = {
-                "Compartment Tab",
-                "Tabs that divide the inventory into sections. Each one can be labelled separately."
+                Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_help.title"),
+                Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_help.description")
         };
 
         tab.addHelp(tabHelp);
@@ -252,13 +253,12 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 Alignment.LEFT
         );
 
-        slide.setLabel("Tab Properties");
+        slide.setLabel(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.properties"));
         slide.setSlide(false);
-        slide.addHelp("Tab Properties");
-        slide.addHelp(
-                "The label, colour and icon of the Tab can be altered here. " +
-                "Clicking on the icon with a held item will change it."
-        );
+        slide.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.properties"));
+        slide.addHelp(Translator.translateToLocal(
+                "dragonshoard.forestry.gui.compartment.properties_help"
+        ));
 
         final Panel tabPropertyPanel = new Panel(
                 slide,
@@ -271,7 +271,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
         int y2 = 4;
 
-        new ControlText(tabPropertyPanel, new Point(4, y2), "Tab Name:");
+        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_name_label"));
 
         final Panel parent = tabPropertyPanel;
         final int x2 = 4;
@@ -297,7 +297,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
         y2 += 20;
 
-        new ControlText(tabPropertyPanel, new Point(4, y2), "Tab Icon: ");
+        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_icon_label"));
 
         this.tabIcon = new ControlItemDisplay(
                 tabPropertyPanel,
@@ -334,12 +334,12 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 EnumColor.WHITE
         );
 
-        this.tabIcon.addHelp("Icon for Current Tab");
-        this.tabIcon.addHelp("Click here with an item to change");
+        this.tabIcon.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.current_tab_icon"));
+        this.tabIcon.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.change_icon_help"));
 
         y2 += 20;
 
-        new ControlText(tabPropertyPanel, new Point(4, y2), "Colour: ");
+        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.forestry.gui.compartment.color_label"));
 
         final int cw = 8;
 
@@ -372,8 +372,8 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 WindowCompartment.this.sendClientAction("comp-change-tab", nbt);
             });
 
-            color.addHelp("Colour Selector");
-            color.addHelp("Select a colour to highlight the current tab");
+            color.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.color_selector"));
+            color.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.color_help"));
         }
 
         y2 += 20;
@@ -385,11 +385,12 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 compartmentPageHeight
         );
 
-        searchButton.addHelp("Search Button");
-        searchButton.addHelp(
-                "Clicking this will open the Search dialog. " +
-                "This allows you to search the inventory for specific items."
-        );
+        searchButton.addHelp(Translator.translateToLocal(
+                "dragonshoard.forestry.gui.compartment.search"
+        ));
+        searchButton.addHelp(Translator.translateToLocal(
+                "dragonshoard.forestry.gui.compartment.search_help"
+        ));
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -428,7 +429,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
     @Override
     public String getTitle() {
-        return "Compartment";
+        return Translator.translateToLocal("dragonshoard.forestry.gui.compartment.title");
     }
 
     @Override
@@ -551,7 +552,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                     compartmentPageHeight,
                     64,
                     16,
-                    "Search"
+                    Translator.translateToLocal("dragonshoard.forestry.gui.compartment.search")
             );
 
             this.windowCompartment = windowCompartment;
