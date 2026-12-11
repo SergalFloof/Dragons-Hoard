@@ -32,6 +32,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.api.core.IModelBakerModel;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 
 /**
  * A model baker to make custom block models with more than one texture layer.
@@ -178,6 +179,14 @@ public final class ModelBaker implements IModelBaker {
             .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
             .apply(MissingTextureAtlasSprite.getLocation());
 
+        ModelPathDiagnostics.logMessage(
+                "MODEL BAKER ADD FACE"
+                + " | FACE: " + facing
+                + " | TINT: " + colorIndex
+                + " | SPRITE: " + (sprite == null ? "NULL" : sprite.contents().name())
+                + " | MISSING SPRITE: " + (sprite == missingSprite)
+        );
+
         if (sprite != missingSprite) {
             faces.add(new ModelBakerFace(facing, colorIndex, sprite));
         }
@@ -233,6 +242,14 @@ public final class ModelBaker implements IModelBaker {
         for (Pair<BlockState, BakedModel> bakedModel : bakedModelsPost) {
             currentModel.addModelQuadsPost(bakedModel);
         }
+
+        ModelPathDiagnostics.logMessage(
+                "MODEL BAKER FINISHED"
+                + " | ITEM: " + flip
+                + " | GENERATED FACES: " + faces.size()
+                + " | PRE MODELS: " + bakedModels.size()
+                + " | POST MODELS: " + bakedModelsPost.size()
+        );
 
         return currentModel;
     }
