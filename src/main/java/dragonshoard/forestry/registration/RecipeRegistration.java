@@ -29,8 +29,11 @@ public final class RecipeRegistration {
                     "mating",
                     () -> new SimpleCraftingRecipeSerializer<>(MatingRecipe::new)
             );
-    // Ceramic-related recipe serializers are intentionally disabled.
-    public static final RegistryObject<RecipeSerializer<PigmentRecipe>> BOTANY_PIGMENT = null;
+    public static final RegistryObject<RecipeSerializer<PigmentRecipe>> BOTANY_PIGMENT =
+            RECIPE_SERIALIZERS.register(
+                    "pigment",
+                    () -> new SimpleCraftingRecipeSerializer<>(PigmentRecipe::new)
+            );
 
     public static final RegistryObject<RecipeSerializer<CeramicTileRecipe>> BOTANY_CERAMIC_TILE = null;
     
