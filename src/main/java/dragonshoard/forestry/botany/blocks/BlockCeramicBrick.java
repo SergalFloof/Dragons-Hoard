@@ -13,7 +13,6 @@ import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
-import dragonshoard.forestry.api.core.IModelBaker;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
