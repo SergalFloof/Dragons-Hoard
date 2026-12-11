@@ -27,7 +27,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.debug.BotanyModelDebug;
 import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.items.IColoredItem;
-
+import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
@@ -394,6 +394,17 @@ public class ModelManager implements IModelManager {
                 models.put(entry.itemModelLocation, entry.model);
             }
         }
+        
+        ModelPathDiagnostics.logMessage(
+                "CERAMIC FINAL BAKE CHECK: "
+                + "BLOCK MODEL: "
+                + models.containsKey(new ModelResourceLocation(
+                        BuiltInRegistries.BLOCK.getKey(
+                                BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
+                        ),
+                        "inventory"
+                ))
+        );
 
         for (ModelEntry entry : customModels) {
             models.put(entry.modelLocation, entry.model);

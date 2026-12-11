@@ -18,10 +18,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
+
+@Mod.EventBusSubscriber(
+        modid = Constants.MOD_ID,
+        bus = Mod.EventBusSubscriber.Bus.MOD,
+        value = Dist.CLIENT
+)
 
 public class CeramicDesignSystem implements IDesignSystem {
 
@@ -77,31 +86,82 @@ public class CeramicDesignSystem implements IDesignSystem {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void registerSprites() {
-		ModelPathDiagnostics.logMessage("CERAMIC SPRITE REGISTRATION STARTED");
-		var textureAtlas = Minecraft.getInstance()
-				.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+	    ModelPathDiagnostics.logMessage(
+	            "CERAMIC SPRITE REGISTRATION STARTED"
+	    );
 
-		for (EnumPattern pattern : EnumPattern.values()) {
-			String patternName = pattern.toString().toLowerCase();
+	    for (EnumPattern pattern : EnumPattern.values()) {
+	        String patternName = pattern.toString().toLowerCase();
 
-			ResourceLocation primaryLocation = new ResourceLocation(
-					getModId(),
-					getTexturePath() + "/" + patternName + ".0"
-					);
+	        ResourceLocation primaryLocation = new ResourceLocation(
+	                getModId(),
+	                getTexturePath() + "/" + patternName + ".0"
+	        );
 
-			ResourceLocation secondaryLocation = new ResourceLocation(
-					getModId(),
-					getTexturePath() + "/" + patternName + ".1"
-					);
+	        ResourceLocation secondaryLocation = new ResourceLocation(
+	                getModId(),
+	                getTexturePath() + "/" + patternName + ".1"
+	        );
 
+	        ModelPathDiagnostics.logSprite(primaryLocation);
+	        ModelPathDiagnostics.logSprite(secondaryLocation);
+	    }
+	}
+	
+	@SubscribeEvent
+	public static void onTextureStitchPost(
+	        TextureStitchEvent.Post event
+	) {
+	    if (!TextureAtlas.LOCATION_BLOCKS.equals(
+	            event.getAtlas().location())) {
+	        return;
+	    }
 
-			ModelPathDiagnostics.logSprite(primaryLocation);
-			ModelPathDiagnostics.logSprite(secondaryLocation);
+	    TextureAtlas atlas = event.getAtlas();
 
+	    ModelPathDiagnostics.logMessage(
+	            "CERAMIC SPRITES RESOLVED AFTER ATLAS STITCH"
+	    );
 
-			primary.put(pattern.getIndex(), textureAtlas.apply(primaryLocation));
-			secondary.put(pattern.getIndex(), textureAtlas.apply(secondaryLocation));
-		}
+	    for (EnumPattern pattern : EnumPattern.values()) {
+	        String patternName = pattern.toString().toLowerCase();
+
+	        ResourceLocation primaryLocation = new ResourceLocation(
+	                Constants.ASSETS,
+	                "block/ceramic/" + patternName + ".0"
+	        );
+
+	        ResourceLocation secondaryLocation = new ResourceLocation(
+	                Constants.ASSETS,
+	                "block/ceramic/" + patternName + ".1"
+	        );
+
+	        TextureAtlasSprite primarySprite =
+	                atlas.getSprite(primaryLocation);
+
+	        TextureAtlasSprite secondarySprite =
+	                atlas.getSprite(secondaryLocation);
+
+	        instance.primary.put(
+	                pattern.getIndex(),
+	                primarySprite
+	        );
+
+	        instance.secondary.put(
+	                pattern.getIndex(),
+	                secondarySprite
+	        );
+
+	        ModelPathDiagnostics.logMessage(
+	                "CERAMIC SPRITE CHECK: " + patternName
+	                + " | PRIMARY REQUESTED: " + primaryLocation
+	                + " | PRIMARY RETURNED: "
+	                + primarySprite.contents().name()
+	                + " | SECONDARY REQUESTED: " + secondaryLocation
+	                + " | SECONDARY RETURNED: "
+	                + secondarySprite.contents().name()
+	        );
+	    }
 	}
 
 	public String getModId() {
