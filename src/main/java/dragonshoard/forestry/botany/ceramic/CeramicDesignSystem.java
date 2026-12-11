@@ -112,12 +112,26 @@ public class CeramicDesignSystem implements IDesignSystem {
 	public static void onTextureStitchPost(
 	        TextureStitchEvent.Post event
 	) {
-	    if (!TextureAtlas.LOCATION_BLOCKS.equals(
-	            event.getAtlas().location())) {
+	    TextureAtlas atlas = event.getAtlas();
+	    ResourceLocation atlasLocation = atlas.location();
+
+	    ModelPathDiagnostics.logMessage(
+	            "CERAMIC TEXTURE STITCH POST EVENT FIRED"
+	            + " | ATLAS: " + atlasLocation
+	    );
+
+	    if (!TextureAtlas.LOCATION_BLOCKS.equals(atlasLocation)) {
+	        ModelPathDiagnostics.logMessage(
+	                "CERAMIC TEXTURE STITCH POST IGNORED"
+	                + " | EXPECTED ATLAS: " + TextureAtlas.LOCATION_BLOCKS
+	                + " | RECEIVED ATLAS: " + atlasLocation
+	        );
 	        return;
 	    }
 
-	    TextureAtlas atlas = event.getAtlas();
+	    ModelPathDiagnostics.logMessage(
+	            "CERAMIC BLOCK ATLAS STITCH POST CONFIRMED"
+	    );
 
 	    ModelPathDiagnostics.logMessage(
 	            "CERAMIC SPRITES RESOLVED AFTER ATLAS STITCH"
