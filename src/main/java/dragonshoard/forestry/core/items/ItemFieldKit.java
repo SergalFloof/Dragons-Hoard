@@ -129,6 +129,6 @@ public class ItemFieldKit extends ItemCore implements IGuiHandlerItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal("Field Kit");
+        return Component.translatable("item.forestry.field_kit");
     }
 }
