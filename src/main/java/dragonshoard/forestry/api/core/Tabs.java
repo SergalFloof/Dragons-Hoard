@@ -12,5 +12,7 @@ public class Tabs {
 	public static CreativeModeTab tabArboriculture;
 	public static CreativeModeTab tabLepidopterology;
 	public static CreativeModeTab tabBotany;
+	public static CreativeModeTab tabCeramics;
 	public static CreativeModeTab tabGenetics;
+	public static CreativeModeTab tabCarpentry;
 }
