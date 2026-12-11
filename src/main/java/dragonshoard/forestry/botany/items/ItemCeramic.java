@@ -26,11 +26,13 @@ public class ItemCeramic extends BlockItem implements IColoredItem {
     public Component getName(ItemStack stack) {
         EnumFlowerColor color = EnumFlowerColor.get(stack.getDamageValue());
 
+        String colorName = Translator.translateToLocal(
+                "botany.color." + color.getSerializedName()
+        );
+
         return Component.literal(
-        		Translator.translateToLocalFormatted(
-                "botany.ceramic.name",
-                Translator.translateToLocal("botany.color." + color.getSerializedName())
-            )
+                Translator.translateToLocalUnformatted("botany.ceramic.name")
+                        .replace("%s", colorName)
         );
     }
 }
