@@ -5,6 +5,20 @@ package dragonshoard.forestry.botany.blocks;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.api.core.ISpriteRegister;
+import dragonshoard.forestry.api.core.IStateMapperRegister;
+import dragonshoard.forestry.api.core.ITextureManager;
+import dragonshoard.forestry.core.blocks.IMultipassBlock;
+import dragonshoard.forestry.core.models.BlockModelEntry;
+import dragonshoard.forestry.core.models.ModelManager;
+import dragonshoard.forestry.core.models.baker.ModelMutlipass;
+import dragonshoard.forestry.api.core.IModelBaker;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.model.data.ModelData;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickPair;
 import dragonshoard.forestry.botany.ceramic.brick.CeramicBrickType;
 import dragonshoard.forestry.botany.tile.TileCeramicBrick;
@@ -32,7 +46,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class BlockCeramicBrick extends Block implements IItemModelRegister {
+public class BlockCeramicBrick extends Block implements IItemModelRegister, IMultipassBlock<CeramicBrickPair>, ISpriteRegister, IStateMapperRegister {
 
     public static final EnumProperty<CeramicBrickType> TYPE =
             EnumProperty.create("type", CeramicBrickType.class);
@@ -165,6 +179,78 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister {
                 EnumFlowerColor.Brown,
                 CeramicBrickType.LARGE_BRICK
         ).getStack(1));
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public int getRenderPasses() {
+        return 3;
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public CeramicBrickPair getInventoryKey(ItemStack stack) {
+        return new CeramicBrickPair(stack);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public CeramicBrickPair getWorldKey(BlockState state, ModelData extraData) {
+        Integer pairId = extraData.get(TileCeramicBrick.CERAMIC_PAIR);
+        if (pairId != null) {
+            return new CeramicBrickPair(pairId);
+        }
+
+        return new CeramicBrickPair(
+                EnumFlowerColor.DarkSeaGreen,
+                EnumFlowerColor.DarkSeaGreen,
+                state.getValue(TYPE)
+        );
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public TextureAtlasSprite getSprite(
+            @Nullable CeramicBrickPair pair,
+            @Nullable Direction facing,
+            int pass
+    ) {
+        CeramicBrickType type = pair == null
+                ? CeramicBrickType.TILE
+                : pair.getType();
+        TextureAtlasSprite[] sprites = type.getSprites();
+
+        if (sprites == null || pass < 0 || pass >= sprites.length) {
+            return net.minecraft.client.Minecraft.getInstance()
+                    .getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
+                    .apply(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation());
+        }
+
+        return sprites[pass];
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerSprites(ITextureManager manager) {
+        // Ceramic brick sprites are collected by the block atlas and resolved
+        // after stitching in CeramicBrickType.
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void registerStateMapper() {
+        ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(this);
+        ModelResourceLocation itemLocation =
+                new ModelResourceLocation(registryName, "inventory");
+
+        ModelManager.registerCustomBlockModel(
+                new BlockModelEntry(
+                        registryName,
+                        itemLocation,
+                        new ModelMutlipass<>(BlockCeramicBrick.class),
+                        this
+                )
+        );
     }
 
     @Override
