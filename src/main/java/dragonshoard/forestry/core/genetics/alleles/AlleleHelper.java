@@ -315,6 +315,10 @@ public class AlleleHelper implements IAlleleHelper {
         return getUid("saplings", value.name());
     }
 
+    public static String getUid(EnumAllele.Size value) {
+        return getUid("size", value.name());
+    }
+
     public static String getUid(EnumAllele.Height value) {
         return getUid("height", value.name());
     }
