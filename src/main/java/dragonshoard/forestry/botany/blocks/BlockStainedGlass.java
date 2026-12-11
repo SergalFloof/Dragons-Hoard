@@ -137,10 +137,8 @@ public class BlockStainedGlass extends BlockMetadata
             TileEntityMetadata.getItemDamage(itemStack)
         );
 
-        return Translator.translateToLocalFormatted(
-            "botany.pigmented.glass.name",
-            EnumHelper.getLocalisedName(color, false)
-        );
+        return Translator.translateToLocalUnformatted("botany.pigmented.glass.name")
+            .replace("%s", EnumHelper.getLocalisedName(color, false));
     }
 
     @Override
