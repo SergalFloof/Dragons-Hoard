@@ -70,7 +70,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
                 topPos + 137,
                 82,
                 16,
-                Component.literal("Tab name")
+                Component.translatable("dragonshoard.forestry.gui.compartment.tab_name")
         );
 
         tabName.setMaxLength(32);
@@ -79,7 +79,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
         addRenderableWidget(tabName);
 
         addRenderableWidget(Button.builder(
-                Component.literal("Apply"),
+                Component.translatable("dragonshoard.forestry.gui.compartment.apply"),
                 button -> menu.renameSelectedTab(tabName.getValue())
         ).bounds(
                 leftPos + 92,
@@ -89,7 +89,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
         ).build());
 
         addRenderableWidget(Button.builder(
-                Component.literal("Icon"),
+                Component.translatable("dragonshoard.forestry.gui.compartment.icon"),
                 button -> menu.setSelectedTabIcon()
         ).bounds(
                 leftPos + 138,
@@ -99,7 +99,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
         ).build());
 
         addRenderableWidget(Button.builder(
-                Component.literal("Color"),
+                Component.translatable("dragonshoard.forestry.gui.compartment.color"),
                 button -> menu.cycleSelectedTabColor()
         ).bounds(
                 leftPos + 184,
@@ -196,7 +196,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
 
         graphics.drawString(
                 font,
-                "Inventory",
+                Component.translatable("dragonshoard.forestry.gui.compartment.inventory"),
                 8,
                 148,
                 0x404040,
