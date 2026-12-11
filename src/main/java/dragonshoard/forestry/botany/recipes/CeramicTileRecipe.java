@@ -38,42 +38,47 @@ public class CeramicTileRecipe extends CustomRecipe {
     private ItemStack getCraftingResult(CraftingContainer inventory) {
         List<ItemStack> stacks = new ArrayList<>();
 
-        int firstX = -1;
-        int firstY = -1;
-        int width = inventory.getWidth();
+        int minX = inventory.getWidth();
+        int minY = inventory.getHeight();
+        int maxX = -1;
+        int maxY = -1;
 
-        for (int i = 0; i < inventory.getContainerSize(); i++) {
-            ItemStack stack = inventory.getItem(i);
-
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
             if (stack.isEmpty()) {
                 continue;
             }
 
-            int x = i % width;
-            int y = i / width;
+            int x = slot % inventory.getWidth();
+            int y = slot / inventory.getWidth();
 
-            if (firstX == -1) {
-                firstX = x;
-                firstY = y;
-            }
-
-            if (x - firstX >= 2
-                    || y - firstY >= 2
-                    || x < firstX
-                    || y < firstY) {
-                return ItemStack.EMPTY;
-            }
+            minX = Math.min(minX, x);
+            minY = Math.min(minY, y);
+            maxX = Math.max(maxX, x);
+            maxY = Math.max(maxY, y);
 
             if (!isValidIngredient(stack)) {
                 return ItemStack.EMPTY;
             }
+        }
 
-            stacks.add(stack);
+        // All legacy ceramic patterns fit inside a 2x2 crafting footprint.
+        // Allow the footprint to be placed anywhere on a 3x3 crafting grid.
+        if (maxX < 0 || maxX - minX > 1 || maxY - minY > 1) {
+            return ItemStack.EMPTY;
+        }
+
+        for (int y = minY; y <= maxY; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                ItemStack stack = inventory.getItem(y * inventory.getWidth() + x);
+                if (!stack.isEmpty()) {
+                    stacks.add(stack);
+                }
+            }
         }
 
         for (CeramicBrickType type : CeramicBrickType.VALUES) {
             ItemStack result = type.getRecipe(stacks);
-
             if (!result.isEmpty()) {
                 return result;
             }
