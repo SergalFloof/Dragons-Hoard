@@ -79,7 +79,7 @@ public class ItemBeeGE extends ItemGE implements IColoredItem {
             return Component.translatable(customBeeKey);
         }
 
-        String beeGrammar = Translator.translateToLocal(
+        String beeGrammar = Translator.translateToLocalUnformatted(
                 "for.bees.grammar." + type.getName()
         );
 
