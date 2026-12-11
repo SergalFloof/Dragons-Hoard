@@ -381,7 +381,7 @@ public class ItemButterflyGE extends ItemGE implements ISpriteRegister, IColored
             );
         }
 
-        String grammar = Translator.translateToLocal(
+        String grammar = Translator.translateToLocalUnformatted(
                 "for.butterflies.grammar." + type.getName()
         );
 
