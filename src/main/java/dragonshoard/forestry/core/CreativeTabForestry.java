@@ -110,13 +110,6 @@ public final class CreativeTabForestry {
 					CreativeTabForestry::belongsInBotany
 					);
 
-	public static final CreativeModeTab tabCeramics =
-			createTab(
-					"ceramics",
-					() -> new ItemStack(ItemRegistration.BOTANY_CLAY.get()),
-					CreativeTabForestry::belongsInCeramics
-					);
-
 	public static final CreativeModeTab tabCarpentry =
 			createTab(
 					"carpentry",
@@ -200,8 +193,7 @@ public final class CreativeTabForestry {
 			case "apiculture" -> "arboriculture";
 			case "arboriculture" -> "lepidopterology";
 			case "lepidopterology" -> "botany";
-			case "botany" -> "ceramics";
-			case "ceramics" -> "forestry";
+			case "botany" -> "forestry";
 			case "forestry" -> "genetics";
 			case "genetics" -> "carpentry";
 			default -> null;
@@ -365,54 +357,12 @@ public final class CreativeTabForestry {
 									output.accept(type.get(1));
 								}
 
-								// Ceramic mortar.
-							} else if (registeredItem instanceof ItemMisc
-									&& itemName.equals("misc_ceramic")) {
-								for (CeramicItems type : CeramicItems.values()) {
-									output.accept(type.get(1));
-								}
-
-								// All clay and pigment color variants.
-							} else if (registeredItem instanceof ItemClay
-									|| registeredItem instanceof ItemPigment) {
-								for (EnumFlowerColor color : EnumFlowerColor.values()) {
-									ItemStack stack = new ItemStack(registeredItem);
-									stack.setDamageValue(color.ordinal());
-									output.accept(stack);
-								}
-								// Colored ceramic.
-							} else if (registeredItem instanceof ItemCeramic) {
-								for (EnumFlowerColor color : EnumFlowerColor.values()) {
-									ItemStack stack = new ItemStack(registeredItem);
-									stack.setDamageValue(color.ordinal());
-									output.accept(stack);
-								}
-
 								// Colored stained glass.
 							} else if (registeredItem instanceof ItemStainedGlass) {
 								for (EnumFlowerColor color : EnumFlowerColor.values()) {
 									ItemStack stack = new ItemStack(registeredItem);
 									stack.setDamageValue(color.ordinal());
 									output.accept(stack);
-								}
-
-								// Ceramic brick designs and color combinations.
-							} else if (itemName.equals("ceramic_brick")) {
-								NonNullList<ItemStack> brickStacks =
-										NonNullList.create();
-
-								BlockRegistration.BOTANY_CERAMIC_BRICK.get()
-								.addCreativeItems(brickStacks);
-
-								brickStacks.forEach(output::accept);
-
-								// Every available ceramic pattern.
-							} else if (itemName.equals("ceramic_pattern")) {
-								for (var design : Design.getDesignManager().getSortedDesigns()) {
-									output.accept(
-											BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
-											.getCreativeStack(design)
-											);
 								}
 
 							} else if (registeredItem instanceof ItemBlockFarm) {
@@ -736,15 +686,6 @@ public final class CreativeTabForestry {
 				|| name.equals("weed");
 	}
 
-	private static boolean belongsInCeramics(String name) {
-		return name.equals("ceramic")
-				|| name.equals("ceramic_pattern")
-				|| name.equals("ceramic_brick")
-				|| name.equals("clay")
-				|| name.equals("pigment")
-				|| name.equals("misc_ceramic");
-	}
-
 	private static boolean belongsInCarpentry(String name) {
 		return name.equals("carpentry")
 				|| name.equals("carpentry_panel")
@@ -836,7 +777,6 @@ public final class CreativeTabForestry {
 	public static void register(IEventBus modEventBus) {
 		TABS.register("forestry", () -> tabForestry);
 		TABS.register("botany", () -> tabBotany);
-		TABS.register("ceramics", () -> tabCeramics);
 		TABS.register("genetics", () -> tabGenetics);
 		TABS.register("carpentry", () -> tabCarpentry);
 
@@ -865,7 +805,6 @@ public final class CreativeTabForestry {
 		Tabs.tabArboriculture = arboricultureTab;
 		Tabs.tabLepidopterology = lepidopterologyTab;
 		Tabs.tabBotany = tabBotany;
-		Tabs.tabCeramics = tabCeramics;
 		Tabs.tabGenetics = tabGenetics;
 		Tabs.tabCarpentry = tabCarpentry;
 	}
