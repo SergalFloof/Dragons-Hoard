@@ -8,6 +8,7 @@ import dragonshoard.forestry.decor.multifence.MultiFenceRecipeEmbedded;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSize;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSolid;
 import dragonshoard.forestry.botany.recipes.CeramicTileRecipe;
+import dragonshoard.forestry.botany.recipes.StainedGlassRecipe;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -29,10 +30,23 @@ public final class RecipeRegistration {
                     "mating",
                     () -> new SimpleCraftingRecipeSerializer<>(MatingRecipe::new)
             );
-    // Ceramic-related recipe serializers are intentionally disabled.
-    public static final RegistryObject<RecipeSerializer<PigmentRecipe>> BOTANY_PIGMENT = null;
+    public static final RegistryObject<RecipeSerializer<PigmentRecipe>> BOTANY_PIGMENT =
+            RECIPE_SERIALIZERS.register(
+                    "botany_pigment",
+                    () -> new SimpleCraftingRecipeSerializer<>(PigmentRecipe::new)
+            );
 
-    public static final RegistryObject<RecipeSerializer<CeramicTileRecipe>> BOTANY_CERAMIC_TILE = null;
+    public static final RegistryObject<RecipeSerializer<CeramicTileRecipe>> BOTANY_CERAMIC_TILE =
+            RECIPE_SERIALIZERS.register(
+                    "botany_ceramic_tile",
+                    () -> new SimpleCraftingRecipeSerializer<>(CeramicTileRecipe::new)
+            );
+
+    public static final RegistryObject<RecipeSerializer<StainedGlassRecipe>> BOTANY_STAINED_GLASS =
+            RECIPE_SERIALIZERS.register(
+                    "botany_stained_glass",
+                    () -> new SimpleCraftingRecipeSerializer<>(StainedGlassRecipe::new)
+            );
     
     public static final RegistryObject<RecipeSerializer<MultiFenceRecipeSize>> MULTIFENCE_SIZE =
             RECIPE_SERIALIZERS.register(
