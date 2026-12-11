@@ -292,22 +292,6 @@ public enum CeramicBrickType implements StringRepresentable {
     public static final CeramicBrickType[] VALUES = values();
 
     @SubscribeEvent
-    public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
-        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-            return;
-        }
-
-        for (CeramicBrickType type : VALUES) {
-            for (int pass = 0; pass < 3; pass++) {
-                event.addSprite(new ResourceLocation(
-                        Constants.ASSETS,
-                        "block/ceramic." + type.id + "." + pass
-                ));
-            }
-        }
-    }
-
-    @SubscribeEvent
     public static void onTextureStitchPost(TextureStitchEvent.Post event) {
         if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
             return;
