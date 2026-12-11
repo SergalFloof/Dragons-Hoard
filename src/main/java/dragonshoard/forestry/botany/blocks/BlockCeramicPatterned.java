@@ -36,9 +36,8 @@ public class BlockCeramicPatterned extends BlockDesign {
 
     @Override
     public String getBlockName(DesignBlock design) {
-        return Translator.translateToLocalFormatted(
-                "botany.ceramic.block.name",
-                design.getDesign().getName()
-        );
+        return Translator.translateToLocalUnformatted(
+                "botany.ceramic.block.name"
+        ).replace("%s", design.getDesign().getName());
     }
 }
