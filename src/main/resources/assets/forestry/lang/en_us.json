@@ -4429,5 +4429,6 @@
   "item.forestry.factory_misc.grain_corn": "Corn Grain",
   "item.forestry.factory_misc.grain_roasted": "Roasted Grain",
   "item.forestry.factory_misc.glass_fitting": "Glass Fitting",
-  "for.gui.database.tab.analyze.name": "Analyze"
+  "for.gui.database.tab.analyze.name": "Analyze",
+  "for.gui.imprinter.name": "Genetic Imprinter"
 }
