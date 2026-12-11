@@ -259,6 +259,12 @@ public TextureAtlasSprite getSprite(
         @Nullable final Direction facing,
         final int pass
 ) {
+	ModelPathDiagnostics.logMessage(
+	        "BLOCK DESIGN GET SPRITE ENTERED"
+	        + " | BLOCK: " + BuiltInRegistries.BLOCK.getKey(this)
+	        + " | FACE: " + facing
+	        + " | PASS: " + pass
+	);
     final int metadata = key == null ? 0 : key.metadata;
     final boolean inventory = key != null && key.item;
 
