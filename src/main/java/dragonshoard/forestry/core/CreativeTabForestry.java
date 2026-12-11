@@ -128,6 +128,7 @@ public final class CreativeTabForestry {
 			CreativeModeTab.builder()
 			.title(Component.translatable("genetics.tab.genetics"))
 			.icon(() -> GeneticsItems.EMPTY_SERUM.get(1))
+			.withTabsBefore(new ResourceLocation(Constants.MOD_ID, "carpentry"))
 			.displayItems((parameters, output) -> {
 				for (GeneticsItems item : GeneticsItems.values()) {
 					ItemStack geneticsStack = item.get(1);
@@ -671,7 +672,9 @@ public final class CreativeTabForestry {
 				&& !(belongsInArboriculture(name) && ARBORICULTURE_ENABLED)
 				&& !(belongsInLepidopterology(name) && LEPIDOPTEROLOGY_ENABLED)
 				&& !belongsInGenetics(name)
-				&& !belongsInBotany(name);
+				&& !belongsInBotany(name)
+				&& !belongsInCeramics(name)
+				&& !belongsInCarpentry(name);
 	}
 
 	private static boolean isRemovedGreenhouseItem(String name) {
