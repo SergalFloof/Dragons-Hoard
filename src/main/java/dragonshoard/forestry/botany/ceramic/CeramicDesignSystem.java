@@ -109,35 +109,6 @@ public class CeramicDesignSystem implements IDesignSystem {
 	}
 	
 	@SubscribeEvent
-	public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
-	    if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-	        return;
-	    }
-
-	    ModelPathDiagnostics.logMessage(
-	            "CERAMIC SPRITE REGISTRATION DURING BLOCK ATLAS STITCH"
-	    );
-
-	    for (EnumPattern pattern : EnumPattern.values()) {
-	        String patternName = pattern.toString().toLowerCase();
-
-	        ResourceLocation primaryLocation = new ResourceLocation(
-	                Constants.ASSETS,
-	                "block/ceramic/" + patternName + ".0"
-	        );
-
-	        ResourceLocation secondaryLocation = new ResourceLocation(
-	                Constants.ASSETS,
-	                "block/ceramic/" + patternName + ".1"
-	        );
-
-	        ModelPathDiagnostics.logSprite(primaryLocation);
-	        ModelPathDiagnostics.logSprite(secondaryLocation);
-	        event.addSprite(primaryLocation);
-	        event.addSprite(secondaryLocation);
-	    }
-	}
-	@SubscribeEvent
 	public static void onTextureStitchPost(
 	        TextureStitchEvent.Post event
 	) {
