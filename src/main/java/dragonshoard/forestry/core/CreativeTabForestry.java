@@ -372,6 +372,12 @@ public final class CreativeTabForestry {
 									output.accept(type.get(1));
 								}
 
+							} else if (registeredItem instanceof ItemMisc
+									&& itemName.equals("misc_ceramic")) {
+								for (CeramicItems type : CeramicItems.values()) {
+									output.accept(type.get(1));
+								}
+
 								// Colored stained glass.
 							} else if (registeredItem instanceof ItemStainedGlass) {
 								for (EnumFlowerColor color : EnumFlowerColor.values()) {
@@ -646,7 +652,6 @@ public final class CreativeTabForestry {
 				&& !(belongsInLepidopterology(name) && LEPIDOPTEROLOGY_ENABLED)
 				&& !belongsInGenetics(name)
 				&& !belongsInBotany(name)
-				&& !belongsInCeramics(name)
 				&& !belongsInCarpentry(name);
 	}
 
@@ -682,6 +687,12 @@ public final class CreativeTabForestry {
 
 	private static boolean belongsInBotany(String name) {
 		return name.equals("stained")
+				|| name.equals("ceramic")
+				|| name.equals("ceramic_tile")
+				|| name.equals("ceramic_brick")
+				|| name.equals("clay")
+				|| name.equals("pigment")
+				|| name.equals("misc_ceramic")
 				|| name.equals("botany_database")
 				|| name.equals("soil_meter")
 				|| name.startsWith("trowel_")
