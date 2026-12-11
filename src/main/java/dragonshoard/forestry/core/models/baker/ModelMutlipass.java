@@ -47,13 +47,24 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
             IModelBaker baker,
             boolean inventory
     ) {
-    	ModelPathDiagnostics.logMessage(
-    	        "MULTIPASS BAKE BLOCK ENTERED"
-    	        + " | BLOCK: " + block
-    	        + " | KEY: " + key
-    	        + " | INVENTORY: " + inventory
-    	);
+        boolean ceramicDiagnostic = block.toString().contains("ceramic_pattern");
+
+        if (ceramicDiagnostic) {
+            ModelPathDiagnostics.logMessage(
+                    "CERAMIC MULTIPASS BAKE ENTERED"
+                    + " | BLOCK: " + block
+                    + " | KEY: " + key
+                    + " | INVENTORY: " + inventory
+                    + " | RENDER PASSES: " + block.getRenderPasses()
+            );
+        }
+
         if (key == null) {
+            if (ceramicDiagnostic) {
+                ModelPathDiagnostics.logMessage(
+                        "CERAMIC MULTIPASS BAKE ABORTED | REASON: NULL KEY"
+                );
+            }
             return;
         }
 
@@ -61,15 +72,50 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
             TextureAtlasSprite[] sprites = new TextureAtlasSprite[6];
 
             for (Direction facing : Direction.values()) {
-                sprites[facing.ordinal()] =
+                TextureAtlasSprite sprite =
                         block.getSprite(key, facing, pass);
+                sprites[facing.ordinal()] = sprite;
+
+                if (ceramicDiagnostic) {
+                    String spriteName = sprite == null
+                            ? "<null>"
+                            : sprite.contents().name().toString();
+                    ModelPathDiagnostics.logMessage(
+                            "CERAMIC MULTIPASS FACE"
+                            + " | PASS: " + pass
+                            + " | FACE: " + facing
+                            + " | SPRITE: " + spriteName
+                            + " | NULL: " + (sprite == null)
+                            + " | MISSING: " + "minecraft:missingno".equals(spriteName)
+                    );
+                }
             }
 
             baker.addBlockModel(null, sprites, pass);
+
+            if (ceramicDiagnostic) {
+                ModelPathDiagnostics.logMessage(
+                        "CERAMIC MULTIPASS PASS SUBMITTED TO BAKER"
+                        + " | PASS: " + pass
+                );
+            }
         }
 
         // Set the particle sprite.
         // Pass -1 retrieves the particle sprite.
-        baker.setParticleSprite(block.getSprite(key, null, -1));
+        TextureAtlasSprite particleSprite = block.getSprite(key, null, -1);
+        baker.setParticleSprite(particleSprite);
+
+        if (ceramicDiagnostic) {
+            String particleName = particleSprite == null
+                    ? "<null>"
+                    : particleSprite.contents().name().toString();
+            ModelPathDiagnostics.logMessage(
+                    "CERAMIC MULTIPASS PARTICLE"
+                    + " | SPRITE: " + particleName
+                    + " | NULL: " + (particleSprite == null)
+                    + " | MISSING: " + "minecraft:missingno".equals(particleName)
+            );
+        }
     }
 }
