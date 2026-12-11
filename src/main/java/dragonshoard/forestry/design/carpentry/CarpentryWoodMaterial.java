@@ -138,9 +138,13 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
     }
     
     public String getDescription() {
+        String woodKey = translationKey.startsWith("dragonshoard.forestry.")
+                ? translationKey.substring("dragonshoard.forestry.".length())
+                : translationKey;
+
         return Translator.translateToLocal(
                 "dragonshoard.forestry.block.planks."
-                        + translationKey
+                        + woodKey
                         + ".desc"
         );
     }
