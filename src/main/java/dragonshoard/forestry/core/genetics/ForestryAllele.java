@@ -151,7 +151,9 @@ public class ForestryAllele {
 		Largest;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.size" + this.toString());
+			return requireAllele(
+			        Constants.MOD_ID + ".size" + name().toLowerCase(Locale.ROOT)
+			);
 		}
 	}
 
