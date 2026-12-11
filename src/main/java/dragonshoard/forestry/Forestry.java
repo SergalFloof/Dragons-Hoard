@@ -57,6 +57,7 @@ import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.errors.ErrorStateRegistry;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
+import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.gui.ContainerAlyzer;
 import dragonshoard.forestry.core.gui.GuiAnalyzer;
 import dragonshoard.forestry.core.gui.GuiAlyzer;
@@ -614,6 +615,10 @@ public class Forestry {
 	 * Runs after the other mod initialization stages have completed.
 	 */
 	private void loadComplete(FMLLoadCompleteEvent event) {
+	    // Ensure all built-in allele families are registered before genetics
+	    // managers collect the alleles required by their breeding systems.
+	    AlleleHelper.getInstance();
+
 	    ModuleManager.getInternalHandler().runPostInit();
 	    ITEMS.postInit();
 	    STORAGE.postInit();
