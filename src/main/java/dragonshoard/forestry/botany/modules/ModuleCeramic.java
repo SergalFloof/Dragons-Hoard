@@ -6,11 +6,16 @@ import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.modules.IForestryModule;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 
-// Ceramic module discovery is disabled. The source is retained for a
-// possible future reimplementation, but no ceramic module is loaded.
+@ForestryModule(
+        moduleID = BotanyModuleUIDs.CERAMIC,
+        containerID = Constants.BOTANY_MOD_ID,
+        name = "Ceramic",
+        unlocalizedDescription = "botany.module.ceramic"
+)
 public class ModuleCeramic implements IForestryModule {
 
     @Override
