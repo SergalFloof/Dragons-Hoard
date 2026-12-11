@@ -100,6 +100,7 @@ import dragonshoard.forestry.food.ModuleFood;
 import dragonshoard.forestry.genetics.Genetics;
 
 import dragonshoard.forestry.lepidopterology.proxy.ProxyLepidopterologyClient;
+import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 
 import dragonshoard.forestry.modules.ForestryModules;
 import dragonshoard.forestry.modules.InternalModuleHandler;
@@ -220,6 +221,7 @@ public class Forestry {
 
 		Config.registerConfigs();
 		GameMode.registerConfigs();
+		ModuleLepidopterology.registerConfig();
 
 		// Initialize networking.
 		packetHandler = new PacketHandler();
