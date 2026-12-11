@@ -283,4 +283,4 @@ public class BlockCeramicBrick extends Block implements IItemModelRegister, IMul
         }
         return 0xFFFFFF;
     }
-}}
+}
