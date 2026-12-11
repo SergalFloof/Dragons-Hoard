@@ -36,6 +36,8 @@ import dragonshoard.forestry.core.items.ItemOverlay;
 import dragonshoard.forestry.cultivation.items.ItemBlockPlanter;
 import dragonshoard.forestry.decor.BlockHedgeRegistration;
 import dragonshoard.forestry.design.Design;
+import dragonshoard.forestry.design.blocks.BlockDesign;
+import dragonshoard.forestry.design.items.ItemDesign;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
 import dragonshoard.forestry.core.items.ItemCraftingMaterial;
 import dragonshoard.forestry.core.items.ItemFruit;
@@ -108,6 +110,20 @@ public final class CreativeTabForestry {
 					CreativeTabForestry::belongsInBotany
 					);
 
+	public static final CreativeModeTab tabCeramics =
+			createTab(
+					"ceramics",
+					() -> new ItemStack(ItemRegistration.BOTANY_CLAY.get()),
+					CreativeTabForestry::belongsInCeramics
+					);
+
+	public static final CreativeModeTab tabCarpentry =
+			createTab(
+					"carpentry",
+					() -> new ItemStack(ItemRegistration.CARPENTRY_HAMMER.get()),
+					CreativeTabForestry::belongsInCarpentry
+					);
+
 	public static final CreativeModeTab tabGenetics =
 			CreativeModeTab.builder()
 			.title(Component.translatable("genetics.tab.genetics"))
@@ -178,9 +194,21 @@ public final class CreativeTabForestry {
 				.title(Component.translatable("itemGroup." + name))
 				.icon(icon);
 
-		if (name.equals("lepidopterology")) {
+		String nextTab = switch (name) {
+			case "agriculture" -> "apiculture";
+			case "apiculture" -> "arboriculture";
+			case "arboriculture" -> "lepidopterology";
+			case "lepidopterology" -> "botany";
+			case "botany" -> "ceramics";
+			case "ceramics" -> "forestry";
+			case "forestry" -> "genetics";
+			case "genetics" -> "carpentry";
+			default -> null;
+		};
+
+		if (nextTab != null) {
 			builder.withTabsBefore(
-					new ResourceLocation(Constants.MOD_ID, "arboriculture")
+					new ResourceLocation(Constants.MOD_ID, nextTab)
 					);
 		}
 
@@ -277,7 +305,16 @@ public final class CreativeTabForestry {
 						if (itemFilter.test(itemName)) {
 
 							// Botany flower, pollen and seed species.
-							if (registeredItem instanceof ItemFlowerGE flowerItem) {
+							if (registeredItem instanceof ItemDesign designItem
+									&& (itemName.equals("carpentry")
+										|| itemName.equals("carpentry_panel"))) {
+								BlockDesign designBlock =
+										(BlockDesign) designItem.getBlock();
+
+								for (var design : Design.getDesignManager().getSortedDesigns()) {
+									output.accept(designBlock.getCreativeStack(design));
+								}
+							} else if (registeredItem instanceof ItemFlowerGE flowerItem) {
 								NonNullList<ItemStack> flowerStacks =
 										NonNullList.create();
 
@@ -668,13 +705,7 @@ public final class CreativeTabForestry {
 	}
 
 	private static boolean belongsInBotany(String name) {
-		return name.equals("ceramic")
-				|| name.equals("ceramic_pattern")
-				|| name.equals("stained")
-				|| name.equals("ceramic_brick")
-				|| name.equals("clay")
-				|| name.equals("pigment")
-				|| name.equals("misc_ceramic")
+		return name.equals("stained")
 				|| name.equals("botany_database")
 				|| name.equals("soil_meter")
 				|| name.startsWith("trowel_")
@@ -692,6 +723,22 @@ public final class CreativeTabForestry {
 				|| name.equals("loam_no_weed")
 				|| name.equals("flowerbed_no_weed")
 				|| name.equals("weed");
+	}
+
+	private static boolean belongsInCeramics(String name) {
+		return name.equals("ceramic")
+				|| name.equals("ceramic_pattern")
+				|| name.equals("ceramic_brick")
+				|| name.equals("clay")
+				|| name.equals("pigment")
+				|| name.equals("misc_ceramic");
+	}
+
+	private static boolean belongsInCarpentry(String name) {
+		return name.equals("carpentry")
+				|| name.equals("carpentry_panel")
+				|| name.equals("hammer")
+				|| name.equals("durable_hammer");
 	}
 
 	private static boolean belongsInGenetics(String name) {
@@ -778,7 +825,9 @@ public final class CreativeTabForestry {
 	public static void register(IEventBus modEventBus) {
 		TABS.register("forestry", () -> tabForestry);
 		TABS.register("botany", () -> tabBotany);
+		TABS.register("ceramics", () -> tabCeramics);
 		TABS.register("genetics", () -> tabGenetics);
+		TABS.register("carpentry", () -> tabCarpentry);
 
 		if (agricultureTab != null) {
 			TABS.register("agriculture", () -> agricultureTab);
@@ -805,6 +854,8 @@ public final class CreativeTabForestry {
 		Tabs.tabArboriculture = arboricultureTab;
 		Tabs.tabLepidopterology = lepidopterologyTab;
 		Tabs.tabBotany = tabBotany;
+		Tabs.tabCeramics = tabCeramics;
 		Tabs.tabGenetics = tabGenetics;
+		Tabs.tabCarpentry = tabCarpentry;
 	}
 }
