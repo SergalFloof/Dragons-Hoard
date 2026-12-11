@@ -41,7 +41,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -110,20 +111,21 @@ public class BlockCeramicBrick extends Block implements EntityBlock, IItemModelR
     }
 
     @Override
-    public void playerWillDestroy(
-            Level level,
-            BlockPos pos,
+    public List<ItemStack> getDrops(
             BlockState state,
-            Player player
+            LootParams.Builder lootContext
     ) {
-        if (!level.isClientSide && !player.isCreative()) {
-            if (level.getBlockEntity(pos) instanceof TileCeramicBrick ceramic) {
-                popResource(level, pos, ceramic.getStack(1));
-            }
+        BlockEntity blockEntity = lootContext.getOptionalParameter(
+                LootContextParams.BLOCK_ENTITY
+        );
+
+        if (blockEntity instanceof TileCeramicBrick ceramic) {
+            return List.of(ceramic.getStack(1));
         }
 
-        super.playerWillDestroy(level, pos, state, player);
+        return List.of();
     }
+
 
     @Override
     public ItemStack getCloneItemStack(
