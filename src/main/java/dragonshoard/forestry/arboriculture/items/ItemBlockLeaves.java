@@ -90,7 +90,7 @@ public class ItemBlockLeaves
         }
 
         String grammar =
-                Translator.translateToLocal("for.trees.grammar.leaves");
+                Translator.translateToLocalUnformatted("for.trees.grammar.leaves");
 
         String localizedName =
                 Translator.translateToLocal(unlocalizedSpeciesName);
