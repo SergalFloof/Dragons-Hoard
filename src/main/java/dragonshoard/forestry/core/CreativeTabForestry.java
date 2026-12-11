@@ -370,10 +370,14 @@ public final class CreativeTabForestry {
 								}
 
 							} else if (registeredItem instanceof ItemBlockFarm) {
-								for (EnumFarmBlockTexture texture : EnumFarmBlockTexture.values()) {
-									ItemStack stack = new ItemStack(registeredItem);
-									texture.saveToCompound(stack.getOrCreateTag());
-									output.accept(stack);
+								// Damage selects the farm component; FarmBlock stores its material.
+								for (EnumFarmBlockType type : EnumFarmBlockType.values()) {
+									for (EnumFarmBlockTexture texture : EnumFarmBlockTexture.values()) {
+										ItemStack stack = new ItemStack(registeredItem);
+										stack.getOrCreateTag().putInt("Damage", type.ordinal());
+										texture.saveToCompound(stack.getOrCreateTag());
+										output.accept(stack);
+									}
 								}
 
 							} else if (registeredItem instanceof ItemGermlingGE germlingItem) {
