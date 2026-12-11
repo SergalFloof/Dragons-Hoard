@@ -104,13 +104,13 @@ public class CeramicBrickPair {
 
     @Override
     public int hashCode() {
-        return Integer.hashCode(type.ordinal());
+        return Integer.hashCode(ordinal);
     }
 
     @Override
     public boolean equals(Object obj) {
         return obj instanceof CeramicBrickPair other
-                && other.type == type;
+                && other.ordinal == ordinal;
     }
 
     public EnumFlowerColor getColorFirst() {
