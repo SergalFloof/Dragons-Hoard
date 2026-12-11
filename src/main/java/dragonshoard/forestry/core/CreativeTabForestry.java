@@ -302,7 +302,8 @@ public final class CreativeTabForestry {
 							// Botany flower, pollen and seed species.
 							if (registeredItem instanceof ItemDesign designItem
 									&& (itemName.equals("carpentry")
-										|| itemName.equals("carpentry_panel"))) {
+										|| itemName.equals("carpentry_panel")
+										|| itemName.equals("ceramic_tile"))) {
 								BlockDesign designBlock =
 										(BlockDesign) designItem.getBlock();
 
