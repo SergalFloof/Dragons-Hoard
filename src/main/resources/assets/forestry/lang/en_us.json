@@ -4445,5 +4445,6 @@
   "dragonshoard.forestry.tooltip.nbt.scribbles": "There are still some scribbles on this.",
   "dragonshoard.forestry.item.field_kit.no_paper": "No paper",
   "dragonshoard.forestry.item.field_kit.paper.one": "%s sheet of paper",
-  "dragonshoard.forestry.item.field_kit.paper.many": "%s sheets of paper"
+  "dragonshoard.forestry.item.field_kit.paper.many": "%s sheets of paper",
+  "item.forestry.field_kit": "Field Kit"
 }
