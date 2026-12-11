@@ -154,12 +154,14 @@ public class ItemInsulatedTube extends ItemCore implements IColoredItem {
     public Component getName(ItemStack stack) {
         int damage = stack.getDamageValue();
 
-        return Component.literal(
-        		Translator.translateToLocalFormatted(
-                "item.botany.insulated_tube.name",
-                EnumTubeMaterial.get(damage).getDisplayName(),
-                EnumTubeInsulate.get(damage).getDisplayName()
-            )
-        );
+        String name = Translator.translateToLocalUnformatted("item.botany.insulated_tube.name");
+        name = name.replaceFirst("%s", java.util.regex.Matcher.quoteReplacement(
+            EnumTubeMaterial.get(damage).getDisplayName()
+        ));
+        name = name.replaceFirst("%s", java.util.regex.Matcher.quoteReplacement(
+            EnumTubeInsulate.get(damage).getDisplayName()
+        ));
+
+        return Component.literal(name);
     }
 }
