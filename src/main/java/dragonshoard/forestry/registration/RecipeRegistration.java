@@ -3,6 +3,7 @@ package dragonshoard.forestry.registration;
 
 import dragonshoard.forestry.lepidopterology.recipes.MatingRecipe;
 import dragonshoard.forestry.botany.recipes.PigmentRecipe;
+import dragonshoard.forestry.botany.recipes.StainedGlassRecipe;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeEmbedded;
 import dragonshoard.forestry.decor.multifence.MultiFenceRecipeSize;
@@ -33,6 +34,12 @@ public final class RecipeRegistration {
             RECIPE_SERIALIZERS.register(
                     "pigment",
                     () -> new SimpleCraftingRecipeSerializer<>(PigmentRecipe::new)
+            );
+
+    public static final RegistryObject<RecipeSerializer<StainedGlassRecipe>> BOTANY_STAINED_GLASS =
+            RECIPE_SERIALIZERS.register(
+                    "stained_glass",
+                    () -> new SimpleCraftingRecipeSerializer<>(StainedGlassRecipe::new)
             );
 
     public static final RegistryObject<RecipeSerializer<CeramicTileRecipe>> BOTANY_CERAMIC_TILE = null;
