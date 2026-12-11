@@ -4341,5 +4341,14 @@
   "forestry.errors.no.recipe.desc": "There is no valid recipe",
   "forestry.errors.invalid.recipe.name": "Invalid Recipe",
   "forestry.errors.task.cancelled.desc": "Task Cancelled",
-  "forestry.errors.task.paused.desc": "Process Paused"
+  "forestry.errors.task.paused.desc": "Process Paused",
+  "forestry.errors.no.item.desc": "No item was provided.",
+  "forestry.errors.no.space.desc": "There is not enough inventory space.",
+  "forestry.errors.invalid.item.desc": "The provided item is invalid.",
+  "forestry.errors.tank.full.desc": "The tank is full.",
+  "forestry.errors.tank.different.name": "Different Fluid",
+  "forestry.errors.insufficient.liquid.desc": "There is not enough liquid to operate.",
+  "forestry.errors.invalid.recipe.desc": "The provided recipe is invalid.",
+  "forestry.errors.task.cancelled.name": "Task Cancelled",
+  "forestry.errors.task.paused.name": "Process Paused"
 }
