@@ -151,9 +151,10 @@ public class ForestryAllele {
 		Largest;
 
 		public IAllele getAllele() {
-			return requireAllele(
-			        Constants.MOD_ID + ".size" + name().toLowerCase(Locale.ROOT)
-			);
+		    EnumAllele.Size value =
+		            EnumAllele.Size.valueOf(name().toUpperCase(Locale.ROOT));
+
+		    return requireAllele(AlleleHelper.getUid(value));
 		}
 	}
 
