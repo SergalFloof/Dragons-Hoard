@@ -78,7 +78,7 @@ public class ItemGermlingGE extends ItemGE
                 "for.trees.grammar." + type.getName() + ".type"
         );
 
-        String grammar = Translator.translateToLocal(
+        String grammar = Translator.translateToLocalUnformatted(
                 "for.trees.grammar." + type.getName()
         );
 
