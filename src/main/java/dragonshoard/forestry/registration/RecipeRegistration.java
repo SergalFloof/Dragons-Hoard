@@ -29,17 +29,10 @@ public final class RecipeRegistration {
                     "mating",
                     () -> new SimpleCraftingRecipeSerializer<>(MatingRecipe::new)
             );
-    public static final RegistryObject<RecipeSerializer<PigmentRecipe>> BOTANY_PIGMENT =
-            RECIPE_SERIALIZERS.register(
-                    "pigment",
-                    () -> new SimpleCraftingRecipeSerializer<>(PigmentRecipe::new)
-            );
+    // Ceramic-related recipe serializers are intentionally disabled.
+    public static final RegistryObject<RecipeSerializer<PigmentRecipe>> BOTANY_PIGMENT = null;
 
-    public static final RegistryObject<RecipeSerializer<CeramicTileRecipe>> BOTANY_CERAMIC_TILE =
-            RECIPE_SERIALIZERS.register(
-                    "ceramic_tile",
-                    () -> new SimpleCraftingRecipeSerializer<>(CeramicTileRecipe::new)
-            );
+    public static final RegistryObject<RecipeSerializer<CeramicTileRecipe>> BOTANY_CERAMIC_TILE = null;
     
     public static final RegistryObject<RecipeSerializer<MultiFenceRecipeSize>> MULTIFENCE_SIZE =
             RECIPE_SERIALIZERS.register(
