@@ -372,6 +372,14 @@ public final class CreativeTabForestry {
 									output.accept(type.get(1));
 								}
 
+								// All clay and pigment color variants.
+							} else if (registeredItem instanceof ItemClay
+									|| registeredItem instanceof ItemPigment) {
+								for (EnumFlowerColor color : EnumFlowerColor.values()) {
+									ItemStack stack = new ItemStack(registeredItem);
+									stack.setDamageValue(color.ordinal());
+									output.accept(stack);
+								}
 								// Colored ceramic.
 							} else if (registeredItem instanceof ItemCeramic) {
 								for (EnumFlowerColor color : EnumFlowerColor.values()) {
