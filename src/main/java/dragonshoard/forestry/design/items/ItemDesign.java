@@ -3,6 +3,7 @@ package dragonshoard.forestry.design.items;
 import dragonshoard.forestry.core.blocks.ItemMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.items.IColoredItem;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;
@@ -26,15 +27,25 @@ public class ItemDesign extends ItemMetadata implements IColoredItem {
     ) {
         final BlockDesign block = (BlockDesign) this.getBlock();
 
+        final int metadata = TileEntityMetadata.getItemDamage(stack);
         final DesignBlock designBlock = DesignHelper.getDesignBlock(
                 block.getDesignSystem(),
-                TileEntityMetadata.getItemDamage(stack)
+                metadata
         );
 
-        if (tintIndex > 0) {
-            return designBlock.getSecondaryColour();
-        }
+        final int color = tintIndex > 0
+                ? designBlock.getSecondaryColour()
+                : designBlock.getPrimaryColour();
 
-        return designBlock.getPrimaryColour();
+        ModelPathDiagnostics.logMessage(
+                "CERAMIC ITEM COLOR REQUEST"
+                + " | ITEM: " + stack.getItem()
+                + " | METADATA: " + metadata
+                + " | TINT INDEX: " + tintIndex
+                + " | DESIGN: " + designBlock.getDesign().getName()
+                + " | COLOR: #" + String.format("%06X", color & 0xFFFFFF)
+        );
+
+        return color;
     }
 }
