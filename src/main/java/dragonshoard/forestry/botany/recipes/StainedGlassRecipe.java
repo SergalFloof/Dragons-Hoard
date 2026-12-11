@@ -14,7 +14,6 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 
 /**
  * Makes four stained-glass blocks from four glass blocks and a colored pigment.
@@ -48,7 +47,7 @@ public class StainedGlassRecipe extends CustomRecipe {
                     return false;
                 }
             } else if (contains(glassSlots, slot)) {
-                if (!stack.is(Blocks.GLASS)) {
+                if (!stack.is(Items.GLASS)) {
                     return false;
                 }
             } else if (!stack.isEmpty()) {
