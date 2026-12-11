@@ -3,6 +3,7 @@ package dragonshoard.forestry.core.models;
 import com.google.common.base.Preconditions;
 
 import dragonshoard.forestry.api.core.IModelBaker;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.api.core.IModelBakerModel;
 import dragonshoard.forestry.core.models.baker.ModelBaker;
 import net.minecraft.client.Minecraft;
@@ -85,6 +86,10 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
             RandomSource rand,
             ModelData extraData,
             @Nullable RenderType renderType) {
+        ModelPathDiagnostics.logMessage(
+                "MODEL BLOCK DEFAULT GETQUADS ENTERED"
+                + " | STATE: " + state
+        );
         Preconditions.checkNotNull(state);
 
         BakedModel model = getModel(state, extraData);
@@ -186,6 +191,10 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
                 @Nullable ClientLevel world,
                 @Nullable LivingEntity entity,
                 int seed) {
+            ModelPathDiagnostics.logMessage(
+                    "MODEL ITEM OVERRIDE RESOLVE ENTERED"
+                    + " | STACK: " + stack
+            );
             if (world == null) {
                 world = Minecraft.getInstance().level;
             }
