@@ -251,36 +251,62 @@ public abstract class BlockDesign extends BlockMetadata
         );
     }
 
-    @Override
-    @OnlyIn(Dist.CLIENT)
-    public TextureAtlasSprite getSprite(
-            @Nullable final Key key,
-            @Nullable final Direction facing,
-            final int pass
-    ) {
-        final int metadata = key == null ? 0 : key.metadata;
 
-        final Direction[] renderDirections = key != null && key.item
-                ? RENDER_DIRECTIONS_ITEM
-                : RENDER_DIRECTIONS;
+@Override
+@OnlyIn(Dist.CLIENT)
+public TextureAtlasSprite getSprite(
+        @Nullable final Key key,
+        @Nullable final Direction facing,
+        final int pass
+) {
+    final int metadata = key == null ? 0 : key.metadata;
+    final boolean inventory = key != null && key.item;
 
-        final DesignBlock block =
-                DesignHelper.getDesignBlock(this.designSystem, metadata);
+    final Direction[] renderDirections = inventory
+            ? RENDER_DIRECTIONS_ITEM
+            : RENDER_DIRECTIONS;
 
-        if (facing == null) {
-            return block.getPrimarySprite(
-                    this.designSystem,
-                    renderDirections[0]
-            );
-        }
+    final DesignBlock block =
+            DesignHelper.getDesignBlock(this.designSystem, metadata);
 
-        final Direction renderFacing =
-                renderDirections[facing.ordinal()];
+    final Direction renderFacing = facing == null
+            ? renderDirections[0]
+            : renderDirections[facing.ordinal()];
 
-        return pass > 0
-                ? block.getSecondarySprite(this.designSystem, renderFacing)
-                : block.getPrimarySprite(this.designSystem, renderFacing);
+    final TextureAtlasSprite sprite;
+
+    if (facing == null || pass <= 0) {
+        sprite = block.getPrimarySprite(
+                this.designSystem,
+                renderFacing
+        );
+    } else {
+        sprite = block.getSecondarySprite(
+                this.designSystem,
+                renderFacing
+        );
     }
+
+    final String spriteName = sprite == null
+            ? "NULL"
+            : sprite.contents().name().toString();
+
+    ModelPathDiagnostics.logMessage(
+            "DESIGN SPRITE SELECTION"
+            + " | BLOCK: " + BuiltInRegistries.BLOCK.getKey(this)
+            + " | METADATA: " + metadata
+            + " | MODEL: " + (inventory ? "ITEM" : "WORLD")
+            + " | DESIGN: " + block.getDesign().getName()
+            + " | PASS: " + pass
+            + " | LAYER: " + (pass > 0 ? "SECONDARY" : "PRIMARY")
+            + " | FACE: " + (facing == null ? "PARTICLE" : facing)
+            + " | RENDER FACE: " + renderFacing
+            + " | SPRITE: " + spriteName
+    );
+
+    return sprite;
+}
+
 
     @Override
     @OnlyIn(Dist.CLIENT)
