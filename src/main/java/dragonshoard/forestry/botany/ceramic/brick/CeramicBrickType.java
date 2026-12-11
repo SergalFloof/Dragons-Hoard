@@ -361,8 +361,12 @@ public enum CeramicBrickType implements StringRepresentable {
         if (stacks.size() == 1) {
             CeramicBrickPair pair = new CeramicBrickPair(stacks.get(0));
 
-            if (pair.getType() == CeramicBrickType.VERTICAL_BRICK
-                    || pair.getType() == CeramicBrickType.STRIPE_BRICK) {
+            CeramicBrickType verticalType =
+                    ceramicType == CeramicBrickType.STRIPE_BRICK
+                            ? CeramicBrickType.VERTICAL_STRIPE_BRICK
+                            : CeramicBrickType.VERTICAL_BRICK;
+
+            if (pair.getType() == verticalType) {
                 pair.setType(ceramicType);
                 return pair.getStack(1);
             }
