@@ -6,6 +6,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.StringRepresentable;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.resources.ResourceLocation;
+import dragonshoard.forestry.core.config.Constants;
 
 import javax.annotation.Nullable;
 
@@ -16,6 +22,11 @@ import dragonshoard.forestry.registration.ItemRegistration;
 
 import java.util.List;
 
+@Mod.EventBusSubscriber(
+        modid = Constants.MOD_ID,
+        bus = Mod.EventBusSubscriber.Bus.MOD,
+        value = Dist.CLIENT
+)
 public enum CeramicBrickType implements StringRepresentable {
 
     TILE("tile") {
@@ -279,6 +290,27 @@ public enum CeramicBrickType implements StringRepresentable {
     };
 
     public static final CeramicBrickType[] VALUES = values();
+
+    @SubscribeEvent
+    public static void onTextureStitchPost(TextureStitchEvent.Post event) {
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+            return;
+        }
+
+        for (CeramicBrickType type : VALUES) {
+            TextureAtlasSprite[] registered = new TextureAtlasSprite[3];
+
+            for (int pass = 0; pass < registered.length; pass++) {
+                ResourceLocation location = new ResourceLocation(
+                        Constants.ASSETS,
+                        "block/ceramic." + type.id + "." + pass
+                );
+                registered[pass] = event.getAtlas().getSprite(location);
+            }
+
+            type.setSprites(registered);
+        }
+    }
 
     private final String id;
 
