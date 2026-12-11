@@ -19,7 +19,7 @@ public enum GeneticsErrorCode implements IErrorStateDefinition {
 	NO_ENZYME("no.enzyme", MachineErrorCode.NO_ITEM),
 	//Acclimatiser
 	ACCLIMATISER_NO_ITEM("acclimatiser.no.item", MachineErrorCode.NO_ITEM),
-	ACCLIMATISER_CAN_NOT_WORK(".acclimatiser.can.not.acclimatise", MachineErrorCode.INVALID_ITEM),
+	ACCLIMATISER_CAN_NOT_WORK("acclimatiser.can.not.acclimatise", MachineErrorCode.INVALID_ITEM),
 	//Analyser
 	ANALYSER_NO_ITEM("analyser.no.item", MachineErrorCode.NO_ITEM),
 	ANALYSER_ALREADY_ANALYSED("analyser.already.analysed", EnumErrorType.ITEM),
