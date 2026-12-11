@@ -114,7 +114,7 @@ public class ItemFieldKit extends ItemCore implements IGuiHandlerItem {
         int remaining = stack.getMaxDamage() - stack.getDamageValue();
 
         if (remaining == 0) {
-            tooltip.add(Component.literal("No paper"));
+            tooltip.add(Component.translatable("dragonshoard.forestry.item.field_kit.no_paper"));
         } else {
             tooltip.add(Component.literal(
                     remaining + " sheet" + (remaining > 1 ? "s" : "") + " of paper"
