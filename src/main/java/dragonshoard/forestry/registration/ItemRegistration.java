@@ -459,39 +459,26 @@ public final class ItemRegistration {
     
     /* Botany: Ceramic */
 
-    public static final RegistryObject<ItemCeramic> BOTANY_CERAMIC =
-            register("ceramic",
-                    () -> new ItemCeramic(
-                    		BlockRegistration.BOTANY_CERAMIC.get()));
+    // Ceramic items are intentionally disabled and are not registered.
+    public static final RegistryObject<ItemCeramic> BOTANY_CERAMIC = null;
 
-    public static final RegistryObject<ItemDesign> BOTANY_CERAMIC_PATTERN =
-            register("ceramic_pattern",
-                    () -> new ItemDesign(
-                    		BlockRegistration.BOTANY_CERAMIC_PATTERN.get()));
+    public static final RegistryObject<ItemDesign> BOTANY_CERAMIC_PATTERN = null;
 
     public static final RegistryObject<ItemStainedGlass> BOTANY_STAINED_GLASS =
             register("stained",
                     () -> new ItemStainedGlass(
                     		BlockRegistration.BOTANY_STAINED_GLASS.get()));
 
-    public static final RegistryObject<ItemCeramicBrick> BOTANY_CERAMIC_BRICK =
-            register("ceramic_brick",
-                    () -> new ItemCeramicBrick(
-                    		BlockRegistration.BOTANY_CERAMIC_BRICK.get()));
+    public static final RegistryObject<ItemCeramicBrick> BOTANY_CERAMIC_BRICK = null;
 
     /* Botany: Ceramic Materials */
 
-    public static final RegistryObject<ItemClay> BOTANY_CLAY =
-            register("clay", ItemClay::new);
+    // Ceramic materials are intentionally disabled and are not registered.
+    public static final RegistryObject<ItemClay> BOTANY_CLAY = null;
 
-    public static final RegistryObject<ItemPigment> BOTANY_PIGMENT =
-            register("pigment", ItemPigment::new);
+    public static final RegistryObject<ItemPigment> BOTANY_PIGMENT = null;
 
-    public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC =
-            register("misc_ceramic",
-                    () -> new ItemMisc(
-                            CeramicItems.values(),
-                            "misc_ceramic"));
+    public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC = null;
     
     public static final RegistryObject<ItemDatabaseBotany> BOTANY_DATABASE =
             register("botany_database", ItemDatabaseBotany::new);
