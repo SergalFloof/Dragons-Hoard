@@ -81,7 +81,12 @@ public class ModuleLepidopterology extends BlankForestryModule {
     private static final LepidopterologyConfig CONFIG =
             new LepidopterologyConfig();
 
-    public ModuleLepidopterology() {
+    /**
+     * Registers the butterfly configuration once during Forestry startup.
+     * Module discovery constructs temporary module instances, so this must
+     * not run from the module constructor.
+     */
+    public static void registerConfig() {
         ModLoadingContext.get().registerConfig(
                 ModConfig.Type.COMMON,
                 CONFIG.spec,
