@@ -78,14 +78,14 @@ public class PacketFieldKit extends ForestryPacket
                     return;
                 }
 
-                info += Translator.translateToLocal("botany.flowers.fielkit.a");
+                info += Translator.translateToLocal("botany.flowers.fieldkit.a");
 
                 if (age < 0.25F && age != 0.0F) {
-                    info += " " + Translator.translateToLocal("botany.flowers.fielkit.young");
+                    info += " " + Translator.translateToLocal("botany.flowers.fieldkit.young");
                 } else if (age < 0.75F && age != 0.0F) {
-                    info += " " + Translator.translateToLocal("botany.flowers.fielkit.mature");
+                    info += " " + Translator.translateToLocal("botany.flowers.fieldkit.mature");
                 } else if (age >= 0.75F) {
-                    info += " " + Translator.translateToLocal("botany.flowers.fielkit.old");
+                    info += " " + Translator.translateToLocal("botany.flowers.fieldkit.old");
                 }
 
                 if (color1 == color2) {
