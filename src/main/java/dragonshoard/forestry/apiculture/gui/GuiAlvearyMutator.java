@@ -49,7 +49,7 @@ public class GuiAlvearyMutator
 
         graphics.drawCenteredString(
                 font,
-                Component.literal("Possible Mutagens:"),
+                Component.translatable("dragonshoard.forestry.gui.alveary.mutagens"),
                 leftPos + imageWidth / 2,
                 topPos + 52,
                 0x555555
@@ -85,10 +85,9 @@ public class GuiAlvearyMutator
 
                 graphics.renderTooltip(
                         font,
-                        Component.literal(
-                                "Multiplier: "
-                                        + numberFormat.format(mutagen.getValue())
-                                        + "x"
+                        Component.translatable(
+                                "dragonshoard.forestry.gui.alveary.multiplier",
+                                numberFormat.format(mutagen.getValue()) + "x"
                         ),
                         mouseX + leftPos,
                         mouseY + topPos
