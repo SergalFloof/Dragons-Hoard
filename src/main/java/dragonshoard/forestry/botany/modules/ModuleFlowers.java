@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -65,6 +66,8 @@ import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.RecipeUtil;
+import dragonshoard.forestry.botany.recipes.StainedGlassRecipe;
+import dragonshoard.forestry.registration.LegacyRecipeRegistry;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.storage.BackpackDefinition;
@@ -283,48 +286,28 @@ public void registerItemsAndBlocks() {
         RecipeUtil recipeUtil =
                 new RecipeUtil(Constants.MOD_ID);
 
-        // Two pigments and black dye produce two black pigments.
+        // Two pigments of any flower color and black dye produce two black pigments.
         ItemStack blackPigment = new ItemStack(
                 ItemRegistration.BOTANY_PIGMENT.get(),
                 2
         );
         blackPigment.setDamageValue(EnumFlowerColor.Black.ordinal());
 
-        ItemStack anyPigment = new ItemStack(
-                ItemRegistration.BOTANY_PIGMENT.get()
-        );
-
         recipeUtil.addShapelessRecipe(
                 "pigment_black",
                 blackPigment,
-                anyPigment.copy(),
-                anyPigment.copy(),
+                ItemRegistration.BOTANY_PIGMENT.get(),
+                ItemRegistration.BOTANY_PIGMENT.get(),
                 Items.BLACK_DYE
         );
 
-        // Four glass blocks around the matching pigment produce four stained-glass blocks.
-        for (EnumFlowerColor color : EnumFlowerColor.values()) {
-            ItemStack pigment = new ItemStack(
-                    ItemRegistration.BOTANY_PIGMENT.get()
-            );
-            pigment.setDamageValue(color.ordinal());
-
-            ItemStack stainedGlass = TileEntityMetadata.getItemStack(
-                    BlockRegistration.BOTANY_STAINED_GLASS.get(),
-                    color.ordinal()
-            );
-            stainedGlass.setCount(4);
-
-            recipeUtil.addRecipe(
-                    "stained_glass_" + color.getSerializedName(),
-                    stainedGlass,
-                    " g ",
-                    "gpg",
-                    " g ",
-                    'g', Blocks.GLASS,
-                    'p', pigment
-            );
-        }
+        // One custom recipe preserves the pigment's color metadata.
+        LegacyRecipeRegistry.addRecipe(
+                new StainedGlassRecipe(
+                        new ResourceLocation(Constants.MOD_ID, "stained_glass"),
+                        CraftingBookCategory.MISC
+                )
+        );
 
         if (FlowerManager.flowerRegistry != null) {
             FlowerManager.flowerRegistry.registerAcceptableFlower(
