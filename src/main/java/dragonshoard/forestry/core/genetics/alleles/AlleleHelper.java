@@ -79,10 +79,9 @@ public class AlleleHelper implements IAlleleHelper {
 		createAlleles(EnumAllele.Fireproof.class, EnumTreeChromosome.FIREPROOF);
 		createAlleles(EnumAllele.Maturation.class, EnumTreeChromosome.MATURATION);
 		createAlleles(EnumAllele.Sappiness.class, EnumTreeChromosome.SAPPINESS);
-//stupid AI
-		if (ModuleHelper.isEnabled(ForestryModuleUids.LEPIDOPTEROLOGY)) {
-			createAlleles(EnumAllele.Size.class, EnumButterflyChromosome.SIZE);
-		}
+// Butterfly size alleles are required by the butterfly breeding system.
+		// Register them unconditionally so they are available during genetics loading.
+		createAlleles(EnumAllele.Size.class, EnumButterflyChromosome.SIZE);
 
 		Map<Integer, IAlleleInteger> integers = new HashMap<>();
 		for (int i = 1; i <= 10; i++) {
