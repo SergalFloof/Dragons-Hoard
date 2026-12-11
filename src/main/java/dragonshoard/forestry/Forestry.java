@@ -470,15 +470,6 @@ public class Forestry {
 				        BlockHedgeRegistration.HEDGE.get(),
 				        RenderType.cutout()
 				);
-				// Register the ceramic pattern block with Forestry's sprite manager.
-				TextureManagerForestry.getInstance().registerBlock(
-				        BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
-				);
-				
-				ModelManager.getInstance().registerBlockClient(
-				        BlockRegistration.BOTANY_CERAMIC_PATTERN.get()
-				);
-
 				// Initialize Forestry's rendering resources.
 				Proxies.common.initRendering();
 				Proxies.common.registerModels();
