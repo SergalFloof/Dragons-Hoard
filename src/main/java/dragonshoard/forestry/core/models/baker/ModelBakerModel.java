@@ -253,6 +253,21 @@ public class ModelBakerModel implements IModelBakerModel {
 			}
 		}
 
+        if (side == null) {
+            int directionalCount = 0;
+            for (Direction face : Direction.values()) {
+                directionalCount += faceQuads.get(face).size();
+            }
+            ModelPathDiagnostics.logMessage(
+                    "MODEL BAKER GETQUADS"
+                    + " | SIDE: null"
+                    + " | STATE: " + state
+                    + " | ITEM QUADS RETURNED: " + quads.size()
+                    + " | DIRECTIONAL STORED: " + directionalCount
+                    + " | GENERAL STORED: " + generalQuads.size()
+                    + " | INCLUDE DIRECTIONAL: " + includeDirectionalQuadsInGeneral
+            );
+        }
 		return quads;
 	}
 
