@@ -13,8 +13,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 
 public class TileCeramicBrick extends BlockEntity {
+
+    public static final ModelProperty<Integer> CERAMIC_PAIR = new ModelProperty<>();
 
     private EnumFlowerColor colorFirst = EnumFlowerColor.Black;
     private EnumFlowerColor colorSecond = EnumFlowerColor.White;
@@ -32,6 +36,7 @@ public class TileCeramicBrick extends BlockEntity {
         this.colorSecond = colorSecond;
 
         setChanged();
+        requestModelDataUpdate();
         if (level != null && !level.isClientSide) {
             level.sendBlockUpdated(
                     worldPosition,
@@ -88,6 +93,13 @@ public class TileCeramicBrick extends BlockEntity {
         if (tag.contains("Second")) {
             colorSecond = EnumFlowerColor.get(tag.getInt("Second"));
         }
+    }
+
+    @Override
+    public ModelData getModelData() {
+        return ModelData.builder()
+                .with(CERAMIC_PAIR, pair().ordinal())
+                .build();
     }
 
     @Override
