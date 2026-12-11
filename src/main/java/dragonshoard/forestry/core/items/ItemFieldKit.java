@@ -116,8 +116,11 @@ public class ItemFieldKit extends ItemCore implements IGuiHandlerItem {
         if (remaining == 0) {
             tooltip.add(Component.translatable("dragonshoard.forestry.item.field_kit.no_paper"));
         } else {
-            tooltip.add(Component.literal(
-                    remaining + " sheet" + (remaining > 1 ? "s" : "") + " of paper"
+            tooltip.add(Component.translatable(
+                    remaining == 1
+                            ? "dragonshoard.forestry.item.field_kit.paper.one"
+                            : "dragonshoard.forestry.item.field_kit.paper.many",
+                    remaining
             ));
         }
 
