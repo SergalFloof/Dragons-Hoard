@@ -21,6 +21,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 import dragonshoard.forestry.api.core.IModelBakerModel;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 
 public class ModelBakerModel implements IModelBakerModel {
 
