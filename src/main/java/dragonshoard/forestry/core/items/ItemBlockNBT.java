@@ -26,9 +26,7 @@ public class ItemBlockNBT extends ItemBlockForestry<Block> {
         super.appendHoverText(stack, level, tooltip, flag);
 
         if (stack.hasTag()) {
-            tooltip.add(Component.literal(
-                    "There are still some scribbles on this."
-            ));
+            tooltip.add(Component.translatable("dragonshoard.forestry.tooltip.nbt.scribbles"));
         }
     }
 }
