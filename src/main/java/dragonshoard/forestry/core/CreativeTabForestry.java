@@ -60,10 +60,12 @@ import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
+import dragonshoard.forestry.botany.blocks.BlockCeramicBrick;
 import dragonshoard.forestry.botany.blocks.PlantType;
 import dragonshoard.forestry.botany.items.BotanyItems;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.items.ItemCeramic;
+import dragonshoard.forestry.botany.items.ItemCeramicBrick;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
@@ -307,7 +309,20 @@ public final class CreativeTabForestry {
 								for (var design : Design.getDesignManager().getSortedDesigns()) {
 									output.accept(designBlock.getCreativeStack(design));
 								}
-							} else if (registeredItem instanceof ItemFlowerGE flowerItem) {
+							} else if (registeredItem instanceof ItemCeramic) {
+                                for (EnumFlowerColor color : EnumFlowerColor.values()) {
+                                    ItemStack stack = new ItemStack(registeredItem);
+                                    stack.setDamageValue(color.ordinal());
+                                    output.accept(stack);
+                                }
+
+                            } else if (registeredItem instanceof ItemCeramicBrick ceramicBrickItem) {
+                                NonNullList<ItemStack> ceramicBricks = NonNullList.create();
+                                ((BlockCeramicBrick) ceramicBrickItem.getBlock())
+                                        .addCreativeItems(ceramicBricks);
+                                ceramicBricks.forEach(output::accept);
+
+                            } else if (registeredItem instanceof ItemFlowerGE flowerItem) {
 								NonNullList<ItemStack> flowerStacks =
 										NonNullList.create();
 
