@@ -73,7 +73,12 @@ public class TileCeramic extends BlockEntity {
     }
 
     public ItemStack getStack(int amount) {
-    	return new ItemStack(BlockRegistration.BOTANY_CERAMIC.get(), amount);
+        ItemStack stack = new ItemStack(
+                BlockRegistration.BOTANY_CERAMIC.get(),
+                amount
+        );
+        stack.setDamageValue(color.ordinal());
+        return stack;
     }
 
     @Override
