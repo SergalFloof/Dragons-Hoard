@@ -33,9 +33,9 @@ public class CircuitGarden extends Circuit {
     ) {
         super(
                 getName(moisture, ph, manual, fertilised),
-                "for.dragonshoard.binnie.circuit."
+                "for.dragonshoard.forestry.circuit."
                         + getName(moisture, ph, manual, fertilised),
-                "for.dragonshoard.binnie.circuit."
+                "for.dragonshoard.forestry.circuit."
                         + getName(moisture, ph, manual, fertilised)
         );
 
@@ -67,8 +67,8 @@ public class CircuitGarden extends Circuit {
         }
 
         String fertilizedKey = fertilised
-                ? "for.dragonshoard.binnie.circuit.garden.fertilized"
-                : "for.dragonshoard.binnie.circuit.garden.unfertilized";
+                ? "for.dragonshoard.forestry.circuit.garden.fertilized"
+                : "for.dragonshoard.forestry.circuit.garden.unfertilized";
 
         info += (fertilised ? ChatFormatting.GREEN : ChatFormatting.RED)
                 + Translator.translateToLocal(fertilizedKey)
@@ -76,7 +76,7 @@ public class CircuitGarden extends Circuit {
 
         addTooltipString(
         		Translator.translateToLocalFormatted(
-                        "for.dragonshoard.binnie.circuit.garden.info",
+                        "for.dragonshoard.forestry.circuit.garden.info",
                         info
                 )
         );
