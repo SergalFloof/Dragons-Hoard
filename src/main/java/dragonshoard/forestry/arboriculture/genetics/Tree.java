@@ -321,7 +321,7 @@ public class Tree extends Individual implements ITree {
         if (!isPureBred(EnumTreeChromosome.SPECIES)) {
             list.add(
                     ChatFormatting.BLUE
-                            + Translator.translateToLocal("for.trees.hybrid")
+                            + Translator.translateToLocalUnformatted("for.trees.hybrid")
                             .replace("%PRIMARY", primary.getAlleleName())
                             .replace("%SECONDARY", secondary.getAlleleName())
             );
