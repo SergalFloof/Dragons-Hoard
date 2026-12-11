@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.models.baker;
 
 import dragonshoard.forestry.api.core.IModelBaker;
 import dragonshoard.forestry.core.blocks.IMultipassBlock;
+import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.models.ModelBlockCached;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -46,6 +47,12 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
             IModelBaker baker,
             boolean inventory
     ) {
+    	ModelPathDiagnostics.logMessage(
+    	        "MULTIPASS BAKE BLOCK ENTERED"
+    	        + " | BLOCK: " + block
+    	        + " | KEY: " + key
+    	        + " | INVENTORY: " + inventory
+    	);
         if (key == null) {
             return;
         }
