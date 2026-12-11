@@ -4176,5 +4176,21 @@
   "genetics.errors.polymeriser.insufficient.bacteria.desc": "The Polymeriser requires more bacteria.",
   "genetics.errors.sequencer.insufficient.dye.desc": "The Sequencer requires more dye.",
   "genetics.errors.sequencer.no.space.desc": "There is not enough inventory space for the result.",
-  "genetics.errors.sequencer.no.dna.desc": "The Sequencer requires more DNA."
+  "genetics.errors.sequencer.no.dna.desc": "The Sequencer requires more DNA.",
+  "genetics.config.acclimatiser.energy": "Energy usage for the Acclimatiser.",
+  "genetics.config.analyser.energy": "Energy cost for the Analyser.",
+  "genetics.config.analyser.time": "Processing time for the Analyser.",
+  "genetics.config.genepool.energy": "Energy cost for the Genepool.",
+  "genetics.config.genepool.time": "Processing time for the Genepool.",
+  "genetics.config.incubator.energy": "Energy usage for the Incubator.",
+  "genetics.config.inoculator.energy": "Energy cost for the Inoculator.",
+  "genetics.config.inoculator.time": "Processing time for the Inoculator.",
+  "genetics.config.isolator.energy": "Energy cost for the Isolator.",
+  "genetics.config.isolator.time": "Processing time for the Isolator.",
+  "genetics.config.polymeriser.energy": "Energy cost for the Polymeriser.",
+  "genetics.config.polymeriser.time": "Processing time for the Polymeriser.",
+  "genetics.config.sequencer.energy": "Energy multiplier for the Sequencer.",
+  "genetics.config.sequencer.time": "Time multiplier for the Sequencer.",
+  "genetics.config.splicer.energy": "Energy cost for the Splicer.",
+  "genetics.config.splicer.time": "Processing time for the Splicer."
 }
