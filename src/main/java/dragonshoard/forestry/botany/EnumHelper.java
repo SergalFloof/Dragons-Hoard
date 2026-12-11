@@ -6,7 +6,6 @@ import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
@@ -17,8 +16,7 @@ public class EnumHelper {
             boolean withColor
     ) {
         String localisedName = Translator.translateToLocal(
-        		Constants.ASSETS +
-                getKeyGroup(enumClass) + '.' + enumClass.getSerializedName()
+        		"botany." + getKeyGroup(enumClass) + '.' + enumClass.getSerializedName()
         );
 
         ChatFormatting color = enumClass.getColor();
