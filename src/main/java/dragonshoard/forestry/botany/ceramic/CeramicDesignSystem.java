@@ -108,27 +108,6 @@ public class CeramicDesignSystem implements IDesignSystem {
 	    }
 	}
 	
-    @SubscribeEvent
-    public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
-        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-            return;
-        }
-
-        for (EnumPattern pattern : EnumPattern.values()) {
-            String patternName = pattern.toString().toLowerCase();
-
-            event.addSprite(new ResourceLocation(
-                    Constants.ASSETS,
-                    "block/ceramic/" + patternName + ".0"
-            ));
-
-            event.addSprite(new ResourceLocation(
-                    Constants.ASSETS,
-                    "block/ceramic/" + patternName + ".1"
-            ));
-        }
-    }
-
 	@SubscribeEvent
 	public static void onTextureStitchPost(
 	        TextureStitchEvent.Post event
