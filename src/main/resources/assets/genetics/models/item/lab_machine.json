@@ -1,0 +1,29 @@
+{
+  "parent": "genetics:block/lab_machine",
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:machine_type": 0.5
+      },
+      "model": "genetics:item/analyser"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 1.5
+      },
+      "model": "genetics:item/incubator"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 2.5
+      },
+      "model": "genetics:item/genepool"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 3.5
+      },
+      "model": "genetics:item/acclimatiser"
+    }
+  ]
+}
