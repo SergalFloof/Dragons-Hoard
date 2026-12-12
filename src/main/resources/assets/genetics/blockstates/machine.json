@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "machine_type=0": {
+      "model": "genetics:block/isolator"
+    },
+    "machine_type=1": {
+      "model": "genetics:block/sequencer"
+    },
+    "machine_type=2": {
+      "model": "genetics:block/polymeriser"
+    },
+    "machine_type=3": {
+      "model": "genetics:block/inoculator"
+    }
+  }
+}
