@@ -35,6 +35,7 @@ import net.minecraftforge.client.event.ModelEvent;
 import javax.annotation.Nullable;
 
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
 import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
@@ -167,18 +168,27 @@ public final class WoodModelBaker {
 
         ItemStack sampleStack = new ItemStack(item);
 
+        boolean additionalDoor =
+                woodBlock.getBlockKind() == WoodBlockKind.DOOR
+                        && usesLayeredDoorTextures(woodBlock.getWoodType(0));
+
         ModelResourceLocation sourceLocation =
                 woodBlock.getBlockKind() == WoodBlockKind.STAIRS
                         ? new ModelResourceLocation(
                                 new ResourceLocation("forestry", "stairs"),
                                 "inventory"
                         )
-: woodBlock.getBlockKind() == WoodBlockKind.DOOR
+                        : additionalDoor
                                 ? new ModelResourceLocation(
-                                        new ResourceLocation("forestry", "door"),
+                                        new ResourceLocation("forestry", "door_additional"),
                                         "inventory"
                                 )
-                                : definition.getDefaultModelLocation(sampleStack);
+                                : woodBlock.getBlockKind() == WoodBlockKind.DOOR
+                                        ? new ModelResourceLocation(
+                                                new ResourceLocation("forestry", "door"),
+                                                "inventory"
+                                        )
+                                        : definition.getDefaultModelLocation(sampleStack);
 
         BakedModel sourceModel = models.get(sourceLocation);
 
@@ -420,27 +430,59 @@ public final class WoodModelBaker {
                 break;
 
             case DOOR:
-                // Inventory icons use a complete door sprite, never one of
-                // the split upper/lower block textures.
-                addReplacement(
-                        replacements,
-                        "forestry:item/doors/acacia",
-                        getDoorItemTexture(woodType)
-                );
-                addReplacement(
-                        replacements,
-                        "forestry:block/doors/acacia_lower",
-                        doorLower
-                );
-                addReplacement(
-                        replacements,
-                        "forestry:block/doors/acacia_upper",
-                        doorUpper
-                );
+                if (usesLayeredDoorTextures(woodType)) {
+                    // Extra Trees doors are assembled from the species' plank
+                    // texture and the standard transparent door overlays.
+                    addReplacement(
+                            replacements,
+                            "forestry:block/wood/planks.acacia",
+                            plank
+                    );
+                    addReplacement(
+                            replacements,
+                            "forestry:block/door.standard.lower",
+                            doorLower
+                    );
+                    addReplacement(
+                            replacements,
+                            "forestry:block/door.standard.upper",
+                            doorUpper
+                    );
+                    // The item model uses the alpha silhouette as its base
+                    // layer, then draws the standard door detail overlay.
+                    addReplacement(
+                            replacements,
+                            "forestry:item/door.standard.mask",
+                            plank
+                    );
+                } else {
+                    // Original Forestry woods keep their complete species
+                    // door textures.
+                    addReplacement(
+                            replacements,
+                            "forestry:item/doors/acacia",
+                            getDoorItemTexture(woodType)
+                    );
+                    addReplacement(
+                            replacements,
+                            "forestry:block/doors/acacia_lower",
+                            doorLower
+                    );
+                    addReplacement(
+                            replacements,
+                            "forestry:block/doors/acacia_upper",
+                            doorUpper
+                    );
+                }
                 break;
         }
 
         return replacements;
+    }
+
+    private static boolean usesLayeredDoorTextures(IWoodType woodType) {
+        return woodType instanceof EnumForestryWoodType forestryWood
+                && forestryWood.usesAdditionalWoodTextures();
     }
 
     private static String getDoorItemTexture(IWoodType woodType) {
