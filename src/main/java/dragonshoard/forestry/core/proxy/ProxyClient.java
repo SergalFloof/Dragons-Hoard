@@ -51,6 +51,7 @@ import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.storage.items.ItemBackpack;
+import dragonshoard.forestry.food.items.ItemDrink;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -143,6 +144,15 @@ public class ProxyClient extends ProxyCommon {
 					new ResourceLocation(Constants.ASSETS, "backpack_mode"),
 					(stack, level, entity, seed) ->
 					ItemBackpack.getMode(stack).ordinal()
+					);
+		}
+
+		if (item instanceof ItemDrink drink) {
+			net.minecraft.client.renderer.item.ItemProperties.register(
+					item,
+					new ResourceLocation(Constants.ASSETS, "glassware"),
+					(stack, level, entity, seed) ->
+					drink.getGlassware(stack).ordinal()
 					);
 		}
 
