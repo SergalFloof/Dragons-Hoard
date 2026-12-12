@@ -3,6 +3,13 @@ package dragonshoard.forestry.lepidopterology.proxy;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.resources.ResourceLocation;
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
+import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
+import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
 import net.minecraftforge.eventbus.api.IEventBus;
 
 import dragonshoard.forestry.lepidopterology.render.ModelButterfly;
@@ -23,6 +30,9 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
         modEventBus.addListener(
                 ProxyLepidopterologyClient::registerGeometryLoaders
         );
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::registerButterflyItemTextures
+        );
     }
 
     private static void registerLayerDefinitions(
@@ -41,6 +51,23 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
                 EntityRegistration.BUTTERFLY.get(),
                 RenderButterflyEntity::new
         );
+    }
+
+    private static void registerButterflyItemTextures(
+            TextureStitchEvent.Pre event
+    ) {
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+            return;
+        }
+
+        // Add each species-specific butterfly and moth item texture to the
+        // block atlas before ModelButterflyItem bakes its genome-selected model.
+        for (IAllele allele : AlleleManager.alleleRegistry
+                .getRegisteredAlleles(EnumButterflyChromosome.SPECIES)) {
+            if (allele instanceof IAlleleButterflySpecies species) {
+                event.addSprite(new ResourceLocation(species.getItemTexture()));
+            }
+        }
     }
 
     private static void registerGeometryLoaders(
