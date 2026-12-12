@@ -28,6 +28,7 @@ import dragonshoard.forestry.core.debug.BotanyModelDebug;
 import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
@@ -309,6 +310,11 @@ public class ModelManager implements IModelManager {
     public void registerItemColors(
             RegisterColorHandlersEvent.Item event
     ) {
+        event.register(
+                new net.minecraftforge.client.model.DynamicFluidContainerModel.Colors(),
+                ItemRegistration.DRINK.get()
+        );
+
         for (IColoredItem coloredItem : itemColorList) {
             if (coloredItem instanceof Item item) {
                 event.register(
