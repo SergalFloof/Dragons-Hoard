@@ -1,0 +1,89 @@
+{
+  "parent": "forestry:glassware/beermug",
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:glassware": 1
+      },
+      "model": "forestry:glassware/pint"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 2
+      },
+      "model": "forestry:glassware/snifter"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 3
+      },
+      "model": "forestry:glassware/flute"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 4
+      },
+      "model": "forestry:glassware/cocktail"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 5
+      },
+      "model": "forestry:glassware/cordial"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 6
+      },
+      "model": "forestry:glassware/collins"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 7
+      },
+      "model": "forestry:glassware/highball"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 8
+      },
+      "model": "forestry:glassware/hurricane"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 9
+      },
+      "model": "forestry:glassware/margarita"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 10
+      },
+      "model": "forestry:glassware/oldfashioned"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 11
+      },
+      "model": "forestry:glassware/wine"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 12
+      },
+      "model": "forestry:glassware/shot"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 13
+      },
+      "model": "forestry:glassware/sherry"
+    },
+    {
+      "predicate": {
+        "forestry:glassware": 14
+      },
+      "model": "forestry:glassware/coupe"
+    }
+  ]
+}
