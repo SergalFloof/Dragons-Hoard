@@ -673,6 +673,7 @@ public final class CreativeTabForestry {
 	private static boolean isExcludedFromForestry(String name) {
 		return name.equals("research_note")
 				|| name.equals("oak_fence")
+				|| (name.contains("oak") && name.contains("fence"))
 				|| name.equals("stained_glass")
 				|| name.equals("cart_beehouse")
 				|| name.equals("sapling")
