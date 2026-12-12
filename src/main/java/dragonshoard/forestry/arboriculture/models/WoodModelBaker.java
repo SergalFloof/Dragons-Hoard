@@ -440,12 +440,12 @@ public final class WoodModelBaker {
                     );
                     addReplacement(
                             replacements,
-                            "forestry:block/door.standard.lower",
+                            "forestry:block/door.standard.lower.shade",
                             doorLower
                     );
                     addReplacement(
                             replacements,
-                            "forestry:block/door.standard.upper",
+                            "forestry:block/door.standard.upper.shade",
                             doorUpper
                     );
                     // The item model uses the alpha silhouette as its base
