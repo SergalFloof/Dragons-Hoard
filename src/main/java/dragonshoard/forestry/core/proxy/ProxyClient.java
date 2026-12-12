@@ -9,7 +9,6 @@ import javax.annotation.Nullable;
 
 import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
-import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
