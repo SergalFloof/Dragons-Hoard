@@ -319,10 +319,15 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             public ModelResourceLocation getDefaultModelResourceLocation(
                     BlockState state) {
 
+                // Individual Forestry log blockstates reference the
+                // acacia log model as their shared geometry/texture template.
+                // The older arboriculture/log model belongs to the legacy
+                // blockstate and is not guaranteed to be baked when only the
+                // individually registered log blocks are present.
                 return new ModelResourceLocation(
                         new ResourceLocation(
                                 "forestry",
-                                "block/arboriculture/log"
+                                "block/acacia_log"
                         ),
                         "normal"
                 );
