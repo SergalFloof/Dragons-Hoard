@@ -1,6 +1,6 @@
 {
-    "parent": "item/generated",
+    "parent": "minecraft:item/generated",
     "textures": {
-        "layer0": "genetics:items/master_gene_database"
+        "layer0": "forestry:item/master_gene_database"
     }
 }
