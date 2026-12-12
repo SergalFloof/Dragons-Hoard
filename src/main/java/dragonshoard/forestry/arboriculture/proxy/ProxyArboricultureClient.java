@@ -147,6 +147,40 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         for (var slabObject : BlockRegistration.SLABS_DOUBLE_FIREPROOF) {
             registerWoodModel(slabObject.get(), true);
         }
+
+        // Individually registered wood stairs use the shared Forestry item model.
+        for (var stairsObject : BlockRegistration.STAIRS) {
+            registerWoodModel(stairsObject.get(), false);
+            registerWoodMeshDefinition(
+                    stairsObject.get().asItem(),
+                    stack -> new ModelResourceLocation(
+                            new ResourceLocation("forestry", "stairs"),
+                            "inventory"
+                    )
+            );
+        }
+
+        for (var stairsObject : BlockRegistration.STAIRS_FIREPROOF) {
+            registerWoodModel(stairsObject.get(), false);
+            registerWoodMeshDefinition(
+                    stairsObject.get().asItem(),
+                    stack -> new ModelResourceLocation(
+                            new ResourceLocation("forestry", "stairs"),
+                            "inventory"
+                    )
+            );
+        }
+
+        for (var stairsObject : BlockRegistration.STAIRS_VANILLA_FIREPROOF) {
+            registerWoodModel(stairsObject.get(), false);
+            registerWoodMeshDefinition(
+                    stairsObject.get().asItem(),
+                    stack -> new ModelResourceLocation(
+                            new ResourceLocation("forestry", "stairs"),
+                            "inventory"
+                    )
+            );
+        }
     }
     
     private void registerLogModels(BlockArbLog log) {
