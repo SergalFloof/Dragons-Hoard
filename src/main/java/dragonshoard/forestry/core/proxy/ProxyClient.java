@@ -552,6 +552,34 @@ public class ProxyClient extends ProxyCommon {
 	public static void registerAdditionalModels(
 			ModelEvent.RegisterAdditional event
 			) {
+
+        // Shared source model used to bake the individual Forestry stair items.
+        event.register(new ModelResourceLocation(
+                new ResourceLocation(Constants.ASSETS, "stairs"),
+                "inventory"
+        ));
+
+        // Stair items are assigned unique generated model locations by
+        // WoodModelBaker, so ModelBakery must load those locations as well.
+        for (var stair : BlockRegistration.STAIRS) {
+            event.register(new ModelResourceLocation(
+                    ForgeRegistries.ITEMS.getKey(stair.get().asItem()),
+                    "inventory"
+            ));
+        }
+        for (var stair : BlockRegistration.STAIRS_FIREPROOF) {
+            event.register(new ModelResourceLocation(
+                    ForgeRegistries.ITEMS.getKey(stair.get().asItem()),
+                    "inventory"
+            ));
+        }
+        for (var stair : BlockRegistration.STAIRS_VANILLA_FIREPROOF) {
+            event.register(new ModelResourceLocation(
+                    ForgeRegistries.ITEMS.getKey(stair.get().asItem()),
+                    "inventory"
+            ));
+        }
+
 		// Dynamic Forestry log models use this shared model as their texture source.
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(
