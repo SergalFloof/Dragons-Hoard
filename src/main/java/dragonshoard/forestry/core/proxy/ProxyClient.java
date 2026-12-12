@@ -581,6 +581,14 @@ public class ProxyClient extends ProxyCommon {
                 "inventory"
         ));
 
+        // Each Forestry door item receives its own retextured inventory model.
+        for (var door : BlockRegistration.DOORS) {
+            event.register(new ModelResourceLocation(
+                    ForgeRegistries.ITEMS.getKey(door.get().asItem()),
+                    "inventory"
+            ));
+        }
+
         // Stair items are assigned unique generated model locations by
         // WoodModelBaker, so ModelBakery must load those locations as well.
         for (var stair : BlockRegistration.STAIRS) {
