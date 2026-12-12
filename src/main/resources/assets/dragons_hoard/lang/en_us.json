@@ -83,7 +83,6 @@
   "fluid_type.dragons_hoard.wine.sparkling": "Sparkling Wine",
   "fluid_type.dragons_hoard.wine.agave": "Agave",
   "fluid_type.dragons_hoard.fermented.potatoes": "Fermented Potatoes",
-  "fluid_type.dragons_hoard.croppotato": "add Fermentation",
   "fluid_type.dragons_hoard.wine.citrus": "Citrus",
   "fluid_type.dragons_hoard.wine.cranberry": "Cranberry",
   "fluid_type.dragons_hoard.wine.pineapple": "Pineapple",
@@ -155,5 +154,13 @@
   "fluid_type.dragons_hoard.bacteria": "Bacteria",
   "fluid_type.dragons_hoard.bacteria.poly": "Poly Bacteria",
   "fluid_type.dragons_hoard.dna.raw": "Raw DNA",
-  "fluid_type.dragons_hoard.bacteria.vector": "Bacteria Vector"
+  "fluid_type.dragons_hoard.bacteria.vector": "Bacteria Vector",
+  "fluid_type.dragons_hoard.bio.ethanol": "Ethanol",
+  "fluid_type.dragons_hoard.biomass": "Biomass",
+  "fluid_type.dragons_hoard.glass": "Liquid Glass",
+  "fluid_type.dragons_hoard.for.honey": "Honey",
+  "fluid_type.dragons_hoard.ice": "Crushed Ice",
+  "fluid_type.dragons_hoard.milk": "Milk",
+  "fluid_type.dragons_hoard.seed.oil": "Seed Oil",
+  "fluid_type.dragons_hoard.short.mead": "Short Mead"
 }
