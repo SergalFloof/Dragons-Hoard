@@ -30,7 +30,7 @@ public class ItemPunnettSquare extends Item implements IItemModelRegister {
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        BuiltInRegistries.ITEM.getKey(item).getPath()
     	);
     }
