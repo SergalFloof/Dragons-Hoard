@@ -1,4 +1,3 @@
 {
-  "parent": "genetics:block/splicer",
-  "overrides": []
+  "parent": "genetics:block/splicer"
 }
