@@ -146,15 +146,12 @@ public final class WoodModelBaker {
                     targetModelLocation.getPath()
             );
 
-            Map<ResourceLocation, ResourceLocation> replacements =
-                    getTextureReplacements(
-                            woodType,
-                            woodBlock.getBlockKind()
-                    );
-
-            models.put(
+            bakeRetexturedModel(
+                    models,
                     targetLocation,
-                    new RetexturedBakedModel(sourceModel, replacements)
+                    sourceModel,
+                    woodType,
+                    woodBlock.getBlockKind()
             );
         }
     }
@@ -244,6 +241,27 @@ public final class WoodModelBaker {
         }
     }
     
+    /*
+     * Both world blocks and inventory items go through the same Forestry
+     * wood-texture replacement path. Their source/target model locations
+     * differ, but the texture mapping and baked-model wrapper are shared.
+     */
+    private static void bakeRetexturedModel(
+            Map<ResourceLocation, BakedModel> models,
+            ResourceLocation targetLocation,
+            BakedModel sourceModel,
+            IWoodType woodType,
+            WoodBlockKind kind) {
+
+        Map<ResourceLocation, ResourceLocation> replacements =
+                getTextureReplacements(woodType, kind);
+
+        models.put(
+                targetLocation,
+                new RetexturedBakedModel(sourceModel, replacements)
+        );
+    }
+
     private static void bakeIndividualLogItem(
             IWoodTyped woodBlock,
             Item item,
@@ -276,15 +294,12 @@ public final class WoodModelBaker {
                         "inventory"
                 );
 
-        Map<ResourceLocation, ResourceLocation> replacements =
-                getTextureReplacements(
-                        woodType,
-                        WoodBlockKind.LOG
-                );
-
-        models.put(
+        bakeRetexturedModel(
+                models,
                 targetLocation,
-                new RetexturedBakedModel(sourceModel, replacements)
+                sourceModel,
+                woodType,
+                WoodBlockKind.LOG
         );
     }
 
