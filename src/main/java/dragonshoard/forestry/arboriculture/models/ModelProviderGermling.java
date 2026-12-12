@@ -1,4 +1,3 @@
-
 package dragonshoard.forestry.arboriculture.models;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -26,11 +25,19 @@ public class ModelProviderGermling implements IGermlingModelProvider {
     private ModelResourceLocation pollenModel;
 
     public ModelProviderGermling(String uid, ILeafSpriteProvider leafSpriteProvider) {
-    	String modelName = uid.substring(
-    	        (Constants.MOD_ID + ".tree").length()
-    	);;
+        String modelName = uid.substring(
+                (Constants.MOD_ID + ".tree").length()
+        );
 
-        this.name = StringUtil.camelCaseToUnderscores(modelName);
+        modelName = StringUtil.camelCaseToUnderscores(modelName);
+
+        // The legacy model assets use the "tree_" prefix. SilverLime is
+        // the one legacy species whose model is named for its wood: "lime".
+        if (modelName.equals("silver_lime")) {
+            modelName = "lime";
+        }
+
+        this.name = "tree_" + modelName;
         this.leafSpriteProvider = leafSpriteProvider;
     }
 

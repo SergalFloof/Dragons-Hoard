@@ -1,7 +1,7 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "minecraft:blocks/sapling_oak"
+    "particle": "minecraft:block/oak_sapling"
   },
   "elements": [
     {
@@ -40,8 +40,8 @@
       "rotation": { "origin": [ 8, 8, 8 ], "axis": "y", "angle": 45, "rescale": true },
       "shade": false,
       "faces": {
-        "west": { "uv": [ 0, 0, 16, 16 ], "texture": "#trunk" , "tintindex": 1},
-        "east": { "uv": [ 16, 0, 0, 16 ], "texture": "#trunk" , "tintindex": 1}
+        "west": { "uv": [ 0, 0, 16, 16 ], "texture": "#trunk", "tintindex": 1 },
+        "east": { "uv": [ 16, 0, 0, 16 ], "texture": "#trunk", "tintindex": 1 }
       }
     }
   ]
