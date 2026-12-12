@@ -179,7 +179,7 @@ public class ItemSequence extends Item implements IItemAnalysable, IItemChargeab
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        BuiltInRegistries.ITEM.getKey(item).getPath()
     	);
     }
