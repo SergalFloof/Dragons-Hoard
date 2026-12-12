@@ -159,13 +159,6 @@ public final class WoodModelBaker {
             return;
         }
 
-        // Door item icons use their original full-height door sprite. The
-        // block textures are split into upper/lower halves and are not valid
-        // replacements for the inventory icon.
-        if (woodBlock.getBlockKind() == WoodBlockKind.DOOR) {
-            return;
-        }
-
         IWoodItemMeshDefinition definition = ITEM_DEFINITIONS.get(item);
 
         if (definition == null) {
@@ -180,7 +173,12 @@ public final class WoodModelBaker {
                                 new ResourceLocation("forestry", "stairs"),
                                 "inventory"
                         )
-: definition.getDefaultModelLocation(sampleStack);
+: woodBlock.getBlockKind() == WoodBlockKind.DOOR
+                                ? new ModelResourceLocation(
+                                        new ResourceLocation("forestry", "door"),
+                                        "inventory"
+                                )
+                                : definition.getDefaultModelLocation(sampleStack);
 
         BakedModel sourceModel = models.get(sourceLocation);
 
@@ -198,7 +196,8 @@ public final class WoodModelBaker {
 
             ModelResourceLocation targetLocation;
 
-            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
+            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS
+                    || woodBlock.getBlockKind() == WoodBlockKind.DOOR) {
                 targetLocation = new ModelResourceLocation(
                         BuiltInRegistries.ITEM.getKey(item),
                         "inventory"
@@ -223,7 +222,8 @@ public final class WoodModelBaker {
         // Each migrated stair has its own item and its own baked model.
         // Do not replace the shared source model: later stair registrations
         // would otherwise overwrite the previous stair's item variant.
-        if (woodBlock.getBlockKind() != WoodBlockKind.STAIRS) {
+        if (woodBlock.getBlockKind() != WoodBlockKind.STAIRS
+                && woodBlock.getBlockKind() != WoodBlockKind.DOOR) {
             models.put(
                     sourceLocation,
                     new WoodItemBakedModel(sourceModel, woodBlock, variants)
@@ -420,12 +420,12 @@ public final class WoodModelBaker {
                 break;
 
             case DOOR:
-                // The shared inventory icon is generated from this texture.
-                // Reuse the species-specific lower door texture for each item.
+                // Inventory icons use a complete door sprite, never one of
+                // the split upper/lower block textures.
                 addReplacement(
                         replacements,
                         "forestry:item/doors/acacia",
-                        doorLower
+                        getDoorItemTexture(woodType)
                 );
                 addReplacement(
                         replacements,
@@ -441,6 +441,15 @@ public final class WoodModelBaker {
         }
 
         return replacements;
+    }
+
+    private static String getDoorItemTexture(IWoodType woodType) {
+        if (woodType instanceof dragonshoard.forestry.api.arboriculture.EnumForestryWoodType forestryWood
+                && forestryWood.usesAdditionalWoodTextures()) {
+            return forestryWood.getPlankTexture();
+        }
+
+        return "forestry:item/doors/" + woodType.getSerializedName();
     }
 
     private static String getTexture(
