@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.HashMap;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -42,6 +43,9 @@ import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
 import dragonshoard.forestry.core.models.BlankModel;
 import dragonshoard.forestry.core.models.WoodModelEntry;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;
+import net.minecraft.world.level.block.StairBlock;
 
 @OnlyIn(Dist.CLIENT)
 public final class WoodModelBaker {
@@ -146,14 +150,77 @@ public final class WoodModelBaker {
                     targetModelLocation.getPath()
             );
 
-            bakeRetexturedModel(
+            BakedModel retexturedModel = bakeRetexturedModel(
                     models,
                     targetLocation,
                     sourceModel,
                     woodType,
                     woodBlock.getBlockKind()
             );
+
+            /*
+             * The generated per-wood model has no JSON model for Minecraft
+             * to rotate during the initial blockstate bake. Replacing the
+             * state entry with the shared, unrotated source consequently
+             * discards the facing, half, and corner transforms.
+             *
+             * Reuse the corresponding already-baked acacia stair state.
+             * Its quads already contain Minecraft's blockstate transforms;
+             * wrapping those quads changes only the wood texture.
+             */
+            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
+                BakedModel transformedSourceModel =
+                        getTransformedStairTemplate(state, models);
+
+                models.put(
+                        BlockModelShaper.stateToModelLocation(state),
+                        transformedSourceModel != null
+                                ? new RetexturedBakedModel(
+                                        transformedSourceModel,
+                                        getTextureReplacements(
+                                                woodType,
+                                                woodBlock.getBlockKind()
+                                        )
+                                )
+                                : retexturedModel
+                );
+            } else {
+                // Doors, fences, planks, and other wood blocks do not have
+                // stair properties. Keep their normal shared-model baking.
+                models.put(
+                        BlockModelShaper.stateToModelLocation(state),
+                        retexturedModel
+                );
+            }
         }
+    }
+
+    /**
+     * Finds the static Forestry acacia stair model baked for the same state.
+     * The original acacia resources provide the vanilla facing, half, and
+     * straight/inner/outer transforms for every Forestry stair block.
+     */
+    private static BakedModel getTransformedStairTemplate(
+            BlockState state,
+            Map<ResourceLocation, BakedModel> models) {
+
+        for (var stairObject : BlockRegistration.STAIRS) {
+            BlockForestryStairs<?> template = stairObject.get();
+
+            if (!"acacia".equals(template.getWoodType(0).getSerializedName())) {
+                continue;
+            }
+
+            BlockState templateState = template.defaultBlockState()
+                    .setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+                    .setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+                    .setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE))
+                    .setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED));
+
+            return models.get(BlockModelShaper.stateToModelLocation(templateState));
+        }
+
+        return null;
     }
 
     private static void bakeItemModels(
@@ -241,7 +308,7 @@ public final class WoodModelBaker {
      * wood-texture replacement path. Their source/target model locations
      * differ, but the texture mapping and baked-model wrapper are shared.
      */
-    private static void bakeRetexturedModel(
+    private static BakedModel bakeRetexturedModel(
             Map<ResourceLocation, BakedModel> models,
             ResourceLocation targetLocation,
             BakedModel sourceModel,
@@ -251,10 +318,11 @@ public final class WoodModelBaker {
         Map<ResourceLocation, ResourceLocation> replacements =
                 getTextureReplacements(woodType, kind);
 
-        models.put(
-                targetLocation,
-                new RetexturedBakedModel(sourceModel, replacements)
-        );
+        BakedModel retexturedModel =
+                new RetexturedBakedModel(sourceModel, replacements);
+
+        models.put(targetLocation, retexturedModel);
+        return retexturedModel;
     }
 
     private static IWoodType getWoodType(
