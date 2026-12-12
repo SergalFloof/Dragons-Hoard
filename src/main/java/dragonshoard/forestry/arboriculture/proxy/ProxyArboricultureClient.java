@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -202,11 +203,14 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             );
         }
 
-        // Individually registered wood stairs use the shared Forestry item model.
+        // Individually registered wood stairs use shared Forestry geometry,
+        // with a separately baked model for each registered wood type.
         for (var stairsObject : BlockRegistration.STAIRS) {
-            registerWoodModel(stairsObject.get(), false);
+            var stairs = stairsObject.get();
+            registerWoodModel(stairs, false);
+            registerStairsStateMapper(stairs);
             registerWoodMeshDefinition(
-                    stairsObject.get().asItem(),
+                    stairs.asItem(),
                     stack -> new ModelResourceLocation(
                             BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
@@ -215,9 +219,11 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         }
 
         for (var stairsObject : BlockRegistration.STAIRS_FIREPROOF) {
-            registerWoodModel(stairsObject.get(), false);
+            var stairs = stairsObject.get();
+            registerWoodModel(stairs, false);
+            registerStairsStateMapper(stairs);
             registerWoodMeshDefinition(
-                    stairsObject.get().asItem(),
+                    stairs.asItem(),
                     stack -> new ModelResourceLocation(
                             BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
@@ -226,9 +232,11 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         }
 
         for (var stairsObject : BlockRegistration.STAIRS_VANILLA_FIREPROOF) {
-            registerWoodModel(stairsObject.get(), false);
+            var stairs = stairsObject.get();
+            registerWoodModel(stairs, false);
+            registerStairsStateMapper(stairs);
             registerWoodMeshDefinition(
-                    stairsObject.get().asItem(),
+                    stairs.asItem(),
                     stack -> new ModelResourceLocation(
                             BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
@@ -237,6 +245,57 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         }
     }
     
+    private void registerStairsStateMapper(BlockForestryStairs<?> stairs) {
+        registerWoodStateMapper(stairs, new IWoodStateMapper() {
+            private String modelSuffix(BlockState state) {
+                StairsShape shape = state.getValue(
+                        net.minecraft.world.level.block.StairBlock.SHAPE
+                );
+
+                return switch (shape) {
+                    case STRAIGHT -> "_stairs";
+                    case INNER_LEFT, INNER_RIGHT -> "_stairs_inner";
+                    case OUTER_LEFT, OUTER_RIGHT -> "_stairs_outer";
+                };
+            }
+
+            @Override
+            public ModelResourceLocation getDefaultModelResourceLocation(BlockState state) {
+                String model = switch (state.getValue(
+                        net.minecraft.world.level.block.StairBlock.SHAPE
+                )) {
+                    case STRAIGHT -> "stairs";
+                    case INNER_LEFT, INNER_RIGHT -> "stairs_inner";
+                    case OUTER_LEFT, OUTER_RIGHT -> "stairs_outer";
+                };
+
+                return new ModelResourceLocation(
+                        new ResourceLocation(
+                                "forestry",
+                                "block/arboriculture/" + model
+                        ),
+                        "normal"
+                );
+            }
+
+            @Override
+            public ModelResourceLocation getModelLocation(BlockState state) {
+                ResourceLocation blockId =
+                        BuiltInRegistries.BLOCK.getKey(stairs);
+
+                return new ModelResourceLocation(
+                        new ResourceLocation(
+                                "forestry",
+                                "block/arboriculture/stairs/"
+                                        + blockId.getPath()
+                                        + modelSuffix(state)
+                        ),
+                        "normal"
+                );
+            }
+        });
+    }
+
     private void registerLogModels(BlockArbLog log) {
         registerWoodModel(log, false);
 
@@ -248,7 +307,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
                 return new ModelResourceLocation(
                         new ResourceLocation(
                                 "forestry",
-                                "arboriculture/log/" + woodName
+                                "block/arboriculture/log/" + woodName
                         ),
                         "normal"
                 );
