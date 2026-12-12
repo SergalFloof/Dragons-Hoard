@@ -78,7 +78,18 @@ public class WoodTypeStateMapper implements IWoodStateMapper {
                         "minecraft",
                         "block/" + woodType.getSerializedName() + "_log"
                 );
+            } else if (woodType instanceof dragonshoard.forestry.api.arboriculture.EnumForestryWoodType forestryWood
+                    && forestryWood.usesAdditionalWoodTextures()) {
+                // Additional Forestry species use the legacy per-wood model
+                // IDs referenced by their blockstate JSON, for example
+                // forestry:block/arboriculture/log/apple.
+                modelLocation = new ResourceLocation(
+                        registryName.getNamespace(),
+                        "block/arboriculture/log/" + woodType.getSerializedName()
+                );
             } else {
+                // Original Forestry woods use their individually registered
+                // block model IDs, for example forestry:block/larch_log.
                 modelLocation = new ResourceLocation(
                         registryName.getNamespace(),
                         "block/" + registryName.getPath()
