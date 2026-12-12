@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:arboriculture/log/fir"
+      "model": "forestry:block/arboriculture/log/fir"
     },
     "axis=z": {
-      "model": "forestry:arboriculture/log/fir",
+      "model": "forestry:block/arboriculture/log/fir",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:arboriculture/log/fir",
+      "model": "forestry:block/arboriculture/log/fir",
       "x": 90,
       "y": 90
     }

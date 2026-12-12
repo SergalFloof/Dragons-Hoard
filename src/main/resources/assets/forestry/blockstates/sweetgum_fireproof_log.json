@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:arboriculture/log/sweetgum"
+      "model": "forestry:block/arboriculture/log/sweetgum"
     },
     "axis=z": {
-      "model": "forestry:arboriculture/log/sweetgum",
+      "model": "forestry:block/arboriculture/log/sweetgum",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:arboriculture/log/sweetgum",
+      "model": "forestry:block/arboriculture/log/sweetgum",
       "x": 90,
       "y": 90
     }

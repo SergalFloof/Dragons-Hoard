@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:arboriculture/log/locust"
+      "model": "forestry:block/arboriculture/log/locust"
     },
     "axis=z": {
-      "model": "forestry:arboriculture/log/locust",
+      "model": "forestry:block/arboriculture/log/locust",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:arboriculture/log/locust",
+      "model": "forestry:block/arboriculture/log/locust",
       "x": 90,
       "y": 90
     }
