@@ -184,8 +184,16 @@ public final class WoodModelBaker {
             ItemStack stack = new ItemStack(item);
             stack.setDamageValue(metadata);
 
-            ModelResourceLocation targetLocation =
-                    getItemModelLocation(woodBlock, woodType);
+            ModelResourceLocation targetLocation;
+
+            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
+                targetLocation = new ModelResourceLocation(
+                        BuiltInRegistries.ITEM.getKey(item),
+                        "inventory"
+                );
+            } else {
+                targetLocation = getItemModelLocation(woodBlock, woodType);
+            }
 
             Map<ResourceLocation, ResourceLocation> replacements =
                     getTextureReplacements(
