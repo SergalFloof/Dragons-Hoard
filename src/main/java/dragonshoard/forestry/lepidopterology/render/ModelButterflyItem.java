@@ -159,19 +159,35 @@ public final class ModelButterflyItem {
                         "item/butterflies/" + path.substring(prefix.length())
                 );
 
-                if (resources.getResource(originalName).isPresent()) {
+                if (textureFileExists(resources, originalName)) {
                     return originalName;
                 }
             }
 
             // Some species genuinely use a lepi_-prefixed texture.
-            if (resources.getResource(requested).isPresent()) {
+            if (textureFileExists(resources, requested)) {
                 return requested;
             }
 
             // Preserve the requested location so Minecraft's missing-texture
             // handling remains visible if neither candidate exists.
             return requested;
+        }
+
+        /**
+         * ResourceManager expects the physical resource path, including the
+         * textures/ directory and .png extension. A model texture location
+         * does not include either of those.
+         */
+        private boolean textureFileExists(
+                net.minecraft.server.packs.resources.ResourceManager resources,
+                ResourceLocation texture
+        ) {
+            ResourceLocation file = new ResourceLocation(
+                    texture.getNamespace(),
+                    "textures/" + texture.getPath() + ".png"
+            );
+            return resources.getResource(file).isPresent();
         }
 
         private BakedModel bakeForSpecies(
