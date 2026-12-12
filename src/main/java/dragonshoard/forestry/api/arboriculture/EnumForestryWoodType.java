@@ -181,25 +181,17 @@ public enum EnumForestryWoodType implements IWoodType {
     @Override
     public String getBarkTexture() {
         if (usesAdditionalWoodTextures) {
-            String logName = getName();
-            if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
-                logName = "eucalyptus";
-            }
-            return Constants.ASSETS + ":block/logs/" + logName + "_bark";
+            return Constants.ASSETS + ":block/logs/" + getName() + "_bark";
         }
-        return "forestry:blocks/wood/bark." + getName();
+        return "forestry:block/wood/bark." + getName();
     }
 
     @Override
     public String getHeartTexture() {
         if (usesAdditionalWoodTextures) {
-            String logName = getName();
-            if (logName.equals("eucalyptus2") || logName.equals("eucalyptus3")) {
-                logName = "eucalyptus";
-            }
-            return Constants.ASSETS + ":block/logs/" + logName + "_trunk";
+            return Constants.ASSETS + ":block/logs/" + getName() + "_trunk";
         }
-        return "forestry:blocks/wood/heart." + getName();
+        return "forestry:block/wood/heart." + getName();
     }
 
     @Override
