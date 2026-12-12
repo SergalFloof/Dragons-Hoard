@@ -126,6 +126,7 @@ public final class ModelButterflyItem {
                     new ButterflyItemOverrides(
                             this,
                             baker,
+                            spriteGetter,
                             modelState,
                             modelLocation
                     )
@@ -192,6 +193,7 @@ public final class ModelButterflyItem {
 
         private BakedModel bakeForSpecies(
                 ModelBaker baker,
+                java.util.function.Function<Material, TextureAtlasSprite> spriteGetter,
                 ModelState modelState,
                 ResourceLocation modelLocation,
                 IAlleleButterflySpecies species,
@@ -201,15 +203,15 @@ public final class ModelButterflyItem {
                     resolveSpeciesTexture(species);
 
             /*
-             * Butterfly item textures are part of Minecraft's standard
-             * block/item atlas. Forestry's separate "forestry:blocks" atlas
-             * is not registered in ModelManager's AtlasSet, so requesting it
-             * through Minecraft.getTextureAtlas() causes a crash.
+             * Resolve the species texture through the same atlas sprite
+             * lookup supplied by ModelBakery. This keeps the dynamic model
+             * tied to the stitched sprite map instead of looking up a sprite
+             * directly from the atlas at render time.
              */
             java.util.function.Function<Material, TextureAtlasSprite> speciesSpriteGetter =
-                    material -> Minecraft.getInstance()
-                            .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-                            .apply(texture);
+                    material -> spriteGetter.apply(
+                            new Material(TextureAtlas.LOCATION_BLOCKS, texture)
+                    );
 
             BakedModel bakedModel = model.bake(
                     baker,
@@ -242,17 +244,20 @@ public final class ModelButterflyItem {
 
         private final ButterflyGeometry geometry;
         private final ModelBaker baker;
+        private final java.util.function.Function<Material, TextureAtlasSprite> spriteGetter;
         private final ModelState modelState;
         private final ResourceLocation modelLocation;
 
         private ButterflyItemOverrides(
                 ButterflyGeometry geometry,
                 ModelBaker baker,
+                java.util.function.Function<Material, TextureAtlasSprite> spriteGetter,
                 ModelState modelState,
                 ResourceLocation modelLocation
         ) {
             this.geometry = geometry;
             this.baker = baker;
+            this.spriteGetter = spriteGetter;
             this.modelState = modelState;
             this.modelLocation = modelLocation;
         }
@@ -299,6 +304,7 @@ public final class ModelButterflyItem {
             if (bakedModel == null) {
                 bakedModel = geometry.bakeForSpecies(
                         baker,
+                        spriteGetter,
                         modelState,
                         modelLocation,
                         species,
