@@ -125,19 +125,31 @@ public final class CreativeTabForestry {
 			.icon(() -> GeneticsItems.EMPTY_SERUM.get(1))
 			.withTabsBefore(new ResourceLocation(Constants.MOD_ID, "carpentry"))
 			.displayItems((parameters, output) -> {
-				for (GeneticsItems item : GeneticsItems.values()) {
-					ItemStack geneticsStack = item.get(1);
+				// Populate the Genetics tab from Forestry's central item registry.
+				// The old implementation only added the shared misc variants,
+				// leaving the actual Genetics tools and databases out of the tab.
+				for (RegistryObject<Item> itemEntry : ItemRegistration.ITEMS.getEntries()) {
+					String itemName = itemEntry.getId().getPath();
 
-					if (geneticsStack.getItem() instanceof ItemDatabase databaseItem) {
-						// Regular Gene Database
+					if (!belongsInGenetics(itemName)) {
+						continue;
+					}
+
+					Item registeredItem = itemEntry.get();
+
+					if (registeredItem instanceof ItemDatabase databaseItem) {
 						output.accept(new ItemStack(databaseItem));
 
-						// Master Gene Database
-						ItemStack masterGeneDatabase = new ItemStack(databaseItem);
-						masterGeneDatabase.setDamageValue(1);
-						output.accept(masterGeneDatabase);
+						ItemStack masterDatabase = new ItemStack(databaseItem);
+						masterDatabase.setDamageValue(1);
+						output.accept(masterDatabase);
+					} else if (registeredItem instanceof ItemMisc
+							&& itemName.equals("misc")) {
+						for (GeneticsItems variant : GeneticsItems.values()) {
+							output.accept(variant.get(1));
+						}
 					} else {
-						output.accept(geneticsStack);
+						output.accept(registeredItem);
 					}
 				}
 			})
@@ -730,6 +742,7 @@ public final class CreativeTabForestry {
 				"analyst",
 				"registry",
 				"master_registry",
+				"genetics_database",
 				"misc",
 				"sequence",
 				"punnett_square"
