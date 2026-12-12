@@ -495,8 +495,7 @@ public final class CreativeTabForestry {
 		// Include the newer data-driven Forestry liquids as well as the legacy Fluids enum.
 		for (dragonshoard.forestry.core.fluids.FluidType definition
 				: FluidRegistration.getRegisteredDefinitions()) {
-			if (!definition.showInCreative(type)
-						|| !definition.canPlaceIn(type)
+			if (!definition.canPlaceIn(type)
 						|| definition.getFluid() == null) {
 					continue;
 			}
