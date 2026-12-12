@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "genetics:items/dna_dye"
+        "layer0": "forestry:item/dna_dye"
     }
 }
