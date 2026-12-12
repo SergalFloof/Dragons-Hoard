@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.HashMap;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -146,12 +147,20 @@ public final class WoodModelBaker {
                     targetModelLocation.getPath()
             );
 
-            bakeRetexturedModel(
+            BakedModel retexturedModel = bakeRetexturedModel(
                     models,
                     targetLocation,
                     sourceModel,
                     woodType,
                     woodBlock.getBlockKind()
+            );
+
+            // The blockstate's baked model is looked up by its complete
+            // state location, not by the model ResourceLocation named in
+            // the blockstate JSON. Replace that state entry as well.
+            models.put(
+                    BlockModelShaper.stateToModelLocation(state),
+                    retexturedModel
             );
         }
     }
@@ -241,7 +250,7 @@ public final class WoodModelBaker {
      * wood-texture replacement path. Their source/target model locations
      * differ, but the texture mapping and baked-model wrapper are shared.
      */
-    private static void bakeRetexturedModel(
+    private static BakedModel bakeRetexturedModel(
             Map<ResourceLocation, BakedModel> models,
             ResourceLocation targetLocation,
             BakedModel sourceModel,
@@ -251,10 +260,11 @@ public final class WoodModelBaker {
         Map<ResourceLocation, ResourceLocation> replacements =
                 getTextureReplacements(woodType, kind);
 
-        models.put(
-                targetLocation,
-                new RetexturedBakedModel(sourceModel, replacements)
-        );
+        BakedModel retexturedModel =
+                new RetexturedBakedModel(sourceModel, replacements);
+
+        models.put(targetLocation, retexturedModel);
+        return retexturedModel;
     }
 
     private static IWoodType getWoodType(
