@@ -1,6 +1,15 @@
 {
-  "parent": "forestry:glassware/beermug",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "forestry:item/glassware/beermug"
+  },
   "overrides": [
+    {
+      "predicate": {
+        "forestry:glassware": 0
+      },
+      "model": "forestry:glassware/beermug"
+    },
     {
       "predicate": {
         "forestry:glassware": 1
