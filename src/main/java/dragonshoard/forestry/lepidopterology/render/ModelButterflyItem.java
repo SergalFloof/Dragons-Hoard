@@ -148,22 +148,25 @@ public final class ModelButterflyItem {
             net.minecraft.server.packs.resources.ResourceManager resources =
                     Minecraft.getInstance().getResourceManager();
 
-            if (resources.getResource(requested).isPresent()) {
-                return requested;
-            }
-
             String path = requested.getPath();
             String prefix = "item/butterflies/lepi_";
 
+            // Prefer the original texture filename without the migration
+            // prefix. Several shipped Forestry textures use this naming.
             if (path.startsWith(prefix)) {
-                ResourceLocation legacy = new ResourceLocation(
+                ResourceLocation originalName = new ResourceLocation(
                         requested.getNamespace(),
                         "item/butterflies/" + path.substring(prefix.length())
                 );
 
-                if (resources.getResource(legacy).isPresent()) {
-                    return legacy;
+                if (resources.getResource(originalName).isPresent()) {
+                    return originalName;
                 }
+            }
+
+            // Some species genuinely use a lepi_-prefixed texture.
+            if (resources.getResource(requested).isPresent()) {
+                return requested;
             }
 
             // Preserve the requested location so Minecraft's missing-texture
