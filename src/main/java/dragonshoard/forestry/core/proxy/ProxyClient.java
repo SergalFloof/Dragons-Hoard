@@ -611,12 +611,10 @@ public class ProxyClient extends ProxyCommon {
         }
 
 		// Dynamic Forestry log models use this shared model as their texture source.
-		event.register(new ModelResourceLocation(
-				new ResourceLocation(
-						Constants.ASSETS,
-						"block/arboriculture/log"
-						),
-				"normal"
+		// Register it as a plain ResourceLocation to match WoodModelBaker's lookup.
+		event.register(new ResourceLocation(
+				Constants.ASSETS,
+				"block/arboriculture/log"
 				));
 
 		// Dynamic log block-items are retextured from this shared inventory model.
