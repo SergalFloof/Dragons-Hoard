@@ -559,6 +559,13 @@ public class ProxyClient extends ProxyCommon {
                 "inventory"
         ));
 
+        // Extra Trees doors combine the wood plank texture with the standard
+        // transparent door overlay in both the inventory and world models.
+        event.register(new ModelResourceLocation(
+                new ResourceLocation(Constants.ASSETS, "door_additional"),
+                "inventory"
+        ));
+
         // Shared lower/upper door geometry used by the added Forestry wood species.
         for (String model : new String[] {
                 "door_bottom",
