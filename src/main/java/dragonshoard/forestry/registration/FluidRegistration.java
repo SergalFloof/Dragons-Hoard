@@ -3,6 +3,7 @@ package dragonshoard.forestry.registration;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.function.Consumer;
 
 import net.minecraft.resources.ResourceLocation;
@@ -497,6 +498,12 @@ public final class FluidRegistration {
 	    private RegistryObject<Item> bucket;
 	}
 	
+	/** Returns all dynamically registered Forestry fluid definitions. */
+	public static java.util.List<dragonshoard.forestry.core.fluids.FluidType>
+	getRegisteredDefinitions() {
+		return java.util.List.copyOf(DEFINITION_TYPES.values());
+	}
+
 	public static dragonshoard.forestry.core.fluids.FluidType
     getDefinition(Fluid fluid) {
 
