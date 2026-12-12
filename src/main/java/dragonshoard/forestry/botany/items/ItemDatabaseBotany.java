@@ -18,7 +18,7 @@ public class ItemDatabaseBotany extends ItemBotany implements IGuiItem {
     private static final String MASTER_TAG = "Master";
 
     public ItemDatabaseBotany() {
-        super("database");
+        super("botany_database");
     }
 
     public static ItemStack createStack(boolean master) {
