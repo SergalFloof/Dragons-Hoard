@@ -144,9 +144,17 @@ public final class ModelButterflyItem {
             ResourceLocation texture =
                     new ResourceLocation(species.getItemTexture());
 
+            /*
+             * Forestry's item textures are stitched into the mod's own
+             * "forestry:blocks" atlas by assets/forestry/atlases/blocks.json.
+             * They are not part of Minecraft's default block atlas.
+             */
+            ResourceLocation forestryAtlas =
+                    new ResourceLocation("forestry", "blocks");
+
             java.util.function.Function<Material, TextureAtlasSprite> speciesSpriteGetter =
                     material -> Minecraft.getInstance()
-                            .getTextureAtlas(material.atlasLocation())
+                            .getTextureAtlas(forestryAtlas)
                             .apply(texture);
 
             BakedModel bakedModel = model.bake(
