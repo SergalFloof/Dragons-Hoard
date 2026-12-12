@@ -14,13 +14,13 @@ public final class BlockHedgeRegistration {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(
                     ForgeRegistries.BLOCKS,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(
                     ForgeRegistries.ITEMS,
-                    Constants.MOD_ID
+                    Constants.ASSETS
             );
 
     public static final RegistryObject<BlockHedge> HEDGE =
