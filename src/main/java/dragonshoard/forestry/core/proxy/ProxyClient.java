@@ -903,6 +903,30 @@ public class ProxyClient extends ProxyCommon {
 				ItemRegistration.REFRACTORY.get(),
 				EnumContainerType.REFRACTORY
 				);
+
+		// Glassware uses its own fluid-handler capability, so it needs a
+		// separate color handler from Forestry's cans and capsules.
+		event.register((stack, tintIndex) -> {
+			if (tintIndex != 1) {
+				return 0xFFFFFFFF;
+			}
+
+			var fluidStack = FluidUtil.getFluidContained(stack)
+					.orElse(net.minecraftforge.fluids.FluidStack.EMPTY);
+
+			if (fluidStack.isEmpty()) {
+				return 0xFFFFFFFF;
+			}
+
+			FluidType definition = FluidRegistration.getDefinition(
+					fluidStack.getFluid()
+					);
+
+			return definition == null
+					? 0xFFFFFFFF
+					: 0xFF000000
+						| (definition.getContainerColor() & 0x00FFFFFF);
+		}, ItemRegistration.DRINK.get());
 		event.register(
 				(stack, tintIndex) -> BlockHedge.getColor(0),
 				BlockHedgeRegistration.HEDGE_ITEM.get()
