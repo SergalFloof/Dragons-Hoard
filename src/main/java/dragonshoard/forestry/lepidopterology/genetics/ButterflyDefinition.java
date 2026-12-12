@@ -479,27 +479,6 @@ public enum ButterflyDefinition implements IButterflyDefinition {
 
 		String texture = StringUtil.camelCaseToUnderscores("butterflies/" + uid);
 
-		/*
-		 * These legacy butterfly textures predate the "lepi_" species prefix.
-		 * Keep their original resource names so both item and entity rendering
-		 * resolve the texture files that are already shipped with Forestry.
-		 */
-		if (switch (name()) {
-			case "WhiteAdmiral", "PurpleEmperor", "RedAdmiral",
-					"PaintedLady", "SmallTortoiseshell", "CamberwellBeauty",
-					"Peacock", "Wall", "CrimsonRose", "KaiserIHind",
-					"GoldenBirdwing", "MarshFritillary",
-					"PearlBorderedFritillary", "QueenOfSpainFritillary",
-					"ScotchAngus", "Gatekeeper", "MeadowBrown",
-					"SmallHeath", "Ringlet", "MarbledWhite" -> true;
-			default -> false;
-		}) {
-			String legacyName = name().equals("KaiserIHind")
-					? "kaiser_i_hind"
-					: StringUtil.camelCaseToUnderscores(name());
-			texture = "butterflies/" + legacyName;
-		}
-
 		IAlleleButterflySpeciesBuilder speciesBuilder = ButterflyManager.butterflyFactory.createSpecies("dragonshoard.forestry." + uid, unlocalizedName, "Sengir", unlocalizedDescription, Constants.MOD_ID, texture, dominant, branchDefinition.getBranch(), binomial, serumColor);
 		speciesBuilder.setRarity(rarity);
 		setSpeciesProperties(speciesBuilder);
