@@ -293,6 +293,13 @@ public class ProxyClient extends ProxyCommon {
                 (stack, level, entity, seed) -> stack.getDamageValue()
         );
 
+        // Genetics materials are metadata variants of the shared misc item.
+        ItemProperties.register(
+                dragonshoard.forestry.genetics.modules.ModuleCore.itemGenetics,
+                new ResourceLocation(Constants.ASSETS, "genetics_variant"),
+                (stack, level, entity, seed) -> stack.getDamageValue()
+        );
+
 		// Select the correct glass model from the glassware type stored in stack NBT.
 		ItemProperties.register(
 				ItemRegistration.DRINK.get(),
