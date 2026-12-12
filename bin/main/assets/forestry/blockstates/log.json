@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "axis=y":  { "model": "forestry:block/arboriculture/log" },
-    "axis=z":   { "model": "forestry:block/arboriculture/log_side", "x": 90 },
-    "axis=x":   { "model": "forestry:block/arboriculture/log_side", "x": 90, "y": 90 },
-    "axis=none": { "model": "forestry:block/arboriculture/log_bark" }
-  }
-}

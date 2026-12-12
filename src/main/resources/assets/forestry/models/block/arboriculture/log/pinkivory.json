@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "forestry:block/logs/pinkivory_trunk",
+    "side": "forestry:block/logs/pinkivory_bark"
+  }
+}
