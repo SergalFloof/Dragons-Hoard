@@ -1053,11 +1053,24 @@ public class ProxyClient extends ProxyCommon {
 
 private void registerDefaultForestryItemModels() {
     for (var entry : ItemRegistration.ITEMS.getEntries()) {
+        String itemPath = entry.getId().getPath();
+
+        // Trowels register their inventory models through ItemTrowel,
+        // which places their JSON files under models/item/tools/.
+        // Do not register them again at the root item-model path.
+        if (itemPath.equals("trowel_wood")
+                || itemPath.equals("trowel_stone")
+                || itemPath.equals("trowel_iron")
+                || itemPath.equals("trowel_diamond")
+                || itemPath.equals("trowel_gold")) {
+            continue;
+        }
+
         ModelManager.getInstance().registerItemModel(
                 entry.get(),
                 0,
                 Constants.ASSETS,
-                entry.getId().getPath()
+                itemPath
         );
     }
 
