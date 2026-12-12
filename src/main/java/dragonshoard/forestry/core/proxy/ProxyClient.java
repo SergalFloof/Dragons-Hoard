@@ -611,21 +611,10 @@ public class ProxyClient extends ProxyCommon {
             ));
         }
 
-        // Load static per-wood Forestry log item models.
-        for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
-            if (woodType == EnumForestryWoodType.SHRUB_LOG) {
-                continue;
-            }
-
-            event.register(new ModelResourceLocation(
-                    new ResourceLocation(
-                            Constants.ASSETS,
-                            "log/" + woodType.getSerializedName()
-                    ),
-                    "inventory"
-            ));
-        }
-
+        // Forestry log item models are loaded through ItemModelShaper mappings
+        // registered by ProxyArboricultureClient. Do not register their
+        // inventory ModelResourceLocations as additional blockstate models.
+        
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(
 						Constants.ASSETS,
