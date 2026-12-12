@@ -70,7 +70,7 @@ public class ItemAnalyst extends Item implements IGuiItem, IItemModelRegister {
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        BuiltInRegistries.ITEM.getKey(item).getPath()
     	);
     }
