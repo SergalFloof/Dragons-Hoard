@@ -401,7 +401,8 @@ public final class CreativeTabForestry {
 								List<ItemStack> butterflyStacks = new ArrayList<>();
 								net.minecraft.core.NonNullList<ItemStack> creativeStacks =
 										net.minecraft.core.NonNullList.create();
-								butterflyItem.addCreativeItems(creativeStacks, true);
+								// Show every butterfly species in the Butterfly creative tab, including secret species.
+								butterflyItem.addCreativeItems(creativeStacks, !itemName.equals("butterfly_ge"));
 								butterflyStacks.addAll(creativeStacks);
 
 								if (itemName.equals("cocoon_ge")) {
