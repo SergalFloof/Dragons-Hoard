@@ -446,7 +446,10 @@ public final class WoodModelBaker {
     private static String getDoorItemTexture(IWoodType woodType) {
         if (woodType instanceof dragonshoard.forestry.api.arboriculture.EnumForestryWoodType forestryWood
                 && forestryWood.usesAdditionalWoodTextures()) {
-            return forestryWood.getPlankTexture();
+            // Additional tree species do not have dedicated door item sprites.
+            // Keep the complete door silhouette instead of substituting a
+            // square plank texture.
+            return "forestry:item/doors/acacia";
         }
 
         return "forestry:item/doors/" + woodType.getSerializedName();
