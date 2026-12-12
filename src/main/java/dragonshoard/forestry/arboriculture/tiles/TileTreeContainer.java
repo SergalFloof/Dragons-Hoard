@@ -112,7 +112,7 @@ public abstract class TileTreeContainer extends BlockEntity
     public void setTree(@Nullable ITree tree) {
         this.containedTree = tree;
 
-        if (level != null && level.isClientSide) {
+        if (level != null) {
             level.sendBlockUpdated(
                     getBlockPos(),
                     getBlockState(),
