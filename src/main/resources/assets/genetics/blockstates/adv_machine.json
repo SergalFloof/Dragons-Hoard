@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "machine_type=0": {
+      "model": "genetics:block/splicer"
+    }
+  }
+}
