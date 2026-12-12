@@ -3,7 +3,6 @@ package dragonshoard.forestry.genetics.proxy;
 
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
 
 import net.minecraft.world.item.Item;
