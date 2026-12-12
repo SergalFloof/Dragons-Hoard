@@ -30,6 +30,7 @@ import dragonshoard.forestry.arboriculture.blocks.BlockArbLog;
 import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;
 import dragonshoard.forestry.arboriculture.blocks.WoodTypeStateMapper;
 import dragonshoard.forestry.arboriculture.models.ModelDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeaves;
