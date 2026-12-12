@@ -152,6 +152,21 @@ public final class CreativeTabForestry {
 						output.accept(registeredItem);
 					}
 				}
+
+				// Genetics machines are registered through MachineRegistration,
+				// not ItemRegistration, so add every machine package explicitly.
+				addGeneticsMachineVariants(
+						output,
+						dragonshoard.forestry.genetics.modules.ModuleMachine.getPackageGenetic()
+				);
+				addGeneticsMachineVariants(
+						output,
+						dragonshoard.forestry.genetics.modules.ModuleMachine.getPackageAdvGenetic()
+				);
+				addGeneticsMachineVariants(
+						output,
+						dragonshoard.forestry.genetics.modules.ModuleMachine.getPackageLabMachine()
+				);
 			})
 			.build();
 	private static final CreativeModeTab agricultureTab =
@@ -733,6 +748,25 @@ public final class CreativeTabForestry {
 				|| name.equals("carpentry_panel")
 				|| name.equals("hammer")
 				|| name.equals("durable_hammer");
+	}
+
+	private static void addGeneticsMachineVariants(
+			CreativeModeTab.Output output,
+			dragonshoard.forestry.core.machines.MachineGroup group
+			) {
+		if (group == null) {
+			return;
+		}
+
+		for (dragonshoard.forestry.core.machines.MachinePackage machinePackage
+				: group.getPackages()) {
+			ItemStack stack = new ItemStack(group.getBlock());
+			dragonshoard.forestry.core.machines.ItemMachine.setMachineType(
+					stack,
+					machinePackage.getMetadata()
+					);
+			output.accept(stack);
+		}
 	}
 
 	private static boolean belongsInGenetics(String name) {
