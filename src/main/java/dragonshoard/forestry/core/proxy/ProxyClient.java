@@ -610,9 +610,21 @@ public class ProxyClient extends ProxyCommon {
             ));
         }
 
-        // Forestry log item models are loaded through ItemModelShaper mappings
-        // registered by ProxyArboricultureClient. Do not register their
-        // inventory ModelResourceLocations as additional blockstate models.
+        // Load the custom inventory models selected by the log ItemModelShaper
+        // mappings. Normal and fireproof logs share one model per wood type.
+        Set<String> logModelPaths = new HashSet<>();
+        for (var log : BlockRegistration.LOGS) {
+            logModelPaths.add("log/" + log.get().getWoodType(0).getSerializedName());
+        }
+        for (var log : BlockRegistration.LOGS_FIREPROOF) {
+            logModelPaths.add("log/" + log.get().getWoodType(0).getSerializedName());
+        }
+        for (String modelPath : logModelPaths) {
+            event.register(new ModelResourceLocation(
+                    new ResourceLocation(Constants.ASSETS, modelPath),
+                    "inventory"
+            ));
+        }
         
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(
@@ -1207,10 +1219,21 @@ private void registerDefaultForestryItemModels() {
         );
     }
 
+    // Log items have dedicated per-wood inventory models registered by
+    // ProxyArboricultureClient. Keep the generic block-item registration from
+    // overwriting those custom ItemModelShaper mappings.
+    Set<Item> logItems = new HashSet<>();
+    for (var log : BlockRegistration.LOGS) {
+        logItems.add(log.get().asItem());
+    }
+    for (var log : BlockRegistration.LOGS_FIREPROOF) {
+        logItems.add(log.get().asItem());
+    }
+
     for (var entry : BlockRegistration.BLOCKS.getEntries()) {
         Item item = entry.get().asItem();
 
-        if (item != Items.AIR) {
+        if (item != Items.AIR && !logItems.contains(item)) {
             ModelManager.getInstance().registerItemModel(
                     item,
                     0,
