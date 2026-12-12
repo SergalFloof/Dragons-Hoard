@@ -154,7 +154,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             registerWoodMeshDefinition(
                     stairsObject.get().asItem(),
                     stack -> new ModelResourceLocation(
-                            new ResourceLocation("forestry", "stairs"),
+                            BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
                     )
             );
@@ -165,7 +165,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             registerWoodMeshDefinition(
                     stairsObject.get().asItem(),
                     stack -> new ModelResourceLocation(
-                            new ResourceLocation("forestry", "stairs"),
+                            BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
                     )
             );
@@ -176,7 +176,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             registerWoodMeshDefinition(
                     stairsObject.get().asItem(),
                     stack -> new ModelResourceLocation(
-                            new ResourceLocation("forestry", "stairs"),
+                            BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
                     )
             );
