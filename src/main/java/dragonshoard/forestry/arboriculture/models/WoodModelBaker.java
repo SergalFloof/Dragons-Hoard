@@ -122,8 +122,16 @@ public final class WoodModelBaker {
         for (BlockState state : block.getStateDefinition().getPossibleStates()) {
             IWoodType woodType = getWoodType(woodBlock, state, entry.withVariants);
 
-            ModelResourceLocation sourceLocation =
+            ModelResourceLocation sourceModelLocation =
                     mapper.getDefaultModelResourceLocation(state);
+
+            // The baking-result map is keyed by model ResourceLocations.
+            // Strip the blockstate variant from the mapper's legacy
+            // ModelResourceLocation before looking up the shared model.
+            ResourceLocation sourceLocation = new ResourceLocation(
+                    sourceModelLocation.getNamespace(),
+                    sourceModelLocation.getPath()
+            );
 
             BakedModel sourceModel = models.get(sourceLocation);
 
@@ -131,8 +139,13 @@ public final class WoodModelBaker {
                 continue;
             }
 
-            ModelResourceLocation targetLocation =
+            ModelResourceLocation targetModelLocation =
                     mapper.getModelLocation(state);
+
+            ResourceLocation targetLocation = new ResourceLocation(
+                    targetModelLocation.getNamespace(),
+                    targetModelLocation.getPath()
+            );
 
             Map<ResourceLocation, ResourceLocation> replacements =
                     getTextureReplacements(
