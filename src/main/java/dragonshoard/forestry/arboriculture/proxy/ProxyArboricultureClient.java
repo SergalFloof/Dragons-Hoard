@@ -254,8 +254,8 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
 
                 return switch (shape) {
                     case STRAIGHT -> "_stairs";
-                    case INNER_LEFT, INNER_RIGHT -> "_stairs_inner";
-                    case OUTER_LEFT, OUTER_RIGHT -> "_stairs_outer";
+                    case INNER_LEFT, INNER_RIGHT -> "_inner";
+                    case OUTER_LEFT, OUTER_RIGHT -> "_outer";
                 };
             }
 
