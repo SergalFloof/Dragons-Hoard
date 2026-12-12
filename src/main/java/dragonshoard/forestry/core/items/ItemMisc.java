@@ -2,6 +2,7 @@
 package dragonshoard.forestry.core.items;
 
 import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.forestry.botany.items.BotanyItems;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -108,6 +109,13 @@ public class ItemMisc extends ItemCore {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
+        // Botany's gardening materials share one item and select their
+        // individual models through the botany_misc item predicate.
+        if (items.length > 0 && items[0] instanceof BotanyItems) {
+            manager.registerItemModel(item, 0, "botany_misc");
+            return;
+        }
+
         for (IItemMiscProvider type : items) {
             manager.registerItemModel(
                     item,
