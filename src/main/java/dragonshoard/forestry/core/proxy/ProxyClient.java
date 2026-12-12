@@ -279,6 +279,20 @@ public class ProxyClient extends ProxyCommon {
 	   
 	    ModelManager.getInstance().registerModels();
 
+        // Factory and apiculture misc items store their variant in damage.
+        // Register one shared predicate so each stack selects its own model.
+        ItemProperties.register(
+                ItemRegistration.FACTORY_MISC.get(),
+                new ResourceLocation(Constants.ASSETS, "misc_variant"),
+                (stack, level, entity, seed) -> stack.getDamageValue()
+        );
+
+        ItemProperties.register(
+                ItemRegistration.BEE_MISC.get(),
+                new ResourceLocation(Constants.ASSETS, "misc_variant"),
+                (stack, level, entity, seed) -> stack.getDamageValue()
+        );
+
 		// Select the correct glass model from the glassware type stored in stack NBT.
 		ItemProperties.register(
 				ItemRegistration.DRINK.get(),
