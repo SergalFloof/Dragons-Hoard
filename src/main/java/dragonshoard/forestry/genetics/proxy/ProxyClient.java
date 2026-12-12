@@ -4,6 +4,7 @@ package dragonshoard.forestry.genetics.proxy;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.genetics.Genetics;
+import dragonshoard.forestry.genetics.modules.ModuleCore;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -40,9 +41,9 @@ public class ProxyClient extends Proxy implements IGeneticsProxy {
         modelManager.registerModels();
 
         // The genetics database's Master edition is stored as damage 1.
-        if (Genetics.database != null) {
+        if (ModuleCore.database != null) {
             ItemProperties.register(
-                    Genetics.database,
+                    ModuleCore.database,
                     new ResourceLocation(Constants.ASSETS, "master"),
                     (stack, level, entity, seed) ->
                             stack.getDamageValue() > 0 ? 1.0F : 0.0F
