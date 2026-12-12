@@ -148,15 +148,6 @@ public class ItemDrink extends Item implements IItemModelRegister {
         for (GlasswareType glasswareType : GlasswareType.values()) {
             items.add(getStack(glasswareType, null));
         }
-
-        items.add(
-                getStack(
-                        GlasswareType.WINE,
-                        Alcohol.RedWine.get(
-                                GlasswareType.WINE.getCapacity()
-                        )
-                )
-        );
     }
 
     @Override
