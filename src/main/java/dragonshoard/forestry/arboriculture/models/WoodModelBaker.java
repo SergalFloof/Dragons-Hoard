@@ -431,6 +431,11 @@ public final class WoodModelBaker {
 
             case DOOR:
                 if (usesLayeredDoorTextures(woodType)) {
+                    // Door texture maps use "bottom" for the lower door overlay.
+                    // Do not reuse the generic plank lookup here: it can resolve
+                    // to the black shade overlay instead of the species' planks.
+                    plank = woodType.getPlankTexture();
+
                     // Extra Trees doors are assembled from the species' plank
                     // texture and the standard transparent door overlays.
                     addReplacement(
