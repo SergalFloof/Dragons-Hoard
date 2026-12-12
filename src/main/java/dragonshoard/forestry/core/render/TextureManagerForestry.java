@@ -188,34 +188,6 @@ public class TextureManagerForestry implements ITextureManager {
 	
 
 
-	/**
-	 * Add dynamically selected Forestry log textures to the block atlas.
-	 *
-	 * These textures are selected by WoodModelBaker after the shared log
-	 * model has been baked, so they are not discoverable from the source
-	 * model's JSON texture declarations.
-	 */
-	@SubscribeEvent
-	public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
-		if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-			return;
-		}
-
-		for (EnumForestryWoodType woodType : EnumForestryWoodType.values()) {
-			if (!woodType.usesAdditionalWoodTextures()) {
-				continue;
-			}
-
-			event.addSprite(new ResourceLocation(
-					Constants.ASSETS,
-					"block/logs/" + woodType.getName() + "_bark"
-					));
-			event.addSprite(new ResourceLocation(
-						Constants.ASSETS,
-						"block/logs/" + woodType.getName() + "_trunk"
-						));
-		}
-	}
 
 	/**
 	 * Resolves resource sprites after the block atlas has been stitched.
