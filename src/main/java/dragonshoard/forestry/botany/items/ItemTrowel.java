@@ -48,7 +48,7 @@ public class ItemTrowel extends Item implements IItemModelRegister {
     	        item,
     	        0,
     	        Constants.ASSETS,
-    	        "item/tools/" + modelName
+    	        modelName
     	);
     }
 
