@@ -552,6 +552,15 @@ public class ProxyClient extends ProxyCommon {
 	public static void registerAdditionalModels(
 			ModelEvent.RegisterAdditional event
 			) {
+		// Dynamic Forestry log models use this shared model as their texture source.
+		event.register(new ModelResourceLocation(
+				new ResourceLocation(
+						Constants.ASSETS,
+						"block/arboriculture/log"
+						),
+				"normal"
+				));
+
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(
 						Constants.ASSETS,
