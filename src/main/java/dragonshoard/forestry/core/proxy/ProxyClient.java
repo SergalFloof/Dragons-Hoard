@@ -49,6 +49,7 @@ import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.FluidRegistration;
 import dragonshoard.forestry.registration.MachineRegistration;
 import dragonshoard.forestry.storage.items.ItemBackpack;
 import dragonshoard.forestry.food.items.ItemDrink;
@@ -923,10 +924,25 @@ public class ProxyClient extends ProxyCommon {
 					containerType
 					).getFluidInTank(0);
 
+			if (fluidStack.isEmpty()) {
+				return 0xFFFFFF;
+			}
+
+			// Preserve the legacy Forestry fluid colors.
 			Fluids fluid = Fluids.getFluidDefinition(fluidStack);
 
 			if (fluid != null) {
 				return fluid.getParticleColor().getRGB();
+			}
+
+			// New registered fluid definitions store the color used by
+			// Forestry's cans, wax capsules, and refractory capsules.
+			FluidType definition = FluidRegistration.getDefinition(
+					fluidStack.getFluid()
+					);
+
+			if (definition != null) {
+				return 0xFF000000 | definition.getContainerColor();
 			}
 
 			ResourceLocation fluidId =
