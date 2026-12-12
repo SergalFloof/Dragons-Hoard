@@ -119,14 +119,9 @@ public class ItemDrink extends Item implements IItemModelRegister {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void registerModel(Item item, IModelManager manager) {
-        for (GlasswareType glasswareType : GlasswareType.values()) {
-            manager.registerItemModel(
-                    item,
-                    0,
-                    "glassware/" + glasswareType.getName()
-            );
-        }
-
+        // The stack's glassware type is stored in NBT. A single root model
+        // selects the matching glassware model through the glassware item
+        // property registered by ProxyClient.
         manager.registerItemModel(item, 0);
     }
 
