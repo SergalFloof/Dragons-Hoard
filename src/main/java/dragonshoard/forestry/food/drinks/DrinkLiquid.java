@@ -5,6 +5,7 @@ import javax.annotation.Nullable;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.IDrinkLiquid;
+import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
@@ -44,7 +45,10 @@ public class DrinkLiquid implements IDrinkLiquid {
 
     @Override
     public String getName() {
-        return name;
+        // Drink liquids are registered during mod initialization, before the
+        // client language resources are guaranteed to be loaded. Resolve
+        // translation keys here, when the item name is actually requested.
+        return Translator.translateToLocal(name);
     }
 
     @Override
