@@ -148,16 +148,10 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             registerWoodModel(slabObject.get(), true);
         }
 
-        // Individually registered wood doors use the shared Forestry door item model.
+        // Register each door's wood block model. The original door item models
+        // already provide the complete door icon and must not be remapped.
         for (var doorObject : BlockRegistration.DOORS) {
             registerWoodModel(doorObject.get(), false);
-            registerWoodMeshDefinition(
-                    doorObject.get().asItem(),
-                    stack -> new ModelResourceLocation(
-                            BuiltInRegistries.ITEM.getKey(stack.getItem()),
-                            "inventory"
-                    )
-            );
         }
 
         // Individually registered wood stairs use the shared Forestry item model.
