@@ -553,19 +553,6 @@ public class ProxyClient extends ProxyCommon {
 			ModelEvent.RegisterAdditional event
 			) {
 
-        // Shared source model used to bake the individual Forestry door items.
-        event.register(new ModelResourceLocation(
-                new ResourceLocation(Constants.ASSETS, "door"),
-                "inventory"
-        ));
-
-        for (var door : BlockRegistration.DOORS) {
-            event.register(new ModelResourceLocation(
-                    ForgeRegistries.ITEMS.getKey(door.get().asItem()),
-                    "inventory"
-            ));
-        }
-
         // Shared source model used to bake the individual Forestry stair items.
         event.register(new ModelResourceLocation(
                 new ResourceLocation(Constants.ASSETS, "stairs"),
