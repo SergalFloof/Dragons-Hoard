@@ -559,6 +559,22 @@ public class ProxyClient extends ProxyCommon {
                 "inventory"
         ));
 
+        // Shared lower/upper door geometry used by the added Forestry wood species.
+        for (String model : new String[] {
+                "door_bottom",
+                "door_bottom_rh",
+                "door_top",
+                "door_top_rh"
+        }) {
+            event.register(new ModelResourceLocation(
+                    new ResourceLocation(
+                            Constants.ASSETS,
+                            "block/arboriculture/" + model
+                    ),
+                    "normal"
+            ));
+        }
+
         // Shared source model used to bake the individual Forestry stair items.
         event.register(new ModelResourceLocation(
                 new ResourceLocation(Constants.ASSETS, "stairs"),
