@@ -561,6 +561,12 @@ public class ProxyClient extends ProxyCommon {
 				"normal"
 				));
 
+		// Dynamic log block-items are retextured from this shared inventory model.
+		event.register(new ModelResourceLocation(
+				new ResourceLocation(Constants.ASSETS, "log"),
+				"inventory"
+			));
+
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(
 						Constants.ASSETS,
