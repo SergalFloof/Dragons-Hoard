@@ -43,6 +43,9 @@ import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
 import dragonshoard.forestry.core.models.BlankModel;
 import dragonshoard.forestry.core.models.WoodModelEntry;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;
+import net.minecraft.world.level.block.StairBlock;
 
 @OnlyIn(Dist.CLIENT)
 public final class WoodModelBaker {
@@ -155,14 +158,66 @@ public final class WoodModelBaker {
                     woodBlock.getBlockKind()
             );
 
-            // The blockstate's baked model is looked up by its complete
-            // state location, not by the model ResourceLocation named in
-            // the blockstate JSON. Replace that state entry as well.
-            models.put(
-                    BlockModelShaper.stateToModelLocation(state),
-                    retexturedModel
-            );
+            /*
+             * The generated per-wood model has no JSON model for Minecraft
+             * to rotate during the initial blockstate bake. Replacing the
+             * state entry with the shared, unrotated source consequently
+             * discards the facing, half, and corner transforms.
+             *
+             * Reuse the corresponding already-baked acacia stair state.
+             * Its quads already contain Minecraft's blockstate transforms;
+             * wrapping those quads changes only the wood texture.
+             */
+            BakedModel transformedSourceModel =
+                    getTransformedStairTemplate(state, models);
+
+            if (transformedSourceModel != null
+                    && woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
+                models.put(
+                        BlockModelShaper.stateToModelLocation(state),
+                        new RetexturedBakedModel(
+                                transformedSourceModel,
+                                getTextureReplacements(
+                                        woodType,
+                                        woodBlock.getBlockKind()
+                                )
+                        )
+                );
+            } else {
+                models.put(
+                        BlockModelShaper.stateToModelLocation(state),
+                        retexturedModel
+                );
+            }
         }
+    }
+
+    /**
+     * Finds the static Forestry acacia stair model baked for the same state.
+     * The original acacia resources provide the vanilla facing, half, and
+     * straight/inner/outer transforms for every Forestry stair block.
+     */
+    private static BakedModel getTransformedStairTemplate(
+            BlockState state,
+            Map<ResourceLocation, BakedModel> models) {
+
+        for (var stairObject : BlockRegistration.STAIRS) {
+            BlockForestryStairs<?> template = stairObject.get();
+
+            if (!"acacia".equals(template.getWoodType(0).getSerializedName())) {
+                continue;
+            }
+
+            BlockState templateState = template.defaultBlockState()
+                    .setValue(StairBlock.FACING, state.getValue(StairBlock.FACING))
+                    .setValue(StairBlock.HALF, state.getValue(StairBlock.HALF))
+                    .setValue(StairBlock.SHAPE, state.getValue(StairBlock.SHAPE))
+                    .setValue(StairBlock.WATERLOGGED, state.getValue(StairBlock.WATERLOGGED));
+
+            return models.get(BlockModelShaper.stateToModelLocation(templateState));
+        }
+
+        return null;
     }
 
     private static void bakeItemModels(
