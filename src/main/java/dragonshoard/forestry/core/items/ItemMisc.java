@@ -4,6 +4,7 @@ package dragonshoard.forestry.core.items;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.items.BotanyItems;
 import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.apiculture.items.BeeMiscItems;
 
 import net.minecraft.network.chat.Component;
@@ -118,6 +119,13 @@ public class ItemMisc extends ItemCore {
             return;
         }
 
+        // Genetics materials share one registered Item. Their damage
+        // values select the matching model through genetics_variant.
+        if (items.length > 0 && items[0] instanceof GeneticsItems) {
+            manager.registerItemModel(item, 0);
+            return;
+        }
+
         // Factory and apiculture misc items share one registered Item.
         // Select their metadata variants through a single root model and
         // the forestry:misc_variant item property.
@@ -132,7 +140,7 @@ public class ItemMisc extends ItemCore {
             manager.registerItemModel(
                     item,
                     type.ordinal(),
-                    "misc/" + type.getModelPath()
+                    "item/misc/" + type.getModelPath()
             );
         }
     }
