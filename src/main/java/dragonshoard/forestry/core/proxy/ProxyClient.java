@@ -147,14 +147,7 @@ public class ProxyClient extends ProxyCommon {
 					);
 		}
 
-		if (item instanceof ItemDrink drink) {
-			net.minecraft.client.renderer.item.ItemProperties.register(
-					item,
-					new ResourceLocation(Constants.ASSETS, "glassware"),
-					(stack, level, entity, seed) ->
-					drink.getGlassware(stack).ordinal()
-					);
-		}
+
 
 		return super.registerItem(item);
 	}
@@ -284,6 +277,15 @@ public class ProxyClient extends ProxyCommon {
 
 	   
 	    ModelManager.getInstance().registerModels();
+
+		// Select the correct glass model from the glassware type stored in stack NBT.
+		ItemProperties.register(
+				ItemRegistration.DRINK.get(),
+				new ResourceLocation(Constants.ASSETS, "glassware"),
+				(stack, level, entity, seed) ->
+					((ItemDrink) ItemRegistration.DRINK.get())
+						.getGlassware(stack).ordinal()
+				);
 
 
 		// Deferred-registered resource storage block items.
