@@ -27,6 +27,7 @@ import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.FluidRegistration;
 import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
@@ -486,6 +487,24 @@ public final class CreativeTabForestry {
 
 		for (Fluids fluid : Fluids.values()) {
 			ItemStack filledContainer = ModuleFluids.getItems().getContainer(type, fluid);
+			if (!filledContainer.isEmpty()) {
+				output.accept(filledContainer);
+			}
+		}
+
+		// Include the newer data-driven Forestry liquids as well as the legacy Fluids enum.
+		for (dragonshoard.forestry.core.fluids.FluidType definition
+				: FluidRegistration.getRegisteredDefinitions()) {
+			if (!definition.showInCreative(type)
+						|| !definition.canPlaceIn(type)
+						|| definition.getFluid() == null) {
+					continue;
+			}
+
+			ItemStack filledContainer = ModuleFluids.getItems().getContainer(
+					type,
+					definition.getFluid()
+					);
 			if (!filledContainer.isEmpty()) {
 				output.accept(filledContainer);
 			}
