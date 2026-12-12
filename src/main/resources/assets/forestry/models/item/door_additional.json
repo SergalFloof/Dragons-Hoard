@@ -2,7 +2,7 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "forestry:item/door.standard.mask",
-    "layer1": "forestry:item/door.standard"
+    "layer1": "forestry:item/door.standard.shade"
   },
   "display": {
     "thirdperson_righthand": {

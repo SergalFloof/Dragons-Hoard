@@ -3,7 +3,7 @@
   "textures": {
     "particle": "forestry:block/wood/planks.acacia",
     "plank": "forestry:block/wood/planks.acacia",
-    "overlay": "forestry:block/door.standard.lower"
+    "overlay": "forestry:block/door.standard.lower.shade"
   },
   "elements": [
     {

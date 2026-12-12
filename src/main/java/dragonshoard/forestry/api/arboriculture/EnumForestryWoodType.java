@@ -167,14 +167,14 @@ public enum EnumForestryWoodType implements IWoodType {
     @Override
     public String getDoorLowerTexture() {
         return usesAdditionalWoodTextures
-                ? Constants.ASSETS + ":block/door.standard.lower"
+                ? Constants.ASSETS + ":block/door.standard.lower.shade"
                 : Constants.ASSETS + ":block/doors/" + getName() + "_lower";
     }
 
     @Override
     public String getDoorUpperTexture() {
         return usesAdditionalWoodTextures
-                ? Constants.ASSETS + ":block/door.standard.upper"
+                ? Constants.ASSETS + ":block/door.standard.upper.shade"
                 : Constants.ASSETS + ":block/doors/" + getName() + "_upper";
     }
 
