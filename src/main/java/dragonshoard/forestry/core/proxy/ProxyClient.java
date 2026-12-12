@@ -554,11 +554,6 @@ public class ProxyClient extends ProxyCommon {
 				));
 		// Botany gardening tools and material variants.
 		String[] botanyItemModels = {
-				"tools/trowel_wood",
-				"tools/trowel_stone",
-				"tools/trowel_iron",
-				"tools/trowel_diamond",
-				"tools/trowel_gold",
 				"misc/powder_ash",
 				"misc/powder_pulp",
 				"misc/powder_mulch",
