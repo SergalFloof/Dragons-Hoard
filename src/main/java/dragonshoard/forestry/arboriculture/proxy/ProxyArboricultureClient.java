@@ -10,6 +10,8 @@ import net.minecraft.world.level.FoliageColor;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -148,11 +150,51 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             registerWoodModel(slabObject.get(), true);
         }
 
-        // Each door has an individual item model, baked from the shared full-height door sprite.
+        // New Forestry woods share the legacy door geometry. Their blockstate
+        // entries point at per-wood model IDs, which are retextured from the
+        // shared lower/upper and left/right-hinge source models during baking.
         for (var doorObject : BlockRegistration.DOORS) {
-            registerWoodModel(doorObject.get(), false);
+            var door = doorObject.get();
+            registerWoodModel(door, false);
+
+            if (door.getWoodType(0) instanceof dragonshoard.forestry.api.arboriculture.EnumForestryWoodType woodType
+                    && woodType.usesAdditionalWoodTextures()) {
+                registerWoodStateMapper(door, new IWoodStateMapper() {
+                    private String modelSuffix(BlockState state) {
+                        boolean upper = state.getValue(DoorBlock.HALF)
+                                == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER;
+                        boolean rightHinge = state.getValue(DoorBlock.HINGE)
+                                == DoorHingeSide.RIGHT;
+                        if (state.getValue(DoorBlock.OPEN)) {
+                            rightHinge = !rightHinge;
+                        }
+                        return "door_" + (upper ? "top" : "bottom")
+                                + (rightHinge ? "_rh" : "");
+                    }
+
+                    @Override
+                    public ModelResourceLocation getDefaultModelResourceLocation(BlockState state) {
+                        return new ModelResourceLocation(
+                                new ResourceLocation("forestry",
+                                        "block/arboriculture/" + modelSuffix(state)),
+                                "normal"
+                        );
+                    }
+
+                    @Override
+                    public ModelResourceLocation getModelLocation(BlockState state) {
+                        return new ModelResourceLocation(
+                                new ResourceLocation("forestry",
+                                        "block/arboriculture/doors/" + woodType.getName()
+                                                + "_" + modelSuffix(state)),
+                                "normal"
+                        );
+                    }
+                });
+            }
+
             registerWoodMeshDefinition(
-                    doorObject.get().asItem(),
+                    door.asItem(),
                     stack -> new ModelResourceLocation(
                             BuiltInRegistries.ITEM.getKey(stack.getItem()),
                             "inventory"
