@@ -409,6 +409,34 @@ public class ProxyClient extends ProxyCommon {
 				stack.getOrCreateTag().getInt("machine_type")
 				);
 
+        // Genetics machine groups use separate registered items and the same
+        // machine_type override predicate as Forestry factory machines.
+        for (String machineItemName : new String[] {
+                "machine",
+                "adv_machine",
+                "lab_machine"
+        }) {
+            Item geneticsMachine = ForgeRegistries.ITEMS.getValue(
+                    new ResourceLocation(Constants.GENETICS_MOD_ID, machineItemName)
+            );
+
+            if (geneticsMachine != null) {
+                ItemProperties.register(
+                        geneticsMachine,
+                        new ResourceLocation(Constants.ASSETS, "machine_type"),
+                        (stack, level, entity, seed) -> {
+                            CompoundTag tag = stack.getTag();
+                            if (tag == null) {
+                                return 0.0F;
+                            }
+                            return tag.contains("machine_type")
+                                    ? tag.getInt("machine_type")
+                                    : tag.getInt("MachineType");
+                        }
+                );
+            }
+        }
+
 		ItemProperties.register(
 				fluidCan,
 				new ResourceLocation(Constants.ASSETS, "filled"),
