@@ -160,7 +160,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
                 return new ModelResourceLocation(
                         new ResourceLocation(
                                 "forestry",
-                                "arboriculture/log/" + woodName
+                                "block/arboriculture/log/" + woodName
                         ),
                         "normal"
                 );
@@ -173,7 +173,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
                 return new ModelResourceLocation(
                         new ResourceLocation(
                                 "forestry",
-                                "arboriculture/log"
+                                "block/arboriculture/log"
                         ),
                         "normal"
                 );
