@@ -30,14 +30,14 @@ public class ItemDatabase extends Item implements IGuiItem, IItemModelRegister {
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        "geneticdatabase"
     	);
 
     	manager.registerItemModel(
     	        item,
     	        1,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        "geneticdatabase_master"
     	);
     }
