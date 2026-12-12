@@ -1,4 +1,4 @@
-
+ 
 package dragonshoard.forestry.lepidopterology.render;
 
 import java.util.concurrent.TimeUnit;
@@ -25,13 +25,11 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -145,16 +143,14 @@ public final class ModelButterflyItem {
                     new ResourceLocation(species.getItemTexture());
 
             /*
-             * Forestry's item textures are stitched into the mod's own
-             * "forestry:blocks" atlas by assets/forestry/atlases/blocks.json.
-             * They are not part of Minecraft's default block atlas.
+             * Butterfly item textures are part of Minecraft's standard
+             * block/item atlas. Forestry's separate "forestry:blocks" atlas
+             * is not registered in ModelManager's AtlasSet, so requesting it
+             * through Minecraft.getTextureAtlas() causes a crash.
              */
-            ResourceLocation forestryAtlas =
-                    new ResourceLocation("forestry", "blocks");
-
             java.util.function.Function<Material, TextureAtlasSprite> speciesSpriteGetter =
                     material -> Minecraft.getInstance()
-                            .getTextureAtlas(forestryAtlas)
+                            .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
                             .apply(texture);
 
             BakedModel bakedModel = model.bake(
