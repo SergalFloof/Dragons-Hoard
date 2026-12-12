@@ -3,6 +3,8 @@ package dragonshoard.forestry.core.items;
 
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.items.BotanyItems;
+import dragonshoard.forestry.factory.items.FactoryItems;
+import dragonshoard.forestry.apiculture.items.BeeMiscItems;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -113,6 +115,16 @@ public class ItemMisc extends ItemCore {
         // individual models through the botany_misc item predicate.
         if (items.length > 0 && items[0] instanceof BotanyItems) {
             manager.registerItemModel(item, 0, "botany_misc");
+            return;
+        }
+
+        // Factory and apiculture misc items share one registered Item.
+        // Select their metadata variants through a single root model and
+        // the forestry:misc_variant item property.
+        if (items.length > 0
+                && (items[0] instanceof FactoryItems
+                        || items[0] instanceof BeeMiscItems)) {
+            manager.registerItemModel(item, 0);
             return;
         }
 
