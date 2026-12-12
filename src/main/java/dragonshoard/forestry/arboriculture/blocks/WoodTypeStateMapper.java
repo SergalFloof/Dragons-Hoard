@@ -75,6 +75,21 @@ public class WoodTypeStateMapper implements IWoodStateMapper {
 
         ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(block);
 
+        // Individually registered Forestry logs have their own blockstate
+        // JSON and model JSON (for example forestry:block/larch_log).
+        // Point the mapper at that exact model instead of the legacy
+        // arboriculture/log/<wood> path used by metadata-based blocks.
+        if (woodTyped instanceof BlockForestryLog<?> forestryLog
+                && forestryLog.hasFixedWoodType()) {
+            return new ModelResourceLocation(
+                    new ResourceLocation(
+                            registryName.getNamespace(),
+                            "block/" + registryName.getPath()
+                    ),
+                    getPropertyString(properties)
+            );
+        }
+
         return getModelResourceLocation(
                 woodType,
                 properties,
@@ -91,7 +106,7 @@ public class WoodTypeStateMapper implements IWoodStateMapper {
 
         ResourceLocation location = new ResourceLocation(
                 Constants.MOD_ID,
-                "arboriculture/" + blockPath
+                "block/arboriculture/" + blockPath
         );
 
         return new ModelResourceLocation(
