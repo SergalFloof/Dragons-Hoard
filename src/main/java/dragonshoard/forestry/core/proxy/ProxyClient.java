@@ -569,9 +569,9 @@ public class ProxyClient extends ProxyCommon {
 		};
 
 		for (String model : botanyItemModels) {
-			event.register(new ModelResourceLocation(
-					new ResourceLocation(Constants.ASSETS, model),
-					"inventory"
+			event.register(new ResourceLocation(
+					Constants.ASSETS,
+					"item/" + model
 					));
 		}
 
