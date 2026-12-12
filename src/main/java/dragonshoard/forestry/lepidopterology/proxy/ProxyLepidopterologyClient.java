@@ -23,6 +23,9 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
         modEventBus.addListener(
                 ProxyLepidopterologyClient::registerGeometryLoaders
         );
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::registerAdditionalModels
+        );
     }
 
     private static void registerLayerDefinitions(
@@ -41,6 +44,18 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
                 EntityRegistration.BUTTERFLY.get(),
                 RenderButterflyEntity::new
         );
+    }
+
+    private static void registerAdditionalModels(
+            ModelEvent.RegisterAdditional event
+    ) {
+        // This model is never assigned to an item. Its faces declare every
+        // butterfly and moth texture so ModelBakery includes them in the
+        // vanilla block atlas before species-specific models are baked.
+        event.register(new net.minecraft.resources.ResourceLocation(
+                "forestry",
+                "item/butterfly_texture_stitcher"
+        ));
     }
 
     private static void registerGeometryLoaders(
