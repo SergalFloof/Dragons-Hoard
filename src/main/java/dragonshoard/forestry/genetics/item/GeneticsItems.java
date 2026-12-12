@@ -20,7 +20,8 @@ public enum GeneticsItems implements IItemMiscProvider {
 	EMPTY_GENOME("Empty Serum Array", "genome_empty"),
 	IntegratedCircuit("Integrated Circuit Board", "integrated_circuit"),
 	IntegratedCPU("Integrated CPU", "integrated_cpu"),
-	IntegratedCasing("Integrated Casing", "casing_circuit");
+	IntegratedCasing("Integrated Casing", "casing_circuit"),
+	DNA("DNA", "dna");
 
 	private final String name;
 	private final String modelPath;
