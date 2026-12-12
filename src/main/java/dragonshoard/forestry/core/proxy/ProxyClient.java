@@ -553,6 +553,12 @@ public class ProxyClient extends ProxyCommon {
 			ModelEvent.RegisterAdditional event
 			) {
 
+        // Shared full-height source model used to bake individual Forestry door items.
+        event.register(new ModelResourceLocation(
+                new ResourceLocation(Constants.ASSETS, "door"),
+                "inventory"
+        ));
+
         // Shared source model used to bake the individual Forestry stair items.
         event.register(new ModelResourceLocation(
                 new ResourceLocation(Constants.ASSETS, "stairs"),
