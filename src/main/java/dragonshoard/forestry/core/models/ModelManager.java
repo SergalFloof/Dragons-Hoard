@@ -29,6 +29,8 @@ import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.registration.FluidRegistration;
+import dragonshoard.forestry.core.fluids.FluidType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
@@ -54,6 +56,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelManager implements IModelManager {
@@ -310,10 +314,33 @@ public class ModelManager implements IModelManager {
     public void registerItemColors(
             RegisterColorHandlersEvent.Item event
     ) {
-        event.register(
-                new net.minecraftforge.client.model.DynamicFluidContainerModel.Colors(),
-                ItemRegistration.DRINK.get()
-        );
+        // Glassware stores its contents in the Forge fluid-handler
+        // capability. Resolve the Forestry definition directly instead of
+        // relying on DynamicFluidContainerModel.Colors(), which can return
+        // the default white tint for some of our custom registered fluids.
+        event.register((stack, tintIndex) -> {
+            if (tintIndex != 1) {
+                return 0xFFFFFFFF;
+            }
+
+            FluidStack fluidStack = FluidUtil.getFluidContained(stack)
+                    .orElse(FluidStack.EMPTY);
+
+            if (fluidStack.isEmpty()) {
+                return 0xFFFFFFFF;
+            }
+
+            FluidType definition = FluidRegistration.getDefinition(
+                    fluidStack.getFluid()
+            );
+
+            if (definition != null) {
+                return 0xFF000000
+                        | (definition.getContainerColor() & 0x00FFFFFF);
+            }
+
+            return 0xFFFFFFFF;
+        }, ItemRegistration.DRINK.get());
 
         for (IColoredItem coloredItem : itemColorList) {
             if (coloredItem instanceof Item item) {
