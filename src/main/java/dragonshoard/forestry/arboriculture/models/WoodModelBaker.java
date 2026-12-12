@@ -168,7 +168,12 @@ public final class WoodModelBaker {
         ItemStack sampleStack = new ItemStack(item);
 
         ModelResourceLocation sourceLocation =
-                definition.getDefaultModelLocation(sampleStack);
+                woodBlock.getBlockKind() == WoodBlockKind.STAIRS
+                        ? new ModelResourceLocation(
+                                new ResourceLocation("forestry", "stairs"),
+                                "inventory"
+                        )
+                        : definition.getDefaultModelLocation(sampleStack);
 
         BakedModel sourceModel = models.get(sourceLocation);
 
@@ -208,10 +213,15 @@ public final class WoodModelBaker {
             variants.put(woodType, variantModel);
         }
 
-        models.put(
-                sourceLocation,
-                new WoodItemBakedModel(sourceModel, woodBlock, variants)
-        );
+        // Each migrated stair has its own item and its own baked model.
+        // Do not replace the shared source model: later stair registrations
+        // would otherwise overwrite the previous stair's item variant.
+        if (woodBlock.getBlockKind() != WoodBlockKind.STAIRS) {
+            models.put(
+                    sourceLocation,
+                    new WoodItemBakedModel(sourceModel, woodBlock, variants)
+            );
+        }
     }
     
     private static void bakeIndividualLogItem(
