@@ -100,37 +100,37 @@ public class ModuleMachine extends BlankForestryModule {
     public void preInit() {
 
         spriteSequencer = new ValidatorSprite(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 "validator/sequencer.0",
                 "validator/sequencer.1"
         );
 
         spriteSerum = new ValidatorSprite(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 "validator/serum.0",
                 "validator/serum.1"
         );
 
         spriteEnzyme = new ValidatorSprite(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 "validator/enzyme.0",
                 "validator/enzyme.1"
         );
 
         spriteDye = new ValidatorSprite(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 "validator/dye.0",
                 "validator/dye.1"
         );
 
         spriteNugget = new ValidatorSprite(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 "validator/nugget.0",
                 "validator/nugget.1"
         );
 
         spriteBacteria = new ValidatorSprite(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 "validator/bacteria.0",
                 "validator/bacteria.1"
         );
