@@ -17,9 +17,10 @@ import net.minecraft.world.level.material.MapColor;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
+import dragonshoard.forestry.decor.IBlockFence;
 
 public abstract class BlockForestryFence<T extends Enum<T> & IWoodType>
-        extends FenceBlock implements IWoodTyped {
+        extends FenceBlock implements IWoodTyped, IBlockFence {
 
     protected static final int VARIANTS_PER_BLOCK = 16;
 
@@ -44,6 +45,12 @@ public abstract class BlockForestryFence<T extends Enum<T> & IWoodType>
     }
 
     protected final T getFixedWoodType() { return fixedWoodType; }
+
+    @Override
+    public boolean connectsTo(BlockState state, boolean isSideSolid, Direction direction) {
+        return state.getBlock() instanceof IBlockFence
+                || super.connectsTo(state, isSideSolid, direction);
+    }
 
     public abstract PropertyWoodType<T> getVariant();
 
