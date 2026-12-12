@@ -1,0 +1,23 @@
+{
+  "parent": "genetics:block/isolator",
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:machine_type": 0.5
+      },
+      "model": "genetics:item/sequencer"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 1.5
+      },
+      "model": "genetics:item/polymeriser"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 2.5
+      },
+      "model": "genetics:item/inoculator"
+    }
+  ]
+}
