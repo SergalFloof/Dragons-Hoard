@@ -303,8 +303,6 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         registerWoodStateMapper(log, new IWoodStateMapper() {
             @Override
             public ModelResourceLocation getModelLocation(BlockState state) {
-                String woodName = log.getWoodType(state).getSerializedName();
-
                 ResourceLocation blockId =
                         BuiltInRegistries.BLOCK.getKey(log);
 
