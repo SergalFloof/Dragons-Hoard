@@ -4393,6 +4393,8 @@
   "for.trees.woodType.syzgium": "Syzygium",
   "for.trees.woodType.pinkivory": "Pink Ivory",
   "for.trees.woodType.cinnamon": "Cinnamon",
+  "block.forestry.shrub_log": "Shrub Log",
+  "tile.for.log.shrub_log.name": "Shrub Log",
   "for.trees.woodType.shrub_log": "Shrub Log",
   "for.trees.woodType.eucalyptus2": "Eucalyptus 2",
   "for.trees.woodType.eucalyptus3": "Eucalyptus 3",

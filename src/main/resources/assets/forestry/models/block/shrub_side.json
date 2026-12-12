@@ -1,8 +1,8 @@
 {
 	"textures": {
-		"particle": "blocks/log_oak",
-		"top": "blocks/log_oak_top",
-		"log": "blocks/log_oak"
+		"particle": "minecraft:block/oak_log",
+		"top": "minecraft:block/oak_log_top",
+		"log": "minecraft:block/oak_log"
 	},
 	"elements": [
 		{
