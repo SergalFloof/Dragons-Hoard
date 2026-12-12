@@ -8,91 +8,91 @@
       "predicate": {
         "forestry:glassware": 0
       },
-      "model": "forestry:glassware/beermug"
+      "model": "forestry:item/glassware/beermug"
     },
     {
       "predicate": {
         "forestry:glassware": 1
       },
-      "model": "forestry:glassware/pint"
+      "model": "forestry:item/glassware/pint"
     },
     {
       "predicate": {
         "forestry:glassware": 2
       },
-      "model": "forestry:glassware/snifter"
+      "model": "forestry:item/glassware/snifter"
     },
     {
       "predicate": {
         "forestry:glassware": 3
       },
-      "model": "forestry:glassware/flute"
+      "model": "forestry:item/glassware/flute"
     },
     {
       "predicate": {
         "forestry:glassware": 4
       },
-      "model": "forestry:glassware/cocktail"
+      "model": "forestry:item/glassware/cocktail"
     },
     {
       "predicate": {
         "forestry:glassware": 5
       },
-      "model": "forestry:glassware/cordial"
+      "model": "forestry:item/glassware/cordial"
     },
     {
       "predicate": {
         "forestry:glassware": 6
       },
-      "model": "forestry:glassware/collins"
+      "model": "forestry:item/glassware/collins"
     },
     {
       "predicate": {
         "forestry:glassware": 7
       },
-      "model": "forestry:glassware/highball"
+      "model": "forestry:item/glassware/highball"
     },
     {
       "predicate": {
         "forestry:glassware": 8
       },
-      "model": "forestry:glassware/hurricane"
+      "model": "forestry:item/glassware/hurricane"
     },
     {
       "predicate": {
         "forestry:glassware": 9
       },
-      "model": "forestry:glassware/margarita"
+      "model": "forestry:item/glassware/margarita"
     },
     {
       "predicate": {
         "forestry:glassware": 10
       },
-      "model": "forestry:glassware/oldfashioned"
+      "model": "forestry:item/glassware/oldfashioned"
     },
     {
       "predicate": {
         "forestry:glassware": 11
       },
-      "model": "forestry:glassware/wine"
+      "model": "forestry:item/glassware/wine"
     },
     {
       "predicate": {
         "forestry:glassware": 12
       },
-      "model": "forestry:glassware/shot"
+      "model": "forestry:item/glassware/shot"
     },
     {
       "predicate": {
         "forestry:glassware": 13
       },
-      "model": "forestry:glassware/sherry"
+      "model": "forestry:item/glassware/sherry"
     },
     {
       "predicate": {
         "forestry:glassware": 14
       },
-      "model": "forestry:glassware/coupe"
+      "model": "forestry:item/glassware/coupe"
     }
   ]
 }
