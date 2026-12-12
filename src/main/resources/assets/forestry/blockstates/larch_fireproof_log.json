@@ -1,16 +1,16 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "forestry:block/larch_log",
-      "x": 90,
-      "y": 90
-    },
     "axis=y": {
-      "model": "forestry:block/larch_log"
+      "model": "forestry:block/arboriculture/log/larch"
     },
     "axis=z": {
-      "model": "forestry:block/larch_log",
+      "model": "forestry:block/arboriculture/log/larch",
       "x": 90
+    },
+    "axis=x": {
+      "model": "forestry:block/arboriculture/log/larch",
+      "x": 90,
+      "y": 90
     }
   }
 }

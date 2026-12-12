@@ -31,7 +31,6 @@ import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
 import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;
-import dragonshoard.forestry.arboriculture.blocks.WoodTypeStateMapper;
 import dragonshoard.forestry.arboriculture.models.ModelDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeavesFruit;
@@ -133,19 +132,14 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             );
         }
         
-     // Regular Forestry logs
+        // Forestry log items use static per-wood item models.
+        // Normal and fireproof Forestry logs share the same visual model.
         for (var logObject : BlockRegistration.LOGS) {
-            registerLogModels(logObject.get());
+            registerLogItemModel(logObject.get());
         }
 
-        // All Forestry log families use the original Forestry wood
-        // state mapper and shared arboriculture/log model.
         for (var logObject : BlockRegistration.LOGS_FIREPROOF) {
-            registerLogModels(logObject.get());
-        }
-
-        for (var logObject : BlockRegistration.LOGS_VANILLA_FIREPROOF) {
-            registerLogModels(logObject.get());
+            registerLogItemModel(logObject.get());
         }
 
         // Double slabs need their wood models registered.
@@ -302,25 +296,14 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         });
     }
 
-    private void registerLogModels(BlockForestryLog<?> log) {
-        registerWoodModel(log, false);
+    private void registerLogItemModel(BlockForestryLog<?> log) {
+        String modelPath = "log/" + log.getWoodType(0).getSerializedName();
 
-        // This is the original Forestry mapping:
-        // forestry:block/arboriculture/log is the shared source model,
-        // while WoodTypeStateMapper selects the per-wood target model.
-        // Vanilla wood types continue to target their vanilla log models.
-        registerWoodStateMapper(
-                log,
-                new WoodTypeStateMapper(log, log.getVariant())
-        );
-
-        // Keep the already-working registered item model location.
-        registerWoodMeshDefinition(
+        ModelManager.getInstance().registerItemModel(
                 log.asItem(),
-                stack -> new ModelResourceLocation(
-                        BuiltInRegistries.ITEM.getKey(stack.getItem()),
-                        "inventory"
-                )
+                0,
+                "forestry",
+                modelPath
         );
     }
 

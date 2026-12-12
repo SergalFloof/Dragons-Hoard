@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "forestry:block/logs/legacy/greenheart_trunk",
+    "side": "forestry:block/logs/legacy/greenheart_bark"
+  }
+}

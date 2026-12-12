@@ -1,16 +1,16 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "forestry:block/acacia_log",
-      "x": 90,
-      "y": 90
-    },
     "axis=y": {
-      "model": "forestry:block/acacia_log"
+      "model": "forestry:block/arboriculture/log/acacia"
     },
     "axis=z": {
-      "model": "forestry:block/acacia_log",
+      "model": "forestry:block/arboriculture/log/acacia",
       "x": 90
+    },
+    "axis=x": {
+      "model": "forestry:block/arboriculture/log/acacia",
+      "x": 90,
+      "y": 90
     }
   }
 }

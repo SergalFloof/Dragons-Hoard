@@ -1,16 +1,16 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "forestry:block/palm_log",
-      "x": 90,
-      "y": 90
-    },
     "axis=y": {
-      "model": "forestry:block/palm_log"
+      "model": "forestry:block/arboriculture/log/palm"
     },
     "axis=z": {
-      "model": "forestry:block/palm_log",
+      "model": "forestry:block/arboriculture/log/palm",
       "x": 90
+    },
+    "axis=x": {
+      "model": "forestry:block/arboriculture/log/palm",
+      "x": 90,
+      "y": 90
     }
   }
 }

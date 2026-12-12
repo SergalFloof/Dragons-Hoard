@@ -610,19 +610,22 @@ public class ProxyClient extends ProxyCommon {
             ));
         }
 
-		// Dynamic Forestry log models use this shared model as their texture source.
-		// Register it as a plain ResourceLocation to match WoodModelBaker's lookup.
-		event.register(new ResourceLocation(
-				Constants.ASSETS,
-				"block/arboriculture/log"
-				));
-
-		// Dynamic log block-items are retextured from this shared inventory model.
-		event.register(new ModelResourceLocation(
-				new ResourceLocation(Constants.ASSETS, "log"),
-				"inventory"
-			));
-
+        // Load the custom inventory models selected by the log ItemModelShaper
+        // mappings. Normal and fireproof logs share one model per wood type.
+        Set<String> logModelPaths = new HashSet<>();
+        for (var log : BlockRegistration.LOGS) {
+            logModelPaths.add("log/" + log.get().getWoodType(0).getSerializedName());
+        }
+        for (var log : BlockRegistration.LOGS_FIREPROOF) {
+            logModelPaths.add("log/" + log.get().getWoodType(0).getSerializedName());
+        }
+        for (String modelPath : logModelPaths) {
+            event.register(new ModelResourceLocation(
+                    new ResourceLocation(Constants.ASSETS, modelPath),
+                    "inventory"
+            ));
+        }
+        
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(
 						Constants.ASSETS,
@@ -1216,10 +1219,21 @@ private void registerDefaultForestryItemModels() {
         );
     }
 
+    // Log items have dedicated per-wood inventory models registered by
+    // ProxyArboricultureClient. Keep the generic block-item registration from
+    // overwriting those custom ItemModelShaper mappings.
+    Set<Item> logItems = new HashSet<>();
+    for (var log : BlockRegistration.LOGS) {
+        logItems.add(log.get().asItem());
+    }
+    for (var log : BlockRegistration.LOGS_FIREPROOF) {
+        logItems.add(log.get().asItem());
+    }
+
     for (var entry : BlockRegistration.BLOCKS.getEntries()) {
         Item item = entry.get().asItem();
 
-        if (item != Items.AIR) {
+        if (item != Items.AIR && !logItems.contains(item)) {
             ModelManager.getInstance().registerItemModel(
                     item,
                     0,
