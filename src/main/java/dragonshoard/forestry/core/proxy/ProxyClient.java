@@ -14,6 +14,7 @@ import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.genetics.TreeGenome;
 import dragonshoard.forestry.botany.genetics.EnumFlowerType;
+import dragonshoard.forestry.botany.items.BotanyItems;
 import dragonshoard.forestry.core.ClimateHandlerClient;
 import dragonshoard.forestry.core.TickHandlerCoreClient;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
@@ -489,6 +490,13 @@ public class ProxyClient extends ProxyCommon {
 				.map(fluid -> 1.0F)
 				.orElse(0.0F)
 				);
+
+		// Botany gardening materials are metadata variants of botany_misc.
+		ItemProperties.register(
+				ItemRegistration.BOTANY_GARDENING_MISC.get(),
+				new ResourceLocation(Constants.ASSETS, "botany_misc"),
+				(stack, level, entity, seed) -> stack.getDamageValue()
+				);
 	}
 
 	// ---------------------------------------------------------------------
@@ -543,6 +551,27 @@ public class ProxyClient extends ProxyCommon {
 				Constants.ASSETS,
 				"item/refractory"
 				));
+		// Botany gardening tools and material variants.
+		String[] botanyItemModels = {
+				"tools/trowel_wood",
+				"tools/trowel_stone",
+				"tools/trowel_iron",
+				"tools/trowel_diamond",
+				"tools/trowel_gold",
+				"misc/powder_ash",
+				"misc/powder_pulp",
+				"misc/powder_mulch",
+				"misc/powder_sulphur",
+				"misc/powder_fertiliser",
+				"misc/powder_compost",
+				"misc/mortar",
+				"misc/weedkiller"
+		};
+
+		for (String model : botanyItemModels) {
+			event.register(new ResourceLocation(Constants.ASSETS, model));
+		}
+
 		// Botany plant item models.
 		String[] plantModels = {
 		    "weeds",
