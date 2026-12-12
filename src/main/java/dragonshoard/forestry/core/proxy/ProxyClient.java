@@ -275,39 +275,6 @@ public class ProxyClient extends ProxyCommon {
 	   
 	    ModelManager.getInstance().registerModels();
 
-		// Deferred-registered Botany trowels are not added to ModelManager's
-		// IItemModelRegister set through ProxyClient.registerItem().
-		// Register their inventory models explicitly from their actual paths.
-		ModelManager.getInstance().registerItemModel(
-				ItemRegistration.BOTANY_TROWEL_WOOD.get(),
-				0,
-				Constants.ASSETS,
-				"tools/trowel_wood"
-			);
-		ModelManager.getInstance().registerItemModel(
-				ItemRegistration.BOTANY_TROWEL_STONE.get(),
-				0,
-				Constants.ASSETS,
-				"tools/trowel_stone"
-			);
-		ModelManager.getInstance().registerItemModel(
-				ItemRegistration.BOTANY_TROWEL_IRON.get(),
-				0,
-				Constants.ASSETS,
-				"tools/trowel_iron"
-			);
-		ModelManager.getInstance().registerItemModel(
-				ItemRegistration.BOTANY_TROWEL_DIAMOND.get(),
-				0,
-				Constants.ASSETS,
-				"tools/trowel_diamond"
-			);
-		ModelManager.getInstance().registerItemModel(
-				ItemRegistration.BOTANY_TROWEL_GOLD.get(),
-				0,
-				Constants.ASSETS,
-				"tools/trowel_gold"
-			);
 
 		// Deferred-registered resource storage block items.
 		ModelManager.getInstance().registerItemModel(
