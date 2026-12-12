@@ -157,8 +157,8 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             var door = doorObject.get();
             registerWoodModel(door, false);
 
-            if (door.getWoodType(0) instanceof dragonshoard.forestry.api.arboriculture.EnumForestryWoodType woodType
-                    && woodType.usesAdditionalWoodTextures()) {
+            var woodType = door.getWoodType(0);
+            if (woodType.usesAdditionalWoodTextures()) {
                 registerWoodStateMapper(door, new IWoodStateMapper() {
                     private String modelSuffix(BlockState state) {
                         boolean upper = state.getValue(DoorBlock.HALF)
