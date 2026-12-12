@@ -166,15 +166,17 @@ public enum EnumForestryWoodType implements IWoodType {
 
     @Override
     public String getDoorLowerTexture() {
+        // The added tree species do not have dedicated door sheets. Use
+        // their own plank texture rather than the shared generic door sheet.
         return usesAdditionalWoodTextures
-                ? Constants.ASSETS + ":block/door.standard.lower"
+                ? getPlankTexture()
                 : Constants.ASSETS + ":block/doors/" + getName() + "_lower";
     }
 
     @Override
     public String getDoorUpperTexture() {
         return usesAdditionalWoodTextures
-                ? Constants.ASSETS + ":block/door.standard.upper"
+                ? getPlankTexture()
                 : Constants.ASSETS + ":block/doors/" + getName() + "_upper";
     }
 
