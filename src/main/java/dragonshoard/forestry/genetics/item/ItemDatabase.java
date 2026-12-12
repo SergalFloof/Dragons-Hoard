@@ -27,19 +27,14 @@ public class ItemDatabase extends Item implements IGuiItem, IItemModelRegister {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void registerModel(Item item, IModelManager manager) {
-    	manager.registerItemModel(
-    	        item,
-    	        0,
-    	        Constants.ASSETS,
-    	        "geneticdatabase"
-    	);
-
-    	manager.registerItemModel(
-    	        item,
-    	        1,
-    	        Constants.ASSETS,
-    	        "geneticdatabase_master"
-    	);
+        // One root model selects the standard or Master database icon
+        // through the forestry:master item property.
+        manager.registerItemModel(
+                item,
+                0,
+                Constants.ASSETS,
+                "genetics_database"
+        );
     }
 
     @Override
