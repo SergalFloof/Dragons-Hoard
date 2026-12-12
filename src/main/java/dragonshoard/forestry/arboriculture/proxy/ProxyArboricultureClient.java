@@ -305,10 +305,13 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             public ModelResourceLocation getModelLocation(BlockState state) {
                 String woodName = log.getWoodType(state).getSerializedName();
 
+                ResourceLocation blockId =
+                        BuiltInRegistries.BLOCK.getKey(log);
+
                 return new ModelResourceLocation(
                         new ResourceLocation(
                                 "forestry",
-                                "block/arboriculture/log/" + woodName
+                                "block/" + blockId.getPath()
                         ),
                         "normal"
                 );
