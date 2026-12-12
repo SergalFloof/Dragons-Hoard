@@ -5,19 +5,19 @@
       "predicate": {
         "forestry:machine_type": 0.5
       },
-      "model": "genetics:item/sequencer"
+      "model": "genetics:block/sequencer"
     },
     {
       "predicate": {
         "forestry:machine_type": 1.5
       },
-      "model": "genetics:item/polymeriser"
+      "model": "genetics:block/polymeriser"
     },
     {
       "predicate": {
         "forestry:machine_type": 2.5
       },
-      "model": "genetics:item/inoculator"
+      "model": "genetics:block/inoculator"
     }
   ]
 }
