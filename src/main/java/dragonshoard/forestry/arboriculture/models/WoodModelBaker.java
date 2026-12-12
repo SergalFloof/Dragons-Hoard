@@ -168,22 +168,25 @@ public final class WoodModelBaker {
              * Its quads already contain Minecraft's blockstate transforms;
              * wrapping those quads changes only the wood texture.
              */
-            BakedModel transformedSourceModel =
-                    getTransformedStairTemplate(state, models);
+            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
+                BakedModel transformedSourceModel =
+                        getTransformedStairTemplate(state, models);
 
-            if (transformedSourceModel != null
-                    && woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
                 models.put(
                         BlockModelShaper.stateToModelLocation(state),
-                        new RetexturedBakedModel(
-                                transformedSourceModel,
-                                getTextureReplacements(
-                                        woodType,
-                                        woodBlock.getBlockKind()
+                        transformedSourceModel != null
+                                ? new RetexturedBakedModel(
+                                        transformedSourceModel,
+                                        getTextureReplacements(
+                                                woodType,
+                                                woodBlock.getBlockKind()
+                                        )
                                 )
-                        )
+                                : retexturedModel
                 );
             } else {
+                // Doors, fences, planks, and other wood blocks do not have
+                // stair properties. Keep their normal shared-model baking.
                 models.put(
                         BlockModelShaper.stateToModelLocation(state),
                         retexturedModel
