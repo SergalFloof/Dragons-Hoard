@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -106,7 +107,7 @@ public final class CreativeTabForestry {
 	public static final CreativeModeTab tabBotany =
 			createTab(
 					"botany",
-					() -> new ItemStack(ItemRegistration.BOTANY_DATABASE.get()),
+					() -> new ItemStack(Items.RED_TULIP),
 					CreativeTabForestry::belongsInBotany
 					);
 
