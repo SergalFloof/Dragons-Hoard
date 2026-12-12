@@ -159,6 +159,13 @@ public final class WoodModelBaker {
             return;
         }
 
+        // Door item icons use their original full-height door sprite. The
+        // block textures are split into upper/lower halves and are not valid
+        // replacements for the inventory icon.
+        if (woodBlock.getBlockKind() == WoodBlockKind.DOOR) {
+            return;
+        }
+
         IWoodItemMeshDefinition definition = ITEM_DEFINITIONS.get(item);
 
         if (definition == null) {
@@ -173,12 +180,7 @@ public final class WoodModelBaker {
                                 new ResourceLocation("forestry", "stairs"),
                                 "inventory"
                         )
-                        : woodBlock.getBlockKind() == WoodBlockKind.DOOR
-                                ? new ModelResourceLocation(
-                                        new ResourceLocation("forestry", "door"),
-                                        "inventory"
-                                )
-                                : definition.getDefaultModelLocation(sampleStack);
+: definition.getDefaultModelLocation(sampleStack);
 
         BakedModel sourceModel = models.get(sourceLocation);
 
@@ -196,8 +198,7 @@ public final class WoodModelBaker {
 
             ModelResourceLocation targetLocation;
 
-            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS
-                    || woodBlock.getBlockKind() == WoodBlockKind.DOOR) {
+            if (woodBlock.getBlockKind() == WoodBlockKind.STAIRS) {
                 targetLocation = new ModelResourceLocation(
                         BuiltInRegistries.ITEM.getKey(item),
                         "inventory"
@@ -222,8 +223,7 @@ public final class WoodModelBaker {
         // Each migrated stair has its own item and its own baked model.
         // Do not replace the shared source model: later stair registrations
         // would otherwise overwrite the previous stair's item variant.
-        if (woodBlock.getBlockKind() != WoodBlockKind.STAIRS
-                && woodBlock.getBlockKind() != WoodBlockKind.DOOR) {
+        if (woodBlock.getBlockKind() != WoodBlockKind.STAIRS) {
             models.put(
                     sourceLocation,
                     new WoodItemBakedModel(sourceModel, woodBlock, variants)
