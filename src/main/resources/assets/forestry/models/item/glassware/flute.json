@@ -1,0 +1,9 @@
+{
+  "parent": "forge:item/bucket",
+  "loader": "forge:fluid_container",
+  "fluid": "minecraft:empty",
+  "textures": {
+    "base": "forestry:item/glassware/flute.glass",
+    "fluid": "forestry:item/glassware/flute.contents"
+  }
+}
