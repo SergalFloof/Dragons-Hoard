@@ -33,7 +33,7 @@ public class ItemMasterRegistry extends Item implements IGuiItem, IItemModelRegi
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        BuiltInRegistries.ITEM.getKey(item).getPath()
     	);
     }
