@@ -573,12 +573,12 @@ public class ProxyClient extends ProxyCommon {
                 "door_top",
                 "door_top_rh"
         }) {
-            event.register(new ModelResourceLocation(
-                    new ResourceLocation(
-                            Constants.ASSETS,
-                            "block/arboriculture/" + model
-                    ),
-                    "normal"
+            // Register the actual model resource, not a ModelResourceLocation.
+            // A ModelResourceLocation is interpreted as a blockstate ID and
+            // makes ModelBakery search blockstates/block/arboriculture/*.json.
+            event.register(new ResourceLocation(
+                    Constants.ASSETS,
+                    "block/arboriculture/" + model
             ));
         }
 
