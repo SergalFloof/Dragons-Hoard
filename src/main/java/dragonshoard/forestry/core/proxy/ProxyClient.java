@@ -492,6 +492,15 @@ public class ProxyClient extends ProxyCommon {
 				.orElse(0.0F)
 				);
 
+		// Botanist database: the Master edition uses a separate handheld icon.
+		ItemProperties.register(
+				ItemRegistration.BOTANY_DATABASE.get(),
+				new ResourceLocation(Constants.ASSETS, "master"),
+				(stack, level, entity, seed) ->
+				dragonshoard.forestry.botany.items.ItemDatabaseBotany.isMaster(stack)
+						? 1.0F : 0.0F
+				);
+
 		// Botany gardening materials are metadata variants of botany_misc.
 		ItemProperties.register(
 				ItemRegistration.BOTANY_GARDENING_MISC.get(),
