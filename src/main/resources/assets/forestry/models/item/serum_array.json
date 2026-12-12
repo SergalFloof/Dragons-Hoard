@@ -1,10 +1,10 @@
 {
     "parent": "item/generated",
 	"textures": {
-		"layer0":"genetics:items/machines/genome.glass",
-		"layer1":"genetics:items/machines/genome.cap",
-		"layer2":"genetics:items/machines/genome.edges",
-		"layer3":"genetics:items/machines/genome.dna"
+		"layer0":"forestry:item/machines/genome.glass",
+		"layer1":"forestry:item/machines/genome.cap",
+		"layer2":"forestry:item/machines/genome.edges",
+		"layer3":"forestry:item/machines/genome.dna"
 	},
 	"display": {
 		"thirdperson": {
