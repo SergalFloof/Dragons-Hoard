@@ -390,6 +390,6 @@
   },
   "loader": "dragons_hoard:butterfly",
   "textures": {
-    "butterfly": "forestry:item/caterpillar.body"
+    "butterfly": "forestry:item/butterflies/lepi_brimstone"
   }
 }
