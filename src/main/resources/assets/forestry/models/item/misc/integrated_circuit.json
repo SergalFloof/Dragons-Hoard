@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "genetics:items/integrated_circuit"
+        "layer0": "forestry:item/integrated_circuit"
     }
 }
