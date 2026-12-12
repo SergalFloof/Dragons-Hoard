@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 
 import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
+import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.apiculture.blocks.BlockHoneyComb;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
@@ -610,18 +611,20 @@ public class ProxyClient extends ProxyCommon {
             ));
         }
 
-		// Dynamic Forestry log models use this shared model as their texture source.
-		// Register it as a plain ResourceLocation to match WoodModelBaker's lookup.
-		event.register(new ResourceLocation(
-				Constants.ASSETS,
-				"block/arboriculture/log"
-				));
+        // Load static per-wood Forestry log item models.
+        for (EnumForestryWoodType woodType : EnumForestryWoodType.VALUES) {
+            if (woodType == EnumForestryWoodType.SHRUB_LOG) {
+                continue;
+            }
 
-		// Dynamic log block-items are retextured from this shared inventory model.
-		event.register(new ModelResourceLocation(
-				new ResourceLocation(Constants.ASSETS, "log"),
-				"inventory"
-			));
+            event.register(new ModelResourceLocation(
+                    new ResourceLocation(
+                            Constants.ASSETS,
+                            "log/" + woodType.getSerializedName()
+                    ),
+                    "inventory"
+            ));
+        }
 
 		event.register(new ModelResourceLocation(
 				new ResourceLocation(

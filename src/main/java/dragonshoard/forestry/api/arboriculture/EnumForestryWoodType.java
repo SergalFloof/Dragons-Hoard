@@ -180,18 +180,16 @@ public enum EnumForestryWoodType implements IWoodType {
 
     @Override
     public String getBarkTexture() {
-        if (usesAdditionalWoodTextures) {
-            return Constants.ASSETS + ":block/logs/" + getName() + "_bark";
-        }
-        return "forestry:block/wood/bark." + getName();
+        String folder = usesAdditionalWoodTextures ? "" : "legacy/";
+        return Constants.ASSETS + ":block/logs/" + folder
+                + getName() + "_bark";
     }
 
     @Override
     public String getHeartTexture() {
-        if (usesAdditionalWoodTextures) {
-            return Constants.ASSETS + ":block/logs/" + getName() + "_trunk";
-        }
-        return "forestry:block/wood/heart." + getName();
+        String folder = usesAdditionalWoodTextures ? "" : "legacy/";
+        return Constants.ASSETS + ":block/logs/" + folder
+                + getName() + "_trunk";
     }
 
     @Override

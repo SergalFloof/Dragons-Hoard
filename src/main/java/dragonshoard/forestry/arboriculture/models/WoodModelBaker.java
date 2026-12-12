@@ -164,11 +164,6 @@ public final class WoodModelBaker {
         Block block = (Block) woodBlock;
         Item item = block.asItem();
         
-        if (woodBlock.getBlockKind() == WoodBlockKind.LOG) {
-            bakeIndividualLogItem(woodBlock, item, models);
-            return;
-        }
-
         IWoodItemMeshDefinition definition = ITEM_DEFINITIONS.get(item);
 
         if (definition == null) {
@@ -262,47 +257,6 @@ public final class WoodModelBaker {
         );
     }
 
-    private static void bakeIndividualLogItem(
-            IWoodTyped woodBlock,
-            Item item,
-            Map<ResourceLocation, BakedModel> models) {
-
-        ModelResourceLocation sourceLocation =
-                new ModelResourceLocation(
-                        new ResourceLocation("forestry", "log"),
-                        "inventory"
-                );
-
-        BakedModel sourceModel = models.get(sourceLocation);
-
-        if (sourceModel == null) {
-            return;
-        }
-
-        ResourceLocation itemLocation =
-                BuiltInRegistries.ITEM.getKey(item);
-
-        if (itemLocation == null) {
-            return;
-        }
-
-        IWoodType woodType = woodBlock.getWoodType(0);
-
-        ModelResourceLocation targetLocation =
-                new ModelResourceLocation(
-                        itemLocation,
-                        "inventory"
-                );
-
-        bakeRetexturedModel(
-                models,
-                targetLocation,
-                sourceModel,
-                woodType,
-                WoodBlockKind.LOG
-        );
-    }
-
     private static IWoodType getWoodType(
             IWoodTyped woodBlock,
             BlockState state,
@@ -381,19 +335,6 @@ public final class WoodModelBaker {
                 "bottom"
         );
 
-        String bark = getTexture(
-                textures,
-                woodType.getBarkTexture(),
-                "side",
-                "all"
-        );
-
-        String heart = getTexture(
-                textures,
-                woodType.getHeartTexture(),
-                "end"
-        );
-
         String doorLower = getTexture(
                 textures,
                 woodType.getDoorLowerTexture(),
@@ -421,29 +362,6 @@ public final class WoodModelBaker {
                         replacements,
                         "minecraft:block/acacia_planks",
                         plank
-                );
-                break;
-
-            case LOG:
-                addReplacement(
-                        replacements,
-                        "forestry:block/wood/bark.acacia",
-                        bark
-                );
-                addReplacement(
-                        replacements,
-                        "forestry:block/wood/heart.acacia",
-                        heart
-                );
-                addReplacement(
-                        replacements,
-                        "minecraft:block/acacia_log",
-                        bark
-                );
-                addReplacement(
-                        replacements,
-                        "minecraft:block/acacia_log_top",
-                        heart
                 );
                 break;
 

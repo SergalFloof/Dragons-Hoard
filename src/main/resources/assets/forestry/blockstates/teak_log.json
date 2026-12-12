@@ -1,16 +1,16 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "forestry:block/teak_log",
-      "x": 90,
-      "y": 90
-    },
     "axis=y": {
-      "model": "forestry:block/teak_log"
+      "model": "forestry:block/arboriculture/log/teak"
     },
     "axis=z": {
-      "model": "forestry:block/teak_log",
+      "model": "forestry:block/arboriculture/log/teak",
       "x": 90
+    },
+    "axis=x": {
+      "model": "forestry:block/arboriculture/log/teak",
+      "x": 90,
+      "y": 90
     }
   }
 }
