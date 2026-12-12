@@ -150,7 +150,7 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        Constants.ASSETS,
+                        Constants.FORESTRY_LANG_PREFIX,
                         "Alcohol",
                         this.name()
                 ),
