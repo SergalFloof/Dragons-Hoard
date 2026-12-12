@@ -575,6 +575,19 @@ public class ProxyClient extends ProxyCommon {
             ));
         }
 
+        // Shared world-space stair geometry used by the additional Forestry wood stairs.
+        // These models are read by WoodModelBaker during ModifyBakingResult.
+        for (String model : new String[] {
+                "stairs",
+                "stairs_inner",
+                "stairs_outer"
+        }) {
+            event.register(new ResourceLocation(
+                    Constants.ASSETS,
+                    "block/arboriculture/" + model
+            ));
+        }
+
         // Shared source model used to bake the individual Forestry stair items.
         event.register(new ModelResourceLocation(
                 new ResourceLocation(Constants.ASSETS, "stairs"),
