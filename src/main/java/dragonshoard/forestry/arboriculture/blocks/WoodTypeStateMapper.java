@@ -88,11 +88,13 @@ public class WoodTypeStateMapper implements IWoodStateMapper {
                         "block/arboriculture/log/" + woodType.getSerializedName()
                 );
             } else {
-                // Original Forestry woods use their individually registered
-                // block model IDs, for example forestry:block/larch_log.
+                // Original Forestry logs, including their fireproof
+                // counterparts, share the model ID named by the blockstate.
+                // For example, both larch_log and larch_fireproof_log use
+                // forestry:block/larch_log.
                 modelLocation = new ResourceLocation(
                         registryName.getNamespace(),
-                        "block/" + registryName.getPath()
+                        "block/" + woodType.getSerializedName() + "_log"
                 );
             }
 
