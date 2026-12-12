@@ -64,29 +64,38 @@ public class WoodTypeStateMapper implements IWoodStateMapper {
 
         IWoodType woodType = getWoodType(state);
         Block block = state.getBlock();
+        ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(block);
+
+        // Individually registered logs use the model IDs declared by their
+        // blockstate JSON. Forestry logs use their registered Forestry model;
+        // vanilla fireproof logs reuse the corresponding vanilla log model.
+        if (woodTyped instanceof BlockForestryLog<?> forestryLog
+                && forestryLog.hasFixedWoodType()) {
+            ResourceLocation modelLocation;
+
+            if (woodType instanceof EnumVanillaWoodType) {
+                modelLocation = new ResourceLocation(
+                        "minecraft",
+                        "block/" + woodType.getSerializedName() + "_log"
+                );
+            } else {
+                modelLocation = new ResourceLocation(
+                        registryName.getNamespace(),
+                        "block/" + registryName.getPath()
+                );
+            }
+
+            return new ModelResourceLocation(
+                    modelLocation,
+                    getPropertyString(properties)
+            );
+        }
 
         if (woodType instanceof EnumVanillaWoodType) {
             return getVanillaModelResourceLocation(
                     block,
                     woodType,
                     properties
-            );
-        }
-
-        ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(block);
-
-        // Individually registered Forestry logs have their own blockstate
-        // JSON and model JSON (for example forestry:block/larch_log).
-        // Point the mapper at that exact model instead of the legacy
-        // arboriculture/log/<wood> path used by metadata-based blocks.
-        if (woodTyped instanceof BlockForestryLog<?> forestryLog
-                && forestryLog.hasFixedWoodType()) {
-            return new ModelResourceLocation(
-                    new ResourceLocation(
-                            registryName.getNamespace(),
-                            "block/" + registryName.getPath()
-                    ),
-                    getPropertyString(properties)
             );
         }
 
