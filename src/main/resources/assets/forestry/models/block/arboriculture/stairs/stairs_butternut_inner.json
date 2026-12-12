@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "forestry:block/wood/planks.butternut",
+    "bottom": "forestry:block/wood/planks.butternut",
+    "top": "forestry:block/wood/planks.butternut",
+    "side": "forestry:block/wood/planks.butternut"
+  }
+}
