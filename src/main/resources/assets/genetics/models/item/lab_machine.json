@@ -5,25 +5,25 @@
       "predicate": {
         "forestry:machine_type": 0.5
       },
-      "model": "genetics:item/analyser"
+      "model": "genetics:block/analyser"
     },
     {
       "predicate": {
         "forestry:machine_type": 1.5
       },
-      "model": "genetics:item/incubator"
+      "model": "genetics:block/incubator"
     },
     {
       "predicate": {
         "forestry:machine_type": 2.5
       },
-      "model": "genetics:item/genepool"
+      "model": "genetics:block/genepool"
     },
     {
       "predicate": {
         "forestry:machine_type": 3.5
       },
-      "model": "genetics:item/acclimatiser"
+      "model": "genetics:block/acclimatiser"
     }
   ]
 }
