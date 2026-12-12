@@ -132,6 +132,45 @@ public final class ModelButterflyItem {
             );
         }
 
+        /**
+         * Resolve the texture from the files that are actually present.
+         *
+         * The species definitions use the modern "lepi_" naming convention,
+         * but several shipped Forestry textures retain their older filenames.
+         * Prefer the requested name, then retry without the "lepi_" prefix.
+         */
+        private ResourceLocation resolveSpeciesTexture(
+                IAlleleButterflySpecies species
+        ) {
+            ResourceLocation requested =
+                    new ResourceLocation(species.getItemTexture());
+
+            net.minecraft.server.packs.resources.ResourceManager resources =
+                    Minecraft.getInstance().getResourceManager();
+
+            if (resources.getResource(requested).isPresent()) {
+                return requested;
+            }
+
+            String path = requested.getPath();
+            String prefix = "item/butterflies/lepi_";
+
+            if (path.startsWith(prefix)) {
+                ResourceLocation legacy = new ResourceLocation(
+                        requested.getNamespace(),
+                        "item/butterflies/" + path.substring(prefix.length())
+                );
+
+                if (resources.getResource(legacy).isPresent()) {
+                    return legacy;
+                }
+            }
+
+            // Preserve the requested location so Minecraft's missing-texture
+            // handling remains visible if neither candidate exists.
+            return requested;
+        }
+
         private BakedModel bakeForSpecies(
                 ModelBaker baker,
                 ModelState modelState,
@@ -140,7 +179,7 @@ public final class ModelButterflyItem {
                 float size
         ) {
             ResourceLocation texture =
-                    new ResourceLocation(species.getItemTexture());
+                    resolveSpeciesTexture(species);
 
             /*
              * Butterfly item textures are part of Minecraft's standard
