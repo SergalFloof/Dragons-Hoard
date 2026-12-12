@@ -33,7 +33,7 @@ public abstract class ItemGene extends Item implements IColoredItem, IItemModelR
     	manager.registerItemModel(
     	        item,
     	        0,
-    	        Constants.GENETICS_MOD_ID,
+    	        Constants.ASSETS,
     	        BuiltInRegistries.ITEM.getKey(item).getPath()
     	);
     }
