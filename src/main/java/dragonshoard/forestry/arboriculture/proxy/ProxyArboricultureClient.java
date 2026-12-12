@@ -26,7 +26,7 @@ import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
 import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
 
 import dragonshoard.forestry.arboriculture.IWoodTyped;
-import dragonshoard.forestry.arboriculture.blocks.BlockArbLog;
+import dragonshoard.forestry.arboriculture.blocks.BlockForestryLog;
 import dragonshoard.forestry.arboriculture.blocks.BlockDecorativeLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
@@ -138,8 +138,13 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
             registerLogModels(logObject.get());
         }
 
-        // Fireproof Forestry logs
+        // All Forestry log families use the original Forestry wood
+        // state mapper and shared arboriculture/log model.
         for (var logObject : BlockRegistration.LOGS_FIREPROOF) {
+            registerLogModels(logObject.get());
+        }
+
+        for (var logObject : BlockRegistration.LOGS_VANILLA_FIREPROOF) {
             registerLogModels(logObject.get());
         }
 
@@ -297,43 +302,19 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         });
     }
 
-    private void registerLogModels(BlockArbLog log) {
+    private void registerLogModels(BlockForestryLog<?> log) {
         registerWoodModel(log, false);
 
-        registerWoodStateMapper(log, new IWoodStateMapper() {
-            @Override
-            public ModelResourceLocation getModelLocation(BlockState state) {
-                ResourceLocation blockId =
-                        BuiltInRegistries.BLOCK.getKey(log);
+        // This is the original Forestry mapping:
+        // forestry:block/arboriculture/log is the shared source model,
+        // while WoodTypeStateMapper selects the per-wood target model.
+        // Vanilla wood types continue to target their vanilla log models.
+        registerWoodStateMapper(
+                log,
+                new WoodTypeStateMapper(log, log.getVariant())
+        );
 
-                return new ModelResourceLocation(
-                        new ResourceLocation(
-                                "forestry",
-                                "block/" + blockId.getPath()
-                        ),
-                        "normal"
-                );
-            }
-
-            @Override
-            public ModelResourceLocation getDefaultModelResourceLocation(
-                    BlockState state) {
-
-                // Individual Forestry log blockstates reference the
-                // acacia log model as their shared geometry/texture template.
-                // The older arboriculture/log model belongs to the legacy
-                // blockstate and is not guaranteed to be baked when only the
-                // individually registered log blocks are present.
-                return new ModelResourceLocation(
-                        new ResourceLocation(
-                                "forestry",
-                                "block/acacia_log"
-                        ),
-                        "normal"
-                );
-            }
-        });
-
+        // Keep the already-working registered item model location.
         registerWoodMeshDefinition(
                 log.asItem(),
                 stack -> new ModelResourceLocation(
