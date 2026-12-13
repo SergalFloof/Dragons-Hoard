@@ -119,6 +119,13 @@ public class ItemMisc extends ItemCore {
             return;
         }
 
+        // Ceramic mortar is the only active variant in ceramic_misc.
+        // Use the registered item's root model so Forge discovers and bakes it.
+        if (items.length > 0 && items[0] instanceof CeramicItems) {
+            manager.registerItemModel(item, 0);
+            return;
+        }
+
         // Genetics materials share one registered Item. Their damage
         // values select the matching model through genetics_variant.
         if (items.length > 0 && items[0] instanceof GeneticsItems) {
