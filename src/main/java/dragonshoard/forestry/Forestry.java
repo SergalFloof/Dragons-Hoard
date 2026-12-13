@@ -15,6 +15,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -68,6 +69,7 @@ import dragonshoard.forestry.core.gui.GuiNaturalistInventory;
 import dragonshoard.forestry.core.gui.minecraft.ContainerCraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.GuiCraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.ModuleCraftGUI;
+import dragonshoard.forestry.core.gui.resource.stylesheet.StyleSheetManager;
 import dragonshoard.forestry.core.multiblock.MultiblockEventHandler;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.storage.ModuleStorage;
@@ -292,6 +294,7 @@ public class Forestry {
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			modEventBus.addListener(ColourProperties::registerReloadListener);
+			modEventBus.addListener(this::registerStyleSheetReloadListener);
 			ProxyLepidopterologyClient.registerRenderers(modEventBus);
 		}
 
