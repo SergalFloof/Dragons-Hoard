@@ -477,7 +477,32 @@ public enum ButterflyDefinition implements IButterflyDefinition {
 		String unlocalizedName = "for.butterflies.species." + parent.getUID().substring(parent.getLevel().name().toLowerCase(Locale.ENGLISH).length() + 1) + '.' + speciesName;
 		String unlocalizedDescription = "for.description." + uid;
 
-		String texture = StringUtil.camelCaseToUnderscores("butterflies/" + uid);
+		// Extra Trees' migrated species keep their original texture identifiers.
+		// Their texture files are named without Forestry's "lepi_" prefix.
+		String textureSpecies = switch (name()) {
+			case "WhiteAdmiral",
+					"PurpleEmperor",
+					"RedAdmiral",
+					"PaintedLady",
+					"SmallTortoiseshell",
+					"CamberwellBeauty",
+					"Peacock",
+					"Wall",
+					"CrimsonRose",
+					"KaiserIHind",
+					"GoldenBirdwing",
+					"MarshFritillary",
+					"PearlBorderedFritillary",
+					"QueenOfSpainFritillary",
+					"ScotchAngus",
+					"Gatekeeper",
+					"MeadowBrown",
+					"SmallHeath",
+					"Ringlet",
+					"MarbledWhite" -> name();
+			default -> uid;
+		};
+		String texture = StringUtil.camelCaseToUnderscores("butterflies/" + textureSpecies);
 
 		IAlleleButterflySpeciesBuilder speciesBuilder = ButterflyManager.butterflyFactory.createSpecies("dragonshoard.forestry." + uid, unlocalizedName, "Sengir", unlocalizedDescription, Constants.MOD_ID, texture, dominant, branchDefinition.getBranch(), binomial, serumColor);
 		speciesBuilder.setRarity(rarity);
