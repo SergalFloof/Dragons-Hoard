@@ -5,6 +5,7 @@ import com.google.common.base.Preconditions;
 import com.mojang.logging.LogUtils;
 
 import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -68,7 +69,7 @@ public class ModelManager implements IModelManager {
      * Binnie modules register models through this manager.
      */
     private static final List<BlockModelEntry> customBlockModels =
-            new ArrayList<>();
+            new CopyOnWriteArrayList<>();
 
     private static final List<ISpriteRegister> spriteRegisters =
             new ArrayList<>();
@@ -92,7 +93,7 @@ public class ModelManager implements IModelManager {
             new HashSet<>();
 
     private final List<ModelEntry> customModels =
-            new ArrayList<>();
+            new CopyOnWriteArrayList<>();
 
     static {
         ForestryAPI.modelManager = INSTANCE;
