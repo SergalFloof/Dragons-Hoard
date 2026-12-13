@@ -3,6 +3,9 @@ package dragonshoard.forestry.core.blocks;
 import com.google.common.base.Preconditions;
 
 import dragonshoard.forestry.registration.BlockEntityRegistration;
+import dragonshoard.forestry.registration.BlockRegistration;
+import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.forestry.design.blocks.BlockDesign;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -46,8 +49,27 @@ public class TileEntityMetadata extends BlockEntity {
     }
 
     public static ItemStack getItemStack(final Block block, final int damage) {
-        final Item item = Item.byBlock(block);
-        Preconditions.checkNotNull(item, "Could not get item for block %s", block);
+        Item item = Item.byBlock(block);
+
+        // Forestry's metadata design blocks use custom ItemDesign items,
+        // not vanilla BlockItems. Item.byBlock therefore resolves to AIR.
+        if (block instanceof BlockDesign) {
+            if (block == BlockRegistration.CARPENTRY.get()) {
+                item = ItemRegistration.CARPENTRY.get();
+            } else if (block == BlockRegistration.CARPENTRY_PANEL.get()) {
+                item = ItemRegistration.CARPENTRY_PANEL.get();
+            } else if (block == BlockRegistration.STAINED_GLASS.get()) {
+                item = ItemRegistration.STAINED_GLASS.get();
+            } else if (block == BlockRegistration.BOTANY_CERAMIC_PATTERN.get()) {
+                item = ItemRegistration.BOTANY_CERAMIC_PATTERN.get();
+            }
+        }
+
+        Preconditions.checkState(
+                item != net.minecraft.world.item.Items.AIR,
+                "Could not resolve an item for metadata block %s",
+                block
+        );
 
         final ItemStack itemStack = new ItemStack(item);
         setItemDamage(itemStack, damage);
