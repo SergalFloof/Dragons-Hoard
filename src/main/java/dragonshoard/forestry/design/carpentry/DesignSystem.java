@@ -141,7 +141,7 @@ public enum DesignSystem implements IDesignSystem {
 
 	/**
 	 * Resolve the carpentry pattern sprites after the block atlas has stitched.
-	 * The matching locations are added during TextureStitchEvent.Pre.
+	 * The matching locations are declared in the block atlas definition.
 	 */
 	@OnlyIn(Dist.CLIENT)
 	public void resolveSprites(TextureAtlas atlas) {
