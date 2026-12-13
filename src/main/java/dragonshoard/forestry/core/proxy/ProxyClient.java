@@ -425,13 +425,8 @@ public class ProxyClient extends ProxyCommon {
                         geneticsMachine,
                         new ResourceLocation(Constants.ASSETS, "machine_type"),
                         (stack, level, entity, seed) -> {
-                            CompoundTag tag = stack.getTag();
-                            if (tag == null) {
-                                return 0.0F;
-                            }
-                            return tag.contains("machine_type")
-                                    ? tag.getInt("machine_type")
-                                    : tag.getInt("MachineType");
+                            return dragonshoard.forestry.core.machines.ItemMachine
+                                    .getMachineType(stack);
                         }
                 );
             }
