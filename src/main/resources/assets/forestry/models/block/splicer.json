@@ -1,0 +1,6 @@
+{
+  "parent": "forestry:block/machine",
+  "textures": {
+    "all": "forestry:tile/splicer"
+  }
+}
