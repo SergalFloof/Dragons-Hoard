@@ -4468,5 +4468,9 @@
   "dragonshoard.forestry.gui.compartment.color_help": "Select a colour to highlight the current tab",
   "dragonshoard.forestry.gui.compartment.search": "Search",
   "dragonshoard.forestry.gui.compartment.search_help": "Clicking this will open the Search dialog. This allows you to search the inventory for specific items.",
-  "dragonshoard.forestry.gui.compartment.title": "Compartment"
+  "dragonshoard.forestry.gui.compartment.title": "Compartment",
+  "forestry.machine.isolator": "Genetic Isolator",
+  "forestry.machine.sequencer": "Genetic Sequencer",
+  "forestry.machine.polymeriser": "Genetic Polymeriser",
+  "forestry.machine.inoculator": "Genetic Inoculator"
 }
