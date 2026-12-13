@@ -63,27 +63,6 @@ public class TextureManagerForestry implements ITextureManager {
 	private TextureManagerForestry() {
 	}
 
-	/**
-	 * Registers legacy Forestry tile textures with the block atlas.
-	 * These assets predate the modern textures/block directory, so model
-	 * references alone do not make them atlas sources in 1.20.1.
-	 */
-	@SubscribeEvent
-	public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
-		if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-			return;
-		}
-
-		String[] machineTextures = {
-				"isolator", "sequencer", "polymeriser", "inoculator",
-					"splicer", "lab_machine", "analyser", "incubator",
-					"genepool", "acclimatiser"
-		};
-
-		for (String texture : machineTextures) {
-			event.addSprite(new ResourceLocation(Constants.ASSETS, "tile/" + texture));
-		}
-	}
 
 
 	private static String[] getDefaultIconNames() {
