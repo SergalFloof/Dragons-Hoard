@@ -447,6 +447,13 @@ public final class CreativeTabForestry {
 									output.accept(stack);
 								}
 
+							} else if (registeredItem instanceof ItemMisc
+									&& itemName.equals("ceramic_misc")) {
+								// Add the active ceramic material variants, including Ceramic Mortar.
+								for (CeramicItems type : CeramicItems.values()) {
+									output.accept(type.get(1));
+								}
+
 							} else if (registeredItem instanceof ItemCeramic) {
 								// Each ceramic colour is a separate metadata variant.
 								for (EnumFlowerColor color : EnumFlowerColor.values()) {
