@@ -16,7 +16,7 @@ public class ContainerAlvearyFrame extends ContainerTile<TileAlvearyFrame> {
             Inventory playerInventory,
             TileAlvearyFrame tile) {
 
-        super(menuType, containerId, tile, playerInventory, 8, 87);
+        super(menuType, containerId, tile, playerInventory, 8, 84);
 
         addSlot(new SlotFiltered(
                 tile,
