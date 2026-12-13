@@ -1,6 +1,8 @@
  
 package dragonshoard.forestry.lepidopterology.render;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
@@ -41,6 +43,8 @@ import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
 import net.minecraftforge.client.model.geometry.IGeometryLoader;
 import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 
+import dragonshoard.forestry.api.genetics.AlleleManager;
+import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleFloat;
 import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.api.lepidopterology.IAlleleButterflySpecies;
@@ -131,15 +135,59 @@ public final class ModelButterflyItem {
                     true
             );
 
+            /*
+             * Bake every species variant during the ModelBakery pass. The
+             * supplied spriteGetter is valid here and resolves Material
+             * entries from the block atlas. Do not retain ModelBaker or
+             * spriteGetter for ItemOverrides.resolve(), which runs later.
+             */
+            Map<String, BakedModel> speciesModels = new HashMap<>();
+
+            for (IAllele allele : AlleleManager.alleleRegistry
+                    .getRegisteredAlleles(EnumButterflyChromosome.SPECIES)) {
+                if (!(allele instanceof IAlleleButterflySpecies species)) {
+                    continue;
+                }
+
+                ResourceLocation texture = resolveSpeciesTexture(species);
+                if (!textureFileExists(
+                        Minecraft.getInstance().getResourceManager(),
+                        texture
+                )) {
+                    LOGGER.warn(
+                            "Butterfly item texture resource is missing for species '{}': {}",
+                            species.getUID(),
+                            texture
+                    );
+                }
+
+                TextureAtlasSprite speciesSprite = spriteGetter.apply(
+                        new Material(TextureAtlas.LOCATION_BLOCKS, texture)
+                );
+
+                Function<Material, TextureAtlasSprite> speciesSpriteGetter =
+                        material -> speciesSprite;
+
+                BakedModel speciesModel = model.bake(
+                        baker,
+                        model,
+                        speciesSpriteGetter,
+                        modelState,
+                        modelLocation,
+                        true
+                );
+
+                speciesModels.put(species.getUID(), speciesModel);
+            }
+
+            LOGGER.info(
+                    "Baked {} butterfly and moth item texture variants",
+                    speciesModels.size()
+            );
+
             return new ButterflyBakedModel(
                     baseModel,
-                    new ButterflyItemOverrides(
-                            this,
-                            baker,
-                            spriteGetter,
-                            modelState,
-                            modelLocation
-                    )
+                    new ButterflyItemOverrides(speciesModels)
             );
         }
 
@@ -201,65 +249,7 @@ public final class ModelButterflyItem {
             return resources.getResource(file).isPresent();
         }
 
-        private BakedModel bakeForSpecies(
-                ModelBaker baker,
-                java.util.function.Function<Material, TextureAtlasSprite> spriteGetter,
-                ModelState modelState,
-                ResourceLocation modelLocation,
-                IAlleleButterflySpecies species,
-                float size
-        ) {
-            ResourceLocation texture =
-                    resolveSpeciesTexture(species);
 
-            if (!textureFileExists(
-                    Minecraft.getInstance().getResourceManager(),
-                    texture
-            )) {
-                LOGGER.warn(
-                        "Butterfly item texture resource is missing for species '{}': {}",
-                        species.getUID(),
-                        texture
-                );
-            }
-
-            /*
-             * Species models are baked after the initial ModelBakery pass.
-             * The original spriteGetter is tied to that pass and is not a
-             * reliable long-lived lookup for dynamically selected textures.
-             * Resolve the already-stitched sprite from the live block atlas.
-             */
-            Function<ResourceLocation, TextureAtlasSprite> atlas =
-                    Minecraft.getInstance().getTextureAtlas(
-                            TextureAtlas.LOCATION_BLOCKS
-                    );
-            TextureAtlasSprite speciesSprite = atlas.apply(texture);
-
-            Function<Material, TextureAtlasSprite> speciesSpriteGetter =
-                    material -> speciesSprite;
-
-            BakedModel bakedModel = model.bake(
-                    baker,
-                    model,
-                    speciesSpriteGetter,
-                    modelState,
-                    modelLocation,
-                    true
-            );
-
-            float scale = 1.0F / 16.0F;
-
-            return new SizedButterflyBakedModel(
-                    new dragonshoard.forestry.core.models.TRSRBakedModel(
-                            bakedModel,
-                            -0.03125F,
-                            0.25F - size * 0.37F,
-                            -0.03125F + size * scale,
-                            size * 1.4F
-                    ),
-                    size
-            );
-        }
     }
 
     /**
@@ -267,24 +257,12 @@ public final class ModelButterflyItem {
      */
     private static final class ButterflyItemOverrides extends ItemOverrides {
 
-        private final ButterflyGeometry geometry;
-        private final ModelBaker baker;
-        private final Function<Material, TextureAtlasSprite> spriteGetter;
-        private final ModelState modelState;
-        private final ResourceLocation modelLocation;
+        private final Map<String, BakedModel> speciesModels;
 
         private ButterflyItemOverrides(
-                ButterflyGeometry geometry,
-                ModelBaker baker,
-                Function<Material, TextureAtlasSprite> spriteGetter,
-                ModelState modelState,
-                ResourceLocation modelLocation
+                Map<String, BakedModel> speciesModels
         ) {
-            this.geometry = geometry;
-            this.baker = baker;
-            this.spriteGetter = spriteGetter;
-            this.modelState = modelState;
-            this.modelLocation = modelLocation;
+            this.speciesModels = Map.copyOf(speciesModels);
         }
 
         @Override
@@ -324,22 +302,34 @@ public final class ModelButterflyItem {
                     Float.floatToIntBits(sizeValue)
             );
 
-            BakedModel bakedModel = CACHE.getIfPresent(key);
+            BakedModel speciesModel = speciesModels.get(species.getUID());
+            if (speciesModel == null) {
+                LOGGER.warn(
+                        "No pre-baked butterfly item model exists for species '{}'",
+                        species.getUID()
+                );
+                return originalModel;
+            }
 
-            if (bakedModel == null) {
-                bakedModel = geometry.bakeForSpecies(
-                        baker,
-                        spriteGetter,
-                        modelState,
-                        modelLocation,
-                        species,
+            BakedModel sizedModel = CACHE.getIfPresent(key);
+            if (sizedModel == null) {
+                float scale = 1.0F / 16.0F;
+
+                sizedModel = new SizedButterflyBakedModel(
+                        new dragonshoard.forestry.core.models.TRSRBakedModel(
+                                speciesModel,
+                                -0.03125F,
+                                0.25F - sizeValue * 0.37F,
+                                -0.03125F + sizeValue * scale,
+                                sizeValue * 1.4F
+                        ),
                         sizeValue
                 );
 
-                CACHE.put(key, bakedModel);
+                CACHE.put(key, sizedModel);
             }
 
-            return bakedModel;
+            return sizedModel;
         }
     }
 
