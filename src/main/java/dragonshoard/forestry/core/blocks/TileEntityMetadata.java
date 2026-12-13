@@ -26,7 +26,7 @@ public class TileEntityMetadata extends BlockEntity {
             new ModelProperty<>();
 
     public TileEntityMetadata() {
-        super(null, BlockPos.ZERO, null);
+        super(BlockEntityRegistration.METADATA.get(), BlockPos.ZERO, null);
         this.droppedBlock = false;
     }
 
@@ -151,7 +151,7 @@ public class TileEntityMetadata extends BlockEntity {
     }
     
     public TileEntityMetadata(BlockPos pos, BlockState state) {
-        super(null, pos, state);
+        super(BlockEntityRegistration.METADATA.get(), pos, state);
         this.droppedBlock = false;
     }
     
