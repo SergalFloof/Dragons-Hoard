@@ -19,6 +19,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.botany.gui.BotanyGUI;
 import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
 import dragonshoard.forestry.core.gui.ContainerAlyzer;
 import dragonshoard.forestry.core.gui.ContainerEscritoire;
@@ -174,6 +175,9 @@ public final class MenuRegistry {
     public static final RegistryObject<MenuType<ContainerStill>> STILL = register("still", MenuRegistry::createStill);
     public static final RegistryObject<MenuType<ContainerCraftGUI>> FACTORY_MACHINE =
             register("factory_machine", MenuRegistry::createFactoryMachine);
+
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> BOTANY_MACHINE =
+            register("botany_machine", MenuRegistry::createBotanyMachine);
 
     private static <T extends BlockEntity> T getTile(Inventory inv, FriendlyByteBuf buf, Class<T> type) {
         BlockPos pos = buf.readBlockPos();
@@ -458,6 +462,58 @@ public final class MenuRegistry {
     private MenuRegistry() {
     }
     
+    private static ContainerCraftGUI createBotanyMachine(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        BlockPos pos = buffer.readBlockPos();
+        int guiId = buffer.readVarInt();
+
+        BotanyGUI[] guiTypes = BotanyGUI.values();
+
+        if (guiId < 0 || guiId >= guiTypes.length) {
+            throw new IllegalStateException(
+                    "Invalid Botany GUI ID: " + guiId
+            );
+        }
+
+        Player player = playerInventory.player;
+        Level world = player.level();
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileEntityMachine)) {
+            throw new IllegalStateException(
+                    "Expected a Forestry Botany machine at " + pos
+            );
+        }
+
+        Dist side = world.isClientSide
+                ? Dist.CLIENT
+                : Dist.DEDICATED_SERVER;
+
+        Window window = Window.createWithMenu(
+                BOTANY_MACHINE.get(),
+                containerId,
+                () -> guiTypes[guiId].getWindow(
+                        player,
+                        world,
+                        pos.getX(),
+                        pos.getY(),
+                        pos.getZ(),
+                        side
+                )
+        );
+
+        if (window == null) {
+            throw new IllegalStateException(
+                    "Could not create Botany GUI: " + guiTypes[guiId]
+            );
+        }
+
+        return window.getContainer();
+    }
+
     private static ContainerCraftGUI createFactoryMachine(
             int containerId,
             Inventory playerInventory,
