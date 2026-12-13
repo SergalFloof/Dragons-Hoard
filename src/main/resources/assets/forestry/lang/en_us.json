@@ -589,7 +589,7 @@
   "itemGroup.botany": "Flowers",
   "itemGroup.ceramics": "Ceramics",
   "itemGroup.carpentry": "Carpentry",
-  "genetics.tab.genetics": "Genetics",
+  "itemGroup.genetics": "Genetics",
   "block.dragonshoard.forestry.analyzer": "Analyzer",
   "block.forestry.hedge": "Hedge",
   "block.forestry.analyzer": "Analyzer",
