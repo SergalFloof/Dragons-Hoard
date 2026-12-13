@@ -461,7 +461,7 @@
     }
   ],
   "textures": {
-    "all": "minecraft:block/stone",
+    "all": "forestry:tile/lab_machine_base",
     "particle": "#all"
   }
 }
