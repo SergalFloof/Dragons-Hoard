@@ -1359,21 +1359,6 @@ public final class FactoryRecipeRegistration {
 					);
 		}
 
-		// Panelworker
-		if (ModuleFactory.machineEnabled(MachineUIDs.PANELWORKER)) {
-			RecipeUtil.addRecipe(
-					MachineUIDs.PANELWORKER,
-					FactoryMachine.PANELWORKER.get(1),
-					"wGw",
-					"GsG",
-					"ggg",
-					'G', Blocks.GLASS,
-					'g', FactoryItems.PROVEN_GEAR.get(1),
-					'w', OreDictUtil.SLAB_WOOD,
-					's', ItemRegistration.IMPREGNATED_CASING.get()
-					);
-		}
-
 		// Glassworker
 		if (ModuleFactory.machineEnabled(MachineUIDs.GLASSWORKER)) {
 			RecipeUtil.addRecipe(
