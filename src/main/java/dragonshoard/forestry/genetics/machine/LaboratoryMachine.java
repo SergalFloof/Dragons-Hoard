@@ -2,6 +2,7 @@ package dragonshoard.forestry.genetics.machine;
 
 import dragonshoard.forestry.core.machines.IMachineType;
 import dragonshoard.forestry.core.machines.MachinePackage;
+import dragonshoard.forestry.core.machines.ItemMachine;
 import dragonshoard.forestry.genetics.machine.acclimatiser.PackageAcclimatiser;
 import dragonshoard.forestry.genetics.machine.analyser.PackageAnalyser;
 import dragonshoard.forestry.genetics.machine.genepool.PackageGenepool;
@@ -36,7 +37,7 @@ public enum LaboratoryMachine implements IMachineType {
 	            amount
 	    );
 
-	    stack.getOrCreateTag().putInt("MachineType", this.ordinal());
+	    ItemMachine.setMachineType(stack, this.ordinal());
 
 	    return stack;
 	}
