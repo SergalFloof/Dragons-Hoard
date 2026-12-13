@@ -1,52 +1,16 @@
 {
   "variants": {
     "machine_type=0": {
-      "model": "forestry:block/lumbermill"
+      "model": "forestry:block/isolator"
     },
     "machine_type=1": {
-      "model": "forestry:block/fruit_press"
+      "model": "forestry:block/sequencer"
     },
     "machine_type=2": {
-      "model": "forestry:block/brewery"
+      "model": "forestry:block/polymeriser"
     },
     "machine_type=3": {
-      "model": "forestry:block/distillery"
-    },
-    "machine_type=4": {
-      "model": "forestry:block/woodworker"
-    },
-    "machine_type=5": {
-      "model": "forestry:block/panelworker"
-    },
-    "machine_type=6": {
-      "model": "forestry:block/nursery"
-    },
-    "machine_type=7": {
-      "model": "forestry:block/glassworker"
-    },
-    "machine_type=8": {
-      "model": "forestry:block/tileworker"
-    },
-    "machine_type=9": {
-      "model": "forestry:block/lumbermill"
-    },
-    "machine_type=10": {
-      "model": "forestry:block/lumbermill"
-    },
-    "machine_type=11": {
-      "model": "forestry:block/lumbermill"
-    },
-    "machine_type=12": {
-      "model": "forestry:block/lumbermill"
-    },
-    "machine_type=13": {
-      "model": "forestry:block/lumbermill"
-    },
-    "machine_type=14": {
-      "model": "forestry:block/lumbermill"
-    },
-    "machine_type=15": {
-      "model": "forestry:block/lumbermill"
+      "model": "forestry:block/inoculator"
     }
   }
 }
