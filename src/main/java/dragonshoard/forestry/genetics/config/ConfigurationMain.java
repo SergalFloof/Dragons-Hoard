@@ -104,7 +104,7 @@ public class ConfigurationMain implements IConfigurable {
 
         splicerTime = builder
                 .comment(Translator.translateToLocal("genetics.config.splicer.time"))
-                .defineInRange("splicerTime", 1200, 0, 500);
+                .defineInRange("splicerTime", 1200, 0, 5000);
 
         builder.pop();
     }
