@@ -24,7 +24,6 @@ public class MachineUIDs {
 	public static final String FRUIT_PRESS = "fruit_press";
 	public static final String LUMBERMILL = "lumbermill";
 	public static final String WOODWORKER = "woodworker";
-	public static final String PANELWORKER = "panelworker";
 	public static final String NURSERY = "nursery";
 	public static final String GLASSWORKER = "glassworker";
 
