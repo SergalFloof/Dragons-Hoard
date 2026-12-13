@@ -2,6 +2,7 @@
 package dragonshoard.forestry.lepidopterology.render;
 
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 
 import javax.annotation.Nullable;
 
@@ -20,6 +21,7 @@ import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.Material;
@@ -227,13 +229,13 @@ public final class ModelButterflyItem {
              * reliable long-lived lookup for dynamically selected textures.
              * Resolve the already-stitched sprite from the live block atlas.
              */
-            java.util.function.Function<ResourceLocation, TextureAtlasSprite> atlas =
+            Function<ResourceLocation, TextureAtlasSprite> atlas =
                     Minecraft.getInstance().getTextureAtlas(
-                            net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS
+                            TextureAtlas.LOCATION_BLOCKS
                     );
             TextureAtlasSprite speciesSprite = atlas.apply(texture);
 
-            java.util.function.Function<Material, TextureAtlasSprite> speciesSpriteGetter =
+            Function<Material, TextureAtlasSprite> speciesSpriteGetter =
                     material -> speciesSprite;
 
             BakedModel bakedModel = model.bake(
@@ -267,14 +269,14 @@ public final class ModelButterflyItem {
 
         private final ButterflyGeometry geometry;
         private final ModelBaker baker;
-        private final java.util.function.Function<Material, TextureAtlasSprite> spriteGetter;
+        private final Function<Material, TextureAtlasSprite> spriteGetter;
         private final ModelState modelState;
         private final ResourceLocation modelLocation;
 
         private ButterflyItemOverrides(
                 ButterflyGeometry geometry,
                 ModelBaker baker,
-                java.util.function.Function<Material, TextureAtlasSprite> spriteGetter,
+                Function<Material, TextureAtlasSprite> spriteGetter,
                 ModelState modelState,
                 ResourceLocation modelLocation
         ) {
