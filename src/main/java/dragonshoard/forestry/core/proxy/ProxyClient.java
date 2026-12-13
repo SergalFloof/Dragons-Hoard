@@ -310,6 +310,15 @@ public class ProxyClient extends ProxyCommon {
                 (stack, level, entity, seed) -> stack.getDamageValue()
         );
 
+        // Select the master butterfly database model from its metadata.
+        ItemProperties.register(
+                ItemRegistration.LEPIDOPTERIST_DATABASE.get(),
+                new ResourceLocation(Constants.ASSETS, "database_master"),
+                (stack, level, entity, seed) ->
+                        dragonshoard.forestry.core.blocks.TileEntityMetadata
+                                .getItemDamage(stack) > 0 ? 1.0F : 0.0F
+        );
+
 		// Select the correct glass model from the glassware type stored in stack NBT.
 		ItemProperties.register(
 				ItemRegistration.DRINK.get(),
