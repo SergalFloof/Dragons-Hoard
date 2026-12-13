@@ -726,7 +726,12 @@ public final class CreativeTabForestry {
 	}
 
 	private static boolean belongsInBotany(String name) {
-		return name.equals("stained")
+		return name.equals("ceramic")
+				|| name.equals("ceramic_pattern")
+				|| name.equals("ceramic_brick")
+				|| name.equals("clay")
+				|| name.equals("ceramic_misc")
+				|| name.equals("stained")
 				|| name.equals("pigment")
 				|| name.equals("botany_database")
 				|| name.equals("soil_meter")
