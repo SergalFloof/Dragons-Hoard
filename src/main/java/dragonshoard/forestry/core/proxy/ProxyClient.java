@@ -182,6 +182,16 @@ public class ProxyClient extends ProxyCommon {
 	@Override
 	public void initRendering() {
 		/*
+		 * Blocks are registered through Forge DeferredRegister, which bypasses
+		 * ProxyClient.registerBlock(). Populate the client model and texture
+		 * registries explicitly before sprite registration and model setup.
+		 */
+		for (var blockEntry : BlockRegistration.BLOCKS.getEntries()) {
+			Block block = blockEntry.get();
+			ModelManager.getInstance().registerBlockClient(block);
+			TextureManagerForestry.getInstance().registerBlock(block);
+		}
+		/*
 		 * Forward registered Forestry resource sprites
 		 * to the texture manager before atlas stitching.
 		 */
