@@ -346,6 +346,10 @@ public class Forestry {
 	 * stages.
 	 */
 
+	private void registerStyleSheetReloadListener(RegisterClientReloadListenersEvent event) {
+		event.registerReloadListener(new StyleSheetManager());
+	}
+
 	private void commonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
 			ModuleCore.initializeRegistries();
