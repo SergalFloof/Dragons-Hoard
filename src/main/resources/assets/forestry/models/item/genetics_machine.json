@@ -1,0 +1,23 @@
+{
+  "parent": "forestry:block/isolator",
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:machine_type": 0.5
+      },
+      "model": "forestry:block/sequencer"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 1.5
+      },
+      "model": "forestry:block/polymeriser"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 2.5
+      },
+      "model": "forestry:block/inoculator"
+    }
+  ]
+}
