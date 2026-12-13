@@ -1,6 +1,6 @@
 {
   "parent": "forestry:block/genetics_machine_base",
   "textures": {
-    "all": "forestry:tile/genepool"
+    "all": "forestry:block/genepool"
   }
 }

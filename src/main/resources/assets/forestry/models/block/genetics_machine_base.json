@@ -461,7 +461,7 @@
     }
   ],
   "textures": {
-    "all": "forestry:tile/lab_machine_base",
+    "all": "forestry:block/lab_machine_base",
     "particle": "#all"
   }
 }
