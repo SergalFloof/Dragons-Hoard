@@ -52,7 +52,7 @@ public class WindowPress extends Window {
 
     @Override
     protected String getBackgroundTextureName() {
-        return "Press";
+        return "press";
     }
 
     @Override
