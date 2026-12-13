@@ -3159,8 +3159,6 @@
   "dragonshoard.forestry.machine.designer.material.wood": "Wooden Plank",
   "dragonshoard.forestry.machine.woodworker": "Woodworker",
   "dragonshoard.forestry.machine.woodworker.info": "The Woodworker creates patterned wooden tiles from two different woods.",
-  "dragonshoard.forestry.machine.panelworker": "Panelworker",
-  "dragonshoard.forestry.machine.panelworker.info": "The Panelworker creates patterned wooden panels from two different woods.",
   "dragonshoard.forestry.machine.glassworker": "Glassworker",
   "dragonshoard.forestry.machine.glassworker.info": "The Glassworker creates patterned stained glass.",
   "dragonshoard.forestry.tab.carpentry": "Carpentry",
