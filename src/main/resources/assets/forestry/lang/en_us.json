@@ -4473,6 +4473,10 @@
   "forestry.machine.sequencer": "Genetic Sequencer",
   "forestry.machine.polymeriser": "Genetic Polymeriser",
   "forestry.machine.inoculator": "Genetic Inoculator",
-  "forestry.machine.lab_machine": "Genetics Lab Machine",
-  "forestry.machine.adv_machine": "Advanced Genetics Machine"
+  "forestry.machine.lab_machine.lab_machine": "Genetics Lab Machine",
+  "forestry.machine.lab_machine.analyser": "Genetics Analyzer",
+  "forestry.machine.lab_machine.incubator": "Genetics Incubator",
+  "forestry.machine.lab_machine.genepool": "Genetics Gene Pool",
+  "forestry.machine.lab_machine.acclimatiser": "Genetics Acclimatiser",
+  "forestry.machine.adv_machine.splicer": "Advanced Genetics Splicer"
 }
