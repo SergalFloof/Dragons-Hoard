@@ -218,13 +218,30 @@ public class ControlTileSelect extends Control
                 final Tooltip tooltip,
                 final TooltipFlag tooltipFlag
         ) {
+            String designName = this.getValue().getName();
+
+            // A broken or incorrectly resolved design name must never expose
+            // the display name of the empty item stack ("Air").
+            if (designName == null
+                    || designName.isBlank()
+                    || "Air".equalsIgnoreCase(designName)) {
+                if (this.getValue() instanceof EnumDesign enumDesign) {
+                    designName = enumDesign.name().replaceAll(
+                            "([a-z])([A-Z])",
+                            "$1 $2"
+                    );
+                } else {
+                    designName = this.getValue().toString();
+                }
+            }
+
             tooltip.add(
                     Translator.translateToLocalFormatted(
                             new ResourceLocation(
                                     Constants.ASSETS,
                                     "gui.designer.pattern"
                             ),
-                            this.getValue().getName()
+                            designName
                     )
             );
         }
