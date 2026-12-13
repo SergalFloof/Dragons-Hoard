@@ -412,12 +412,12 @@ public class ProxyClient extends ProxyCommon {
         // Genetics machine groups use separate registered items and the same
         // machine_type override predicate as Forestry factory machines.
         for (String machineItemName : new String[] {
-                "machine",
-                "adv_machine",
-                "lab_machine"
+                "genetics_machine",
+                "genetics_adv_machine",
+                "genetics_lab_machine"
         }) {
             Item geneticsMachine = ForgeRegistries.ITEMS.getValue(
-                    new ResourceLocation(Constants.GENETICS_MOD_ID, machineItemName)
+                    new ResourceLocation(Constants.ASSETS, machineItemName)
             );
 
             if (geneticsMachine != null) {
@@ -837,8 +837,8 @@ public class ProxyClient extends ProxyCommon {
 
 		event.registerBlockEntityRenderer(
 				MachineRegistration.getBlockEntity(
-						Constants.GENETICS_MOD_ID,
-						"lab_machine"
+						Constants.ASSETS,
+						"genetics_lab_machine"
 						).get(),
 				RenderTESRMachine::new
 				);
