@@ -36,12 +36,6 @@
     },
     {
       "predicate": {
-        "forestry:botany_misc": 5.5
-      },
-      "model": "forestry:item/misc/mortar"
-    },
-    {
-      "predicate": {
         "forestry:botany_misc": 6.5
       },
       "model": "forestry:item/misc/weedkiller"
