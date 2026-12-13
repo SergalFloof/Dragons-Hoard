@@ -20,7 +20,6 @@ import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.Material;
@@ -228,8 +227,10 @@ public final class ModelButterflyItem {
              * reliable long-lived lookup for dynamically selected textures.
              * Resolve the already-stitched sprite from the live block atlas.
              */
-            TextureAtlas atlas = Minecraft.getInstance()
-                    .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+            java.util.function.Function<ResourceLocation, TextureAtlasSprite> atlas =
+                    Minecraft.getInstance().getTextureAtlas(
+                            net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS
+                    );
             TextureAtlasSprite speciesSprite = atlas.apply(texture);
 
             java.util.function.Function<Material, TextureAtlasSprite> speciesSpriteGetter =
