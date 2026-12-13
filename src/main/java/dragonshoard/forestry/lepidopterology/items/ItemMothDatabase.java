@@ -35,7 +35,6 @@ public class ItemMothDatabase extends Item implements IItemModelRegister, IGuiIt
     @OnlyIn(Dist.CLIENT)
     public void registerModel(Item item, IModelManager manager) {
         manager.registerItemModel(item, 0, "lepi_database");
-        manager.registerItemModel(item, 1, "master_lepi_database");
     }
 
     @Override
