@@ -29,7 +29,7 @@
       "predicate": {
         "forestry:machine_type": 4.5
       },
-      "model": "forestry:block/panelworker"
+      "model": "forestry:block/woodworker"
     },
     {
       "predicate": {
