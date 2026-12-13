@@ -410,7 +410,7 @@ public class ProxyClient extends ProxyCommon {
 		ModelManager.getInstance().registerItemModel(
 				factoryMachine,
 				0,
-				Constants.MOD_ID,
+				Constants.ASSETS,
 				"machine"
 				);
 
