@@ -459,27 +459,34 @@ public final class ItemRegistration {
     
     /* Botany: Ceramic */
 
-    // Ceramic items are intentionally disabled and are not registered.
-    public static final RegistryObject<ItemCeramic> BOTANY_CERAMIC = null;
+    public static final RegistryObject<ItemCeramic> BOTANY_CERAMIC =
+            register("ceramic",
+                    () -> new ItemCeramic(BlockRegistration.BOTANY_CERAMIC.get()));
 
-    public static final RegistryObject<ItemDesign> BOTANY_CERAMIC_PATTERN = null;
+    public static final RegistryObject<ItemDesign> BOTANY_CERAMIC_PATTERN =
+            register("ceramic_pattern",
+                    () -> new ItemDesign(BlockRegistration.BOTANY_CERAMIC_PATTERN.get()));
 
     public static final RegistryObject<ItemStainedGlass> BOTANY_STAINED_GLASS =
             register("stained",
                     () -> new ItemStainedGlass(
                     		BlockRegistration.BOTANY_STAINED_GLASS.get()));
 
-    public static final RegistryObject<ItemCeramicBrick> BOTANY_CERAMIC_BRICK = null;
+    public static final RegistryObject<ItemCeramicBrick> BOTANY_CERAMIC_BRICK =
+            register("ceramic_brick",
+                    () -> new ItemCeramicBrick(BlockRegistration.BOTANY_CERAMIC_BRICK.get()));
 
     /* Botany: Ceramic Materials */
 
-    // Ceramic materials are intentionally disabled and are not registered.
-    public static final RegistryObject<ItemClay> BOTANY_CLAY = null;
+    public static final RegistryObject<ItemClay> BOTANY_CLAY =
+            register("clay", ItemClay::new);
 
     public static final RegistryObject<ItemPigment> BOTANY_PIGMENT =
             register("pigment", ItemPigment::new);
 
-    public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC = null;
+    public static final RegistryObject<ItemMisc> BOTANY_CERAMIC_MISC =
+            register("ceramic_misc",
+                    () -> new ItemMisc(CeramicItems.values(), "ceramic_misc"));
     
     public static final RegistryObject<ItemDatabaseBotany> BOTANY_DATABASE =
             register("botany_database", ItemDatabaseBotany::new);
