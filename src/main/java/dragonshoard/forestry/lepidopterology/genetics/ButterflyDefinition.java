@@ -502,9 +502,15 @@ public enum ButterflyDefinition implements IButterflyDefinition {
 					"MarbledWhite" -> name();
 			default -> uid;
 		};
+		// The migrated Extra Trees names are enum constants and therefore
+		// begin with an uppercase character. Lowercase the first character
+		// before converting camelCase so the texture path does not gain a
+		// leading underscore (for example, "_marsh_fritillary").
+		String normalizedTextureSpecies = Character.toLowerCase(textureSpecies.charAt(0))
+				+ textureSpecies.substring(1);
 		String texture = name().equals("KaiserIHind")
 				? "butterflies/kaiser_i_hind"
-				: StringUtil.camelCaseToUnderscores("butterflies/" + textureSpecies);
+				: StringUtil.camelCaseToUnderscores("butterflies/" + normalizedTextureSpecies);
 
 		IAlleleButterflySpeciesBuilder speciesBuilder = ButterflyManager.butterflyFactory.createSpecies("dragonshoard.forestry." + uid, unlocalizedName, "Sengir", unlocalizedDescription, Constants.ASSETS, texture, dominant, branchDefinition.getBranch(), binomial, serumColor);
 		speciesBuilder.setRarity(rarity);
