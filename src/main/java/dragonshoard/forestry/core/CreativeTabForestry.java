@@ -105,6 +105,13 @@ public final class CreativeTabForestry {
 					() -> new ItemStack(ItemRegistration.WRENCH.get()),
 					CreativeTabForestry::belongsInForestry
 					);
+	public static final CreativeModeTab tabCeramic =
+			createTab(
+					"ceramic",
+					() -> new ItemStack(ItemRegistration.BOTANY_CERAMIC.get()),
+					CreativeTabForestry::belongsInCeramic
+					);
+
 	public static final CreativeModeTab tabBotany =
 			createTab(
 					"botany",
@@ -225,7 +232,8 @@ public final class CreativeTabForestry {
 			case "agriculture" -> "apiculture";
 			case "apiculture" -> "arboriculture";
 			case "arboriculture" -> "lepidopterology";
-			case "lepidopterology" -> "botany";
+			case "lepidopterology" -> "ceramic";
+			case "ceramic" -> "botany";
 			case "botany" -> "forestry";
 			case "forestry" -> "genetics";
 			case "genetics" -> "carpentry";
@@ -333,7 +341,8 @@ public final class CreativeTabForestry {
 							// Botany flower, pollen and seed species.
 							if (registeredItem instanceof ItemDesign designItem
 									&& (itemName.equals("carpentry")
-										|| itemName.equals("carpentry_panel"))) {
+										|| itemName.equals("carpentry_panel")
+										|| itemName.equals("ceramic_pattern"))) {
 								BlockDesign designBlock =
 										(BlockDesign) designItem.getBlock();
 
@@ -725,13 +734,16 @@ public final class CreativeTabForestry {
 		return name.equals("ffarm");
 	}
 
-	private static boolean belongsInBotany(String name) {
+	private static boolean belongsInCeramic(String name) {
 		return name.equals("ceramic")
 				|| name.equals("ceramic_pattern")
 				|| name.equals("ceramic_brick")
 				|| name.equals("clay")
-				|| name.equals("ceramic_misc")
-				|| name.equals("stained")
+				|| name.equals("ceramic_misc");
+	}
+
+	private static boolean belongsInBotany(String name) {
+		return name.equals("stained")
 				|| name.equals("pigment")
 				|| name.equals("botany_database")
 				|| name.equals("soil_meter")
@@ -858,6 +870,7 @@ public final class CreativeTabForestry {
 
 	public static void register(IEventBus modEventBus) {
 		TABS.register("forestry", () -> tabForestry);
+		TABS.register("ceramic", () -> tabCeramic);
 		TABS.register("botany", () -> tabBotany);
 		TABS.register("genetics", () -> tabGenetics);
 		TABS.register("carpentry", () -> tabCarpentry);
