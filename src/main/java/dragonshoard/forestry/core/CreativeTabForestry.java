@@ -66,6 +66,7 @@ import dragonshoard.forestry.botany.blocks.PlantType;
 import dragonshoard.forestry.botany.items.BotanyItems;
 import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.botany.items.ItemCeramic;
+import dragonshoard.forestry.botany.items.ItemCeramicBrick;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
 import dragonshoard.forestry.botany.items.ItemClay;
 import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
@@ -412,6 +413,20 @@ public final class CreativeTabForestry {
 									stack.setDamageValue(color.ordinal());
 									output.accept(stack);
 								}
+
+							} else if (registeredItem instanceof ItemCeramic) {
+								// Each ceramic colour is a separate metadata variant.
+								for (EnumFlowerColor color : EnumFlowerColor.values()) {
+									ItemStack stack = new ItemStack(registeredItem);
+									stack.setDamageValue(color.ordinal());
+									output.accept(stack);
+								}
+							} else if (registeredItem instanceof ItemCeramicBrick ceramicBrickItem) {
+								// Include coloured tiles and every available brick pattern.
+								NonNullList<ItemStack> ceramicBricks = NonNullList.create();
+								((dragonshoard.forestry.botany.blocks.BlockCeramicBrick)
+										ceramicBrickItem.getBlock()).addCreativeItems(ceramicBricks);
+								ceramicBricks.forEach(output::accept);
 
 							} else if (registeredItem instanceof ItemBlockFarm) {
 								// Damage selects the farm component; FarmBlock stores its material.
