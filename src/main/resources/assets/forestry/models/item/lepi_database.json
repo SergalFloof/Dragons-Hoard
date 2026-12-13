@@ -2,5 +2,13 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "forestry:item/lepi_database"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "forestry:database_master": 1.0
+      },
+      "model": "forestry:item/master_lepi_database"
+    }
+  ]
 }
