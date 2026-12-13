@@ -502,7 +502,9 @@ public enum ButterflyDefinition implements IButterflyDefinition {
 					"MarbledWhite" -> name();
 			default -> uid;
 		};
-		String texture = StringUtil.camelCaseToUnderscores("butterflies/" + textureSpecies);
+		String texture = name().equals("KaiserIHind")
+				? "butterflies/kaiser_i_hind"
+				: StringUtil.camelCaseToUnderscores("butterflies/" + textureSpecies);
 
 		IAlleleButterflySpeciesBuilder speciesBuilder = ButterflyManager.butterflyFactory.createSpecies("dragonshoard.forestry." + uid, unlocalizedName, "Sengir", unlocalizedDescription, Constants.MOD_ID, texture, dominant, branchDefinition.getBranch(), binomial, serumColor);
 		speciesBuilder.setRarity(rarity);
