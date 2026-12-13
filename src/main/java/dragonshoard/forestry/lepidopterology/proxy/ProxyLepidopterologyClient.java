@@ -3,6 +3,7 @@ package dragonshoard.forestry.lepidopterology.proxy;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 
 import dragonshoard.forestry.lepidopterology.render.ModelButterfly;
@@ -25,6 +26,9 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
         );
         modEventBus.addListener(
                 ProxyLepidopterologyClient::registerAdditionalModels
+        );
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::registerButterflyTextures
         );
     }
 
@@ -55,6 +59,28 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
         event.register(new net.minecraft.resources.ResourceLocation(
                 "forestry",
                 "item/butterfly_texture_stitcher"
+        ));
+    }
+
+    private static void registerButterflyTextures(TextureStitchEvent.Pre event) {
+        // These migrated Extra Trees textures are selected dynamically by
+        // the item model. Explicitly stitch them into the block atlas so the
+        // sprite getter can resolve them when their genome-specific models
+        // are baked.
+        if (!event.getAtlas().location().equals(
+                net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS
+        )) {
+            return;
+        }
+
+        event.addSprite(new net.minecraft.resources.ResourceLocation(
+                "forestry", "item/butterflies/white_admiral"
+        ));
+        event.addSprite(new net.minecraft.resources.ResourceLocation(
+                "forestry", "item/butterflies/golden_birdwing"
+        ));
+        event.addSprite(new net.minecraft.resources.ResourceLocation(
+                "forestry", "item/butterflies/marbled_white"
         ));
     }
 
