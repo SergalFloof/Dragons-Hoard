@@ -44,7 +44,6 @@ public class MachineUIDs {
 	        FRUIT_PRESS,
 	        LUMBERMILL,
 	        WOODWORKER,
-	        PANELWORKER,
 	        NURSERY,
 	        GLASSWORKER
 	);
