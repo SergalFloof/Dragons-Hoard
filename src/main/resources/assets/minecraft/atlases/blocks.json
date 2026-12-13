@@ -14,6 +14,21 @@
       "type": "minecraft:directory",
       "source": "tile/alveary",
       "prefix": "tile/alveary/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/patterns",
+      "prefix": "block/patterns/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/glass",
+      "prefix": "block/glass/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/ceramic",
+      "prefix": "block/ceramic/"
     }
   ]
 }
