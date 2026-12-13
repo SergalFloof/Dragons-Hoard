@@ -10,13 +10,11 @@ import dragonshoard.forestry.design.EnumDesign;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.carpentry.DesignSystem;
-import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraft.world.item.ItemStack;
 
 public enum DesignerType implements IDesignerType {
 
     Woodworker("woodworker"),
-    Panelworker("panelworker"),
     GlassWorker("glassworker");
 
     private final String name;
@@ -65,8 +63,6 @@ public enum DesignerType implements IDesignerType {
             case GlassWorker:
                 return BlockRegistration.STAINED_GLASS.get();
 
-            case Panelworker:
-                return BlockRegistration.CARPENTRY_PANEL.get();
 
             default:
                 return BlockRegistration.CARPENTRY.get();
@@ -90,10 +86,6 @@ public enum DesignerType implements IDesignerType {
                         "dragonshoard.forestry.machine.designer.material.glass"
                 );
 
-            case Panelworker:
-                return Translator.translateToLocal(
-                        "dragonshoard.forestry.machine.designer.material.panel"
-                );
 
             case Woodworker:
                 return Translator.translateToLocal(
