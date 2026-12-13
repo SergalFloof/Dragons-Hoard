@@ -99,7 +99,7 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
             net.minecraft.world.item.context.BlockPlaceContext context
     ) {
         ItemStack stack = context.getItemInHand();
-        int metadata = stack.getOrCreateTag().getInt("MachineType");
+        int metadata = ItemMachine.getMachineType(stack);
 
         return this.defaultBlockState().setValue(
                 MACHINE_TYPE,
