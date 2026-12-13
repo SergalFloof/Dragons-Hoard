@@ -40,15 +40,7 @@ public enum FactoryMachine implements IMachineType {
 		return null;
 	}),
 
-	PANELWORKER(() -> {
-		if (ForestryAPI.moduleManager.isModuleEnabled(
-				Constants.ASSETS,
-				ForestryModuleUids.CARPENTRY
-				)) {
-			return new PackageDesigner(DesignerType.Panelworker);
-		}
-		return null;
-	}),
+	PANELWORKER(() -> null), // Retained to preserve machine metadata IDs.
 
 	NURSERY(Nursery.PackageNursery::new),
 
