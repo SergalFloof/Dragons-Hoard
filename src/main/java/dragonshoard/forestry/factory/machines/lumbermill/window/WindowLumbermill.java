@@ -47,7 +47,7 @@ public class WindowLumbermill extends Window {
 
     @Override
     protected String getBackgroundTextureName() {
-        return "Lumbermill";
+        return "lumbermill";
     }
 
     @Override
