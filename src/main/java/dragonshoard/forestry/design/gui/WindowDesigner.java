@@ -109,7 +109,7 @@ public class WindowDesigner extends Window {
 
     @Override
     protected String getBackgroundTextureName() {
-        return "Designer";
+        return "designer";
     }
 
     public IDesignerType getDesignerType() {
