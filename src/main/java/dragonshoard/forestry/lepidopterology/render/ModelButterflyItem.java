@@ -192,45 +192,14 @@ public final class ModelButterflyItem {
         }
 
         /**
-         * Resolve the texture from the files that are actually present.
-         *
-         * The species definitions use the modern "lepi_" naming convention,
-         * but several shipped Forestry textures retain their older filenames.
-         * Prefer the requested name, then retry without the "lepi_" prefix.
+         * Use the exact texture identifier supplied by the species
+         * definition. All active butterfly and moth definitions have a
+         * matching PNG and are listed by the texture stitcher model.
          */
         private ResourceLocation resolveSpeciesTexture(
                 IAlleleButterflySpecies species
         ) {
-            ResourceLocation requested =
-                    new ResourceLocation(species.getItemTexture());
-
-            net.minecraft.server.packs.resources.ResourceManager resources =
-                    Minecraft.getInstance().getResourceManager();
-
-            String path = requested.getPath();
-            String prefix = "item/butterflies/lepi_";
-
-            // Prefer the original texture filename without the migration
-            // prefix. Several shipped Forestry textures use this naming.
-            if (path.startsWith(prefix)) {
-                ResourceLocation originalName = new ResourceLocation(
-                        requested.getNamespace(),
-                        "item/butterflies/" + path.substring(prefix.length())
-                );
-
-                if (textureFileExists(resources, originalName)) {
-                    return originalName;
-                }
-            }
-
-            // Some species genuinely use a lepi_-prefixed texture.
-            if (textureFileExists(resources, requested)) {
-                return requested;
-            }
-
-            // Preserve the requested location so Minecraft's missing-texture
-            // handling remains visible if neither candidate exists.
-            return requested;
+            return new ResourceLocation(species.getItemTexture());
         }
 
         /**
