@@ -7,6 +7,8 @@ import javax.annotation.Nullable;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -46,6 +48,8 @@ import dragonshoard.forestry.core.genetics.Genome;
 @OnlyIn(Dist.CLIENT)
 public final class ModelButterflyItem {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private ModelButterflyItem() {
     }
 
@@ -53,6 +57,11 @@ public final class ModelButterflyItem {
             CacheBuilder.newBuilder()
                     .expireAfterAccess(1, TimeUnit.MINUTES)
                     .build();
+
+    /** Clear baked sprites whenever Minecraft rebuilds its model atlas. */
+    public static void clearCache() {
+        CACHE.invalidateAll();
+    }
 
     /**
      * Geometry loader registered by ProxyLepidopterologyClient.
@@ -202,16 +211,29 @@ public final class ModelButterflyItem {
             ResourceLocation texture =
                     resolveSpeciesTexture(species);
 
+            if (!textureFileExists(
+                    Minecraft.getInstance().getResourceManager(),
+                    texture
+            )) {
+                LOGGER.warn(
+                        "Butterfly item texture resource is missing for species '{}': {}",
+                        species.getUID(),
+                        texture
+                );
+            }
+
             /*
-             * Resolve the species texture through the same atlas sprite
-             * lookup supplied by ModelBakery. This keeps the dynamic model
-             * tied to the stitched sprite map instead of looking up a sprite
-             * directly from the atlas at render time.
+             * Species models are baked after the initial ModelBakery pass.
+             * The original spriteGetter is tied to that pass and is not a
+             * reliable long-lived lookup for dynamically selected textures.
+             * Resolve the already-stitched sprite from the live block atlas.
              */
+            TextureAtlas atlas = Minecraft.getInstance()
+                    .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
+            TextureAtlasSprite speciesSprite = atlas.apply(texture);
+
             java.util.function.Function<Material, TextureAtlasSprite> speciesSpriteGetter =
-                    material -> spriteGetter.apply(
-                            new Material(TextureAtlas.LOCATION_BLOCKS, texture)
-                    );
+                    material -> speciesSprite;
 
             BakedModel bakedModel = model.bake(
                     baker,
