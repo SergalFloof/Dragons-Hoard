@@ -49,7 +49,7 @@ public class WindowDistillery extends Window {
 
     @Override
     protected String getBackgroundTextureName() {
-        return "Distillery";
+        return "distillery";
     }
 
     @Override
