@@ -27,6 +27,8 @@ import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.arboriculture.models.TextureLeaves;
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.forestry.design.EnumPattern;
+import dragonshoard.forestry.design.carpentry.DesignSystem;
 
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(
@@ -184,6 +186,46 @@ public class TextureManagerForestry implements ITextureManager {
 
 
 
+
+	/**
+	 * Add every carpentry and ceramic design layer to the block atlas before
+	 * stitching. Calling TextureAtlas.apply() alone only returns the missing
+	 * sprite when a texture has not been registered with the atlas.
+	 */
+	@SubscribeEvent
+	public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
+		if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+			return;
+		}
+
+		for (DesignSystem system : DesignSystem.values()) {
+			for (EnumPattern pattern : EnumPattern.values()) {
+				String basePath = "block/" + system.getTexturePath() + '/'
+						+ pattern.toString().toLowerCase();
+
+				event.addSprite(new ResourceLocation(
+						Constants.ASSETS, basePath + ".0"
+				));
+				event.addSprite(new ResourceLocation(
+						Constants.ASSETS, basePath + ".1"
+				));
+			}
+		}
+
+		// Ceramic uses the same pattern set and the same two-layer atlas layout.
+		for (EnumPattern pattern : EnumPattern.values()) {
+			String basePath = "block/ceramic/"
+					+ pattern.toString().toLowerCase();
+
+			event.addSprite(new ResourceLocation(
+					Constants.ASSETS, basePath + ".0"
+			));
+			event.addSprite(new ResourceLocation(
+					Constants.ASSETS, basePath + ".1"
+			));
+		}
+	}
+
 	/**
 	 * Resolves resource sprites after the block atlas has been stitched.
 	 */
@@ -194,6 +236,12 @@ public class TextureManagerForestry implements ITextureManager {
 		}
 
 		TextureAtlas atlas = event.getAtlas();
+
+		// Carpentry's wood and glass pattern sprites are resolved only after
+		// the atlas has finished stitching.
+		for (DesignSystem system : DesignSystem.values()) {
+			system.resolveSprites(atlas);
+		}
 
 		for (Map.Entry<ResourceLocation, ForestrySprite> entry :
 			INSTANCE.resourceSprites.entrySet()) {
