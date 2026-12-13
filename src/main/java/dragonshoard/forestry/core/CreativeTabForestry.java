@@ -146,6 +146,10 @@ public final class CreativeTabForestry {
 					} else if (registeredItem instanceof ItemMisc
 							&& itemName.equals("misc")) {
 						for (GeneticsItems variant : GeneticsItems.values()) {
+							// DNA is intentionally hidden from the Genetics creative tab.
+							if (variant == GeneticsItems.DNA) {
+								continue;
+							}
 							output.accept(variant.get(1));
 						}
 					} else {
@@ -771,15 +775,12 @@ public final class CreativeTabForestry {
 
 	private static boolean belongsInGenetics(String name) {
 		return Set.of(
-				"serum",
-				"serum_array",
 				"analyst",
 				"registry",
 				"master_registry",
 				"genetics_database",
 				"misc",
-				"sequence",
-				"punnett_square"
+				"sequence"
 				).contains(name);
 	}
 
