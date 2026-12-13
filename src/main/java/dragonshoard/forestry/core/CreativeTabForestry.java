@@ -669,10 +669,6 @@ public final class CreativeTabForestry {
 				}
 
 				Item registeredItem = item.get();
-				// Vanilla oak fences are not Forestry machines or materials.
-				if (registeredItem == Items.OAK_FENCE) {
-					continue;
-				}
 				// Genetics' database belongs in the Genetics tab.
 				if (registeredItem instanceof ItemDatabase) {
 					continue;
