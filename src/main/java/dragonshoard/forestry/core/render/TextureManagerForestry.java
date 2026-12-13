@@ -185,6 +185,36 @@ public class TextureManagerForestry implements ITextureManager {
 
 
 	/**
+	 * Adds the Genetics machine textures to the block atlas before stitching.
+	 * These legacy textures live under textures/tile rather than the modern
+	 * textures/block directory, so vanilla does not discover them automatically.
+	 */
+	@SubscribeEvent
+	public static void onTextureStitchPre(TextureStitchEvent.Pre event) {
+		if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+			return;
+		}
+
+		String[] machineTextures = {
+				"lab_machine_base",
+				"lab_machine",
+				"analyser",
+				"incubator",
+				"genepool",
+				"acclimatiser",
+				"isolator",
+				"sequencer",
+				"polymeriser",
+				"inoculator",
+				"splicer"
+		};
+
+		for (String texture : machineTextures) {
+			event.addSprite(new ResourceLocation(Constants.ASSETS, "tile/" + texture));
+		}
+	}
+
+	/**
 	 * Resolves resource sprites after the block atlas has been stitched.
 	 */
 	@SubscribeEvent
