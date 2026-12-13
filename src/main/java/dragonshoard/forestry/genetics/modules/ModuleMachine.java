@@ -307,30 +307,30 @@ public class ModuleMachine extends BlankForestryModule {
                 "Genetics ModuleMachine registration reached"
         );
 
-        MachineRegistrationDebug.log("Creating dragons_hoard:machine");
+        MachineRegistrationDebug.log("Creating forestry:genetics_machine");
         packageGenetic = new MachineGroup(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 Genetics.instance.getProxy(),
                 "machine",
-                "machine",
+                "genetics_machine",
                 GeneticMachine.values()
         );
 
-        MachineRegistrationDebug.log("Creating dragons_hoard:lab_machine");
+        MachineRegistrationDebug.log("Creating forestry:genetics_lab_machine");
         packageLabMachine = new MachineGroup(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 Genetics.instance.getProxy(),
                 "machine.lab_machine",
-                "lab_machine",
+                "genetics_lab_machine",
                 LaboratoryMachine.values()
         );
 
-        MachineRegistrationDebug.log("Creating dragons_hoard:adv_machine");
+        MachineRegistrationDebug.log("Creating forestry:genetics_adv_machine");
         packageAdvGenetic = new MachineGroup(
-        		Constants.GENETICS_MOD_ID,
+        		Constants.ASSETS,
                 Genetics.instance.getProxy(),
                 "machine.adv_machine",
-                "adv_machine",
+                "genetics_adv_machine",
                 AdvGeneticMachine.values()
         );
     }
