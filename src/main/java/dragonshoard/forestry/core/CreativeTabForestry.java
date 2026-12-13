@@ -353,6 +353,12 @@ public final class CreativeTabForestry {
 
 						Item registeredItem = item.get();
 
+						// Keep the vanilla Oak Fence out of the Machines tab even if
+						// it is exposed through a shared Forestry item registration.
+						if (name.equals("forestry") && registeredItem == Items.OAK_FENCE) {
+							continue;
+						}
+
 						String itemName = item.getId().getPath();
 						if ((name.equals("forestry") && forestryOpeningItems().contains(itemName))
 								|| (name.equals("food") && foodOpeningItems.contains(itemName))
@@ -663,6 +669,10 @@ public final class CreativeTabForestry {
 				}
 
 				Item registeredItem = item.get();
+				// Vanilla oak fences are not Forestry machines or materials.
+				if (registeredItem == Items.OAK_FENCE) {
+					continue;
+				}
 				// Genetics' database belongs in the Genetics tab.
 				if (registeredItem instanceof ItemDatabase) {
 					continue;
