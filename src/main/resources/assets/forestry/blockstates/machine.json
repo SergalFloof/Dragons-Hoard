@@ -16,7 +16,7 @@
       "model": "forestry:block/woodworker"
     },
     "machine_type=5": {
-      "model": "forestry:block/panelworker"
+      "model": "forestry:block/woodworker"
     },
     "machine_type=6": {
       "model": "forestry:block/nursery"
