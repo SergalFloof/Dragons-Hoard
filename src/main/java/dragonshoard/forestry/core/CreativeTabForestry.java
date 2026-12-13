@@ -779,8 +779,7 @@ public final class CreativeTabForestry {
 				"registry",
 				"master_registry",
 				"genetics_database",
-				"misc",
-				"sequence"
+				"misc"
 				).contains(name);
 	}
 
