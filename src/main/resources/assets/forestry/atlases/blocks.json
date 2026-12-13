@@ -34,6 +34,5118 @@
       "type": "minecraft:directory",
       "source": "tile/alveary",
       "prefix": "tile/alveary/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/blank.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/blank.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/octagon.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/octagon.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diamond.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diamond.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ringed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ringed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/squared.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/squared.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/multiply.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/multiply.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/circle.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/circle.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/plus.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/plus.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/creeper4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/halved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/halved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/halved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/halved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/striped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/striped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/striped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/striped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/chequered.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/chequered.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tiled.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tiled.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/verythincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/corner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinedged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatebarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatebarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatebarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatebarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatethinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatethinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatethinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatethinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/splitbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonaltsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalcurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thindiagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thindiagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thindiagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thindiagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinsaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinsaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/saltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/saltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicksaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicksaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/crossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/crossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thintsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/tsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thicktsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/curvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thincurvedbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/barredcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinstripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/stripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/ornatestripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem1.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem1.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem5.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/emblem5.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettera4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterb4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letterf4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/letters4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/lettert4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalhalved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalhalved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalhalved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonalhalved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal2edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal2edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal2edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/diagonal2edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickdiagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thinbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/thickbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedsplitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedsplitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedsplitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedsplitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/patterns/overlappedbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/blank.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/blank.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/octagon.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/octagon.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diamond.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diamond.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ringed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ringed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/squared.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/squared.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/multiply.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/multiply.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/circle.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/circle.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/plus.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/plus.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/creeper4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/halved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/halved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/halved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/halved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/striped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/striped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/striped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/striped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/chequered.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/chequered.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tiled.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tiled.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/verythincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/corner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinedged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatebarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatebarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatebarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatebarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatethinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatethinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatethinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatethinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/splitbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonaltsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalcurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thindiagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thindiagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thindiagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thindiagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinsaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinsaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/saltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/saltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicksaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicksaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/crossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/crossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thintsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/tsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thicktsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/curvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thincurvedbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/barredcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinstripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/stripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/ornatestripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem1.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem1.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem5.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/emblem5.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettera4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterb4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letterf4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/letters4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/lettert4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalhalved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalhalved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalhalved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonalhalved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal2edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal2edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal2edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/diagonal2edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickdiagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thinbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/thickbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedsplitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedsplitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedsplitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedsplitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/glass/overlappedbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/blank.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/blank.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/octagon.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/octagon.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diamond.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diamond.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ringed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ringed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/squared.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/squared.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/multiply.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/multiply.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/circle.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/circle.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/plus.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/plus.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/creeper4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/halved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/halved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/halved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/halved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/striped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/striped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/striped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/striped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/chequered.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/chequered.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tiled.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tiled.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/verythincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/corner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinedged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatebarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatebarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatebarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatebarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatethinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatethinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatethinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatethinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/splitbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonaltsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalcurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thindiagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thindiagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thindiagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thindiagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinsaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinsaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/saltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/saltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicksaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicksaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/crossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/crossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thintsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/tsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thicktsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/curvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thincurvedbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/barredcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinstripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/stripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/ornatestripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem1.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem1.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem5.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/emblem5.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettera4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterb4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letterf4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/letters4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/lettert4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalhalved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalhalved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalhalved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonalhalved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal2edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal2edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal2edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/diagonal2edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickdiagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thinbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/thickbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedsplitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedsplitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedsplitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedsplitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "forestry:block/ceramic/overlappedbarred2.1"
     }
   ]
 }
