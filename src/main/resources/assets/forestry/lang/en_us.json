@@ -4472,5 +4472,7 @@
   "forestry.machine.isolator": "Genetic Isolator",
   "forestry.machine.sequencer": "Genetic Sequencer",
   "forestry.machine.polymeriser": "Genetic Polymeriser",
-  "forestry.machine.inoculator": "Genetic Inoculator"
+  "forestry.machine.inoculator": "Genetic Inoculator",
+  "forestry.machine.lab_machine": "Genetics Lab Machine",
+  "forestry.machine.adv_machine": "Advanced Genetics Machine"
 }
