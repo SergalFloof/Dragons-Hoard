@@ -39,6 +39,18 @@ public abstract class ContainerForestry extends AbstractContainerMenu {
             int xInv,
             int yInv
     ) {
+        addPlayerInventory(playerInventory, xInv, yInv, yInv + 58);
+    }
+
+    /**
+     * Adds the player inventory with an independently positioned hotbar.
+     */
+    protected final void addPlayerInventory(
+            Inventory playerInventory,
+            int xInv,
+            int yInv,
+            int yHotbar
+    ) {
         // Main inventory
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
@@ -57,7 +69,7 @@ public abstract class ContainerForestry extends AbstractContainerMenu {
                     playerInventory,
                     column,
                     xInv + column * 18,
-                    yInv + 58
+                    yHotbar
             );
         }
     }
