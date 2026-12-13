@@ -139,6 +139,35 @@ public enum DesignSystem implements IDesignSystem {
 	}
 
 
+	/**
+	 * Resolve the carpentry pattern sprites after the block atlas has stitched.
+	 * The matching locations are added during TextureStitchEvent.Pre.
+	 */
+	@OnlyIn(Dist.CLIENT)
+	public void resolveSprites(TextureAtlas atlas) {
+		for (EnumPattern pattern : EnumPattern.values()) {
+			String basePath = "block/" + getTexturePath() + '/'
+					+ pattern.toString().toLowerCase();
+
+			ResourceLocation primaryLocation = new ResourceLocation(
+					getModId(), basePath + ".0"
+			);
+			ResourceLocation secondaryLocation = new ResourceLocation(
+					getModId(), basePath + ".1"
+			);
+
+			this.primary.put(
+					pattern.getIndex(),
+					atlas.getSprite(primaryLocation)
+			);
+			this.secondary.put(
+					pattern.getIndex(),
+					atlas.getSprite(secondaryLocation)
+			);
+		}
+	}
+
+
 	public String getModId() {
 	    return Constants.ASSETS;
 	}
