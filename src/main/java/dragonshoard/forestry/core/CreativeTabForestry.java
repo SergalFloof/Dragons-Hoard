@@ -280,7 +280,8 @@ public final class CreativeTabForestry {
 							"honeyed_slice",
 							"ambrosia",
 							"honey_pot",
-							"drink"
+							"drink",
+							"hops"
 							);
 
 					if (name.equals("forestry")) {
@@ -323,7 +324,8 @@ public final class CreativeTabForestry {
 								"honeyed_slice",
 								"ambrosia",
 								"honey_pot",
-								"drink"
+								"drink",
+								"hops"
 								));
 					} else if (name.equals("arboriculture")) {
 						addItemsInOrder(output, List.of(
@@ -757,8 +759,14 @@ public final class CreativeTabForestry {
 	}
 
 	private static boolean isExcludedFromForestry(String name) {
-		return name.equals("research_note")
+		return name.equals("sequence")
+				|| name.equals("serum")
+				|| name.equals("serum_array")
+				|| name.equals("punnett_square")
+				|| name.equals("ectoplasm")
+				|| name.equals("research_note")
 				|| name.equals("oak_fence")
+				|| name.equals("fence_oak")
 				|| (name.contains("oak") && name.contains("fence"))
 				|| name.equals("stained_glass")
 				|| name.equals("cart_beehouse")
@@ -794,7 +802,8 @@ public final class CreativeTabForestry {
 				"drink",
 				"honeyed_slice",
 				"ambrosia",
-				"honey_pot"
+				"honey_pot",
+				"hops"
 				).contains(name);
 	}
 
