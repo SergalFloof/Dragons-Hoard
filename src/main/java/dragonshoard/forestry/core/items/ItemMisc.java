@@ -3,6 +3,7 @@ package dragonshoard.forestry.core.items;
 
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.items.BotanyItems;
+import dragonshoard.forestry.botany.items.CeramicItems;
 import dragonshoard.forestry.factory.items.FactoryItems;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 import dragonshoard.forestry.apiculture.items.BeeMiscItems;
