@@ -121,7 +121,7 @@ public final class CreativeTabForestry {
 
 	public static final CreativeModeTab tabGenetics =
 			CreativeModeTab.builder()
-			.title(Component.translatable("genetics.tab.genetics"))
+			.title(Component.translatable("itemGroup.genetics"))
 			.icon(() -> GeneticsItems.EMPTY_SERUM.get(1))
 			.withTabsBefore(new ResourceLocation(Constants.MOD_ID, "carpentry"))
 			.displayItems((parameters, output) -> {
