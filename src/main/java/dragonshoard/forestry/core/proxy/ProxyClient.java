@@ -409,7 +409,9 @@ public class ProxyClient extends ProxyCommon {
 
 		ModelManager.getInstance().registerItemModel(
 				factoryMachine,
-				0
+				0,
+				Constants.MOD_ID,
+				"machine"
 				);
 
 		ItemProperties.register(
