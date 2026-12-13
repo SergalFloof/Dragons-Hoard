@@ -19,6 +19,8 @@ import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.proxy.IProxyCore;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
+import dragonshoard.forestry.genetics.config.ConfigHandler;
+import dragonshoard.forestry.genetics.config.ConfigurationMain;
 import dragonshoard.forestry.genetics.genetics.TreeBreedingSystem;
 import dragonshoard.forestry.genetics.gui.Icons;
 import dragonshoard.forestry.genetics.gui.analyst.AnalystManager;
@@ -63,6 +65,12 @@ public class Genetics extends BlankModuleContainer {
         super();
 
         instance = this;
+
+        // Register Genetics machine settings before any machine block entity
+        // can construct its logic and read these values.
+        ConfigHandler geneticsConfig = new ConfigHandler("forestry/genetics/main.toml");
+        geneticsConfig.addConfigurable(new ConfigurationMain());
+        geneticsConfig.register();
 
         registerLifecycle(modEventBus);
         modEventBus.addListener(this::onGeneticsCommonSetup);
