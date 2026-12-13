@@ -51,7 +51,7 @@ public class WindowBrewery extends Window {
 
     @Override
     protected String getBackgroundTextureName() {
-        return "Brewery";
+        return "brewery";
     }
 
     @Override
