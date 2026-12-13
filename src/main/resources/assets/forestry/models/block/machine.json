@@ -29,7 +29,7 @@
 		{
 			"__comment": "base_front",
 			"from": [ 0, 12, 0.0001 ],
-			"to": [ 16, 16, 16.0001 ],
+			"to": [ 16, 15.9999, 16.0001 ],
 			"faces": {
 				"down": { "uv": [ 12, 15, 8, 11 ], "texture": "#texture" },
 				"up": { "uv": [ 4, 11, 8, 15 ], "texture": "#texture", "rotation": 90 },
