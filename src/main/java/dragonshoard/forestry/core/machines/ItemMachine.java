@@ -28,7 +28,7 @@ public class ItemMachine extends BlockItem {
         this.associatedBlock = (IBlockMachine) block;
     }
 
-    private int getMachineType(ItemStack stack) {
+    public static int getMachineType(ItemStack stack) {
         if (!stack.hasTag()) {
             return 0;
         }
@@ -72,7 +72,7 @@ public class ItemMachine extends BlockItem {
         super.appendHoverText(stack, level, tooltip, flag);
 
         if (Screen.hasShiftDown()) {
-            int metadata = stack.getOrCreateTag().getInt("MachineType");
+            int metadata = getMachineType(stack);
 
             tooltip.add(Component.literal(
                     associatedBlock instanceof BlockMachine machineBlock
