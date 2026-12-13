@@ -26,6 +26,9 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
         modEventBus.addListener(
                 ProxyLepidopterologyClient::registerAdditionalModels
         );
+        modEventBus.addListener(
+                ProxyLepidopterologyClient::onModelsBaked
+        );
     }
 
     private static void registerLayerDefinitions(
@@ -56,6 +59,11 @@ public class ProxyLepidopterologyClient extends ProxyLepidopterology {
                 "forestry",
                 "item/butterfly_texture_stitcher"
         ));
+    }
+
+    private static void onModelsBaked(ModelEvent.BakingCompleted event) {
+        // Dynamic species models contain sprites from the previous atlas.
+        ModelButterflyItem.clearCache();
     }
 
     private static void registerGeometryLoaders(
