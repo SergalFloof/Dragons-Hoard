@@ -10,6 +10,7 @@ import dragonshoard.forestry.design.EnumDesign;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.carpentry.DesignSystem;
+import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraft.world.item.ItemStack;
 
 public enum DesignerType implements IDesignerType {
