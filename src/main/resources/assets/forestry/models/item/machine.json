@@ -1,23 +1,59 @@
 {
-  "parent": "forestry:block/isolator",
+  "parent": "forestry:block/lumbermill",
   "overrides": [
     {
       "predicate": {
         "forestry:machine_type": 0.5
       },
-      "model": "forestry:block/sequencer"
+      "model": "forestry:block/fruit_press"
     },
     {
       "predicate": {
         "forestry:machine_type": 1.5
       },
-      "model": "forestry:block/polymeriser"
+      "model": "forestry:block/brewery"
     },
     {
       "predicate": {
         "forestry:machine_type": 2.5
       },
-      "model": "forestry:block/inoculator"
+      "model": "forestry:block/distillery"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 3.5
+      },
+      "model": "forestry:block/woodworker"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 4.5
+      },
+      "model": "forestry:block/panelworker"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 5.5
+      },
+      "model": "forestry:block/nursery"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 6.5
+      },
+      "model": "forestry:block/glassworker"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 7.5
+      },
+      "model": "forestry:block/lumbermill"
+    },
+    {
+      "predicate": {
+        "forestry:machine_type": 8.5
+      },
+      "model": "forestry:block/tileworker"
     }
   ]
 }
