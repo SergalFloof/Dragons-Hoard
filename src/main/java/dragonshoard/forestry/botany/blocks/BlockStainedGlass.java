@@ -45,13 +45,9 @@ public class BlockStainedGlass extends BlockMetadata
     @Override
     @OnlyIn(Dist.CLIENT)
     public void registerModel(Item item, IModelManager manager) {
-        for (EnumFlowerColor color : EnumFlowerColor.values()) {
-            manager.registerItemModel(
-                item,
-                color.ordinal(),
-                String.valueOf(color.getFlowerColorAllele().getID())
-            );
-        }
+        // The pigment color is stored as metadata and applied by the item
+        // color handler. All variants therefore share the same inventory model.
+        manager.registerItemModel(item, 0, "stained");
     }
 
     @Override
