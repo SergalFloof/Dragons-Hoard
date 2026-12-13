@@ -106,6 +106,12 @@ public final class CreativeTabForestry {
 					() -> new ItemStack(ItemRegistration.WRENCH.get()),
 					CreativeTabForestry::belongsInForestry
 					);
+	public static final CreativeModeTab tabFood =
+			createTab(
+					"food",
+					() -> new ItemStack(ItemRegistration.HONEYED_SLICE.get()),
+					CreativeTabForestry::belongsInFood
+					);
 	public static final CreativeModeTab tabCeramic =
 			createTab(
 					"ceramic",
@@ -236,7 +242,8 @@ public final class CreativeTabForestry {
 			case "lepidopterology" -> "ceramic";
 			case "ceramic" -> "botany";
 			case "botany" -> "forestry";
-			case "forestry" -> "genetics";
+			case "forestry" -> "food";
+			case "food" -> "genetics";
 			case "genetics" -> "carpentry";
 			default -> null;
 		};
@@ -268,6 +275,14 @@ public final class CreativeTabForestry {
 							"butterfly_chest"
 							);
 
+					Set<String> foodOpeningItems = Set.of(
+							"fruits",
+							"honeyed_slice",
+							"ambrosia",
+							"honey_pot",
+							"drink"
+							);
+
 					if (name.equals("forestry")) {
 						addItemsInOrder(output, List.of(
 								"fertilizer_bio", "fertilizer_compound", "apatite",
@@ -281,12 +296,12 @@ public final class CreativeTabForestry {
 								"carton", "oak_stick", "wood_pulp", "broken_bronze_pickaxe",
 								"broken_bronze_shovel", "bronze_pickaxe", "bronze_shovel",
 								"kit_shovel", "kit_pickaxe", "mouldy_wheat", "decaying_wheat", 
-								"mulch", "iodine_capsule", "phosphor", "refractory_wax", 
-								"fruits", "analyzer", "escritoire", "bog_earth", "humus", 
-								"resources_apatite", "resources_copper", "resources_tin", 
-								"resource_storage_apatite", "resource_storage_copper", 
-								"resource_storage_tin", "resource_storage_bronze", "ash_brick", 
-								"drink", "ash_stairs"
+								"mulch", "iodine_capsule", "phosphor", "refractory_wax",
+								"analyzer", "escritoire", "bog_earth", "humus",
+								"resources_apatite", "resources_copper", "resources_tin",
+								"resource_storage_apatite", "resource_storage_copper",
+								"resource_storage_tin", "resource_storage_bronze", "ash_brick",
+								"ash_stairs"
 								));
 						addFluidContainersInOrder(output);
 						addItemsInOrder(output, List.of(
@@ -297,9 +312,18 @@ public final class CreativeTabForestry {
 								"farm_ender", "peat_bog", "miner_bag", "miner_bag_t2", 
 								"digger_bag", "digger_bag_t2", "forester_bag", "forester_bag_t2", 
 								"hunter_bag", "hunter_bag_t2", "adventurer_bag", "adventurer_bag_t2", "builder_bag", "builder_bag_t2", 
-								"genetic_filter", "honeyed_slice", "ambrosia", "honey_pot", 
-								"habitat_former", "habitat_screen", "crate","engine_peat", 
+								"genetic_filter",
+								"habitat_former", "habitat_screen", "crate", "engine_peat", 
 								"engine_biogas", "engine_clockwork", "database" 
+								));
+						addFactoryMachineVariants(output);
+					} else if (name.equals("food")) {
+						addItemsInOrder(output, List.of(
+								"fruits",
+								"honeyed_slice",
+								"ambrosia",
+								"honey_pot",
+								"drink"
 								));
 					} else if (name.equals("arboriculture")) {
 						addItemsInOrder(output, List.of(
@@ -329,6 +353,7 @@ public final class CreativeTabForestry {
 
 						String itemName = item.getId().getPath();
 						if ((name.equals("forestry") && forestryOpeningItems().contains(itemName))
+								|| (name.equals("food") && foodOpeningItems.contains(itemName))
 								|| (name.equals("arboriculture")
 										&& arboricultureOpeningItems.contains(itemName))
 								|| (name.equals("lepidopterology")
@@ -597,7 +622,7 @@ public final class CreativeTabForestry {
 				"wood_pulp", "broken_bronze_pickaxe", "broken_bronze_shovel",
 				"bronze_pickaxe", "bronze_shovel", "kit_shovel", "kit_pickaxe",
 				"mouldy_wheat", "decaying_wheat", "mulch", "iodine_capsule",
-				"phosphor", "refractory_wax", "fruits", "analyzer", "escritoire",
+				"phosphor", "refractory_wax", "analyzer", "escritoire",
 				"bog_earth", "humus", "resources_apatite", "resources_copper",
 				"resources_tin", "resource_storage_apatite", "resource_storage_copper",
 				"resource_storage_tin", "resource_storage_bronze", "ash_brick",
@@ -609,8 +634,7 @@ public final class CreativeTabForestry {
 				"digger_bag", "digger_bag_t2", "forester_bag", "forester_bag_t2",
 				"hunter_bag", "hunter_bag_t2", "adventurer_bag",
 				"adventurer_bag_t2", "builder_bag", "builder_bag_t2",
-				"genetic_filter", "honeyed_slice", "ambrosia", "honey_pot",
-				"habitat_former", "habitat_screen", "crate", "engine_peat",
+				"genetic_filter", "habitat_former", "habitat_screen", "crate", "engine_peat",
 				"engine_biogas", "engine_clockwork", "database"
 				);
 	}
@@ -718,7 +742,8 @@ public final class CreativeTabForestry {
 				&& !(belongsInLepidopterology(name) && LEPIDOPTEROLOGY_ENABLED)
 				&& !belongsInGenetics(name)
 				&& !belongsInBotany(name)
-				//&& !belongsInCeramics(name)
+				&& !belongsInCeramic(name)
+				&& !belongsInFood(name)
 				&& !belongsInCarpentry(name);
 	}
 
@@ -763,6 +788,16 @@ public final class CreativeTabForestry {
 				|| name.equals("ceramic_misc");
 	}
 
+	private static boolean belongsInFood(String name) {
+		return Set.of(
+				"fruits",
+				"drink",
+				"honeyed_slice",
+				"ambrosia",
+				"honey_pot"
+				).contains(name);
+	}
+
 	private static boolean belongsInBotany(String name) {
 		return name.equals("stained")
 				|| name.equals("pigment")
@@ -803,6 +838,25 @@ public final class CreativeTabForestry {
 		for (dragonshoard.forestry.core.machines.MachinePackage machinePackage
 				: group.getPackages()) {
 			ItemStack stack = new ItemStack(group.getBlock());
+			dragonshoard.forestry.core.machines.ItemMachine.setMachineType(
+					stack,
+					machinePackage.getMetadata()
+					);
+			output.accept(stack);
+		}
+	}
+
+	private static void addFactoryMachineVariants(CreativeModeTab.Output output) {
+		dragonshoard.forestry.core.machines.BlockMachine machineBlock =
+				dragonshoard.forestry.factory.ModuleFactory.blockMachine;
+
+		if (machineBlock == null) {
+			return;
+		}
+
+		for (dragonshoard.forestry.core.machines.MachinePackage machinePackage
+				: machineBlock.getGroup().getPackages()) {
+			ItemStack stack = new ItemStack(machineBlock);
 			dragonshoard.forestry.core.machines.ItemMachine.setMachineType(
 					stack,
 					machinePackage.getMetadata()
@@ -891,6 +945,7 @@ public final class CreativeTabForestry {
 
 	public static void register(IEventBus modEventBus) {
 		TABS.register("forestry", () -> tabForestry);
+		TABS.register("food", () -> tabFood);
 		TABS.register("ceramic", () -> tabCeramic);
 		TABS.register("botany", () -> tabBotany);
 		TABS.register("genetics", () -> tabGenetics);
