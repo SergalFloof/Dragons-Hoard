@@ -403,10 +403,17 @@ public final class BlockEntityRegistration {
                     BlockEntityRegistration::createTileLepidopteristChestType
             );
     
-    // Ceramic block entities are disabled with the ceramic blocks.
-    public static final RegistryObject<BlockEntityType<TileCeramic>> TILE_CERAMIC = null;
+    public static final RegistryObject<BlockEntityType<TileCeramic>> TILE_CERAMIC =
+            BLOCK_ENTITIES.register(
+                    "ceramic",
+                    BlockEntityRegistration::createTileCeramicType
+            );
 
-    public static final RegistryObject<BlockEntityType<TileCeramicBrick>> TILE_CERAMIC_BRICK = null;
+    public static final RegistryObject<BlockEntityType<TileCeramicBrick>> TILE_CERAMIC_BRICK =
+            BLOCK_ENTITIES.register(
+                    "ceramic_brick",
+                    BlockEntityRegistration::createTileCeramicBrickType
+            );
 
     public static final RegistryObject<BlockEntityType<TileEntityFlower>> TILE_FLOWER =
             BLOCK_ENTITIES.register(
