@@ -6,6 +6,9 @@ import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.errors.IErrorStateSource;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.design.Design;
+import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.forestry.factory.machines.designer.DesignerType;
+import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.design.EnumDesign;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.api.design.IDesignMaterial;
@@ -14,6 +17,8 @@ import dragonshoard.forestry.api.design.IDesignerType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.SlabBlock;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -77,7 +82,27 @@ public class ComponentDesignerRecipe extends ComponentRecipe
         final IDesignMaterial type2 =
                 this.type.getSystem().getMaterial(plank2);
 
+        // Slab materials select panel output, replacing the former Panelworker.
+        if (this.type == DesignerType.Woodworker
+                && isSlab(plank1)
+                && isSlab(plank2)) {
+            int count = this.getDesign() == EnumDesign.Blank ? 1 : 2;
+            ItemStack panel = DesignHelper.getItemStack(
+                    BlockRegistration.CARPENTRY_PANEL.get(),
+                    type1,
+                    type2,
+                    this.getDesign()
+            );
+            panel.setCount(count);
+            return panel;
+        }
+
         return this.type.getBlock(type1, type2, this.getDesign());
+    }
+
+    private static boolean isSlab(final ItemStack stack) {
+        return stack.getItem() instanceof BlockItem blockItem
+                && blockItem.getBlock() instanceof SlabBlock;
     }
 
     @Override
