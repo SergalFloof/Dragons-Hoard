@@ -5,7 +5,10 @@ import dragonshoard.forestry.botany.modules.ModuleGardening;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
+import java.util.List;
 import java.util.Locale;
 
 public enum BotanyItems implements IItemMiscProvider {
@@ -21,6 +24,12 @@ public enum BotanyItems implements IItemMiscProvider {
 
     BotanyItems() {
         name = name().toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void addInformation(List<String> tooltip) {
+        // No additional tooltip information for these Botany items.
     }
 
     @Override
