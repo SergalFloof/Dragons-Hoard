@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.blocks;
 
 import com.google.common.base.Preconditions;
 
+import dragonshoard.forestry.registration.BlockEntityRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
