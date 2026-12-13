@@ -1,6 +1,6 @@
 {
   "parent": "genetics:block/machine",
   "textures": {
-    "all": "forestry:tile/inoculator"
+    "all": "genetics:tile/inoculator"
   }
 }

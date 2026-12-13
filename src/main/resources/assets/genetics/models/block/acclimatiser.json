@@ -1,6 +1,6 @@
 {
   "parent": "genetics:block/machine",
   "textures": {
-    "all": "forestry:tile/acclimatiser"
+    "all": "genetics:tile/acclimatiser"
   }
 }

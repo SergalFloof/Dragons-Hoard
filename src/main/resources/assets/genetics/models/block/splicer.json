@@ -1,6 +1,6 @@
 {
   "parent": "genetics:block/machine",
   "textures": {
-    "all": "forestry:tile/splicer"
+    "all": "genetics:tile/splicer"
   }
 }

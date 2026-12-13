@@ -461,7 +461,7 @@
     }
   ],
   "textures": {
-    "all": "forestry:tile/lab_machine_base",
+    "all": "genetics:tile/lab_machine_base",
     "particle": "#all"
   }
 }

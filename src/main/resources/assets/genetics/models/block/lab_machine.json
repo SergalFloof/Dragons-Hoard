@@ -1,6 +1,6 @@
 {
   "parent": "genetics:block/machine",
   "textures": {
-    "all": "forestry:tile/lab_machine"
+    "all": "genetics:tile/lab_machine"
   }
 }
