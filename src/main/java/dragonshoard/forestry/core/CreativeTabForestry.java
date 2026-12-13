@@ -421,6 +421,13 @@ public final class CreativeTabForestry {
 									stack.setDamageValue(color.ordinal());
 									output.accept(stack);
 								}
+							} else if (registeredItem instanceof ItemClay clayItem) {
+								// Add every flower-coloured clay variant to the Ceramic tab.
+								for (EnumFlowerColor color : EnumFlowerColor.values()) {
+									ItemStack stack = new ItemStack(clayItem);
+									stack.setDamageValue(color.ordinal());
+									output.accept(stack);
+								}
 							} else if (registeredItem instanceof ItemCeramicBrick ceramicBrickItem) {
 								// Include coloured tiles and every available brick pattern.
 								NonNullList<ItemStack> ceramicBricks = NonNullList.create();
@@ -677,8 +684,7 @@ public final class CreativeTabForestry {
 					databaseStacks.add(new ItemStack(databaseItem));
 					databaseItem.addCreativeVariants(databaseStacks);
 					databaseStacks.forEach(output::accept);
-				} else if (registeredItem instanceof ItemClay
-						|| registeredItem instanceof ItemPigment) {
+				} else if (registeredItem instanceof ItemPigment) {
 
 					for (EnumFlowerColor color : EnumFlowerColor.values()) {
 						ItemStack stack = new ItemStack(registeredItem);
