@@ -6,6 +6,7 @@ import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -20,11 +21,20 @@ public class SlotValidatorLog extends SlotValidator {
 
     @Override
     public boolean isValid(final ItemStack itemStack) {
-        final Level world = worldSupplier.get();
-        final ItemStack plank =
-                LumbermillRecipeManager.getPlankProduct(itemStack, world);
+        if (itemStack.isEmpty()) {
+            return false;
+        }
 
-        return !plank.isEmpty();
+        // Logs are valid lumbermill inputs independently of whether the
+        // recipe manager can currently resolve their plank output.
+        if (itemStack.is(ItemTags.LOGS)) {
+            return true;
+        }
+
+        final Level world = worldSupplier.get();
+        return !LumbermillRecipeManager
+                .getPlankProduct(itemStack, world)
+                .isEmpty();
     }
 
     @Override
