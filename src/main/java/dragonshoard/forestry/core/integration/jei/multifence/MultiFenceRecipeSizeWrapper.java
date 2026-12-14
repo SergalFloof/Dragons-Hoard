@@ -12,7 +12,7 @@ import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-public class MultiFenceRecipeSizeWrapper {
+public class MultiFenceRecipeSizeWrapper implements IMultiFenceRecipeWrapper {
 
     @Nullable
     private final CarpentryWoodMaterial plankType;
