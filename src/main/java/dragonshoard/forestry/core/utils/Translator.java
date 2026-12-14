@@ -7,6 +7,9 @@ import java.util.Locale;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -165,19 +168,20 @@ public final class Translator {
 	private static final class ClientTranslator {
 
 		private static String translate(String key) {
-			return net.minecraft.client.resources.language.I18n.get(key);
+		    return Language.getInstance()
+		            .getOrDefault(key);
 		}
 
 		private static String translateUnformatted(String key) {
-			return net.minecraft.locale.Language.getInstance().getOrDefault(key);
+			return Language.getInstance().getOrDefault(key);
 		}
 
 		private static boolean hasTranslation(String key) {
-			return net.minecraft.client.resources.language.I18n.exists(key);
+			return I18n.exists(key);
 		}
 
 		private static Locale getLocale() {
-			String language = net.minecraft.client.Minecraft.getInstance()
+			String language = Minecraft.getInstance()
 					.getLanguageManager()
 					.getSelected();
 
