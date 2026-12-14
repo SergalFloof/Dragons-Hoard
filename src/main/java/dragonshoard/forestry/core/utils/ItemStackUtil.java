@@ -425,7 +425,6 @@ public abstract class ItemStackUtil {
             case "dropHoney" -> "forestry:drops/honey";
             case "itemBeeswax" -> "forestry:beeswax";
             case "itemCharcoal" -> "forestry:charcoal";
-            case "emptiedLetter" -> "forestry:emptied_letters";
             case "brickPeat" -> "forestry:bricks/peat";
             case "pulpWood" -> "forge:pulp/wood";
             case "cropCherry" -> "forge:crops/cherry";
