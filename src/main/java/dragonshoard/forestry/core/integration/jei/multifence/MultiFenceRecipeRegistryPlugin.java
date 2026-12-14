@@ -4,9 +4,9 @@ package dragonshoard.forestry.core.integration.jei.multifence;
 import dragonshoard.forestry.decor.multifence.FenceDescription;
 import dragonshoard.forestry.decor.multifence.FenceType;
 import dragonshoard.forestry.decor.multifence.MultiFenceManager;
-import dragonshoard.forestry.decor.multifence.MultiFenceRecipePattern;\nimport dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeCategory;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipePattern;
+import dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeCategory;
 
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
