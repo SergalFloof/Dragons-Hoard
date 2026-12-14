@@ -1,20 +1,25 @@
-
 package dragonshoard.forestry.genetics.machine;
 
+import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IInteraction;
-import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
-
+import dragonshoard.forestry.registration.MenuRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.network.NetworkHooks;
 
-public class ComponentGeneticGUI extends MachineComponent implements IInteraction.RightClick {
+public class ComponentGeneticGUI extends MachineComponent
+        implements IInteraction.RightClick {
 
     private final GeneticsGUI id;
 
@@ -35,8 +40,45 @@ public class ComponentGeneticGUI extends MachineComponent implements IInteractio
             final float hitY,
             final float hitZ
     ) {
-        if (!player.isShiftKeyDown()) {
-            Genetics.proxy.openGui(this.id, player, pos);
+        if (player.isShiftKeyDown()
+                || world.isClientSide
+                || !(player instanceof ServerPlayer serverPlayer)) {
+            return;
         }
+
+        SimpleMenuProvider menuProvider = new SimpleMenuProvider(
+                (containerId, inventory, openingPlayer) -> {
+                    Window window = Window.createWithMenu(
+                            MenuRegistry.GENETICS_MACHINE.get(),
+                            containerId,
+                            () -> this.id.getWindow(
+                                    openingPlayer,
+                                    world,
+                                    pos.getX(),
+                                    pos.getY(),
+                                    pos.getZ(),
+                                    Dist.DEDICATED_SERVER
+                            )
+                    );
+
+                    if (window == null) {
+                        throw new IllegalStateException(
+                                "Could not create Genetics GUI: " + this.id
+                        );
+                    }
+
+                    return window.getContainer();
+                },
+                Component.empty()
+        );
+
+        NetworkHooks.openScreen(
+                serverPlayer,
+                menuProvider,
+                buffer -> {
+                    buffer.writeBlockPos(pos);
+                    buffer.writeVarInt(this.id.ordinal());
+                }
+        );
     }
 }
