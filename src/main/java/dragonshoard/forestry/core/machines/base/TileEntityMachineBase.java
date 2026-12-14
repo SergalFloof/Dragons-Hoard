@@ -94,8 +94,10 @@ public class TileEntityMachineBase extends BlockEntity
 
     @Override
     public void setChanged() {
+        // Machine components notify the machine when their contents change.
+        // Do not notify the inventory again here, as Machine.markDirty()
+        // calls this method and would otherwise recurse indefinitely.
         super.setChanged();
-        getInventory().setChanged();
     }
 
     @Override
