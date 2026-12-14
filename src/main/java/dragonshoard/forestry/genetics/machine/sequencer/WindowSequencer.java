@@ -50,7 +50,7 @@ public class WindowSequencer extends WindowMachine {
                     ChatFormatting.DARK_GRAY
                             + String.format(
                                     Translator.translateToLocal(
-                                            "forestry.machine.sequencer.texts.sequenced.by"
+                                            "genetics.machine.sequencer.texts.sequenced.by"
                                     ),
                                     nbt.getString("username")
                             )
@@ -101,7 +101,7 @@ public class WindowSequencer extends WindowMachine {
                 new Area(0, y, this.getWidth(), 12),
                 ChatFormatting.DARK_GRAY
                         + Translator.translateToLocal(
-                                "forestry.machine.sequencer.texts.userless"
+                                "genetics.machine.sequencer.texts.userless"
                         ),
                 TextJustification.MIDDLE_CENTER
         );
