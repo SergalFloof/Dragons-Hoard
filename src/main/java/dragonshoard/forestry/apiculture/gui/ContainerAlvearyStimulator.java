@@ -23,8 +23,8 @@ public class ContainerAlvearyStimulator
         addSlot(new SlotFiltered(
                 tile,
                 InventoryAlvearyStimulator.SLOT_CIRCUIT,
-                43,
-                34
+                44,
+                37
         ));
     }
 }
