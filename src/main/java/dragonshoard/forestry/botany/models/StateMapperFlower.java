@@ -37,8 +37,6 @@ public class StateMapperFlower {
             properties.remove(BlockFlower.SECTION);
             properties.remove(BlockFlower.FLOWER);
             properties.remove(BlockFlower.FLOWERED);
-        } else {
-            properties.remove(BlockFlower.SEED);
         }
 
         StringBuilder variant = new StringBuilder();
