@@ -131,7 +131,7 @@ public class GuiEscritoire extends GuiForestry<ContainerEscritoire> {
         textLayout.drawLine(
                 format + attemptNoString,
                 170,
-                ColourProperties.INSTANCE.get("gui.mail.lettertext")
+                ColourProperties.INSTANCE.get("gui.escritoire.text")
         );
 
         textLayout.newLine();
@@ -142,7 +142,7 @@ public class GuiEscritoire extends GuiForestry<ContainerEscritoire> {
                 escritoireText,
                 170,
                 90,
-                ColourProperties.INSTANCE.get("gui.mail.lettertext")
+                ColourProperties.INSTANCE.get("gui.escritoire.text")
         );
 
         graphics.pose().popPose();
