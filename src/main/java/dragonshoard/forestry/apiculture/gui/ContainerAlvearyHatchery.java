@@ -17,7 +17,8 @@ public class ContainerAlvearyHatchery
             Inventory playerInventory,
             TileAlvearyHatchery tile) {
 
-        super(menuType, containerId, tile, playerInventory, 8, 87);
+        super(menuType, containerId, tile);
+        addPlayerInventory(playerInventory, 8, 62, 121);
 
         for (int i = 0; i < InventoryAlvearyHatchery.SLOT_LARVAE.length; i++) {
             addSlot(new SlotFiltered(
