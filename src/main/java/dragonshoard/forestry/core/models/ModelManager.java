@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import javax.annotation.Nullable;
@@ -348,8 +349,37 @@ public class ModelManager implements IModelManager {
         customModels.add(entry);
     }
 
+    private void registerFlowerStateModels(
+            Map<ModelResourceLocation, BakedModel> models
+    ) {
+        Block block = BlockRegistration.BOTANY_FLOWER.get();
+        StateMapperFlower mapper = new StateMapperFlower();
+
+        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+            ModelResourceLocation mappedLocation =
+                    mapper.getModelResourceLocation(state);
+
+            BakedModel model = models.get(mappedLocation);
+
+            if (model == null) {
+                LOGGER.error(
+                        "Missing flower model: {} for state {}",
+                        mappedLocation,
+                        state
+                );
+                continue;
+            }
+
+            ModelResourceLocation actualLocation =
+                    BlockModelShaper.stateToModelLocation(state);
+
+            models.put(actualLocation, model);
+        }
+    }
+
     public void onBakeModels(ModelEvent.ModifyBakingResult event) {
         var models = event.getModels();
+        registerFlowerStateModels(models);
 
         BotanyModelDebug.log("========== MODEL BAKE EVENT STARTED ==========");
         BotanyModelDebug.log("Registered item model entries: "
