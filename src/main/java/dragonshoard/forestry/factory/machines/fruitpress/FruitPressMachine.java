@@ -9,7 +9,10 @@ import dragonshoard.forestry.core.machines.inventory.ComponentTankContainer;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
-import dragonshoard.forestry.factory.machines.fruitpress.window.SlotValidatorSqueezable;
+import dragonshoard.forestry.core.machines.ManagerMachine;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.factory.gui.FactoryGUI;
 
@@ -39,7 +42,13 @@ implements IMachineInformation {
                 getSlotRL("input")
         );
 
-        input.setValidator(new SlotValidatorSqueezable());
+        input.setValidator(new SlotValidator.Custom(
+                FruitPressRecipeManager::isInput,
+                Translator.translateToLocal(
+                        "dragonshoard.forestry.machine.press.tooltips.fruit"
+                ),
+                ManagerMachine.getSpriteBlock()
+        ));
         input.forbidExtraction();
 
         final InventorySlot process = inventory.addSlot(
