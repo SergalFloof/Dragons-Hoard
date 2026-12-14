@@ -55,20 +55,6 @@ public enum EnumErrorCode implements IErrorState {
 	NO_HEAT("no_heat"), // (Biogas engine) Refill the heating tank.
 	NO_ENERGY_NET("no_energy_net"), // Your world is barren of any electricity. (Install IndustrialCraft\u00b2.)
 
-	// Trade Station
-	NO_STAMPS("no_stamps"), // The trade station requires more stamps to pay postage.
-	NO_PAPER("no_paper"), // The trade station requires more paper to send letters.
-	NO_SUPPLIES("no_supplies", "no_resource"), // The trade station requires more supplies to send.
-	NO_TRADE("no_trade", "no_resource"), // The trade station requires items to Send and Receive.
-
-	// Trade Station naming
-	NOT_ALPHANUMERIC("not_alpha_numeric"), // A Trade Station name must consist of letters and numbers only.
-	NOT_UNIQUE("not_unique"), // Trade Station names must be unique and this name is already taken.
-
-	// Letters
-	NOT_POST_PAID("not_postpaid", "no_stamps"), // Apply more stamps to pay the postal service.
-	NO_RECIPIENT("no_recipient"), // You need to address your letter to a recipient to send it.
-
 	// Circuit Boards
 	NO_CIRCUIT_BOARD("no_circuit_board"), // Insert a circuit board to solder the selected tubes onto it.
 	NO_CIRCUIT_LAYOUT("no_circuit_layout"), // No layouts available due to the current game settings.
