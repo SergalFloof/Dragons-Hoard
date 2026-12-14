@@ -4,8 +4,9 @@ package dragonshoard.forestry.factory.machines.distillery;
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.factory.gui.FactoryGUI;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
-import dragonshoard.forestry.factory.machines.distillery.window.TankValidatorDistilleryInput;
-import dragonshoard.forestry.factory.machines.distillery.window.TankValidatorDistilleryOutput;
+import dragonshoard.forestry.core.machines.inventory.TankValidator;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.recipes.DistilleryRecipeManager;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
@@ -39,7 +40,10 @@ extends FactoryMachine.PackageFactoryMachine
                 5000
         );
 
-        input.setValidator(new TankValidatorDistilleryInput());
+        input.setValidator(new TankValidator.Custom(
+                DistilleryRecipeManager::isValidInputLiquid,
+                Translator.translateToLocal("dragonshoard.forestry.machine.distillery.tooltips.tank.distillable")
+        ));
         input.forbidExtraction();
 
         final TankSlot output = tanks.addTank(
@@ -48,7 +52,10 @@ extends FactoryMachine.PackageFactoryMachine
                 5000
         );
 
-        output.setValidator(new TankValidatorDistilleryOutput());
+        output.setValidator(new TankValidator.Custom(
+                DistilleryRecipeManager::isValidOutputLiquid,
+                Translator.translateToLocal("dragonshoard.forestry.machine.distillery.tooltips.tank.distilled")
+        ));
         output.setReadOnly();
 
         new ComponentPowerReceptor(machine);
