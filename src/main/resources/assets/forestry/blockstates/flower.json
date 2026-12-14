@@ -1,357 +1,357 @@
 {
   "variants": {
-    "flower=agapanthus,flowered=false": {
+    "flower=agapanthus,flowered=false,seed=false": {
       "model": "forestry:block/flowers/agapanthus"
     },
-    "flower=agapanthus,flowered=true": {
+    "flower=agapanthus,flowered=true,seed=false": {
       "model": "forestry:block/flowers/agapanthus_flowered"
     },
-    "flower=allium,flowered=false": {
+    "flower=allium,flowered=false,seed=false": {
       "model": "forestry:block/flowers/allium"
     },
-    "flower=allium,flowered=true": {
+    "flower=allium,flowered=true,seed=false": {
       "model": "forestry:block/flowers/allium_flowered"
     },
-    "flower=althea,flowered=false,section=0": {
+    "flower=althea,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/althea_0"
     },
-    "flower=althea,flowered=false,section=1": {
+    "flower=althea,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/althea_1"
     },
-    "flower=althea,flowered=true,section=0": {
+    "flower=althea,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/althea_0_flowered"
     },
-    "flower=althea,flowered=true,section=1": {
+    "flower=althea,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/althea_1_flowered"
     },
-    "flower=anemone,flowered=false": {
+    "flower=anemone,flowered=false,seed=false": {
       "model": "forestry:block/flowers/anemone"
     },
-    "flower=anemone,flowered=true": {
+    "flower=anemone,flowered=true,seed=false": {
       "model": "forestry:block/flowers/anemone_flowered"
     },
-    "flower=aquilegia,flowered=false": {
+    "flower=aquilegia,flowered=false,seed=false": {
       "model": "forestry:block/flowers/aquilegia"
     },
-    "flower=aquilegia,flowered=true": {
+    "flower=aquilegia,flowered=true,seed=false": {
       "model": "forestry:block/flowers/aquilegia_flowered"
     },
-    "flower=aster,flowered=false": {
+    "flower=aster,flowered=false,seed=false": {
       "model": "forestry:block/flowers/aster"
     },
-    "flower=aster,flowered=true": {
+    "flower=aster,flowered=true,seed=false": {
       "model": "forestry:block/flowers/aster_flowered"
     },
-    "flower=auricula,flowered=false": {
+    "flower=auricula,flowered=false,seed=false": {
       "model": "forestry:block/flowers/auricula"
     },
-    "flower=auricula,flowered=true": {
+    "flower=auricula,flowered=true,seed=false": {
       "model": "forestry:block/flowers/auricula_flowered"
     },
-    "flower=azalea,flowered=false": {
+    "flower=azalea,flowered=false,seed=false": {
       "model": "forestry:block/flowers/azalea"
     },
-    "flower=azalea,flowered=true": {
+    "flower=azalea,flowered=true,seed=false": {
       "model": "forestry:block/flowers/azalea_flowered"
     },
-    "flower=bluet,flowered=false": {
+    "flower=bluet,flowered=false,seed=false": {
       "model": "forestry:block/flowers/bluet"
     },
-    "flower=bluet,flowered=true": {
+    "flower=bluet,flowered=true,seed=false": {
       "model": "forestry:block/flowers/bluet_flowered"
     },
-    "flower=camellia,flowered=false,section=0": {
+    "flower=camellia,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/camellia_0"
     },
-    "flower=camellia,flowered=false,section=1": {
+    "flower=camellia,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/camellia_1"
     },
-    "flower=camellia,flowered=true,section=0": {
+    "flower=camellia,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/camellia_0_flowered"
     },
-    "flower=camellia,flowered=true,section=1": {
+    "flower=camellia,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/camellia_1_flowered"
     },
-    "flower=carnation,flowered=false": {
+    "flower=carnation,flowered=false,seed=false": {
       "model": "forestry:block/flowers/carnation"
     },
-    "flower=carnation,flowered=true": {
+    "flower=carnation,flowered=true,seed=false": {
       "model": "forestry:block/flowers/carnation_flowered"
     },
-    "flower=coneflower,flowered=false": {
+    "flower=coneflower,flowered=false,seed=false": {
       "model": "forestry:block/flowers/coneflower"
     },
-    "flower=coneflower,flowered=true": {
+    "flower=coneflower,flowered=true,seed=false": {
       "model": "forestry:block/flowers/coneflower_flowered"
     },
-    "flower=cornflower,flowered=false": {
+    "flower=cornflower,flowered=false,seed=false": {
       "model": "forestry:block/flowers/cornflower"
     },
-    "flower=cornflower,flowered=true": {
+    "flower=cornflower,flowered=true,seed=false": {
       "model": "forestry:block/flowers/cornflower_flowered"
     },
-    "flower=daffodil,flowered=false": {
+    "flower=daffodil,flowered=false,seed=false": {
       "model": "forestry:block/flowers/daffodil"
     },
-    "flower=daffodil,flowered=true": {
+    "flower=daffodil,flowered=true,seed=false": {
       "model": "forestry:block/flowers/daffodil_flowered"
     },
-    "flower=dahlia,flowered=false": {
+    "flower=dahlia,flowered=false,seed=false": {
       "model": "forestry:block/flowers/dahlia"
     },
-    "flower=dahlia,flowered=true": {
+    "flower=dahlia,flowered=true,seed=false": {
       "model": "forestry:block/flowers/dahlia_flowered"
     },
-    "flower=daisy,flowered=false": {
+    "flower=daisy,flowered=false,seed=false": {
       "model": "forestry:block/flowers/daisy"
     },
-    "flower=daisy,flowered=true": {
+    "flower=daisy,flowered=true,seed=false": {
       "model": "forestry:block/flowers/daisy_flowered"
     },
-    "flower=dandelion,flowered=false": {
+    "flower=dandelion,flowered=false,seed=false": {
       "model": "forestry:block/flowers/dandelion"
     },
-    "flower=dandelion,flowered=true": {
+    "flower=dandelion,flowered=true,seed=false": {
       "model": "forestry:block/flowers/dandelion_flowered"
     },
-    "flower=delphinium,flowered=false,section=0": {
+    "flower=delphinium,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/delphinium_0"
     },
-    "flower=delphinium,flowered=false,section=1": {
+    "flower=delphinium,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/delphinium_1"
     },
-    "flower=delphinium,flowered=true,section=0": {
+    "flower=delphinium,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/delphinium_0_flowered"
     },
-    "flower=delphinium,flowered=true,section=1": {
+    "flower=delphinium,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/delphinium_1_flowered"
     },
-    "flower=dianthus,flowered=false": {
+    "flower=dianthus,flowered=false,seed=false": {
       "model": "forestry:block/flowers/dianthus"
     },
-    "flower=dianthus,flowered=true": {
+    "flower=dianthus,flowered=true,seed=false": {
       "model": "forestry:block/flowers/dianthus_flowered"
     },
-    "flower=edelweiss,flowered=false": {
+    "flower=edelweiss,flowered=false,seed=false": {
       "model": "forestry:block/flowers/edelweiss"
     },
-    "flower=edelweiss,flowered=true": {
+    "flower=edelweiss,flowered=true,seed=false": {
       "model": "forestry:block/flowers/edelweiss_flowered"
     },
-    "flower=forget,flowered=false": {
+    "flower=forget,flowered=false,seed=false": {
       "model": "forestry:block/flowers/forget"
     },
-    "flower=forget,flowered=true": {
+    "flower=forget,flowered=true,seed=false": {
       "model": "forestry:block/flowers/forget_flowered"
     },
-    "flower=foxglove,flowered=false,section=0": {
+    "flower=foxglove,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/foxglove_0"
     },
-    "flower=foxglove,flowered=false,section=1": {
+    "flower=foxglove,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/foxglove_1"
     },
-    "flower=foxglove,flowered=true,section=0": {
+    "flower=foxglove,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/foxglove_0_flowered"
     },
-    "flower=foxglove,flowered=true,section=1": {
+    "flower=foxglove,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/foxglove_1_flowered"
     },
-    "flower=fuchsia,flowered=false": {
+    "flower=fuchsia,flowered=false,seed=false": {
       "model": "forestry:block/flowers/fuchsia"
     },
-    "flower=fuchsia,flowered=true": {
+    "flower=fuchsia,flowered=true,seed=false": {
       "model": "forestry:block/flowers/fuchsia_flowered"
     },
-    "flower=gaillardia,flowered=false": {
+    "flower=gaillardia,flowered=false,seed=false": {
       "model": "forestry:block/flowers/gaillardia"
     },
-    "flower=gaillardia,flowered=true": {
+    "flower=gaillardia,flowered=true,seed=false": {
       "model": "forestry:block/flowers/gaillardia_flowered"
     },
-    "flower=geranium,flowered=false": {
+    "flower=geranium,flowered=false,seed=false": {
       "model": "forestry:block/flowers/geranium"
     },
-    "flower=geranium,flowered=true": {
+    "flower=geranium,flowered=true,seed=false": {
       "model": "forestry:block/flowers/geranium_flowered"
     },
-    "flower=goldenrod,flowered=false,section=0": {
+    "flower=goldenrod,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/goldenrod_0"
     },
-    "flower=goldenrod,flowered=false,section=1": {
+    "flower=goldenrod,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/goldenrod_1"
     },
-    "flower=goldenrod,flowered=true,section=0": {
+    "flower=goldenrod,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/goldenrod_0_flowered"
     },
-    "flower=goldenrod,flowered=true,section=1": {
+    "flower=goldenrod,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/goldenrod_1_flowered"
     },
-    "flower=hollyhock,flowered=false,section=0": {
+    "flower=hollyhock,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/hollyhock_0"
     },
-    "flower=hollyhock,flowered=false,section=1": {
+    "flower=hollyhock,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/hollyhock_1"
     },
-    "flower=hollyhock,flowered=true,section=0": {
+    "flower=hollyhock,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/hollyhock_0_flowered"
     },
-    "flower=hollyhock,flowered=true,section=1": {
+    "flower=hollyhock,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/hollyhock_1_flowered"
     },
-    "flower=hydrangea,flowered=false,section=0": {
+    "flower=hydrangea,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/hydrangea_0"
     },
-    "flower=hydrangea,flowered=false,section=1": {
+    "flower=hydrangea,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/hydrangea_1"
     },
-    "flower=hydrangea,flowered=true,section=0": {
+    "flower=hydrangea,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/hydrangea_0_flowered"
     },
-    "flower=hydrangea,flowered=true,section=1": {
+    "flower=hydrangea,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/hydrangea_1_flowered"
     },
-    "flower=iris,flowered=false": {
+    "flower=iris,flowered=false,seed=false": {
       "model": "forestry:block/flowers/iris"
     },
-    "flower=iris,flowered=true": {
+    "flower=iris,flowered=true,seed=false": {
       "model": "forestry:block/flowers/iris_flowered"
     },
-    "flower=lavender,flowered=false,section=0": {
+    "flower=lavender,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/lavender_0"
     },
-    "flower=lavender,flowered=false,section=1": {
+    "flower=lavender,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/lavender_1"
     },
-    "flower=lavender,flowered=true,section=0": {
+    "flower=lavender,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/lavender_0_flowered"
     },
-    "flower=lavender,flowered=true,section=1": {
+    "flower=lavender,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/lavender_1_flowered"
     },
-    "flower=lilac,flowered=false,section=0": {
+    "flower=lilac,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/lilac_0"
     },
-    "flower=lilac,flowered=false,section=1": {
+    "flower=lilac,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/lilac_1"
     },
-    "flower=lilac,flowered=true,section=0": {
+    "flower=lilac,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/lilac_0_flowered"
     },
-    "flower=lilac,flowered=true,section=1": {
+    "flower=lilac,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/lilac_1_flowered"
     },
-    "flower=lily,flowered=false": {
+    "flower=lily,flowered=false,seed=false": {
       "model": "forestry:block/flowers/lily"
     },
-    "flower=lily,flowered=true": {
+    "flower=lily,flowered=true,seed=false": {
       "model": "forestry:block/flowers/lily_flowered"
     },
-    "flower=marigold,flowered=false": {
+    "flower=marigold,flowered=false,seed=false": {
       "model": "forestry:block/flowers/marigold"
     },
-    "flower=marigold,flowered=true": {
+    "flower=marigold,flowered=true,seed=false": {
       "model": "forestry:block/flowers/marigold_flowered"
     },
-    "flower=chrysanthemum,flowered=false": {
+    "flower=chrysanthemum,flowered=false,seed=false": {
       "model": "forestry:block/flowers/chrysanthemum"
     },
-    "flower=chrysanthemum,flowered=true": {
+    "flower=chrysanthemum,flowered=true,seed=false": {
       "model": "forestry:block/flowers/chrysanthemum_flowered"
     },
-    "flower=orchid,flowered=false": {
+    "flower=orchid,flowered=false,seed=false": {
       "model": "forestry:block/flowers/orchid"
     },
-    "flower=orchid,flowered=true": {
+    "flower=orchid,flowered=true,seed=false": {
       "model": "forestry:block/flowers/orchid_flowered"
     },
-    "flower=pansy,flowered=false": {
+    "flower=pansy,flowered=false,seed=false": {
       "model": "forestry:block/flowers/pansy"
     },
-    "flower=pansy,flowered=true": {
+    "flower=pansy,flowered=true,seed=false": {
       "model": "forestry:block/flowers/pansy_flowered"
     },
-    "flower=penstemon,flowered=false,section=0": {
+    "flower=penstemon,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/penstemon_0"
     },
-    "flower=penstemon,flowered=false,section=1": {
+    "flower=penstemon,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/penstemon_1"
     },
-    "flower=penstemon,flowered=true,section=0": {
+    "flower=penstemon,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/penstemon_0_flowered"
     },
-    "flower=penstemon,flowered=true,section=1": {
+    "flower=penstemon,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/penstemon_1_flowered"
     },
-    "flower=peony,flowered=false,section=0": {
+    "flower=peony,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/peony_0"
     },
-    "flower=peony,flowered=false,section=1": {
+    "flower=peony,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/peony_1"
     },
-    "flower=peony,flowered=true,section=0": {
+    "flower=peony,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/peony_0_flowered"
     },
-    "flower=peony,flowered=true,section=1": {
+    "flower=peony,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/peony_1_flowered"
     },
-    "flower=petunia,flowered=false": {
+    "flower=petunia,flowered=false,seed=false": {
       "model": "forestry:block/flowers/petunia"
     },
-    "flower=petunia,flowered=true": {
+    "flower=petunia,flowered=true,seed=false": {
       "model": "forestry:block/flowers/petunia_flowered"
     },
-    "flower=poppy,flowered=false": {
+    "flower=poppy,flowered=false,seed=false": {
       "model": "forestry:block/flowers/poppy"
     },
-    "flower=poppy,flowered=true": {
+    "flower=poppy,flowered=true,seed=false": {
       "model": "forestry:block/flowers/poppy_flowered"
     },
-    "flower=primrose,flowered=false": {
+    "flower=primrose,flowered=false,seed=false": {
       "model": "forestry:block/flowers/primrose"
     },
-    "flower=primrose,flowered=true": {
+    "flower=primrose,flowered=true,seed=false": {
       "model": "forestry:block/flowers/primrose_flowered"
     },
-    "flower=rose,flowered=false,section=0": {
+    "flower=rose,flowered=false,section=0,seed=false": {
       "model": "forestry:block/flowers/double/rose_0"
     },
-    "flower=rose,flowered=false,section=1": {
+    "flower=rose,flowered=false,section=1,seed=false": {
       "model": "forestry:block/flowers/double/rose_1"
     },
-    "flower=rose,flowered=true,section=0": {
+    "flower=rose,flowered=true,section=0,seed=false": {
       "model": "forestry:block/flowers/double/rose_0_flowered"
     },
-    "flower=rose,flowered=true,section=1": {
+    "flower=rose,flowered=true,section=1,seed=false": {
       "model": "forestry:block/flowers/double/rose_1_flowered"
     },
-    "flower=scabious,flowered=false": {
+    "flower=scabious,flowered=false,seed=false": {
       "model": "forestry:block/flowers/scabious"
     },
-    "flower=scabious,flowered=true": {
+    "flower=scabious,flowered=true,seed=false": {
       "model": "forestry:block/flowers/scabious_flowered"
     },
-    "flower=tulip,flowered=false": {
+    "flower=tulip,flowered=false,seed=false": {
       "model": "forestry:block/flowers/tulip"
     },
-    "flower=tulip,flowered=true": {
+    "flower=tulip,flowered=true,seed=false": {
       "model": "forestry:block/flowers/tulip_flowered"
     },
-    "flower=viola,flowered=false": {
+    "flower=viola,flowered=false,seed=false": {
       "model": "forestry:block/flowers/viola"
     },
-    "flower=viola,flowered=true": {
+    "flower=viola,flowered=true,seed=false": {
       "model": "forestry:block/flowers/viola_flowered"
     },
-    "flower=yarrow,flowered=false": {
+    "flower=yarrow,flowered=false,seed=false": {
       "model": "forestry:block/flowers/yarrow"
     },
-    "flower=yarrow,flowered=true": {
+    "flower=yarrow,flowered=true,seed=false": {
       "model": "forestry:block/flowers/yarrow_flowered"
     },
-    "flower=zinnia,flowered=false": {
+    "flower=zinnia,flowered=false,seed=false": {
       "model": "forestry:block/flowers/zinnia"
     },
-    "flower=zinnia,flowered=true": {
+    "flower=zinnia,flowered=true,seed=false": {
       "model": "forestry:block/flowers/zinnia_flowered"
     },
     "seed=true": {
