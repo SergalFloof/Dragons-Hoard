@@ -9,6 +9,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.function.Predicate;
 
 public abstract class SlotValidator extends Validator<ItemStack> {
 
@@ -25,6 +26,38 @@ public abstract class SlotValidator extends Validator<ItemStack> {
         return this.sprite == null
                 ? null
                 : this.sprite.getSprite(input).getSprite();
+    }
+
+    /**
+     * Reusable predicate-backed validator for item inputs. Machine-specific
+     * rules stay at the call site while GUI and inventory insertion share
+     * the same validation object.
+     */
+    public static class Custom extends SlotValidator {
+        private final Predicate<ItemStack> predicate;
+        private final String tooltip;
+
+        public Custom(
+                final Predicate<ItemStack> predicate,
+                final String tooltip,
+                @Nullable final ValidatorSprite icon
+        ) {
+            super(icon);
+            this.predicate = predicate;
+            this.tooltip = tooltip;
+        }
+
+        @Override
+        public boolean isValid(final ItemStack itemStack) {
+            return itemStack != null
+                    && !itemStack.isEmpty()
+                    && this.predicate.test(itemStack);
+        }
+
+        @Override
+        public String getTooltip() {
+            return this.tooltip;
+        }
     }
 
     public static class Item extends SlotValidator {
