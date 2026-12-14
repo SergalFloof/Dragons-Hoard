@@ -141,7 +141,7 @@ public class WindowAnalyser extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.lab_machine.analyser"
+                "forestry.machine.lab_machine.analyser"
         );
     }
 
