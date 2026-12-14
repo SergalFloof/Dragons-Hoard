@@ -54,11 +54,6 @@
 	# [default: true]
 	bronze = true
 
-	[crafting.stamps]
-		# [default: true]
-		enabled = true
-		# [default: [20n, 50n, 100n]] [valid: [1n, 2n, 5n, 10n, 20n, 50n, 100n]]
-		disabled = ["20n", "50n", "100n"]
 
 [genetics]
 
