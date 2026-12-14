@@ -115,7 +115,7 @@ public class WindowIncubator extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.lab_machine.incubator"
+                "forestry.machine.lab_machine.incubator"
         );
     }
 
