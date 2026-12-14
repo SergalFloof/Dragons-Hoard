@@ -22,8 +22,8 @@ public class ContainerAlvearyFrame extends ContainerTile<TileAlvearyFrame> {
         addSlot(new SlotFiltered(
                 tile,
                 InventoryAlvearyFrame.SLOT_FRAME,
-                79,
-                35
+                80,
+                36
         ));
     }
 }
