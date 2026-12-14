@@ -61,7 +61,7 @@ public class TankSlot extends BaseSlot<FluidStack> {
 
         if (validator != null) {
             return Translator.translateToLocalFormatted(
-            		Constants.MOD_ID +
+            		"dragonshoard.forestry." +
                     "gui.tank.validated",
                     validator.getTooltip()
             );
