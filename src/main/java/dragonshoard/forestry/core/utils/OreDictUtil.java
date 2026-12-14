@@ -74,7 +74,6 @@ public final class OreDictUtil {
     public static final String DROP_HONEY = "dropHoney";
     public static final String ITEM_BEESWAX = "itemBeeswax";
     public static final String CHARCOAL = "itemCharcoal";
-    public static final String EMPTIED_LETTER_ORE_DICT = "emptiedLetter";
 
     public static final String DUST_ASH = "dustAsh";
     public static final String DUST_REDSTONE = "dustRedstone";
