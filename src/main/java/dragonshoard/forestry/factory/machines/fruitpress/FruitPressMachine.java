@@ -56,7 +56,13 @@ implements IMachineInformation {
                 getSlotRL("process")
         );
 
-        process.setValidator(new SlotValidatorSqueezable());
+        process.setValidator(new SlotValidator.Custom(
+                FruitPressRecipeManager::isInput,
+                Translator.translateToLocal(
+                        "dragonshoard.forestry.machine.press.tooltips.fruit"
+                ),
+                ManagerMachine.getSpriteBlock()
+        ));
         process.forbidInteraction();
 
         final ComponentTankContainer tanks =
