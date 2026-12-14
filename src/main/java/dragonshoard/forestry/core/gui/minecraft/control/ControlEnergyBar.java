@@ -100,7 +100,10 @@ public class ControlEnergyBar extends Control implements ITooltip {
             String maxEnergy = numberFormat.format(this.getMaxEnergy());
             tooltip.add(
                     ChatFormatting.GRAY
-                            + Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + "." + "gui.energy.capacity" + maxEnergy)
+                            + Translator.translateToLocalFormatted(
+                                    Constants.FORESTRY_LANG_PREFIX + ".gui.energy.capacity",
+                                    maxEnergy
+                            )
             );
 
             IProcess process = Machine.getInterface(
@@ -115,8 +118,8 @@ public class ControlEnergyBar extends Control implements ITooltip {
 
                 tooltip.add(
                         ChatFormatting.GRAY
-                                + Translator.translateToLocal(
-                                		Constants.FORESTRY_LANG_PREFIX + ".gui.energy.cost.per.tick",
+                                + Translator.translateToLocalFormatted(
+                                        Constants.FORESTRY_LANG_PREFIX + ".gui.energy.cost.per.tick",
                                         energyPerTick
                                 )
                 );
