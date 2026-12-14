@@ -6,6 +6,7 @@ import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
+import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.gui.Tooltip;
