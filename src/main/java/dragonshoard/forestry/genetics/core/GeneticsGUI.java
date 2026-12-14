@@ -5,6 +5,7 @@ import dragonshoard.forestry.apiculture.genetics.gui.database.WindowApiaristData
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.genetics.gui.analyst.WindowAnalyst;
+import dragonshoard.forestry.genetics.machine.craftgui.WindowGeneBank;
 import dragonshoard.forestry.genetics.gui.punnett.WindowPunnettSquare;
 import dragonshoard.forestry.genetics.machine.acclimatiser.WindowAcclimatiser;
 import dragonshoard.forestry.genetics.machine.analyser.WindowAnalyser;
