@@ -53,6 +53,7 @@ implements IRenderableTile, ISpeedUpgradable, IStreamableGui {
 	    super(type, pos, state);
 	    this.energyManager = new EnergyManager(maxTransfer, capacity);
 	    this.energyManager.setExternalMode(EnergyTransferMode.RECEIVE);
+	    this.energyManager.setChangeHandler(energy -> setChanged());
 	    this.ticksPerWorkCycle = 4;
 	}
 
