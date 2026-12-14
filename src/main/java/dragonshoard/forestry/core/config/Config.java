@@ -47,14 +47,6 @@ public class Config {
             "EASY", "NORMAL", "HARD", "OP"
     };
 
-    private static final String[] ALL_STAMPS = {
-            "1n", "2n", "5n", "10n", "20n", "50n", "100n"
-    };
-
-    private static final String[] DEFAULT_COLLECTORS = {
-            "20n", "50n", "100n"
-    };
-
     private static final String[] AVAILABLE_STRUCTURES = {
             "alveary3x3", "farm3x3", "farm3x4",
             "farm3x5", "farm4x4", "farm5x5"
@@ -136,10 +128,6 @@ public class Config {
 
     // Book
     public static boolean spawnWithBook = true;
-
-    // Stamps
-    public static boolean craftingStampsEnabled = true;
-    public static final ArrayList<String> collectorStamps = new ArrayList<>();
 
     // Fluids
     public static boolean CapsuleFluidPickup = false;
@@ -261,10 +249,6 @@ public class Config {
         enableVillagers = COMMON.enableVillagers.get();
 
         craftingBronzeEnabled = COMMON.craftingBronzeEnabled.get();
-        craftingStampsEnabled = COMMON.craftingStampsEnabled.get();
-
-        collectorStamps.clear();
-        collectorStamps.addAll(COMMON.collectorStamps.get());
 
         pollinateVanillaTrees = COMMON.pollinateVanillaTrees.get();
         analyzerEnergyPerWork = COMMON.analyzerEnergyPerWork.get();
@@ -491,8 +475,6 @@ public class Config {
         private final ForgeConfigSpec.BooleanValue enableVillagers;
 
         private final ForgeConfigSpec.BooleanValue craftingBronzeEnabled;
-        private final ForgeConfigSpec.BooleanValue craftingStampsEnabled;
-        private final ForgeConfigSpec.ConfigValue<List<? extends String>> collectorStamps;
 
         private final ForgeConfigSpec.BooleanValue pollinateVanillaTrees;
         private final ForgeConfigSpec.IntValue analyzerEnergyPerWork;
@@ -619,18 +601,6 @@ public class Config {
             craftingBronzeEnabled = LocalizedConfiguration.defineBoolean(
                     builder, "crafting", "bronze", true);
 
-            builder.push("stamps");
-            craftingStampsEnabled = LocalizedConfiguration.defineBoolean(
-                    builder, "crafting.stamps", "enabled", true);
-
-            collectorStamps = LocalizedConfiguration.defineStringList(
-                    builder,
-                    "crafting.stamps",
-                    "disabled",
-                    Arrays.asList(DEFAULT_COLLECTORS),
-                    ALL_STAMPS
-            );
-            builder.pop();
             builder.pop();
 
             builder.push("genetics");
