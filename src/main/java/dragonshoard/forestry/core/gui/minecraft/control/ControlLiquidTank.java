@@ -3,7 +3,6 @@ package dragonshoard.forestry.core.gui.minecraft.control;
 
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
