@@ -71,9 +71,15 @@ public final class Translator {
 		try {
 			return String.format(Locale.ROOT, translated, format);
 		} catch (IllegalFormatException e) {
-			String errorMessage = "Format error: " + translated;
-			Log.error(errorMessage, e);
-			return errorMessage;
+			// Formatting problems are an internal localization issue. Never
+			// expose the diagnostic text as an item name or GUI tooltip.
+			Log.error(
+					"Could not format translation '" + key
+							+ "' with value '" + translated
+							+ "' and arguments " + java.util.Arrays.toString(format),
+					e
+			);
+			return translated;
 		}
 	}
 
