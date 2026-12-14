@@ -350,7 +350,7 @@ public class ModelManager implements IModelManager {
     }
 
     private void registerFlowerStateModels(
-            Map<ModelResourceLocation, BakedModel> models
+            Map<ResourceLocation, BakedModel> models
     ) {
         Block block = BlockRegistration.BOTANY_FLOWER.get();
         StateMapperFlower mapper = new StateMapperFlower();
