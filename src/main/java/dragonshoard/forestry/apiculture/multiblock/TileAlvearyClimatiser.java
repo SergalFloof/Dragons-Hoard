@@ -60,6 +60,7 @@ public abstract class TileAlvearyClimatiser extends TileAlveary
         this.definition = definition;
         this.energyManager = new EnergyManager(1000, 2000);
         this.energyManager.setExternalMode(EnergyTransferMode.RECEIVE);
+        this.energyManager.setChangeHandler(energy -> setChanged());
 
         this.energyCapability = LazyOptional.of(
                 () -> energyManager.getCapability(ForgeCapabilities.ENERGY)
