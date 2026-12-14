@@ -24,7 +24,6 @@ import dragonshoard.forestry.api.modules.IModuleManager;
  * .fuels    - Managers and classes to facilitate adding fuels to various engines and machines.
  * .recipes  - Managers and helpers to facilitate adding new recipes to various machines.
  * .storage  - Managers, events and interfaces for defining new backpacks and handling backpack behaviour.
- * .mail     - Anything related to handling letters and adding new mail carrier systems.
  * .genetics - Shared code for all genetic subclasses.
  * \ .apiculture       - Bees.
  * \ .arboriculture    - Trees.
