@@ -139,6 +139,6 @@ public class WindowApiaristDatabase extends WindowAbstractDatabase {
 
     @Override
     public String getBackgroundTextureName() {
-        return "Database";
+        return "fromextrabees/database";
     }
 }
