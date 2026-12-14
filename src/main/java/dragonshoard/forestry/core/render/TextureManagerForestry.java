@@ -84,7 +84,6 @@ public class TextureManagerForestry implements ITextureManager {
 				"errors/errored", "errors/unknown",
 				"slots/blocked", "slots/blocked_2", "slots/liquid",
 				"slots/container", "slots/locked", "slots/cocoon", "slots/bee",
-				"mail/carrier.player", "mail/carrier.trader"
 		};
 	}
 
