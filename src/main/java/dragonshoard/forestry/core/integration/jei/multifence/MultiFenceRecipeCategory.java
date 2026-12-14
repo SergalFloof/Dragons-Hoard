@@ -50,7 +50,7 @@ public class MultiFenceRecipeCategory
 
     @Override
     public Component getTitle() {
-        return Component.translatable("block.forestry.multifence");
+        return Component.literal("Multi-Fence");
     }
 
     @Override
