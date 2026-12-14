@@ -24,6 +24,7 @@ import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
+import dragonshoard.forestry.botany.models.StateMapperFlower;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.debug.BotanyModelDebug;
