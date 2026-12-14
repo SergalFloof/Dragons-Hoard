@@ -43,15 +43,15 @@ public class MachineSide {
 
     public static String asString(Collection<Direction> sides) {
         if (sides.containsAll(ALL)) {
-            return Translator.translateToLocal(Constants.ASSETS + "side.any");
+            return Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".side.any");
         }
 
         if (sides.isEmpty()) {
-            return Translator.translateToLocal(Constants.ASSETS + "side.none");
+            return Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".side.none");
         }
 
         if (sides.containsAll(SIDES) && SIDES.containsAll(sides)) {
-            return Translator.translateToLocal(Constants.ASSETS + "side.sides");
+            return Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".side.sides");
         }
 
         StringBuilder text = new StringBuilder();
