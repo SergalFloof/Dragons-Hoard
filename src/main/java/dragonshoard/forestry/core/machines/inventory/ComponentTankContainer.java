@@ -30,6 +30,7 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     private final Map<Integer, TankSlot> tanks;
     private final EnumMap<Direction, IFluidHandler> handlers;
     private final IFluidHandler noFacingHandler;
+    private boolean loading;
 
     public ComponentTankContainer(IMachine machine) {
         super(machine);
@@ -47,14 +48,24 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     @Override
     @Deprecated
     public final TankSlot addTank(int index, String name, int capacity) {
-        TankSlot tank = new TankSlot(index, name, capacity);
+        TankSlot tank = new TankSlot(
+                index,
+                name,
+                capacity,
+                this::onTankContentsChanged
+        );
         this.tanks.put(index, tank);
         return tank;
     }
 
     @Override
     public final TankSlot addTank(int index, ResourceLocation name, int capacity) {
-        TankSlot tank = new TankSlot(index, name, capacity);
+        TankSlot tank = new TankSlot(
+                index,
+                name,
+                capacity,
+                this::onTankContentsChanged
+        );
         this.tanks.put(index, tank);
         return tank;
     }
@@ -72,10 +83,6 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
                 doFill ? FluidAction.EXECUTE : FluidAction.SIMULATE
         );
 
-        if (filled > 0 && doFill) {
-            this.markDirty();
-        }
-
         return filled;
     }
 
@@ -92,10 +99,6 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
                 doDrain ? FluidAction.EXECUTE : FluidAction.SIMULATE
         );
 
-        if (!drained.isEmpty() && doDrain) {
-            this.markDirty();
-        }
-
         return drained;
     }
 
@@ -103,14 +106,19 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     public void readFromNBT(CompoundTag compound) {
         super.readFromNBT(compound);
 
-        NBTUtilForestry.readFromList(compound, TANKS_KEY, tankNBT -> {
-            int index = tankNBT.getInt(TANK_INDEX_KEY);
-            TankSlot tank = this.tanks.get(index);
+        loading = true;
+        try {
+            NBTUtilForestry.readFromList(compound, TANKS_KEY, tankNBT -> {
+                int index = tankNBT.getInt(TANK_INDEX_KEY);
+                TankSlot tank = this.tanks.get(index);
 
-            if (tank != null) {
-                tank.readFromNBT(tankNBT);
-            }
-        });
+                if (tank != null) {
+                    tank.readFromNBT(tankNBT);
+                }
+            });
+        } finally {
+            loading = false;
+        }
     }
 
     @Override
@@ -168,6 +176,12 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     @Nullable
     public TankSlot getTankSlot(int index) {
         return this.tanks.get(index);
+    }
+
+    private void onTankContentsChanged() {
+        if (!loading) {
+            markDirty();
+        }
     }
 
     public void markDirty() {
