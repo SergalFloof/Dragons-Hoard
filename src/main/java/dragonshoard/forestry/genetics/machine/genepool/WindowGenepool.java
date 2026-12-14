@@ -101,7 +101,7 @@ public class WindowGenepool extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.lab_machine.genepool"
+                "forestry.machine.lab_machine.genepool"
         );
     }
 
