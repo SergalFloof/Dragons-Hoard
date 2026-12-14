@@ -46,6 +46,13 @@ import dragonshoard.forestry.apiculture.multiblock.TileAlvearyMutator;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyStimulator;
 import dragonshoard.forestry.arboriculture.gui.database.WindowArboristDatabase;
 import dragonshoard.forestry.arboriculture.items.ItemArboristDatabase;
+import dragonshoard.forestry.genetics.item.ItemDatabase;
+import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
+import dragonshoard.forestry.botany.gui.database.WindowBotanistDatabase;
+import dragonshoard.forestry.genetics.machine.craftgui.WindowGeneBank;
+import dragonshoard.forestry.genetics.machine.craftgui.WindowGeneBankMaster;
+import dragonshoard.forestry.lepidopterology.genetics.gui.database.WindowLepidopteristDatabase;
 import dragonshoard.forestry.energy.gui.ContainerEnginePeat;
 import dragonshoard.forestry.energy.gui.ContainerEngineBiogas;
 import dragonshoard.forestry.sorting.gui.ContainerGeneticFilter;
@@ -142,6 +149,12 @@ public final class MenuRegistry {
             register("genesis", MenuRegistry::createGenesis);
     public static final RegistryObject<MenuType<ContainerCraftGUI>> ARBORIST_DATABASE =
             register("arborist_database", MenuRegistry::createArboristDatabase);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> GENETICS_DATABASE =
+            register("genetics_database", MenuRegistry::createGeneticsDatabase);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> BOTANY_DATABASE =
+            register("botany_database", MenuRegistry::createBotanyDatabase);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> LEPIDOPTERIST_DATABASE =
+            register("lepidopterist_database", MenuRegistry::createLepidopteristDatabase);
 
    
 
@@ -724,4 +737,46 @@ public final class MenuRegistry {
 
         return window.getContainer();
     }
+
+    private static ContainerCraftGUI createGeneticsDatabase(int containerId, Inventory playerInventory, FriendlyByteBuf buffer) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        int data = buffer.readVarInt();
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+        if (!(heldItem.getItem() instanceof ItemDatabase)) {
+            throw new IllegalStateException("Genetics Database menu opened without a valid database item.");
+        }
+        Window window = Window.createWithMenu(GENETICS_DATABASE.get(), containerId,
+                () -> data > 0
+                        ? new WindowGeneBankMaster(player, null, Dist.CLIENT)
+                        : new WindowGeneBank(player, null, Dist.CLIENT));
+        return window.getContainer();
+    }
+
+    private static ContainerCraftGUI createBotanyDatabase(int containerId, Inventory playerInventory, FriendlyByteBuf buffer) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        int data = buffer.readVarInt();
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+        if (!(heldItem.getItem() instanceof ItemDatabaseBotany)) {
+            throw new IllegalStateException("Botany Database menu opened without a valid database item.");
+        }
+        Window window = Window.createWithMenu(BOTANY_DATABASE.get(), containerId,
+                () -> new WindowBotanistDatabase(player, Dist.CLIENT, data > 0));
+        return window.getContainer();
+    }
+
+    private static ContainerCraftGUI createLepidopteristDatabase(int containerId, Inventory playerInventory, FriendlyByteBuf buffer) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        int data = buffer.readVarInt();
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+        if (!(heldItem.getItem() instanceof ItemMothDatabase)) {
+            throw new IllegalStateException("Lepidopterist Database menu opened without a valid database item.");
+        }
+        Window window = Window.createWithMenu(LEPIDOPTERIST_DATABASE.get(), containerId,
+                () -> new WindowLepidopteristDatabase(player, Dist.CLIENT, data > 0));
+        return window.getContainer();
+    }
+
 }
