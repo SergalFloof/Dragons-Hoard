@@ -2,7 +2,8 @@
 package dragonshoard.forestry.core.integration.jei;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeRegistryPlugin;\nimport dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeCategory;
+import dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeRegistryPlugin;
+import dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeCategory;
 import dragonshoard.forestry.decor.multifence.FenceDescription;
 import dragonshoard.forestry.decor.multifence.MultiFenceManager;
 import dragonshoard.forestry.factory.FactoryMachine;
@@ -112,6 +113,10 @@ public class ForestryJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         guiHelper = registration.getJeiHelpers().getGuiHelper();
         drawables = Drawables.getDrawables(guiHelper);
+
+        if (isArboricultureEnabled()) {
+            registration.addRecipeCategories(new MultiFenceRecipeCategory());
+        }
 
         if (isFactoryEnabled()) {
             registration.addRecipeCategories(
