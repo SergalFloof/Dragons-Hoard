@@ -32,7 +32,7 @@ public interface IErrorStateDefinition {
 				validationString = validatorStrings.toString();
 			}
 			return Translator.translateToLocalFormatted(
-					Constants.ASSETS + "errors.missing.validated.slot.desc",
+					Constants.FORESTRY_LANG_PREFIX + ".errors.missing.validated.slot.desc",
 			        validationString
 			);
 		}
