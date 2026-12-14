@@ -14,6 +14,9 @@ import dragonshoard.forestry.apiculture.multiblock.TileAlvearySieve;
 import dragonshoard.forestry.apiculture.tiles.TileApiary;
 import dragonshoard.forestry.apiculture.tiles.TileBeeHouse;
 import dragonshoard.forestry.arboriculture.items.ItemArboristDatabase;
+import dragonshoard.forestry.genetics.item.ItemDatabase;
+import dragonshoard.forestry.botany.items.ItemDatabaseBotany;
+import dragonshoard.forestry.lepidopterology.items.ItemMothDatabase;
 import dragonshoard.forestry.book.items.ItemForesterBook;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
 import dragonshoard.forestry.core.items.ItemAlyzer;
@@ -102,7 +105,10 @@ public class GuiIdRegistry {
 			    ItemImprinter.class,
 			    ItemSolderingIron.class,
 			    ItemForesterBook.class,
-			    ItemArboristDatabase.class
+			    ItemArboristDatabase.class,
+			    ItemDatabase.class,
+			    ItemDatabaseBotany.class,
+			    ItemMothDatabase.class
 			));
 
 		
