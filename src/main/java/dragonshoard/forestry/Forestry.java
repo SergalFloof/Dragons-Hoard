@@ -433,6 +433,10 @@ public class Forestry {
 				        MenuRegistry.BOTANY_MACHINE.get(),
 				        (menu, inventory, title) -> menu.getWindow().getGui()
 				);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.GENETICS_MACHINE.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
 				MenuScreens.<ContainerCarpenter, GuiCarpenter>register(
 						MenuRegistry.CARPENTER.get(),
 						GuiCarpenter::new
