@@ -438,6 +438,8 @@ public class FlowerRoot extends SpeciesRoot implements IFlowerRoot {
             } else {
                 tileFlower.create(flower, owner);
             }
+
+            ModuleFlowers.flower.updateStateFromTile(level, pos, tileFlower);
         }
 
         tryGrowSection(level, pos);
@@ -479,6 +481,7 @@ public class FlowerRoot extends SpeciesRoot implements IFlowerRoot {
 
             if (flowerAbove instanceof TileEntityFlower upperFlower) {
                 upperFlower.setSection(section + 1);
+                ModuleFlowers.flower.updateStateFromTile(level, abovePos, upperFlower);
             }
         }
     }
