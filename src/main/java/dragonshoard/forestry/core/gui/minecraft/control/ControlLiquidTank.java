@@ -286,8 +286,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-            				"dragonshoard.forestry." +
-                            "gui.tank.capacity",
+            				"dragonshoard.gui.tank.capacity",
                             numberFormat.format(this.getTankCapacity())
                     )
             );
@@ -312,8 +311,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                    		"dragonshoard.forestry." +
-                                            "gui.side.extract",
+                                    		"dragonshoard.forestry.gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
                     );
@@ -323,8 +321,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                    		"dragonshoard.forestry." +
-                                            "gui.tank.output"
+                                    		"dragonshoard.gui.tank.output"
                                     )
                     );
                 }
@@ -354,8 +351,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-            				"dragonshoard.forestry." +
-                            "gui.tank.percent.full",
+            				"dragonshoard.gui.tank.percent.full",
                             percentFull
                     )
             );
@@ -366,8 +362,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-                            "dragonshoard.forestry." +
-                            "gui.tank.amount",
+                            "dragonshoard.gui.tank.amount",
                             tankAmount
                     )
             );
