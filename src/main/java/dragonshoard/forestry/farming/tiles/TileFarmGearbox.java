@@ -39,6 +39,7 @@ public class TileFarmGearbox extends TileFarm implements IFarmComponent.Active {
             BlockPos pos,
             net.minecraft.world.level.block.state.BlockState state) {
         super(type, pos, state);
+        energyManager.setChangeHandler(energy -> setChanged());
     }
 
     @Override
