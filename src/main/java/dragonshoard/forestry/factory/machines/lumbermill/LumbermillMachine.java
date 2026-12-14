@@ -12,7 +12,12 @@ import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.inventory.TankValidator;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
-import dragonshoard.forestry.factory.machines.lumbermill.window.SlotValidatorLog;
+import dragonshoard.forestry.core.machines.ManagerMachine;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
+import dragonshoard.forestry.core.utils.Translator;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 
 public class LumbermillMachine
@@ -41,7 +46,17 @@ implements IMachineInformation {
         final InventorySlot slotLog =
                 inventory.addSlot(SLOT_LOG, getSlotRL("input"));
 
-        slotLog.setValidator(new SlotValidatorLog(machine::getWorld));
+        slotLog.setValidator(new SlotValidator.Custom(
+                stack -> stack.is(ItemTags.LOGS)
+                        || !LumbermillRecipeManager.getPlankProduct(
+                                stack,
+                                machine.getWorld()
+                        ).isEmpty(),
+                Translator.translateToLocal(
+                        "dragonshoard.forestry.machine.lumbermill.tooltips.logs"
+                ),
+                ManagerMachine.getSpriteBlock()
+        ));
         slotLog.forbidExtraction();
 
         inventory.addSlot(SLOT_PLANKS, getSlotRL("output"))
