@@ -21,6 +21,13 @@ implements IInventorySlots {
     @Nullable
     private Machine machine;
 
+    /**
+     * Saved machine data is retained if the package is not available during
+     * load(). The machine can then be created from its block state in onLoad().
+     */
+    @Nullable
+    private CompoundTag pendingMachineData;
+
     public TileEntityMachine(
             BlockEntityType<?> type,
             BlockPos pos,
@@ -39,6 +46,14 @@ implements IInventorySlots {
             if (pack != null) {
                 setMachine(pack);
             }
+        }
+
+        // load() can run before the machine package manager is ready.
+        // If that happened, restore the component data now that onLoad()
+        // has created the machine from the block state.
+        if (machine != null && pendingMachineData != null) {
+            machine.readFromNBT(pendingMachineData);
+            pendingMachineData = null;
         }
     }
 
@@ -93,6 +108,11 @@ implements IInventorySlots {
 
         if (machine != null) {
             machine.readFromNBT(tag);
+            pendingMachineData = null;
+        } else {
+            // Do not discard saved component data if package lookup is not
+            // available yet. onLoad() will create the machine and restore it.
+            pendingMachineData = tag.copy();
         }
     }
 
