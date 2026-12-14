@@ -50,7 +50,7 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     public final TankSlot addTank(int index, String name, int capacity) {
         TankSlot tank = new TankSlot(
                 index,
-                name,
+                new ResourceLocation("dragonshoard", "gui.tank." + name),
                 capacity,
                 this::onTankContentsChanged
         );
