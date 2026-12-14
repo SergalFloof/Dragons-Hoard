@@ -24,8 +24,8 @@ public class ContainerAlvearyHatchery
             addSlot(new SlotFiltered(
                     tile,
                     InventoryAlvearyHatchery.SLOT_LARVAE[i],
-                    43 + i * 18,
-                    35
+                    44 + i * 18,
+                    37
             ));
         }
     }
