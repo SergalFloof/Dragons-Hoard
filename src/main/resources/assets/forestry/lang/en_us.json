@@ -4562,5 +4562,7 @@
   "genetics.gui.analyst.climate.title": "Climate",
   "genetics.gui.analyst.climate.temp": "Temperature Tolerance",
   "genetics.gui.analyst.climate.hum": "Humidity Tolerance",
-  "genetics.gui.analyst.climate.biomes": "Suitable Biomes"
+  "genetics.gui.analyst.climate.biomes": "Suitable Biomes",
+  "for.gui.database.tab.products.name": "Products",
+  "for.gui.database.tab.mutations.name": "Mutations"
 }
