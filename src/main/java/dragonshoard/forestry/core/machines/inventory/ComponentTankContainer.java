@@ -17,7 +17,6 @@ import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -197,7 +196,7 @@ public class ComponentTankContainer extends MachineComponent implements ITankMac
     @Override
     @Nullable
     public IFluidHandler getHandler(int[] targetTanks) {
-        Map<Integer, TankSlot> selectedTanks = new HashMap<>();
+        Map<Integer, TankSlot> selectedTanks = new LinkedHashMap<>();
 
         for (int index : targetTanks) {
             TankSlot tankSlot = this.tanks.get(index);
