@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.forestry.machine.sequencer;
+package dragonshoard.forestry.genetics.machine.sequencer;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.controls.ControlText;

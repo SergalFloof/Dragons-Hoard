@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.forestry.machine.polymeriser;
+package dragonshoard.forestry.genetics.machine.polymeriser;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;

@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.forestry.machine.inoculator;
+package dragonshoard.forestry.genetics.machine.inoculator;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;

@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.forestry.machine.isolator;
+package dragonshoard.forestry.genetics.machine.isolator;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;
