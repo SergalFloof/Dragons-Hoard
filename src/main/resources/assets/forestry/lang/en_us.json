@@ -768,6 +768,8 @@
   "for.errors.no_honey.help": "This gadget requires honey drops or honeydew for operation.",
   "for.errors.no_specimen.desc": "Nothing to analyze",
   "for.errors.no_specimen.help": "Supply a specimen to analyze.",
+  "for.errors.no_stamps.desc": "No Stamps",
+  "for.errors.no_stamps.help": "The trade station requires more stamps to pay postage.",
   "for.errors.forced_cooldown.desc": "Forced Cooldown",
   "for.errors.forced_cooldown.help": "The engine has overheated and must cool down before it can start again.",
   "for.errors.no_energy_net.desc": "No electricity",
