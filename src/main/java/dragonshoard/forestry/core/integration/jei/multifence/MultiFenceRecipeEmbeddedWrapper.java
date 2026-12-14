@@ -12,7 +12,7 @@ import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-public class MultiFenceRecipeEmbeddedWrapper {
+public class MultiFenceRecipeEmbeddedWrapper implements IMultiFenceRecipeWrapper {
 
     private final FenceType fenceType;
 
