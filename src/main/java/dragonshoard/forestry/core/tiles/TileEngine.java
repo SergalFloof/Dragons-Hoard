@@ -73,6 +73,8 @@ public abstract class TileEngine extends TileBase implements IActivatable, IStre
 
         energyManager.setExternalMode(EnergyTransferMode.EXTRACT);
         energyManager.setChangeHandler(energy -> {
+            setChanged();
+
             Level level = getLevel();
 
             if (level != null) {
