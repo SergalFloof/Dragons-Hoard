@@ -51,16 +51,28 @@ public class ComponentPowerReceptor extends MachineComponent implements IPowered
 
     @Override
     public int receiveEnergy(int maxReceive, boolean simulate) {
-        return (int) this.container.addEnergy(
+        int received = (int) this.container.addEnergy(
                 PowerSystem.RF,
                 maxReceive,
                 !simulate
         );
+
+        if (!simulate && received > 0) {
+            getMachine().markDirty();
+        }
+
+        return received;
     }
 
     @Override
     public int extractEnergy(int maxExtract, boolean simulate) {
-        return this.container.useEnergy(maxExtract, simulate);
+        int extracted = this.container.useEnergy(maxExtract, simulate);
+
+        if (!simulate && extracted > 0) {
+            getMachine().markDirty();
+        }
+
+        return extracted;
     }
 
     @Override
