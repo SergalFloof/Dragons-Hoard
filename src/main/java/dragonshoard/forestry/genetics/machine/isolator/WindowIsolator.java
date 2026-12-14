@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.genetics.machine.isolator;
+package dragonshoard.forestry.forestry.machine.isolator;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;
@@ -90,7 +90,7 @@ public class WindowIsolator extends WindowMachine {
 
     @Override
     public String getTitle() {
-        return Translator.translateToLocal("genetics.machine.isolator");
+        return Translator.translateToLocal("forestry.machine.isolator");
     }
 
     @Override
