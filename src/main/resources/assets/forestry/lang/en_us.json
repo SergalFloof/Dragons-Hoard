@@ -4552,5 +4552,8 @@
   "for.gui.database.tab.products.name": "Products",
   "for.gui.database.tab.mutations.name": "Mutations",
   "genetics.machine.adv_machine.splicer.tooltips.slots.individual": "Individual",
-  "genetics.machine.adv_machine.splicer.tooltips.slots.serum": "Serum"
+  "genetics.machine.adv_machine.splicer.tooltips.slots.serum": "Serum",
+  "genetics.machine.lab_machine.analyser.tooltips.slots.unanalysed": "Unanalysed Individual",
+  "genetics.machine.lab_machine.acclimatiser.tooltips.slots.acclimatising": "Individual to Acclimatise",
+  "genetics.machine.lab_machine.genepool": "Genetics Gene Pool"
 }
