@@ -93,7 +93,7 @@ public class ControlProgressBase extends Control {
 
         tooltip.add(
         		Translator.translateToLocal(
-        				Constants.MOD_ID +
+        				Constants.FORESTRY_LANG_PREFIX + "." +
                         "gui.progress.title"
                 )
         );
@@ -101,7 +101,7 @@ public class ControlProgressBase extends Control {
         if (this.progress == 0.0F) {
             tooltip.add(
             		Translator.translateToLocal(
-                            Constants.MOD_ID +
+                            Constants.FORESTRY_LANG_PREFIX + "." +
                             "gui.progress.no.progress"
                     )
             );
@@ -121,7 +121,7 @@ public class ControlProgressBase extends Control {
         } else {
             tooltip.add(
             		Translator.translateToLocal(
-            				Constants.MOD_ID +
+            				Constants.FORESTRY_LANG_PREFIX + "." +
                             "gui.progress.in.progress"
                     )
             );
@@ -141,7 +141,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                		Constants.MOD_ID +
+                                		Constants.FORESTRY_LANG_PREFIX + "." +
                                         "gui.progress.time.left",
                                         timeLeft
                                 )
@@ -154,7 +154,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                		Constants.MOD_ID +
+                                		Constants.FORESTRY_LANG_PREFIX + "." +
                                         "gui.progress.time.total",
                                         timeTotal
                                 )
@@ -167,7 +167,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                		Constants.MOD_ID +
+                                		Constants.FORESTRY_LANG_PREFIX + "." +
                                         "gui.progress.energy.cost.total",
                                         energyCostTotal
                                 )
@@ -180,7 +180,7 @@ public class ControlProgressBase extends Control {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                		Constants.MOD_ID +
+                                		Constants.FORESTRY_LANG_PREFIX + "." +
                                         "gui.energy.cost.per.tick",
                                         energyCostPerTick
                                 )
