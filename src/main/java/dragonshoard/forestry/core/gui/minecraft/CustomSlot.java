@@ -38,14 +38,16 @@ public class CustomSlot extends Slot {
 
     @Nullable
     public InventorySlot getInventorySlot() {
-        final IInventorySlots slots =
-                Machine.getInterface(IInventorySlots.class, this.container);
-
-        if (slots != null) {
+        // TileEntityMachine exposes IInventorySlots directly. Prefer that
+        // direct interface before consulting the machine component registry.
+        if (this.container instanceof IInventorySlots slots) {
             return slots.getSlot(this.getSlotIndex());
         }
 
-        return null;
+        final IInventorySlots slots =
+                Machine.getInterface(IInventorySlots.class, this.container);
+
+        return slots == null ? null : slots.getSlot(this.getSlotIndex());
     }
 
     public boolean handleClick() {
