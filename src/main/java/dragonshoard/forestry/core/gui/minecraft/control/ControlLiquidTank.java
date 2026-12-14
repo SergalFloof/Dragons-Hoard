@@ -287,7 +287,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-            				Constants.MOD_ID +
+            				"dragonshoard.forestry." +
                             "gui.tank.capacity",
                             numberFormat.format(this.getTankCapacity())
                     )
@@ -300,7 +300,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                    		Constants.MOD_ID +
+                                    		"dragonshoard.forestry." +
                                             "gui.side.insert",
                                             MachineSide.asString(inputSides)
                                     )
@@ -313,7 +313,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                    		Constants.MOD_ID +
+                                    		"dragonshoard.forestry." +
                                             "gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
@@ -324,7 +324,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                    		Constants.MOD_ID +
+                                    		"dragonshoard.forestry." +
                                             "gui.tank.output"
                                     )
                     );
@@ -355,7 +355,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-            				Constants.MOD_ID +
+            				"dragonshoard.forestry." +
                             "gui.tank.percent.full",
                             percentFull
                     )
@@ -367,7 +367,7 @@ public class ControlLiquidTank extends Control implements ITooltip {
 
             tooltip.add(
             		Translator.translateToLocalFormatted(
-                            Constants.MOD_ID +
+                            "dragonshoard.forestry." +
                             "gui.tank.amount",
                             tankAmount
                     )
