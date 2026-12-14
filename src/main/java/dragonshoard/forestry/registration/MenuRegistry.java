@@ -35,6 +35,8 @@ import dragonshoard.forestry.core.machines.TileEntityMachine;
 import dragonshoard.forestry.core.machines.storage.ContainerCompartment;
 import dragonshoard.forestry.farming.gui.ContainerFarm;
 import dragonshoard.forestry.apiculture.gui.ContainerAlveary;
+import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
+import dragonshoard.forestry.apiculture.genetics.gui.database.WindowApiaristDatabase;
 import dragonshoard.forestry.apiculture.gui.ContainerAlvearyFrame;
 import dragonshoard.forestry.apiculture.gui.ContainerAlvearyHatchery;
 import dragonshoard.forestry.apiculture.gui.ContainerAlvearyMutator;
@@ -155,6 +157,8 @@ public final class MenuRegistry {
             register("botany_database", MenuRegistry::createBotanyDatabase);
     public static final RegistryObject<MenuType<ContainerCraftGUI>> LEPIDOPTERIST_DATABASE =
             register("lepidopterist_database", MenuRegistry::createLepidopteristDatabase);
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> APIARIST_DATABASE =
+            register("apiarist_database", MenuRegistry::createApiaristDatabase);
 
    
 
@@ -763,6 +767,30 @@ public final class MenuRegistry {
         }
         Window window = Window.createWithMenu(BOTANY_DATABASE.get(), containerId,
                 () -> new WindowBotanistDatabase(player, Dist.CLIENT, data > 0));
+        return window.getContainer();
+    }
+
+    private static ContainerCraftGUI createApiaristDatabase(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        InteractionHand hand = buffer.readEnum(InteractionHand.class);
+        int data = buffer.readVarInt();
+        Player player = playerInventory.player;
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        if (!(heldItem.getItem() instanceof ItemBeeDictionary)) {
+            throw new IllegalStateException(
+                    "Apiarist Database menu opened without a valid bee database item."
+            );
+        }
+
+        Window window = Window.createWithMenu(
+                APIARIST_DATABASE.get(),
+                containerId,
+                () -> new WindowApiaristDatabase(player, Dist.CLIENT, data > 0)
+        );
         return window.getContainer();
     }
 
