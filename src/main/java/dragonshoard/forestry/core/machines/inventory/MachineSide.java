@@ -63,7 +63,7 @@ public class MachineSide {
         for (Direction side : sortedSides) {
             String localized = Translator.translateToLocal(
             		Constants.FORESTRY_LANG_PREFIX +
-                    "side." + side.getName()
+                    ".side." + side.getName()
             );
 
             if (!firstSide) {
