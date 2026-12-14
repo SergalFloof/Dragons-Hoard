@@ -114,7 +114,7 @@ public class WindowSplicer extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.adv_machine.splicer"
+                "forestry.machine.adv_machine.splicer"
         );
     }
 
