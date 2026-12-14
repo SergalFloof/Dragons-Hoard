@@ -207,6 +207,10 @@ public class Machine implements INbtReadable,
     @Override
     public void markDirty() {
         this.queuedInventoryUpdate = true;
+
+        // Mark the block entity's chunk dirty immediately so machine
+        // component changes are included in the next world save.
+        this.tile.setChanged();
     }
 
     public void onUpdate() {
