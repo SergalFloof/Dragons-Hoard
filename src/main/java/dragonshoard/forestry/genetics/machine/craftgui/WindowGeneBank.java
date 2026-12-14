@@ -271,12 +271,12 @@ public class WindowGeneBank extends WindowMachine {
 
     @Override
     protected String getModId() {
-        return Genetics.instance.getModId();
+        return Constants.ASSETS;
     }
 
     @Override
     protected String getBackgroundTextureName() {
-        return "GeneBank";
+        return "gene_bank";
     }
 
     public boolean isMaster() {
