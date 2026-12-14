@@ -15,7 +15,7 @@ public class TankSlot extends BaseSlot<FluidStack> {
 
     @Deprecated
     public TankSlot(int index, String name, int capacity) {
-        this(index, new ResourceLocation("dragonshoard", "forestry.gui.tank." + name), capacity);
+        this(index, new ResourceLocation("dragonshoard", "gui.tank." + name), capacity);
     }
 
     public TankSlot(int index, ResourceLocation name, int capacity) {
@@ -60,8 +60,7 @@ public class TankSlot extends BaseSlot<FluidStack> {
 
         if (validator != null) {
             return Translator.translateToLocalFormatted(
-            		"dragonshoard.forestry." +
-                    "gui.tank.validated",
+            		"dragonshoard.gui.tank.validated",
                     validator.getTooltip()
             );
         }
