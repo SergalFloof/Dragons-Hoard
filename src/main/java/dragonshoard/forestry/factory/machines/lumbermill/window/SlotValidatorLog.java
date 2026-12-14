@@ -1,5 +1,6 @@
-
 package dragonshoard.forestry.factory.machines.lumbermill.window;
+
+import java.util.function.Supplier;
 
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
@@ -10,15 +11,16 @@ import net.minecraft.world.level.Level;
 
 public class SlotValidatorLog extends SlotValidator {
 
-    private final Level world;
+    private final Supplier<Level> worldSupplier;
 
-    public SlotValidatorLog(final Level world) {
+    public SlotValidatorLog(final Supplier<Level> worldSupplier) {
         super(ManagerMachine.getSpriteBlock());
-        this.world = world;
+        this.worldSupplier = worldSupplier;
     }
 
     @Override
     public boolean isValid(final ItemStack itemStack) {
+        final Level world = worldSupplier.get();
         final ItemStack plank =
                 LumbermillRecipeManager.getPlankProduct(itemStack, world);
 
