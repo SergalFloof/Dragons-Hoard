@@ -5,9 +5,14 @@ import java.util.List;
 
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
-import dragonshoard.forestry.api.core.gui.IGuiItem;
-import dragonshoard.forestry.genetics.Genetics;
-import dragonshoard.forestry.genetics.core.GeneticsGUI;
+import dragonshoard.forestry.core.gui.GuiHandler;
+import dragonshoard.forestry.core.gui.IGuiHandlerItem;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.apiculture.genetics.gui.database.WindowApiaristDatabase;
+import dragonshoard.forestry.registration.MenuRegistry;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import javax.annotation.Nullable;
 import dragonshoard.forestry.registration.ItemRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -22,7 +27,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ItemBeeDictionary extends Item
-        implements IGuiItem, IItemModelRegister {
+        implements IGuiHandlerItem, IItemModelRegister {
 
     public ItemBeeDictionary() {
         super(new Item.Properties().stacksTo(1));
@@ -61,7 +66,9 @@ public class ItemBeeDictionary extends Item
             InteractionHand hand
     ) {
         ItemStack stack = player.getItemInHand(hand);
-        openGuiOnRightClick(stack, level, player);
+        if (!level.isClientSide) {
+            GuiHandler.openGui(player, this, isMaster(stack) ? 1 : 0);
+        }
 
         return InteractionResultHolder.sidedSuccess(
                 stack,
@@ -70,24 +77,41 @@ public class ItemBeeDictionary extends Item
     }
 
     @Override
-    public void openGuiOnRightClick(
-            ItemStack stack,
-            Level world,
-            Player player
+    @OnlyIn(Dist.CLIENT)
+    @Nullable
+    public Screen getGui(Player player, ItemStack heldItem, int data) {
+        return null;
+    }
+
+    @Override
+    @Nullable
+    public AbstractContainerMenu getContainer(Player player, ItemStack heldItem, int data) {
+        return getContainer(0, player, heldItem, data);
+    }
+
+    @Override
+    @Nullable
+    public AbstractContainerMenu getContainer(
+            int containerId,
+            Player player,
+            ItemStack heldItem,
+            int data
     ) {
-        if (world.isClientSide) {
-            return;
+        if (heldItem.getItem() != this) {
+            return null;
         }
 
-        GeneticsGUI gui = isMaster(stack)
-                ? GeneticsGUI.APIARIST_DATABASE_MASTER
-                : GeneticsGUI.APIARIST_DATABASE;
-
-        Genetics.proxy.openGui(
-                gui,
-                player,
-                player.blockPosition()
+        Window window = Window.createWithMenu(
+                MenuRegistry.APIARIST_DATABASE.get(),
+                containerId,
+                () -> new WindowApiaristDatabase(
+                        player,
+                        Dist.DEDICATED_SERVER,
+                        data > 0
+                )
         );
+        window.initialiseServer();
+        return window.getContainer();
     }
 
     @Override
