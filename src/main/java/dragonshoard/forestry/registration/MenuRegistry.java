@@ -20,6 +20,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.botany.gui.BotanyGUI;
+import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.core.circuits.ContainerSolderingIron;
 import dragonshoard.forestry.core.gui.ContainerAlyzer;
 import dragonshoard.forestry.core.gui.ContainerEscritoire;
@@ -178,6 +179,9 @@ public final class MenuRegistry {
 
     public static final RegistryObject<MenuType<ContainerCraftGUI>> BOTANY_MACHINE =
             register("botany_machine", MenuRegistry::createBotanyMachine);
+
+    public static final RegistryObject<MenuType<ContainerCraftGUI>> GENETICS_MACHINE =
+            register("genetics_machine", MenuRegistry::createGeneticsMachine);
 
     private static <T extends BlockEntity> T getTile(Inventory inv, FriendlyByteBuf buf, Class<T> type) {
         BlockPos pos = buf.readBlockPos();
@@ -508,6 +512,54 @@ public final class MenuRegistry {
         if (window == null) {
             throw new IllegalStateException(
                     "Could not create Botany GUI: " + guiTypes[guiId]
+            );
+        }
+
+        return window.getContainer();
+    }
+
+    private static ContainerCraftGUI createGeneticsMachine(
+            int containerId,
+            Inventory playerInventory,
+            FriendlyByteBuf buffer
+    ) {
+        BlockPos pos = buffer.readBlockPos();
+        int guiId = buffer.readVarInt();
+
+        GeneticsGUI[] guiTypes = GeneticsGUI.values();
+
+        if (guiId < 0 || guiId >= guiTypes.length) {
+            throw new IllegalStateException(
+                    "Invalid Genetics GUI ID: " + guiId
+            );
+        }
+
+        Player player = playerInventory.player;
+        Level world = player.level();
+        BlockEntity blockEntity = world.getBlockEntity(pos);
+
+        if (!(blockEntity instanceof TileEntityMachine)) {
+            throw new IllegalStateException(
+                    "Expected a Forestry Genetics machine at " + pos
+            );
+        }
+
+        Window window = Window.createWithMenu(
+                GENETICS_MACHINE.get(),
+                containerId,
+                () -> guiTypes[guiId].getWindow(
+                        player,
+                        world,
+                        pos.getX(),
+                        pos.getY(),
+                        pos.getZ(),
+                        world.isClientSide ? Dist.CLIENT : Dist.DEDICATED_SERVER
+                )
+        );
+
+        if (window == null) {
+            throw new IllegalStateException(
+                    "Could not create Genetics GUI: " + guiTypes[guiId]
             );
         }
 
