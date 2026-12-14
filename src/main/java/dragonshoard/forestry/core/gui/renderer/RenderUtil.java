@@ -123,6 +123,21 @@ public final class RenderUtil {
             return;
         }
 
+        // A full sprite needs no clipping. In particular, avoid creating
+        // a scissor rectangle from widget-local coordinates while the GUI
+        // pose stack is translated to the widget's position.
+        if (top == 0 && right == 0) {
+            graphics.blit(
+                    (int) xCoord,
+                    (int) yCoord,
+                    (int) zLevel,
+                    16,
+                    16,
+                    sprite
+            );
+            return;
+        }
+
         graphics.enableScissor(
                 (int) xCoord,
                 (int) (yCoord + top),
