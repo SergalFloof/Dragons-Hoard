@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.genetics.machine.inoculator;
+package dragonshoard.forestry.forestry.machine.inoculator;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
@@ -150,7 +150,7 @@ public class WindowInoculator extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.inoculator"
+                "forestry.machine.inoculator"
         );
     }
 
