@@ -25,7 +25,7 @@ public class ContainerAlvearyHatchery
                     tile,
                     InventoryAlvearyHatchery.SLOT_LARVAE[i],
                     43 + i * 18,
-                    30
+                    35
             ));
         }
     }
