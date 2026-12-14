@@ -84,7 +84,7 @@ public abstract class MachinePackage {
 
     public final String getInformation() {
         return Translator.translateToLocal(
-                this.group.getModId()
+                Constants.FORESTRY_LANG_PREFIX
                         + '.'
                         + this.group.getShortUID()
                         + '.'
