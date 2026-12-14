@@ -4,11 +4,11 @@ package dragonshoard.forestry.factory.machines.brewery;
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.factory.gui.FactoryGUI;
 import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
-import dragonshoard.forestry.factory.machines.brewery.window.SlotValidatorBreweryGrain;
-import dragonshoard.forestry.factory.machines.brewery.window.SlotValidatorBreweryIngredient;
-import dragonshoard.forestry.factory.machines.brewery.window.SlotValidatorBreweryYeast;
-import dragonshoard.forestry.factory.machines.brewery.window.TankValidatorFermentInput;
-import dragonshoard.forestry.factory.machines.brewery.window.TankValidatorFermentOutput;
+import dragonshoard.forestry.core.machines.ManagerMachine;
+import dragonshoard.forestry.core.machines.inventory.SlotValidator;
+import dragonshoard.forestry.core.machines.inventory.TankValidator;
+import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
@@ -52,7 +52,11 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
                         "gui.slot.grain"
                 )
         )) {
-            slot.setValidator(new SlotValidatorBreweryGrain());
+            slot.setValidator(new SlotValidator.Custom(
+                    BreweryRecipeManager::isValidGrain,
+                    Translator.translateToLocal("dragonshoard.forestry.machine.brewery.tooltips.slot.grain"),
+                    ManagerMachine.getSpriteBlock()
+            ));
             slot.setType(InventorySlot.Type.Recipe);
         }
 
@@ -71,7 +75,11 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
                 getSlotRL("yeast")
         );
 
-        yeast.setValidator(new SlotValidatorBreweryYeast());
+        yeast.setValidator(new SlotValidator.Custom(
+                BreweryRecipeManager::isValidYeast,
+                Translator.translateToLocal("dragonshoard.forestry.machine.brewery.tooltips.slot.yeast"),
+                ManagerMachine.getSpriteBlock()
+        ));
         yeast.setType(InventorySlot.Type.Recipe);
 
         final InventorySlot ingredient = inventory.addSlot(
@@ -79,7 +87,11 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
                 getSlotRL("ingredient")
         );
 
-        ingredient.setValidator(new SlotValidatorBreweryIngredient());
+        ingredient.setValidator(new SlotValidator.Custom(
+                BreweryRecipeManager::isValidIngredient,
+                Translator.translateToLocal("dragonshoard.forestry.machine.brewery.tooltips.slot.ingredient"),
+                ManagerMachine.getSpriteBlock()
+        ));
         ingredient.setType(InventorySlot.Type.Recipe);
 
         final ComponentTankContainer tanks =
@@ -91,7 +103,10 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
                 5000
         );
 
-        input.setValidator(new TankValidatorFermentInput());
+        input.setValidator(new TankValidator.Custom(
+                BreweryRecipeManager::isValidInputLiquid,
+                Translator.translateToLocal("dragonshoard.forestry.machine.brewery.tooltips.tank.fermentable")
+        ));
         input.forbidExtraction();
 
         final TankSlot output = tanks.addTank(
@@ -100,7 +115,10 @@ public class BreweryMachine extends FactoryMachine.PackageFactoryMachine
                 5000
         );
 
-        output.setValidator(new TankValidatorFermentOutput());
+        output.setValidator(new TankValidator.Custom(
+                BreweryRecipeManager::isValidOutputLiquid,
+                Translator.translateToLocal("dragonshoard.forestry.machine.brewery.tooltips.tank.fermented")
+        ));
         output.setReadOnly();
 
         new ComponentPowerReceptor(machine);
