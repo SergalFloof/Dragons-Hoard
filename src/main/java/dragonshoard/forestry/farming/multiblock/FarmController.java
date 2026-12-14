@@ -148,6 +148,17 @@ public class FarmController extends RectangularMultiblockControllerBase
     }
 
     @Override
+    public void onTankContentsChanged() {
+        // Farm controller data is serialized by each multiblock part's
+        // multiblock logic, so dirty every connected part after tank changes.
+        for (IMultiblockComponent part : connectedParts) {
+            if (part instanceof net.minecraft.world.level.block.entity.BlockEntity blockEntity) {
+                blockEntity.setChanged();
+            }
+        }
+    }
+
+    @Override
     public void onAttachedPartWithMultiblockData(
             IMultiblockComponent part,
             CompoundTag data) {
