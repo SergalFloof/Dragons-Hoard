@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
