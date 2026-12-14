@@ -203,9 +203,14 @@ public class ProxyClient extends ProxyCommon {
 		TextureManagerForestry.initDefaultSprites();
 		TextureManagerForestry.getInstance().registerSprites();
 
-		// Forestry saplings use crossed planes with transparent pixels.
+		// Forestry saplings and Botany flowers use crossed planes
+		// with transparent pixels and must render in the cutout layer.
 		ItemBlockRenderTypes.setRenderLayer(
 				BlockRegistration.SAPLING_GE.get(),
+				RenderType.cutout()
+				);
+		ItemBlockRenderTypes.setRenderLayer(
+				BlockRegistration.BOTANY_FLOWER.get(),
 				RenderType.cutout()
 				);
 	}
