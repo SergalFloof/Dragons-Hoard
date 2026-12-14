@@ -1,11 +1,17 @@
 package dragonshoard.forestry.botany.items;
 
 
-import dragonshoard.forestry.api.core.gui.IGuiItem;
-import dragonshoard.forestry.botany.Botany;
-import dragonshoard.forestry.botany.gui.BotanyGUI;
+import dragonshoard.forestry.core.gui.GuiHandler;
+import dragonshoard.forestry.core.gui.IGuiHandlerItem;
+import dragonshoard.forestry.core.gui.minecraft.Window;
+import dragonshoard.forestry.botany.gui.database.WindowBotanistDatabase;
+import dragonshoard.forestry.registration.MenuRegistry;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import javax.annotation.Nullable;
 import dragonshoard.forestry.botany.modules.ModuleDatabase;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -13,7 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class ItemDatabaseBotany extends ItemBotany implements IGuiItem {
+public class ItemDatabaseBotany extends ItemBotany implements IGuiHandlerItem {
 
     private static final String MASTER_TAG = "Master";
 
@@ -48,7 +54,7 @@ public class ItemDatabaseBotany extends ItemBotany implements IGuiItem {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide) {
-            openGuiOnRightClick(stack, level, player);
+            GuiHandler.openGui(player, this, isMaster(stack) ? 1 : 0);
         }
 
         return InteractionResultHolder.sidedSuccess(
@@ -58,26 +64,29 @@ public class ItemDatabaseBotany extends ItemBotany implements IGuiItem {
     }
 
     @Override
-    public void openGuiOnRightClick(
-            ItemStack itemStack,
-            Level world,
-            Player player
-    ) {
-        BlockPos pos = player.blockPosition();
+    @OnlyIn(Dist.CLIENT)
+    @Nullable
+    public Screen getGui(Player player, ItemStack heldItem, int data) {
+        return null;
+    }
 
-        if (isMaster(itemStack)) {
-            Botany.proxy.openGui(
-                    BotanyGUI.DATABASE_MASTER,
-                    player,
-                    pos
-            );
-        } else {
-            Botany.proxy.openGui(
-                    BotanyGUI.DATABASE,
-                    player,
-                    pos
-            );
-        }
+    @Override
+    @Nullable
+    public AbstractContainerMenu getContainer(Player player, ItemStack heldItem, int data) {
+        return getContainer(0, player, heldItem, data);
+    }
+
+    @Override
+    @Nullable
+    public AbstractContainerMenu getContainer(int containerId, Player player, ItemStack heldItem, int data) {
+        if (heldItem.getItem() != this) return null;
+        Window window = Window.createWithMenu(
+                MenuRegistry.BOTANY_DATABASE.get(),
+                containerId,
+                () -> new WindowBotanistDatabase(player, Dist.DEDICATED_SERVER, data > 0)
+        );
+        window.initialiseServer();
+        return window.getContainer();
     }
 
     @Override
