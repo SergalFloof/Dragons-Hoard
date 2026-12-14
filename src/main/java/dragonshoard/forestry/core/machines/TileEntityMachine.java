@@ -89,12 +89,10 @@ implements IInventorySlots {
     public void load(CompoundTag tag) {
         super.load(tag);
 
-        if (!tag.contains("sync", CompoundTag.TAG_COMPOUND)) {
-            initializeMachineFromNBT(tag);
+        initializeMachineFromNBT(tag);
 
-            if (machine != null) {
-                machine.readFromNBT(tag);
-            }
+        if (machine != null) {
+            machine.readFromNBT(tag);
         }
     }
 
