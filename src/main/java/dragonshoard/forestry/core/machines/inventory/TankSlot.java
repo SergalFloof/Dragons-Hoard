@@ -12,6 +12,7 @@ import javax.annotation.Nullable;
 public class TankSlot extends BaseSlot<FluidStack> {
 
     private final FluidTank tank;
+    private final Runnable changeListener;
 
     @Deprecated
     public TankSlot(int index, String name, int capacity) {
@@ -19,8 +20,23 @@ public class TankSlot extends BaseSlot<FluidStack> {
     }
 
     public TankSlot(int index, ResourceLocation name, int capacity) {
+        this(index, name, capacity, () -> { });
+    }
+
+    public TankSlot(
+            int index,
+            ResourceLocation name,
+            int capacity,
+            Runnable changeListener
+    ) {
         super(index, name);
-        this.tank = new FluidTank(capacity);
+        this.changeListener = changeListener;
+        this.tank = new FluidTank(capacity) {
+            @Override
+            protected void onContentsChanged() {
+                TankSlot.this.changeListener.run();
+            }
+        };
     }
 
     @Override
