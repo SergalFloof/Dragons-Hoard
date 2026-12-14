@@ -1,7 +1,6 @@
 package dragonshoard.forestry.botany.gui;
 
 
-import dragonshoard.forestry.botany.gui.database.WindowBotanistDatabase;
 import dragonshoard.forestry.core.gui.IGUID;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.design.gui.WindowDesigner;
@@ -14,8 +13,6 @@ import net.minecraft.world.Container;
 import net.minecraftforge.api.distmarker.Dist;
 
 public enum BotanyGUI implements IGUID {
-    DATABASE,
-    DATABASE_MASTER,
     TILEWORKER;
 
     @Override
