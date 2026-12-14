@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.genetics.machine.polymeriser;
+package dragonshoard.forestry.forestry.machine.polymeriser;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;
@@ -133,7 +133,7 @@ public class WindowPolymeriser extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.polymeriser"
+                "forestry.machine.polymeriser"
         );
     }
 
