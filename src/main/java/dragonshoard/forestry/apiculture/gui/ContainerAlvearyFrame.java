@@ -23,7 +23,7 @@ public class ContainerAlvearyFrame extends ContainerTile<TileAlvearyFrame> {
                 tile,
                 InventoryAlvearyFrame.SLOT_FRAME,
                 79,
-                30
+                35
         ));
     }
 }
