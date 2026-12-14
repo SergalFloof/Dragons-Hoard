@@ -207,7 +207,7 @@ public class GuiCraftGUI extends AbstractContainerScreen<ContainerCraftGUI> {
             tooltipTextWidth = Math.max(tooltipTextWidth, textLineWidth);
         }
 
-        if (!containsItemRender) {
+        if (!containsItemRender && !itemStack.isEmpty()) {
             graphics.renderTooltip(
                 font,
                 itemStack,
