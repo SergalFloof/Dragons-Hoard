@@ -363,7 +363,7 @@ public class BlockFlower extends Block implements EntityBlock, IColoredBlock {
         return List.of();
     }
 
-    private void updateStateFromTile(
+    public void updateStateFromTile(
             Level level,
             BlockPos pos,
             TileEntityFlower flower) {
