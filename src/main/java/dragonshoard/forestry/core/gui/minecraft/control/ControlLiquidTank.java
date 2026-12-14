@@ -185,11 +185,18 @@ public class ControlLiquidTank extends Control implements ITooltip {
             );
         }
 
-        // GuiGraphics applies the active pose transform to scissor
-        // coordinates. This widget is already translated by TextureRenderer,
-        // so use widget-local coordinates here rather than absolute position.
+        // Unlike normal GUI blits, GuiGraphics scissor rectangles are
+        // specified in screen coordinates. Use the widget's absolute
+        // position so the fill is clipped to the visible tank interior.
+        Point absolutePosition = new Point(
+                this.getAbsolutePosition().xPos(),
+                this.getAbsolutePosition().yPos()
+        );
+
         Area scissorArea = new Area(
-                limited.pos().add(new Point(0, yOffset)),
+                limited.pos().add(absolutePosition).add(
+                        new Point(0, yOffset)
+                ),
                 limited.size().sub(new Point(0, yOffset))
         );
 
