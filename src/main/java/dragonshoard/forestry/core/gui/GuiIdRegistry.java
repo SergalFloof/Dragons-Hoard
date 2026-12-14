@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import dragonshoard.forestry.apiculture.items.ItemHabitatLocator;
+import dragonshoard.forestry.apiculture.items.ItemBeeDictionary;
 import dragonshoard.forestry.apiculture.items.ItemImprinter;
 import dragonshoard.forestry.apiculture.multiblock.TileAlveary;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyHygroregulator;
