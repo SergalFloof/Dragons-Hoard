@@ -4,7 +4,7 @@ package dragonshoard.forestry.core.integration.jei.multifence;
 import dragonshoard.forestry.decor.multifence.FenceDescription;
 import dragonshoard.forestry.decor.multifence.FenceType;
 import dragonshoard.forestry.decor.multifence.MultiFenceManager;
-import dragonshoard.forestry.decor.multifence.MultiFenceRecipePattern;
+import dragonshoard.forestry.decor.multifence.MultiFenceRecipePattern;\nimport dragonshoard.forestry.core.integration.jei.multifence.MultiFenceRecipeCategory;
 
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.recipe.IFocus;
@@ -42,14 +42,14 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
                 if (isPlank || description != null
                         && (!description.getFenceType().isEmbossed()
                         || !description.getFenceType().isSolid())) {
-                    return Collections.singletonList(RecipeTypes.CRAFTING);
+                    return Collections.singletonList(MultiFenceRecipeCategory.RECIPE_TYPE);
                 }
 
                 return Collections.emptyList();
 
             case OUTPUT:
                 if (description != null) {
-                    return Collections.singletonList(RecipeTypes.CRAFTING);
+                    return Collections.singletonList(MultiFenceRecipeCategory.RECIPE_TYPE);
                 }
 
                 return Collections.emptyList();
@@ -64,7 +64,7 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
             IRecipeCategory<T> recipeCategory,
             IFocus<V> focus
     ) {
-        if (!recipeCategory.getRecipeType().equals(RecipeTypes.CRAFTING)) {
+        if (!recipeCategory.getRecipeType().equals(MultiFenceRecipeCategory.RECIPE_TYPE)) {
             return Collections.emptyList();
         }
 
@@ -79,7 +79,7 @@ public class MultiFenceRecipeRegistryPlugin implements IRecipeManagerPlugin {
 
     @Override
     public <T> List<T> getRecipes(IRecipeCategory<T> recipeCategory) {
-        if (!recipeCategory.getRecipeType().equals(RecipeTypes.CRAFTING)) {
+        if (!recipeCategory.getRecipeType().equals(MultiFenceRecipeCategory.RECIPE_TYPE)) {
             return Collections.emptyList();
         }
 
