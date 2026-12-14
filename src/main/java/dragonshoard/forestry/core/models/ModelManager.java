@@ -24,7 +24,6 @@ import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
-import dragonshoard.forestry.botany.models.StateMapperFlower;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.debug.BotanyModelDebug;
@@ -350,37 +349,8 @@ public class ModelManager implements IModelManager {
         customModels.add(entry);
     }
 
-    private void registerFlowerStateModels(
-            Map<ResourceLocation, BakedModel> models
-    ) {
-        Block block = BlockRegistration.BOTANY_FLOWER.get();
-        StateMapperFlower mapper = new StateMapperFlower();
-
-        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-            ModelResourceLocation mappedLocation =
-                    mapper.getModelResourceLocation(state);
-
-            BakedModel model = models.get(mappedLocation);
-
-            if (model == null) {
-                LOGGER.error(
-                        "Missing flower model: {} for state {}",
-                        mappedLocation,
-                        state
-                );
-                continue;
-            }
-
-            ModelResourceLocation actualLocation =
-                    BlockModelShaper.stateToModelLocation(state);
-
-            models.put(actualLocation, model);
-        }
-    }
-
     public void onBakeModels(ModelEvent.ModifyBakingResult event) {
         var models = event.getModels();
-        registerFlowerStateModels(models);
 
         BotanyModelDebug.log("========== MODEL BAKE EVENT STARTED ==========");
         BotanyModelDebug.log("Registered item model entries: "
