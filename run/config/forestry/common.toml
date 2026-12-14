@@ -54,7 +54,6 @@
 	# [default: true]
 	bronze = true
 
-
 [genetics]
 
 	[genetics.pollinate]
