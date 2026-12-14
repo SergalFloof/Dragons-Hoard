@@ -434,6 +434,10 @@ public class Forestry {
 				        (menu, inventory, title) -> menu.getWindow().getGui()
 				);
 				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
+				        MenuRegistry.APIARIST_DATABASE.get(),
+				        (menu, inventory, title) -> menu.getWindow().getGui()
+				);
+				MenuScreens.<ContainerCraftGUI, GuiCraftGUI>register(
 				        MenuRegistry.LEPIDOPTERIST_DATABASE.get(),
 				        (menu, inventory, title) -> menu.getWindow().getGui()
 				);
