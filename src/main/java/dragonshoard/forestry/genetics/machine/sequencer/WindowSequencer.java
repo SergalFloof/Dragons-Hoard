@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.genetics.machine.sequencer;
+package dragonshoard.forestry.forestry.machine.sequencer;
 
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.controls.ControlText;
@@ -50,7 +50,7 @@ public class WindowSequencer extends WindowMachine {
                     ChatFormatting.DARK_GRAY
                             + String.format(
                                     Translator.translateToLocal(
-                                            "genetics.machine.sequencer.texts.sequenced.by"
+                                            "forestry.machine.sequencer.texts.sequenced.by"
                                     ),
                                     nbt.getString("username")
                             )
@@ -101,7 +101,7 @@ public class WindowSequencer extends WindowMachine {
                 new Area(0, y, this.getWidth(), 12),
                 ChatFormatting.DARK_GRAY
                         + Translator.translateToLocal(
-                                "genetics.machine.sequencer.texts.userless"
+                                "forestry.machine.sequencer.texts.userless"
                         ),
                 TextJustification.MIDDLE_CENTER
         );
@@ -135,7 +135,7 @@ public class WindowSequencer extends WindowMachine {
     @Override
     public String getTitle() {
         return Translator.translateToLocal(
-                "genetics.machine.sequencer"
+                "forestry.machine.sequencer"
         );
     }
 
