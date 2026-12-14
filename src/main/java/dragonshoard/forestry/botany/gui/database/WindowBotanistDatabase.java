@@ -117,12 +117,12 @@ public class WindowBotanistDatabase extends WindowAbstractDatabase {
 
     @Override
     protected String getModId() {
-        return Botany.instance.getModId();
+        return Constants.ASSETS;
     }
 
     @Override
     protected String getBackgroundTextureName() {
-        return "FlowerDatabase";
+        return "flower_database";
     }
 
     enum FlowerMode implements IDatabaseMode {
