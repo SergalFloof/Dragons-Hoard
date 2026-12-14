@@ -13,8 +13,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraftforge.api.distmarker.Dist;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.genetics.Genetics;
-import dragonshoard.forestry.genetics.core.GeneticsGUI;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResultHolder;
@@ -23,7 +21,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class ItemDatabase extends Item implements IGuiHandlerItem, IItemModelRegister {
