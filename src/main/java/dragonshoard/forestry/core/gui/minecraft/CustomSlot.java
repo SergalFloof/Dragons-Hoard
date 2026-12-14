@@ -19,8 +19,21 @@ public class CustomSlot extends Slot {
 
     @Override
     public boolean mayPlace(final ItemStack stack) {
-        return !stack.isEmpty()
-                && this.container.canPlaceItem(this.getSlotIndex(), stack);
+        if (stack.isEmpty()) {
+            return false;
+        }
+
+        // Machine GUI slots must validate against the actual machine slot.
+        // This avoids relying on a Container wrapper to forward validation
+        // to the machine component.
+        final InventorySlot inventorySlot = this.getInventorySlot();
+
+        if (inventorySlot != null) {
+            return !inventorySlot.isReadOnly()
+                    && inventorySlot.isValid(stack);
+        }
+
+        return this.container.canPlaceItem(this.getSlotIndex(), stack);
     }
 
     @Nullable
