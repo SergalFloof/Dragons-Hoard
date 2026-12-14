@@ -36,7 +36,7 @@ public class PowerInterface implements INbtReadable, INbtWritable {
     public int useEnergy(int amount, boolean simulate) {
         int removed = Math.min(this.getEnergy(), amount);
 
-        if (simulate) {
+        if (!simulate) {
             this.energy -= removed;
         }
 
