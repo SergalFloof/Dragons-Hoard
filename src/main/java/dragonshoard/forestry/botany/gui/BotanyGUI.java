@@ -24,8 +24,6 @@ public enum BotanyGUI implements IGUID {
             int z,
             Dist side
     ) {
-        Window window = null;
-
         BlockEntity blockEntity = level.getBlockEntity(new BlockPos(x, y, z));
 
         Container inventory = null;
@@ -33,21 +31,6 @@ public enum BotanyGUI implements IGUID {
             inventory = container;
         }
 
-        switch (this) {
-            case DATABASE:
-            case DATABASE_MASTER:
-                window = WindowBotanistDatabase.create(
-                        player,
-                        side,
-                        this != DATABASE
-                );
-                break;
-
-            case TILEWORKER:
-                window = WindowDesigner.create(player, inventory, side);
-                break;
-        }
-
-        return window;
+        return WindowDesigner.create(player, inventory, side);
     }
 }
