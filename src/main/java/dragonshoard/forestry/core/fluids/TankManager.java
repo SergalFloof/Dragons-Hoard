@@ -351,6 +351,12 @@ public class TankManager implements ITankManager, ITankUpdateHandler,
 
     @Override
     public void updateTankLevels(StandardTank tank) {
+        // FluidTank mutations must dirty the owning block entity even when
+        // the tile has no tank renderer or its visual level did not change.
+        if (tile instanceof BlockEntity blockEntity) {
+            blockEntity.setChanged();
+        }
+
         updateTankLevels(tank, true);
     }
 
