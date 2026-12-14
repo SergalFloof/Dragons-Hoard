@@ -17,7 +17,8 @@ public class ContainerAlvearyStimulator
             Inventory playerInventory,
             TileAlvearyStimulator tile) {
 
-        super(menuType, containerId, tile, playerInventory, 8, 87);
+        super(menuType, containerId, tile);
+        addPlayerInventory(playerInventory, 8, 62, 121);
 
         addSlot(new SlotFiltered(
                 tile,
