@@ -4555,5 +4555,17 @@
   "genetics.machine.adv_machine.splicer.tooltips.slots.serum": "Serum",
   "genetics.machine.lab_machine.analyser.tooltips.slots.unanalysed": "Unanalysed Individual",
   "genetics.machine.lab_machine.acclimatiser.tooltips.slots.acclimatising": "Individual to Acclimatise",
-  "genetics.machine.lab_machine.genepool": "Genetics Gene Pool"
+  "genetics.machine.lab_machine.genepool": "Genetics Gene Pool",
+  "dragonshoard.forestry.machine.nursery.info": "The Nursery grows saplings and other plantable items using the resources supplied to it.",
+  "dragonshoard.forestry.machine.tileworker.info": "The Tileworker creates patterned ceramic tiles.",
+  "dragonshoard.forestry.machine.isolator.info": "The Isolator extracts genetic material from individuals for use in genetic engineering.",
+  "dragonshoard.forestry.machine.sequencer.info": "The Sequencer reads and records genetic sequences from individuals.",
+  "dragonshoard.forestry.machine.polymeriser.info": "The Polymeriser combines genetic material into usable sequences.",
+  "dragonshoard.forestry.machine.inoculator.info": "The Inoculator applies genetic material to an individual to introduce new traits.",
+  "dragonshoard.forestry.machine.lab_machine.lab_machine.info": "The Genetics Laboratory provides a shared interface for operating its connected genetics machines.",
+  "dragonshoard.forestry.machine.lab_machine.analyser.info": "The Analyser examines individuals and reveals their genetic information.",
+  "dragonshoard.forestry.machine.lab_machine.incubator.info": "The Incubator hatches genetic specimens and develops them into individuals.",
+  "dragonshoard.forestry.machine.lab_machine.genepool.info": "The Genepool stores and processes genetic material for use by genetics machines.",
+  "dragonshoard.forestry.machine.lab_machine.acclimatiser.info": "The Acclimatiser prepares individuals to survive in a different climate.",
+  "dragonshoard.forestry.machine.adv_machine.splicer.info": "The Splicer combines genetic material from multiple individuals to create a new genetic sequence."
 }
