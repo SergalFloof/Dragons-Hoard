@@ -4550,5 +4550,7 @@
   "genetics.gui.analyst.climate.hum": "Humidity Tolerance",
   "genetics.gui.analyst.climate.biomes": "Suitable Biomes",
   "for.gui.database.tab.products.name": "Products",
-  "for.gui.database.tab.mutations.name": "Mutations"
+  "for.gui.database.tab.mutations.name": "Mutations",
+  "genetics.machine.adv_machine.splicer.tooltips.slots.individual": "Individual",
+  "genetics.machine.adv_machine.splicer.tooltips.slots.serum": "Serum"
 }
