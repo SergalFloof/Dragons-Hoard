@@ -47,14 +47,6 @@ public class GuiAlvearyMutator
 
         super.renderBg(graphics, partialTick, mouseX, mouseY);
 
-        graphics.drawCenteredString(
-                font,
-                Component.translatable("dragonshoard.forestry.gui.alveary.mutagens"),
-                leftPos + imageWidth / 2,
-                topPos + 52,
-                0x555555
-        );
-
         var mutagens = AlvearyMutationHandler.getMutagens();
         int width = mutagens.size() * 18;
         int x = (imageWidth - width) / 2;
@@ -72,6 +64,18 @@ public class GuiAlvearyMutator
             int mouseY) {
 
         super.renderLabels(graphics, mouseX, mouseY);
+
+        Component mutagensLabel = Component.translatable(
+                "dragonshoard.forestry.gui.alveary.mutagens"
+        );
+        graphics.drawString(
+                font,
+                mutagensLabel,
+                (imageWidth - font.width(mutagensLabel)) / 2,
+                52,
+                0x555555,
+                false
+        );
 
         var mutagens = AlvearyMutationHandler.getMutagens();
         int width = mutagens.size() * 18;
