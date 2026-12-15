@@ -36,7 +36,8 @@ public class FruitPressLogic extends ComponentProcessSetCost implements IProcess
 		}
 		FluidStack fluidOutputTank = this.getUtil().getFluid(FruitPressMachine.TANK_OUTPUT);
 		FluidStack recipeOutput = FruitPressRecipeManager.getOutput(this.getUtil().getStack(FruitPressMachine.SLOT_CURRENT));
-		if (fluidOutputTank != null && !fluidOutputTank.isFluidEqual(recipeOutput)) {
+		if (fluidOutputTank != null && !fluidOutputTank.isEmpty()
+                && !fluidOutputTank.isFluidEqual(recipeOutput)) {
 			return new ErrorState(MachineErrorCode.TANK_DIFFRENT_FLUID, FruitPressMachine.TANK_OUTPUT);
 		}
 		return super.canProgress();
