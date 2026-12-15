@@ -9,7 +9,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.storage.IBackpackFilterConfigurable;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
@@ -83,7 +83,7 @@ public class BackpackFilter implements IBackpackFilterConfigurable {
 
         int damage = itemStack.getDamageValue();
 
-        if (damage != ItemStackUtil.WILDCARD_VALUE) {
+        if (damage != CoreItemStackUtil.WILDCARD_VALUE) {
             String specificItem = itemName + ':' + damage;
 
             if (rejectedItemStacks.contains(specificItem)) {

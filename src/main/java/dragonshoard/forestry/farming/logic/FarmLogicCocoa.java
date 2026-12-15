@@ -17,7 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;
@@ -133,12 +133,12 @@ public class FarmLogicCocoa extends FarmLogicSoil {
 
                     if ((z == 0 && !state.isAir())
                             || (z > 0 && isAcceptedSoil(state))
-                            || !BlockUtil.isBreakableBlock(state, level, location)) {
+                            || !CoreBlockUtil.isBreakableBlock(state, level, location)) {
                         continue;
                     }
 
-                    if (!BlockUtil.isReplaceableBlock(state, level, location)) {
-                        BlockUtil.getBlockDrops(level, location)
+                    if (!CoreBlockUtil.isReplaceableBlock(state, level, location)) {
+                        CoreBlockUtil.getBlockDrops(level, location)
                                 .forEach(farmHousing::addPendingProduce);
 
                         level.removeBlock(location, false);

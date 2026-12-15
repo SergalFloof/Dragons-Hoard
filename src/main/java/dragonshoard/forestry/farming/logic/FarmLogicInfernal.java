@@ -9,13 +9,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
-import dragonshoard.forestry.core.utils.BlockUtil;
 
 public class FarmLogicInfernal extends FarmLogicHomogeneous {
 
@@ -97,7 +96,7 @@ public class FarmLogicInfernal extends FarmLogicHomogeneous {
             BlockState blockState = level.getBlockState(position);
 
             if (!blockState.isAir()
-                    && !BlockUtil.isReplaceableBlock(blockState, level, position)) {
+                    && !CoreBlockUtil.isReplaceableBlock(blockState, level, position)) {
                 continue;
             }
 

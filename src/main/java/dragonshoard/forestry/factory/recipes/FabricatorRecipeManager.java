@@ -12,7 +12,7 @@ import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 import net.minecraft.core.NonNullList;
 
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.recipes.IFabricatorManager;
 import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
 import dragonshoard.forestry.core.recipes.RecipePair;
@@ -73,7 +73,7 @@ public class FabricatorRecipeManager implements IFabricatorManager {
 
     public static boolean isPlan(ItemStack plan) {
         for (IFabricatorRecipe recipe : recipes) {
-            if (ItemStackUtil.isIdenticalItemIgnoreCaps(recipe.getPlan(), plan)) {
+            if (CoreItemStackUtil.isIdenticalItemIgnoreCaps(recipe.getPlan(), plan)) {
                 return true;
             }
         }
@@ -102,7 +102,7 @@ public class FabricatorRecipeManager implements IFabricatorManager {
         }
 
         return recipes.stream()
-                .filter(recipe -> ItemStackUtil.isIdenticalItem(
+                .filter(recipe -> CoreItemStackUtil.isIdenticalItem(
                         itemStack,
                         recipe.getRecipeOutput()
                 ))

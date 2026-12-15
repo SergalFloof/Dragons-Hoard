@@ -9,6 +9,7 @@ import java.util.Map;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -20,7 +21,6 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.apiculture.ModuleApiculture;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
@@ -88,7 +88,7 @@ public abstract class AlleleSpecies extends Allele implements IAlleleSpeciesBuil
 		}
 
 		for (Map.Entry<ItemStack, Float> entry : getRoot().getResearchCatalysts().entrySet()) {
-			if (ItemStackUtil.isIdenticalItem(entry.getKey(), itemstack)) {
+			if (CoreItemStackUtil.isIdenticalItem(entry.getKey(), itemstack)) {
 				return entry.getValue();
 			}
 		}

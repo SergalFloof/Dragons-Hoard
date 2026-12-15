@@ -17,8 +17,7 @@ import net.minecraftforge.fluids.FluidActionResult;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 
 public final class FluidHelper {
 
@@ -162,7 +161,7 @@ public final class FluidHelper {
         if (moveToOutput) {
             if (!output.isEmpty()
                     && (output.getCount() >= output.getMaxStackSize()
-                    || !ItemStackUtil.areItemStacksEqualIgnoreCount(filled, output))) {
+                    || !CoreItemStackUtil.areItemStacksEqualIgnoreCount(filled, output))) {
                 return FillStatus.NO_SPACE;
             }
         } else if (input.getCount() > 1) {
@@ -292,7 +291,7 @@ public final class FluidHelper {
 
         boolean hasSpace = output.isEmpty()
                 || drainedSimulated.isEmpty()
-                || (ItemStackUtil.isIdenticalItem(output, drainedSimulated)
+                || (CoreItemStackUtil.isIdenticalItem(output, drainedSimulated)
                 && output.getCount() + drainedSimulated.getCount()
                 <= output.getMaxStackSize());
 

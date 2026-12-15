@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.recipes.IMoistenerManager;
 import dragonshoard.forestry.api.recipes.IMoistenerRecipe;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
@@ -27,7 +27,7 @@ public class MoistenerRecipeManager implements IMoistenerManager {
 		}
 
 		for (IMoistenerRecipe rec : recipes) {
-			if (ItemStackUtil.isIdenticalItem(resource, rec.getResource())) {
+			if (CoreItemStackUtil.isIdenticalItem(resource, rec.getResource())) {
 				return true;
 			}
 		}

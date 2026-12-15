@@ -8,6 +8,7 @@ import java.util.Random;
 import javax.annotation.Nullable;
 
 import net.minecraft.world.item.ItemStack;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemForestry;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemHoneyComb extends ItemForestry implements IColoredItem {
@@ -29,7 +29,7 @@ public class ItemHoneyComb extends ItemForestry implements IColoredItem {
     ) {
         if (speciesRoot != null) {
             ItemStack researchStack = new ItemStack(this);
-            researchStack.setDamageValue(ItemStackUtil.WILDCARD_VALUE);
+            researchStack.setDamageValue(CoreItemStackUtil.WILDCARD_VALUE);
             speciesRoot.setResearchSuitability(
                     researchStack,
                     RESEARCH_SUITABILITY

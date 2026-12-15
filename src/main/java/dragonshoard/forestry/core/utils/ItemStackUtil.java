@@ -8,6 +8,7 @@ import java.util.Random;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.core.util.Stack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -24,45 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class ItemStackUtil {
-    public static final int WILDCARD_VALUE = 32767;
 
-    /**
-     * Compares item identity, legacy damage/metadata, and components.
-     * The legacy wildcard value matches any damage value for the same item.
-     */
-    public static boolean isIdenticalItem(ItemStack lhs, ItemStack rhs) {
-        if (lhs == rhs) {
-            return true;
-        }
-        if (lhs.isEmpty() || rhs.isEmpty()) {
-            return false;
-        }
-        if (lhs.getItem() != rhs.getItem()) {
-            return false;
-        }
-        if (lhs.getDamageValue() != WILDCARD_VALUE
-                && lhs.getDamageValue() != rhs.getDamageValue()) {
-            return false;
-        }
-        return ItemStack.isSameItemSameTags(lhs, rhs);
-    }
-
-    public static boolean isIdenticalItemIgnoreCaps(ItemStack lhs, ItemStack rhs) {
-        if (lhs == rhs) {
-            return true;
-        }
-        if (lhs.isEmpty() || rhs.isEmpty() || lhs.getItem() != rhs.getItem()) {
-            return false;
-        }
-        if (lhs.getDamageValue() != WILDCARD_VALUE
-                && lhs.getDamageValue() != rhs.getDamageValue()) {
-            return false;
-        }
-
-        CompoundTag leftTag = lhs.getTag();
-        CompoundTag rightTag = rhs.getTag();
-        return leftTag == null ? rightTag == null : leftTag.equals(rightTag);
-    }
 
     @Nullable
     public static String getItemNameFromRegistryAsString(Item item) {
@@ -82,7 +45,7 @@ public abstract class ItemStackUtil {
         }
 
         int damage = itemStack.getDamageValue();
-        return damage != WILDCARD_VALUE ? itemName + ':' + damage : itemName;
+        return damage != CoreItemStackUtil.WILDCARD_VALUE ? itemName + ':' + damage : itemName;
     }
 
     /**
@@ -168,7 +131,7 @@ public abstract class ItemStackUtil {
 
     public static boolean containsItemStack(Iterable<ItemStack> list, ItemStack itemStack) {
         for (ItemStack listStack : list) {
-            if (isIdenticalItem(listStack, itemStack)) {
+            if (CoreItemStackUtil.isIdenticalItem(listStack, itemStack)) {
                 return true;
             }
         }
@@ -256,7 +219,7 @@ public abstract class ItemStackUtil {
         }
 
         for (int i = 0; i < set1.size(); i++) {
-            if (!isIdenticalItem(set1.get(i), set2.get(i))) {
+            if (!CoreItemStackUtil.isIdenticalItem(set1.get(i), set2.get(i))) {
                 return false;
             }
         }
@@ -269,7 +232,7 @@ public abstract class ItemStackUtil {
             return false;
         }
 
-        if (base.getDamageValue() != WILDCARD_VALUE
+        if (base.getDamageValue() != CoreItemStackUtil.WILDCARD_VALUE
                 && base.getDamageValue() != comparison.getDamageValue()) {
             return false;
         }
@@ -327,7 +290,7 @@ public abstract class ItemStackUtil {
             return true;
         }
 
-        return base.getDamageValue() == WILDCARD_VALUE
+        return base.getDamageValue() == CoreItemStackUtil.WILDCARD_VALUE
                 || base.getDamageValue() == comparison.getDamageValue();
     }
 
@@ -451,46 +414,4 @@ public abstract class ItemStackUtil {
         Item item = stack.getItem();
         return item == null ? null : new ItemStack(item, 1);
     }
-
-    /**
-     * Compares item stacks while ignoring count.
-     */
-    public static boolean areItemStacksEqualIgnoreCount(ItemStack a, ItemStack b) {
-        if (a.isEmpty() || b.isEmpty()) {
-            return a.isEmpty() && b.isEmpty();
-        }
-
-        return ItemStack.isSameItemSameTags(a, b);
-    }
-    
-
-/**
- * Compares two stacks using the requested damage and NBT matching rules.
- *
- * Damage is only compared for items that can be depleted.
- * Count is ignored.
- */
-public static boolean isItemEqual(
-        ItemStack a,
-        ItemStack b,
-        boolean matchDamage,
-        boolean matchNBT
-) {
-    if (a.isEmpty() || b.isEmpty()) {
-        return false;
-    }
-
-    if (a.getItem() != b.getItem()) {
-        return false;
-    }
-
-    if (matchDamage
-            && a.getItem().canBeDepleted()
-            && a.getDamageValue() != b.getDamageValue()) {
-        return false;
-    }
-
-    return !matchNBT || ItemStack.isSameItemSameTags(a, b);
-}
-
 }

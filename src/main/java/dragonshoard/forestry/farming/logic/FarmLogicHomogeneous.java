@@ -6,7 +6,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
@@ -98,7 +98,7 @@ public abstract class FarmLogicHomogeneous extends FarmLogicSoil {
 
                 BlockState soilState = level.getBlockState(position);
 
-                if (!BlockUtil.isBreakableBlock(soilState, level, position)
+                if (!CoreBlockUtil.isBreakableBlock(soilState, level, position)
                         || isAcceptedSoil(soilState)) {
                     continue;
                 }
@@ -109,7 +109,7 @@ public abstract class FarmLogicHomogeneous extends FarmLogicSoil {
                     break;
                 }
 
-                for (ItemStack stack : BlockUtil.getBlockDrops(level, position)) {
+                for (ItemStack stack : CoreBlockUtil.getBlockDrops(level, position)) {
                     farmHousing.addPendingProduce(stack);
                 }
 

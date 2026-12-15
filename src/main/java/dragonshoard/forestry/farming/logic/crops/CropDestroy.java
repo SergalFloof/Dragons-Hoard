@@ -12,10 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class CropDestroy extends Crop {
@@ -82,7 +81,7 @@ public class CropDestroy extends Crop {
         while (dropIterator.hasNext()) {
             ItemStack next = dropIterator.next();
 
-            if (!removedSeed && ItemStackUtil.isIdenticalItem(next, germling)) {
+            if (!removedSeed && CoreItemStackUtil.isIdenticalItem(next, germling)) {
                 next.shrink(1);
 
                 if (next.isEmpty()) {
