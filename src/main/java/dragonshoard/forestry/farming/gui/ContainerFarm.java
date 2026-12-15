@@ -1,14 +1,11 @@
 package dragonshoard.forestry.farming.gui;
 
-import java.util.List;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
-
-import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.core.gui.ContainerSocketed;
 import dragonshoard.forestry.core.gui.slots.SlotFiltered;
 import dragonshoard.forestry.core.gui.slots.SlotLiquidIn;
@@ -124,7 +121,7 @@ public class ContainerFarm extends ContainerSocketed<TileFarm> {
         sendPacketToListeners(new PacketGuiUpdate(tile));
 
         FluidStack currentFluid = tile.getTankManager().getFluidInTank(0);
-        if (!FluidHelper.areFluidStacksEqual(currentFluid, previousTankFluid)) {
+        if (!CoreFluidUtil.areFluidStacksEqual(currentFluid, previousTankFluid)) {
             previousTankFluid = currentFluid.copy();
 
             if (tile.getLevel() != null && !tile.getLevel().isClientSide) {

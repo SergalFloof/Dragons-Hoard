@@ -7,8 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import dragonshoard.forestry.core.fluids.FluidHelper;
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
 import dragonshoard.forestry.factory.tiles.TileBottler;
 
@@ -28,7 +27,7 @@ public class InventoryBottler extends InventoryAdapterTile<TileBottler> {
     @Override
     public boolean canSlotAccept(int slotIndex, ItemStack itemStack) {
         if (slotIndex == SLOT_INPUT_EMPTY_CONTAINER) {
-            return FluidHelper.isFillableContainerWithRoom(itemStack);
+            return CoreFluidUtil.isFillableContainerWithRoom(itemStack);
         }
 
         if (slotIndex == SLOT_INPUT_FULL_CONTAINER) {

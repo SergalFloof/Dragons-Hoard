@@ -6,6 +6,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.Direction;
 
 import net.minecraftforge.fluids.FluidStack;
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.fluids.TankManager;
@@ -30,11 +31,11 @@ public class InventorySqueezer extends InventoryAdapterTile<TileSqueezer> {
 	@Override
 	public boolean canSlotAccept(int slotIndex, ItemStack itemStack) {
 		if (slotIndex == SLOT_CAN_INPUT) {
-			return FluidHelper.isFillableEmptyContainer(itemStack);
+			return CoreFluidUtil.isFillableEmptyContainer(itemStack);
 		}
 
 		if (slotIndex >= SLOT_RESOURCE_1 && slotIndex < SLOT_RESOURCE_1 + SLOTS_RESOURCE_COUNT) {
-			if (FluidHelper.isFillableEmptyContainer(itemStack)) {
+			if (CoreFluidUtil.isFillableEmptyContainer(itemStack)) {
 				return false;
 			}
 

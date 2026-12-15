@@ -23,7 +23,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
@@ -190,7 +190,7 @@ public class TileBottler extends TilePowered
                 for (Direction direction : Direction.values()) {
                     canDump.put(
                             direction,
-                            FluidHelper.canAcceptFluid(
+                            CoreFluidUtil.canAcceptFluid(
                                     level,
                                     getBlockPos().relative(direction),
                                     direction.getOpposite(),
