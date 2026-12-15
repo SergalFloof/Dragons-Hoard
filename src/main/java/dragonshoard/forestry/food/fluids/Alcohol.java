@@ -169,6 +169,8 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 )
                 .setPlaceHandler(container ->
                         container == EnumContainerType.GLASS
+                                || (this == Ale
+                                && container == EnumContainerType.CAN)
                 );
 
         this.cocktailLiquid = new CocktailLiquid(this.type, abv);
