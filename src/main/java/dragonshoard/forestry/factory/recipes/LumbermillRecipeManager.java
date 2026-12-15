@@ -1,4 +1,3 @@
-
 package dragonshoard.forestry.factory.recipes;
 
 import com.google.common.collect.ArrayListMultimap;
@@ -14,10 +13,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -47,7 +48,14 @@ public class LumbermillRecipeManager implements ILumbermillManager {
         }
 
         if (isLogItem(logStack)) {
-            return getRecipeWithPlanksOutput(logStack.copy(), world);
+            final ItemStack recipeResult =
+                    getRecipeWithPlanksOutput(logStack.copy(), world);
+
+            if (!recipeResult.isEmpty()) {
+                return recipeResult;
+            }
+
+            return getVanillaPlankProduct(logStack);
         }
 
         return ItemStack.EMPTY;
@@ -62,6 +70,63 @@ public class LumbermillRecipeManager implements ILumbermillManager {
                 && stack.getItem() instanceof BlockItem blockItem
                 && blockItem.getBlock() instanceof RotatedPillarBlock;
     }
+
+    /**
+     * Fallback for vanilla wood blocks in case the world's crafting recipe
+     * manager does not return the corresponding log-to-planks recipe.
+     */
+    private static ItemStack getVanillaPlankProduct(final ItemStack logStack) {
+        if (logStack.isEmpty()
+                || !(logStack.getItem() instanceof BlockItem blockItem)) {
+            return ItemStack.EMPTY;
+        }
+
+        final Block inputBlock = blockItem.getBlock();
+
+        final Block[][] woodTypes = {
+                {Blocks.OAK_LOG, Blocks.OAK_WOOD,
+                        Blocks.STRIPPED_OAK_LOG, Blocks.STRIPPED_OAK_WOOD,
+                        Blocks.OAK_PLANKS},
+                {Blocks.SPRUCE_LOG, Blocks.SPRUCE_WOOD,
+                        Blocks.STRIPPED_SPRUCE_LOG, Blocks.STRIPPED_SPRUCE_WOOD,
+                        Blocks.SPRUCE_PLANKS},
+                {Blocks.BIRCH_LOG, Blocks.BIRCH_WOOD,
+                        Blocks.STRIPPED_BIRCH_LOG, Blocks.STRIPPED_BIRCH_WOOD,
+                        Blocks.BIRCH_PLANKS},
+                {Blocks.JUNGLE_LOG, Blocks.JUNGLE_WOOD,
+                        Blocks.STRIPPED_JUNGLE_LOG, Blocks.STRIPPED_JUNGLE_WOOD,
+                        Blocks.JUNGLE_PLANKS},
+                {Blocks.ACACIA_LOG, Blocks.ACACIA_WOOD,
+                        Blocks.STRIPPED_ACACIA_LOG, Blocks.STRIPPED_ACACIA_WOOD,
+                        Blocks.ACACIA_PLANKS},
+                {Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_WOOD,
+                        Blocks.STRIPPED_DARK_OAK_LOG, Blocks.STRIPPED_DARK_OAK_WOOD,
+                        Blocks.DARK_OAK_PLANKS},
+                {Blocks.MANGROVE_LOG, Blocks.MANGROVE_WOOD,
+                        Blocks.STRIPPED_MANGROVE_LOG, Blocks.STRIPPED_MANGROVE_WOOD,
+                        Blocks.MANGROVE_PLANKS},
+                {Blocks.CHERRY_LOG, Blocks.CHERRY_WOOD,
+                        Blocks.STRIPPED_CHERRY_LOG, Blocks.STRIPPED_CHERRY_WOOD,
+                        Blocks.CHERRY_PLANKS},
+                {Blocks.CRIMSON_STEM, Blocks.CRIMSON_HYPHAE,
+                        Blocks.STRIPPED_CRIMSON_STEM, Blocks.STRIPPED_CRIMSON_HYPHAE,
+                        Blocks.CRIMSON_PLANKS},
+                {Blocks.WARPED_STEM, Blocks.WARPED_HYPHAE,
+                        Blocks.STRIPPED_WARPED_STEM, Blocks.STRIPPED_WARPED_HYPHAE,
+                        Blocks.WARPED_PLANKS}
+        };
+
+        for (final Block[] woodType : woodTypes) {
+            for (int i = 0; i < woodType.length - 1; ++i) {
+                if (inputBlock == woodType[i]) {
+                    return new ItemStack(woodType[4], 4);
+                }
+            }
+        }
+
+        return ItemStack.EMPTY;
+    }
+
     public static ItemStack getRecipeWithPlanksOutput(
             final ItemStack logStack,
             @Nullable final Level world
