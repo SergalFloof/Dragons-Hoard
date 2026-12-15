@@ -65,6 +65,25 @@ public class FruitPressRecipeManager implements IFruitPressManager {
         return true;
     }
 
+    /** Returns the active fruit press recipe inputs for slot diagnostics. */
+    public static String describeRecipes() {
+        StringBuilder description = new StringBuilder();
+        description.append("count=").append(recipes.size());
+
+        for (IFruitPressRecipe recipe : recipes.values()) {
+            ItemStack input = recipe.getInput();
+            description.append("; input=")
+                    .append(input.getItem())
+                    .append(", fruit=")
+                    .append(input.getItem() instanceof ItemFruit
+                            ? ItemFruit.getFruit(input).getSerializedName()
+                            : "not-a-forestry-fruit")
+                    .append(", tag=")
+                    .append(input.getTag());
+        }
+
+        return description.toString();
+    }
     public void addRecipe(
             final ItemStack stack,
             final FluidStack fluid
