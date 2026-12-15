@@ -82,7 +82,7 @@ public abstract class ComponentProcessIndefinate extends MachineComponent
         this.getPower().getInterface().useEnergy(
                 PowerSystem.RF,
                 this.getEnergyPerTick(),
-                true
+                false
         );
     }
 
