@@ -60,6 +60,7 @@ import dragonshoard.forestry.core.utils.DamageSourceForestry;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.core.util.TickHelper;
 
 public class TileHive extends BlockEntity
@@ -292,7 +293,7 @@ public class TileHive extends BlockEntity
         if (canHarvest) {
             for (ItemStack beeStack : CoreInventoryUtil.getStacks(contained)) {
                 if (!beeStack.isEmpty()) {
-                    ItemStackUtil.dropItemStackAsEntity(
+                    CoreItemStackUtil.dropItemStackAsEntity(
                             beeStack,
                             level,
                             pos

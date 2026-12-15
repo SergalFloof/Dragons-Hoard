@@ -30,7 +30,7 @@ import com.mojang.authlib.GameProfile;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.items.ItemHandlerHelper;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -42,7 +42,6 @@ import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class BlockForestryLeaves extends BlockAbstractLeaves
@@ -200,7 +199,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
                                 EnumFlutterType.CATERPILLAR
                         );
 
-                ItemStackUtil.dropItemStackAsEntity(butterfly, level, pos);
+                CoreItemStackUtil.dropItemStackAsEntity(butterfly, level, pos);
                 leaves.setCaterpillar(null);
             }
 

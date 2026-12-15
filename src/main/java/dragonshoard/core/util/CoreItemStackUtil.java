@@ -6,13 +6,16 @@ import java.util.Random;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -262,5 +265,36 @@ public final class CoreItemStackUtil {
     private static ItemStack getItemStack(Stack stack) {
         Item item = stack.getItem();
         return item == null ? null : new ItemStack(item, 1);
+    }
+    
+    public static void dropItemStackAsEntity(
+            ItemStack items, Level level, double x, double y, double z) {
+        dropItemStackAsEntity(items, level, x, y, z, 10);
+    }
+
+    public static void dropItemStackAsEntity(
+            ItemStack items, Level level, BlockPos pos) {
+        dropItemStackAsEntity(items, level, pos.getX(), pos.getY(), pos.getZ(), 10);
+    }
+
+    public static void dropItemStackAsEntity(
+            ItemStack items,
+            Level level,
+            double x,
+            double y,
+            double z,
+            int delayForPickup) {
+        if (items.isEmpty() || level.isClientSide) {
+            return;
+        }
+
+        float spread = 0.7F;
+        double dx = level.random.nextFloat() * spread + (1.0F - spread) * 0.5D;
+        double dy = level.random.nextFloat() * spread + (1.0F - spread) * 0.5D;
+        double dz = level.random.nextFloat() * spread + (1.0F - spread) * 0.5D;
+
+        ItemEntity entity = new ItemEntity(level, x + dx, y + dy, z + dz, items.copy());
+        entity.setPickUpDelay(delayForPickup);
+        level.addFreshEntity(entity);
     }
 }

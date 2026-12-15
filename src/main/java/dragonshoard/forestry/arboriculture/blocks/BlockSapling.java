@@ -31,7 +31,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -41,7 +41,6 @@ import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.models.IItemModelProvider;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class BlockSapling extends BlockTreeContainer
 implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
@@ -241,7 +240,7 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
         ItemStack drop = getDrop(level, pos);
 
         if (!drop.isEmpty()) {
-            ItemStackUtil.dropItemStackAsEntity(drop, level, pos);
+            CoreItemStackUtil.dropItemStackAsEntity(drop, level, pos);
         }
     }
 

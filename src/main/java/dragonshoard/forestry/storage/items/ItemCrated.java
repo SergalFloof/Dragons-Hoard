@@ -14,10 +14,9 @@ import net.minecraft.world.level.Level;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemForestry;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class ItemCrated extends ItemForestry implements IColoredItem {
 
@@ -58,7 +57,7 @@ public class ItemCrated extends ItemForestry implements IColoredItem {
             ItemStack dropStack = contained.copy();
             dropStack.setCount(9);
 
-            ItemStackUtil.dropItemStackAsEntity(
+            CoreItemStackUtil.dropItemStackAsEntity(
                     dropStack,
                     level,
                     player.getX(),

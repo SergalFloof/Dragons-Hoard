@@ -36,7 +36,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.core.IToolScoop;
@@ -52,7 +52,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
 import dragonshoard.forestry.api.lepidopterology.IButterflyRoot;
 import dragonshoard.forestry.api.lepidopterology.IEntityButterfly;
 import dragonshoard.forestry.api.lepidopterology.ILepidopteristTracker;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.lepidopterology.genetics.Butterfly;
 
@@ -460,7 +459,7 @@ public class EntityButterfly extends PathfinderMob implements IEntityButterfly {
                         contained.copy(), EnumFlutterType.BUTTERFLY);
 
                 tracker.registerCatch(contained);
-                ItemStackUtil.dropItemStackAsEntity(
+                CoreItemStackUtil.dropItemStackAsEntity(
                         itemStack, level(), getX(), getY(), getZ());
                 discard();
             } else {
@@ -481,7 +480,7 @@ public class EntityButterfly extends PathfinderMob implements IEntityButterfly {
         super.dropCustomDeathLoot(damageSource, lootingLevel, recentlyHit);
 
         for (ItemStack stack : contained.getLootDrop(this, recentlyHit, lootingLevel)) {
-            ItemStackUtil.dropItemStackAsEntity(
+            CoreItemStackUtil.dropItemStackAsEntity(
                     stack, level(), getX(), getY(), getZ());
         }
 
@@ -492,7 +491,7 @@ public class EntityButterfly extends PathfinderMob implements IEntityButterfly {
             if (root != null) {
                 ItemStack pollenStack = root.getMemberStack(
                         currentPollen, EnumGermlingType.POLLEN);
-                ItemStackUtil.dropItemStackAsEntity(
+                CoreItemStackUtil.dropItemStackAsEntity(
                         pollenStack, level(), getX(), getY(), getZ());
             }
         }
