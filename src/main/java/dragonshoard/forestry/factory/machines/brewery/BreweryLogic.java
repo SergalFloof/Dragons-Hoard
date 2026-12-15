@@ -104,7 +104,7 @@ public class BreweryLogic extends ComponentProcessSetCost
         final FluidStack outputFluid =
                 this.getUtil().getFluid(BreweryMachine.TANK_OUTPUT);
 
-        if (outputFluid != null) {
+        if (outputFluid != null && !outputFluid.isEmpty()) {
             final FluidStack craftingOutputFluid =
                     BreweryRecipeManager.getOutput(this.currentCrafting);
 
