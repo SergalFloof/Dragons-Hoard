@@ -1,6 +1,9 @@
 package dragonshoard.forestry.core.gui.minecraft;
 
 import dragonshoard.forestry.core.debug.SlotValidationDebug;
+import dragonshoard.forestry.core.items.ItemFruit;
+import dragonshoard.forestry.api.recipes.RecipeManagers;
+import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.IInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
@@ -52,6 +55,16 @@ public class CustomSlot extends Slot {
                                 + ", validator=" + validatorName
                                 + ", validatorAccepts=" + validatorAccepts
                                 + ", result=" + accepted
+                                + (stack.getItem() instanceof ItemFruit
+                                        ? ", fruitVariant=" + ItemFruit.getFruit(stack).getSerializedName()
+                                                + ", fruitTag=" + stack.getTag()
+                                                + ", fruitPressManager="
+                                                + (RecipeManagers.fruitPressManager == null
+                                                        ? "null"
+                                                        : RecipeManagers.fruitPressManager.getClass().getName())
+                                                + ", fruitPressRecipes="
+                                                + FruitPressRecipeManager.describeRecipes()
+                                        : "")
                 );
             }
 
