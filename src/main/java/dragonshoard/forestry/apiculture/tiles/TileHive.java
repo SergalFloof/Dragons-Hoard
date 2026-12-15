@@ -60,7 +60,7 @@ import dragonshoard.forestry.core.utils.DamageSourceForestry;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public class TileHive extends BlockEntity
         implements IHiveTile, IActivatable, IBeeHousing {

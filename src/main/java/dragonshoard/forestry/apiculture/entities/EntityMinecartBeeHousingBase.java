@@ -38,7 +38,7 @@ import dragonshoard.forestry.core.owner.IOwnerHandler;
 import dragonshoard.forestry.core.owner.OwnerHandler;
 import dragonshoard.forestry.core.tiles.IClimatised;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public abstract class EntityMinecartBeeHousingBase
         extends EntityMinecartContainerForestry

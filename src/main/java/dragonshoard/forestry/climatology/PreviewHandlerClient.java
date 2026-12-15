@@ -29,7 +29,7 @@ import dragonshoard.forestry.api.climate.ClimateCapabilities;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import dragonshoard.forestry.core.config.Constants;

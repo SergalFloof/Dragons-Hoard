@@ -38,7 +38,7 @@ import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.packets.PacketTileStream;
 import dragonshoard.forestry.core.utils.NBTUtilForestry;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public abstract class TileForestry extends BlockEntity
 implements IStreamable, IErrorLogicSource, Container,
