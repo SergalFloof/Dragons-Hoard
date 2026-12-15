@@ -8,6 +8,7 @@ import com.google.common.collect.Multimap;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressManager;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressRecipe;
 import dragonshoard.forestry.factory.machines.fruitpress.recipes.FruitPressRecipe;
+import dragonshoard.forestry.core.items.ItemFruit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -36,16 +37,32 @@ public class FruitPressRecipeManager implements IFruitPressManager {
         final Item item = itemStack.getItem();
 
         for (final IFruitPressRecipe recipe : recipes.get(item)) {
-            if (ItemStack.isSameItem(
-                    itemStack,
-                    recipe.getInput()
-            
-            )) {
+            if (matchesInput(itemStack, recipe.getInput())) {
                 return recipe.getOutput();
             }
         }
 
         return null;
+    }
+
+    /**
+     * Forestry fruits share one Item and store their individual variant in NBT.
+     * Compare the variant rather than treating every fruit stack as identical.
+     */
+    private static boolean matchesInput(
+            final ItemStack candidate,
+            final ItemStack recipeInput
+    ) {
+        if (candidate.isEmpty() || recipeInput.isEmpty()
+                || candidate.getItem() != recipeInput.getItem()) {
+            return false;
+        }
+
+        if (candidate.getItem() instanceof ItemFruit) {
+            return ItemFruit.getFruit(candidate) == ItemFruit.getFruit(recipeInput);
+        }
+
+        return true;
     }
 
     public void addRecipe(
