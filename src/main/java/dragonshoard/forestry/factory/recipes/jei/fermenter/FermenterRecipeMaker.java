@@ -7,7 +7,7 @@ import java.util.Collection;
 import dragonshoard.forestry.api.recipes.IFermenterRecipe;
 import dragonshoard.forestry.api.recipes.IVariableFermentable;
 import dragonshoard.forestry.api.recipes.RecipeManagers;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.runtime.IIngredientManager;
 import net.minecraft.core.registries.Registries;
@@ -39,7 +39,7 @@ public final class FermenterRecipeMaker {
             }
 
             String oreName = recipe.getResourceOreName();
-            ResourceLocation tagId = ItemStackUtil.getLegacyOreTag(oreName);
+            ResourceLocation tagId = LegacyOreTagUtil.getLegacyOreTag(oreName);
             if (tagId == null) {
                 continue;
             }

@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 import dragonshoard.forestry.api.storage.IBackpackFilterConfigurable;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 
 public class BackpackFilter implements IBackpackFilterConfigurable {
 
@@ -118,7 +119,7 @@ public class BackpackFilter implements IBackpackFilterConfigurable {
 
         // Support legacy OreDictionary names where a modern tag mapping exists.
         if (location == null && !tagId.contains(":")) {
-            location = ItemStackUtil.getLegacyOreTag(tagId);
+            location = LegacyOreTagUtil.getLegacyOreTag(tagId);
         }
 
         return location;

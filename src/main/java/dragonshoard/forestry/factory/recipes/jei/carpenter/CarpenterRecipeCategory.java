@@ -6,7 +6,7 @@ import java.util.List;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -89,7 +89,7 @@ public class CarpenterRecipeCategory extends ForestryRecipeCategory<CarpenterRec
                     String oreName = oreDicts.get(index);
                     if (oreName != null && !oreName.isEmpty()) {
                         ResourceLocation tagId =
-                                ItemStackUtil.getLegacyOreTag(oreName);
+                        		LegacyOreTagUtil.getLegacyOreTag(oreName);
                         if (tagId != null) {
                             TagKey<Item> tag =
                                     TagKey.create(Registries.ITEM, tagId);

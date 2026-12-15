@@ -36,6 +36,7 @@ import net.minecraftforge.fml.common.Mod;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.ShapedRecipeCustom;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,
@@ -241,7 +242,7 @@ public final class LegacyRecipeRegistry {
     private static Ingredient ingredientForTag(String legacyName) {
 
         ResourceLocation tagId =
-                ItemStackUtil.getLegacyOreTag(legacyName);
+        		LegacyOreTagUtil.getLegacyOreTag(legacyName);
 
         if (tagId == null) {
             throw new IllegalArgumentException(

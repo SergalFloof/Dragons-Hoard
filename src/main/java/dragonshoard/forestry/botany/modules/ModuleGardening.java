@@ -44,7 +44,7 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.ItemMisc;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.registration.ItemRegistration;
@@ -271,7 +271,7 @@ public class ModuleGardening extends BlankForestryModule {
 
 		// Modern replacement for the old OreDictionary "dustSulfur".
 		ResourceLocation sulfurTagId =
-				ItemStackUtil.getLegacyOreTag("dustSulfur");
+				LegacyOreTagUtil.getLegacyOreTag("dustSulfur");
 
 		if (sulfurTagId != null) {
 			TagKey<Item> sulfurTag = TagKey.create(

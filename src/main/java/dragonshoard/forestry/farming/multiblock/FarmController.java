@@ -32,7 +32,7 @@ import net.minecraft.world.level.material.Fluids;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.util.CorePlayerUtil;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.CircuitSocketType;
 import dragonshoard.forestry.api.circuits.ICircuitBoard;
@@ -794,7 +794,7 @@ public class FarmController extends RectangularMultiblockControllerBase
             Level level,
             BlockPos pos) {
 
-        Player player = PlayerUtil.getFakePlayer(
+        Player player = CorePlayerUtil.getFakePlayer(
                 level,
                 getOwnerHandler().getOwner()
         );
