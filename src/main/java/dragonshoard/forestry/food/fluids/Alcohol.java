@@ -1,4 +1,3 @@
-
 package dragonshoard.forestry.food.fluids;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -130,7 +129,7 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
     Rye("mash.rye", 10836007, 0.9, 0.05F),
     Corn("mash.corn", 13411364, 0.9, 0.05F);
 
-	private final List<IFluidDefinition> fermentationLiquid;
+    private final List<IFluidDefinition> fermentationLiquid;
     private final FluidType type;
     private String fermentationSolid;
     private final CocktailLiquid cocktailLiquid;
@@ -159,17 +158,17 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 .setTransparency(transparency)
                 .setTextures(
                         new ResourceLocation(
-                        		Constants.ASSETS,
+                                Constants.ASSETS,
                                 "block/liquids/liquid"
                         ),
                         new ResourceLocation(
-                        		Constants.ASSETS,
+                                Constants.ASSETS,
                                 "block/liquids/liquid"
                         )
                 )
                 .setPlaceHandler(container ->
                         container == EnumContainerType.GLASS
-                                || (this == Ale
+                                || (this.name().equals("Ale")
                                 && container == EnumContainerType.CAN)
                 );
 
