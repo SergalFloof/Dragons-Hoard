@@ -17,7 +17,6 @@ import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 
 public abstract class FarmLogicWatered extends FarmLogicSoil {
 
@@ -192,7 +191,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
             return false;
         }
 
-        if (!BlockUtil.setBlockWithPlaceSound(level, position, ground)) {
+        if (!CoreBlockUtil.setBlockWithPlaceSound(level, position, ground)) {
             return false;
         }
 
@@ -220,7 +219,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
             CoreBlockUtil.getBlockDrops(level, position)
                     .forEach(farmHousing::addPendingProduce);
 
-            BlockUtil.setBlockWithPlaceSound(
+            CoreBlockUtil.setBlockWithPlaceSound(
                     level,
                     position,
                     Blocks.WATER.defaultBlockState());
@@ -229,7 +228,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
             return true;
 
         } else if (status == WaterStatus.ICE) {
-            BlockUtil.setBlockWithPlaceSound(
+            CoreBlockUtil.setBlockWithPlaceSound(
                     level,
                     waterPair.getValue(),
                     Blocks.WATER.defaultBlockState());

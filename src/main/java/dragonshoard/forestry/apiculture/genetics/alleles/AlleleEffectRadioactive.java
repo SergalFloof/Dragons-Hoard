@@ -12,6 +12,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -20,7 +21,6 @@ import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.blocks.BlockAlveary;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
 
 public class AlleleEffectRadioactive extends AlleleEffectThrottled {
@@ -132,7 +132,7 @@ public class AlleleEffectRadioactive extends AlleleEffectThrottled {
                 continue;
             }
 
-            BlockUtil.setBlockToAirWithSound(level, pos, blockState);
+            CoreBlockUtil.setBlockToAirWithSound(level, pos, blockState);
             break;
         }
 

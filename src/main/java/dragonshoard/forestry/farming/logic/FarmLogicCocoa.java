@@ -24,7 +24,6 @@ import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.farming.logic.farmables.FarmableCocoa;
 
 public class FarmLogicCocoa extends FarmLogicSoil {
@@ -203,7 +202,7 @@ public class FarmLogicCocoa extends FarmLogicSoil {
             return false;
         }
 
-        if (!BlockUtil.setBlockWithPlaceSound(level, position, ground)) {
+        if (!CoreBlockUtil.setBlockWithPlaceSound(level, position, ground)) {
             return false;
         }
 

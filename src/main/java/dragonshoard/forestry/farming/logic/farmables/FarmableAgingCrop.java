@@ -12,11 +12,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.farming.logic.crops.CropDestroy;
 
 /**
@@ -153,7 +152,7 @@ public class FarmableAgingCrop implements IFarmable {
         BlockState plantedState = cropBlock.defaultBlockState()
                 .setValue(ageProperty, 0);
 
-        return BlockUtil.setBlockWithPlaceSound(level, pos, plantedState);
+        return CoreBlockUtil.setBlockWithPlaceSound(level, pos, plantedState);
     }
 
     @Override

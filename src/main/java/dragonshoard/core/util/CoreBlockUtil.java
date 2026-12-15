@@ -8,9 +8,11 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -203,5 +205,134 @@ public final class CoreBlockUtil {
         }
 
         return mutablePos.above();
+    }
+    
+    public static boolean setBlockWithPlaceSound(
+            Level level,
+            BlockPos pos,
+            BlockState blockState) {
+
+        if (level.setBlock(pos, blockState, Block.UPDATE_ALL)) {
+            playBlockSound(level, pos, blockState, false);
+            return true;
+        }
+
+        return false;
+    }
+
+    public static boolean setBlockWithBreakSound(
+            Level level,
+            BlockPos pos,
+            BlockState blockState,
+            BlockState oldState) {
+
+        if (level.setBlock(pos, blockState, Block.UPDATE_ALL)) {
+            playBlockBreakEffect(level, pos, oldState);
+            return true;
+        }
+
+        return false;
+    }
+    
+    private static void playBlockSound(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            boolean breaking) {
+
+        SoundType sound = state.getSoundType();
+
+        level.playSound(
+                null,
+                pos,
+                breaking ? sound.getBreakSound() : sound.getPlaceSound(),
+                SoundSource.BLOCKS,
+                (sound.getVolume() + 1.0F) / 2.0F,
+                sound.getPitch() * 0.8F);
+    }
+
+    private static void playBlockBreakEffect(
+            Level level,
+            BlockPos pos,
+            BlockState oldState) {
+
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.levelEvent(
+                    2001,
+                    pos,
+                    Block.getId(oldState));
+        }
+
+        playBlockSound(level, pos, oldState, true);
+    }
+    
+    public static boolean setBlockToAirWithSound(
+            Level level,
+            BlockPos pos,
+            BlockState oldState) {
+
+        if (level.removeBlock(pos, false)) {
+            playBlockBreakEffect(level, pos, oldState);
+            return true;
+        }
+
+        return false;
+    }
+    
+    public static boolean shouldSideBeRendered(
+            BlockState blockState,
+            net.minecraft.world.level.BlockGetter blockAccess,
+            BlockPos pos,
+            Direction side) {
+
+        AABB bounds = blockState.getShape(
+                blockAccess,
+                pos).bounds();
+
+        switch (side) {
+            case DOWN:
+                if (bounds.minY > 0.0D) {
+                    return true;
+                }
+                break;
+
+            case UP:
+                if (bounds.maxY < 1.0D) {
+                    return true;
+                }
+                break;
+
+            case NORTH:
+                if (bounds.minZ > 0.0D) {
+                    return true;
+                }
+                break;
+
+            case SOUTH:
+                if (bounds.maxZ < 1.0D) {
+                    return true;
+                }
+                break;
+
+            case WEST:
+                if (bounds.minX > 0.0D) {
+                    return true;
+                }
+                break;
+
+            case EAST:
+                if (bounds.maxX < 1.0D) {
+                    return true;
+                }
+                break;
+        }
+
+        BlockPos adjacentPos = pos.relative(side);
+        BlockState adjacentState = blockAccess.getBlockState(adjacentPos);
+
+        return !adjacentState.isFaceSturdy(
+                blockAccess,
+                adjacentPos,
+                side.getOpposite());
     }
 }

@@ -12,7 +12,6 @@ import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 
 public abstract class FarmLogicHomogeneous extends FarmLogicSoil {
 
@@ -113,7 +112,7 @@ public abstract class FarmLogicHomogeneous extends FarmLogicSoil {
                     farmHousing.addPendingProduce(stack);
                 }
 
-                BlockUtil.setBlockWithPlaceSound(
+                CoreBlockUtil.setBlockWithPlaceSound(
                         level,
                         position,
                         soil.getSoilState());

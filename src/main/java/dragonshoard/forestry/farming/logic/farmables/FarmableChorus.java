@@ -9,11 +9,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChorusFlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.farming.logic.crops.CropChorusFlower;
 
 public class FarmableChorus implements IFarmable {
@@ -73,7 +72,7 @@ public class FarmableChorus implements IFarmable {
             return false;
         }
 
-        return BlockUtil.setBlockWithPlaceSound(
+        return CoreBlockUtil.setBlockWithPlaceSound(
                 level,
                 pos,
                 Blocks.CHORUS_FLOWER.defaultBlockState()
