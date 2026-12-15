@@ -450,6 +450,16 @@ public final class FactoryRecipeRegistration {
 	        return;
 	    }
 
+        // Keep the base Forestry cherry recipe available with the factory's
+        // Fruit Press, even when Arboriculture recipe registration is disabled.
+        int juiceMultiplier = ForestryAPI.activeMode.getIntegerSetting(
+                "squeezer.liquid.apple"
+        );
+        RecipeManagers.fruitPressManager.addRecipe(
+                ItemFruit.EnumFruit.CHERRY.getStack(),
+                Juice.Cherry.get(5 * juiceMultiplier)
+        );
+
 	    // Apples and citrus
 	    RecipeManagers.fruitPressManager.addRecipe(
 	            ItemFruit.EnumFruit.CRABAPPLE.getStack(),
