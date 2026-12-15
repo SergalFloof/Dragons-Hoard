@@ -180,7 +180,7 @@
 
 	[genetics.machines]
 		# [default: [still, fabricator, distillery, woodworker, bottler, rainmaker, carpenter, raintank, nursery, centrifuge, brewery, glassworker, fermenter, fruit_press, moistener, squeezer, lumbermill]]
-		enabled = ["still", "fabricator", "centrifuge", "bottler", "fermenter", "rainmaker", "carpenter", "moistener", "raintank", "squeezer"]
+		enabled = ["bottler", "carpenter", "centrifuge", "fabricator", "fermenter", "moistener", "rainmaker", "raintank", "squeezer", "still", "brewery", "distillery", "fruit_press", "lumbermill", "woodworker", "nursery", "glassworker"]
 
 	[genetics.hives]
 		# [default: []]

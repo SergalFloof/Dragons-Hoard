@@ -3,6 +3,8 @@ package dragonshoard.forestry.core.machines;
 import com.google.common.base.Preconditions;
 import java.util.function.Supplier;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import dragonshoard.forestry.core.machines.component.IRender;
@@ -285,5 +287,25 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
         }
 
         return machinePackage.createTileEntity(type, pos, state);
+    }
+    
+    @Override
+    @Nullable
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> blockEntityType
+    ) {
+        if (level.isClientSide
+                || this.blockEntityType == null
+                || blockEntityType != this.blockEntityType.get()) {
+            return null;
+        }
+
+        return (tickLevel, pos, tickState, blockEntity) -> {
+            if (blockEntity instanceof TileEntityMachine machine) {
+                machine.tickMachine();
+            }
+        };
     }
 }
