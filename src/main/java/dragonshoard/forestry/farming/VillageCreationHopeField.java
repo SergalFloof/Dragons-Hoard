@@ -17,10 +17,9 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Log;
 
 public final class VillageCreationHopeField {
 

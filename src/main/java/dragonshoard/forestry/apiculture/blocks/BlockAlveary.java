@@ -367,7 +367,7 @@ public abstract class BlockAlveary extends BlockStructure
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-            dragonshoard.forestry.core.utils.Log.error(
+            dragonshoard.core.util.Log.error(
                     "Could not write Alveary controller diagnostics to " + logFile);
         }
     }
@@ -405,7 +405,7 @@ public abstract class BlockAlveary extends BlockStructure
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-            dragonshoard.forestry.core.utils.Log.error(
+            dragonshoard.core.util.Log.error(
                     "Could not write Alveary neighbor diagnostics to " + logFile);
         }
     }

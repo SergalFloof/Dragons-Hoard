@@ -3,6 +3,8 @@ package dragonshoard.forestry.core.models;
 
 import com.google.common.base.Preconditions;
 
+import dragonshoard.core.util.ResourceUtil;
+
 import javax.annotation.Nullable;
 
 import java.util.List;
@@ -23,8 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
-
-import dragonshoard.forestry.core.utils.ResourceUtil;
 
 public abstract class ModelBlockCustom<B extends Block, K> implements BakedModel {
 

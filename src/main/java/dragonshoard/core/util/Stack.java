@@ -2,8 +2,6 @@ package dragonshoard.core.util;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.core.utils.Log;
-
 import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.ArrayList;

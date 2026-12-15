@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;

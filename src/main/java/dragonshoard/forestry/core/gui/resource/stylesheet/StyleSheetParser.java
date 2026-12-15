@@ -2,9 +2,9 @@ package dragonshoard.forestry.core.gui.resource.stylesheet;
 
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Border;
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.core.gui.IForestryTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
-import dragonshoard.forestry.core.utils.Log;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

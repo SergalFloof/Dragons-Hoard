@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;

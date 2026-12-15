@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import java.io.BufferedReader;
 import java.io.IOException;

@@ -23,7 +23,7 @@ import java.util.function.BiFunction;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.common.ForgeConfigSpec;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.farming.IFarmLogic;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmRegistry;
@@ -31,7 +31,6 @@ import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
 import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.farming.logic.FakeFarmProperties;
 import dragonshoard.forestry.farming.logic.FarmLogicSimple;

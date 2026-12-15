@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
@@ -61,7 +61,6 @@ import dragonshoard.forestry.core.genetics.SpeciesRoot;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.BlockUtil;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;

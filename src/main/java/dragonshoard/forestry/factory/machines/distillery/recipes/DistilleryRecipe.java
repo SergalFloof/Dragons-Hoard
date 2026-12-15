@@ -2,8 +2,8 @@
 package dragonshoard.forestry.factory.machines.distillery.recipes;
 
 
+import dragonshoard.core.util.FluidStackUtil;
 import dragonshoard.forestry.api.arboriculture.recipes.IDistilleryRecipe;
-import dragonshoard.forestry.core.utils.FluidStackUtil;
 
 import com.google.common.base.MoreObjects;
 

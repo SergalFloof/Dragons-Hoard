@@ -16,8 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.tags.BlockTags;
-
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockForestryLog;
@@ -30,7 +29,6 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.arboriculture.TreeConfig;
 import dragonshoard.forestry.core.utils.BlockUtil;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.core.worldgen.WorldGenerator;
 

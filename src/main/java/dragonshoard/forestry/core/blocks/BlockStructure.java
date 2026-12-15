@@ -143,7 +143,7 @@ public abstract class BlockStructure extends BlockForestry {
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-        	dragonshoard.forestry.core.utils.Log.error(
+        	dragonshoard.core.util.Log.error(
                     "Could not write Alveary click diagnostics to " + logFile);
         }
     }

@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils.datastructures;
+package dragonshoard.core.util.datastructures;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;

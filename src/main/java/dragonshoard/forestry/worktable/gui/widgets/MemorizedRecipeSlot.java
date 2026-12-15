@@ -4,11 +4,10 @@ package dragonshoard.forestry.worktable.gui.widgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.SoundUtil;
 import dragonshoard.forestry.core.gui.widgets.ItemStackWidgetBase;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
 import dragonshoard.forestry.core.render.TextureManagerForestry;
-import dragonshoard.forestry.core.utils.SoundUtil;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 import dragonshoard.forestry.worktable.recipes.RecipeMemory;
 

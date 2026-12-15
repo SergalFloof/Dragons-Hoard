@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
@@ -34,7 +34,6 @@ import dragonshoard.forestry.core.owner.IOwnedTile;
 import dragonshoard.forestry.core.owner.IOwnerHandler;
 import dragonshoard.forestry.core.owner.OwnerHandler;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.utils.NBTUtilForestry;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.lepidopterology.genetics.Butterfly;

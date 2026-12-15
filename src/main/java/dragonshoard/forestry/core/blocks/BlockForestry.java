@@ -14,11 +14,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.core.owner.IOwnedTile;
 import dragonshoard.forestry.core.owner.IOwnerHandler;
 import dragonshoard.forestry.core.tiles.TileForestry;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.Log;
 
 public abstract class BlockForestry extends BaseEntityBlock {
 

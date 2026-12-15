@@ -6,14 +6,13 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 import net.minecraftforge.api.distmarker.Dist;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.modules.IForestryModule;
 import dragonshoard.forestry.core.IPickupHandler;
 import dragonshoard.forestry.core.IResupplyHandler;
 import dragonshoard.forestry.core.ISaveEventHandler;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.network.IPacketRegistry;
-import dragonshoard.forestry.core.utils.Log;
 
 public class InternalModuleHandler {
 

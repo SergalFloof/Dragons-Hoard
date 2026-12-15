@@ -7,11 +7,10 @@ import net.minecraft.client.gui.GuiGraphics;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.SoundUtil;
 import dragonshoard.forestry.api.gui.events.GuiEvent;
 import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.buttons.StandardButtonTextureSets;
-import dragonshoard.forestry.core.utils.SoundUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class ButtonElement extends GuiElement {

@@ -11,14 +11,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IGenome;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
-import dragonshoard.forestry.core.utils.Log;
 
 public abstract class Genome implements IGenome {
 

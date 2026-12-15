@@ -1,10 +1,9 @@
 package dragonshoard.forestry.worktable.gui.widgets;
 
 import net.minecraft.client.gui.GuiGraphics;
-
+import dragonshoard.core.util.SoundUtil;
 import dragonshoard.forestry.core.gui.widgets.Widget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
-import dragonshoard.forestry.core.utils.SoundUtil;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 
 public class ClearWorktable extends Widget {
