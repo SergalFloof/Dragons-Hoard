@@ -1,12 +1,11 @@
 
 package dragonshoard.forestry.core.entities;
 
+import dragonshoard.core.util.ColourUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
-
-import dragonshoard.forestry.core.utils.ColourUtil;
 
 public class ParticleClimate extends TextureSheetParticle {
 

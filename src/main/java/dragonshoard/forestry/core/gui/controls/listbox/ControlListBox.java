@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.controls.listbox;
 
 import dragonshoard.forestry.core.gui.events.EventKey;
-import dragonshoard.forestry.core.utils.IValidator;
+import dragonshoard.core.util.IValidator;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.core.IControlValue;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;

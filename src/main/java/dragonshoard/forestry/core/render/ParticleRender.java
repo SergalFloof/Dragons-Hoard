@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.apiculture.IHiveTile;
@@ -33,7 +33,6 @@ import dragonshoard.forestry.core.entities.ParticleHoneydust;
 import dragonshoard.forestry.core.entities.ParticleIgnition;
 import dragonshoard.forestry.core.entities.ParticleSmoke;
 import dragonshoard.forestry.core.entities.ParticleSnow;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class ParticleRender {

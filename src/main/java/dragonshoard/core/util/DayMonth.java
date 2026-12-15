@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import java.text.DateFormatSymbols;
 import java.util.Calendar;

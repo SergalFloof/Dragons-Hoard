@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.utils.datastructures;
+package dragonshoard.core.util.datastructures;
 
 import com.google.common.base.Preconditions;
 

@@ -9,7 +9,7 @@ import net.minecraft.core.Vec3i;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -20,7 +20,6 @@ import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.alleles.AlleleCategorized;
 import dragonshoard.forestry.core.render.ParticleRender;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 public abstract class AlleleEffect extends AlleleCategorized implements IAlleleBeeEffect {
 

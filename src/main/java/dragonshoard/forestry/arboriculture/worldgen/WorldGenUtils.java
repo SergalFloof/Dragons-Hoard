@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.arboriculture.worldgen;
 
-import dragonshoard.forestry.core.utils.VectUtil;
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenHelper;
 
 import net.minecraft.core.BlockPos;

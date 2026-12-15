@@ -8,6 +8,7 @@ import java.util.Set;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import dragonshoard.core.util.datastructures.DummyMap;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.CircuitSocketType;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -26,7 +27,6 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.EnumElectronTube;
 import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.network.IPacketRegistry;
-import dragonshoard.forestry.core.utils.datastructures.DummyMap;
 import dragonshoard.forestry.core.utils.datastructures.FluidMap;
 import dragonshoard.forestry.core.utils.datastructures.ItemStackMap;
 import dragonshoard.forestry.core.machines.BlockMachine;

@@ -16,13 +16,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-
+import dragonshoard.core.util.TopDownBlockPosComparator;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmListener;
 import dragonshoard.forestry.api.farming.IFarmLogic;
-import dragonshoard.forestry.core.utils.TopDownBlockPosComparator;
 
 public class FarmHelper {
 

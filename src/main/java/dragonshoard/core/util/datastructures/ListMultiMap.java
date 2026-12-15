@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils.datastructures;
+package dragonshoard.core.util.datastructures;
 
 import java.util.ArrayList;
 import java.util.List;

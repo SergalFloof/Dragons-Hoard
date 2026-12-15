@@ -19,7 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-
+import dragonshoard.core.util.EntityUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
@@ -41,7 +41,6 @@ import dragonshoard.forestry.api.lepidopterology.ILepidopteristTracker;
 import dragonshoard.forestry.core.genetics.SpeciesRoot;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.BlockUtil;
-import dragonshoard.forestry.core.utils.EntityUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;

@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import java.util.AbstractSet;
 import java.util.HashSet;

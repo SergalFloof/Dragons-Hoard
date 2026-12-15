@@ -14,12 +14,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.core.genetics.EffectData;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 public class AlleleEffectFungification extends AlleleEffectThrottled {
 

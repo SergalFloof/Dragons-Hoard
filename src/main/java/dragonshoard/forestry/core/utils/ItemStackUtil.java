@@ -8,6 +8,7 @@ import java.util.Random;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import dragonshoard.core.util.Stack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;

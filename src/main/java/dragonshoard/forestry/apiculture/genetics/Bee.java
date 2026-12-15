@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
 import net.minecraftforge.registries.ForgeRegistries;
-
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
@@ -60,7 +60,6 @@ import dragonshoard.forestry.core.genetics.IndividualLiving;
 import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 public class Bee extends IndividualLiving implements IBee {
 
