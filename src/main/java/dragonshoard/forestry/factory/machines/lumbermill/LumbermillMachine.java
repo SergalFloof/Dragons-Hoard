@@ -15,8 +15,8 @@ import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
+import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import dragonshoard.forestry.core.utils.Translator;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 
@@ -47,7 +47,7 @@ implements IMachineInformation {
                 inventory.addSlot(SLOT_LOG, getSlotRL("input"));
 
         slotLog.setValidator(new SlotValidator.Custom(
-                stack -> stack.is(ItemTags.LOGS)
+                stack -> LumbermillRecipeManager.isLogItem(stack)
                         || !LumbermillRecipeManager.getPlankProduct(
                                 stack,
                                 machine.getWorld()
