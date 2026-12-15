@@ -15,7 +15,7 @@ import dragonshoard.forestry.api.climate.IWorldClimateHolder;
 import dragonshoard.forestry.core.climate.ClimateStateHelper;
 import dragonshoard.forestry.core.network.packets.PacketClimatePlayer;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public class ClimateHandlerServer {
 

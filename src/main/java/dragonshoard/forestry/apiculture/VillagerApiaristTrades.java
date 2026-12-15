@@ -10,11 +10,10 @@ import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.util.RandomSource;
-
+import dragonshoard.core.util.VillagerTradeLists.PriceInfo;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
-import dragonshoard.forestry.core.utils.VillagerTradeLists.PriceInfo;
 
 public class VillagerApiaristTrades {
 

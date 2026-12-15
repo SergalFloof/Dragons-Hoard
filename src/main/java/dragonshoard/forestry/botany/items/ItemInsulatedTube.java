@@ -1,5 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -8,7 +9,6 @@ import dragonshoard.forestry.core.circuits.SolderManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemCore;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;

@@ -11,9 +11,8 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-
+import dragonshoard.core.client.model.BlockModelEntry;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.farming.models.ModelFarmBlock;
 import dragonshoard.forestry.registration.BlockRegistration;

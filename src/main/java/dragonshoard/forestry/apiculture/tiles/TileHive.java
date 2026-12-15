@@ -55,12 +55,13 @@ import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffect;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.inventory.InventoryAdapter;
 import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
-import dragonshoard.forestry.core.tiles.IActivatable;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.util.TickHelper;
+import dragonshoard.core.world.IActivatable;
 
 public class TileHive extends BlockEntity
         implements IHiveTile, IActivatable, IBeeHousing {
@@ -224,7 +225,7 @@ public class TileHive extends BlockEntity
 
     public void setContained(List<ItemStack> bees) {
         for (ItemStack itemStack : bees) {
-            InventoryUtil.addStack(contained, itemStack, true);
+        	CoreInventoryUtil.addStack(contained, itemStack, true);
         }
 
         containedBee = null;
@@ -290,9 +291,9 @@ public class TileHive extends BlockEntity
         }
 
         if (canHarvest) {
-            for (ItemStack beeStack : InventoryUtil.getStacks(contained)) {
+            for (ItemStack beeStack : CoreInventoryUtil.getStacks(contained)) {
                 if (!beeStack.isEmpty()) {
-                    ItemStackUtil.dropItemStackAsEntity(
+                    CoreItemStackUtil.dropItemStackAsEntity(
                             beeStack,
                             level,
                             pos

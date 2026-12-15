@@ -29,7 +29,7 @@ import dragonshoard.forestry.core.network.packets.PacketClimateListenerUpdateEnt
 import dragonshoard.forestry.core.network.packets.PacketClimateListenerUpdateRequest;
 import dragonshoard.forestry.core.render.ParticleRender;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public class ClimateListener implements IClimateListener {
 

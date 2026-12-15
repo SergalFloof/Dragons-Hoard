@@ -2,8 +2,8 @@
 package dragonshoard.forestry.food.drinks;
 
 import dragonshoard.forestry.registration.ItemRegistration;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;

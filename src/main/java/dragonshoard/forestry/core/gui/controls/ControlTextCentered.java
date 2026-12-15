@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.gui.controls;
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 
 public class ControlTextCentered extends ControlText {
 	public ControlTextCentered(final IWidget parent, final int y, final String text) {

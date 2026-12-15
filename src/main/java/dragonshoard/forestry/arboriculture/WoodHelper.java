@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
@@ -19,7 +19,6 @@ import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class WoodHelper {
 

@@ -11,7 +11,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -21,7 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
@@ -33,13 +33,9 @@ import dragonshoard.forestry.core.network.packets.PacketTileStream;
 import dragonshoard.forestry.core.owner.IOwnedTile;
 import dragonshoard.forestry.core.owner.IOwnerHandler;
 import dragonshoard.forestry.core.owner.OwnerHandler;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
-import dragonshoard.forestry.core.utils.Log;
-import dragonshoard.forestry.core.utils.NBTUtilForestry;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.lepidopterology.genetics.Butterfly;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyDefinition;
-import dragonshoard.forestry.registration.BlockEntityRegistration;
 
 public class TileCocoon extends BlockEntity
         implements IStreamable, IOwnedTile, IButterflyCocoon {
@@ -236,7 +232,7 @@ public class TileCocoon extends BlockEntity
         )) {
             for (ItemStack drop : caterpillar.getCocoonDrop(this)) {
                 if (!drop.isEmpty()) {
-                    ItemStackUtil.dropItemStackAsEntity(
+                    CoreItemStackUtil.dropItemStackAsEntity(
                             drop,
                             level,
                             worldPosition

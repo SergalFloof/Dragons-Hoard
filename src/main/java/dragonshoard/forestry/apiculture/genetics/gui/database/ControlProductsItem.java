@@ -1,5 +1,6 @@
 package dragonshoard.forestry.apiculture.genetics.gui.database;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.listbox.ControlList;
@@ -8,7 +9,6 @@ import dragonshoard.forestry.core.gui.database.DatabaseConstants;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.forestry.core.utils.Translator;
 
 import java.text.DecimalFormat;
 

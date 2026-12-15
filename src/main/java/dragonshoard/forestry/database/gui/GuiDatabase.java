@@ -13,10 +13,9 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.client.gui.Drawable;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.ContainerForestry;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.GuiAnalyzerProvider;
 import dragonshoard.forestry.core.gui.slots.SlotFilteredInventory;
 import dragonshoard.forestry.core.gui.widgets.IScrollable;

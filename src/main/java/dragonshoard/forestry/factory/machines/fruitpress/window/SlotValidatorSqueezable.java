@@ -1,8 +1,8 @@
 package dragonshoard.forestry.factory.machines.fruitpress.window;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.factory.recipes.FruitPressRecipeManager;
 import net.minecraft.world.item.ItemStack;
 

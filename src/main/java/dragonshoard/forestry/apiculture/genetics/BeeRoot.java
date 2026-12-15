@@ -21,7 +21,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -50,7 +50,6 @@ import dragonshoard.forestry.apiculture.BeeHousingModifier;
 import dragonshoard.forestry.apiculture.BeekeepingLogic;
 import dragonshoard.forestry.apiculture.ModuleApiculture;
 import dragonshoard.forestry.core.genetics.SpeciesRoot;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 public class BeeRoot extends SpeciesRoot implements IBeeRoot {

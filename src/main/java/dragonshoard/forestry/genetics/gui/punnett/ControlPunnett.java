@@ -1,10 +1,10 @@
 package dragonshoard.forestry.genetics.gui.punnett;
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IChromosomeType;
 import dragonshoard.forestry.api.genetics.IIndividual;

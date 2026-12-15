@@ -8,12 +8,11 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -22,7 +21,6 @@ import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IFruitBearer;
 import dragonshoard.forestry.api.genetics.IFruitFamily;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.BlockUtil;
 
 public class TileFruitPod extends BlockEntity implements IFruitBearer {
 
@@ -179,7 +177,7 @@ public class TileFruitPod extends BlockEntity implements IFruitBearer {
             BlockState oldState = getBlockState();
             BlockState newState = oldState.setValue(CocoaBlock.AGE, 0);
 
-            BlockUtil.setBlockWithBreakSound(
+            CoreBlockUtil.setBlockWithBreakSound(
                     level,
                     worldPosition,
                     newState,

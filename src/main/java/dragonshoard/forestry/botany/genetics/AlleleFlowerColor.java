@@ -1,8 +1,8 @@
 package dragonshoard.forestry.botany.genetics;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerColor;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
-import dragonshoard.forestry.core.utils.Translator;
 
 import java.awt.Color;
 

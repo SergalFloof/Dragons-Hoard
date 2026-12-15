@@ -6,7 +6,7 @@ import java.util.List;
 
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.jei.ForestryRecipeCategory;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 import dragonshoard.forestry.factory.recipes.FabricatorSmeltingRecipeManager;
 import dragonshoard.forestry.registration.BlockRegistration;
 import mezz.jei.api.forge.ForgeTypes;
@@ -109,7 +109,7 @@ public class FabricatorRecipeCategory extends ForestryRecipeCategory<FabricatorR
                 if (index < oreDicts.size()) {
                     String oreName = oreDicts.get(index);
                     if (oreName != null && !oreName.isEmpty()) {
-                        ResourceLocation tagId = ItemStackUtil.getLegacyOreTag(oreName);
+                        ResourceLocation tagId = LegacyOreTagUtil.getLegacyOreTag(oreName);
                         if (tagId != null) {
                             TagKey<Item> tag = TagKey.create(Registries.ITEM, tagId);
                             Collections.addAll(acceptedStacks, Ingredient.of(tag).getItems());

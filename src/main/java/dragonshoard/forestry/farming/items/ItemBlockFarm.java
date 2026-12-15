@@ -16,9 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.utils.ItemTooltipUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.farming.blocks.BlockFarm;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
 

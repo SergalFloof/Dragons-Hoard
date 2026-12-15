@@ -6,11 +6,11 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;
 import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.models.IItemModelProvider;
 import dragonshoard.forestry.core.models.ModelManager;
 import net.minecraft.core.BlockPos;

@@ -8,11 +8,10 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class TreeGrowthHelper {
 
@@ -152,7 +151,7 @@ public class TreeGrowthHelper {
             return false;
         }
 
-        TileSapling sapling = TileUtil.getTile(
+        TileSapling sapling = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileSapling.class

@@ -1,5 +1,6 @@
 package dragonshoard.forestry.core.gui.controls;
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -10,7 +11,6 @@ import dragonshoard.forestry.core.gui.events.EventMouse;
 import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 

@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.network.packets;
 
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -8,7 +7,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.core.IErrorLogicSource;
 import dragonshoard.forestry.core.network.ForestryPacket;
@@ -16,7 +15,6 @@ import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketErrorUpdate extends ForestryPacket implements IForestryPacketClient {
     private final BlockPos pos;
@@ -45,7 +43,7 @@ public class PacketErrorUpdate extends ForestryPacket implements IForestryPacket
             BlockPos pos = data.readBlockPos();
             Level level = player.level();
 
-            TileUtil.actOnTile(
+            CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 IErrorLogicSource.class,

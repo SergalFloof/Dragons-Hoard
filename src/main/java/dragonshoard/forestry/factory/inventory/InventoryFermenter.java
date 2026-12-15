@@ -5,9 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidUtil;
-
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.api.fuels.FuelManager;
-import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
 import dragonshoard.forestry.factory.recipes.FermenterRecipeManager;
 import dragonshoard.forestry.factory.tiles.TileFermenter;
@@ -39,7 +38,7 @@ public class InventoryFermenter extends InventoryAdapterTile<TileFermenter> {
 					.orElse(false);
 
 		} else if (slotIndex == SLOT_CAN_INPUT) {
-			return FluidHelper.isFillableContainerWithRoom(itemStack);
+			return CoreFluidUtil.isFillableContainerWithRoom(itemStack);
 
 		} else if (slotIndex == SLOT_FUEL) {
 			return FuelManager.fermenterFuel != null

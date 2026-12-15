@@ -24,7 +24,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.event.RegisterCommandsEvent;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.modules.IForestryModule;
@@ -33,7 +33,6 @@ import dragonshoard.forestry.api.modules.IModuleManager;
 import dragonshoard.forestry.core.IPickupHandler;
 import dragonshoard.forestry.core.IResupplyHandler;
 import dragonshoard.forestry.core.ISaveEventHandler;
-import dragonshoard.forestry.core.utils.Log;
 
 public class ModuleManager implements IModuleManager {
 

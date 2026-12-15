@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.machines.errors;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 
 import javax.annotation.Nullable;
 

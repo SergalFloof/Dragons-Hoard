@@ -19,6 +19,8 @@ import net.minecraft.world.level.Level;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.CorePlayerUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -29,7 +31,6 @@ import dragonshoard.forestry.core.genetics.mutations.EnumMutateChance;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.core.utils.PlayerUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemResearchNote extends ItemForestry {
 
@@ -319,7 +320,7 @@ public class ItemResearchNote extends ItemForestry {
         public ResearchNote(@Nullable CompoundTag compound) {
             if (compound != null) {
                 if (compound.contains("res", Tag.TAG_COMPOUND)) {
-                    this.researcher = PlayerUtil.readGameProfileFromNBT(
+                    this.researcher = CorePlayerUtil.readGameProfileFromNBT(
                             compound.getCompound("res")
                     );
                 } else {
@@ -343,7 +344,7 @@ public class ItemResearchNote extends ItemForestry {
         public CompoundTag writeToNBT(CompoundTag compound) {
             if (researcher != null) {
                 CompoundTag researcherTag = new CompoundTag();
-                PlayerUtil.writeGameProfile(researcherTag, researcher);
+                CorePlayerUtil.writeGameProfile(researcherTag, researcher);
                 compound.put("res", researcherTag);
             }
 

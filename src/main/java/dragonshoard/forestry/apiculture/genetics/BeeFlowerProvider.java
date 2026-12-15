@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -14,8 +15,6 @@ import dragonshoard.forestry.api.genetics.IFlowerProvider;
 import dragonshoard.forestry.api.genetics.IFlowerRegistry;
 import dragonshoard.forestry.api.genetics.IFruitBearer;
 import dragonshoard.forestry.api.genetics.IIndividual;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;

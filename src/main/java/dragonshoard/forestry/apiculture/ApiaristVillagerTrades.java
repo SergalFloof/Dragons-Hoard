@@ -12,10 +12,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import dragonshoard.DragonsHoard;
+import dragonshoard.core.util.VillagerTradeLists;
+import dragonshoard.core.util.VillagerTradeLists.PriceInfo;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
-import dragonshoard.forestry.core.utils.VillagerTradeLists;
-import dragonshoard.forestry.core.utils.VillagerTradeLists.PriceInfo;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.registration.VillagerRegistration;

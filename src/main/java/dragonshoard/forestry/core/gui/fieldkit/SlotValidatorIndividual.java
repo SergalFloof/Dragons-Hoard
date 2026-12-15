@@ -2,10 +2,10 @@ package dragonshoard.forestry.core.gui.fieldkit;
 
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;

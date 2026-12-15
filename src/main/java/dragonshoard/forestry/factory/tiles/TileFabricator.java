@@ -18,7 +18,8 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.inventory.wrappers.InventoryMapper;
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
 import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
@@ -28,7 +29,6 @@ import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import dragonshoard.forestry.core.inventory.InventoryAdapter;
 import dragonshoard.forestry.core.inventory.InventoryGhostCrafting;
-import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.core.items.ICraftingPlan;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.recipes.RecipePair;
@@ -239,7 +239,7 @@ public class TileFabricator extends TilePowered implements ILiquidTankTile {
 
 		FluidStack liquid = recipe.getLiquid();
 
-		NonNullList<ItemStack> crafting = InventoryUtil.getStacks(
+		NonNullList<ItemStack> crafting = CoreInventoryUtil.getStacks(
 				craftingInventory,
 				InventoryGhostCrafting.SLOT_CRAFTING_1,
 				InventoryGhostCrafting.SLOT_CRAFTING_COUNT
@@ -325,7 +325,7 @@ public class TileFabricator extends TilePowered implements ILiquidTankTile {
 		if (recipePair != null && !recipePair.isEmpty()) {
 			IFabricatorRecipe recipe = recipePair.getRecipe();
 
-			NonNullList<ItemStack> crafting = InventoryUtil.getStacks(
+			NonNullList<ItemStack> crafting = CoreInventoryUtil.getStacks(
 					craftingInventory,
 					InventoryGhostCrafting.SLOT_CRAFTING_1,
 					InventoryGhostCrafting.SLOT_CRAFTING_COUNT

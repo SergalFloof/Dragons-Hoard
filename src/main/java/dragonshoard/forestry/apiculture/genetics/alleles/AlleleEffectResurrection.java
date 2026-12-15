@@ -9,18 +9,16 @@ import java.util.function.Consumer;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-
+import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.util.EntityUtil;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
-import dragonshoard.forestry.core.utils.EntityUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class AlleleEffectResurrection extends AlleleEffectThrottled {
 
@@ -130,7 +128,7 @@ public class AlleleEffectResurrection extends AlleleEffectThrottled {
         ItemStack contained = entity.getItem();
 
         for (Resurrectable entry : resurrectables) {
-            if (ItemStackUtil.isIdenticalItem(entry.res, contained)) {
+            if (CoreItemStackUtil.isIdenticalItem(entry.res, contained)) {
                 Mob spawnedEntity = EntityUtil.spawnEntity(
                         entity.level(),
                         entry.risen,

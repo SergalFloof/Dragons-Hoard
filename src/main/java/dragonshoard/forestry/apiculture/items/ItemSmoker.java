@@ -22,13 +22,12 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.ApicultureCapabilities;
 import dragonshoard.forestry.api.apiculture.IHiveTile;
 import dragonshoard.forestry.apiculture.capabilities.ArmorApiarist;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.render.ParticleRender;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class ItemSmoker extends ItemForestry {
 
@@ -119,7 +118,7 @@ public class ItemSmoker extends ItemForestry {
                 smokePos.z
         );
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 level,
                 blockPos,
                 IHiveTile.class,
@@ -129,7 +128,7 @@ public class ItemSmoker extends ItemForestry {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        TileUtil.actOnTile(
+    	CoreBlockEntityUtil.actOnTile(
                 context.getLevel(),
                 context.getClickedPos(),
                 IHiveTile.class,

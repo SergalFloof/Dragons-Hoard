@@ -32,10 +32,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.ShapedRecipeCustom;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 
 @Mod.EventBusSubscriber(
         modid = Constants.MOD_ID,
@@ -156,7 +156,7 @@ public final class LegacyRecipeRegistry {
         ResourceLocation id = recipeId(path);
 
         Ingredient ingredient =
-                input.getDamageValue() == ItemStackUtil.WILDCARD_VALUE
+                input.getDamageValue() == CoreItemStackUtil.WILDCARD_VALUE
                         ? Ingredient.of(input.getItem())
                         : Ingredient.of(input.copyWithCount(1));
 
@@ -241,7 +241,7 @@ public final class LegacyRecipeRegistry {
     private static Ingredient ingredientForTag(String legacyName) {
 
         ResourceLocation tagId =
-                ItemStackUtil.getLegacyOreTag(legacyName);
+        		LegacyOreTagUtil.getLegacyOreTag(legacyName);
 
         if (tagId == null) {
             throw new IllegalArgumentException(

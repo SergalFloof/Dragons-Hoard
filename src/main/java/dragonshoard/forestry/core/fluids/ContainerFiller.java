@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 
 /**
  * Helper to slowly fill containers from a machine's internal tank.
@@ -40,7 +40,7 @@ public class ContainerFiller {
     public void updateServerSide() {
         ItemStack input = inventory.getItem(inputSlot);
 
-        if (!ItemStackUtil.isIdenticalItem(usedInput, input)) {
+        if (!CoreItemStackUtil.isIdenticalItem(usedInput, input)) {
             fillingProgress = 0;
             usedInput = input.copy();
         }

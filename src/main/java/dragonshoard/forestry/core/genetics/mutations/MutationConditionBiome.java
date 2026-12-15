@@ -12,12 +12,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.climate.IClimateProvider;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IGenome;
 import dragonshoard.forestry.api.genetics.IMutationCondition;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class MutationConditionBiome implements IMutationCondition {
 

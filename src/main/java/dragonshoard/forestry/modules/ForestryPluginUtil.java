@@ -18,9 +18,9 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.ModFileScanData;
 import org.objectweb.asm.Type;
 
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.modules.ForestryModule;
 import dragonshoard.forestry.api.modules.IForestryModule;
-import dragonshoard.forestry.core.utils.Log;
 
 public final class ForestryPluginUtil {
 

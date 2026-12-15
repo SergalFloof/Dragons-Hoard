@@ -15,7 +15,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Vec3i;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +23,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
 import net.minecraftforge.registries.ForgeRegistries;
-
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.util.VectUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
@@ -57,10 +58,7 @@ import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.GenericRatings;
 import dragonshoard.forestry.core.genetics.IndividualLiving;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
-import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 public class Bee extends IndividualLiving implements IBee {
 
@@ -834,7 +832,7 @@ public class Bee extends IndividualLiving implements IBee {
                     offset
             );
 
-            ICheckPollinatable pollinatable = TileUtil.getTile(
+            ICheckPollinatable pollinatable = CoreBlockEntityUtil.getTile(
                     level,
                     blockPos,
                     ICheckPollinatable.class

@@ -26,12 +26,11 @@ import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-
+import dragonshoard.core.util.Log;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockController;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
-import dragonshoard.forestry.core.utils.Log;
 
 @OnlyIn(Dist.CLIENT)
 public class MultiblockEventHandlerClient {
@@ -71,7 +70,7 @@ public class MultiblockEventHandlerClient {
         GuiGraphics graphics = event.getGuiGraphics();
         Font font = minecraft.font;
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 minecraft.level,
                 pos,
                 IMultiblockComponent.class,

@@ -24,20 +24,19 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.items.IItemHandler;
-
+import dragonshoard.core.inventory.ItemHandlerInventoryManipulator;
+import dragonshoard.core.inventory.StandardStackFilters;
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.storage.BackpackStowEvent;
 import dragonshoard.forestry.api.storage.EnumBackpackType;
 import dragonshoard.forestry.api.storage.IBackpackDefinition;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.GuiHandler;
-import dragonshoard.forestry.core.inventory.ItemHandlerInventoryManipulator;
 import dragonshoard.forestry.core.inventory.ItemInventory;
-import dragonshoard.forestry.core.inventory.StandardStackFilters;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemWithGui;
-import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.storage.BackpackMode;
 import dragonshoard.forestry.storage.gui.ContainerBackpack;
 import dragonshoard.forestry.storage.gui.GuiBackpack;
@@ -183,8 +182,8 @@ public class ItemBackpack extends ItemWithGui implements IColoredItem {
             BlockPos pos,
             net.minecraft.core.Direction side
     ) {
-        var targeted = TileUtil.getTile(level, pos);
-        return TileUtil.getInventoryFromTile(targeted, side);
+        var targeted = CoreBlockEntityUtil.getTile(level, pos);
+        return CoreBlockEntityUtil.getInventoryFromTile(targeted, side);
     }
 
     private boolean evaluateTileHit(

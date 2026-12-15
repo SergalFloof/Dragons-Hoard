@@ -12,11 +12,10 @@ import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.GuiHandler;
 import dragonshoard.forestry.core.gui.IGuiHandlerEntity;
 import dragonshoard.forestry.core.tiles.ITitled;
-import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class EntityMinecartForestry extends AbstractMinecart
 implements ITitled, IGuiHandlerEntity, MenuProvider {

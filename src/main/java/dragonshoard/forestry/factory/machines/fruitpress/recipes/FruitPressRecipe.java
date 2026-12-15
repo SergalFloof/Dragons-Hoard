@@ -2,8 +2,8 @@
 package dragonshoard.forestry.factory.machines.fruitpress.recipes;
 
 
+import dragonshoard.core.util.FluidStackUtil;
 import dragonshoard.forestry.api.arboriculture.recipes.IFruitPressRecipe;
-import dragonshoard.forestry.core.utils.FluidStackUtil;
 
 import com.google.common.base.MoreObjects;
 

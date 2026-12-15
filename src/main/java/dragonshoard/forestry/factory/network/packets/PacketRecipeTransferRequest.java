@@ -8,14 +8,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerServer;
 import dragonshoard.forestry.core.network.IForestryPacketServer;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdServer;
 import dragonshoard.forestry.core.tiles.TileBase;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.factory.tiles.TileCarpenter;
 import dragonshoard.forestry.factory.tiles.TileFabricator;
@@ -55,7 +54,7 @@ public class PacketRecipeTransferRequest extends ForestryPacket
             BlockPos pos = data.readBlockPos();
             NonNullList<ItemStack> craftingInventory = data.readItemStacks();
 
-            BlockEntity tile = TileUtil.getTile(
+            BlockEntity tile = CoreBlockEntityUtil.getTile(
                     player.serverLevel(),
                     pos
             );

@@ -10,7 +10,7 @@ import dragonshoard.forestry.core.machines.inventory.ComponentInventoryTransfer;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.machines.power.ComponentPowerReceptor;
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.IItemSerum;
 import dragonshoard.forestry.genetics.core.GeneticsGUI;
 import dragonshoard.forestry.genetics.genetics.Engineering;

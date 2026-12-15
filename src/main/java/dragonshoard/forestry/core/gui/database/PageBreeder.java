@@ -2,12 +2,12 @@ package dragonshoard.forestry.core.gui.database;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.page.ControlPage;
 import dragonshoard.forestry.core.gui.minecraft.Window;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
 public class PageBreeder extends ControlPage<DatabaseTab> {

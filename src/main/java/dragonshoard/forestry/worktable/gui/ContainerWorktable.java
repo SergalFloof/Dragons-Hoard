@@ -4,12 +4,11 @@ import javax.annotation.Nullable;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.gui.ContainerTile;
 import dragonshoard.forestry.core.gui.IContainerCrafting;
 import dragonshoard.forestry.core.gui.IGuiSelectable;
@@ -17,7 +16,6 @@ import dragonshoard.forestry.core.gui.slots.SlotCraftMatrix;
 import dragonshoard.forestry.core.gui.slots.SlotCrafter;
 import dragonshoard.forestry.core.inventory.InventoryGhostCrafting;
 import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 import dragonshoard.forestry.worktable.inventory.InventoryWorktable;
@@ -136,7 +134,7 @@ public class ContainerWorktable extends ContainerTile<TileWorktable>
         ItemStack stack = inventory.getItem(slot);
         ItemStack currentStack = craftMatrix.getItem(slot);
 
-        if (!ItemStackUtil.isIdenticalItem(stack, currentStack)) {
+        if (!CoreItemStackUtil.isIdenticalItem(stack, currentStack)) {
             craftMatrix.setItem(slot, stack.copy());
         }
     }

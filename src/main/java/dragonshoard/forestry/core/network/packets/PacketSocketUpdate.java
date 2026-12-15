@@ -10,14 +10,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketSocketUpdate extends ForestryPacket
         implements IForestryPacketClient {
@@ -57,7 +56,7 @@ public class PacketSocketUpdate extends ForestryPacket
 
             Level level = player.level();
 
-            TileUtil.actOnTile(
+            CoreBlockEntityUtil.actOnTile(
                     level,
                     pos,
                     ISocketable.class,

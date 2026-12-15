@@ -7,7 +7,8 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -24,8 +25,6 @@ import dragonshoard.forestry.api.gui.style.TextStyleBuilder;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
 import dragonshoard.forestry.core.render.ColourProperties;
-import dragonshoard.forestry.core.utils.StringUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class BeeDatabaseTab implements IDatabaseTab<IBee> {

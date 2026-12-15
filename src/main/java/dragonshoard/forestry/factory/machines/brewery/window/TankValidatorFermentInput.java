@@ -1,7 +1,7 @@
 package dragonshoard.forestry.factory.machines.brewery.window;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.inventory.TankValidator;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import net.minecraftforge.fluids.FluidStack;
 

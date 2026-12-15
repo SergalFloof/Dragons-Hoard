@@ -1,4 +1,3 @@
-
 package dragonshoard.forestry.genetics.machine.acclimatiser;
 
 import dragonshoard.forestry.api.core.ForestryAPI;
@@ -12,9 +11,7 @@ import dragonshoard.forestry.api.lepidopterology.EnumButterflyChromosome;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.Tolerance;
 import dragonshoard.forestry.core.items.EnumContainerType;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
-
-
+import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -159,7 +156,7 @@ public class Acclimatiser {
         }
 
         final ResourceLocation tagLocation =
-                ItemStackUtil.getLegacyOreTag(oreDict);
+        		LegacyOreTagUtil.getLegacyOreTag(oreDict);
 
         if (tagLocation != null) {
             temperatureTags.put(
@@ -178,7 +175,7 @@ public class Acclimatiser {
         }
 
         final ResourceLocation tagLocation =
-                ItemStackUtil.getLegacyOreTag(oreDict);
+        		LegacyOreTagUtil.getLegacyOreTag(oreDict);
 
         if (tagLocation != null) {
             humidityTags.put(

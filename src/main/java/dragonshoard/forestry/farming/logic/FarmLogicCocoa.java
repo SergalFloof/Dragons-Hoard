@@ -17,14 +17,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.farming.logic.farmables.FarmableCocoa;
 
 public class FarmLogicCocoa extends FarmLogicSoil {
@@ -133,12 +132,12 @@ public class FarmLogicCocoa extends FarmLogicSoil {
 
                     if ((z == 0 && !state.isAir())
                             || (z > 0 && isAcceptedSoil(state))
-                            || !BlockUtil.isBreakableBlock(state, level, location)) {
+                            || !CoreBlockUtil.isBreakableBlock(state, level, location)) {
                         continue;
                     }
 
-                    if (!BlockUtil.isReplaceableBlock(state, level, location)) {
-                        BlockUtil.getBlockDrops(level, location)
+                    if (!CoreBlockUtil.isReplaceableBlock(state, level, location)) {
+                        CoreBlockUtil.getBlockDrops(level, location)
                                 .forEach(farmHousing::addPendingProduce);
 
                         level.removeBlock(location, false);
@@ -203,7 +202,7 @@ public class FarmLogicCocoa extends FarmLogicSoil {
             return false;
         }
 
-        if (!BlockUtil.setBlockWithPlaceSound(level, position, ground)) {
+        if (!CoreBlockUtil.setBlockWithPlaceSound(level, position, ground)) {
             return false;
         }
 

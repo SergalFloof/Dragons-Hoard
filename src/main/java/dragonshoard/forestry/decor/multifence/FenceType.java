@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.decor.multifence;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 
 public class FenceType {
 

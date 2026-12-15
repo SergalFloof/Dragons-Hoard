@@ -26,6 +26,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.forestry.api.core.ITextureManager;
+import dragonshoard.core.world.CoreBlockEntityUtil;
+import dragonshoard.core.world.IBlockRotatable;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import net.minecraftforge.fluids.FluidUtil;
 
@@ -33,7 +35,6 @@ import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.tiles.TileBase;
 import dragonshoard.forestry.core.tiles.TileForestry;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.FactoryDiagnostics;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 
@@ -168,7 +169,7 @@ public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
             return InteractionResult.PASS;
         }
 
-        boolean usable = TileUtil.isUsableByPlayer(player, tile);
+        boolean usable = CoreBlockEntityUtil.isUsableByPlayer(player, tile);
         if (naturalistChest && !level.isClientSide) {
             FactoryDiagnostics.log(
                     "Naturalist chest usability: block=" + blockName

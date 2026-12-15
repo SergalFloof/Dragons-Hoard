@@ -6,7 +6,7 @@ import com.google.common.collect.ImmutableSet;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.datastructures.RevolvingList;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
@@ -18,7 +18,6 @@ import dragonshoard.forestry.core.circuits.EnumCircuitBoardType;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.circuits.SolderManager;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
-import dragonshoard.forestry.core.utils.datastructures.RevolvingList;
 
 public class ItemInventorySolderingIron extends ItemInventory implements IErrorSource {
 

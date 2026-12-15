@@ -7,9 +7,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.registries.ForgeRegistries;
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.proxy.Proxies;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.utils.MigrationHelper;
 import dragonshoard.forestry.modules.InternalModuleHandler;
 import dragonshoard.forestry.modules.ModuleManager;

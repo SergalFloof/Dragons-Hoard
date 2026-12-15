@@ -13,7 +13,7 @@ import net.minecraftforge.common.util.LazyOptional;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.energy.EnergyTransferMode;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.core.circuits.ISpeedUpgradable;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
@@ -22,7 +22,6 @@ import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.render.TankRenderInfo;
 import dragonshoard.forestry.energy.EnergyHelper;
 import dragonshoard.forestry.energy.EnergyManager;
-import dragonshoard.forestry.energy.EnergyTransferMode;
 
 
 public abstract class TilePowered extends TileBase

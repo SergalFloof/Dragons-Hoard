@@ -12,12 +12,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 
 public abstract class FarmLogicWatered extends FarmLogicSoil {
 
@@ -89,7 +88,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
                 BlockState state = level.getBlockState(position);
 
                 if (!isValidPosition(farmHousing, direction, position, CultivationType.SOIL)
-                        || !BlockUtil.isBreakableBlock(state, level, position)
+                        || !CoreBlockUtil.isBreakableBlock(state, level, position)
                         || isAcceptedSoil(state)
                         || isWaterSourceBlock(level, position)
                         || !farmHousing.getFarmInventory().hasResources(resources)) {
@@ -102,8 +101,8 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
                     break;
                 }
 
-                if (!BlockUtil.isReplaceableBlock(state, level, position)) {
-                    BlockUtil.getBlockDrops(level, position)
+                if (!CoreBlockUtil.isReplaceableBlock(state, level, position)) {
+                    CoreBlockUtil.getBlockDrops(level, position)
                             .forEach(farmHousing::addPendingProduce);
 
                     level.removeBlock(position, false);
@@ -160,7 +159,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
 
             BlockState state = level.getBlockState(position);
 
-            if (BlockUtil.isBreakableBlock(state, level, position)
+            if (CoreBlockUtil.isBreakableBlock(state, level, position)
                     && trySetWater(level, farmHousing, position)) {
                 return true;
             }
@@ -192,7 +191,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
             return false;
         }
 
-        if (!BlockUtil.setBlockWithPlaceSound(level, position, ground)) {
+        if (!CoreBlockUtil.setBlockWithPlaceSound(level, position, ground)) {
             return false;
         }
 
@@ -217,10 +216,10 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
                 return false;
             }
 
-            BlockUtil.getBlockDrops(level, position)
+            CoreBlockUtil.getBlockDrops(level, position)
                     .forEach(farmHousing::addPendingProduce);
 
-            BlockUtil.setBlockWithPlaceSound(
+            CoreBlockUtil.setBlockWithPlaceSound(
                     level,
                     position,
                     Blocks.WATER.defaultBlockState());
@@ -229,7 +228,7 @@ public abstract class FarmLogicWatered extends FarmLogicSoil {
             return true;
 
         } else if (status == WaterStatus.ICE) {
-            BlockUtil.setBlockWithPlaceSound(
+            CoreBlockUtil.setBlockWithPlaceSound(
                     level,
                     waterPair.getValue(),
                     Blocks.WATER.defaultBlockState());

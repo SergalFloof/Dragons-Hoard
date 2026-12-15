@@ -1,7 +1,6 @@
 
 package dragonshoard.forestry.core.items;
 
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -11,6 +10,9 @@ import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import javax.annotation.Nullable;
+
+import dragonshoard.core.util.Translator;
+
 import java.util.Locale;
 
 public enum EnumContainerType {

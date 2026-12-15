@@ -9,7 +9,7 @@ import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.arboriculture.blocks.BlockAbstractLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeaves;
 import dragonshoard.forestry.arboriculture.blocks.BlockDefaultLeavesFruit;
@@ -17,7 +17,6 @@ import dragonshoard.forestry.arboriculture.genetics.Tree;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemBlockForestry;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemBlockLeaves
         extends ItemBlockForestry<BlockAbstractLeaves>

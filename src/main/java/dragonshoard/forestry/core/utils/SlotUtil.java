@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.gui.slots.SlotCrafter;
 import dragonshoard.forestry.core.gui.slots.SlotForestry;
 
@@ -47,7 +47,7 @@ public abstract class SlotUtil {
             } else if (heldStack.isEmpty()) {
                 adjustPhantomSlot(slot, mouseButton, clickType);
             } else if (slot.mayPlace(heldStack)) {
-                if (ItemStackUtil.isIdenticalItem(slotStack, heldStack)) {
+                if (CoreItemStackUtil.isIdenticalItem(slotStack, heldStack)) {
                     adjustPhantomSlot(slot, mouseButton, clickType);
                 } else {
                     fillPhantomSlot(slot, heldStack, mouseButton);

@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.factory.machines.brewery;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.fluids.IFluidDefinition;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
@@ -8,7 +9,6 @@ import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.factory.machines.ErrorCode;
 import dragonshoard.forestry.factory.machines.brewery.recipes.BreweryCrafting;
 import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;

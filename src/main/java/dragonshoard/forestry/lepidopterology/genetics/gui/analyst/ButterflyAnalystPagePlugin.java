@@ -2,6 +2,9 @@
 package dragonshoard.forestry.lepidopterology.genetics.gui.analyst;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.DurationUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -22,10 +25,8 @@ import dragonshoard.forestry.api.lepidopterology.IButterflyGenome;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlIconDisplay;
 import dragonshoard.forestry.core.utils.TimeUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 import net.minecraft.ChatFormatting;
 import net.minecraftforge.api.distmarker.Dist;
@@ -289,7 +290,7 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
                     y,
                     Translator.translateToLocalFormatted(
                             AnalystConstants.BEHAVIOUR_KEY + ".everyTime",
-                            TimeUtil.getTimeString(1500)
+                            DurationUtil.getTimeString(1500)
                     )
             ).setColor(parent.getColor());
 

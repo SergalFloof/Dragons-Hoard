@@ -6,10 +6,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public class InventoryPlain implements Container, INbtWritable, INbtReadable {
 
@@ -167,12 +166,12 @@ public class InventoryPlain implements Container, INbtWritable, INbtReadable {
 
     @Override
     public void readFromNBT(CompoundTag tag) {
-        InventoryUtil.readFromNBT(this, tag);
+        CoreInventoryUtil.readFromNBT(this, tag);
     }
 
     @Override
     public CompoundTag writeToNBT(CompoundTag tag) {
-        InventoryUtil.writeToNBT(this, tag);
+        CoreInventoryUtil.writeToNBT(this, tag);
         return tag;
     }
 

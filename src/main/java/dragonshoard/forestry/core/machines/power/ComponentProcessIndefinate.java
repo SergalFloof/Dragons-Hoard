@@ -1,12 +1,12 @@
 package dragonshoard.forestry.core.machines.power;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.network.INetwork;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;

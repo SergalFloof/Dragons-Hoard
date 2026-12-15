@@ -8,13 +8,12 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.recipes.ICarpenterManager;
 import dragonshoard.forestry.api.recipes.ICarpenterRecipe;
 import dragonshoard.forestry.api.recipes.IDescriptiveRecipe;
@@ -117,7 +116,7 @@ public class CarpenterRecipeManager implements ICarpenterManager {
         for (ICarpenterRecipe recipe : recipes) {
             ItemStack box = recipe.getBox();
 
-            if (ItemStackUtil.isIdenticalItem(box, resource)) {
+            if (CoreItemStackUtil.isIdenticalItem(box, resource)) {
                 return true;
             }
         }
@@ -157,7 +156,7 @@ public class CarpenterRecipeManager implements ICarpenterManager {
                     ItemStack output =
                             recipe.getCraftingGridRecipe().getOutput();
 
-                    return ItemStackUtil.isIdenticalItem(itemStack, output);
+                    return CoreItemStackUtil.isIdenticalItem(itemStack, output);
                 })
                 .collect(Collectors.toList());
     }

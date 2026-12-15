@@ -11,13 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.core.render.ParticleRender;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 public class AlleleEffectSnowing extends AlleleEffectThrottled {
 

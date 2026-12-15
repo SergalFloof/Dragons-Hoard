@@ -7,11 +7,10 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class StandardTank extends FluidTank implements IStreamable {
     private static final int DEFAULT_COLOR = 0xFFFFFF;

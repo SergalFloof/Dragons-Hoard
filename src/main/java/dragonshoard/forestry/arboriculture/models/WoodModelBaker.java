@@ -35,13 +35,13 @@ import net.minecraftforge.client.event.ModelEvent;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.core.client.model.BlankModel;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
 import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
 import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.arboriculture.IWoodTyped;
-import dragonshoard.forestry.core.models.BlankModel;
 import dragonshoard.forestry.core.models.WoodModelEntry;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.arboriculture.blocks.BlockForestryStairs;

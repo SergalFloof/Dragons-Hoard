@@ -6,12 +6,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
-import dragonshoard.forestry.core.utils.BlockUtil;
 
 public class FarmLogicGourd extends FarmLogicWatered {
 
@@ -73,7 +72,7 @@ public class FarmLogicGourd extends FarmLogicWatered {
             BlockState state = level.getBlockState(position);
 
             if ((!state.isAir()
-                    && !BlockUtil.isReplaceableBlock(state, level, position))
+                    && !CoreBlockUtil.isReplaceableBlock(state, level, position))
                     || !isValidPosition(
                             farmHousing,
                             direction,

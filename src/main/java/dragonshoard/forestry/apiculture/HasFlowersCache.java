@@ -22,7 +22,7 @@ import dragonshoard.forestry.api.core.IBlockPosPredicate;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.api.genetics.IFlowerProvider;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public class HasFlowersCache implements INbtWritable, INbtReadable {
 

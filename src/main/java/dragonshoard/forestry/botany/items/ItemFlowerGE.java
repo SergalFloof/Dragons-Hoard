@@ -1,6 +1,7 @@
 package dragonshoard.forestry.botany.items;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerStage;
@@ -20,7 +21,6 @@ import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;

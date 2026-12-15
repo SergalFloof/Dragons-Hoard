@@ -21,11 +21,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.core.util.Log;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockLogic;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.Log;
 
 /**
  * Manages all multiblock controllers that exist in a given level,
@@ -123,7 +123,7 @@ public class MultiblockWorldRegistry {
                         continue;
                     }
 
-                    if (TileUtil.getTile(level, pos) != orphan) {
+                    if (CoreBlockEntityUtil.getTile(level, pos) != orphan) {
                         // This block has been replaced.
                         continue;
                     }

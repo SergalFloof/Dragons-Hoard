@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.gui.fieldkit;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.machines.inventory.ValidatorSprite;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 

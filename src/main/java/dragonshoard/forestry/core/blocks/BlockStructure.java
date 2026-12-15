@@ -21,12 +21,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.fml.loading.FMLPaths;
+import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockController;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.multiblock.MultiblockTileEntityForestry;
 import dragonshoard.forestry.core.multiblock.MultiblockUtil;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public abstract class BlockStructure extends BlockForestry {
@@ -51,7 +52,7 @@ public abstract class BlockStructure extends BlockForestry {
         }
 
         MultiblockTileEntityForestry<?> part =
-                TileUtil.getTile(level, pos, MultiblockTileEntityForestry.class);
+        		CoreBlockEntityUtil.getTile(level, pos, MultiblockTileEntityForestry.class);
 
         if (part == null) {
             return InteractionResult.PASS;
@@ -143,7 +144,7 @@ public abstract class BlockStructure extends BlockForestry {
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-        	dragonshoard.forestry.core.utils.Log.error(
+        	dragonshoard.core.util.Log.error(
                     "Could not write Alveary click diagnostics to " + logFile);
         }
     }
@@ -162,7 +163,7 @@ public abstract class BlockStructure extends BlockForestry {
             return;
         }
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 MultiblockTileEntityForestry.class,
@@ -181,7 +182,7 @@ public abstract class BlockStructure extends BlockForestry {
             boolean isMoving) {
 
         if (state.getBlock() != newState.getBlock() && !level.isClientSide) {
-            TileUtil.actOnTile(
+        	CoreBlockEntityUtil.actOnTile(
                     level,
                     pos,
                     IMultiblockComponent.class,
@@ -189,7 +190,7 @@ public abstract class BlockStructure extends BlockForestry {
                         // Drop inventories if this is the last remaining part.
                         if (MultiblockUtil.getNeighboringParts(level, tile).isEmpty()) {
                             if (tile instanceof net.minecraft.world.Container inventory) {
-                                InventoryUtil.dropInventory(inventory, level, pos);
+                            	CoreInventoryUtil.dropInventory(inventory, level, pos);
                             }
 
                             if (tile instanceof ISocketable socketable) {
@@ -198,7 +199,7 @@ public abstract class BlockStructure extends BlockForestry {
                         }
 
                         if (tile instanceof IMultiblockComponent.HasInventory hasInventory) {
-                            InventoryUtil.dropInventory(
+                        	CoreInventoryUtil.dropInventory(
                                     hasInventory.getInternalInventory(),
                                     level,
                                     pos);

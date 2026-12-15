@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.gui.controls;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -22,7 +23,6 @@ import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;

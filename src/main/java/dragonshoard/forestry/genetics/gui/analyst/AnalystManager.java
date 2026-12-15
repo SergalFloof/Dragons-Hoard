@@ -1,6 +1,9 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
 
+import dragonshoard.core.util.FluidStackUtil;
+import dragonshoard.core.util.datastructures.UniqueFluidStackSet;
+import dragonshoard.core.util.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -14,9 +17,6 @@ import dragonshoard.forestry.api.genetics.analyst.IClimatePlugin;
 import dragonshoard.forestry.api.genetics.analyst.IProducePlugin;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.forestry.core.utils.FluidStackUtil;
-import dragonshoard.forestry.core.utils.datastructures.UniqueFluidStackSet;
-import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.genetics.Genetics;
 
 import dragonshoard.forestry.genetics.gui.analyst.tree.AnalystPageClimate;

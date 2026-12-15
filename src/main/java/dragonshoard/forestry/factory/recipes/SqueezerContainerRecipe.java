@@ -10,9 +10,8 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class SqueezerContainerRecipe implements ISqueezerContainerRecipe {
 
@@ -72,7 +71,7 @@ public class SqueezerContainerRecipe implements ISqueezerContainerRecipe {
         }
 
         ItemStack filledContainerCopy =
-                ItemStackUtil.createCopyWithCount(filledContainer, 1);
+        		CoreItemStackUtil.createCopyWithCount(filledContainer, 1);
 
         NonNullList<ItemStack> input = NonNullList.create();
         input.add(filledContainerCopy);

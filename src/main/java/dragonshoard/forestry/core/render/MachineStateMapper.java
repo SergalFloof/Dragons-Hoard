@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.render.BlockStateMapper;
 import dragonshoard.forestry.core.blocks.BlockBase;
 import dragonshoard.forestry.core.blocks.IBlockType;
 import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
@@ -26,7 +26,7 @@ import dragonshoard.forestry.core.blocks.IMachinePropertiesTesr;
 @OnlyIn(Dist.CLIENT)
 public class MachineStateMapper<
         T extends Enum<T> & IBlockType & StringRepresentable
-> extends ForestryStateMapper {
+> extends BlockStateMapper {
 
     private final T type;
 

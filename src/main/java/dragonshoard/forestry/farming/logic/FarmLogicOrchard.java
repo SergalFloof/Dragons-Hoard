@@ -17,7 +17,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;
@@ -25,7 +25,6 @@ import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.genetics.IFruitBearer;
 import dragonshoard.forestry.core.ModuleCore;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.farming.logic.crops.CropFruit;
 
 public class FarmLogicOrchard extends FarmLogic {
@@ -193,7 +192,7 @@ public class FarmLogicOrchard extends FarmLogic {
             BlockPos position,
             BlockState blockState) {
 
-        IFruitBearer tile = TileUtil.getTile(
+        IFruitBearer tile = CoreBlockEntityUtil.getTile(
                 level, position, IFruitBearer.class);
 
         if (tile != null) {
@@ -230,7 +229,7 @@ public class FarmLogicOrchard extends FarmLogic {
 
     @Nullable
     private ICrop getCropAt(Level level, BlockPos position) {
-        IFruitBearer fruitBearer = TileUtil.getTile(
+        IFruitBearer fruitBearer = CoreBlockEntityUtil.getTile(
                 level, position, IFruitBearer.class);
 
         if (fruitBearer != null) {

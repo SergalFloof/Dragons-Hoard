@@ -21,7 +21,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.model.BlockModelEntry;
 import dragonshoard.forestry.api.arboriculture.IWoodItemMeshDefinition;
 import dragonshoard.forestry.api.arboriculture.IWoodStateMapper;
 
@@ -36,7 +36,6 @@ import dragonshoard.forestry.arboriculture.models.ModelDefaultLeaves;
 import dragonshoard.forestry.arboriculture.models.ModelDefaultLeavesFruit;
 import dragonshoard.forestry.arboriculture.models.ModelLeaves;
 import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
-import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.WoodModelEntry;
 

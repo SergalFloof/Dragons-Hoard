@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.arboriculture.gui.database;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -23,7 +24,6 @@ import dragonshoard.forestry.core.gui.database.PageSpeciesResultant;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

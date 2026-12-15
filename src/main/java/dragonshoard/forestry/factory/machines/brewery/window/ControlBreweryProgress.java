@@ -1,12 +1,12 @@
 
 package dragonshoard.forestry.factory.machines.brewery.window;
 
+import dragonshoard.core.util.datastructures.ItemStackSet;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.utils.datastructures.ItemStackSet;
 import dragonshoard.forestry.factory.machines.brewery.BreweryLogic;
 import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import dragonshoard.forestry.core.gui.Attribute;

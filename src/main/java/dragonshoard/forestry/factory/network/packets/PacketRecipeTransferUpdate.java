@@ -9,14 +9,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
 import dragonshoard.forestry.core.tiles.TileBase;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.factory.tiles.TileCarpenter;
 import dragonshoard.forestry.factory.tiles.TileFabricator;
 
@@ -60,7 +59,7 @@ public class PacketRecipeTransferUpdate extends ForestryPacket
                 return;
             }
 
-            BlockEntity tile = TileUtil.getTile(minecraft.level, pos);
+            BlockEntity tile = CoreBlockEntityUtil.getTile(minecraft.level, pos);
 
             if (tile instanceof TileCarpenter carpenter) {
                 int index = 0;

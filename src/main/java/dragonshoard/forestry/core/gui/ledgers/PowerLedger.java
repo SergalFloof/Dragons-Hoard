@@ -3,10 +3,9 @@ package dragonshoard.forestry.core.gui.ledgers;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.render.TextureManagerForestry;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.energy.EnergyManager;
 
 public class PowerLedger extends Ledger {

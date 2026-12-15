@@ -38,14 +38,15 @@ import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.packets.PacketTileStream;
 import dragonshoard.forestry.core.utils.NBTUtilForestry;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
+import dragonshoard.core.world.AdjacentBlockEntityCache;
 
 public abstract class TileForestry extends BlockEntity
 implements IStreamable, IErrorLogicSource, Container,
 IFilterSlotDelegate, ITitled, ILocatable, IGuiHandlerTile {
 
 	private final ErrorLogic errorHandler = new ErrorLogic();
-	private final AdjacentTileCache tileCache = new AdjacentTileCache(this);
+	private final AdjacentBlockEntityCache tileCache = new AdjacentBlockEntityCache(this);
 
 	private IInventoryAdapter inventory = FakeInventoryAdapter.instance();
 	private final TickHelper tickHelper = new TickHelper();
@@ -60,7 +61,7 @@ IFilterSlotDelegate, ITitled, ILocatable, IGuiHandlerTile {
 		super(type, pos, state);
 	}
 
-	protected AdjacentTileCache getTileCache() {
+	protected AdjacentBlockEntityCache getTileCache() {
 		return tileCache;
 	}
 

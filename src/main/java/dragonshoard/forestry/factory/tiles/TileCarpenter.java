@@ -22,7 +22,8 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.world.IItemStackDisplay;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.recipes.ICarpenterRecipe;
 import dragonshoard.forestry.core.config.Constants;
@@ -33,7 +34,6 @@ import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.recipes.RecipePair;
 import dragonshoard.forestry.core.render.TankRenderInfo;
-import dragonshoard.forestry.core.tiles.IItemStackDisplay;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 import dragonshoard.forestry.core.tiles.TilePowered;
 import dragonshoard.forestry.core.utils.InventoryUtil;
@@ -216,7 +216,7 @@ public class TileCarpenter extends TilePowered
             ItemStack pendingProduct =
                     currentRecipe.getCraftingGridRecipe().getOutput();
 
-            InventoryUtil.tryAddStack(
+            CoreInventoryUtil.tryAddStack(
                     this,
                     pendingProduct,
                     InventoryCarpenter.SLOT_PRODUCT,
@@ -268,14 +268,14 @@ public class TileCarpenter extends TilePowered
             }
         }
 
-        NonNullList<ItemStack> craftingSets = InventoryUtil.getStacks(
+        NonNullList<ItemStack> craftingSets = CoreInventoryUtil.getStacks(
                 craftingInventory,
                 0,
                 craftingInventory.getContainerSize()
         );
 
         net.minecraft.world.Container inventory =
-                new dragonshoard.forestry.core.inventory.wrappers.InventoryMapper(
+                new dragonshoard.core.inventory.wrappers.InventoryMapper(
                         this,
                         InventoryCarpenter.SLOT_INVENTORY_1,
                         InventoryCarpenter.SLOT_INVENTORY_COUNT
@@ -313,7 +313,7 @@ public class TileCarpenter extends TilePowered
             ItemStack pendingProduct =
                     currentRecipe.getCraftingGridRecipe().getOutput();
 
-            canAdd = InventoryUtil.tryAddStack(
+            canAdd = CoreInventoryUtil.tryAddStack(
                     this,
                     pendingProduct,
                     InventoryCarpenter.SLOT_PRODUCT,

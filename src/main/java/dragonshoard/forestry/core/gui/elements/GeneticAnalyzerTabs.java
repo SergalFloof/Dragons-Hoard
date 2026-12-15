@@ -8,15 +8,14 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.gui.Drawable;
+import dragonshoard.core.util.SoundUtil;
 import dragonshoard.forestry.api.genetics.IDatabasePlugin;
 import dragonshoard.forestry.api.genetics.IDatabaseTab;
 import dragonshoard.forestry.api.gui.IGuiElement;
 import dragonshoard.forestry.api.gui.events.GuiEvent;
 import dragonshoard.forestry.core.genetics.analyzer.AnalyzerTab;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.elements.layouts.VerticalLayout;
-import dragonshoard.forestry.core.utils.SoundUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class GeneticAnalyzerTabs extends VerticalLayout {

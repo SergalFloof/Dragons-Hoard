@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 
 public enum EnumTubeMaterial {
 	COPPER(0xe3b78e, "copper"),

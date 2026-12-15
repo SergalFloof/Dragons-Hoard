@@ -2,9 +2,9 @@ package dragonshoard.forestry.factory.machines.lumbermill.window;
 
 import java.util.function.Supplier;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;

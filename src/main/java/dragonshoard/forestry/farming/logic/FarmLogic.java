@@ -15,7 +15,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmHousing;
@@ -23,7 +23,6 @@ import dragonshoard.forestry.api.farming.IFarmLogic;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.ISoil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class FarmLogic implements IFarmLogic {
 

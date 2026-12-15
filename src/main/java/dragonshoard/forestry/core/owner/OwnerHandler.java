@@ -9,11 +9,11 @@ import net.minecraft.nbt.CompoundTag;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.CorePlayerUtil;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.core.utils.PlayerUtil;
 
 public class OwnerHandler
         implements IOwnerHandler, IStreamable, INbtWritable, INbtReadable {
@@ -59,7 +59,7 @@ public class OwnerHandler
     public void readFromNBT(CompoundTag data) {
         if (data.contains("owner", CompoundTag.TAG_COMPOUND)) {
             GameProfile loadedOwner =
-                    PlayerUtil.readGameProfileFromNBT(data.getCompound("owner"));
+            		CorePlayerUtil.readGameProfileFromNBT(data.getCompound("owner"));
 
             if (loadedOwner != null) {
                 setOwner(loadedOwner);
@@ -73,7 +73,7 @@ public class OwnerHandler
     public CompoundTag writeToNBT(CompoundTag data) {
         if (owner != null) {
             CompoundTag ownerTag = new CompoundTag();
-            PlayerUtil.writeGameProfile(ownerTag, owner);
+            CorePlayerUtil.writeGameProfile(ownerTag, owner);
             data.put("owner", ownerTag);
         } else {
             data.remove("owner");

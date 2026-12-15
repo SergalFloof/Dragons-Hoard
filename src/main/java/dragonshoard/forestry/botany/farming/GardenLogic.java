@@ -1,6 +1,7 @@
 package dragonshoard.forestry.botany.farming;
 
 
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumFertiliserType;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 import dragonshoard.forestry.core.owner.IOwnedTile;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -166,7 +166,7 @@ public class GardenLogic extends FarmLogic {
                     }
                 }
 
-                if (!state.isAir() && !BlockUtil.isReplaceableBlock(state, level, position)) {
+                if (!state.isAir() && !CoreBlockUtil.isReplaceableBlock(state, level, position)) {
                     ItemStack blockStack = getAsItemStack(state);
                     ItemStack loam = getAvailableLoam(housing);
 
@@ -219,7 +219,7 @@ public class GardenLogic extends FarmLogic {
             BlockPos position = pos.relative(direction.getFacing(), i);
             BlockState state = level.getBlockState(position);
 
-            if (!state.isAir() && !BlockUtil.isReplaceableBlock(state, level, position)) {
+            if (!state.isAir() && !CoreBlockUtil.isReplaceableBlock(state, level, position)) {
                 continue;
             }
 
@@ -446,7 +446,7 @@ public class GardenLogic extends FarmLogic {
             BlockPos position = pos.relative(direction.getFacing(), i);
             BlockState state = level.getBlockState(position);
 
-            if (state.isAir() || BlockUtil.isReplaceableBlock(state, level, position)) {
+            if (state.isAir() || CoreBlockUtil.isReplaceableBlock(state, level, position)) {
                 ItemStack below = getAsItemStack(level.getBlockState(position.below()));
 
                 if (gardening.isSoil(below)) {

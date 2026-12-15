@@ -23,7 +23,8 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.inventory.watchers.ISlotPickupWatcher;
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
@@ -31,7 +32,6 @@ import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.fluids.FluidHelper.FillStatus;
 import dragonshoard.forestry.core.fluids.StandardTank;
 import dragonshoard.forestry.core.fluids.TankManager;
-import dragonshoard.forestry.core.inventory.watchers.ISlotPickupWatcher;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.render.TankRenderInfo;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
@@ -190,7 +190,7 @@ public class TileBottler extends TilePowered
                 for (Direction direction : Direction.values()) {
                     canDump.put(
                             direction,
-                            FluidHelper.canAcceptFluid(
+                            CoreFluidUtil.canAcceptFluid(
                                     level,
                                     getBlockPos().relative(direction),
                                     direction.getOpposite(),

@@ -1,5 +1,6 @@
 package dragonshoard.forestry.arboriculture.gui.database;
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.controls.ControlText;
@@ -7,7 +8,6 @@ import dragonshoard.forestry.core.gui.database.ControlSpeciesBox;
 import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;

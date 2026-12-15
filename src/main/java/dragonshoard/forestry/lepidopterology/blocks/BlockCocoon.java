@@ -25,11 +25,10 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.lepidopterology.genetics.alleles.AlleleButterflyCocoon;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
 import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
@@ -111,7 +110,7 @@ public class BlockCocoon extends Block implements EntityBlock {
             BlockPos pos,
             RandomSource random) {
 
-        TileCocoon cocoon = TileUtil.getTile(level, pos, TileCocoon.class);
+        TileCocoon cocoon = CoreBlockEntityUtil.getTile(level, pos, TileCocoon.class);
 
         if (cocoon == null || cocoon.isRemoved()) {
             return;
@@ -181,7 +180,7 @@ public class BlockCocoon extends Block implements EntityBlock {
             BlockPos pos,
             Player player) {
 
-        TileCocoon cocoon = TileUtil.getTile(level, pos, TileCocoon.class);
+        TileCocoon cocoon = CoreBlockEntityUtil.getTile(level, pos, TileCocoon.class);
 
         if (cocoon == null) {
             return ItemStack.EMPTY;

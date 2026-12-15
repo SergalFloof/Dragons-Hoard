@@ -34,7 +34,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.apiculture.multiblock.IAlvearyControllerInternal;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyFan;
@@ -53,7 +53,6 @@ import dragonshoard.forestry.apiculture.multiblock.TileAlvearySwarmer;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearyTransmission;
 import dragonshoard.forestry.apiculture.network.packets.PacketAlvearyChange;
 import dragonshoard.forestry.core.blocks.BlockStructure;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 
@@ -308,7 +307,7 @@ public abstract class BlockAlveary extends BlockStructure
         BlockState changedState = level.getBlockState(fromPos);
         logNeighborUpdate(level, pos, fromPos, block, changedState);
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 dragonshoard.forestry.apiculture.multiblock.TileAlveary.class,
@@ -367,7 +366,7 @@ public abstract class BlockAlveary extends BlockStructure
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-            dragonshoard.forestry.core.utils.Log.error(
+            dragonshoard.core.util.Log.error(
                     "Could not write Alveary controller diagnostics to " + logFile);
         }
     }
@@ -405,7 +404,7 @@ public abstract class BlockAlveary extends BlockStructure
                     StandardOpenOption.APPEND
             );
         } catch (IOException exception) {
-            dragonshoard.forestry.core.utils.Log.error(
+            dragonshoard.core.util.Log.error(
                     "Could not write Alveary neighbor diagnostics to " + logFile);
         }
     }

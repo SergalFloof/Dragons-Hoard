@@ -23,16 +23,14 @@ import java.util.function.BiFunction;
 import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.common.ForgeConfigSpec;
-
+import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.farming.IFarmLogic;
 import dragonshoard.forestry.api.farming.IFarmProperties;
 import dragonshoard.forestry.api.farming.IFarmRegistry;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
 import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
-import dragonshoard.forestry.core.utils.Log;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.farming.logic.FakeFarmProperties;
 import dragonshoard.forestry.farming.logic.FarmLogicSimple;
 import dragonshoard.forestry.farming.logic.FarmProperties;
@@ -204,9 +202,9 @@ public final class FarmRegistry implements IFarmRegistry {
             }
 
             String itemName = split[0];
-            ItemStack fertilizerItem = ItemStackUtil.parseItemStackString(
+            ItemStack fertilizerItem = CoreItemStackUtil.parseItemStackString(
                     itemName,
-                    ItemStackUtil.WILDCARD_VALUE);
+                    CoreItemStackUtil.WILDCARD_VALUE);
 
             if (fertilizerItem == null || fertilizerItem.isEmpty()) {
                 Log.error(
@@ -236,7 +234,7 @@ public final class FarmRegistry implements IFarmRegistry {
         Map<String, String> itemStrings = new HashMap<>(fertilizers.size());
 
         for (Entry<ItemStack, Integer> entry : fertilizers.entrySet()) {
-            String itemString = ItemStackUtil.getStringForItemStack(entry.getKey());
+            String itemString = CoreItemStackUtil.getStringForItemStack(entry.getKey());
 
             if (itemString != null) {
                 itemStrings.put(
@@ -263,7 +261,7 @@ public final class FarmRegistry implements IFarmRegistry {
             for (Entry<ItemStack, Integer> fertilizer : fertilizers.entrySet()) {
                 ItemStack fertilizerStack = fertilizer.getKey();
 
-                if (ItemStackUtil.isIdenticalItem(fertilizerStack, itemStack)) {
+                if (CoreItemStackUtil.isIdenticalItem(fertilizerStack, itemStack)) {
                     return fertilizer.getValue();
                 }
             }

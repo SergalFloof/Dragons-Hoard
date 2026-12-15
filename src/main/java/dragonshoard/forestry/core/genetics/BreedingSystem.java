@@ -5,8 +5,8 @@ import com.mojang.authlib.GameProfile;
 
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.core.render.ForestrySprite;
-
-
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.util.datastructures.ListMultiMap;
 import dragonshoard.forestry.api.core.ForestryEvent;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
@@ -21,8 +21,6 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
-import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.forestry.core.utils.datastructures.ListMultiMap;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

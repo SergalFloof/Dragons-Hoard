@@ -9,10 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.NonNullList;
 
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.api.recipes.ISqueezerManager;
 import dragonshoard.forestry.api.recipes.ISqueezerRecipe;
-import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.datastructures.ItemStackMap;
 
@@ -53,7 +52,7 @@ public class SqueezerRecipeManager implements ISqueezerManager {
 
 	@Nullable
 	public static ISqueezerContainerRecipe findMatchingContainerRecipe(ItemStack filledContainer) {
-		if (!FluidHelper.isDrainableFilledContainer(filledContainer)) {
+		if (!CoreFluidUtil.isDrainableFilledContainer(filledContainer)) {
 			return null;
 		}
 

@@ -13,7 +13,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.DatabaseMode;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
@@ -31,7 +31,6 @@ import dragonshoard.forestry.api.gui.IGuiElement;
 import dragonshoard.forestry.api.gui.style.ITextStyle;
 import dragonshoard.forestry.core.gui.elements.layouts.PaneLayout;
 import dragonshoard.forestry.core.gui.elements.layouts.VerticalLayout;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class DatabaseElement extends VerticalLayout implements IDatabaseElement {

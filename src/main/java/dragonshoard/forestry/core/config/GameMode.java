@@ -7,9 +7,8 @@ import java.util.Map;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.core.IGameMode;
-import dragonshoard.forestry.core.utils.Log;
 
 public class GameMode implements IGameMode {
 

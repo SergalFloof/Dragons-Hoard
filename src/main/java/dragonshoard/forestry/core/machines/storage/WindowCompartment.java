@@ -1,6 +1,7 @@
 package dragonshoard.forestry.core.machines.storage;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.ITexture;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
@@ -30,7 +31,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotArray;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlTabIcon;
 import dragonshoard.forestry.core.machines.transfer.TransferRequest;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.gui.window.Panel;
 import dragonshoard.forestry.core.gui.window.WindowMachine;

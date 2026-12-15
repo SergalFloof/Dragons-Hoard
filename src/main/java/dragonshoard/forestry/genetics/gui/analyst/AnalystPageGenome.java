@@ -1,5 +1,7 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
@@ -15,10 +17,7 @@ import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.utils.Translator;
-
 
 import com.mojang.blaze3d.vertex.PoseStack;
 

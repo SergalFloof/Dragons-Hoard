@@ -19,7 +19,7 @@ import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.network.packets.PacketBeeLogicActive;
 import dragonshoard.forestry.apiculture.tiles.TileHive;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.TickHelper;
+import dragonshoard.core.util.TickHelper;
 
 public class WorldgenBeekeepingLogic implements IBeekeepingLogic {
 

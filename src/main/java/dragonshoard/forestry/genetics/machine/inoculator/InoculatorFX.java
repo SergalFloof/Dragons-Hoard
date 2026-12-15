@@ -4,11 +4,11 @@ package dragonshoard.forestry.genetics.machine.inoculator;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import dragonshoard.core.util.EntityItemRenderer;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.machines.network.INetwork;
-import dragonshoard.forestry.core.utils.EntityItemRenderer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;

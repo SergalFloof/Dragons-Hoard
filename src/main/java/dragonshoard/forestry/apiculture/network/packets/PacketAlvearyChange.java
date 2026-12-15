@@ -5,14 +5,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketAlvearyChange extends ForestryPacket
         implements IForestryPacketClient {
@@ -45,7 +44,7 @@ public class PacketAlvearyChange extends ForestryPacket
                 return;
             }
 
-            TileUtil.actOnTile(
+            CoreBlockEntityUtil.actOnTile(
                     level,
                     pos,
                     IMultiblockComponent.class,

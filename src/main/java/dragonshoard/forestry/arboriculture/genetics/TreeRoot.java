@@ -27,7 +27,8 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Log;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
@@ -59,9 +60,7 @@ import dragonshoard.forestry.arboriculture.tiles.TileFruitPod;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
 import dragonshoard.forestry.core.genetics.SpeciesRoot;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.BlockUtil;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.registration.ItemRegistration;
@@ -169,7 +168,7 @@ public class TreeRoot extends SpeciesRoot implements ITreeRoot {
     @Override
     @Nullable
     public ITree getTree(Level level, BlockPos pos) {
-        return TileUtil.getResultFromTile(
+        return CoreBlockEntityUtil.getResultFromTile(
                 level,
                 pos,
                 TileSapling.class,
@@ -261,7 +260,7 @@ public class TreeRoot extends SpeciesRoot implements ITreeRoot {
         }
 
         TileSapling sapling =
-                TileUtil.getTile(level, pos, TileSapling.class);
+        		CoreBlockEntityUtil.getTile(level, pos, TileSapling.class);
 
         if (sapling == null) {
             level.removeBlock(pos, false);
@@ -317,7 +316,7 @@ public class TreeRoot extends SpeciesRoot implements ITreeRoot {
         }
 
         TileFruitPod pod =
-                TileUtil.getTile(level, pos, TileFruitPod.class);
+        		CoreBlockEntityUtil.getTile(level, pos, TileFruitPod.class);
 
         if (pod == null) {
             level.removeBlock(pos, false);
@@ -567,7 +566,7 @@ public class TreeRoot extends SpeciesRoot implements ITreeRoot {
         ITree pollen = (ITree) individual;
 
         if (pollen.setLeaves(level, owner, pos)) {
-            return TileUtil.getTile(level, pos, IPollinatable.class);
+            return CoreBlockEntityUtil.getTile(level, pos, IPollinatable.class);
         }
 
         return null;

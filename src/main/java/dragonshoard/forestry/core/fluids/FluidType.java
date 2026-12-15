@@ -11,9 +11,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.EnumContainerType;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class FluidType {
 

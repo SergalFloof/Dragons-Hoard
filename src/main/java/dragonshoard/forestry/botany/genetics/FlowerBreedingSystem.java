@@ -3,7 +3,7 @@ package dragonshoard.forestry.botany.genetics;
 
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;

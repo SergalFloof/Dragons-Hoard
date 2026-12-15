@@ -21,13 +21,12 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.fluid.DrainOnlyFluidHandlerWrapper;
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.fluids.ContainerFiller;
-import dragonshoard.forestry.core.fluids.DrainOnlyFluidHandlerWrapper;
 import dragonshoard.forestry.core.fluids.FilteredTank;
-import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.factory.gui.GuiRaintank;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
@@ -133,7 +132,7 @@ public class TileRaintank extends TileBase implements ILiquidTankTile {
         }
 
         if (canDumpBelow == null) {
-            canDumpBelow = FluidHelper.canAcceptFluid(
+            canDumpBelow = CoreFluidUtil.canAcceptFluid(
                     level,
                     getBlockPos().below(),
                     Direction.UP,
@@ -258,7 +257,7 @@ public class TileRaintank extends TileBase implements ILiquidTankTile {
         super.onNeighborTileChange(level, pos, neighbor);
 
         if (neighbor.equals(pos.below())) {
-            canDumpBelow = FluidHelper.canAcceptFluid(
+            canDumpBelow = CoreFluidUtil.canAcceptFluid(
                     level,
                     neighbor,
                     Direction.UP,

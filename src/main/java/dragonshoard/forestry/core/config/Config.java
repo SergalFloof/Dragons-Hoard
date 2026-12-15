@@ -22,9 +22,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import dragonshoard.forestry.apiculture.HiveConfig;
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
 import dragonshoard.forestry.core.fluids.Fluids;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.factory.MachineUIDs;
 import dragonshoard.forestry.factory.ModuleFactory;
 import dragonshoard.forestry.modules.ForestryModuleUids;

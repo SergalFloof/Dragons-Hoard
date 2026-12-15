@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.fluids.ITankManager;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
@@ -18,7 +18,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketTankLevelUpdate extends ForestryPacket
         implements IForestryPacketClient {
@@ -62,7 +61,7 @@ public class PacketTankLevelUpdate extends ForestryPacket
 
             Level level = player.level();
 
-            TileUtil.actOnTile(
+            CoreBlockEntityUtil.actOnTile(
                     level,
                     pos,
                     ILiquidTankTile.class,

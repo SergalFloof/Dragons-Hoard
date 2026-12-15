@@ -4,7 +4,7 @@ import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.controls.core.IControlValue;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.utils.IValidator;
+import dragonshoard.core.util.IValidator;
 import dragonshoard.forestry.api.core.gui.IWidget;
 
 import javax.annotation.Nullable;

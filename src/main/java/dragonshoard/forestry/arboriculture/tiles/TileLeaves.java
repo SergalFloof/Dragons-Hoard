@@ -21,7 +21,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelProperty;
-
+import dragonshoard.core.util.ColourUtil;
 import dragonshoard.forestry.api.arboriculture.EnumFruitFamily;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
@@ -53,7 +53,6 @@ import dragonshoard.forestry.arboriculture.network.IRipeningPacketReceiver;
 import dragonshoard.forestry.arboriculture.network.PacketRipeningUpdate;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.packets.PacketTileStream;
-import dragonshoard.forestry.core.utils.ColourUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 

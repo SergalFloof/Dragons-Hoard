@@ -14,12 +14,11 @@ import com.mojang.authlib.GameProfile;
 
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.ForgeEventFactory;
-
+import dragonshoard.core.util.TopDownBlockPosComparator;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
 import dragonshoard.forestry.arboriculture.tiles.TileTreeContainer;
-import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.TopDownBlockPosComparator;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
 public abstract class WorldGenArboriculture extends WorldGenBase {
@@ -79,7 +78,7 @@ public abstract class WorldGenArboriculture extends WorldGenBase {
 
     @Nullable
     private static GameProfile getOwner(Level level, BlockPos pos) {
-        TileTreeContainer tile = TileUtil.getTile(
+        TileTreeContainer tile = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileTreeContainer.class

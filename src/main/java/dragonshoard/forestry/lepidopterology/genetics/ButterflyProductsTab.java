@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.IDatabaseTab;
 import dragonshoard.forestry.api.gui.GuiElementAlignment;
 import dragonshoard.forestry.api.gui.IDatabaseElement;
@@ -15,7 +15,6 @@ import dragonshoard.forestry.api.lepidopterology.EnumFlutterType;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
 import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
 import dragonshoard.forestry.core.gui.elements.ItemElement;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class ButterflyProductsTab implements IDatabaseTab<IButterfly> {

@@ -29,7 +29,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.util.JsonUtils;
-
+import dragonshoard.core.util.JsonUtil;
+import dragonshoard.core.util.Log;
+import dragonshoard.core.util.ResourceUtil;
 import dragonshoard.forestry.api.book.BookContent;
 import dragonshoard.forestry.api.book.IBookEntryBuilder;
 import dragonshoard.forestry.api.book.IBookLoader;
@@ -47,9 +49,6 @@ import dragonshoard.forestry.book.data.content.TextContent;
 import dragonshoard.forestry.book.data.deserializer.BookCategoryDeserializer;
 import dragonshoard.forestry.book.data.deserializer.BookContentDeserializer;
 import dragonshoard.forestry.book.pages.JsonPageFactory;
-import dragonshoard.forestry.core.utils.JsonUtil;
-import dragonshoard.forestry.core.utils.Log;
-import dragonshoard.forestry.core.utils.ResourceUtil;
 import dragonshoard.forestry.modules.ModuleHelper;
 
 /**

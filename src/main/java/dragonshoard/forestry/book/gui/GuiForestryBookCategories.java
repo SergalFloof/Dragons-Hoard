@@ -8,12 +8,11 @@ import net.minecraft.resources.ResourceLocation;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.gui.Drawable;
 import dragonshoard.forestry.api.book.IBookCategory;
 import dragonshoard.forestry.api.book.IForesterBook;
 import dragonshoard.forestry.book.gui.buttons.GuiButtonBookCategory;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.Drawable;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiForestryBookCategories extends GuiForesterBook {

@@ -7,11 +7,10 @@ import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.apiculture.items.ItemBeeGE;
 import dragonshoard.forestry.apiculture.tiles.TileBeeHouse;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public class ApiaristAI extends MoveToBlockGoal {
 
@@ -67,7 +66,7 @@ public class ApiaristAI extends MoveToBlockGoal {
                     (InventoryBeeHousing) beeHouse.getBeeInventory();
 
             // Fill slots from inside the bee house.
-            for (ItemStack stack : InventoryUtil.getStacks(
+            for (ItemStack stack : CoreInventoryUtil.getStacks(
                     inventory,
                     SLOT_PRODUCT_1,
                     SLOT_PRODUCT_COUNT)) {
@@ -87,7 +86,7 @@ public class ApiaristAI extends MoveToBlockGoal {
 
                 } else if (type == EnumBeeType.DRONE) {
 
-                    int moved = InventoryUtil.addStack(
+                    int moved = CoreInventoryUtil.addStack(
                             inventory,
                             stack,
                             SLOT_DRONE,
@@ -106,7 +105,7 @@ public class ApiaristAI extends MoveToBlockGoal {
                 boolean princessAdded = false;
                 boolean droneAdded = false;
 
-                for (ItemStack stack : InventoryUtil.getStacks(
+                for (ItemStack stack : CoreInventoryUtil.getStacks(
                         villagerInventory)) {
 
                     if (princessAdded && droneAdded) {
@@ -123,7 +122,7 @@ public class ApiaristAI extends MoveToBlockGoal {
                     if (type == EnumBeeType.DRONE
                             && inventory.getStackInSlot(SLOT_DRONE).isEmpty()) {
 
-                        int moved = InventoryUtil.addStack(
+                        int moved = CoreInventoryUtil.addStack(
                                 inventory,
                                 stack,
                                 SLOT_DRONE,
@@ -137,7 +136,7 @@ public class ApiaristAI extends MoveToBlockGoal {
                     } else if (type == EnumBeeType.PRINCESS
                             && inventory.getStackInSlot(SLOT_QUEEN).isEmpty()) {
 
-                        int moved = InventoryUtil.addStack(
+                        int moved = CoreInventoryUtil.addStack(
                                 inventory,
                                 stack,
                                 SLOT_QUEEN,
@@ -152,7 +151,7 @@ public class ApiaristAI extends MoveToBlockGoal {
             }
 
             // Return remaining bees from the bee house to the villager.
-            for (ItemStack stack : InventoryUtil.getStacks(
+            for (ItemStack stack : CoreInventoryUtil.getStacks(
                     inventory,
                     SLOT_PRODUCT_1,
                     SLOT_PRODUCT_COUNT)) {
@@ -162,7 +161,7 @@ public class ApiaristAI extends MoveToBlockGoal {
                     continue;
                 }
 
-                int moved = InventoryUtil.addStack(
+                int moved = CoreInventoryUtil.addStack(
                         villagerInventory,
                         stack,
                         true
@@ -180,7 +179,7 @@ public class ApiaristAI extends MoveToBlockGoal {
             return false;
         }
 
-        for (ItemStack stack : InventoryUtil.getStacks(villagerInventory)) {
+        for (ItemStack stack : CoreInventoryUtil.getStacks(villagerInventory)) {
             if (!stack.isEmpty()
                     && stack.getItem() instanceof ItemBeeGE beeItem
                     && beeItem.getType() == type) {
@@ -237,7 +236,7 @@ public class ApiaristAI extends MoveToBlockGoal {
             return true;
         }
 
-        for (ItemStack stack : InventoryUtil.getStacks(
+        for (ItemStack stack : CoreInventoryUtil.getStacks(
                 inventory,
                 SLOT_PRODUCT_1,
                 SLOT_PRODUCT_COUNT)) {

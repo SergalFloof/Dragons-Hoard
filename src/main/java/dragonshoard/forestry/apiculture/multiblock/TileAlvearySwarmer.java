@@ -16,7 +16,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-
+import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.world.IActivatable;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -29,8 +30,6 @@ import dragonshoard.forestry.apiculture.worldgen.HiveDecorator;
 import dragonshoard.forestry.apiculture.worldgen.HiveDescriptionSwarmer;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
-import dragonshoard.forestry.core.tiles.IActivatable;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class TileAlvearySwarmer extends TileAlveary
@@ -166,7 +165,7 @@ public class TileAlvearySwarmer extends TileAlveary
             for (Entry<ItemStack, Integer> entry
                     : BeeManager.inducers.entrySet()) {
 
-                if (ItemStackUtil.isIdenticalItem(entry.getKey(), stack)) {
+                if (CoreItemStackUtil.isIdenticalItem(entry.getKey(), stack)) {
                     inventory.decrStackSize(slotIndex, 1);
                     setChanged();
 

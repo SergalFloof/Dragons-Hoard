@@ -3,12 +3,11 @@ package dragonshoard.forestry.apiculture;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
 import dragonshoard.forestry.core.inventory.InventoryAdapterRestricted;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.core.utils.SlotUtil;
 
 public class InventoryBeeHousing extends InventoryAdapterRestricted
@@ -73,7 +72,7 @@ public class InventoryBeeHousing extends InventoryAdapterRestricted
 
     @Override
     public final boolean addProduct(ItemStack product, boolean all) {
-        return InventoryUtil.tryAddStack(
+        return CoreInventoryUtil.tryAddStack(
                 this,
                 product,
                 SLOT_PRODUCT_1,

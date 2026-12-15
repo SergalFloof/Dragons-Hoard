@@ -2,8 +2,8 @@
 package dragonshoard.forestry.design.blocks;
 
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.design.carpentry.DesignSystem;
 import dragonshoard.forestry.design.carpentry.GlassType;

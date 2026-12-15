@@ -5,7 +5,7 @@ import com.google.common.base.Preconditions;
 
 import javax.annotation.Nullable;
 
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
@@ -14,7 +14,6 @@ import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmHousing;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.core.circuits.Circuit;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 

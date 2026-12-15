@@ -12,12 +12,12 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.EnergyStorage;
 import net.minecraftforge.energy.IEnergyStorage;
-
+import dragonshoard.core.energy.EnergyStorageWrapper;
+import dragonshoard.core.energy.EnergyTransferMode;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.energy.compat.EnergyStorageWrapper;
 
 public class EnergyManager extends EnergyStorage
         implements IStreamable, INbtReadable, INbtWritable {

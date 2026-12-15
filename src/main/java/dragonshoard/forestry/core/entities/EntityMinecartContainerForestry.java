@@ -1,23 +1,19 @@
 
 package dragonshoard.forestry.core.entities;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import dragonshoard.forestry.core.tiles.IFilterSlotDelegate;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public abstract class EntityMinecartContainerForestry
         extends EntityMinecartForestry
@@ -46,7 +42,7 @@ public abstract class EntityMinecartContainerForestry
         if (dropContentsWhenDead
                 && !level().isClientSide
                 && reason.shouldDestroy()) {
-            InventoryUtil.dropInventory(
+        	CoreInventoryUtil.dropInventory(
                     getInternalInventory(), level(), getX(), getY(), getZ());
         }
 

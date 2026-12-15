@@ -4,7 +4,7 @@ import java.awt.Color;
 import java.util.Arrays;
 import java.util.Locale;
 
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -20,7 +20,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterflyMutationBuilder;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import dragonshoard.forestry.core.utils.StringUtil;
 import net.minecraft.world.item.ItemStack;
 
 public enum ButterflyDefinition implements IButterflyDefinition {

@@ -1,5 +1,6 @@
 package dragonshoard.forestry.botany.genetics;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
@@ -12,7 +13,6 @@ import dragonshoard.forestry.api.genetics.IChromosome;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.Individual;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

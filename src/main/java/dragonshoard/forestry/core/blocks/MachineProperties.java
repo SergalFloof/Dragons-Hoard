@@ -14,10 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.core.tiles.TileForestry;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.core.utils.MigrationHelper;
 
 public class MachineProperties<T extends TileForestry>
@@ -76,7 +75,7 @@ public class MachineProperties<T extends TileForestry>
             BlockState state,
             Vec3 startVec,
             Vec3 endVec) {
-        return BlockUtil.collisionRayTrace(pos, startVec, endVec, boundingBox);
+        return CoreBlockUtil.collisionRayTrace(pos, startVec, endVec, boundingBox);
     }
 
     @Override

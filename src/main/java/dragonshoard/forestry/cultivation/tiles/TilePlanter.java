@@ -34,7 +34,8 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.util.CorePlayerUtil;
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.climate.ClimateManager;
 import dragonshoard.forestry.api.climate.IClimateListener;
 import dragonshoard.forestry.api.core.EnumHumidity;
@@ -61,8 +62,6 @@ import dragonshoard.forestry.core.owner.OwnerHandler;
 import dragonshoard.forestry.core.tiles.IClimatised;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 import dragonshoard.forestry.core.tiles.TilePowered;
-import dragonshoard.forestry.core.utils.PlayerUtil;
-import dragonshoard.forestry.core.utils.VectUtil;
 import dragonshoard.forestry.cultivation.gui.ContainerPlanter;
 import dragonshoard.forestry.cultivation.gui.GuiPlanter;
 import dragonshoard.forestry.cultivation.inventory.InventoryPlanter;
@@ -578,7 +577,7 @@ implements IFarmHousing, IClimatised, ILiquidTankTile,
             Level level,
             BlockPos pos) {
 
-        Player player = PlayerUtil.getFakePlayer(
+        Player player = CorePlayerUtil.getFakePlayer(
                 level,
                 getOwnerHandler().getOwner());
 
@@ -593,7 +592,7 @@ implements IFarmHousing, IClimatised, ILiquidTankTile,
             BlockPos pos,
             FarmDirection direction) {
 
-        Player player = PlayerUtil.getFakePlayer(
+        Player player = CorePlayerUtil.getFakePlayer(
                 level,
                 getOwnerHandler().getOwner());
 

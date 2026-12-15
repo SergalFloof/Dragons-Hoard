@@ -4,10 +4,9 @@ package dragonshoard.forestry.core.multiblock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
-import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class RectangularMultiblockControllerBase extends MultiblockControllerForestry {
 
@@ -114,7 +113,7 @@ public abstract class RectangularMultiblockControllerBase extends MultiblockCont
                 for (int z = minimumCoord.getZ(); z <= maximumCoord.getZ(); z++) {
                     BlockPos pos = new BlockPos(x, y, z);
 
-                    blockEntity = TileUtil.getTile(world, pos);
+                    blockEntity = CoreBlockEntityUtil.getTile(world, pos);
 
                     if (blockEntity instanceof IMultiblockComponent component) {
                         part = component;

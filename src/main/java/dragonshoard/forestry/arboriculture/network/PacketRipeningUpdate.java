@@ -6,14 +6,13 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketRipeningUpdate extends ForestryPacket
         implements IForestryPacketClient {
@@ -50,7 +49,7 @@ public class PacketRipeningUpdate extends ForestryPacket
                 return;
             }
 
-            BlockEntity tile = TileUtil.getTile(level, pos);
+            BlockEntity tile = CoreBlockEntityUtil.getTile(level, pos);
 
             if (tile instanceof IRipeningPacketReceiver receiver) {
                 receiver.fromRipeningPacket(value);

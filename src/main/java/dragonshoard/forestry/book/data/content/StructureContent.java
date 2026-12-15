@@ -10,7 +10,8 @@ import net.minecraft.server.packs.resources.Resource;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Log;
+import dragonshoard.core.util.ResourceUtil;
 import dragonshoard.forestry.api.book.BookContent;
 import dragonshoard.forestry.api.gui.IElementGroup;
 import dragonshoard.forestry.api.gui.IGuiElement;
@@ -19,8 +20,6 @@ import dragonshoard.forestry.book.BookLoader;
 import dragonshoard.forestry.book.data.structure.BlockData;
 import dragonshoard.forestry.book.data.structure.StructureData;
 import dragonshoard.forestry.book.gui.elements.MultiblockElement;
-import dragonshoard.forestry.core.utils.Log;
-import dragonshoard.forestry.core.utils.ResourceUtil;
 
 /**
  * A book content that displays a multiblock structure.

@@ -18,8 +18,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import dragonshoard.forestry.core.utils.ItemStackUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 public class ItemForestryTool extends ItemForestry {
@@ -153,7 +152,7 @@ public class ItemForestryTool extends ItemForestry {
         Level level = player.level();
 
         if (!level.isClientSide && !remnants.isEmpty()) {
-            ItemStackUtil.dropItemStackAsEntity(
+            CoreItemStackUtil.dropItemStackAsEntity(
                     remnants.copy(),
                     level,
                     player.getX(),

@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.circuits;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.circuits.ICircuitSocketType;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class CircuitLayout implements ICircuitLayout {
 	private final String uid;

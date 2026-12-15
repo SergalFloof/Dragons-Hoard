@@ -9,6 +9,9 @@ import javax.annotation.Nullable;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
 
+import dragonshoard.core.client.model.BlankModel;
+import dragonshoard.core.client.model.TRSRBakedModel;
+
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -25,9 +28,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.core.models.BlankModel;
-import dragonshoard.forestry.core.models.TRSRBakedModel;
 
 @OnlyIn(Dist.CLIENT)
 public class ModelCrateBaked extends BlankModel {

@@ -3,6 +3,7 @@ package dragonshoard.forestry.factory.machines.lumbermill;
 
 import dragonshoard.forestry.factory.FactoryMachine;
 import dragonshoard.forestry.factory.gui.FactoryGUI;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.minecraft.IMachineInformation;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventorySlots;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.factory.machines.ComponentFactoryGUI;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 

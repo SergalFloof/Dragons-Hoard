@@ -1,8 +1,7 @@
 package dragonshoard.forestry.core.tiles;
 
 import net.minecraft.nbt.CompoundTag;
-
-import dragonshoard.forestry.core.utils.Log;
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.core.utils.MigrationHelper;
 
 public final class TileEntityDataFixable {

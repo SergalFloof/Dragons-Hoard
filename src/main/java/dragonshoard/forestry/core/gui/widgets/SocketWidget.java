@@ -9,14 +9,13 @@ import net.minecraft.ChatFormatting;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.circuits.ISolderingIron;
 import dragonshoard.forestry.core.circuits.ItemCircuitBoard;
 import dragonshoard.forestry.core.gui.IContainerSocketed;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.utils.ItemTooltipUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class SocketWidget extends Widget {
 

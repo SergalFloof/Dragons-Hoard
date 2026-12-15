@@ -23,9 +23,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
-import dragonshoard.forestry.core.gui.Drawable;
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.client.gui.Drawable;
+import dragonshoard.core.util.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class TankElement extends GuiElement {

@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import dragonshoard.core.util.CorePlayerUtil;
 import dragonshoard.forestry.api.core.ILocatable;
 import dragonshoard.forestry.api.multiblock.IMultiblockLogic;
 import dragonshoard.forestry.api.multiblock.MultiblockTileEntityBase;
@@ -52,7 +53,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic>
 
         if (data.contains("owner")) {
             CompoundTag ownerNbt = data.getCompound("owner");
-            this.owner = PlayerUtil.readGameProfileFromNBT(ownerNbt);
+            this.owner = CorePlayerUtil.readGameProfileFromNBT(ownerNbt);
         }
 
         getInternalInventory().readFromNBT(data);
@@ -64,7 +65,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic>
 
         if (this.owner != null) {
             CompoundTag ownerNbt = new CompoundTag();
-            PlayerUtil.writeGameProfile(ownerNbt, owner);
+            CorePlayerUtil.writeGameProfile(ownerNbt, owner);
             data.put("owner", ownerNbt);
         }
 

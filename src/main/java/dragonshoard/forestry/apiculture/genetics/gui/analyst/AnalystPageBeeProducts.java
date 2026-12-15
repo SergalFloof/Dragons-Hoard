@@ -1,10 +1,13 @@
-
 package dragonshoard.forestry.apiculture.genetics.gui.analyst;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
+import dragonshoard.core.util.DurationUtil;
+import dragonshoard.core.util.FluidStackUtil;
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.util.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -24,11 +27,7 @@ import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.forestry.core.utils.FluidStackUtil;
 import dragonshoard.forestry.core.utils.ForestryRecipeUtil;
-import dragonshoard.forestry.core.utils.TimeUtil;
-import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 
@@ -303,7 +302,7 @@ public class AnalystPageBeeProducts extends Control
                         AnalystConstants.PRODUCTS_KEY + ".every"
                 )
                         + ' '
-                        + TimeUtil.getTimeString(time)
+                        + DurationUtil.getTimeString(time)
         );
     }
 

@@ -16,14 +16,12 @@ import net.minecraft.nbt.LongArrayTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
-
+import dragonshoard.core.util.CoreNBTUtil;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.api.climate.IWorldClimateHolder;
 import dragonshoard.forestry.api.climate.Position2D;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.utils.NBTUtilForestry;
-
 import it.unimi.dsi.fastutil.longs.Long2LongArrayMap;
 import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
@@ -79,7 +77,7 @@ public class WorldClimateHolder extends SavedData implements IWorldClimateHolder
 		for (int i = 0; i < chunkData.size(); i++) {
 			CompoundTag tag = chunkData.getCompound(i);
 			long pos = tag.getLong(POS_KEY);
-			long[] chunkTransformers = NBTUtilForestry.getLongArray(tag.get(TRANSFORMERS_DATA_KEY));
+			long[] chunkTransformers = CoreNBTUtil.getLongArray(tag.get(TRANSFORMERS_DATA_KEY));
 			transformersByChunk.put(pos, chunkTransformers);
 		}
 	}
@@ -339,7 +337,7 @@ public class WorldClimateHolder extends SavedData implements IWorldClimateHolder
 			range = nbt.getInt(RANGE_KEY);
 			climateState = ClimateStateHelper.INSTANCE.create(nbt.getCompound(STATE_DATA_KEY));
 			circular = nbt.getBoolean(CIRCULAR_KEY);
-			chunks = NBTUtilForestry.getLongArray(nbt.get(CHUNKS_KEY));
+			chunks = CoreNBTUtil.getLongArray(nbt.get(CHUNKS_KEY));
 		}
 
 		@Override

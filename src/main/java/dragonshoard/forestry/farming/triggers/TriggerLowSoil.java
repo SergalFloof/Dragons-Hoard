@@ -4,10 +4,9 @@ package dragonshoard.forestry.farming.triggers;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.farming.IFarmInventory;
 import dragonshoard.forestry.core.triggers.Trigger;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.farming.tiles.TileFarmHatch;
 
 public class TriggerLowSoil extends Trigger {
@@ -39,7 +38,7 @@ public class TriggerLowSoil extends Trigger {
         IFarmInventory farmInventory = controller.getFarmInventory();
         Container resourcesInventory = farmInventory.getResourcesInventory();
 
-        return InventoryUtil.getStacks(resourcesInventory)
+        return CoreInventoryUtil.getStacks(resourcesInventory)
                 .stream()
                 .mapToInt(ItemStack::getCount)
                 .sum() < threshold;

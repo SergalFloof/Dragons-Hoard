@@ -1,5 +1,6 @@
 package dragonshoard.forestry.design.gui;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.api.design.IDesignCategory;
@@ -19,7 +20,6 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.TileEntityMachine;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.Design;
 import dragonshoard.forestry.design.EnumDesign;
 import net.minecraft.nbt.CompoundTag;

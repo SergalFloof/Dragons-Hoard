@@ -3,12 +3,11 @@ package dragonshoard.forestry.apiculture.inventory;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.inventory.watchers.ISlotPickupWatcher;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySieve;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
-import dragonshoard.forestry.core.inventory.watchers.ISlotPickupWatcher;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class InventoryAlvearySieve
         extends InventoryAdapterTile<TileAlvearySieve>
@@ -24,7 +23,7 @@ public class InventoryAlvearySieve
 
     @Override
     public boolean canSlotAccept(int slotIndex, ItemStack itemStack) {
-        return ItemStackUtil.isIdenticalItem(
+        return CoreItemStackUtil.isIdenticalItem(
                 ModuleCore.getItems().craftingMaterial.getWovenSilk(),
                 itemStack);
     }

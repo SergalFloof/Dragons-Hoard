@@ -3,12 +3,12 @@ package dragonshoard.forestry.core.tiles;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.ListMultimap;
 
+import dragonshoard.core.util.Translator;
+
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Random;
-
-import dragonshoard.forestry.core.utils.Translator;
 
 public class EscritoireTextSource {
 

@@ -4,10 +4,10 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Locale;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IClassification;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class Classification implements IClassification {
 

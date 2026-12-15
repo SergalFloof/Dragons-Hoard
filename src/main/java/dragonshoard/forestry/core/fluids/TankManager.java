@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
@@ -146,7 +146,7 @@ public class TankManager implements ITankManager, ITankUpdateHandler,
             FluidStack fluid = tank.getFluid();
             FluidStack previous = previousFluidStacks.get(container, index);
 
-            if (FluidHelper.areFluidStacksEqual(fluid, previous)) {
+            if (CoreFluidUtil.areFluidStacksEqual(fluid, previous)) {
                 continue;
             }
 

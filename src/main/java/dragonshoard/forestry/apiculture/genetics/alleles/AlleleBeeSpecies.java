@@ -12,7 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -33,7 +33,6 @@ import dragonshoard.forestry.apiculture.genetics.DefaultBeeSpriteColourProvider;
 import dragonshoard.forestry.apiculture.genetics.JubilanceDefault;
 import dragonshoard.forestry.apiculture.items.ItemHoneyComb;
 import dragonshoard.forestry.core.genetics.alleles.AlleleSpecies;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class AlleleBeeSpecies extends AlleleSpecies
         implements IAlleleBeeSpecies, IAlleleBeeSpeciesBuilder {
@@ -181,13 +180,13 @@ public class AlleleBeeSpecies extends AlleleSpecies
         }
 
         for (ItemStack product : productChances.keySet()) {
-            if (ItemStackUtil.isIdenticalItem(product, itemStack)) {
+            if (CoreItemStackUtil.isIdenticalItem(product, itemStack)) {
                 return 1.0F;
             }
         }
 
         for (ItemStack specialty : specialtyChances.keySet()) {
-            if (ItemStackUtil.isIdenticalItem(specialty, itemStack)) {
+            if (CoreItemStackUtil.isIdenticalItem(specialty, itemStack)) {
                 return 1.0F;
             }
         }

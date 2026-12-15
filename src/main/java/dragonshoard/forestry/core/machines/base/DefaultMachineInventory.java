@@ -1,5 +1,6 @@
 package dragonshoard.forestry.core.machines.base;
 
+import dragonshoard.core.inventory.DefaultInventory;
 import dragonshoard.forestry.core.machines.inventory.IInventoryMachine;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;

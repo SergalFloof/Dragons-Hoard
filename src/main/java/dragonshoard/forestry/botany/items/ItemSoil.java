@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

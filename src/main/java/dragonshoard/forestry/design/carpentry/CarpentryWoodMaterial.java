@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.design.carpentry;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.CarpentryManager;
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumVanillaWoodType;
@@ -8,8 +9,6 @@ import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.api.design.IDesignMaterial;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.world.item.ItemStack;
 
 public enum CarpentryWoodMaterial implements IDesignMaterial {

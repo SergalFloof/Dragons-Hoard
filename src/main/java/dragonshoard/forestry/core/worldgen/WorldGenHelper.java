@@ -14,11 +14,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.util.RandomSource;
-
+import dragonshoard.core.util.VectUtil;
 import dragonshoard.forestry.api.world.ITreeGenData;
 import dragonshoard.forestry.arboriculture.worldgen.ITreeBlockType;
 import dragonshoard.forestry.arboriculture.worldgen.TreeBlockType;
-import dragonshoard.forestry.core.utils.VectUtil;
 
 public class WorldGenHelper {
 

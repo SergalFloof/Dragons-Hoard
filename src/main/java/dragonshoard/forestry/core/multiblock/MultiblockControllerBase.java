@@ -24,11 +24,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.loading.FMLPaths;
-
+import dragonshoard.core.util.Log;
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
-import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.Log;
-import dragonshoard.forestry.core.utils.Translator;
 
 /**
  * This class contains the base logic for "multiblock controllers". Conceptually, they are
@@ -152,7 +151,7 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
             referenceCoord = coord;
             logic.becomeMultiblockSaveDelegate();
         } else if (coord.compareTo(referenceCoord) < 0) {
-            TileUtil.actOnTile(
+        	CoreBlockEntityUtil.actOnTile(
                     world,
                     referenceCoord,
                     IMultiblockComponent.class,
@@ -455,7 +454,7 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
             IMultiblockControllerInternal otherController) {
         if (referenceCoord != null) {
             if (world.hasChunkAt(referenceCoord)) {
-                TileUtil.actOnTile(
+            	CoreBlockEntityUtil.actOnTile(
                         world,
                         referenceCoord,
                         IMultiblockComponent.class,
@@ -829,7 +828,7 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
         for (IMultiblockComponent part : connectedParts) {
             BlockPos partCoord = part.getCoordinates();
 
-            if (isInvalid(part) || TileUtil.getTile(world, partCoord) != part) {
+            if (isInvalid(part) || CoreBlockEntityUtil.getTile(world, partCoord) != part) {
                 onDetachBlock(part);
                 deadParts.add(part);
             }
@@ -879,7 +878,7 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
                 continue;
             }
 
-            if (TileUtil.getTile(world, partCoord) != part) {
+            if (CoreBlockEntityUtil.getTile(world, partCoord) != part) {
                 logAlvearyDetach("event=disconnect_check reason=world_tile_mismatch part=" + partCoord);
                 deadParts.add(part);
                 onDetachBlock(part);

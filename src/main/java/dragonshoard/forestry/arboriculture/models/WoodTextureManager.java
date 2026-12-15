@@ -22,12 +22,11 @@ import java.util.Map.Entry;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.arboriculture.IWoodType;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.arboriculture.models.WoodTexture.SimpleTexture;
 import dragonshoard.forestry.arboriculture.models.WoodTexture.TextureMap;
-import dragonshoard.forestry.core.utils.Log;
 
 @OnlyIn(Dist.CLIENT)
 public class WoodTextureManager {

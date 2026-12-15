@@ -20,7 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.world.IItemStackDisplay;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.CircuitSocketType;
 import dragonshoard.forestry.api.circuits.ICircuitBoard;
@@ -32,7 +33,6 @@ import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
 import dragonshoard.forestry.core.inventory.InventoryAdapter;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.core.tiles.IItemStackDisplay;
 import dragonshoard.forestry.core.tiles.TilePowered;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.factory.gui.ContainerCentrifuge;
@@ -213,7 +213,7 @@ public class TileCentrifuge extends TilePowered
 
         ItemStack next = pendingProducts.peek();
 
-        boolean added = InventoryUtil.tryAddStack(
+        boolean added = CoreInventoryUtil.tryAddStack(
                 this,
                 next,
                 InventoryCentrifuge.SLOT_PRODUCT_1,

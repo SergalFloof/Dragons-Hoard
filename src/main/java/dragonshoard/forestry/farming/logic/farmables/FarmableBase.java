@@ -6,11 +6,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.farming.logic.crops.CropDestroy;
 
 public abstract class FarmableBase implements IFarmable {
@@ -64,7 +63,7 @@ public abstract class FarmableBase implements IFarmable {
             ItemStack germling,
             Level level,
             BlockPos pos) {
-        return BlockUtil.setBlockWithPlaceSound(level, pos, plantedState);
+        return CoreBlockUtil.setBlockWithPlaceSound(level, pos, plantedState);
     }
 
     @Override

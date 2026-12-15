@@ -14,11 +14,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Log;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.owner.IOwnedTile;
 import dragonshoard.forestry.core.owner.IOwnerHandler;
 import dragonshoard.forestry.core.tiles.TileForestry;
-import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.Log;
 
 public abstract class BlockForestry extends BaseEntityBlock {
 
@@ -45,7 +45,7 @@ public abstract class BlockForestry extends BaseEntityBlock {
             return;
         }
 
-        TileUtil.actOnTile(level, pos, IOwnedTile.class, tile -> {
+        CoreBlockEntityUtil.actOnTile(level, pos, IOwnedTile.class, tile -> {
             IOwnerHandler ownerHandler = tile.getOwnerHandler();
             GameProfile gameProfile = player.getGameProfile();
             ownerHandler.setOwner(gameProfile);
@@ -92,7 +92,7 @@ public abstract class BlockForestry extends BaseEntityBlock {
                 state, level, pos, neighborBlock, neighborPos, movedByPiston);
 
         try {
-            TileUtil.actOnTile(
+        	CoreBlockEntityUtil.actOnTile(
                     level,
                     pos,
                     TileForestry.class,

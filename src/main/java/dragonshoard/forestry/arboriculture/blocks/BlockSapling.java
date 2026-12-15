@@ -31,17 +31,16 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
+import dragonshoard.core.client.render.IColoredBlock;
+import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.tiles.TileSapling;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.models.IItemModelProvider;
 import dragonshoard.forestry.core.models.ModelManager;
-import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 
 public class BlockSapling extends BlockTreeContainer
 implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
@@ -114,7 +113,7 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
             return 0xFFFFFF;
         }
 
-        TileSapling sapling = TileUtil.getTile(
+        TileSapling sapling = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileSapling.class
@@ -163,7 +162,7 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
     /* PLANTING */
 
     public static boolean canBlockStay(BlockGetter level, BlockPos pos) {
-        TileSapling tile = TileUtil.getTile(level, pos, TileSapling.class);
+        TileSapling tile = CoreBlockEntityUtil.getTile(level, pos, TileSapling.class);
 
         if (tile == null) {
             return false;
@@ -221,7 +220,7 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
             BlockPos pos,
             Player player) {
 
-        TileSapling sapling = TileUtil.getTile(level, pos, TileSapling.class);
+        TileSapling sapling = CoreBlockEntityUtil.getTile(level, pos, TileSapling.class);
 
         if (sapling == null || sapling.getTree() == null) {
             return ItemStack.EMPTY;
@@ -241,12 +240,12 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
         ItemStack drop = getDrop(level, pos);
 
         if (!drop.isEmpty()) {
-            ItemStackUtil.dropItemStackAsEntity(drop, level, pos);
+            CoreItemStackUtil.dropItemStackAsEntity(drop, level, pos);
         }
     }
 
     private static ItemStack getDrop(BlockGetter level, BlockPos pos) {
-        TileSapling sapling = TileUtil.getTile(level, pos, TileSapling.class);
+        TileSapling sapling = CoreBlockEntityUtil.getTile(level, pos, TileSapling.class);
 
         if (sapling != null) {
             ITree tree = sapling.getTree();
@@ -280,7 +279,7 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
             BlockPos pos,
             BlockState state) {
 
-        TileSapling sapling = TileUtil.getTile(level, pos, TileSapling.class);
+        TileSapling sapling = CoreBlockEntityUtil.getTile(level, pos, TileSapling.class);
 
         return sapling != null
                 && sapling.canAcceptBoneMeal(new Random(random.nextLong()));
@@ -293,7 +292,7 @@ implements EntityBlock, BonemealableBlock, IItemModelProvider, IColoredBlock {
             BlockPos pos,
             BlockState state) {
 
-        TileSapling sapling = TileUtil.getTile(level, pos, TileSapling.class);
+        TileSapling sapling = CoreBlockEntityUtil.getTile(level, pos, TileSapling.class);
 
         if (sapling != null) {
             sapling.tryGrow(new Random(random.nextLong()), true);

@@ -3,6 +3,7 @@ package dragonshoard.forestry.apiculture.network.packets;
 
 import java.io.IOException;
 
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.apiculture.IBeekeepingLogic;
 import dragonshoard.forestry.core.network.ForestryPacket;
@@ -10,8 +11,6 @@ import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
@@ -42,7 +41,7 @@ public class PacketBeeLogicActive extends ForestryPacket implements IForestryPac
     	public void onPacketData(PacketBufferForestry data, Player player) throws IOException {
             BlockPos tilePos = data.readBlockPos();
 
-            IBeeHousing beeHousing = TileUtil.getTile(
+            IBeeHousing beeHousing = CoreBlockEntityUtil.getTile(
                     player.level(),
                     tilePos,
                     IBeeHousing.class

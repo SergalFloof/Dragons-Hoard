@@ -8,13 +8,12 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.worktable.recipes.MemorizedRecipe;
 import dragonshoard.forestry.worktable.tiles.TileWorktable;
 
@@ -57,7 +56,7 @@ public class PacketWorktableRecipeUpdate
             MemorizedRecipe recipe =
                     data.readStreamable(MemorizedRecipe::new);
 
-            TileUtil.actOnTile(
+            CoreBlockEntityUtil.actOnTile(
                     player.level(),
                     pos,
                     TileWorktable.class,

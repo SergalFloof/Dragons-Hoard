@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-
+import dragonshoard.core.inventory.watchers.ISlotPickupWatcher;
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
@@ -22,7 +22,6 @@ import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.apiculture.blocks.BlockAlvearyType;
 import dragonshoard.forestry.apiculture.inventory.InventoryAlvearySieve;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
-import dragonshoard.forestry.core.inventory.watchers.ISlotPickupWatcher;
 
 public class TileAlvearySieve extends TileAlveary
         implements IAlvearyComponent.BeeListener,

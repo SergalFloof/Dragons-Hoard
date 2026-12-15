@@ -8,12 +8,11 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.apiculture.IJubilanceProvider;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class JubilanceRequiresResource implements IJubilanceProvider {
 
@@ -43,7 +42,7 @@ public class JubilanceRequiresResource implements IJubilanceProvider {
 
             blockState = level.getBlockState(pos);
 
-        } while (TileUtil.getTile(level, pos) instanceof IBeeHousing
+        } while (CoreBlockEntityUtil.getTile(level, pos) instanceof IBeeHousing
                 && pos.getY() > level.getMinBuildHeight());
 
         return acceptedBlockStates.contains(blockState);

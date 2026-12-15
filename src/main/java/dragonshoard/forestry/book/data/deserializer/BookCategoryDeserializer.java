@@ -11,9 +11,8 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.JsonUtil;
 import dragonshoard.forestry.book.BookCategory;
-import dragonshoard.forestry.core.utils.JsonUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class BookCategoryDeserializer implements JsonDeserializer<BookCategory> {

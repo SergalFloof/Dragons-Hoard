@@ -2,9 +2,9 @@
 package dragonshoard.forestry.factory.machines.brewery.recipes;
 
 import dragonshoard.forestry.core.utils.OreDictUtil;
+import dragonshoard.core.util.FluidStackUtil;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryCrafting;
 import dragonshoard.forestry.api.arboriculture.recipes.IBreweryRecipe;
-import dragonshoard.forestry.core.utils.FluidStackUtil;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;

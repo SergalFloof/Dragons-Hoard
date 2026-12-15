@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.api.fuels.GeneratorFuel;
@@ -23,7 +23,6 @@ import dragonshoard.forestry.core.items.ItemRegistryCore;
 import dragonshoard.forestry.core.items.ItemRegistryFluids;
 import dragonshoard.forestry.core.proxy.Proxies;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 

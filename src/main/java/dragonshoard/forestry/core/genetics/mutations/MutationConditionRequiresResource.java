@@ -10,13 +10,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.climate.IClimateProvider;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IGenome;
 import dragonshoard.forestry.api.genetics.IMutationCondition;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class MutationConditionRequiresResource implements IMutationCondition {
 

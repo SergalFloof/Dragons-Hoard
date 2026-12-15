@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.gui.analyst;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -8,7 +9,6 @@ import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.api.genetics.analyst.AnalystConstants;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 
 

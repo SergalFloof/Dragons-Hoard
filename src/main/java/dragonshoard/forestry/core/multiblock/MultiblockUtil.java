@@ -10,12 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.chunk.LevelChunk;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockController;
 import dragonshoard.forestry.api.multiblock.IMultiblockLogic;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public final class MultiblockUtil {
 
@@ -40,7 +38,7 @@ public final class MultiblockUtil {
                 continue;
             }
 
-            TileUtil.actOnTile(
+            CoreBlockEntityUtil.actOnTile(
                     level, neighborPos, IMultiblockComponent.class, neighborParts::add);
         }
 
@@ -50,7 +48,7 @@ public final class MultiblockUtil {
     @Nullable
     public static <C extends IMultiblockComponent> C getComponent(
             LevelAccessor level, BlockPos pos, Class<C> componentClass) {
-        return TileUtil.getTile(level, pos, componentClass);
+        return CoreBlockEntityUtil.getTile(level, pos, componentClass);
     }
 
     @Nullable

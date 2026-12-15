@@ -10,8 +10,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -25,10 +23,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import dragonshoard.forestry.api.core.IModelManager;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.blocks.BlockForestry;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.sorting.tiles.TileGeneticFilter;
 
 public class BlockGeneticFilter extends BlockForestry {
@@ -96,13 +92,13 @@ public class BlockGeneticFilter extends BlockForestry {
             InteractionHand hand,
             BlockHitResult hit) {
 
-        TileGeneticFilter tile = TileUtil.getTile(
+        TileGeneticFilter tile = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileGeneticFilter.class
         );
 
-        if (tile == null || !TileUtil.isUsableByPlayer(player, tile)) {
+        if (tile == null || !CoreBlockEntityUtil.isUsableByPlayer(player, tile)) {
             return InteractionResult.PASS;
         }
 
@@ -134,7 +130,7 @@ public class BlockGeneticFilter extends BlockForestry {
     private VoxelShape getFilterShape(BlockGetter level, BlockPos pos) {
         VoxelShape shape = BOX_CENTER;
 
-        TileGeneticFilter filter = TileUtil.getTile(
+        TileGeneticFilter filter = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileGeneticFilter.class

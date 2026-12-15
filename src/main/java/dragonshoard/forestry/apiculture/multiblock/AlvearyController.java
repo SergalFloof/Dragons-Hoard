@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBeeHousingInventory;
 import dragonshoard.forestry.api.apiculture.IBeeListener;
@@ -54,7 +54,6 @@ import dragonshoard.forestry.core.multiblock.RectangularMultiblockControllerBase
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.render.ParticleRender;
 import dragonshoard.forestry.core.utils.BlockUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class AlvearyController extends RectangularMultiblockControllerBase
         implements IAlvearyControllerInternal, IClimateControlled {

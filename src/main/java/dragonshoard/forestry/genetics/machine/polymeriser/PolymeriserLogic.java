@@ -3,11 +3,11 @@ package dragonshoard.forestry.genetics.machine.polymeriser;
 
 import com.google.common.base.Preconditions;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.errors.ErrorState;
 import dragonshoard.forestry.core.machines.power.ComponentProcessSetCost;
 import dragonshoard.forestry.core.machines.power.IProcess;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.config.ConfigurationMain;
 import dragonshoard.forestry.genetics.genetics.Engineering;
 import dragonshoard.forestry.genetics.machine.GeneticsErrorCode;

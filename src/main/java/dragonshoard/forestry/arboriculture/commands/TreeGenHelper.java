@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.core.commands.SpeciesNotFoundException;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
 public final class TreeGenHelper {
@@ -81,9 +81,9 @@ public final class TreeGenHelper {
 
         if (pos.getY() > level.getMinBuildHeight()
                 && level.isEmptyBlock(pos.below())) {
-            pos = BlockUtil.getNextSolidDownPos(level, pos);
+            pos = CoreBlockUtil.getNextSolidDownPos(level, pos);
         } else {
-            pos = BlockUtil.getNextReplaceableUpPos(level, pos);
+            pos = CoreBlockUtil.getNextReplaceableUpPos(level, pos);
         }
 
         if (pos == null) {
@@ -92,7 +92,7 @@ public final class TreeGenHelper {
 
         BlockState blockState = level.getBlockState(pos);
 
-        if (BlockUtil.canPlaceTree(blockState, level, pos)) {
+        if (CoreBlockUtil.canPlaceTree(blockState, level, pos)) {
             return generator.generate(
                     (Level) level,
                     level.getRandom(),

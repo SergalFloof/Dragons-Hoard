@@ -1,8 +1,8 @@
 package dragonshoard.forestry.genetics.machine.polymeriser;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.IItemChargeable;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.modules.ModuleMachine;
 import net.minecraft.world.item.ItemStack;
 

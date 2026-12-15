@@ -1,10 +1,10 @@
 package dragonshoard.forestry.design.gui;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.errors.MachineErrorCode;
 import dragonshoard.forestry.core.machines.errors.EnumErrorType;
 import dragonshoard.forestry.core.machines.errors.IErrorStateDefinition;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;

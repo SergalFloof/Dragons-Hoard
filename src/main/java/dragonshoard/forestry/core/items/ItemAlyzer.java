@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
 import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.ContainerAlyzer;
 import dragonshoard.forestry.core.gui.GuiAlyzer;
 import dragonshoard.forestry.registration.MenuRegistry;

@@ -1,10 +1,9 @@
 
 package dragonshoard.forestry.genetics.machine.analyser;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.world.item.ItemStack;
 
 public class SlotValidatorUnanalysed extends SlotValidator {

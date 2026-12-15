@@ -1,8 +1,8 @@
 package dragonshoard.forestry.core.gui.controls.listbox;
 
 import dragonshoard.forestry.core.gui.events.EventWidget;
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.core.gui.controls.ControlText;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 
 public class ControlTextOption<T> extends ControlOption<T> {
 	protected ControlText textWidget;

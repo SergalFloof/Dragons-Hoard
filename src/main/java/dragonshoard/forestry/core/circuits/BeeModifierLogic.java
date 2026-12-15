@@ -5,8 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import dragonshoard.forestry.core.utils.Translator;
-
+import dragonshoard.core.util.Translator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 

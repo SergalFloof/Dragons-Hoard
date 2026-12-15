@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.genetics.recipes;
 
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.genetics.item.GeneticsItems;
 
 import net.minecraft.core.NonNullList;
@@ -95,7 +95,7 @@ public class RegistryRecipe extends ShapedRecipe {
         databases.add(inventory.getItem(5));
         databases.add(inventory.getItem(7));
 
-        databases = ItemStackUtil.condenseStacks(databases);
+        databases = CoreItemStackUtil.condenseStacks(databases);
 
         return databases.size() >= distinctDatabaseCount;
     }

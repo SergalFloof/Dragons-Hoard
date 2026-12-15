@@ -7,13 +7,12 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.worktable.recipes.RecipeMemory;
 import dragonshoard.forestry.worktable.tiles.TileWorktable;
 
@@ -49,7 +48,7 @@ public class PacketWorktableMemoryUpdate
         ) throws IOException {
             BlockPos pos = data.readBlockPos();
 
-            TileWorktable tile = TileUtil.getTile(
+            TileWorktable tile = CoreBlockEntityUtil.getTile(
                     player.level(),
                     pos,
                     TileWorktable.class

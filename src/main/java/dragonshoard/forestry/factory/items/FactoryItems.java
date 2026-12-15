@@ -3,8 +3,8 @@ package dragonshoard.forestry.factory.items;
 
 import java.util.List;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import net.minecraft.world.item.ItemStack;

@@ -7,7 +7,7 @@ import java.util.TreeSet;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IFieldKitPlugin;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.ITexture;
@@ -30,7 +30,6 @@ import dragonshoard.forestry.core.genetics.Tolerance;
 import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
 
 public class ButterflyBreedingSystem extends BreedingSystem {

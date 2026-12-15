@@ -1,11 +1,11 @@
 package dragonshoard.forestry.core.gui.database;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
 import net.minecraftforge.api.distmarker.Dist;

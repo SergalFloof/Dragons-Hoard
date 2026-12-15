@@ -1,11 +1,11 @@
 package dragonshoard.forestry.core.machines;
 
+import dragonshoard.core.util.datastructures.ItemStackSet;
 import dragonshoard.forestry.core.machines.inventory.IChargedSlots;
 import dragonshoard.forestry.core.machines.power.IPoweredMachine;
 import dragonshoard.forestry.core.machines.power.IProcess;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.PowerSystem;
-import dragonshoard.forestry.core.utils.datastructures.ItemStackSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.util.RandomSource;

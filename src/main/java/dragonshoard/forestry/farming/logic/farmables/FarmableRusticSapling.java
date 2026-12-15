@@ -10,11 +10,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.forestry.api.farming.ICrop;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
-import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.farming.logic.crops.CropDestroy;
 
 public class FarmableRusticSapling implements IFarmable {
@@ -43,7 +42,7 @@ public class FarmableRusticSapling implements IFarmable {
 
         BlockState blockState = this.germlingBlock.defaultBlockState();
 
-        return BlockUtil.setBlockWithPlaceSound(level, pos, blockState);
+        return CoreBlockUtil.setBlockWithPlaceSound(level, pos, blockState);
     }
 
     @Override

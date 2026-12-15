@@ -2,15 +2,15 @@
 package dragonshoard.forestry.botany.blocks;
 
 
+import dragonshoard.core.client.model.BlockModelEntry;
+import dragonshoard.core.client.model.IMultipassBlock;
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
-import dragonshoard.forestry.core.blocks.IMultipassBlock;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
-import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

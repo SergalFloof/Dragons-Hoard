@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.SoundUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -22,7 +22,6 @@ import dragonshoard.forestry.core.gui.GuiUtil;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.gui.widgets.Widget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
-import dragonshoard.forestry.core.utils.SoundUtil;
 import dragonshoard.forestry.sorting.gui.GuiGeneticFilter;
 import dragonshoard.forestry.sorting.gui.ISelectableProvider;
 

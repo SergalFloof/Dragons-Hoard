@@ -39,14 +39,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.apiculture.tiles.TileCandle;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.registration.BlockRegistration;
 
@@ -204,7 +202,7 @@ public class BlockCandle extends BaseEntityBlock {
             InteractionHand hand,
             BlockHitResult hit) {
 
-        TileCandle candle = TileUtil.getTile(
+        TileCandle candle = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileCandle.class
@@ -299,7 +297,7 @@ public class BlockCandle extends BaseEntityBlock {
 
         super.setPlacedBy(level, pos, state, placer, stack);
 
-        TileCandle candle = TileUtil.getTile(
+        TileCandle candle = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileCandle.class
@@ -384,7 +382,7 @@ public class BlockCandle extends BaseEntityBlock {
     }
 
     private ItemStack getCandleDrop(BlockGetter level, BlockPos pos) {
-        TileCandle candle = TileUtil.getTile(
+        TileCandle candle = CoreBlockEntityUtil.getTile(
                 level,
                 pos,
                 TileCandle.class
@@ -455,7 +453,7 @@ public class BlockCandle extends BaseEntityBlock {
             int tintIndex) {
 
         if (world != null && pos != null) {
-            TileCandle candle = TileUtil.getTile(
+            TileCandle candle = CoreBlockEntityUtil.getTile(
                     world,
                     pos,
                     TileCandle.class

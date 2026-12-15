@@ -28,7 +28,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.botany.BotanyAPI;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
@@ -58,13 +58,11 @@ import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 import dragonshoard.forestry.core.modules.BotanyModuleUIDs;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.RecipeUtil;
 import dragonshoard.forestry.botany.recipes.StainedGlassRecipe;
 import dragonshoard.forestry.registration.LegacyRecipeRegistry;
@@ -442,7 +440,7 @@ public void registerItemsAndBlocks() {
     public void onBonemeal(BonemealEvent event) {
         Level level = event.getLevel();
 
-        TileEntityFlower flowerTile = TileUtil.getTile(
+        TileEntityFlower flowerTile = CoreBlockEntityUtil.getTile(
                 level,
                 event.getPos(),
                 TileEntityFlower.class

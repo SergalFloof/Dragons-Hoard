@@ -25,7 +25,9 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.inventory.wrappers.InventoryMapper;
+import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.world.IItemStackDisplay;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IIndividual;
@@ -39,7 +41,6 @@ import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.gui.ContainerAnalyzer;
 import dragonshoard.forestry.core.gui.GuiAnalyzer;
 import dragonshoard.forestry.core.inventory.InventoryAnalyzer;
-import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.packets.PacketItemStackDisplay;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
@@ -178,7 +179,7 @@ implements ILiquidTankTile, IItemStackDisplay, MenuProvider {
             stackToAnalyze.setTag(specimenTag);
         }
 
-        boolean added = InventoryUtil.tryAddStack(invOutput, stackToAnalyze, true);
+        boolean added = CoreInventoryUtil.tryAddStack(invOutput, stackToAnalyze, true);
 
         if (!added) {
             return false;
@@ -261,7 +262,7 @@ implements ILiquidTankTile, IItemStackDisplay, MenuProvider {
         boolean hasSpace = true;
 
         if (hasSpecimen) {
-            hasSpace = InventoryUtil.tryAddStack(
+            hasSpace = CoreInventoryUtil.tryAddStack(
                     invOutput,
                     specimen,
                     true,

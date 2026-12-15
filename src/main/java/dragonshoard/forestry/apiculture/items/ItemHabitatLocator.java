@@ -14,7 +14,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.registries.ForgeRegistries;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -23,7 +23,6 @@ import dragonshoard.forestry.apiculture.gui.GuiHabitatLocator;
 import dragonshoard.forestry.apiculture.inventory.ItemInventoryHabitatLocator;
 import dragonshoard.forestry.core.gui.IGuiHandlerItem;
 import dragonshoard.forestry.core.items.ItemWithGui;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemHabitatLocator extends ItemWithGui {
 

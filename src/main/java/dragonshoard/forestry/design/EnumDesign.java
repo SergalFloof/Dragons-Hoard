@@ -1,7 +1,7 @@
 package dragonshoard.forestry.design;
 
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.api.design.IDesignCategory;
 import dragonshoard.forestry.api.design.ILayout;

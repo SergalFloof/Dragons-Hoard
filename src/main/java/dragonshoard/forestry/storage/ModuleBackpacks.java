@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.modules.ForestryModule;
@@ -26,7 +27,6 @@ import dragonshoard.forestry.core.IResupplyHandler;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.modules.BlankForestryModule;
 import dragonshoard.forestry.modules.ForestryModuleUids;
 import dragonshoard.forestry.modules.ModuleHelper;
@@ -343,7 +343,7 @@ public class ModuleBackpacks extends BlankForestryModule {
                     if (filter instanceof IBackpackFilterConfigurable configurable) {
                         for (String itemString : itemStrings) {
                             for (ItemStack stack :
-                                    ItemStackUtil.parseItemStackStrings(
+                                    CoreItemStackUtil.parseItemStackStrings(
                                             new String[] {itemString},
                                             0
                                     )) {

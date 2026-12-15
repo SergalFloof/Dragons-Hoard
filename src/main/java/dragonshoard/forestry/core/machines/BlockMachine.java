@@ -6,9 +6,8 @@ import java.util.function.Supplier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.machines.component.IRender;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -92,7 +91,7 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
     public String getMachineName(int metadata) {
         MachinePackage machinePackage = this.getPackage(metadata);
         return machinePackage == null
-                ? dragonshoard.forestry.core.utils.Translator.translateToLocal("dragonshoard.forestry.machine.unnamed")
+                ? dragonshoard.core.util.Translator.translateToLocal("dragonshoard.forestry.machine.unnamed")
                 : machinePackage.getDisplayName();
     }
 
@@ -221,7 +220,7 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
     ) {
         if (!level.isClientSide) {
             TileEntityMachine machineEntity =
-                    TileUtil.getTile(level, pos, TileEntityMachine.class);
+            		CoreBlockEntityUtil.getTile(level, pos, TileEntityMachine.class);
 
             if (machineEntity != null) {
                 machineEntity.onBlockDestroy();

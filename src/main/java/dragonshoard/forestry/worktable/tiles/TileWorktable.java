@@ -23,15 +23,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
-
+import dragonshoard.core.inventory.wrappers.InventoryMapper;
+import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
 import dragonshoard.forestry.core.inventory.InventoryGhostCrafting;
-import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
 import dragonshoard.forestry.core.tiles.TileBase;
 import dragonshoard.forestry.core.utils.InventoryUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.registration.MenuRegistry;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 import dragonshoard.forestry.worktable.gui.GuiWorktable;
@@ -156,7 +156,7 @@ public class TileWorktable extends TileBase implements ICrafterWorktable {
             return false;
         }
 
-        NonNullList<ItemStack> inventoryStacks = InventoryUtil.getStacks(this);
+        NonNullList<ItemStack> inventoryStacks = CoreInventoryUtil.getStacks(this);
 
         InventoryCraftingForestry crafting = RecipeUtil.getCraftRecipe(
                 currentRecipe.getCraftMatrix(),
@@ -168,12 +168,12 @@ public class TileWorktable extends TileBase implements ICrafterWorktable {
             return false;
         }
 
-        NonNullList<ItemStack> recipeItems = InventoryUtil.getStacks(crafting);
+        NonNullList<ItemStack> recipeItems = CoreInventoryUtil.getStacks(crafting);
 
         Container inventory;
         if (simulate) {
             SimpleContainer copy = new SimpleContainer(getContainerSize());
-            InventoryUtil.deepCopyInventoryContents(this, copy);
+            CoreInventoryUtil.deepCopyInventoryContents(this, copy);
             inventory = copy;
         } else {
             inventory = this;
@@ -215,7 +215,7 @@ public class TileWorktable extends TileBase implements ICrafterWorktable {
                 continue;
             }
 
-            if (!InventoryUtil.tryAddStack(this, remainingItem, true)) {
+            if (!CoreInventoryUtil.tryAddStack(this, remainingItem, true)) {
                 player.drop(remainingItem, false);
             }
         }
@@ -293,11 +293,11 @@ public class TileWorktable extends TileBase implements ICrafterWorktable {
 
         if (currentRecipe != null && recipe != null
                 && recipe.hasRecipe(currentRecipe.getSelectedRecipe())) {
-            NonNullList<ItemStack> stacks = InventoryUtil.getStacks(crafting);
+            NonNullList<ItemStack> stacks = CoreInventoryUtil.getStacks(crafting);
             NonNullList<ItemStack> currentStacks =
-                    InventoryUtil.getStacks(currentRecipe.getCraftMatrix());
+            		CoreInventoryUtil.getStacks(currentRecipe.getCraftMatrix());
 
-            if (ItemStackUtil.equalSets(stacks, currentStacks)) {
+            if (CoreItemStackUtil.equalSets(stacks, currentStacks)) {
                 return;
             }
         }

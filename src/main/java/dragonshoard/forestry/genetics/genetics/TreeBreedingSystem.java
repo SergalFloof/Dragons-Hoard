@@ -3,6 +3,8 @@ package dragonshoard.forestry.genetics.genetics;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Translator;
+import dragonshoard.core.util.datastructures.UniqueItemStackSet;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
@@ -33,8 +35,6 @@ import dragonshoard.forestry.core.gui.geometry.Point;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
 import dragonshoard.forestry.core.render.ForestryResourceManager;
-import dragonshoard.forestry.core.utils.Translator;
-import dragonshoard.forestry.core.utils.datastructures.UniqueItemStackSet;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;

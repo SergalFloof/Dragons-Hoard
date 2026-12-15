@@ -3,12 +3,12 @@ package dragonshoard.forestry.apiculture.gui;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
+import dragonshoard.core.inventory.watchers.ISlotPickupWatcher;
 import dragonshoard.forestry.apiculture.inventory.InventoryAlvearySieve;
 import dragonshoard.forestry.apiculture.multiblock.TileAlvearySieve;
 import dragonshoard.forestry.core.gui.ContainerTile;
 import dragonshoard.forestry.core.gui.slots.SlotFiltered;
 import dragonshoard.forestry.core.gui.slots.SlotOutput;
-import dragonshoard.forestry.core.inventory.watchers.ISlotPickupWatcher;
 
 public class ContainerAlvearySieve extends ContainerTile<TileAlvearySieve> {
 

@@ -4,10 +4,9 @@ package dragonshoard.forestry.lepidopterology;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.Log;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
-import dragonshoard.forestry.core.utils.Log;
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 
 public class ButterflyUtils {

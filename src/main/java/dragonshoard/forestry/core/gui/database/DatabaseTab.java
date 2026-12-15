@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.gui.database;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.ITooltipHelp;
 import dragonshoard.forestry.core.gui.Tooltip;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.TooltipFlag;
 
 public class DatabaseTab implements ITooltipHelp {

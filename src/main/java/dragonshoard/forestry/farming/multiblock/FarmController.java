@@ -32,7 +32,8 @@ import net.minecraft.world.level.material.Fluids;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
+import dragonshoard.core.util.CorePlayerUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.CircuitSocketType;
 import dragonshoard.forestry.api.circuits.ICircuitBoard;
@@ -63,7 +64,6 @@ import dragonshoard.forestry.core.multiblock.RectangularMultiblockControllerBase
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 import dragonshoard.forestry.core.utils.PlayerUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.farming.FarmHelper;
 import dragonshoard.forestry.farming.FarmHelper.FarmWorkStatus;
 import dragonshoard.forestry.farming.FarmHelper.Stage;
@@ -794,7 +794,7 @@ public class FarmController extends RectangularMultiblockControllerBase
             Level level,
             BlockPos pos) {
 
-        Player player = PlayerUtil.getFakePlayer(
+        Player player = CorePlayerUtil.getFakePlayer(
                 level,
                 getOwnerHandler().getOwner()
         );

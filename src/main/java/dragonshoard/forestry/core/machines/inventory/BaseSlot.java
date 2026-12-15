@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.machines.inventory;
 
 
+import dragonshoard.core.util.IValidator;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
-import dragonshoard.forestry.core.utils.IValidator;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 

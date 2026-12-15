@@ -2,13 +2,12 @@
 package dragonshoard.forestry.core.gui;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuitBoard;
 import dragonshoard.forestry.core.circuits.ISocketable;
@@ -16,7 +15,6 @@ import dragonshoard.forestry.core.circuits.ISolderingIron;
 import dragonshoard.forestry.core.network.packets.PacketChipsetClick;
 import dragonshoard.forestry.core.network.packets.PacketSocketUpdate;
 import dragonshoard.forestry.core.network.packets.PacketSolderingIronClick;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class ContainerSocketedHelper<T extends BlockEntity & ISocketable>
@@ -92,7 +90,7 @@ public class ContainerSocketedHelper<T extends BlockEntity & ISocketable>
         }
 
         // Stop if the socketed item cannot fit in the player's inventory.
-        if (!InventoryUtil.stowInInventory(
+        if (!CoreInventoryUtil.stowInInventory(
                 socket,
                 player.getInventory(),
                 false
@@ -102,7 +100,7 @@ public class ContainerSocketedHelper<T extends BlockEntity & ISocketable>
 
         tile.setSocket(slot, ItemStack.EMPTY);
 
-        InventoryUtil.stowInInventory(
+        CoreInventoryUtil.stowInInventory(
                 socket,
                 player.getInventory(),
                 true
