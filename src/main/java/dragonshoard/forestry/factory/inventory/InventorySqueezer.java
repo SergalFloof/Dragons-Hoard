@@ -6,7 +6,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.Direction;
 
 import net.minecraftforge.fluids.FluidStack;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
@@ -50,11 +50,11 @@ public class InventorySqueezer extends InventoryAdapterTile<TileSqueezer> {
 	}
 
 	public boolean hasResources() {
-		return !InventoryUtil.isEmpty(this, SLOT_RESOURCE_1, SLOTS_RESOURCE_COUNT);
+		return !CoreInventoryUtil.isEmpty(this, SLOT_RESOURCE_1, SLOTS_RESOURCE_COUNT);
 	}
 
 	public NonNullList<ItemStack> getResources() {
-		return InventoryUtil.getStacks(this, SLOT_RESOURCE_1, SLOTS_RESOURCE_COUNT);
+		return CoreInventoryUtil.getStacks(this, SLOT_RESOURCE_1, SLOTS_RESOURCE_COUNT);
 	}
 
 	public boolean removeResources(NonNullList<ItemStack> stacks) {
@@ -77,7 +77,7 @@ public class InventorySqueezer extends InventoryAdapterTile<TileSqueezer> {
 	}
 
 	public boolean addRemnant(ItemStack remnant, boolean doAdd) {
-		return InventoryUtil.tryAddStack(this, remnant, SLOT_REMNANT, SLOT_REMNANT_COUNT, true, doAdd);
+		return CoreInventoryUtil.tryAddStack(this, remnant, SLOT_REMNANT, SLOT_REMNANT_COUNT, true, doAdd);
 	}
 
 	public void fillContainers(FluidStack fluidStack, TankManager tankManager) {

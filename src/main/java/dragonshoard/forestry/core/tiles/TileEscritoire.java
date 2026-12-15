@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
@@ -26,7 +26,6 @@ import dragonshoard.forestry.core.inventory.watchers.ISlotPickupWatcher;
 import dragonshoard.forestry.core.network.IStreamableGui;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.packets.PacketItemStackDisplay;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class TileEscritoire extends TileBase
@@ -91,7 +90,7 @@ public class TileEscritoire extends TileBase
                 individual,
                 game.getBountyLevel()
         )) {
-            InventoryUtil.addStack(
+        	CoreInventoryUtil.addStack(
                     getInternalInventory(),
                     itemStack,
                     InventoryEscritoire.SLOT_RESULTS_1,

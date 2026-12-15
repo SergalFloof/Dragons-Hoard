@@ -3,9 +3,8 @@ package dragonshoard.forestry.farming.triggers;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.core.triggers.Trigger;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.farming.tiles.TileFarmHatch;
 
 public class TriggerLowFertilizer extends Trigger {
@@ -38,6 +37,6 @@ public class TriggerLowFertilizer extends Trigger {
                 .getFarmInventory()
                 .getFertilizerInventory();
 
-        return !InventoryUtil.containsPercent(fertilizerInventory, threshold);
+        return !CoreInventoryUtil.containsPercent(fertilizerInventory, threshold);
     }
 }

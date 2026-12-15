@@ -6,13 +6,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.Container;
-import net.minecraft.world.inventory.RecipeHolder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
@@ -20,12 +17,11 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.worktable.inventory.InventoryCraftingForestry;
 
 public final class MemorizedRecipe implements INbtWritable, INbtReadable, IStreamable {
@@ -48,7 +44,7 @@ public final class MemorizedRecipe implements INbtWritable, INbtReadable, IStrea
     public MemorizedRecipe(
             InventoryCraftingForestry craftMatrix,
             List<? extends Recipe<?>> recipes) {
-        InventoryUtil.deepCopyInventoryContents(craftMatrix, this.craftMatrix);
+    	CoreInventoryUtil.deepCopyInventoryContents(craftMatrix, this.craftMatrix);
         this.recipes.addAll(recipes);
     }
 
@@ -202,7 +198,7 @@ public final class MemorizedRecipe implements INbtWritable, INbtReadable, IStrea
 
     @Override
     public final void readFromNBT(CompoundTag tag) {
-        InventoryUtil.readFromNBT(craftMatrix, tag);
+        CoreInventoryUtil.readFromNBT(craftMatrix, tag);
 
         lastUsed = tag.getLong("LastUsed");
         locked = tag.getBoolean("Locked");
@@ -222,7 +218,7 @@ public final class MemorizedRecipe implements INbtWritable, INbtReadable, IStrea
 
     @Override
     public CompoundTag writeToNBT(CompoundTag tag) {
-        InventoryUtil.writeToNBT(craftMatrix, tag);
+        CoreInventoryUtil.writeToNBT(craftMatrix, tag);
 
         tag.putLong("LastUsed", lastUsed);
         tag.putBoolean("Locked", locked);

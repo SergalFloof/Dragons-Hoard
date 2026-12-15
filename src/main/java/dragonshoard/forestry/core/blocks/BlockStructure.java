@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.fml.loading.FMLPaths;
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockController;
 import dragonshoard.forestry.core.circuits.ISocketable;
@@ -189,7 +190,7 @@ public abstract class BlockStructure extends BlockForestry {
                         // Drop inventories if this is the last remaining part.
                         if (MultiblockUtil.getNeighboringParts(level, tile).isEmpty()) {
                             if (tile instanceof net.minecraft.world.Container inventory) {
-                                InventoryUtil.dropInventory(inventory, level, pos);
+                            	CoreInventoryUtil.dropInventory(inventory, level, pos);
                             }
 
                             if (tile instanceof ISocketable socketable) {
@@ -198,7 +199,7 @@ public abstract class BlockStructure extends BlockForestry {
                         }
 
                         if (tile instanceof IMultiblockComponent.HasInventory hasInventory) {
-                            InventoryUtil.dropInventory(
+                        	CoreInventoryUtil.dropInventory(
                                     hasInventory.getInternalInventory(),
                                     level,
                                     pos);

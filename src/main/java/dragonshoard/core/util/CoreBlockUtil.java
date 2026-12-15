@@ -136,4 +136,72 @@ public final class CoreBlockUtil {
                 pos,
                 false);
     }
+    
+    public static boolean canReplace(
+            BlockState state,
+            Level level,
+            BlockPos pos) {
+
+        return state.canBeReplaced()
+                && state.getFluidState().isEmpty();
+    }
+
+    public static boolean canPlaceTree(
+            BlockState blockState,
+            Level level,
+            BlockPos pos) {
+
+        BlockPos downPos = pos.below();
+        BlockState groundState = level.getBlockState(downPos);
+
+        return !(groundState.canBeReplaced()
+                && !blockState.getFluidState().isEmpty())
+                && !groundState.is(net.minecraft.tags.BlockTags.LEAVES)
+                && !groundState.is(net.minecraft.tags.BlockTags.LOGS);
+    }
+
+    @Nullable
+    public static BlockPos getNextReplaceableUpPos(Level level, BlockPos pos) {
+        int topY = level.getHeight(
+                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+                pos.getX(),
+                pos.getZ());
+
+        BlockPos.MutableBlockPos mutablePos =
+                new BlockPos.MutableBlockPos(pos.getX(), pos.getY(), pos.getZ());
+
+        BlockState state = level.getBlockState(mutablePos);
+
+        while (!canReplace(state, level, mutablePos)) {
+            mutablePos.move(Direction.UP);
+
+            if (mutablePos.getY() > topY) {
+                return null;
+            }
+
+            state = level.getBlockState(mutablePos);
+        }
+
+        return mutablePos.below();
+    }
+
+    @Nullable
+    public static BlockPos getNextSolidDownPos(Level level, BlockPos pos) {
+        BlockPos.MutableBlockPos mutablePos =
+                new BlockPos.MutableBlockPos(pos.getX(), pos.getY(), pos.getZ());
+
+        BlockState state = level.getBlockState(mutablePos);
+
+        while (canReplace(state, level, mutablePos)) {
+            mutablePos.move(Direction.DOWN);
+
+            if (mutablePos.getY() < level.getMinBuildHeight()) {
+                return null;
+            }
+
+            state = level.getBlockState(mutablePos);
+        }
+
+        return mutablePos.above();
+    }
 }

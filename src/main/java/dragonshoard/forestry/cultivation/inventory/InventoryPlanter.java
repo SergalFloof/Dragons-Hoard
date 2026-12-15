@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.api.farming.IFarmLogic;
@@ -225,7 +225,7 @@ implements IFarmInventoryInternal {
 	}
 
 	public void addProduce(ItemStack produce) {
-		int added = InventoryUtil.addStack(productInventory, produce, true);
+		int added = CoreInventoryUtil.addStack(productInventory, produce, true);
 		produce.shrink(added);
 	}
 
@@ -234,7 +234,7 @@ implements IFarmInventoryInternal {
 			Stack<ItemStack> pendingProduce) {
 
 		for (ItemStack harvest : harvested) {
-			int added = InventoryUtil.addStack(productInventory, harvest, true);
+			int added = CoreInventoryUtil.addStack(productInventory, harvest, true);
 			harvest.shrink(added);
 
 			if (!harvest.isEmpty()) {
@@ -248,7 +248,7 @@ implements IFarmInventoryInternal {
 
 		ItemStack next = pendingProduce.peek();
 
-		boolean added = InventoryUtil.tryAddStack(
+		boolean added = CoreInventoryUtil.tryAddStack(
 				productInventory, next, true, true);
 
 		if (added) {

@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -72,74 +71,6 @@ public abstract class BlockUtil {
 
         return !blockState.isAir()
                 && block.defaultBlockState().is(BlockTags.WOODEN_SLABS);
-    }
-
-    public static boolean canReplace(
-            BlockState state,
-            Level level,
-            BlockPos pos) {
-
-        return state.canBeReplaced()
-                && state.getFluidState().isEmpty();
-    }
-
-    public static boolean canPlaceTree(
-            BlockState blockState,
-            Level level,
-            BlockPos pos) {
-
-        BlockPos downPos = pos.below();
-        BlockState groundState = level.getBlockState(downPos);
-
-        return !(groundState.canBeReplaced()
-                && !blockState.getFluidState().isEmpty())
-                && !groundState.is(BlockTags.LEAVES)
-                && !groundState.is(BlockTags.LOGS);
-    }
-
-    @Nullable
-    public static BlockPos getNextReplaceableUpPos(Level level, BlockPos pos) {
-        int topY = level.getHeight(
-                Heightmap.Types.WORLD_SURFACE,
-                pos.getX(),
-                pos.getZ());
-
-        BlockPos.MutableBlockPos mutablePos =
-                new BlockPos.MutableBlockPos(pos.getX(), pos.getY(), pos.getZ());
-
-        BlockState state = level.getBlockState(mutablePos);
-
-        while (!canReplace(state, level, mutablePos)) {
-            mutablePos.move(Direction.UP);
-
-            if (mutablePos.getY() > topY) {
-                return null;
-            }
-
-            state = level.getBlockState(mutablePos);
-        }
-
-        return mutablePos.below();
-    }
-
-    @Nullable
-    public static BlockPos getNextSolidDownPos(Level level, BlockPos pos) {
-        BlockPos.MutableBlockPos mutablePos =
-                new BlockPos.MutableBlockPos(pos.getX(), pos.getY(), pos.getZ());
-
-        BlockState state = level.getBlockState(mutablePos);
-
-        while (canReplace(state, level, mutablePos)) {
-            mutablePos.move(Direction.DOWN);
-
-            if (mutablePos.getY() < level.getMinBuildHeight()) {
-                return null;
-            }
-
-            state = level.getBlockState(mutablePos);
-        }
-
-        return mutablePos.above();
     }
 
     public static boolean shouldSideBeRendered(

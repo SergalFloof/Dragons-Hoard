@@ -22,7 +22,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.recipes.ICarpenterRecipe;
 import dragonshoard.forestry.core.config.Constants;
@@ -216,7 +216,7 @@ public class TileCarpenter extends TilePowered
             ItemStack pendingProduct =
                     currentRecipe.getCraftingGridRecipe().getOutput();
 
-            InventoryUtil.tryAddStack(
+            CoreInventoryUtil.tryAddStack(
                     this,
                     pendingProduct,
                     InventoryCarpenter.SLOT_PRODUCT,
@@ -268,7 +268,7 @@ public class TileCarpenter extends TilePowered
             }
         }
 
-        NonNullList<ItemStack> craftingSets = InventoryUtil.getStacks(
+        NonNullList<ItemStack> craftingSets = CoreInventoryUtil.getStacks(
                 craftingInventory,
                 0,
                 craftingInventory.getContainerSize()
@@ -313,7 +313,7 @@ public class TileCarpenter extends TilePowered
             ItemStack pendingProduct =
                     currentRecipe.getCraftingGridRecipe().getOutput();
 
-            canAdd = InventoryUtil.tryAddStack(
+            canAdd = CoreInventoryUtil.tryAddStack(
                     this,
                     pendingProduct,
                     InventoryCarpenter.SLOT_PRODUCT,
