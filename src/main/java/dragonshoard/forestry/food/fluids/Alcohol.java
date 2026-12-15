@@ -168,7 +168,8 @@ public enum Alcohol implements IFluidDefinition, ICocktailIngredientProvider {
                 )
                 .setPlaceHandler(container ->
                         container == EnumContainerType.GLASS
-                                || (this.name().equals("Ale")
+                                || ((this.name().equals("Ale")
+                                || this.name().equals("Apple"))
                                 && container == EnumContainerType.CAN)
                 );
 
