@@ -22,7 +22,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
-
+import dragonshoard.core.energy.EnergyTransferMode;
 import dragonshoard.forestry.api.apiculture.DefaultBeeListener;
 import dragonshoard.forestry.api.apiculture.DefaultBeeModifier;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -39,7 +39,6 @@ import dragonshoard.forestry.apiculture.inventory.InventoryAlvearyStimulator;
 import dragonshoard.forestry.core.circuits.StimulatorCircuit;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import dragonshoard.forestry.energy.EnergyManager;
-import dragonshoard.forestry.energy.EnergyTransferMode;
 import dragonshoard.forestry.registration.MenuRegistry;
 import dragonshoard.forestry.apiculture.gui.GuiAlvearyStimulator;
 

@@ -17,7 +17,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
-
+import dragonshoard.core.energy.EnergyTransferMode;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.core.blocks.BlockBase;
 import dragonshoard.forestry.core.config.Constants;
@@ -28,7 +28,6 @@ import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.energy.EnergyHelper;
 import dragonshoard.forestry.energy.EnergyManager;
-import dragonshoard.forestry.energy.EnergyTransferMode;
 
 public abstract class TileEngine extends TileBase implements IActivatable, IStreamableGui {
 

@@ -1,36 +1,36 @@
-package dragonshoard.forestry.energy.compat;
+package dragonshoard.core.energy;
 
 import net.minecraftforge.energy.IEnergyStorage;
-
 import dragonshoard.forestry.energy.EnergyManager;
-import dragonshoard.forestry.energy.EnergyTransferMode;
 
 /**
  * Wraps an {@link EnergyManager} to provide restrictions on extraction of receiving of energy.
  */
 public class EnergyStorageWrapper implements IEnergyStorage {
-	private final EnergyManager energyManager;
+	private final IEnergyStorage energyStorage;
 	private final EnergyTransferMode mode;
 
-	public EnergyStorageWrapper(EnergyManager energyManager, EnergyTransferMode mode) {
-		this.energyManager = energyManager;
-		this.mode = mode;
+	public EnergyStorageWrapper(
+	        IEnergyStorage energyStorage,
+	        EnergyTransferMode mode) {
+	    this.energyStorage = energyStorage;
+	    this.mode = mode;
 	}
 
 	@Override
 	public boolean canExtract() {
-		return mode.canExtract() && energyManager.canExtract();
+	    return mode.canExtract() && energyStorage.canExtract();
 	}
 
 	@Override
 	public boolean canReceive() {
-		return mode.canReceive() && energyManager.canReceive();
+		return mode.canReceive() && energyStorage.canReceive();
 	}
 
 	@Override
 	public int receiveEnergy(int maxReceive, boolean simulate) {
 		if (mode.canReceive()) {
-			return energyManager.receiveEnergy(maxReceive, simulate);
+			return energyStorage.receiveEnergy(maxReceive, simulate);
 		} else {
 			return 0;
 		}
@@ -39,7 +39,7 @@ public class EnergyStorageWrapper implements IEnergyStorage {
 	@Override
 	public int extractEnergy(int maxExtract, boolean simulate) {
 		if (mode.canExtract()) {
-			return energyManager.extractEnergy(maxExtract, simulate);
+			return energyStorage.extractEnergy(maxExtract, simulate);
 		} else {
 			return 0;
 		}
@@ -47,11 +47,11 @@ public class EnergyStorageWrapper implements IEnergyStorage {
 
 	@Override
 	public int getEnergyStored() {
-		return energyManager.getEnergyStored();
+		return energyStorage.getEnergyStored();
 	}
 
 	@Override
 	public int getMaxEnergyStored() {
-		return energyManager.getMaxEnergyStored();
+		return energyStorage.getMaxEnergyStored();
 	}
 }
