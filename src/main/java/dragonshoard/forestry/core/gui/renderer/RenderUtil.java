@@ -96,14 +96,17 @@ public final class RenderUtil {
         }
 
         graphics.renderItem(itemStack, pos.xPos(), pos.yPos());
+
+        // Keep stack counts and durability decorations upright while the
+        // item icon itself rotates in preview slots.
+        poseStack.popPose();
+
         graphics.renderItemDecorations(
                 minecraft.font,
                 itemStack,
                 pos.xPos(),
                 pos.yPos()
         );
-
-        poseStack.popPose();
     }
 
     public static void drawTexture(
