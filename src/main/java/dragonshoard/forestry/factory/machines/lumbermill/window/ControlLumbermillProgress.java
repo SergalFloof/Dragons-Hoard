@@ -1,4 +1,3 @@
-
 package dragonshoard.forestry.factory.machines.lumbermill.window;
 
 import dragonshoard.forestry.core.texture.ForestryTexture;
@@ -72,60 +71,52 @@ public class ControlLumbermillProgress extends ControlProgressBase {
                 6 * (float) Math.sin(this.animation)
         );
 
-        CraftGUI.RENDER.texture(SAW, new Point(sawX, sawY));
-
         final ItemStack item = Window.get(this)
                 .getInventory()
                 .getItem(LumbermillMachine.SLOT_LOG);
 
-        if (item.isEmpty() || !(item.getItem() instanceof BlockItem)) {
-            return;
+        if (!item.isEmpty() && item.getItem() instanceof BlockItem) {
+            final TextureAtlasSprite inputSprite = getWoodSprite(item);
+
+            for (int i = 0; i < 4; ++i) {
+                RenderUtil.drawSprite(
+                        new Point(1 + i * 16, 1),
+                        inputSprite
+                );
+            }
+
+            final Level level = Minecraft.getInstance().level;
+            final ItemStack result =
+                    LumbermillRecipeManager.getPlankProduct(item, level);
+
+            if (!result.isEmpty()
+                    && result.getItem() instanceof BlockItem) {
+                final TextureAtlasSprite outputSprite = getWoodSprite(result);
+                final IPoint absolutePosition = this.getAbsolutePosition();
+                final GuiGraphics graphics = RenderUtil.getGuiGraphics();
+
+                if (graphics != null) {
+                    graphics.enableScissor(
+                            (int) absolutePosition.xPos(),
+                            (int) absolutePosition.yPos(),
+                            (int) (absolutePosition.xPos()
+                                    + Math.round(this.progress * 64) + 2),
+                            (int) (absolutePosition.yPos() + 18)
+                    );
+
+                    for (int i = 0; i < 4; ++i) {
+                        RenderUtil.drawSprite(
+                                new Point(1 + i * 16, 1),
+                                outputSprite
+                        );
+                    }
+
+                    graphics.disableScissor();
+                }
+            }
         }
 
-        final TextureAtlasSprite inputSprite = getWoodSprite(item);
-
-        for (int i = 0; i < 4; ++i) {
-            RenderUtil.drawSprite(
-                    new Point(1 + i * 16, 1),
-                    inputSprite
-            );
-        }
-
-        final Level level = Minecraft.getInstance().level;
-        final ItemStack result =
-                LumbermillRecipeManager.getPlankProduct(item, level);
-
-        if (result.isEmpty()
-                || !(result.getItem() instanceof BlockItem)) {
-            return;
-        }
-
-        final TextureAtlasSprite outputSprite = getWoodSprite(result);
-        final IPoint absolutePosition = this.getAbsolutePosition();
-
-        final GuiGraphics graphics = RenderUtil.getGuiGraphics();
-
-        if (graphics == null) {
-            return;
-        }
-
-        graphics.enableScissor(
-                (int) absolutePosition.xPos(),
-                (int) absolutePosition.yPos(),
-                (int) (absolutePosition.xPos()
-                        + Math.round(this.progress * 64) + 2),
-                (int) (absolutePosition.yPos() + 18)
-        );
-
-        for (int i = 0; i < 4; ++i) {
-            RenderUtil.drawSprite(
-                    new Point(1 + i * 16, 1),
-                    outputSprite
-            );
-        }
-
-        graphics.disableScissor();
-
+        // Draw the saw after the wood layers so it remains in the foreground.
         CraftGUI.RENDER.texture(SAW, new Point(sawX, sawY));
         CraftGUI.RENDER.texture(
                 SAW_2,
