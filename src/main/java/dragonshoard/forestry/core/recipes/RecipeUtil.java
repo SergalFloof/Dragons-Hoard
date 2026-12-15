@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.recipes.IDescriptiveRecipe;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.registration.LegacyRecipeRegistry;
@@ -48,7 +49,7 @@ public abstract class RecipeUtil {
                 new InventoryCraftingForestry();
 
         NonNullList<ItemStack> stockCopy =
-                ItemStackUtil.condenseStacks(availableItems);
+        		CoreItemStackUtil.condenseStacks(availableItems);
 
         for (int slot = 0;
                 slot < originalCrafting.getContainerSize();

@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 
 import net.minecraftforge.items.IItemHandler;
 import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.inventory.ItemHandlerInventoryManipulator;
 import dragonshoard.forestry.core.inventory.StandardStackFilters;
@@ -63,9 +64,9 @@ public abstract class InventoryUtil {
             Container inventory, NonNullList<ItemStack> required) {
 
         NonNullList<ItemStack> condensedRequired =
-                ItemStackUtil.condenseStacks(required);
+        		CoreItemStackUtil.condenseStacks(required);
         NonNullList<ItemStack> condensedOffered =
-                ItemStackUtil.condenseStacks(CoreInventoryUtil.getStacks(inventory));
+        		CoreItemStackUtil.condenseStacks(CoreInventoryUtil.getStacks(inventory));
 
         for (ItemStack requiredStack : condensedRequired) {
             if (!containsExactStack(requiredStack, condensedOffered)) {

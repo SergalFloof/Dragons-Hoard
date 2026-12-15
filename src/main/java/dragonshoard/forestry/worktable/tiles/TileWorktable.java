@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
 import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
 import dragonshoard.forestry.core.inventory.InventoryGhostCrafting;
 import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
@@ -297,7 +298,7 @@ public class TileWorktable extends TileBase implements ICrafterWorktable {
             NonNullList<ItemStack> currentStacks =
             		CoreInventoryUtil.getStacks(currentRecipe.getCraftMatrix());
 
-            if (ItemStackUtil.equalSets(stacks, currentStacks)) {
+            if (CoreItemStackUtil.equalSets(stacks, currentStacks)) {
                 return;
             }
         }

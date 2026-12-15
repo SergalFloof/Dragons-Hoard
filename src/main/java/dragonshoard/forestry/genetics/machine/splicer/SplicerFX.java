@@ -3,12 +3,11 @@ package dragonshoard.forestry.genetics.machine.splicer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import dragonshoard.core.util.EntityItemRenderer;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.machines.network.INetwork;
-import dragonshoard.forestry.core.utils.EntityItemRenderer;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.TextureAtlas;

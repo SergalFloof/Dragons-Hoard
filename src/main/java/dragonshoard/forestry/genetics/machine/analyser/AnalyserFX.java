@@ -1,11 +1,11 @@
 
 package dragonshoard.forestry.genetics.machine.analyser;
 
+import dragonshoard.core.util.EntityItemRenderer;
 import dragonshoard.forestry.core.machines.IMachine;
 import dragonshoard.forestry.core.machines.MachineComponent;
 import dragonshoard.forestry.core.machines.component.IRender;
 import dragonshoard.forestry.core.machines.network.INetwork;
-import dragonshoard.forestry.core.utils.EntityItemRenderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 

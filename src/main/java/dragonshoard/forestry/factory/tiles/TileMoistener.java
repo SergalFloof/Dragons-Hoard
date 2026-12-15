@@ -22,6 +22,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.api.fuels.MoistenerFuel;
@@ -37,7 +38,6 @@ import dragonshoard.forestry.core.render.TankRenderInfo;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 import dragonshoard.forestry.core.tiles.IRenderableTile;
 import dragonshoard.forestry.core.tiles.TileBase;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.factory.gui.ContainerMoistener;
 import dragonshoard.forestry.factory.gui.GuiMoistener;
 import dragonshoard.forestry.factory.inventory.InventoryMoistener;
@@ -505,7 +505,7 @@ public class TileMoistener extends TileBase
 				setItem(targetSlot, resourceStack);
 				setItem(resourceSlot, ItemStack.EMPTY);
 			} else {
-				ItemStackUtil.mergeStacks(resourceStack, targetStack);
+				CoreItemStackUtil.mergeStacks(resourceStack, targetStack);
 				setChanged();
 			}
 		}

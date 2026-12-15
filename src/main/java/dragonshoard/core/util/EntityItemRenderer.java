@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
