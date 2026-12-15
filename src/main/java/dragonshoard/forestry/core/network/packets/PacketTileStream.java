@@ -5,14 +5,13 @@ import java.io.IOException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketTileStream extends ForestryPacket implements IForestryPacketClient {
 
@@ -41,7 +40,7 @@ public class PacketTileStream extends ForestryPacket implements IForestryPacketC
         public void onPacketData(PacketBufferForestry data, Player player) throws IOException {
             BlockPos pos = data.readBlockPos();
 
-            IStreamable tile = TileUtil.getTile(player.level(), pos, IStreamable.class);
+            IStreamable tile = CoreBlockEntityUtil.getTile(player.level(), pos, IStreamable.class);
             if (tile != null) {
                 tile.readData(data);
             }

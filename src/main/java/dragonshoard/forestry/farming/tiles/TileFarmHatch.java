@@ -15,18 +15,17 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
-
+import dragonshoard.core.world.AdjacentBlockEntityCache;
 import dragonshoard.forestry.api.multiblock.IFarmComponent;
 import dragonshoard.forestry.core.inventory.AdjacentInventoryCache;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.core.tiles.AdjacentTileCache;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public class TileFarmHatch extends TileFarm implements IFarmComponent.Active {
 
     private static final Direction[] DUMP_DIRECTIONS = {Direction.DOWN};
 
-    private final AdjacentTileCache tileCache;
+    private final AdjacentBlockEntityCache tileCache;
     private final AdjacentInventoryCache inventoryCache;
 
     private LazyOptional<IItemHandler> itemHandler = LazyOptional.empty();
@@ -36,7 +35,7 @@ public class TileFarmHatch extends TileFarm implements IFarmComponent.Active {
             net.minecraft.core.BlockPos pos,
             net.minecraft.world.level.block.state.BlockState state) {
         super(type, pos, state);
-        this.tileCache = new AdjacentTileCache(this);
+        this.tileCache = new AdjacentBlockEntityCache(this);
         this.inventoryCache = new AdjacentInventoryCache(
                 this,
                 tileCache,

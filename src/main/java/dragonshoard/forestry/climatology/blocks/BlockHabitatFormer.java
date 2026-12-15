@@ -12,13 +12,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.api.core.EnumTemperature;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
 import dragonshoard.forestry.core.blocks.BlockBase;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.render.ParticleRender;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class BlockHabitatFormer extends BlockBase<BlockTypeClimatology>
         implements IColoredBlock {
@@ -42,7 +40,7 @@ public class BlockHabitatFormer extends BlockBase<BlockTypeClimatology>
             RandomSource random) {
 
         TileHabitatFormer former =
-                TileUtil.getTile(level, pos, TileHabitatFormer.class);
+        		CoreBlockEntityUtil.getTile(level, pos, TileHabitatFormer.class);
 
         if (former != null) {
             ParticleRender.addClimateParticles(
@@ -68,7 +66,7 @@ public class BlockHabitatFormer extends BlockBase<BlockTypeClimatology>
         }
 
         TileHabitatFormer former =
-                TileUtil.getTile(world, pos, TileHabitatFormer.class);
+        		CoreBlockEntityUtil.getTile(world, pos, TileHabitatFormer.class);
 
         if (former != null) {
             return former.getTemperature().color;

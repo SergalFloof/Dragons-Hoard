@@ -3,7 +3,7 @@ package dragonshoard.forestry.climatology.network.packets;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.climate.IClimateHousing;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
@@ -12,7 +12,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerServer;
 import dragonshoard.forestry.core.network.IForestryPacketServer;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdServer;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketSelectClimateTargeted
         extends ForestryPacket
@@ -50,7 +49,7 @@ public class PacketSelectClimateTargeted
             BlockPos pos = data.readBlockPos();
             IClimateState climateState = data.readClimateState();
 
-            IClimateHousing housing = TileUtil.getTile(
+            IClimateHousing housing = CoreBlockEntityUtil.getTile(
                     player.level(),
                     pos,
                     IClimateHousing.class

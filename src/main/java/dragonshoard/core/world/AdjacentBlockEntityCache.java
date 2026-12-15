@@ -1,6 +1,7 @@
-package dragonshoard.forestry.core.tiles;
+package dragonshoard.core.world;
 
 import javax.annotation.Nullable;
+
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -11,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 
-public final class AdjacentTileCache {
+public final class AdjacentBlockEntityCache {
 
     private static final int DELAY_MIN = 20;
     private static final int DELAY_MAX = 2400;
@@ -28,7 +29,7 @@ public final class AdjacentTileCache {
         void purge();
     }
 
-    public AdjacentTileCache(BlockEntity tile) {
+    public AdjacentBlockEntityCache(BlockEntity tile) {
         this.source = tile;
         Arrays.fill(delay, DELAY_MIN);
 
@@ -51,7 +52,7 @@ public final class AdjacentTileCache {
         BlockPos pos = source.getBlockPos().relative(side);
 
         if (level.hasChunkAt(pos) && !level.isEmptyBlock(pos)) {
-            return TileUtil.getTile(level, pos);
+        	return level.getBlockEntity(pos);
         }
 
         return null;

@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.blocks.BlockStructure;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.farming.models.EnumFarmBlockTexture;
 import dragonshoard.forestry.farming.tiles.TileFarm;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
@@ -61,7 +61,7 @@ public class BlockFarm extends BlockStructure {
         super.setPlacedBy(level, pos, state, placer, stack);
 
         if (stack.hasTag()) {
-            TileFarm farm = TileUtil.getTile(level, pos, TileFarm.class);
+            TileFarm farm = CoreBlockEntityUtil.getTile(level, pos, TileFarm.class);
             if (farm != null) {
                 farm.setFarmBlockTexture(
                         EnumFarmBlockTexture.getFromCompound(stack.getTag())

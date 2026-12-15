@@ -4,7 +4,7 @@ package dragonshoard.forestry.sorting.network.packets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.GeneticCapabilities;
 import dragonshoard.forestry.api.genetics.IFilterLogic;
@@ -14,7 +14,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerServer;
 import dragonshoard.forestry.core.network.IForestryPacketServer;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdServer;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketFilterChangeRule extends ForestryPacket
         implements IForestryPacketServer {
@@ -61,7 +60,7 @@ public class PacketFilterChangeRule extends ForestryPacket
                             data.readShort()
                     );
 
-            IFilterLogic logic = TileUtil.getInterface(
+            IFilterLogic logic = CoreBlockEntityUtil.getInterface(
                     player.level(),
                     pos,
                     GeneticCapabilities.FILTER_LOGIC,

@@ -6,10 +6,9 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.genetics.IFruitBearer;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class CropFruit extends Crop {
@@ -20,7 +19,7 @@ public class CropFruit extends Crop {
 
     @Override
     protected boolean isCrop(Level level, BlockPos pos) {
-        IFruitBearer bearer = TileUtil.getTile(level, pos, IFruitBearer.class);
+        IFruitBearer bearer = CoreBlockEntityUtil.getTile(level, pos, IFruitBearer.class);
 
         return bearer != null
                 && bearer.hasFruit()
@@ -29,7 +28,7 @@ public class CropFruit extends Crop {
 
     @Override
     protected NonNullList<ItemStack> harvestBlock(Level level, BlockPos pos) {
-        IFruitBearer tile = TileUtil.getTile(level, pos, IFruitBearer.class);
+        IFruitBearer tile = CoreBlockEntityUtil.getTile(level, pos, IFruitBearer.class);
 
         if (tile == null) {
             return NonNullList.create();

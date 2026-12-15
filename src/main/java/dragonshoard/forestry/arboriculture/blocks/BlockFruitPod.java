@@ -25,11 +25,10 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.HitResult;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.IAlleleFruit;
 import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.arboriculture.tiles.TileFruitPod;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.BlockUtil;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 
@@ -78,7 +77,7 @@ public class BlockFruitPod extends CocoaBlock implements EntityBlock, Bonemealab
             BlockPos pos,
             Player player) {
 
-        TileFruitPod tile = TileUtil.getTile(level, pos, TileFruitPod.class);
+        TileFruitPod tile = CoreBlockEntityUtil.getTile(level, pos, TileFruitPod.class);
 
         if (tile == null) {
             return ItemStack.EMPTY;
@@ -102,7 +101,7 @@ public class BlockFruitPod extends CocoaBlock implements EntityBlock, Bonemealab
             return;
         }
 
-        TileFruitPod tile = TileUtil.getTile(level, pos, TileFruitPod.class);
+        TileFruitPod tile = CoreBlockEntityUtil.getTile(level, pos, TileFruitPod.class);
 
         if (tile != null) {
             tile.onBlockTick(level, pos, state, random);
@@ -127,7 +126,7 @@ public class BlockFruitPod extends CocoaBlock implements EntityBlock, Bonemealab
             boolean isMoving) {
 
         if (!state.is(newState.getBlock()) && !level.isClientSide) {
-            TileFruitPod tile = TileUtil.getTile(level, pos, TileFruitPod.class);
+            TileFruitPod tile = CoreBlockEntityUtil.getTile(level, pos, TileFruitPod.class);
 
             if (tile != null) {
                 for (ItemStack drop : tile.getDrops()) {
@@ -160,7 +159,7 @@ public class BlockFruitPod extends CocoaBlock implements EntityBlock, Bonemealab
             BlockState state,
             boolean isClient) {
 
-        TileFruitPod tile = TileUtil.getTile(level, pos, TileFruitPod.class);
+        TileFruitPod tile = CoreBlockEntityUtil.getTile(level, pos, TileFruitPod.class);
         return tile != null && tile.canMature();
     }
 
@@ -181,7 +180,7 @@ public class BlockFruitPod extends CocoaBlock implements EntityBlock, Bonemealab
             BlockPos pos,
             BlockState state) {
 
-        TileFruitPod tile = TileUtil.getTile(level, pos, TileFruitPod.class);
+        TileFruitPod tile = CoreBlockEntityUtil.getTile(level, pos, TileFruitPod.class);
 
         if (tile != null) {
             tile.addRipeness(0.5F);

@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.GeneticCapabilities;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -16,7 +16,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerServer;
 import dragonshoard.forestry.core.network.IForestryPacketServer;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdServer;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketFilterChangeGenome extends ForestryPacket
         implements IForestryPacketServer {
@@ -79,7 +78,7 @@ public class PacketFilterChangeGenome extends ForestryPacket
                     ? AlleleManager.alleleRegistry.getAllele(data.readString())
                     : null;
 
-            IFilterLogic logic = TileUtil.getInterface(
+            IFilterLogic logic = CoreBlockEntityUtil.getInterface(
                     player.level(),
                     pos,
                     GeneticCapabilities.FILTER_LOGIC,

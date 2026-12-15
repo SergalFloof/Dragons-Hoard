@@ -31,6 +31,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.items.ItemHandlerHelper;
 import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
@@ -41,7 +42,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterfly;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.arboriculture.tiles.TileLeaves;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class BlockForestryLeaves extends BlockAbstractLeaves
@@ -67,7 +67,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
     @Override
     @Nullable
     protected ITree getTree(BlockGetter level, BlockPos pos) {
-        TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+        TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
         return leaves == null ? null : leaves.getTree();
     }
 
@@ -82,7 +82,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
 
         super.randomTick(state, level, pos, random);
 
-        TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+        TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
         if (leaves != null && !leaves.isRemoved()
                 && random.nextFloat() <= 0.1F) {
@@ -106,7 +106,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
             float saplingModifier,
             int fortune) {
 
-        TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+        TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
         if (leaves == null) {
             return;
@@ -156,7 +156,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
             InteractionHand hand,
             BlockHitResult hit) {
 
-        TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+        TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
         if (leaves == null) {
             return InteractionResult.PASS;
@@ -218,7 +218,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
             BlockState state,
             boolean isClient) {
 
-        TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+        TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
         return leaves != null
                 && leaves.hasFruit()
@@ -241,7 +241,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
             BlockPos pos,
             BlockState state) {
 
-        TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+        TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
         if (leaves != null) {
             leaves.addRipeness(0.5F);
@@ -259,7 +259,7 @@ public class BlockForestryLeaves extends BlockAbstractLeaves
             int tintIndex) {
 
         if (level != null && pos != null) {
-            TileLeaves leaves = TileUtil.getTile(level, pos, TileLeaves.class);
+            TileLeaves leaves = CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
             if (leaves != null) {
                 if (tintIndex == BlockAbstractLeaves.FRUIT_COLOR_INDEX) {

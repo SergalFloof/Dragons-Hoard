@@ -11,15 +11,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.hives.IHiveDescription;
 import dragonshoard.forestry.api.apiculture.hives.IHiveGen;
 import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
-import dragonshoard.forestry.apiculture.ModuleApiculture;
 import dragonshoard.forestry.apiculture.tiles.TileHive;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.registration.BlockRegistration;
 
 public class HiveDescriptionSwarmer implements IHiveDescription {
@@ -63,7 +61,7 @@ public class HiveDescriptionSwarmer implements IHiveDescription {
 
     @Override
     public void postGen(Level level, Random random, BlockPos pos) {
-        TileUtil.actOnTile(
+    	CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 TileHive.class,

@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.core.ILocatable;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
@@ -19,7 +19,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.IStreamableGui;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketGuiUpdate extends ForestryPacket implements IForestryPacketClient {
 
@@ -93,7 +92,7 @@ public class PacketGuiUpdate extends ForestryPacket implements IForestryPacketCl
 
             BlockPos pos = data.readBlockPos();
 
-            IStreamableGui tile = TileUtil.getTile(
+            IStreamableGui tile = CoreBlockEntityUtil.getTile(
                     player.level(),
                     pos,
                     IStreamableGui.class

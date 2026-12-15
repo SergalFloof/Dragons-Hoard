@@ -28,8 +28,8 @@ import net.minecraftforge.fml.common.Mod;
 import dragonshoard.forestry.api.climate.ClimateCapabilities;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.climatology.items.ItemHabitatScreen;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.core.util.TickHelper;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 import dragonshoard.forestry.core.config.Constants;
@@ -93,7 +93,7 @@ public final class PreviewHandlerClient {
             return;
         }
 
-        IClimateTransformer transformer = TileUtil.getInterface(
+        IClimateTransformer transformer = CoreBlockEntityUtil.getInterface(
                 level,
                 currentPos,
                 ClimateCapabilities.CLIMATE_TRANSFORMER,

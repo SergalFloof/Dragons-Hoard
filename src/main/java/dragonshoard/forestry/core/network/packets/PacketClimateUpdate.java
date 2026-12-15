@@ -2,8 +2,7 @@ package dragonshoard.forestry.core.network.packets;
 
 import java.io.IOException;
 
-
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.climate.IClimateHousing;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.core.climate.ClimateTransformer;
@@ -13,7 +12,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
@@ -42,7 +40,7 @@ public class PacketClimateUpdate extends ForestryPacket implements IForestryPack
 		@Override
 		public void onPacketData(PacketBufferForestry data, Player player) throws IOException {
 			BlockPos position = data.readBlockPos();
-			IClimateHousing housing = TileUtil.getTile(player.level(), position, IClimateHousing.class);
+			IClimateHousing housing = CoreBlockEntityUtil.getTile(player.level(), position, IClimateHousing.class);
 			if (housing == null) {
 				return;
 			}

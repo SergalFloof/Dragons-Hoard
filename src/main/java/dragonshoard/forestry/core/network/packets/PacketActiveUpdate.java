@@ -6,7 +6,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.BlockPos;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
@@ -14,7 +14,6 @@ import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
 import dragonshoard.forestry.core.tiles.IActivatable;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class PacketActiveUpdate extends ForestryPacket implements IForestryPacketClient {
     private final BlockPos pos;
@@ -49,7 +48,7 @@ public class PacketActiveUpdate extends ForestryPacket implements IForestryPacke
                 return;
             }
 
-            BlockEntity tile = TileUtil.getTile(level, pos);
+            BlockEntity tile = CoreBlockEntityUtil.getTile(level, pos);
 
             if (tile instanceof IActivatable activatable) {
                 activatable.setActive(active);

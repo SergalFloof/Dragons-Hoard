@@ -4,13 +4,12 @@ import java.io.IOException;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerServer;
 import dragonshoard.forestry.core.network.IForestryPacketServer;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdServer;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.worktable.recipes.MemorizedRecipe;
 import dragonshoard.forestry.worktable.tiles.TileWorktable;
@@ -46,7 +45,7 @@ public class PacketWorktableRecipeRequest extends ForestryPacket implements IFor
             BlockPos pos = data.readBlockPos();
             MemorizedRecipe recipe = new MemorizedRecipe(data);
 
-            TileUtil.actOnTile(player.level(), pos, TileWorktable.class, worktable -> {
+            CoreBlockEntityUtil.actOnTile(player.level(), pos, TileWorktable.class, worktable -> {
                 worktable.setCurrentRecipe(recipe);
 
                 NetworkUtil.sendNetworkPacket(

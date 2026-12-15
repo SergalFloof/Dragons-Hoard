@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.core.util.EntityUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlyzerPlugin;
@@ -40,7 +41,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterflyNursery;
 import dragonshoard.forestry.api.lepidopterology.IButterflyRoot;
 import dragonshoard.forestry.api.lepidopterology.ILepidopteristTracker;
 import dragonshoard.forestry.core.genetics.SpeciesRoot;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 import dragonshoard.forestry.lepidopterology.items.ItemButterflyGE;
@@ -256,7 +256,7 @@ public class ButterflyRoot extends SpeciesRoot implements IButterflyRoot {
         }
 
         TileCocoon cocoon =
-                TileUtil.getTile(level, pos, TileCocoon.class);
+        		CoreBlockEntityUtil.getTile(level, pos, TileCocoon.class);
 
         if (cocoon == null) {
             level.removeBlock(pos, false);

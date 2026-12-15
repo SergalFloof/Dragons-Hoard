@@ -15,11 +15,10 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.blocks.IBlockRotatable;
 import dragonshoard.forestry.core.blocks.IBlockWithMeta;
 import dragonshoard.forestry.core.tiles.TileForestry;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.ItemTooltipUtil;
 
 public class ItemBlockForestry<B extends Block> extends BlockItem {
@@ -106,7 +105,7 @@ public class ItemBlockForestry<B extends Block> extends BlockItem {
         );
 
         if (stack.getItem() instanceof ItemBlockNBT && stack.hasTag()) {
-            TileForestry tile = TileUtil.getTile(
+            TileForestry tile = CoreBlockEntityUtil.getTile(
                     level,
                     pos,
                     TileForestry.class

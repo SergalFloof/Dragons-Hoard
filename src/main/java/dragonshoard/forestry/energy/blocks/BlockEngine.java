@@ -9,10 +9,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.core.blocks.BlockBase;
 import dragonshoard.forestry.core.tiles.TileEngine;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.energy.EnergyHelper;
 import dragonshoard.forestry.energy.EnergyManager;
 
@@ -90,7 +89,7 @@ public class BlockEngine extends BlockBase<BlockTypeEngine> {
 
         BlockPos offsetPos = pos.relative(orientation);
 
-        var tile = TileUtil.getTile(level, offsetPos);
+        var tile = CoreBlockEntityUtil.getTile(level, offsetPos);
 
         return EnergyHelper.isEnergyReceiverOrEngine(
                 orientation.getOpposite(),
@@ -153,7 +152,7 @@ public class BlockEngine extends BlockBase<BlockTypeEngine> {
             BlockPos pos) {
 
         TileEngine tileEngine =
-                TileUtil.getTile(level, pos, TileEngine.class);
+        		CoreBlockEntityUtil.getTile(level, pos, TileEngine.class);
 
         if (tileEngine != null) {
             EnergyManager energyManager = tileEngine.getEnergyManager();

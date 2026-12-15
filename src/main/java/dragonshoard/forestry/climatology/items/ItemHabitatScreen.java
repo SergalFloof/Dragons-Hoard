@@ -20,13 +20,13 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.climate.IClimateHousing;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.core.climate.ClimateRoot;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemForestry;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemHabitatScreen extends ItemForestry implements IColoredItem {
@@ -84,7 +84,7 @@ public class ItemHabitatScreen extends ItemForestry implements IColoredItem {
             return false;
         }
 
-        return TileUtil.getTile(level, pos, IClimateHousing.class) != null;
+        return CoreBlockEntityUtil.getTile(level, pos, IClimateHousing.class) != null;
     }
 
     @Override
@@ -123,7 +123,7 @@ public class ItemHabitatScreen extends ItemForestry implements IColoredItem {
 
         if (player.isShiftKeyDown()) {
             IClimateHousing housing =
-                    TileUtil.getTile(level, pos, IClimateHousing.class);
+            		CoreBlockEntityUtil.getTile(level, pos, IClimateHousing.class);
 
             if (housing != null) {
                 stack.getOrCreateTag().put(
@@ -211,7 +211,7 @@ public class ItemHabitatScreen extends ItemForestry implements IColoredItem {
         }
 
         IClimateHousing housing =
-                TileUtil.getTile(level, pos, IClimateHousing.class);
+        		CoreBlockEntityUtil.getTile(level, pos, IClimateHousing.class);
 
         if (housing == null) {
             return;
@@ -255,7 +255,7 @@ public class ItemHabitatScreen extends ItemForestry implements IColoredItem {
             }
 
             IClimateHousing housing =
-                    TileUtil.getTile(level, pos, IClimateHousing.class);
+            		CoreBlockEntityUtil.getTile(level, pos, IClimateHousing.class);
 
             if (housing == null) {
                 return 0xFFFFFF;

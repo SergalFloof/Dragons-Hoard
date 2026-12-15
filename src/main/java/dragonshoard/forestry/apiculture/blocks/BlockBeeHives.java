@@ -7,7 +7,6 @@ import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -24,8 +23,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
-import net.minecraftforge.common.ToolAction;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -35,7 +33,6 @@ import dragonshoard.forestry.api.apiculture.hives.IHiveRegistry.HiveType;
 import dragonshoard.forestry.apiculture.ModuleApiculture;
 import dragonshoard.forestry.core.blocks.IBlockWithMeta;
 import dragonshoard.forestry.core.config.Config;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
 public class BlockBeeHives extends Block implements IBlockWithMeta {
 
@@ -81,7 +78,7 @@ public class BlockBeeHives extends Block implements IBlockWithMeta {
     ) {
         super.attack(state, level, pos, player);
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 IHiveTile.class,
@@ -98,7 +95,7 @@ public class BlockBeeHives extends Block implements IBlockWithMeta {
     ) {
         boolean canHarvest = player.hasCorrectToolForDrops(state);
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 IHiveTile.class,

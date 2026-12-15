@@ -22,12 +22,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.fml.loading.FMLPaths;
 import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
 import dragonshoard.forestry.api.multiblock.IMultiblockController;
 import dragonshoard.forestry.core.circuits.ISocketable;
 import dragonshoard.forestry.core.multiblock.MultiblockTileEntityForestry;
 import dragonshoard.forestry.core.multiblock.MultiblockUtil;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 
 public abstract class BlockStructure extends BlockForestry {
@@ -52,7 +52,7 @@ public abstract class BlockStructure extends BlockForestry {
         }
 
         MultiblockTileEntityForestry<?> part =
-                TileUtil.getTile(level, pos, MultiblockTileEntityForestry.class);
+        		CoreBlockEntityUtil.getTile(level, pos, MultiblockTileEntityForestry.class);
 
         if (part == null) {
             return InteractionResult.PASS;
@@ -163,7 +163,7 @@ public abstract class BlockStructure extends BlockForestry {
             return;
         }
 
-        TileUtil.actOnTile(
+        CoreBlockEntityUtil.actOnTile(
                 level,
                 pos,
                 MultiblockTileEntityForestry.class,
@@ -182,7 +182,7 @@ public abstract class BlockStructure extends BlockForestry {
             boolean isMoving) {
 
         if (state.getBlock() != newState.getBlock() && !level.isClientSide) {
-            TileUtil.actOnTile(
+        	CoreBlockEntityUtil.actOnTile(
                     level,
                     pos,
                     IMultiblockComponent.class,

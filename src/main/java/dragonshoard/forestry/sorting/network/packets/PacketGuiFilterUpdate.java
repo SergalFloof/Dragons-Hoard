@@ -5,7 +5,7 @@ import java.io.IOException;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.genetics.GeneticCapabilities;
 import dragonshoard.forestry.api.genetics.IFilterLogic;
 import dragonshoard.forestry.core.network.ForestryPacket;
@@ -13,7 +13,6 @@ import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.sorting.tiles.IFilterContainer;
 
 public class PacketGuiFilterUpdate extends ForestryPacket
@@ -47,7 +46,7 @@ public class PacketGuiFilterUpdate extends ForestryPacket
 
             BlockPos pos = data.readBlockPos();
 
-            IFilterLogic logic = TileUtil.getInterface(
+            IFilterLogic logic = CoreBlockEntityUtil.getInterface(
                     player.level(),
                     pos,
                     GeneticCapabilities.FILTER_LOGIC,

@@ -13,18 +13,17 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.minecraftforge.items.IItemHandler;
+import dragonshoard.core.world.AdjacentBlockEntityCache;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 
-import dragonshoard.forestry.core.tiles.AdjacentTileCache;
-import dragonshoard.forestry.core.tiles.TileUtil;
 
-
-public final class AdjacentInventoryCache implements AdjacentTileCache.ICacheListener {
+public final class AdjacentInventoryCache implements AdjacentBlockEntityCache.ICacheListener {
 
     public interface ITileFilter {
         boolean matches(BlockEntity tile);
     }
 
-    private final AdjacentTileCache cache;
+    private final AdjacentBlockEntityCache cache;
     private boolean changed = true;
     private final List<IItemHandler> inventories = new LinkedList<>();
     private final IItemHandler[] sides = new IItemHandler[Direction.values().length];
@@ -35,20 +34,20 @@ public final class AdjacentInventoryCache implements AdjacentTileCache.ICacheLis
     @Nullable
     private final ITileFilter filter;
 
-    public AdjacentInventoryCache(BlockEntity tile, AdjacentTileCache cache) {
+    public AdjacentInventoryCache(BlockEntity tile, AdjacentBlockEntityCache cache) {
         this(tile, cache, null, null);
     }
 
     public AdjacentInventoryCache(
             BlockEntity tile,
-            AdjacentTileCache cache,
+            AdjacentBlockEntityCache cache,
             @Nullable ITileFilter filter) {
         this(tile, cache, filter, null);
     }
 
     public AdjacentInventoryCache(
             BlockEntity tile,
-            AdjacentTileCache cache,
+            AdjacentBlockEntityCache cache,
             @Nullable ITileFilter filter,
             @Nullable Comparator<IItemHandler> sorter) {
         this.cache = cache;
@@ -108,7 +107,7 @@ public final class AdjacentInventoryCache implements AdjacentTileCache.ICacheLis
             }
 
             IItemHandler inventory =
-                    TileUtil.getInventoryFromTile(tile, side.getOpposite());
+            		CoreBlockEntityUtil.getInventoryFromTile(tile, side.getOpposite());
 
             if (inventory != null) {
                 sides[side.ordinal()] = inventory;

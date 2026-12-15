@@ -14,13 +14,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import dragonshoard.core.util.CoreBlockUtil;
 import dragonshoard.core.util.VectUtil;
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
 import dragonshoard.forestry.api.apiculture.IBeeHousing;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.blocks.BlockAlveary;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
 
 public class AlleleEffectRadioactive extends AlleleEffectThrottled {
@@ -124,7 +124,7 @@ public class AlleleEffectRadioactive extends AlleleEffectThrottled {
                 continue;
             }
 
-            if (TileUtil.getTile(level, pos, dragonshoard.forestry.api.apiculture.IBeeHousing.class) != null) {
+            if (CoreBlockEntityUtil.getTile(level, pos, dragonshoard.forestry.api.apiculture.IBeeHousing.class) != null) {
                 continue;
             }
 

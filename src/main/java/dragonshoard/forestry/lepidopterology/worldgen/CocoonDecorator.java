@@ -14,10 +14,9 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
 import dragonshoard.forestry.api.lepidopterology.IButterfly;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenerator;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.lepidopterology.tiles.TileCocoon;
@@ -141,7 +140,7 @@ public abstract class CocoonDecorator {
             return false;
         }
 
-        TileCocoon cocoon = TileUtil.getTile(level, pos, TileCocoon.class);
+        TileCocoon cocoon = CoreBlockEntityUtil.getTile(level, pos, TileCocoon.class);
 
         if (cocoon == null) {
             return false;

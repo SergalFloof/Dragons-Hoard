@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.botany.blocks;
 
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
@@ -8,8 +9,6 @@ import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.botany.tile.TileCeramic;
 import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.tiles.TileUtil;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -90,7 +89,7 @@ public class BlockCeramic extends Block implements IColoredBlock, IItemModelRegi
         super.setPlacedBy(level, pos, state, placer, stack);
 
         if (!level.isClientSide) {
-            TileCeramic ceramic = TileUtil.getTile(
+            TileCeramic ceramic = CoreBlockEntityUtil.getTile(
                     level,
                     pos,
                     TileCeramic.class

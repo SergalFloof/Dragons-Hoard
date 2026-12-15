@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.mojang.authlib.GameProfile;
 
 import net.minecraftforge.common.MinecraftForge;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.EnumForestryWoodType;
 import dragonshoard.forestry.api.arboriculture.EnumFruitFamily;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
@@ -108,7 +108,6 @@ import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
 import dragonshoard.forestry.core.genetics.mutations.MutationConditionMinimumHeight;
-import dragonshoard.forestry.core.tiles.TileUtil;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 import dragonshoard.forestry.registration.BlockRegistration;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -4511,7 +4510,7 @@ public enum TreeDefinition implements ITreeDefinition, ITreeGenerator, StringRep
 		}
 
 		TileLeaves tileLeaves =
-				TileUtil.getTile(level, pos, TileLeaves.class);
+				CoreBlockEntityUtil.getTile(level, pos, TileLeaves.class);
 
 		if (tileLeaves == null) {
 			level.removeBlock(pos, false);

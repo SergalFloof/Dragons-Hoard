@@ -14,7 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.arboriculture.ArboricultureCapabilities;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.ITree;
@@ -65,7 +65,7 @@ public class GeneticsUtil {
 
     public static boolean canNurse(IButterfly butterfly, Level level, BlockPos pos) {
         IButterflyNursery nursery =
-                TileUtil.getTile(level, pos, IButterflyNursery.class);
+        		CoreBlockEntityUtil.getTile(level, pos, IButterflyNursery.class);
 
         return nursery != null && nursery.canNurse(butterfly);
     }
@@ -80,7 +80,7 @@ public class GeneticsUtil {
             Level level, BlockPos pos
     ) {
         IPollinatable pollinatable =
-                TileUtil.getTile(level, pos, IPollinatable.class);
+        		CoreBlockEntityUtil.getTile(level, pos, IPollinatable.class);
 
         if (pollinatable != null) {
             return pollinatable;
@@ -111,7 +111,7 @@ public class GeneticsUtil {
             boolean convertVanilla
     ) {
         IPollinatable pollinatable =
-                TileUtil.getTile(level, pos, IPollinatable.class);
+        		CoreBlockEntityUtil.getTile(level, pos, IPollinatable.class);
 
         if (pollinatable == null && convertVanilla) {
             IIndividual pollen = getPollen(level, pos);
@@ -159,7 +159,7 @@ public class GeneticsUtil {
 
     @Nullable
     public static IButterflyNursery getNursery(Level level, BlockPos pos) {
-        return TileUtil.getTile(level, pos, IButterflyNursery.class);
+        return CoreBlockEntityUtil.getTile(level, pos, IButterflyNursery.class);
     }
 
     /**
@@ -172,7 +172,7 @@ public class GeneticsUtil {
         }
 
         ICheckPollinatable checkPollinatable =
-                TileUtil.getTile(level, pos, ICheckPollinatable.class);
+        		CoreBlockEntityUtil.getTile(level, pos, ICheckPollinatable.class);
 
         if (checkPollinatable != null) {
             return checkPollinatable.getPollen();
