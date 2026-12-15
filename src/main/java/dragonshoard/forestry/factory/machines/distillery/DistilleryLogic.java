@@ -100,28 +100,27 @@ public class DistilleryLogic extends ComponentProcessSetCost
         final FluidStack fluidInOutputTank =
                 util.getFluid(DistilleryMachine.TANK_OUTPUT);
 
-        if (fluidInOutputTank != null) {
-            final FluidStack inputFluid =
-                    util.getFluid(DistilleryMachine.TANK_INPUT);
+        final FluidStack recipeOutput =
+                DistilleryRecipeManager.getOutput(this.currentFluid, this.level);
 
-            final FluidStack recipeOutput =
-                    DistilleryRecipeManager.getOutput(inputFluid, this.level);
+        if (recipeOutput != null) {
+            if (fluidInOutputTank != null
+                    && !fluidInOutputTank.isEmpty()
+                    && !recipeOutput.isFluidEqual(fluidInOutputTank)) {
+                return new ErrorState(
+                        MachineErrorCode.TANK_DIFFRENT_FLUID,
+                        DistilleryMachine.TANK_OUTPUT
+                );
+            }
 
-            if (recipeOutput != null) {
-                if (!recipeOutput.isFluidEqual(fluidInOutputTank)) {
-                    return new ErrorState(
-                            MachineErrorCode.TANK_DIFFRENT_FLUID,
-                            DistilleryMachine.TANK_OUTPUT
-                    );
-                } else if (!util.spaceInTank(
-                        DistilleryMachine.TANK_OUTPUT,
-                        recipeOutput.getAmount()
-                )) {
-                    return new ErrorState(
-                            MachineErrorCode.NO_SPACE_TANK,
-                            DistilleryMachine.TANK_OUTPUT
-                    );
-                }
+            if (!util.spaceInTank(
+                    DistilleryMachine.TANK_OUTPUT,
+                    recipeOutput.getAmount()
+            )) {
+                return new ErrorState(
+                        MachineErrorCode.NO_SPACE_TANK,
+                        DistilleryMachine.TANK_OUTPUT
+                );
             }
         }
 
