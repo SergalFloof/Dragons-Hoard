@@ -15,7 +15,7 @@ import net.minecraft.core.registries.Registries;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.api.core.ForestryAPI;
@@ -25,7 +25,6 @@ import dragonshoard.forestry.core.climate.ClimateStateHelper;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.elements.GuiElement;
 import dragonshoard.forestry.core.gui.elements.layouts.ElementGroup;
-import dragonshoard.forestry.core.utils.StringUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class HabitatSelectionElement extends ElementGroup {

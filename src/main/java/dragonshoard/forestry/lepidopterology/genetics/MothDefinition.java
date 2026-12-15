@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IClassification;
 import dragonshoard.forestry.api.lepidopterology.ButterflyManager;
@@ -19,7 +19,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterflyMutationBuilder;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.alleles.AlleleHelper;
 import dragonshoard.forestry.core.genetics.alleles.EnumAllele;
-import dragonshoard.forestry.core.utils.StringUtil;
 import dragonshoard.forestry.lepidopterology.genetics.alleles.ButterflyAlleles;
 
 public enum MothDefinition implements IButterflyDefinition {

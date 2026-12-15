@@ -5,13 +5,12 @@ import net.minecraft.world.item.Item;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.IGermlingModelProvider;
 import dragonshoard.forestry.api.arboriculture.ILeafSpriteProvider;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.StringUtil;
 
 public class ModelProviderGermling implements IGermlingModelProvider {
 

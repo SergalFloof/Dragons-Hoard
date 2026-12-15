@@ -8,14 +8,13 @@ import net.minecraft.util.Mth;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.climate.ClimateType;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
 import dragonshoard.forestry.api.gui.events.GuiEvent;
 import dragonshoard.forestry.climatology.gui.GuiHabitatFormer;
 import dragonshoard.forestry.core.gui.elements.GuiElement;
-import dragonshoard.forestry.core.utils.StringUtil;
 import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)

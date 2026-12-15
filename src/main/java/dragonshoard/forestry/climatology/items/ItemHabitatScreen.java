@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.climate.IClimateHousing;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
@@ -27,7 +27,6 @@ import dragonshoard.forestry.core.climate.ClimateRoot;
 import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.tiles.TileUtil;
-import dragonshoard.forestry.core.utils.StringUtil;
 import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemHabitatScreen extends ItemForestry implements IColoredItem {

@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.DatabaseMode;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
@@ -22,7 +22,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterfly;
 import dragonshoard.forestry.core.genetics.GenericRatings;
 import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
-import dragonshoard.forestry.core.utils.StringUtil;
 import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)

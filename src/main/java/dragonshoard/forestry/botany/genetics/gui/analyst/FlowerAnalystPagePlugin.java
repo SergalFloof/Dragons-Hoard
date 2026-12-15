@@ -1,6 +1,5 @@
 package dragonshoard.forestry.botany.genetics.gui.analyst;
 
-
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.api.core.gui.IArea;
@@ -8,6 +7,7 @@ import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.utils.TimeUtil;
 import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.DurationUtil;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerChromosome;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
@@ -80,7 +80,7 @@ public class FlowerAnalystPagePlugin implements IAnalystPagePlugin<IFlower> {
                     y,
                     Translator.translateToLocalFormatted(
                             AnalystConstants.BIOLOGY_KEY + ".mothSpawn",
-                            TimeUtil.getTimeString(butterflySpawn)
+                            DurationUtil.getTimeString(butterflySpawn)
                     )
             ).setColor(parent.getColor());
 

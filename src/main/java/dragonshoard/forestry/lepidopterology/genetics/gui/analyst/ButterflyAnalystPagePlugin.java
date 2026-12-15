@@ -2,6 +2,7 @@
 package dragonshoard.forestry.lepidopterology.genetics.gui.analyst;
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.core.util.DurationUtil;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -289,7 +290,7 @@ public class ButterflyAnalystPagePlugin implements IAnalystPagePlugin<IButterfly
                     y,
                     Translator.translateToLocalFormatted(
                             AnalystConstants.BEHAVIOUR_KEY + ".everyTime",
-                            TimeUtil.getTimeString(1500)
+                            DurationUtil.getTimeString(1500)
                     )
             ).setColor(parent.getColor());
 

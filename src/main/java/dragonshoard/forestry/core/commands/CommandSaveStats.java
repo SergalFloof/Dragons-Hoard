@@ -21,12 +21,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import dragonshoard.core.util.Log;
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.proxy.Proxies;
-import dragonshoard.forestry.core.utils.StringUtil;
 import dragonshoard.forestry.core.utils.Translator;
 
 public final class CommandSaveStats {

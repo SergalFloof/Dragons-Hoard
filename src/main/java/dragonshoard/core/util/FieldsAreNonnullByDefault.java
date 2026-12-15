@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import javax.annotation.Nonnull;
 import javax.annotation.meta.TypeQualifierDefault;

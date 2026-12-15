@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.genetics;
 
-import dragonshoard.forestry.core.utils.StringUtil;
+import dragonshoard.core.util.StringUtil;
 import dragonshoard.forestry.core.utils.Translator;
 
 public class GenericRatings {
