@@ -25,9 +25,9 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.loading.FMLPaths;
 import dragonshoard.core.util.Log;
+import dragonshoard.core.util.Translator;
 import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
-import dragonshoard.forestry.core.utils.Translator;
 
 /**
  * This class contains the base logic for "multiblock controllers". Conceptually, they are

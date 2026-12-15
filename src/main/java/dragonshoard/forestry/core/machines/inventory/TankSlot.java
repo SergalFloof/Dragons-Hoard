@@ -1,6 +1,5 @@
 package dragonshoard.forestry.core.machines.inventory;
 
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
@@ -8,6 +7,8 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 import javax.annotation.Nullable;
+
+import dragonshoard.core.util.Translator;
 
 public class TankSlot extends BaseSlot<FluidStack> {
 

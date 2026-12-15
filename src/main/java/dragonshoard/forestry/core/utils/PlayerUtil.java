@@ -4,6 +4,8 @@ import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Translator;
+
 public abstract class PlayerUtil {
 
     public static String getOwnerName(@Nullable GameProfile profile) {

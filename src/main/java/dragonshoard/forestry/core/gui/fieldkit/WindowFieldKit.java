@@ -3,6 +3,8 @@ package dragonshoard.forestry.core.gui.fieldkit;
 
 
 import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
 import dragonshoard.forestry.core.gui.CraftGUI;
@@ -11,7 +13,6 @@ import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.events.EventValueChanged;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.InventoryType;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.WindowInventory;
@@ -19,7 +20,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlImage;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlPlayerInventory;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.texture.ForestryCoreTexture;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;

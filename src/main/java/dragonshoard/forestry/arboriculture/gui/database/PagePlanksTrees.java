@@ -3,6 +3,7 @@ package dragonshoard.forestry.arboriculture.gui.database;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.arboriculture.ITreeRoot;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.database.WindowAbstractDatabase;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
 import dragonshoard.forestry.factory.recipes.LumbermillRecipeManager;

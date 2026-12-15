@@ -3,9 +3,9 @@ package dragonshoard.forestry.food.drinks;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.fluids.IDrinkLiquid;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;

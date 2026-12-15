@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.gui;
+package dragonshoard.core.client.gui;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;

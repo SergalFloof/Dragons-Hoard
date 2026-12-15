@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.lepidopterology.genetics.gui.analyst;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -9,8 +10,6 @@ import dragonshoard.forestry.api.lepidopterology.IButterfly;
 import dragonshoard.forestry.core.gui.controls.ControlIndividualDisplay;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.ChatFormatting;
 
 public class AnalystPageSpecimen extends Control implements ITitledWidget {

@@ -1,5 +1,6 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IArea;
@@ -26,7 +27,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.gui.window.Panel;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 
 import dragonshoard.forestry.genetics.core.GeneticsGUI;

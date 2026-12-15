@@ -5,7 +5,7 @@ import java.util.Map;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-
+import dragonshoard.core.client.gui.Drawable;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
@@ -29,7 +29,6 @@ import dragonshoard.forestry.api.gui.style.ITextStyle;
 import dragonshoard.forestry.api.gui.style.TextStyleBuilder;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.genetics.mutations.EnumMutateChance;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.elements.layouts.AbstractElementLayout;
 import dragonshoard.forestry.core.gui.elements.layouts.ElementGroup;
 import dragonshoard.forestry.core.gui.elements.layouts.HorizontalLayout;

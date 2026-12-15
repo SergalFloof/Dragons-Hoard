@@ -1,6 +1,7 @@
 package dragonshoard.forestry.core.gui.geometry;
 
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.core.gui.IPoint;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.core.IControlValue;

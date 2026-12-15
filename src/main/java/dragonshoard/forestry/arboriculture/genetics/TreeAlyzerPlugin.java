@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.EnumFruitFamily;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
@@ -33,7 +34,6 @@ import dragonshoard.forestry.core.gui.GuiAlyzer;
 import dragonshoard.forestry.core.gui.TextLayoutHelper;
 import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 @OnlyIn(Dist.CLIENT)

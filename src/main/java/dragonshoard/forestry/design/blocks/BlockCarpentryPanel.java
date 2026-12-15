@@ -1,9 +1,9 @@
 
 package dragonshoard.forestry.design.blocks;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.ModuleCarpentry;
 import net.minecraft.core.BlockPos;

@@ -6,10 +6,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.ledgers.IGuiGraphicsLedger;
 import dragonshoard.forestry.core.gui.ledgers.Ledger;
 import dragonshoard.forestry.core.gui.ledgers.LedgerManager;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class FarmLedger extends Ledger implements IGuiGraphicsLedger {
 

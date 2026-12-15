@@ -1,6 +1,8 @@
 
 package dragonshoard.forestry.arboriculture.gui.database;
 
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.TreeManager;
 import dragonshoard.forestry.api.arboriculture.WoodBlockKind;
 import dragonshoard.forestry.api.core.gui.IPoint;
@@ -12,9 +14,7 @@ import dragonshoard.forestry.core.gui.database.DatabaseTab;
 import dragonshoard.forestry.core.gui.database.PageAbstract;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlItemDisplay;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.decor.multifence.FenceType;
 import dragonshoard.forestry.decor.multifence.MultiFenceManager;
 import dragonshoard.forestry.design.carpentry.CarpentryWoodMaterial;

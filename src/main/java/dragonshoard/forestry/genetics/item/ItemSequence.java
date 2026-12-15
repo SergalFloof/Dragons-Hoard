@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.item;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.genetics.IGene;
@@ -8,7 +9,6 @@ import dragonshoard.forestry.api.core.genetics.IItemAnalysable;
 import dragonshoard.forestry.api.genetics.IItemChargeable;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.GeneItem;
 import dragonshoard.forestry.genetics.genetics.SequencerItem;
 import dragonshoard.forestry.genetics.modules.ModuleCore;

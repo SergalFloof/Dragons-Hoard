@@ -13,12 +13,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.IFruitProvider;
 import dragonshoard.forestry.api.arboriculture.ITreeGenome;
 import dragonshoard.forestry.api.genetics.IFruitFamily;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class FruitProviderNone implements IFruitProvider {
 

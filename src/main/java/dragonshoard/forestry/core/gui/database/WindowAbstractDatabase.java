@@ -2,6 +2,7 @@ package dragonshoard.forestry.core.gui.database;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -21,7 +22,6 @@ import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlHelp;
 import dragonshoard.forestry.core.gui.window.Panel;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IClassification;

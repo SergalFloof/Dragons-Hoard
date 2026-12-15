@@ -4,9 +4,8 @@ package dragonshoard.forestry.core.config;
 import java.util.Arrays;
 import java.util.List;
 
+import dragonshoard.core.util.Translator;
 import net.minecraftforge.common.ForgeConfigSpec;
-
-import dragonshoard.forestry.core.utils.Translator;
 
 /**
  * Helpers for defining localized Forge 1.20.1 configuration values.

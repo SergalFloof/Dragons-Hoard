@@ -5,10 +5,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.core.tiles.IClimatised;
-import dragonshoard.forestry.core.utils.Translator;
 
 /**
  * A ledger containing climate information.

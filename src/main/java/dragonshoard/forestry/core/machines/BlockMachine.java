@@ -91,7 +91,7 @@ public class BlockMachine extends Block implements IBlockMachine, EntityBlock {
     public String getMachineName(int metadata) {
         MachinePackage machinePackage = this.getPackage(metadata);
         return machinePackage == null
-                ? dragonshoard.forestry.core.utils.Translator.translateToLocal("dragonshoard.forestry.machine.unnamed")
+                ? dragonshoard.core.util.Translator.translateToLocal("dragonshoard.forestry.machine.unnamed")
                 : machinePackage.getDisplayName();
     }
 

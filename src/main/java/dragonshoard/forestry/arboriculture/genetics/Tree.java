@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.EnumTreeChromosome;
 import dragonshoard.forestry.api.arboriculture.IAlleleLeafEffect;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
@@ -42,7 +43,6 @@ import dragonshoard.forestry.arboriculture.genetics.alleles.AlleleFruits;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.Individual;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.worldgen.WorldGenBase;
 
 public class Tree extends Individual implements ITree {

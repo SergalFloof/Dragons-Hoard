@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAlleleFlowers;
 import dragonshoard.forestry.api.genetics.IAlleleInteger;
@@ -27,7 +28,6 @@ import dragonshoard.forestry.core.genetics.alleles.AlleleBoolean;
 import dragonshoard.forestry.core.gui.GuiAlyzer;
 import dragonshoard.forestry.core.gui.TextLayoutHelper;
 import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.registration.ItemRegistration;
 

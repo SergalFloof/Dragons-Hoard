@@ -2,7 +2,7 @@ package dragonshoard.forestry.core.genetics.alleles;
 
 import org.apache.commons.lang3.text.WordUtils;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 
 /**
  * Alleles that have a category with several values inherit from this class.

@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import dragonshoard.core.client.gui.Drawable;
 import dragonshoard.core.inventory.watchers.ISlotChangeWatcher;
 import dragonshoard.forestry.api.genetics.IGeneticAnalyzer;
 import dragonshoard.forestry.api.genetics.IGeneticAnalyzerProvider;

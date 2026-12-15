@@ -3,6 +3,8 @@ package dragonshoard.forestry.core.utils;
 
 import java.text.DecimalFormat;
 
+import dragonshoard.core.util.Translator;
+
 public final class TimeUtil {
 
     private TimeUtil() {

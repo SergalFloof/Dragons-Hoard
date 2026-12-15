@@ -1,6 +1,6 @@
 package dragonshoard.forestry.botany.items;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 

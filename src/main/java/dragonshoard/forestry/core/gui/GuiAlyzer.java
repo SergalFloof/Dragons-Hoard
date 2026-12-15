@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.EnumTolerance;
@@ -39,7 +39,6 @@ import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
 import dragonshoard.forestry.core.inventory.ItemInventoryAlyzer;
 import dragonshoard.forestry.core.render.ColourProperties;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiAlyzer extends GuiForestry<ContainerAlyzer> {
 

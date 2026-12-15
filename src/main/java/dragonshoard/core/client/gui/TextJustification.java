@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.gui.geometry;
+package dragonshoard.core.client.gui;
 
 public enum TextJustification {
 	TOP_LEFT(0.0f, 0.0f),

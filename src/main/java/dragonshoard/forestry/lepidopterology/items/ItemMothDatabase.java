@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.lepidopterology.items;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.gui.GuiHandler;
@@ -11,8 +12,6 @@ import dragonshoard.forestry.registration.MenuRegistry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;

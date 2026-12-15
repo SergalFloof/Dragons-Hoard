@@ -4,13 +4,12 @@ import javax.annotation.Nullable;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.gui.widgets.Widget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
 import dragonshoard.forestry.core.gui.widgets.WidgetScrollBar;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.sorting.gui.GuiGeneticFilter;
 import dragonshoard.forestry.sorting.gui.ISelectableProvider;
 

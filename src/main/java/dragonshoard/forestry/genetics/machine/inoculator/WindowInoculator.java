@@ -1,9 +1,10 @@
 
 package dragonshoard.forestry.genetics.machine.inoculator;
 
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
@@ -16,7 +17,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotArray;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.gui.window.WindowMachine;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
 

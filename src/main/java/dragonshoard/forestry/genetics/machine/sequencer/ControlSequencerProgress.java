@@ -1,10 +1,10 @@
 
 package dragonshoard.forestry.genetics.machine.sequencer;
 
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlProgressBase;

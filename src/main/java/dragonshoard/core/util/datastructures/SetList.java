@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.machines.inventory;
+package dragonshoard.core.util.datastructures;
 
 import java.util.ArrayList;
 import java.util.Collection;

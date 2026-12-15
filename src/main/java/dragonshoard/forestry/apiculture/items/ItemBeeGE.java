@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeSpecies;
@@ -18,7 +18,6 @@ import dragonshoard.forestry.apiculture.genetics.BeeDefinition;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.genetics.ItemGE;
 import dragonshoard.forestry.core.items.IColoredItem;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemBeeGE extends ItemGE implements IColoredItem {
 

@@ -9,11 +9,10 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.book.IBookCategory;
 import dragonshoard.forestry.api.book.IBookEntry;
 import dragonshoard.forestry.api.book.IBookEntryBuilder;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class BookCategory implements IBookCategory {

@@ -7,8 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.botany.genetics.IAlleleFlowerSpecies;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -17,7 +16,6 @@ import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class PacketFieldKit extends ForestryPacket
         implements IForestryPacketClient {

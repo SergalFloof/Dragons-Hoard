@@ -18,7 +18,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.client.gui.CycleTimer;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.IApiaristTracker;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
@@ -32,7 +33,6 @@ import dragonshoard.forestry.core.gui.buttons.StandardButtonTextureSets;
 import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
 import dragonshoard.forestry.core.render.ColourProperties;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiNaturalistInventory<T extends AbstractContainerMenu> extends GuiForestry<T> {
 

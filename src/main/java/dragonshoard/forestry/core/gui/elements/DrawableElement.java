@@ -1,12 +1,11 @@
 
 package dragonshoard.forestry.core.gui.elements;
 
+import dragonshoard.core.client.gui.Drawable;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
-import dragonshoard.forestry.core.gui.Drawable;
 
 @OnlyIn(Dist.CLIENT)
 public class DrawableElement extends GuiElement {

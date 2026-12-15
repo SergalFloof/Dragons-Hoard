@@ -15,7 +15,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.arboriculture.EnumGermlingType;
 import dragonshoard.forestry.api.arboriculture.IAlleleTreeSpecies;
 import dragonshoard.forestry.api.arboriculture.ITree;
@@ -33,7 +33,6 @@ import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemGermlingGE extends ItemGE
         implements IVariableFermentable, IColoredItem {

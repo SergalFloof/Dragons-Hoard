@@ -1,12 +1,12 @@
 
 package dragonshoard.forestry.botany;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.IBotanyColored;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 
 public class EnumHelper {

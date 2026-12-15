@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.function.Supplier;
 
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.IBee;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.api.genetics.IIndividual;
@@ -15,7 +15,6 @@ import dragonshoard.forestry.api.gui.IDatabaseElement;
 import dragonshoard.forestry.api.gui.IElementLayoutHelper;
 import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
 import dragonshoard.forestry.core.gui.elements.ItemElement;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ProductsTab extends DatabaseTab<IIndividual> {
 

@@ -1,5 +1,6 @@
 package dragonshoard.forestry.core.gui.database;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.Attribute;
@@ -14,7 +15,6 @@ import dragonshoard.forestry.api.genetics.IMutation;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITextureSheet;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraftforge.api.distmarker.Dist;

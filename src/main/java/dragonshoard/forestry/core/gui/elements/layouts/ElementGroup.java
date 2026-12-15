@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.gui.Drawable;
 import dragonshoard.forestry.api.gui.GuiConstants;
 import dragonshoard.forestry.api.gui.GuiElementAlignment;
 import dragonshoard.forestry.api.gui.IElementGroup;
@@ -18,7 +18,6 @@ import dragonshoard.forestry.api.gui.IItemElement;
 import dragonshoard.forestry.api.gui.ILabelElement;
 import dragonshoard.forestry.api.gui.ITextElement;
 import dragonshoard.forestry.api.gui.style.ITextStyle;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.elements.DrawableElement;
 import dragonshoard.forestry.core.gui.elements.GuiElement;
 import dragonshoard.forestry.core.gui.elements.ItemElement;

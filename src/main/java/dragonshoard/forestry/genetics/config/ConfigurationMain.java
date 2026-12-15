@@ -1,9 +1,8 @@
 
 package dragonshoard.forestry.genetics.config;
 
-import dragonshoard.forestry.core.config.ConfigFile;
-import dragonshoard.forestry.core.utils.Translator;
-
+import dragonshoard.core.config.ConfigFile;
+import dragonshoard.core.util.Translator;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 @ConfigFile(filename = "/config/forestry/genetics/main.conf")

@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.machines.inventory;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.core.Direction;
 
 import java.util.ArrayList;

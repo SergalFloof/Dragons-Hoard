@@ -1,6 +1,8 @@
 
 package dragonshoard.forestry.genetics.gui.analyst.tree;
 
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.core.gui.IArea;
@@ -17,8 +19,6 @@ import dragonshoard.forestry.core.gui.controls.ControlToleranceBar;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.gui.analyst.ControlBiome;
 
 import net.minecraft.ChatFormatting;

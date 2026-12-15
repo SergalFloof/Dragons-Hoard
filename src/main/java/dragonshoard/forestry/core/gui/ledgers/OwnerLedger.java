@@ -7,11 +7,10 @@ import com.mojang.authlib.GameProfile;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.owner.IOwnedTile;
 import dragonshoard.forestry.core.render.TextureManagerForestry;
 import dragonshoard.forestry.core.utils.PlayerUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 /**
  * Ledger displaying ownership information.

@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.genetics;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.INbtReadable;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.api.core.genetics.IBreedingSystem;
@@ -9,8 +10,6 @@ import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

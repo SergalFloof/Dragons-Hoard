@@ -2,10 +2,10 @@ package dragonshoard.forestry.botany.items;
 
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.botany.blocks.BlockCeramic;
 import dragonshoard.forestry.core.items.IColoredItem;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;

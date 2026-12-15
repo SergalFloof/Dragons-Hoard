@@ -17,12 +17,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 
 import net.minecraftforge.registries.ForgeRegistries;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.apiculture.inventory.ItemInventoryHabitatLocator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.GuiForestry;
 import dragonshoard.forestry.core.render.ColourProperties;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiHabitatLocator extends GuiForestry<ContainerHabitatLocator> {
 

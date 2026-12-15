@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 
 import java.util.List;
 

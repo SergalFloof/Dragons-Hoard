@@ -2,6 +2,7 @@
 package dragonshoard.forestry.apiculture.genetics;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.IAlleleBeeEffect;
 import dragonshoard.forestry.api.apiculture.IBeeGenome;
@@ -11,7 +12,6 @@ import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IEffectData;
 import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffect;
 import dragonshoard.forestry.core.render.ParticleRender;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.BlockRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;

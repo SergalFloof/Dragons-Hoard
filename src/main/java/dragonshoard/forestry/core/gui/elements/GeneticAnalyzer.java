@@ -13,7 +13,8 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.gui.Drawable;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IDatabasePlugin;
 import dragonshoard.forestry.api.genetics.IDatabaseTab;
@@ -25,13 +26,11 @@ import dragonshoard.forestry.api.gui.IGuiElement;
 import dragonshoard.forestry.api.gui.IWindowElement;
 import dragonshoard.forestry.api.gui.events.GuiEvent;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.buttons.StandardButtonTextureSets;
 import dragonshoard.forestry.core.gui.elements.layouts.ElementGroup;
 import dragonshoard.forestry.core.gui.widgets.IScrollable;
 import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class GeneticAnalyzer extends ElementGroup implements IGeneticAnalyzer, IScrollable {

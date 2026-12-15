@@ -15,14 +15,13 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.core.circuits.SolderManager;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.utils.ItemTooltipUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemElectronTube extends ItemOverlay {
 

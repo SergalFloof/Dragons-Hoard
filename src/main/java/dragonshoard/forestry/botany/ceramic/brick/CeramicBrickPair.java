@@ -2,11 +2,9 @@ package dragonshoard.forestry.botany.ceramic.brick;
 
 import com.google.common.base.Preconditions;
 
-
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.registration.BlockRegistration;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;

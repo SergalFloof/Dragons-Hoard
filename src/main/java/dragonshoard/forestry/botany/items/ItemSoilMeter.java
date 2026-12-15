@@ -1,6 +1,7 @@
 package dragonshoard.forestry.botany.items;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.IBotanyColored;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
@@ -11,7 +12,6 @@ import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;

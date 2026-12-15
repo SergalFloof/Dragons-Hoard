@@ -7,14 +7,13 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.CircuitSocketType;
 import dragonshoard.forestry.api.circuits.ICircuit;
 import dragonshoard.forestry.api.circuits.ICircuitBoard;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.circuits.ICircuitSocketType;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class CircuitBoard implements ICircuitBoard {
 

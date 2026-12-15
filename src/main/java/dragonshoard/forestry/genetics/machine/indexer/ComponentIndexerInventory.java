@@ -1,9 +1,9 @@
 
 package dragonshoard.forestry.genetics.machine.indexer;
 
+import dragonshoard.core.util.datastructures.SetList;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.ComponentInventory;
-import dragonshoard.forestry.core.machines.inventory.SetList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.entity.player.Player;

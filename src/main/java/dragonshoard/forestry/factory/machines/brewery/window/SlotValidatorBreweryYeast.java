@@ -1,8 +1,8 @@
 package dragonshoard.forestry.factory.machines.brewery.window;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.ManagerMachine;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.factory.recipes.BreweryRecipeManager;
 import net.minecraft.world.item.ItemStack;
 

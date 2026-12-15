@@ -15,9 +15,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class FilteredTank extends StandardTank {
 

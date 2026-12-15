@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.gui;
+package dragonshoard.core.client.gui;
 
 import java.util.List;
 

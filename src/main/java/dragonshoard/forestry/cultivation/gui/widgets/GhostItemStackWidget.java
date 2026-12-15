@@ -7,13 +7,12 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.farming.FarmDirection;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
 import dragonshoard.forestry.core.render.ColourProperties;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.cultivation.inventory.InventoryPlanter;
 
 public class GhostItemStackWidget extends ItemStackWidget {

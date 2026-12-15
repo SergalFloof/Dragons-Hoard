@@ -1,8 +1,8 @@
 package dragonshoard.forestry.core.machines.errors;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.inventory.Validator;
-import dragonshoard.forestry.core.utils.Translator;
 
 import java.util.ArrayList;
 import java.util.Collection;

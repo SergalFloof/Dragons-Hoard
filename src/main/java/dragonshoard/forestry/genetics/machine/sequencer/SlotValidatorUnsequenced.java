@@ -1,7 +1,7 @@
 package dragonshoard.forestry.genetics.machine.sequencer;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.SequencerItem;
 import dragonshoard.forestry.genetics.modules.ModuleCore;
 import dragonshoard.forestry.genetics.modules.ModuleMachine;

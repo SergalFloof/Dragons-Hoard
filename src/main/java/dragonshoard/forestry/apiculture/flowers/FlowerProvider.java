@@ -4,12 +4,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.FlowerManager;
 import dragonshoard.forestry.api.genetics.ICheckPollinatable;
 import dragonshoard.forestry.api.genetics.IFlowerProvider;
 import dragonshoard.forestry.api.genetics.IIndividual;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class FlowerProvider implements IFlowerProvider {
 

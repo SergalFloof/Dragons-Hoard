@@ -1,6 +1,7 @@
 
 package dragonshoard.forestry.genetics.machine.acclimatiser;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
@@ -11,7 +12,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotArray;
 import dragonshoard.forestry.core.gui.resource.textures.StandardTexture;
 import dragonshoard.forestry.core.gui.resource.textures.Texture;
 import dragonshoard.forestry.core.gui.window.WindowMachine;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.core.GeneticsTexture;
 

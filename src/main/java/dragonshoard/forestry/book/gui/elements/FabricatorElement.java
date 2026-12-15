@@ -19,10 +19,10 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraft.world.level.material.Fluid;
 
 import net.minecraftforge.fluids.capability.templates.FluidTank;
+import dragonshoard.core.client.gui.Drawable;
 import dragonshoard.forestry.api.recipes.IFabricatorRecipe;
 import dragonshoard.forestry.api.recipes.IFabricatorSmeltingRecipe;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.elements.IngredientElement;
 import dragonshoard.forestry.core.gui.elements.TankElement;
 import dragonshoard.forestry.factory.recipes.FabricatorRecipeManager;

@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.CircuitSocketType;
 import dragonshoard.forestry.api.circuits.ICircuitLayout;
 import dragonshoard.forestry.api.circuits.ICircuitSocketType;
@@ -19,7 +19,6 @@ import dragonshoard.forestry.core.gui.GuiForestry;
 import dragonshoard.forestry.core.gui.GuiUtil;
 import dragonshoard.forestry.core.inventory.ItemInventorySolderingIron;
 import dragonshoard.forestry.core.render.ColourProperties;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiSolderingIron extends GuiForestry<ContainerSolderingIron> {
 

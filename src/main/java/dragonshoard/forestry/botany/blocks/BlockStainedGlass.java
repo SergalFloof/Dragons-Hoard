@@ -2,6 +2,7 @@ package dragonshoard.forestry.botany.blocks;
 
 
 import dragonshoard.core.client.render.IColoredBlock;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
@@ -9,7 +10,6 @@ import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.IBlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;

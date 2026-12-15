@@ -1,8 +1,8 @@
 
 package dragonshoard.forestry.food.drinks;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.fluids.FluidType;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraftforge.fluids.FluidStack;
 
 public class CocktailLiquid implements ICocktailLiquid {

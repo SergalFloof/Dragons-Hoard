@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.config;
+package dragonshoard.core.config;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

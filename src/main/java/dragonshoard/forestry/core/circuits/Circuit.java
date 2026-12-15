@@ -4,9 +4,9 @@ package dragonshoard.forestry.core.circuits;
 import java.util.ArrayList;
 import java.util.List;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.circuits.ChipsetManager;
 import dragonshoard.forestry.api.circuits.ICircuit;
-import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class Circuit implements ICircuit {
 

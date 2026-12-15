@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.util.RandomSource;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.EnumHumidity;
 import dragonshoard.forestry.api.core.EnumTemperature;
 import dragonshoard.forestry.api.core.IErrorState;
@@ -45,7 +45,6 @@ import dragonshoard.forestry.core.genetics.Chromosome;
 import dragonshoard.forestry.core.genetics.GenericRatings;
 import dragonshoard.forestry.core.genetics.IndividualLiving;
 import dragonshoard.forestry.core.utils.ClimateUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 
 public class Butterfly extends IndividualLiving implements IButterfly {

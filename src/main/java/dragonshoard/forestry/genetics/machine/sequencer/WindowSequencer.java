@@ -1,11 +1,12 @@
 
 package dragonshoard.forestry.genetics.machine.sequencer;
 
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.CraftGUIUtil;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.GUIIcon;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlEnergyBar;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.core.gui.minecraft.control.ControlSlot;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotArray;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlSlotCharge;
 import dragonshoard.forestry.core.gui.window.WindowMachine;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 
 import net.minecraft.ChatFormatting;

@@ -1,6 +1,7 @@
 package dragonshoard.forestry.core.gui.minecraft.control;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
@@ -10,7 +11,6 @@ import dragonshoard.forestry.core.machines.inventory.MachineSide;
 import dragonshoard.forestry.core.machines.inventory.TankSlot;
 import dragonshoard.forestry.core.machines.power.ITankMachine;
 import dragonshoard.forestry.core.machines.power.TankInfo;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;

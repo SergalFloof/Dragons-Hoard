@@ -5,11 +5,10 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.gui.widgets.ReservoirWidget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class BiogasSlot extends ReservoirWidget {

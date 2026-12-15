@@ -1,7 +1,7 @@
 
 package dragonshoard.forestry.genetics.integration.jei.genepool;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.genetics.Genetics;
 import dragonshoard.forestry.genetics.integration.jei.GeneticsJeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;

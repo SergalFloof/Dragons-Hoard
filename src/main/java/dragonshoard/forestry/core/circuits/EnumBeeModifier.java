@@ -1,6 +1,6 @@
 package dragonshoard.forestry.core.circuits;
 
-import dragonshoard.forestry.core.utils.Translator;
+import dragonshoard.core.util.Translator;
 
 public enum EnumBeeModifier {
     TERRITORY,

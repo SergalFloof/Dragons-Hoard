@@ -11,7 +11,8 @@ import net.minecraft.world.entity.player.Player;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.gui.Drawable;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.climate.ClimateType;
 import dragonshoard.forestry.api.climate.IClimateState;
 import dragonshoard.forestry.api.climate.IClimateTransformer;
@@ -23,7 +24,6 @@ import dragonshoard.forestry.climatology.gui.elements.SpeciesSelectionElement;
 import dragonshoard.forestry.climatology.network.packets.PacketSelectClimateTargeted;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.gui.Drawable;
 import dragonshoard.forestry.core.gui.GuiForestryTitled;
 import dragonshoard.forestry.core.gui.elements.ButtonElement;
 import dragonshoard.forestry.core.gui.elements.ScrollBarElement;
@@ -33,7 +33,6 @@ import dragonshoard.forestry.core.gui.widgets.IScrollable;
 import dragonshoard.forestry.core.gui.widgets.TankWidget;
 import dragonshoard.forestry.core.network.packets.PacketGuiSelectRequest;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiHabitatFormer

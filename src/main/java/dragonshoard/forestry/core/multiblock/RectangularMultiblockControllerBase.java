@@ -4,9 +4,9 @@ package dragonshoard.forestry.core.multiblock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import dragonshoard.core.util.Translator;
 import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.api.multiblock.IMultiblockComponent;
-import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class RectangularMultiblockControllerBase extends MultiblockControllerForestry {
 

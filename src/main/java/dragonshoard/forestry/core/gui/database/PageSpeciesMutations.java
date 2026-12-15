@@ -1,10 +1,10 @@
 package dragonshoard.forestry.core.gui.database;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class PageSpeciesMutations extends PageSpecies {
 	private final ControlText title;

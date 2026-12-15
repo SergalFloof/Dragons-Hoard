@@ -1,5 +1,6 @@
 package dragonshoard.forestry.genetics.gui.analyst;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.ITitledWidget;
 import dragonshoard.forestry.api.core.gui.IWidget;
@@ -10,8 +11,6 @@ import dragonshoard.forestry.api.genetics.analyst.IBiologyPlugin;
 import dragonshoard.forestry.core.gui.controls.ControlTextCentered;
 import dragonshoard.forestry.core.gui.controls.core.Control;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.ChatFormatting;
 
 import net.minecraftforge.api.distmarker.Dist;

@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.core.util.CorePlayerUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
@@ -30,7 +31,6 @@ import dragonshoard.forestry.core.genetics.mutations.EnumMutateChance;
 import dragonshoard.forestry.core.items.ItemForestry;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.core.utils.PlayerUtil;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class ItemResearchNote extends ItemForestry {
 

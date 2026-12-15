@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.utils;
+package dragonshoard.core.util;
 
 import java.text.NumberFormat;
 import java.util.IllegalFormatException;
@@ -7,7 +7,6 @@ import java.util.Locale;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.core.util.Log;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;

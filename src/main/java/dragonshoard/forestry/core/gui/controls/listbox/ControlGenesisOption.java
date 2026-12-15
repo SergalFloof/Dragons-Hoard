@@ -1,7 +1,7 @@
 package dragonshoard.forestry.core.gui.controls.listbox;
 
 import dragonshoard.forestry.core.gui.geometry.Area;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
+import dragonshoard.core.client.gui.TextJustification;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import net.minecraftforge.api.distmarker.Dist;

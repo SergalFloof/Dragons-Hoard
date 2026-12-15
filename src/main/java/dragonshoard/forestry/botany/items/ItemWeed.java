@@ -1,8 +1,8 @@
 package dragonshoard.forestry.botany.items;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.botany.blocks.PlantType;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;

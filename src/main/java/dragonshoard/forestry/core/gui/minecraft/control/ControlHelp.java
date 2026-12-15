@@ -1,9 +1,9 @@
 package dragonshoard.forestry.core.gui.minecraft.control;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.IWidget;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;

@@ -3,6 +3,7 @@ package dragonshoard.forestry.genetics.item;
 
 import com.google.common.base.Preconditions;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.genetics.IGene;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -12,7 +13,6 @@ import dragonshoard.forestry.api.genetics.IItemSerum;
 import dragonshoard.forestry.core.genetics.Gene;
 import dragonshoard.forestry.core.genetics.ManagerGenetics;
 import dragonshoard.forestry.core.modules.ForestryManagerBase;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.GeneItem;
 import dragonshoard.forestry.genetics.genetics.IGeneItem;
 import dragonshoard.forestry.genetics.modules.ModuleCore;

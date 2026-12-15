@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.ChatFormatting;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.gui.widgets.GameTokenWidget;
 import dragonshoard.forestry.core.gui.widgets.ProbeButton;
@@ -17,7 +17,6 @@ import dragonshoard.forestry.core.render.ColourProperties;
 import dragonshoard.forestry.core.tiles.EscritoireGame;
 import dragonshoard.forestry.core.tiles.EscritoireTextSource;
 import dragonshoard.forestry.core.tiles.TileEscritoire;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class GuiEscritoire extends GuiForestry<ContainerEscritoire> {
 

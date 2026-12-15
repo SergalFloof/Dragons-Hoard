@@ -1,11 +1,11 @@
 
 package dragonshoard.forestry.genetics.item;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.items.IColoredItem;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.genetics.genetics.IGeneItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;

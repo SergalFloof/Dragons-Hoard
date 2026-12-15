@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import dragonshoard.core.util.ColourUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.INbtWritable;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IAllele;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.core.network.IStreamable;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class EscritoireGameToken implements INbtWritable, IStreamable {
 

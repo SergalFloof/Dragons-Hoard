@@ -1,5 +1,6 @@
 package dragonshoard.forestry.core.gui.minecraft.control;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.Alignment;
 import dragonshoard.forestry.api.core.gui.IArea;
 import dragonshoard.forestry.api.core.gui.IPoint;
@@ -9,7 +10,6 @@ import dragonshoard.forestry.core.gui.renderer.RenderUtil;
 import dragonshoard.forestry.core.gui.resource.textures.CraftGUITexture;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.power.IProcess;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.Attribute;
 import dragonshoard.forestry.core.gui.CraftGUI;
 import dragonshoard.forestry.core.gui.ITooltip;

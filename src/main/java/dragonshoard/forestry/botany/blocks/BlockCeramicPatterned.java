@@ -1,11 +1,11 @@
 package dragonshoard.forestry.botany.blocks;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.genetics.EnumFlowerColor;
 import dragonshoard.forestry.api.design.IDesign;
 import dragonshoard.forestry.botany.ceramic.CeramicColor;
 import dragonshoard.forestry.botany.ceramic.CeramicDesignSystem;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.design.DesignHelper;
 import dragonshoard.forestry.design.blocks.BlockDesign;
 import dragonshoard.forestry.design.blocks.DesignBlock;

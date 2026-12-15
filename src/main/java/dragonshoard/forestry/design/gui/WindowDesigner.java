@@ -1,17 +1,17 @@
 package dragonshoard.forestry.design.gui;
 
+import dragonshoard.core.client.gui.TextJustification;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.gui.events.EventHandlerOrigin;
 import dragonshoard.forestry.api.design.IDesignerType;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.machines.Machine;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.core.gui.controls.ControlText;
 import dragonshoard.forestry.core.gui.controls.ControlTextEdit;
 import dragonshoard.forestry.core.gui.controls.scroll.ControlScrollableContent;
 import dragonshoard.forestry.core.gui.events.EventTextEdit;
 import dragonshoard.forestry.core.gui.geometry.Area;
 import dragonshoard.forestry.core.gui.geometry.Point;
-import dragonshoard.forestry.core.gui.geometry.TextJustification;
 import dragonshoard.forestry.core.gui.minecraft.MinecraftGUI;
 import dragonshoard.forestry.core.gui.minecraft.Window;
 import dragonshoard.forestry.core.gui.minecraft.control.ControlErrorState;

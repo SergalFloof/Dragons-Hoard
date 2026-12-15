@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.util.StringUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeChromosome;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
@@ -28,7 +29,6 @@ import dragonshoard.forestry.core.gui.GuiAlyzer;
 import dragonshoard.forestry.core.gui.TextLayoutHelper;
 import dragonshoard.forestry.core.gui.widgets.ItemStackWidget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.registration.ItemRegistration;
 
 public class BeeAlyzerPlugin implements IAlyzerPlugin {

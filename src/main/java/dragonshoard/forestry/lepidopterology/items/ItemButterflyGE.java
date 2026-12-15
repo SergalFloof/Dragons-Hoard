@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.api.genetics.AlleleManager;
@@ -38,7 +38,6 @@ import dragonshoard.forestry.core.items.IColoredItem;
 import dragonshoard.forestry.core.network.packets.PacketFXSignal;
 import dragonshoard.forestry.core.utils.GeneticsUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.lepidopterology.ModuleLepidopterology;
 import dragonshoard.forestry.lepidopterology.entities.EntityButterfly;
 import dragonshoard.forestry.lepidopterology.genetics.ButterflyGenome;

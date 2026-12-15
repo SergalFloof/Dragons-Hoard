@@ -11,11 +11,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.Level;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.core.items.ItemForestry;
-import dragonshoard.forestry.core.utils.Translator;
 
 public abstract class ItemGE extends ItemForestry {
 

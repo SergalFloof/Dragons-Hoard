@@ -7,13 +7,13 @@ import java.util.Collection;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction;
 import dragonshoard.core.util.SoundUtil;
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.IFilterLogic;
 import dragonshoard.forestry.api.genetics.IFilterRuleType;
 import dragonshoard.forestry.core.gui.tooltips.ToolTip;
 import dragonshoard.forestry.core.gui.widgets.Widget;
 import dragonshoard.forestry.core.gui.widgets.WidgetManager;
-import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.sorting.gui.GuiGeneticFilter;
 import dragonshoard.forestry.sorting.gui.ISelectableProvider;
 

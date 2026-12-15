@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.IAlleleSpecies;
 import dragonshoard.forestry.api.genetics.IBreedingTracker;
 import dragonshoard.forestry.api.genetics.IGenome;
@@ -21,7 +21,6 @@ import dragonshoard.forestry.api.gui.GuiElementAlignment;
 import dragonshoard.forestry.api.gui.IDatabaseElement;
 import dragonshoard.forestry.api.gui.IElementLayoutHelper;
 import dragonshoard.forestry.core.gui.elements.GuiElementFactory;
-import dragonshoard.forestry.core.utils.Translator;
 
 public class MutationsTab extends DatabaseTab<IIndividual> {
 

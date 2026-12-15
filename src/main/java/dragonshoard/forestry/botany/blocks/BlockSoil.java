@@ -1,6 +1,7 @@
 package dragonshoard.forestry.botany.blocks;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.botany.gardening.EnumAcidity;
 import dragonshoard.forestry.api.botany.gardening.EnumMoisture;
 import dragonshoard.forestry.api.botany.gardening.EnumSoilType;
@@ -11,7 +12,6 @@ import dragonshoard.forestry.botany.EnumHelper;
 import dragonshoard.forestry.botany.core.BotanyCore;
 import dragonshoard.forestry.botany.modules.ModuleFlowers;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

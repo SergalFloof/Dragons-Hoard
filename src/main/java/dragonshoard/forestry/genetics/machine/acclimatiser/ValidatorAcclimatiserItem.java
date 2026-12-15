@@ -1,10 +1,9 @@
 
 package dragonshoard.forestry.genetics.machine.acclimatiser;
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.api.genetics.acclimatiser.IToleranceType;
 import dragonshoard.forestry.core.machines.inventory.SlotValidator;
-import dragonshoard.forestry.core.utils.Translator;
-
 import net.minecraft.world.item.ItemStack;
 
 public class ValidatorAcclimatiserItem extends SlotValidator {

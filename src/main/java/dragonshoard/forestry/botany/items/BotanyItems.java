@@ -1,9 +1,9 @@
 package dragonshoard.forestry.botany.items;
 
 
+import dragonshoard.core.util.Translator;
 import dragonshoard.forestry.botany.modules.ModuleGardening;
 import dragonshoard.forestry.core.items.IItemMiscProvider;
-import dragonshoard.forestry.core.utils.Translator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
