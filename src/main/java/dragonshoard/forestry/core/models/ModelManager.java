@@ -15,6 +15,9 @@ import javax.annotation.Nullable;
 
 import org.slf4j.Logger;
 
+import dragonshoard.core.client.model.BlockModelEntry;
+import dragonshoard.core.client.model.ModelEntry;
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
@@ -24,7 +27,6 @@ import dragonshoard.forestry.arboriculture.models.WoodModelBaker;
 import dragonshoard.forestry.botany.blocks.BlockPlant;
 import dragonshoard.forestry.botany.blocks.BlockSoil;
 import dragonshoard.forestry.botany.items.ItemFlowerGE;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.debug.BotanyModelDebug;
 import dragonshoard.forestry.core.debug.ModelPathDiagnostics;

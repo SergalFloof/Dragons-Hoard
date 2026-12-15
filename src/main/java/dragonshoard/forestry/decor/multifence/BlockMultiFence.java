@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.core.client.model.BlockModelEntry;
 import dragonshoard.forestry.api.core.IItemModelRegister;
 import dragonshoard.forestry.api.core.IModelManager;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
@@ -12,7 +13,6 @@ import dragonshoard.forestry.core.blocks.BlockMetadata;
 import dragonshoard.forestry.core.blocks.IBlockMetadata;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.config.Constants;
-import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.utils.Translator;
 import dragonshoard.forestry.decor.IBlockFence;

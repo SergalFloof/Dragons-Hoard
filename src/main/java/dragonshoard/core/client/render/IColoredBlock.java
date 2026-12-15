@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.blocks;
+package dragonshoard.core.client.render;
 
 import javax.annotation.Nullable;
 

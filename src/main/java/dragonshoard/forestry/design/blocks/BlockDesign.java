@@ -5,17 +5,17 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.core.client.model.BlockModelEntry;
+import dragonshoard.core.client.model.IMultipassBlock;
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import dragonshoard.forestry.api.core.IStateMapperRegister;
 import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.forestry.api.design.IDesignSystem;
 import dragonshoard.forestry.api.design.IToolHammer;
 import dragonshoard.forestry.core.blocks.BlockMetadata;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
-import dragonshoard.forestry.core.blocks.IMultipassBlock;
 import dragonshoard.forestry.core.blocks.TileEntityMetadata;
 import dragonshoard.forestry.core.debug.ModelPathDiagnostics;
-import dragonshoard.forestry.core.models.BlockModelEntry;
 import dragonshoard.forestry.core.models.ModelManager;
 import dragonshoard.forestry.core.models.baker.ModelMutlipass;
 import dragonshoard.forestry.design.Design;

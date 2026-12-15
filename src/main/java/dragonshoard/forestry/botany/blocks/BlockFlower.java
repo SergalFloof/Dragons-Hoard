@@ -3,6 +3,7 @@ package dragonshoard.forestry.botany.blocks;
 
 import com.mojang.authlib.GameProfile;
 
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.botany.genetics.IFlower;
 import dragonshoard.forestry.api.botany.genetics.IFlowerGenome;
 import dragonshoard.forestry.api.botany.genetics.IFlowerRoot;
@@ -15,7 +16,6 @@ import dragonshoard.forestry.botany.network.PacketFieldKit;
 import dragonshoard.forestry.registration.BlockEntityRegistration;
 import dragonshoard.forestry.botany.tile.FlowerRenderInfo;
 import dragonshoard.forestry.botany.tile.TileEntityFlower;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.forestry.registration.ItemRegistration;
 

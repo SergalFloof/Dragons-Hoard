@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import dragonshoard.core.world.CoreBlockEntityUtil;
-import dragonshoard.forestry.core.blocks.IBlockRotatable;
+import dragonshoard.core.world.IBlockRotatable;
 import dragonshoard.forestry.core.blocks.IBlockWithMeta;
 import dragonshoard.forestry.core.tiles.TileForestry;
 import dragonshoard.forestry.core.utils.ItemTooltipUtil;

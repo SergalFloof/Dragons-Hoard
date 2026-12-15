@@ -285,7 +285,7 @@ public final class ModelButterflyItem {
                 float scale = 1.0F / 16.0F;
 
                 sizedModel = new SizedButterflyBakedModel(
-                        new dragonshoard.forestry.core.models.TRSRBakedModel(
+                        new dragonshoard.core.client.model.TRSRBakedModel(
                                 speciesModel,
                                 -0.03125F,
                                 0.25F - sizeValue * 0.37F,

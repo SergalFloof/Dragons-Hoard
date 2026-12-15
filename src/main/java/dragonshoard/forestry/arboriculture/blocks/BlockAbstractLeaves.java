@@ -30,13 +30,12 @@ import com.mojang.authlib.GameProfile;
 
 import net.minecraftforge.common.IForgeShearable;
 import net.minecraftforge.common.ToolActions;
-
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.arboriculture.IToolGrafter;
 import dragonshoard.forestry.api.arboriculture.ITree;
 import dragonshoard.forestry.arboriculture.LeafDecayHelper;
 import dragonshoard.forestry.arboriculture.genetics.TreeDefinition;
 import dragonshoard.forestry.registration.BlockRegistration;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.proxy.Proxies;
 
 public abstract class BlockAbstractLeaves extends Block

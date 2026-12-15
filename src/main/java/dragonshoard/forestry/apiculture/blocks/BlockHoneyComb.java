@@ -18,10 +18,9 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.apiculture.items.EnumHoneyComb;
 import dragonshoard.forestry.core.blocks.IBlockWithMeta;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.config.Config;
 
 public abstract class BlockHoneyComb extends Block

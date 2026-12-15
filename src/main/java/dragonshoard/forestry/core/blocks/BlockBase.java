@@ -27,6 +27,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.forestry.api.core.ITextureManager;
 import dragonshoard.core.world.CoreBlockEntityUtil;
+import dragonshoard.core.world.IBlockRotatable;
 import dragonshoard.forestry.api.core.ISpriteRegister;
 import net.minecraftforge.fluids.FluidUtil;
 

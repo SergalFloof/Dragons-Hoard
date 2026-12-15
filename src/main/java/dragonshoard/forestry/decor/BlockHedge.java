@@ -1,10 +1,9 @@
 
 package dragonshoard.forestry.decor;
 
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.forestry.api.arboriculture.EnumLeafType;
 import dragonshoard.forestry.arboriculture.ModuleArboriculture;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;

@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.models;
+package dragonshoard.core.client.model;
 
 import java.util.ArrayList;
 import java.util.List;

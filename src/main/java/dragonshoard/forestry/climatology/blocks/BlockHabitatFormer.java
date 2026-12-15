@@ -12,10 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import dragonshoard.core.client.render.IColoredBlock;
 import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.forestry.climatology.tiles.TileHabitatFormer;
 import dragonshoard.forestry.core.blocks.BlockBase;
-import dragonshoard.forestry.core.blocks.IColoredBlock;
 import dragonshoard.forestry.core.render.ParticleRender;
 
 public class BlockHabitatFormer extends BlockBase<BlockTypeClimatology>

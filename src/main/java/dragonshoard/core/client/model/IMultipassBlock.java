@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.blocks;
+package dragonshoard.core.client.model;
 
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraft.world.level.block.state.BlockState;
