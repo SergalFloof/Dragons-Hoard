@@ -1,8 +1,11 @@
 package dragonshoard.forestry.core.gui.minecraft;
 
+import dragonshoard.forestry.core.debug.SlotValidationDebug;
 import dragonshoard.forestry.core.machines.Machine;
 import dragonshoard.forestry.core.machines.inventory.IInventorySlots;
 import dragonshoard.forestry.core.machines.inventory.InventorySlot;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
@@ -23,17 +26,55 @@ public class CustomSlot extends Slot {
             return false;
         }
 
-        // Machine GUI slots must validate against the actual machine slot.
-        // This avoids relying on a Container wrapper to forward validation
-        // to the machine component.
         final InventorySlot inventorySlot = this.getInventorySlot();
+        final String itemId = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        final boolean isLogTag = stack.is(ItemTags.LOGS);
 
         if (inventorySlot != null) {
-            return !inventorySlot.isReadOnly()
-                    && inventorySlot.isValid(stack);
+            final boolean readOnly = inventorySlot.isReadOnly();
+            final boolean validatorAccepts = inventorySlot.isValid(stack);
+            final boolean accepted = !readOnly && validatorAccepts;
+
+            if (!accepted) {
+                final String validatorName = inventorySlot.getValidator() == null
+                        ? "none"
+                        : inventorySlot.getValidator().getClass().getName();
+
+                SlotValidationDebug.logRejected(
+                        "container=" + this.container.getClass().getName()
+                                + ", guiSlotIndex=" + this.getSlotIndex()
+                                + ", machineSlotIndex=" + inventorySlot.getIndex()
+                                + ", slotName=" + inventorySlot.getName()
+                                + ", item=" + itemId
+                                + ", count=" + stack.getCount()
+                                + ", itemHasMinecraftLogsTag=" + isLogTag
+                                + ", readOnly=" + readOnly
+                                + ", validator=" + validatorName
+                                + ", validatorAccepts=" + validatorAccepts
+                                + ", result=" + accepted
+                );
+            }
+
+            return accepted;
         }
 
-        return this.container.canPlaceItem(this.getSlotIndex(), stack);
+        final boolean containerAccepts =
+                this.container.canPlaceItem(this.getSlotIndex(), stack);
+
+        if (!containerAccepts) {
+            SlotValidationDebug.logRejected(
+                    "container=" + this.container.getClass().getName()
+                            + ", guiSlotIndex=" + this.getSlotIndex()
+                            + ", machineSlot=null"
+                            + ", item=" + itemId
+                            + ", count=" + stack.getCount()
+                            + ", itemHasMinecraftLogsTag=" + isLogTag
+                            + ", containerCanPlaceItem=" + containerAccepts
+                            + ", result=false"
+            );
+        }
+
+        return containerAccepts;
     }
 
     @Nullable
