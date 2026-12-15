@@ -11,7 +11,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.storage.IBackpackFilterConfigurable;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.LegacyOreTagUtil;
 
 public class BackpackFilter implements IBackpackFilterConfigurable {
@@ -22,7 +21,7 @@ public class BackpackFilter implements IBackpackFilterConfigurable {
 
     @Override
     public void acceptItem(ItemStack validItem) {
-        String itemStackString = ItemStackUtil.getStringForItemStack(validItem);
+        String itemStackString = CoreItemStackUtil.getStringForItemStack(validItem);
 
         if (itemStackString != null) {
             acceptedItemStacks.add(itemStackString);
@@ -49,7 +48,7 @@ public class BackpackFilter implements IBackpackFilterConfigurable {
 
     @Override
     public void rejectItem(ItemStack invalidItem) {
-        String itemStackString = ItemStackUtil.getStringForItemStack(invalidItem);
+        String itemStackString = CoreItemStackUtil.getStringForItemStack(invalidItem);
 
         if (itemStackString != null) {
             rejectedItemStacks.add(itemStackString);
@@ -70,7 +69,7 @@ public class BackpackFilter implements IBackpackFilterConfigurable {
         }
 
         Item item = itemStack.getItem();
-        String itemName = ItemStackUtil.getItemNameFromRegistryAsString(item);
+        String itemName = CoreItemStackUtil.getItemNameFromRegistryAsString(item);
 
         if (itemName == null) {
             return false;

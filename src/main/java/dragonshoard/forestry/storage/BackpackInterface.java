@@ -8,14 +8,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-
+import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.storage.EnumBackpackType;
 import dragonshoard.forestry.api.storage.IBackpackDefinition;
 import dragonshoard.forestry.api.storage.IBackpackFilterConfigurable;
 import dragonshoard.forestry.api.storage.IBackpackInterface;
 import dragonshoard.forestry.core.proxy.Proxies;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.storage.items.ItemBackpack;
 import dragonshoard.forestry.storage.items.ItemBackpackNaturalist;
 import net.minecraft.core.NonNullList;
@@ -37,7 +36,7 @@ public class BackpackInterface implements IBackpackInterface {
 		Preconditions.checkNotNull(itemStack, "itemStack must not be null");
 		Preconditions.checkArgument(!itemStack.isEmpty(), "itemStack must not be empty");
 
-		String stringForItemStack = ItemStackUtil.getStringForItemStack(itemStack);
+		String stringForItemStack = CoreItemStackUtil.getStringForItemStack(itemStack);
 		if (stringForItemStack != null) {
 			List<String> acceptedItems = backpackAcceptedItems.computeIfAbsent(backpackUid, k -> NonNullList.create());
 			acceptedItems.add(stringForItemStack);

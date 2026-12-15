@@ -31,7 +31,6 @@ import dragonshoard.forestry.api.farming.IFarmRegistry;
 import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.api.farming.IFarmableInfo;
 import dragonshoard.forestry.api.farming.ISimpleFarmLogic;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.farming.logic.FakeFarmProperties;
 import dragonshoard.forestry.farming.logic.FarmLogicSimple;
 import dragonshoard.forestry.farming.logic.FarmProperties;
@@ -203,7 +202,7 @@ public final class FarmRegistry implements IFarmRegistry {
             }
 
             String itemName = split[0];
-            ItemStack fertilizerItem = ItemStackUtil.parseItemStackString(
+            ItemStack fertilizerItem = CoreItemStackUtil.parseItemStackString(
                     itemName,
                     CoreItemStackUtil.WILDCARD_VALUE);
 
@@ -235,7 +234,7 @@ public final class FarmRegistry implements IFarmRegistry {
         Map<String, String> itemStrings = new HashMap<>(fertilizers.size());
 
         for (Entry<ItemStack, Integer> entry : fertilizers.entrySet()) {
-            String itemString = ItemStackUtil.getStringForItemStack(entry.getKey());
+            String itemString = CoreItemStackUtil.getStringForItemStack(entry.getKey());
 
             if (itemString != null) {
                 itemStrings.put(

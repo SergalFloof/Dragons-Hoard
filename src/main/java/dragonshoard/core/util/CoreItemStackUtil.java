@@ -1,10 +1,20 @@
 package dragonshoard.core.util;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 public final class CoreItemStackUtil {
 
@@ -166,5 +176,91 @@ public final class CoreItemStackUtil {
             ItemStack template, int max, Random rand) {
         int size = max <= 0 ? 1 : rand.nextInt(max);
         return createCopyWithCount(template, Math.min(size, template.getMaxStackSize()));
+    }
+    
+    @Nullable
+    public static String getItemNameFromRegistryAsString(Item item) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        return id == null ? null : id.toString();
+    }
+
+    @Nullable
+    public static String getStringForItemStack(ItemStack itemStack) {
+        if (itemStack.isEmpty()) {
+            return null;
+        }
+
+        String itemName = getItemNameFromRegistryAsString(itemStack.getItem());
+        if (itemName == null) {
+            return null;
+        }
+
+        int damage = itemStack.getDamageValue();
+        return damage != CoreItemStackUtil.WILDCARD_VALUE ? itemName + ':' + damage : itemName;
+    }
+    
+
+    @Nullable
+    public static Block getBlock(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return null;
+        }
+
+        Item item = stack.getItem();
+        return item instanceof BlockItem blockItem ? blockItem.getBlock() : null;
+    }
+
+    public static boolean equals(Block block, ItemStack stack) {
+        return block == getBlock(stack);
+    }
+
+    public static boolean equals(BlockState state, ItemStack stack) {
+        return state.getBlock() == getBlock(stack);
+    }
+
+    /**
+     * Retained for source compatibility. Modern Minecraft does not expose the
+     * old block metadata model, so nonzero legacy metadata cannot be compared
+     * reliably through this overload.
+     */
+    public static boolean equals(Block block, int meta, ItemStack stack) {
+        return block == getBlock(stack)
+                && (meta == 0 || meta == stack.getDamageValue());
+    }
+    
+    public static List<ItemStack> parseItemStackStrings(
+            String[] itemStackStrings, int missingMetaValue) {
+        return getItemStacks(Stack.parseStackStrings(itemStackStrings, missingMetaValue));
+    }
+
+    public static List<ItemStack> parseItemStackStrings(
+            String itemStackStrings, int missingMetaValue) {
+        return getItemStacks(Stack.parseStackStrings(itemStackStrings, missingMetaValue));
+    }
+
+    @Nullable
+    public static ItemStack parseItemStackString(
+            String itemStackString, int missingMetaValue) {
+        Stack stack = Stack.parseStackString(itemStackString, missingMetaValue);
+        return stack == null ? null : getItemStack(stack);
+    }
+    
+    private static List<ItemStack> getItemStacks(List<Stack> stacks) {
+        List<ItemStack> itemStacks = new ArrayList<>(stacks.size());
+
+        for (Stack stack : stacks) {
+            Item item = stack.getItem();
+            if (item != null) {
+                itemStacks.add(new ItemStack(item, 1));
+            }
+        }
+
+        return itemStacks;
+    }
+
+    @Nullable
+    private static ItemStack getItemStack(Stack stack) {
+        Item item = stack.getItem();
+        return item == null ? null : new ItemStack(item, 1);
     }
 }

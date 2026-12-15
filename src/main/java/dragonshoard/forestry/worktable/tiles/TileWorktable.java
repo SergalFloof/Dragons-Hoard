@@ -32,7 +32,6 @@ import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.recipes.RecipeUtil;
 import dragonshoard.forestry.core.tiles.TileBase;
 import dragonshoard.forestry.core.utils.InventoryUtil;
-import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.registration.MenuRegistry;
 import dragonshoard.forestry.worktable.gui.ContainerWorktable;
 import dragonshoard.forestry.worktable.gui.GuiWorktable;
