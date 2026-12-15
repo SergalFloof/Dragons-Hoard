@@ -12,9 +12,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
@@ -44,13 +45,22 @@ public class LumbermillRecipeManager implements ILumbermillManager {
             }
         }
 
-        if (logStack.is(ItemTags.LOGS)) {
+        if (isLogItem(logStack)) {
             return getRecipeWithPlanksOutput(logStack.copy(), world);
         }
 
         return ItemStack.EMPTY;
     }
 
+    /**
+     * Identifies log and wood blocks by block class rather than relying on
+     * the minecraft:logs item tag. Forestry logs extend RotatedPillarBlock.
+     */
+    public static boolean isLogItem(final ItemStack stack) {
+        return !stack.isEmpty()
+                && stack.getItem() instanceof BlockItem blockItem
+                && blockItem.getBlock() instanceof RotatedPillarBlock;
+    }
     public static ItemStack getRecipeWithPlanksOutput(
             final ItemStack logStack,
             @Nullable final Level world
