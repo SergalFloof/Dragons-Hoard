@@ -55,7 +55,13 @@ public class DistilleryLogic extends ComponentProcessSetCost
         this.level = nbt.getByte("dlevel");
 
         final CompoundTag fluidNbt = nbt.getCompound("fluid");
-        this.currentFluid = FluidStack.loadFluidStackFromNBT(fluidNbt);
+        final FluidStack savedFluid =
+                FluidStack.loadFluidStackFromNBT(fluidNbt);
+
+        this.currentFluid =
+                savedFluid == null || savedFluid.isEmpty()
+                        ? null
+                        : savedFluid;
     }
 
     @Override
@@ -79,7 +85,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
     @Nullable
     public ErrorState canWork() {
         if (this.getUtil().isTankEmpty(DistilleryMachine.TANK_INPUT)
-                && this.currentFluid == null) {
+                && (this.currentFluid == null || this.currentFluid.isEmpty())) {
             return new ErrorState(
                     ErrorCode.DISTILLERY_INSUFFICIENT_LIQUID,
                     DistilleryMachine.TANK_INPUT
@@ -91,7 +97,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
 
     @Override
     public ErrorState canProgress() {
-        if (this.currentFluid == null) {
+        if (this.currentFluid == null || this.currentFluid.isEmpty()) {
             return new ErrorState(MachineErrorCode.TANK_EMPTY);
         }
 
@@ -135,7 +141,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
                         this.level
                 );
 
-        if (output != null) {
+        if (output != null && !output.isEmpty()) {
             this.getUtil().fillTank(
                     DistilleryMachine.TANK_OUTPUT,
                     output
@@ -168,8 +174,13 @@ public class DistilleryLogic extends ComponentProcessSetCost
             if (nbt.getBoolean("null")) {
                 this.currentFluid = null;
             } else {
-                this.currentFluid =
+                final FluidStack receivedFluid =
                         FluidStack.loadFluidStackFromNBT(nbt);
+
+                this.currentFluid =
+                        receivedFluid == null || receivedFluid.isEmpty()
+                                ? null
+                                : receivedFluid;
             }
         }
     }
@@ -197,7 +208,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
         super.onUpdate();
 
         if (this.canWork() == null
-                && this.currentFluid == null
+                && (this.currentFluid == null || this.currentFluid.isEmpty())
                 && this.getUtil()
                         .getTank(DistilleryMachine.TANK_INPUT)
                         .getFluidAmount() >= INPUT_FLUID_AMOUNT) {
@@ -211,7 +222,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
 
     @Override
     public String getTooltip() {
-        if (this.currentFluid == null) {
+        if (this.currentFluid == null || this.currentFluid.isEmpty()) {
             return Translator.translateToLocal(
                     "dragonshoard.forestry.machine.distillery.tooltips.empty"
             );
