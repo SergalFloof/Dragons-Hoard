@@ -11,11 +11,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 
 import net.minecraftforge.items.IItemHandler;
+import dragonshoard.core.inventory.ItemHandlerInventoryManipulator;
+import dragonshoard.core.inventory.StandardStackFilters;
 import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.forestry.core.circuits.ISocketable;
-import dragonshoard.forestry.core.inventory.ItemHandlerInventoryManipulator;
-import dragonshoard.forestry.core.inventory.StandardStackFilters;
 
 public abstract class InventoryUtil {
 

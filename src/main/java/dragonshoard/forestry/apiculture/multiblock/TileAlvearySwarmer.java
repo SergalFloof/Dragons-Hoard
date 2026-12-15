@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import dragonshoard.core.util.CoreItemStackUtil;
+import dragonshoard.core.world.IActivatable;
 import dragonshoard.forestry.api.apiculture.BeeManager;
 import dragonshoard.forestry.api.apiculture.EnumBeeType;
 import dragonshoard.forestry.api.apiculture.IBee;
@@ -29,7 +30,6 @@ import dragonshoard.forestry.apiculture.worldgen.HiveDecorator;
 import dragonshoard.forestry.apiculture.worldgen.HiveDescriptionSwarmer;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
 import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
-import dragonshoard.forestry.core.tiles.IActivatable;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 
 public class TileAlvearySwarmer extends TileAlveary

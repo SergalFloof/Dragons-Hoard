@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.inventory;
+package dragonshoard.core.inventory;
 
 import java.util.function.Predicate;
 

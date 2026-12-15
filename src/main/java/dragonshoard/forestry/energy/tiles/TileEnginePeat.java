@@ -18,14 +18,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
-
+import dragonshoard.core.inventory.AdjacentInventoryCache;
+import dragonshoard.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.api.fuels.FuelManager;
 import dragonshoard.forestry.core.ModuleCore;
 import dragonshoard.forestry.core.config.Constants;
 import dragonshoard.forestry.core.errors.EnumErrorCode;
-import dragonshoard.forestry.core.inventory.AdjacentInventoryCache;
 import dragonshoard.forestry.core.inventory.IInventoryAdapter;
-import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.tiles.TemperatureState;
 import dragonshoard.forestry.core.tiles.TileEngine;

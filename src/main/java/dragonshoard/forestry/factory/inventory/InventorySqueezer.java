@@ -6,12 +6,12 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.Direction;
 
 import net.minecraftforge.fluids.FluidStack;
+import dragonshoard.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.core.util.CoreFluidUtil;
 import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.inventory.InventoryAdapterTile;
-import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.factory.recipes.SqueezerRecipeManager;
 import dragonshoard.forestry.factory.tiles.TileSqueezer;

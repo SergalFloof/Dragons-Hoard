@@ -1,5 +1,5 @@
 
-package dragonshoard.forestry.core.render;
+package dragonshoard.core.client.render;
 
 import com.google.common.collect.Maps;
 
@@ -14,7 +14,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public abstract class ForestryStateMapper {
+public abstract class BlockStateMapper {
 
     protected final Map<BlockState, ModelResourceLocation> mapStateModelLocations =
             Maps.newLinkedHashMap();

@@ -6,11 +6,11 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.DataSlot;
 
 import dragonshoard.forestry.registration.MenuRegistry;
+import dragonshoard.core.inventory.watchers.ISlotChangeWatcher;
 import dragonshoard.forestry.core.gui.ContainerLiquidTanks;
 import dragonshoard.forestry.core.gui.slots.SlotFiltered;
 import dragonshoard.forestry.core.gui.slots.SlotWatched;
 import dragonshoard.forestry.core.gui.slots.SlotWorking;
-import dragonshoard.forestry.core.inventory.watchers.ISlotChangeWatcher;
 import dragonshoard.forestry.factory.tiles.TileMoistener;
 
 public class ContainerMoistener extends ContainerLiquidTanks<TileMoistener>

@@ -15,9 +15,9 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
+import dragonshoard.core.inventory.AdjacentInventoryCache;
 import dragonshoard.core.world.AdjacentBlockEntityCache;
 import dragonshoard.forestry.api.multiblock.IFarmComponent;
-import dragonshoard.forestry.core.inventory.AdjacentInventoryCache;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 

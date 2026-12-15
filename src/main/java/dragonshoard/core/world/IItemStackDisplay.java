@@ -1,4 +1,4 @@
-package dragonshoard.forestry.core.tiles;
+package dragonshoard.core.world;
 
 import net.minecraft.world.item.ItemStack;
 

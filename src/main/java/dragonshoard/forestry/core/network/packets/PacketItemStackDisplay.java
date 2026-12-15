@@ -8,12 +8,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.world.CoreBlockEntityUtil;
+import dragonshoard.core.world.IItemStackDisplay;
 import dragonshoard.forestry.core.network.ForestryPacket;
 import dragonshoard.forestry.core.network.IForestryPacketClient;
 import dragonshoard.forestry.core.network.IForestryPacketHandlerClient;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.network.PacketIdClient;
-import dragonshoard.forestry.core.tiles.IItemStackDisplay;
 import dragonshoard.forestry.core.tiles.TileForestry;
 
 public class PacketItemStackDisplay extends ForestryPacket

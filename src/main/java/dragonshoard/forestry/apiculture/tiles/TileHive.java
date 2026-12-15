@@ -55,13 +55,13 @@ import dragonshoard.forestry.apiculture.genetics.alleles.AlleleEffect;
 import dragonshoard.forestry.core.config.Config;
 import dragonshoard.forestry.core.inventory.InventoryAdapter;
 import dragonshoard.forestry.core.network.packets.PacketActiveUpdate;
-import dragonshoard.forestry.core.tiles.IActivatable;
 import dragonshoard.forestry.core.utils.DamageSourceForestry;
 import dragonshoard.forestry.core.utils.ItemStackUtil;
 import dragonshoard.forestry.core.utils.NetworkUtil;
 import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.core.util.CoreItemStackUtil;
 import dragonshoard.core.util.TickHelper;
+import dragonshoard.core.world.IActivatable;
 
 public class TileHive extends BlockEntity
         implements IHiveTile, IActivatable, IBeeHousing {

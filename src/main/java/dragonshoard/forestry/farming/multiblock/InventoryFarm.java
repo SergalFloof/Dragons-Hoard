@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
+import dragonshoard.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.core.util.CoreInventoryUtil;
 import dragonshoard.forestry.api.core.ForestryAPI;
 import dragonshoard.forestry.api.farming.FarmDirection;
@@ -20,7 +21,6 @@ import dragonshoard.forestry.api.farming.IFarmable;
 import dragonshoard.forestry.core.fluids.FluidHelper;
 import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.inventory.InventoryAdapterRestricted;
-import dragonshoard.forestry.core.inventory.wrappers.InventoryMapper;
 import dragonshoard.forestry.core.utils.InventoryUtil;
 import dragonshoard.forestry.core.utils.SlotUtil;
 

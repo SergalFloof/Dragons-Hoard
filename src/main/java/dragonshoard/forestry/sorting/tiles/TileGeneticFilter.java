@@ -25,7 +25,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
-
+import dragonshoard.core.inventory.AdjacentInventoryCache;
 import dragonshoard.forestry.api.genetics.AlleleManager;
 import dragonshoard.forestry.api.genetics.GeneticCapabilities;
 import dragonshoard.forestry.api.genetics.IFilterData;
@@ -33,7 +33,6 @@ import dragonshoard.forestry.api.genetics.IFilterLogic;
 import dragonshoard.forestry.api.genetics.IIndividual;
 import dragonshoard.forestry.api.genetics.ISpeciesRoot;
 import dragonshoard.forestry.api.genetics.ISpeciesType;
-import dragonshoard.forestry.core.inventory.AdjacentInventoryCache;
 import dragonshoard.forestry.core.network.IStreamableGui;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.tiles.TileBase;

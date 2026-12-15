@@ -23,6 +23,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.core.util.CoreInventoryUtil;
+import dragonshoard.core.world.IItemStackDisplay;
 import dragonshoard.forestry.api.core.IErrorLogic;
 import dragonshoard.forestry.api.recipes.ICarpenterRecipe;
 import dragonshoard.forestry.core.config.Constants;
@@ -33,7 +34,6 @@ import dragonshoard.forestry.core.fluids.TankManager;
 import dragonshoard.forestry.core.network.PacketBufferForestry;
 import dragonshoard.forestry.core.recipes.RecipePair;
 import dragonshoard.forestry.core.render.TankRenderInfo;
-import dragonshoard.forestry.core.tiles.IItemStackDisplay;
 import dragonshoard.forestry.core.tiles.ILiquidTankTile;
 import dragonshoard.forestry.core.tiles.TilePowered;
 import dragonshoard.forestry.core.utils.InventoryUtil;
@@ -275,7 +275,7 @@ public class TileCarpenter extends TilePowered
         );
 
         net.minecraft.world.Container inventory =
-                new dragonshoard.forestry.core.inventory.wrappers.InventoryMapper(
+                new dragonshoard.core.inventory.wrappers.InventoryMapper(
                         this,
                         InventoryCarpenter.SLOT_INVENTORY_1,
                         InventoryCarpenter.SLOT_INVENTORY_COUNT
