@@ -19,7 +19,7 @@
         "has_wireless": {
             "trigger": "minecraft:inventory_changed",
             "conditions": {
-                "items": [ { "item": "computercraft:peripheral", "nbt": "{Damage:1}" } ]
+                "items": [ { "item": "computercraft:peripheral", "nbt": "{CustomModelData:1}" } ]
             }
         },
         "has_the_recipe": {
