@@ -7,8 +7,8 @@ import dragonshoard.forestry.api.core.IForestryConstants;
 
 public class Constants implements IForestryConstants {
 	// System
-	public static final String MOD_NAME = "Forestry";
-	public static final String ASSETS = "forestry";
+	public static final String MOD_NAME = "Arboretum";
+	public static final String ASSETS = "arboretum";
 	public static final String MOD_ID = DragonsHoard.MOD_ID;
 	public static final String URL = "http://dragonshoard.forestry.sengir.net/";
 
