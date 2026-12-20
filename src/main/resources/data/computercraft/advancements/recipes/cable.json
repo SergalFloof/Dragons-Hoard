@@ -19,7 +19,7 @@
         "has_modem": {
             "trigger": "minecraft:inventory_changed",
             "conditions": {
-                "items": [ { "item": "computercraft:cable", "nbt": "{Damage:1}" } ]
+                "items": [ { "item": "computercraft:cable", "nbt": "{CustomModelData:1}" } ]
             }
         },
         "has_the_recipe": {
