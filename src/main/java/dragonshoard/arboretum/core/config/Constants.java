@@ -17,7 +17,7 @@ public class Constants implements IForestryConstants {
 
 	public static final String RF_MOD_ID = "CoFHAPI|energy";
 	
-	public static final String FORESTRY_CONFIG_FOLDER = "arboretum/";
+	public static final String ARBORETUM_CONFIG_FOLDER = "arboretum/";
 
 	public static final int FLAG_BLOCK_UPDATE = 1;
 	public static final int FLAG_BLOCK_SYNC = 2;

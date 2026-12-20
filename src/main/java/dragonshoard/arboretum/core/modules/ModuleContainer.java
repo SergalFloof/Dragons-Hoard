@@ -48,7 +48,7 @@ public class ModuleContainer implements IModuleContainer {
 		this.moduleOptions = new HashMap<>();
 
 		this.configFolder = FMLPaths.CONFIGDIR.get()
-				.resolve(Constants.FORESTRY_CONFIG_FOLDER)
+				.resolve(Constants.ARBORETUM_CONFIG_FOLDER)
 				.resolve(containerID)
 				.toFile();
 
@@ -85,7 +85,7 @@ public class ModuleContainer implements IModuleContainer {
 		ModLoadingContext.get().registerConfig(
 				ModConfig.Type.COMMON,
 				configModules,
-				Constants.FORESTRY_CONFIG_FOLDER
+				Constants.ARBORETUM_CONFIG_FOLDER
 				+ containerID
 				+ "/modules.toml"
 				);
