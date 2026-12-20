@@ -1,8 +1,8 @@
 {
     "variants": {
-        "maturity=0": { "model": "forestry:block/soil/bog" },
-        "maturity=1": { "model": "forestry:block/soil/bog" },
-        "maturity=2": { "model": "forestry:block/soil/bog" },
-        "maturity=3": { "model": "forestry:block/soil/peat" }
+        "maturity=0": { "model": "arboretum:block/soil/bog" },
+        "maturity=1": { "model": "arboretum:block/soil/bog" },
+        "maturity=2": { "model": "arboretum:block/soil/bog" },
+        "maturity=3": { "model": "arboretum:block/soil/peat" }
     }
 }

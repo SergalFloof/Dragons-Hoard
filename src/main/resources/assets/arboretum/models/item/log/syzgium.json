@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/syzgium",
+    "parent": "arboretum:block/arboriculture/log/syzgium",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

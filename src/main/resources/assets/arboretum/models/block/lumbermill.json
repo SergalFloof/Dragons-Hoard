@@ -1,7 +1,7 @@
 
 {
-  "parent": "forestry:block/machine",
+  "parent": "arboretum:block/machine",
   "textures": {
-    "texture": "forestry:block/sawmill"
+    "texture": "arboretum:block/sawmill"
   }
 }

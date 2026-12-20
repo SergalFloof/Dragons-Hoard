@@ -1,11 +1,11 @@
 {
   "textures": {
-    "pedestal": "forestry:block/rainmaker_pedestal",
-    "column": "forestry:block/rainmaker_column_0",
-    "extension": "forestry:block/rainmaker_extension",
-    "blade1": "forestry:block/rainmaker_blade1",
-    "blade2": "forestry:block/rainmaker_blade2",
-    "particle": "forestry:block/rainmaker_column_0"
+    "pedestal": "arboretum:block/rainmaker_pedestal",
+    "column": "arboretum:block/rainmaker_column_0",
+    "extension": "arboretum:block/rainmaker_extension",
+    "blade1": "arboretum:block/rainmaker_blade1",
+    "blade2": "arboretum:block/rainmaker_blade2",
+    "particle": "arboretum:block/rainmaker_column_0"
   },
   "elements": [
     {

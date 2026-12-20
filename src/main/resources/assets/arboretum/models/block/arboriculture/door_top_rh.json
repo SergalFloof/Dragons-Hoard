@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/acacia_upper",
-    "door": "forestry:block/doors/acacia_upper"
+    "particle": "arboretum:block/doors/acacia_upper",
+    "door": "arboretum:block/doors/acacia_upper"
   },
   "elements": [
     {

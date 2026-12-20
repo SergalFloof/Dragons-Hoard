@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/whitebeam"
+      "model": "arboretum:block/arboriculture/log/whitebeam"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/whitebeam",
+      "model": "arboretum:block/arboriculture/log/whitebeam",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/whitebeam",
+      "model": "arboretum:block/arboriculture/log/whitebeam",
       "x": 90,
       "y": 90
     }

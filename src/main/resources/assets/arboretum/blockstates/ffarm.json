@@ -1,22 +1,22 @@
 {
   "variants": {
     "meta=plain": {
-      "model": "forestry:ffarm"
+      "model": "arboretum:ffarm"
     },
     "meta=band": {
-      "model": "forestry:ffarm"
+      "model": "arboretum:ffarm"
     },
     "meta=gearbox": {
-      "model": "forestry:ffarm"
+      "model": "arboretum:ffarm"
     },
     "meta=hatch": {
-      "model": "forestry:ffarm"
+      "model": "arboretum:ffarm"
     },
     "meta=valve": {
-      "model": "forestry:ffarm"
+      "model": "arboretum:ffarm"
     },
     "meta=control": {
-      "model": "forestry:ffarm"
+      "model": "arboretum:ffarm"
     }
   }
 }

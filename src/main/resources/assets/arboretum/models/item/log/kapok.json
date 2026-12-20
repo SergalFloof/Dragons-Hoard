@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/kapok",
+    "parent": "arboretum:block/arboriculture/log/kapok",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

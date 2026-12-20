@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/apiculture/alveary_stimulator"
+      "model": "arboretum:block/apiculture/alveary_stimulator"
     }
   }
 }

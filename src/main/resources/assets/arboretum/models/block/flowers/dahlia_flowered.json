@@ -1,8 +1,8 @@
 {
-  "parent": "forestry:block/flowers/flower",
+  "parent": "arboretum:block/flowers/flower",
   "textures": {
-    "stem": "forestry:block/flowers/dahlia.0",
-    "petal": "forestry:block/flowers/dahlia.1",
-    "variant": "forestry:block/flowers/dahlia.2"
+    "stem": "arboretum:block/flowers/dahlia.0",
+    "petal": "arboretum:block/flowers/dahlia.1",
+    "variant": "arboretum:block/flowers/dahlia.2"
   }
 }

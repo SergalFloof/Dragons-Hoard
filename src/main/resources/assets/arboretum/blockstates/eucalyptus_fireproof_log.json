@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/eucalyptus"
+      "model": "arboretum:block/arboriculture/log/eucalyptus"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/eucalyptus",
+      "model": "arboretum:block/arboriculture/log/eucalyptus",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/eucalyptus",
+      "model": "arboretum:block/arboriculture/log/eucalyptus",
       "x": 90,
       "y": 90
     }

@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/greenheart_upper",
-    "bottom": "forestry:block/doors/greenheart_lower",
-    "top": "forestry:block/doors/greenheart_upper"
+    "particle": "arboretum:block/doors/greenheart_upper",
+    "bottom": "arboretum:block/doors/greenheart_lower",
+    "top": "arboretum:block/doors/greenheart_upper"
   },
   "elements": [
     {

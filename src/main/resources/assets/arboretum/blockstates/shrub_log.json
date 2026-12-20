@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "forestry:block/shrub_trunk"
+        "model": "arboretum:block/shrub_trunk"
       }
     },
     {
@@ -10,7 +10,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/shrub_side",
+        "model": "arboretum:block/shrub_side",
         "y": 90,
         "uvlock": true
       }
@@ -20,7 +20,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/shrub_side",
+        "model": "arboretum:block/shrub_side",
         "y": 180,
         "uvlock": true
       }
@@ -30,7 +30,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/shrub_side",
+        "model": "arboretum:block/shrub_side",
         "y": 270,
         "uvlock": true
       }
@@ -40,7 +40,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/shrub_side",
+        "model": "arboretum:block/shrub_side",
         "uvlock": true
       }
     }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forestry:item/misc/proven_gear"
+    "layer0": "arboretum:item/misc/proven_gear"
   }
 }

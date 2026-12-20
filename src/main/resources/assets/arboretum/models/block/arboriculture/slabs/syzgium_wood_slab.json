@@ -1,9 +1,9 @@
 {
   "parent": "block/slab",
   "textures": {
-    "particle": "forestry:block/wood/planks.syzgium",
-    "side": "forestry:block/wood/planks.syzgium",
-    "top": "forestry:block/wood/planks.syzgium",
-    "bottom": "forestry:block/wood/planks.syzgium"
+    "particle": "arboretum:block/wood/planks.syzgium",
+    "side": "arboretum:block/wood/planks.syzgium",
+    "top": "arboretum:block/wood/planks.syzgium",
+    "bottom": "arboretum:block/wood/planks.syzgium"
   }
 }

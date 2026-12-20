@@ -1,16 +1,16 @@
 {
   "variants": {
     "machine_type=0": {
-      "model": "forestry:block/isolator"
+      "model": "arboretum:block/isolator"
     },
     "machine_type=1": {
-      "model": "forestry:block/sequencer"
+      "model": "arboretum:block/sequencer"
     },
     "machine_type=2": {
-      "model": "forestry:block/polymeriser"
+      "model": "arboretum:block/polymeriser"
     },
     "machine_type=3": {
-      "model": "forestry:block/inoculator"
+      "model": "arboretum:block/inoculator"
     }
   }
 }

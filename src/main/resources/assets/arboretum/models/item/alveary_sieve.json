@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/apiculture/alveary_sieve",
+  "parent": "arboretum:block/apiculture/alveary_sieve",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

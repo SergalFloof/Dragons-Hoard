@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/arboriculture/fence_side",
+  "parent": "arboretum:block/arboriculture/fence_side",
   "textures": {
     "particle": "minecraft:block/jungle_planks",
     "texture": "minecraft:block/jungle_planks"

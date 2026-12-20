@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/kapok_upper",
-    "bottom": "forestry:block/doors/kapok_lower",
-    "top": "forestry:block/doors/kapok_upper"
+    "particle": "arboretum:block/doors/kapok_upper",
+    "bottom": "arboretum:block/doors/kapok_lower",
+    "top": "arboretum:block/doors/kapok_upper"
   },
   "elements": [
     {

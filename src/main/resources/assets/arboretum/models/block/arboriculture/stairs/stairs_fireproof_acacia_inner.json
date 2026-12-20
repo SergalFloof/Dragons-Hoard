@@ -1,9 +1,9 @@
 {
   "parent": "block/inner_stairs",
   "textures": {
-    "particle": "forestry:block/wood/planks.acacia",
-    "bottom": "forestry:block/wood/planks.acacia",
-    "top": "forestry:block/wood/planks.acacia",
-    "side": "forestry:block/wood/planks.acacia"
+    "particle": "arboretum:block/wood/planks.acacia",
+    "bottom": "arboretum:block/wood/planks.acacia",
+    "top": "arboretum:block/wood/planks.acacia",
+    "side": "arboretum:block/wood/planks.acacia"
   }
 }

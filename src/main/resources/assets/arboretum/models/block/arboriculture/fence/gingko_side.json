@@ -1,7 +1,7 @@
 {
-  "parent": "forestry:block/arboriculture/fence_side",
+  "parent": "arboretum:block/arboriculture/fence_side",
   "textures": {
-    "particle": "forestry:block/wood/planks.gingko",
-    "texture": "forestry:block/wood/planks.gingko"
+    "particle": "arboretum:block/wood/planks.gingko",
+    "texture": "arboretum:block/wood/planks.gingko"
   }
 }

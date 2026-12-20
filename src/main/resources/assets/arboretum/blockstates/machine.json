@@ -1,52 +1,52 @@
 {
   "variants": {
     "machine_type=0": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=1": {
-      "model": "forestry:block/fruit_press"
+      "model": "arboretum:block/fruit_press"
     },
     "machine_type=2": {
-      "model": "forestry:block/brewery"
+      "model": "arboretum:block/brewery"
     },
     "machine_type=3": {
-      "model": "forestry:block/distillery"
+      "model": "arboretum:block/distillery"
     },
     "machine_type=4": {
-      "model": "forestry:block/woodworker"
+      "model": "arboretum:block/woodworker"
     },
     "machine_type=5": {
-      "model": "forestry:block/woodworker"
+      "model": "arboretum:block/woodworker"
     },
     "machine_type=6": {
-      "model": "forestry:block/nursery"
+      "model": "arboretum:block/nursery"
     },
     "machine_type=7": {
-      "model": "forestry:block/glassworker"
+      "model": "arboretum:block/glassworker"
     },
     "machine_type=8": {
-      "model": "forestry:block/tileworker"
+      "model": "arboretum:block/tileworker"
     },
     "machine_type=9": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=10": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=11": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=12": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=13": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=14": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     },
     "machine_type=15": {
-      "model": "forestry:block/lumbermill"
+      "model": "arboretum:block/lumbermill"
     }
   }
 }

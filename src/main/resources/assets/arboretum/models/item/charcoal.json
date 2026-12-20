@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/charcoal",
+    "parent": "arboretum:block/charcoal",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

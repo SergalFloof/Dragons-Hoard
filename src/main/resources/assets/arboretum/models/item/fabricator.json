@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/fabricator",
+  "parent": "arboretum:block/fabricator",
   "display": {
     "gui": {
       "rotation": [ 30, 225, 0 ],

@@ -1,8 +1,8 @@
 {
-  "parent": "forestry:block/flowers/flower",
+  "parent": "arboretum:block/flowers/flower",
   "textures": {
-    "stem": "forestry:block/flowers/dandelion.0",
-    "petal": "forestry:block/flowers/dandelion.1",
-    "variant": "forestry:block/flowers/dandelion.2"
+    "stem": "arboretum:block/flowers/dandelion.0",
+    "petal": "arboretum:block/flowers/dandelion.1",
+    "variant": "arboretum:block/flowers/dandelion.2"
   }
 }

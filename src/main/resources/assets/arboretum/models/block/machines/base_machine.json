@@ -6,10 +6,10 @@
     64
   ],
   "textures": {
-    "base": "forestry:block/machines/carpenter/base",
-    "product_tank": "forestry:block/machines/tank_empty",
-    "resource_tank": "forestry:block/machines/tank_empty",
-    "particle": "forestry:block/machines/carpenter/particles"
+    "base": "arboretum:block/machines/carpenter/base",
+    "product_tank": "arboretum:block/machines/tank_empty",
+    "resource_tank": "arboretum:block/machines/tank_empty",
+    "particle": "arboretum:block/machines/carpenter/particles"
   },
   "elements": [
     {

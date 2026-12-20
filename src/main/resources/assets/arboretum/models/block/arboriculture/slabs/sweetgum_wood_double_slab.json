@@ -1,7 +1,7 @@
 {
   "parent": "block/cube_all",
   "textures": {
-    "particle": "forestry:block/wood/planks.sweetgum",
-    "all": "forestry:block/wood/planks.sweetgum"
+    "particle": "arboretum:block/wood/planks.sweetgum",
+    "all": "arboretum:block/wood/planks.sweetgum"
   }
 }

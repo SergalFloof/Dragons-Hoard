@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/hornbeam_planks"
+      "model": "arboretum:block/hornbeam_planks"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/liquids/can.bottle",
-        "layer1": "forestry:item/liquids/can.contents"
+        "layer0": "arboretum:item/liquids/can.bottle",
+        "layer1": "arboretum:item/liquids/can.contents"
     },
     "elements": [
         {

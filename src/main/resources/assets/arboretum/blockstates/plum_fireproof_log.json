@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/plum"
+      "model": "arboretum:block/arboriculture/log/plum"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/plum",
+      "model": "arboretum:block/arboriculture/log/plum",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/plum",
+      "model": "arboretum:block/arboriculture/log/plum",
       "x": 90,
       "y": 90
     }

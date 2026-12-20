@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/frame_soul"
+    "layer0": "arboretum:item/frame_soul"
   }
 }

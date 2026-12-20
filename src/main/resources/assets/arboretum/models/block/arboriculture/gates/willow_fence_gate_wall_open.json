@@ -1,7 +1,7 @@
 {
   "parent": "block/template_fence_gate_wall_open",
   "textures": {
-    "particle": "forestry:block/wood/planks.willow",
-    "texture": "forestry:block/wood/planks.willow"
+    "particle": "arboretum:block/wood/planks.willow",
+    "texture": "arboretum:block/wood/planks.willow"
   }
 }

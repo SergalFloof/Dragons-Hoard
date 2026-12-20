@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "forestry:block/raintank.0",
-    "down": "forestry:block/raintank.0",
-    "up": "forestry:block/raintank.1",
-    "north": "forestry:block/raintank.0",
-    "east": "forestry:block/raintank.0",
-    "south": "forestry:block/raintank.0",
-    "west": "forestry:block/raintank.0"
+    "particle": "arboretum:block/raintank.0",
+    "down": "arboretum:block/raintank.0",
+    "up": "arboretum:block/raintank.1",
+    "north": "arboretum:block/raintank.0",
+    "east": "arboretum:block/raintank.0",
+    "south": "arboretum:block/raintank.0",
+    "west": "arboretum:block/raintank.0"
   }
 }

@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/ores/tin",
+    "parent": "arboretum:block/ores/tin",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

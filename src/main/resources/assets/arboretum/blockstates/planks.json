@@ -1,5 +1,5 @@
 {
     "variants": {
-		"normal":  { "model": "forestry:arboriculture/planks" }
+		"normal":  { "model": "arboretum:arboriculture/planks" }
     }
 }

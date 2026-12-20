@@ -1,29 +1,29 @@
 {
-  "parent": "forestry:block/lab_machine",
+  "parent": "arboretum:block/lab_machine",
   "overrides": [
     {
       "predicate": {
-        "forestry:machine_type": 0.5
+        "arboretum:machine_type": 0.5
       },
-      "model": "forestry:block/analyser"
+      "model": "arboretum:block/analyser"
     },
     {
       "predicate": {
-        "forestry:machine_type": 1.5
+        "arboretum:machine_type": 1.5
       },
-      "model": "forestry:block/incubator"
+      "model": "arboretum:block/incubator"
     },
     {
       "predicate": {
-        "forestry:machine_type": 2.5
+        "arboretum:machine_type": 2.5
       },
-      "model": "forestry:block/genepool"
+      "model": "arboretum:block/genepool"
     },
     {
       "predicate": {
-        "forestry:machine_type": 3.5
+        "arboretum:machine_type": 3.5
       },
-      "model": "forestry:block/acclimatiser"
+      "model": "arboretum:block/acclimatiser"
     }
   ]
 }

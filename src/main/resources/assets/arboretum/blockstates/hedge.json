@@ -5,7 +5,7 @@
         "variant": "0"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_deciduous"
+        "model": "arboretum:block/hedge/center_deciduous"
       }
     },
     {
@@ -14,7 +14,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous"
+        "model": "arboretum:block/hedge/arm_deciduous"
       }
     },
     {
@@ -23,7 +23,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 90,
         "uvlock": true
       }
@@ -34,7 +34,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 180,
         "uvlock": true
       }
@@ -45,7 +45,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 270,
         "uvlock": true
       }
@@ -55,7 +55,7 @@
         "variant": "1"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_conifers"
+        "model": "arboretum:block/hedge/center_conifers"
       }
     },
     {
@@ -64,7 +64,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers"
+        "model": "arboretum:block/hedge/arm_conifers"
       }
     },
     {
@@ -73,7 +73,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 90,
         "uvlock": true
       }
@@ -84,7 +84,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 180,
         "uvlock": true
       }
@@ -95,7 +95,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 270,
         "uvlock": true
       }
@@ -105,7 +105,7 @@
         "variant": "2"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_jungle"
+        "model": "arboretum:block/hedge/center_jungle"
       }
     },
     {
@@ -114,7 +114,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle"
+        "model": "arboretum:block/hedge/arm_jungle"
       }
     },
     {
@@ -123,7 +123,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 90,
         "uvlock": true
       }
@@ -134,7 +134,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 180,
         "uvlock": true
       }
@@ -145,7 +145,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 270,
         "uvlock": true
       }
@@ -155,7 +155,7 @@
         "variant": "3"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_willow"
+        "model": "arboretum:block/hedge/center_willow"
       }
     },
     {
@@ -164,7 +164,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow"
+        "model": "arboretum:block/hedge/arm_willow"
       }
     },
     {
@@ -173,7 +173,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 90,
         "uvlock": true
       }
@@ -184,7 +184,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 180,
         "uvlock": true
       }
@@ -195,7 +195,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 270,
         "uvlock": true
       }
@@ -205,7 +205,7 @@
         "variant": "4"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_maple"
+        "model": "arboretum:block/hedge/center_maple"
       }
     },
     {
@@ -214,7 +214,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple"
+        "model": "arboretum:block/hedge/arm_maple"
       }
     },
     {
@@ -223,7 +223,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple",
+        "model": "arboretum:block/hedge/arm_maple",
         "y": 90,
         "uvlock": true
       }
@@ -234,7 +234,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple",
+        "model": "arboretum:block/hedge/arm_maple",
         "y": 180,
         "uvlock": true
       }
@@ -245,7 +245,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple",
+        "model": "arboretum:block/hedge/arm_maple",
         "y": 270,
         "uvlock": true
       }
@@ -255,7 +255,7 @@
         "variant": "5"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_palm"
+        "model": "arboretum:block/hedge/center_palm"
       }
     },
     {
@@ -264,7 +264,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm"
+        "model": "arboretum:block/hedge/arm_palm"
       }
     },
     {
@@ -273,7 +273,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm",
+        "model": "arboretum:block/hedge/arm_palm",
         "y": 90,
         "uvlock": true
       }
@@ -284,7 +284,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm",
+        "model": "arboretum:block/hedge/arm_palm",
         "y": 180,
         "uvlock": true
       }
@@ -295,7 +295,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm",
+        "model": "arboretum:block/hedge/arm_palm",
         "y": 270,
         "uvlock": true
       }
@@ -305,7 +305,7 @@
         "variant": "6"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_deciduous"
+        "model": "arboretum:block/hedge/center_deciduous"
       }
     },
     {
@@ -314,7 +314,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous"
+        "model": "arboretum:block/hedge/arm_deciduous"
       }
     },
     {
@@ -323,7 +323,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 90,
         "uvlock": true
       }
@@ -334,7 +334,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 180,
         "uvlock": true
       }
@@ -345,7 +345,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 270,
         "uvlock": true
       }
@@ -355,7 +355,7 @@
         "variant": "7"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_conifers"
+        "model": "arboretum:block/hedge/center_conifers"
       }
     },
     {
@@ -364,7 +364,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers"
+        "model": "arboretum:block/hedge/arm_conifers"
       }
     },
     {
@@ -373,7 +373,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 90,
         "uvlock": true
       }
@@ -384,7 +384,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 180,
         "uvlock": true
       }
@@ -395,7 +395,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 270,
         "uvlock": true
       }
@@ -405,7 +405,7 @@
         "variant": "8"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_jungle"
+        "model": "arboretum:block/hedge/center_jungle"
       }
     },
     {
@@ -414,7 +414,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle"
+        "model": "arboretum:block/hedge/arm_jungle"
       }
     },
     {
@@ -423,7 +423,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 90,
         "uvlock": true
       }
@@ -434,7 +434,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 180,
         "uvlock": true
       }
@@ -445,7 +445,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 270,
         "uvlock": true
       }
@@ -455,7 +455,7 @@
         "variant": "9"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_willow"
+        "model": "arboretum:block/hedge/center_willow"
       }
     },
     {
@@ -464,7 +464,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow"
+        "model": "arboretum:block/hedge/arm_willow"
       }
     },
     {
@@ -473,7 +473,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 90,
         "uvlock": true
       }
@@ -484,7 +484,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 180,
         "uvlock": true
       }
@@ -495,7 +495,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 270,
         "uvlock": true
       }
@@ -505,7 +505,7 @@
         "variant": "10"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_maple"
+        "model": "arboretum:block/hedge/center_maple"
       }
     },
     {
@@ -514,7 +514,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple"
+        "model": "arboretum:block/hedge/arm_maple"
       }
     },
     {
@@ -523,7 +523,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple",
+        "model": "arboretum:block/hedge/arm_maple",
         "y": 90,
         "uvlock": true
       }
@@ -534,7 +534,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple",
+        "model": "arboretum:block/hedge/arm_maple",
         "y": 180,
         "uvlock": true
       }
@@ -545,7 +545,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_maple",
+        "model": "arboretum:block/hedge/arm_maple",
         "y": 270,
         "uvlock": true
       }
@@ -555,7 +555,7 @@
         "variant": "11"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_palm"
+        "model": "arboretum:block/hedge/center_palm"
       }
     },
     {
@@ -564,7 +564,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm"
+        "model": "arboretum:block/hedge/arm_palm"
       }
     },
     {
@@ -573,7 +573,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm",
+        "model": "arboretum:block/hedge/arm_palm",
         "y": 90,
         "uvlock": true
       }
@@ -584,7 +584,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm",
+        "model": "arboretum:block/hedge/arm_palm",
         "y": 180,
         "uvlock": true
       }
@@ -595,7 +595,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_palm",
+        "model": "arboretum:block/hedge/arm_palm",
         "y": 270,
         "uvlock": true
       }
@@ -605,7 +605,7 @@
         "variant": "12"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_deciduous"
+        "model": "arboretum:block/hedge/center_deciduous"
       }
     },
     {
@@ -614,7 +614,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous"
+        "model": "arboretum:block/hedge/arm_deciduous"
       }
     },
     {
@@ -623,7 +623,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 90,
         "uvlock": true
       }
@@ -634,7 +634,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 180,
         "uvlock": true
       }
@@ -645,7 +645,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_deciduous",
+        "model": "arboretum:block/hedge/arm_deciduous",
         "y": 270,
         "uvlock": true
       }
@@ -655,7 +655,7 @@
         "variant": "13"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_conifers"
+        "model": "arboretum:block/hedge/center_conifers"
       }
     },
     {
@@ -664,7 +664,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers"
+        "model": "arboretum:block/hedge/arm_conifers"
       }
     },
     {
@@ -673,7 +673,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 90,
         "uvlock": true
       }
@@ -684,7 +684,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 180,
         "uvlock": true
       }
@@ -695,7 +695,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_conifers",
+        "model": "arboretum:block/hedge/arm_conifers",
         "y": 270,
         "uvlock": true
       }
@@ -705,7 +705,7 @@
         "variant": "14"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_jungle"
+        "model": "arboretum:block/hedge/center_jungle"
       }
     },
     {
@@ -714,7 +714,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle"
+        "model": "arboretum:block/hedge/arm_jungle"
       }
     },
     {
@@ -723,7 +723,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 90,
         "uvlock": true
       }
@@ -734,7 +734,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 180,
         "uvlock": true
       }
@@ -745,7 +745,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_jungle",
+        "model": "arboretum:block/hedge/arm_jungle",
         "y": 270,
         "uvlock": true
       }
@@ -755,7 +755,7 @@
         "variant": "15"
       },
       "apply": {
-        "model": "forestry:block/hedge/center_willow"
+        "model": "arboretum:block/hedge/center_willow"
       }
     },
     {
@@ -764,7 +764,7 @@
         "north": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow"
+        "model": "arboretum:block/hedge/arm_willow"
       }
     },
     {
@@ -773,7 +773,7 @@
         "east": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 90,
         "uvlock": true
       }
@@ -784,7 +784,7 @@
         "south": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 180,
         "uvlock": true
       }
@@ -795,7 +795,7 @@
         "west": "true"
       },
       "apply": {
-        "model": "forestry:block/hedge/arm_willow",
+        "model": "arboretum:block/hedge/arm_willow",
         "y": 270,
         "uvlock": true
       }

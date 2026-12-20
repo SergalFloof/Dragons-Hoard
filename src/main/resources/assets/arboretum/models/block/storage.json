@@ -156,7 +156,7 @@
     }
   ],
   "textures": {
-    "all": "forestry:tile/compartment",
-    "particle": "forestry:tile/compartment"
+    "all": "arboretum:tile/compartment",
+    "particle": "arboretum:tile/compartment"
   }
 }

@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/hazel"
+      "model": "arboretum:block/arboriculture/log/hazel"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/hazel",
+      "model": "arboretum:block/arboriculture/log/hazel",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/hazel",
+      "model": "arboretum:block/arboriculture/log/hazel",
       "x": 90,
       "y": 90
     }

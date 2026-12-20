@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/soil_meter"
+    "layer0": "arboretum:item/soil_meter"
   }
 }

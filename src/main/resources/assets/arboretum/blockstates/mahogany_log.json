@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/mahogany"
+      "model": "arboretum:block/arboriculture/log/mahogany"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/mahogany",
+      "model": "arboretum:block/arboriculture/log/mahogany",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/mahogany",
+      "model": "arboretum:block/arboriculture/log/mahogany",
       "x": 90,
       "y": 90
     }

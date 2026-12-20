@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/gingko_trunk",
-    "side": "forestry:block/logs/gingko_bark"
+    "end": "arboretum:block/logs/gingko_trunk",
+    "side": "arboretum:block/logs/gingko_bark"
   }
 }

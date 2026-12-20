@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/larch",
+    "parent": "arboretum:block/arboriculture/log/larch",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/sweetgum_planks"
+      "model": "arboretum:block/sweetgum_planks"
     }
   }
 }

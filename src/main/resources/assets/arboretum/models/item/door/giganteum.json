@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/doors/giganteum"
+        "layer0": "arboretum:item/doors/giganteum"
     },
     "display": {
         "thirdperson_righthand": {

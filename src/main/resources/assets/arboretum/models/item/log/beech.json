@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/beech",
+    "parent": "arboretum:block/arboriculture/log/beech",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

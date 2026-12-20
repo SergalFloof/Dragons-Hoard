@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/fig",
+    "parent": "arboretum:block/arboriculture/log/fig",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

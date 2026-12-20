@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "item",
-          "name": "forestry:ash",
+          "name": "arboretum:ash",
           "functions": [
             {
               "function": "set_count",

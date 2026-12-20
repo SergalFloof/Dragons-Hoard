@@ -1,7 +1,7 @@
 {
     "textures": {
-        "particle": "forestry:block/lepi_chest.0",
-        "all": "forestry:block/lepichest"
+        "particle": "arboretum:block/lepi_chest.0",
+        "all": "arboretum:block/lepichest"
     },
     "elements": [
         {

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:block/germlings/sapling.tree_poplar"
+    "layer0": "arboretum:block/germlings/sapling.tree_poplar"
   }
 }

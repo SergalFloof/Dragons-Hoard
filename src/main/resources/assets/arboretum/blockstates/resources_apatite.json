@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "forestry:block/ores/apatite" }
+        "": { "model": "arboretum:block/ores/apatite" }
     }
 }

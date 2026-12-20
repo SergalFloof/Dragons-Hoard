@@ -3,9 +3,9 @@
     "defaults": {
         "model": "forge:multi-layer",
         "custom": {
-            "base": "forestry:crates/cratedWood#contained",
-            "Solid": "forestry:crate#crate",
-            "TRANSLUCENT": "forestry:crates/cratedWood#contained"
+            "base": "arboretum:crates/cratedWood#contained",
+            "Solid": "arboretum:crate#crate",
+            "TRANSLUCENT": "arboretum:crates/cratedWood#contained"
         },
         "transform": "forge:default-item"
      },

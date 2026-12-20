@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/whitebeam_planks"
+      "model": "arboretum:block/whitebeam_planks"
     }
   }
 }

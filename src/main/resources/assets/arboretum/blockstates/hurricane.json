@@ -4,8 +4,8 @@
         "inventory": {
             "model": "forge:forgebucket",
             "textures": {
-                "base": "forestry:item/glassware/hurricane.glass",
-                "fluid": "forestry:item/glassware/hurricane.contents"
+                "base": "arboretum:item/glassware/hurricane.glass",
+                "fluid": "arboretum:item/glassware/hurricane.contents"
             },
             "transform": "forge:default-item"
         }

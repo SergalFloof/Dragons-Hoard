@@ -1,11 +1,11 @@
 {
 	"parent": "block/block",
 	"textures": {
-		"particle": "forestry:block/database_top",
-		"side": "forestry:block/database_side",
-		"top": "forestry:block/database_top",
-		"bottom": "forestry:block/database_bottom",
-		"column": "forestry:block/database_side_column"
+		"particle": "arboretum:block/database_top",
+		"side": "arboretum:block/database_side",
+		"top": "arboretum:block/database_top",
+		"bottom": "arboretum:block/database_bottom",
+		"column": "arboretum:block/database_side_column"
 	},
 	"elements": [
 		{

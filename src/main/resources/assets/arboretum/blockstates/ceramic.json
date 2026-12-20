@@ -2,7 +2,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/ceramic"
+      "model": "arboretum:block/ceramic"
     }
   }
 }

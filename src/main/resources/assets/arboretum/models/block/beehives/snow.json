@@ -1,12 +1,12 @@
 {
     "parent": "block/cube",
     "textures": {
-        "particle": "forestry:block/beehives/snow.side",
-        "down": "forestry:block/beehives/snow.top",
-        "up": "forestry:block/beehives/snow.top",
-        "north": "forestry:block/beehives/snow.side",
-        "east": "forestry:block/beehives/snow.side",
-        "south": "forestry:block/beehives/snow.side",
-        "west": "forestry:block/beehives/snow.side"
+        "particle": "arboretum:block/beehives/snow.side",
+        "down": "arboretum:block/beehives/snow.top",
+        "up": "arboretum:block/beehives/snow.top",
+        "north": "arboretum:block/beehives/snow.side",
+        "east": "arboretum:block/beehives/snow.side",
+        "south": "arboretum:block/beehives/snow.side",
+        "west": "arboretum:block/beehives/snow.side"
     }
 }

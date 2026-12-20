@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/rosewood",
+    "parent": "arboretum:block/arboriculture/log/rosewood",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

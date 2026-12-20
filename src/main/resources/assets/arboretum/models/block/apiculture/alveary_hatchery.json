@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:tile/alveary/alveary_hatchery_top",
-    "side": "forestry:tile/alveary/alveary_hatchery_side"
+    "end": "arboretum:tile/alveary/alveary_hatchery_top",
+    "side": "arboretum:tile/alveary/alveary_hatchery_side"
   }
 }

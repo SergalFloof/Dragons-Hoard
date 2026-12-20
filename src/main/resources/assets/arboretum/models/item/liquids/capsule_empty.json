@@ -1,14 +1,14 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/liquids/capsule.bottle"
+        "layer0": "arboretum:item/liquids/capsule.bottle"
     },
     "overrides": [
         {
             "predicate": {
-                "forestry:filled": 1
+                "arboretum:filled": 1
             },
-            "model": "forestry:item/capsule"
+            "model": "arboretum:item/capsule"
         }
     ]
 }

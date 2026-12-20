@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "forestry:leaves.default.14"
+        "model": "arboretum:leaves.default.14"
       }
     }
   ]

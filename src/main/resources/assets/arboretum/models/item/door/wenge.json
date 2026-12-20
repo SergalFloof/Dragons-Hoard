@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/doors/wenge"
+        "layer0": "arboretum:item/doors/wenge"
     },
     "display": {
         "thirdperson_righthand": {

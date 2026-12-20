@@ -1,8 +1,8 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/bee_combs.0",
-    "layer1": "forestry:item/bee_combs.1"
+    "layer0": "arboretum:item/bee_combs.0",
+    "layer1": "arboretum:item/bee_combs.1"
   },
   "display": {
     "thirdperson_righthand": {
@@ -43,99 +43,99 @@
   "overrides": [
     {
       "predicate": {
-        "forestry:comb": 1
+        "arboretum:comb": 1
       },
-      "model": "forestry:item/beecombs/cocoa"
+      "model": "arboretum:item/beecombs/cocoa"
     },
     {
       "predicate": {
-        "forestry:comb": 2
+        "arboretum:comb": 2
       },
-      "model": "forestry:item/beecombs/simmering"
+      "model": "arboretum:item/beecombs/simmering"
     },
     {
       "predicate": {
-        "forestry:comb": 3
+        "arboretum:comb": 3
       },
-      "model": "forestry:item/beecombs/stringy"
+      "model": "arboretum:item/beecombs/stringy"
     },
     {
       "predicate": {
-        "forestry:comb": 4
+        "arboretum:comb": 4
       },
-      "model": "forestry:item/beecombs/frozen"
+      "model": "arboretum:item/beecombs/frozen"
     },
     {
       "predicate": {
-        "forestry:comb": 5
+        "arboretum:comb": 5
       },
-      "model": "forestry:item/beecombs/dripping"
+      "model": "arboretum:item/beecombs/dripping"
     },
     {
       "predicate": {
-        "forestry:comb": 6
+        "arboretum:comb": 6
       },
-      "model": "forestry:item/beecombs/silky"
+      "model": "arboretum:item/beecombs/silky"
     },
     {
       "predicate": {
-        "forestry:comb": 7
+        "arboretum:comb": 7
       },
-      "model": "forestry:item/beecombs/parched"
+      "model": "arboretum:item/beecombs/parched"
     },
     {
       "predicate": {
-        "forestry:comb": 8
+        "arboretum:comb": 8
       },
-      "model": "forestry:item/beecombs/mysterious"
+      "model": "arboretum:item/beecombs/mysterious"
     },
     {
       "predicate": {
-        "forestry:comb": 9
+        "arboretum:comb": 9
       },
-      "model": "forestry:item/beecombs/irradiated"
+      "model": "arboretum:item/beecombs/irradiated"
     },
     {
       "predicate": {
-        "forestry:comb": 10
+        "arboretum:comb": 10
       },
-      "model": "forestry:item/beecombs/powdery"
+      "model": "arboretum:item/beecombs/powdery"
     },
     {
       "predicate": {
-        "forestry:comb": 11
+        "arboretum:comb": 11
       },
-      "model": "forestry:item/beecombs/reddened"
+      "model": "arboretum:item/beecombs/reddened"
     },
     {
       "predicate": {
-        "forestry:comb": 12
+        "arboretum:comb": 12
       },
-      "model": "forestry:item/beecombs/darkened"
+      "model": "arboretum:item/beecombs/darkened"
     },
     {
       "predicate": {
-        "forestry:comb": 13
+        "arboretum:comb": 13
       },
-      "model": "forestry:item/beecombs/omega"
+      "model": "arboretum:item/beecombs/omega"
     },
     {
       "predicate": {
-        "forestry:comb": 14
+        "arboretum:comb": 14
       },
-      "model": "forestry:item/beecombs/wheaten"
+      "model": "arboretum:item/beecombs/wheaten"
     },
     {
       "predicate": {
-        "forestry:comb": 15
+        "arboretum:comb": 15
       },
-      "model": "forestry:item/beecombs/mossy"
+      "model": "arboretum:item/beecombs/mossy"
     },
     {
       "predicate": {
-        "forestry:comb": 16
+        "arboretum:comb": 16
       },
-      "model": "forestry:item/beecombs/mellow"
+      "model": "arboretum:item/beecombs/mellow"
     }
   ]
 }

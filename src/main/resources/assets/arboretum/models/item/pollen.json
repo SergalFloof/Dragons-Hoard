@@ -2,7 +2,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:block/germlings/pollen.0",
-    "layer1": "forestry:block/germlings/pollen.1"
+    "layer0": "arboretum:block/germlings/pollen.0",
+    "layer1": "arboretum:block/germlings/pollen.1"
   }
 }

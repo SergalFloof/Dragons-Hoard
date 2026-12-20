@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/chipsets.1",
-		"layer1": "forestry:item/chipsets.0"
+        "layer0": "arboretum:item/chipsets.1",
+		"layer1": "arboretum:item/chipsets.0"
     }
 }

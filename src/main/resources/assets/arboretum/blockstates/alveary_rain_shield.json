@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/apiculture/alveary_rain_shield"
+      "model": "arboretum:block/apiculture/alveary_rain_shield"
     }
   }
 }

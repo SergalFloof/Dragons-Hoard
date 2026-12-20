@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/wenge"
+      "model": "arboretum:block/arboriculture/log/wenge"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/wenge",
+      "model": "arboretum:block/arboriculture/log/wenge",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/wenge",
+      "model": "arboretum:block/arboriculture/log/wenge",
       "x": 90,
       "y": 90
     }

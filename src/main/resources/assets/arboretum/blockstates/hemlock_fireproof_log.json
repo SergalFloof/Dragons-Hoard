@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/hemlock"
+      "model": "arboretum:block/arboriculture/log/hemlock"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/hemlock",
+      "model": "arboretum:block/arboriculture/log/hemlock",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/hemlock",
+      "model": "arboretum:block/arboriculture/log/hemlock",
       "x": 90,
       "y": 90
     }

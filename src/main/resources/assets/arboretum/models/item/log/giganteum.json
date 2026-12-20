@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/giganteum",
+    "parent": "arboretum:block/arboriculture/log/giganteum",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

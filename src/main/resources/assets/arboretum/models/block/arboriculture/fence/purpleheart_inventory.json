@@ -1,6 +1,6 @@
 {
   "parent": "block/fence_inventory",
   "textures": {
-    "texture": "forestry:block/wood/planks.purpleheart"
+    "texture": "arboretum:block/wood/planks.purpleheart"
   }
 }

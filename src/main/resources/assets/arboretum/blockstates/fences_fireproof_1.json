@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/mahoe_post"
+        "model": "arboretum:block/arboriculture/fence/mahoe_post"
       },
       "when": {
         "variant": "mahoe"
@@ -10,7 +10,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "model": "arboretum:block/arboriculture/fence/mahoe_side",
         "uvlock": true
       },
       "when": {
@@ -20,7 +20,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "model": "arboretum:block/arboriculture/fence/mahoe_side",
         "y": 90,
         "uvlock": true
       },
@@ -31,7 +31,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "model": "arboretum:block/arboriculture/fence/mahoe_side",
         "y": 180,
         "uvlock": true
       },
@@ -42,7 +42,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/mahoe_side",
+        "model": "arboretum:block/arboriculture/fence/mahoe_side",
         "y": 270,
         "uvlock": true
       },
@@ -53,7 +53,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/poplar_post"
+        "model": "arboretum:block/arboriculture/fence/poplar_post"
       },
       "when": {
         "variant": "poplar"
@@ -61,7 +61,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "model": "arboretum:block/arboriculture/fence/poplar_side",
         "uvlock": true
       },
       "when": {
@@ -71,7 +71,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "model": "arboretum:block/arboriculture/fence/poplar_side",
         "y": 90,
         "uvlock": true
       },
@@ -82,7 +82,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "model": "arboretum:block/arboriculture/fence/poplar_side",
         "y": 180,
         "uvlock": true
       },
@@ -93,7 +93,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/poplar_side",
+        "model": "arboretum:block/arboriculture/fence/poplar_side",
         "y": 270,
         "uvlock": true
       },
@@ -104,7 +104,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/palm_post"
+        "model": "arboretum:block/arboriculture/fence/palm_post"
       },
       "when": {
         "variant": "palm"
@@ -112,7 +112,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/palm_side",
+        "model": "arboretum:block/arboriculture/fence/palm_side",
         "uvlock": true
       },
       "when": {
@@ -122,7 +122,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/palm_side",
+        "model": "arboretum:block/arboriculture/fence/palm_side",
         "y": 90,
         "uvlock": true
       },
@@ -133,7 +133,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/palm_side",
+        "model": "arboretum:block/arboriculture/fence/palm_side",
         "y": 180,
         "uvlock": true
       },
@@ -144,7 +144,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/palm_side",
+        "model": "arboretum:block/arboriculture/fence/palm_side",
         "y": 270,
         "uvlock": true
       },
@@ -155,7 +155,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/papaya_post"
+        "model": "arboretum:block/arboriculture/fence/papaya_post"
       },
       "when": {
         "variant": "papaya"
@@ -163,7 +163,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "model": "arboretum:block/arboriculture/fence/papaya_side",
         "uvlock": true
       },
       "when": {
@@ -173,7 +173,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "model": "arboretum:block/arboriculture/fence/papaya_side",
         "y": 90,
         "uvlock": true
       },
@@ -184,7 +184,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "model": "arboretum:block/arboriculture/fence/papaya_side",
         "y": 180,
         "uvlock": true
       },
@@ -195,7 +195,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/papaya_side",
+        "model": "arboretum:block/arboriculture/fence/papaya_side",
         "y": 270,
         "uvlock": true
       },
@@ -206,7 +206,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/pine_post"
+        "model": "arboretum:block/arboriculture/fence/pine_post"
       },
       "when": {
         "variant": "pine"
@@ -214,7 +214,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/pine_side",
+        "model": "arboretum:block/arboriculture/fence/pine_side",
         "uvlock": true
       },
       "when": {
@@ -224,7 +224,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/pine_side",
+        "model": "arboretum:block/arboriculture/fence/pine_side",
         "y": 90,
         "uvlock": true
       },
@@ -235,7 +235,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/pine_side",
+        "model": "arboretum:block/arboriculture/fence/pine_side",
         "y": 180,
         "uvlock": true
       },
@@ -246,7 +246,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/pine_side",
+        "model": "arboretum:block/arboriculture/fence/pine_side",
         "y": 270,
         "uvlock": true
       },
@@ -257,7 +257,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/plum_post"
+        "model": "arboretum:block/arboriculture/fence/plum_post"
       },
       "when": {
         "variant": "plum"
@@ -265,7 +265,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/plum_side",
+        "model": "arboretum:block/arboriculture/fence/plum_side",
         "uvlock": true
       },
       "when": {
@@ -275,7 +275,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/plum_side",
+        "model": "arboretum:block/arboriculture/fence/plum_side",
         "y": 90,
         "uvlock": true
       },
@@ -286,7 +286,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/plum_side",
+        "model": "arboretum:block/arboriculture/fence/plum_side",
         "y": 180,
         "uvlock": true
       },
@@ -297,7 +297,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/plum_side",
+        "model": "arboretum:block/arboriculture/fence/plum_side",
         "y": 270,
         "uvlock": true
       },
@@ -308,7 +308,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/maple_post"
+        "model": "arboretum:block/arboriculture/fence/maple_post"
       },
       "when": {
         "variant": "maple"
@@ -316,7 +316,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/maple_side",
+        "model": "arboretum:block/arboriculture/fence/maple_side",
         "uvlock": true
       },
       "when": {
@@ -326,7 +326,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/maple_side",
+        "model": "arboretum:block/arboriculture/fence/maple_side",
         "y": 90,
         "uvlock": true
       },
@@ -337,7 +337,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/maple_side",
+        "model": "arboretum:block/arboriculture/fence/maple_side",
         "y": 180,
         "uvlock": true
       },
@@ -348,7 +348,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/maple_side",
+        "model": "arboretum:block/arboriculture/fence/maple_side",
         "y": 270,
         "uvlock": true
       },
@@ -359,7 +359,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/citrus_post"
+        "model": "arboretum:block/arboriculture/fence/citrus_post"
       },
       "when": {
         "variant": "citrus"
@@ -367,7 +367,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "model": "arboretum:block/arboriculture/fence/citrus_side",
         "uvlock": true
       },
       "when": {
@@ -377,7 +377,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "model": "arboretum:block/arboriculture/fence/citrus_side",
         "y": 90,
         "uvlock": true
       },
@@ -388,7 +388,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "model": "arboretum:block/arboriculture/fence/citrus_side",
         "y": 180,
         "uvlock": true
       },
@@ -399,7 +399,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/citrus_side",
+        "model": "arboretum:block/arboriculture/fence/citrus_side",
         "y": 270,
         "uvlock": true
       },
@@ -410,7 +410,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/giganteum_post"
+        "model": "arboretum:block/arboriculture/fence/giganteum_post"
       },
       "when": {
         "variant": "giganteum"
@@ -418,7 +418,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
         "uvlock": true
       },
       "when": {
@@ -428,7 +428,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
         "y": 90,
         "uvlock": true
       },
@@ -439,7 +439,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
         "y": 180,
         "uvlock": true
       },
@@ -450,7 +450,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/giganteum_side",
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
         "y": 270,
         "uvlock": true
       },
@@ -461,7 +461,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/ipe_post"
+        "model": "arboretum:block/arboriculture/fence/ipe_post"
       },
       "when": {
         "variant": "ipe"
@@ -469,7 +469,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "model": "arboretum:block/arboriculture/fence/ipe_side",
         "uvlock": true
       },
       "when": {
@@ -479,7 +479,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "model": "arboretum:block/arboriculture/fence/ipe_side",
         "y": 90,
         "uvlock": true
       },
@@ -490,7 +490,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "model": "arboretum:block/arboriculture/fence/ipe_side",
         "y": 180,
         "uvlock": true
       },
@@ -501,7 +501,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/ipe_side",
+        "model": "arboretum:block/arboriculture/fence/ipe_side",
         "y": 270,
         "uvlock": true
       },
@@ -512,7 +512,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/padauk_post"
+        "model": "arboretum:block/arboriculture/fence/padauk_post"
       },
       "when": {
         "variant": "padauk"
@@ -520,7 +520,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "model": "arboretum:block/arboriculture/fence/padauk_side",
         "uvlock": true
       },
       "when": {
@@ -530,7 +530,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "model": "arboretum:block/arboriculture/fence/padauk_side",
         "y": 90,
         "uvlock": true
       },
@@ -541,7 +541,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "model": "arboretum:block/arboriculture/fence/padauk_side",
         "y": 180,
         "uvlock": true
       },
@@ -552,7 +552,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/padauk_side",
+        "model": "arboretum:block/arboriculture/fence/padauk_side",
         "y": 270,
         "uvlock": true
       },
@@ -563,7 +563,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/cocobolo_post"
+        "model": "arboretum:block/arboriculture/fence/cocobolo_post"
       },
       "when": {
         "variant": "cocobolo"
@@ -571,7 +571,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "model": "arboretum:block/arboriculture/fence/cocobolo_side",
         "uvlock": true
       },
       "when": {
@@ -581,7 +581,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "model": "arboretum:block/arboriculture/fence/cocobolo_side",
         "y": 90,
         "uvlock": true
       },
@@ -592,7 +592,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "model": "arboretum:block/arboriculture/fence/cocobolo_side",
         "y": 180,
         "uvlock": true
       },
@@ -603,7 +603,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/cocobolo_side",
+        "model": "arboretum:block/arboriculture/fence/cocobolo_side",
         "y": 270,
         "uvlock": true
       },
@@ -614,7 +614,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/zebrawood_post"
+        "model": "arboretum:block/arboriculture/fence/zebrawood_post"
       },
       "when": {
         "variant": "zebrawood"
@@ -622,7 +622,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "model": "arboretum:block/arboriculture/fence/zebrawood_side",
         "uvlock": true
       },
       "when": {
@@ -632,7 +632,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "model": "arboretum:block/arboriculture/fence/zebrawood_side",
         "y": 90,
         "uvlock": true
       },
@@ -643,7 +643,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "model": "arboretum:block/arboriculture/fence/zebrawood_side",
         "y": 180,
         "uvlock": true
       },
@@ -654,7 +654,7 @@
     },
     {
       "apply": {
-        "model": "forestry:block/arboriculture/fence/zebrawood_side",
+        "model": "arboretum:block/arboriculture/fence/zebrawood_side",
         "y": 270,
         "uvlock": true
       },

@@ -1,7 +1,7 @@
 {
-  "parent": "forestry:block/soil",
+  "parent": "arboretum:block/soil",
   "textures": {
-    "top": "forestry:block/soil/flowerbed.neutral.dry.2",
-    "side": "forestry:block/soil/flowerbed.neutral.dry.1"
+    "top": "arboretum:block/soil/flowerbed.neutral.dry.2",
+    "side": "arboretum:block/soil/flowerbed.neutral.dry.1"
   }
 }

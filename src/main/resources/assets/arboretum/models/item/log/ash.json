@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/ash",
+    "parent": "arboretum:block/arboriculture/log/ash",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/maclura"
+      "model": "arboretum:block/arboriculture/log/maclura"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/maclura",
+      "model": "arboretum:block/arboriculture/log/maclura",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/maclura",
+      "model": "arboretum:block/arboriculture/log/maclura",
       "x": 90,
       "y": 90
     }

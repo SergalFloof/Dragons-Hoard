@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/pine_lower",
-    "bottom": "forestry:block/doors/pine_lower",
-    "top": "forestry:block/doors/pine_upper"
+    "particle": "arboretum:block/doors/pine_lower",
+    "bottom": "arboretum:block/doors/pine_lower",
+    "top": "arboretum:block/doors/pine_upper"
   },
   "elements": [
     {

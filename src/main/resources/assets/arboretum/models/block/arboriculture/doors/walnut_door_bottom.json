@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/walnut_lower",
-    "bottom": "forestry:block/doors/walnut_lower",
-    "top": "forestry:block/doors/walnut_upper"
+    "particle": "arboretum:block/doors/walnut_lower",
+    "bottom": "arboretum:block/doors/walnut_lower",
+    "top": "arboretum:block/doors/walnut_upper"
   },
   "elements": [
     {

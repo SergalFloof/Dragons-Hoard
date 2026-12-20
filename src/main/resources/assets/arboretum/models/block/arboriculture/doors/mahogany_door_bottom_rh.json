@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/mahogany_lower",
-    "bottom": "forestry:block/doors/mahogany_lower",
-    "top": "forestry:block/doors/mahogany_upper"
+    "particle": "arboretum:block/doors/mahogany_lower",
+    "bottom": "arboretum:block/doors/mahogany_lower",
+    "top": "arboretum:block/doors/mahogany_upper"
   },
   "elements": [
     {

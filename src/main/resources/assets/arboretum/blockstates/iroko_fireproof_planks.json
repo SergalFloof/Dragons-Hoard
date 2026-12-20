@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/iroko_planks"
+      "model": "arboretum:block/iroko_planks"
     }
   }
 }

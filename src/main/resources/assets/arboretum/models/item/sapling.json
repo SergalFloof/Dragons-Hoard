@@ -3,795 +3,795 @@
   "overrides": [
     {
       "predicate": {
-        "forestry:tree": 0.007575
+        "arboretum:tree": 0.007575
       },
       "model": "minecraft:item/oak_sapling"
     },
     {
       "predicate": {
-        "forestry:tree": 0.015151
+        "arboretum:tree": 0.015151
       },
       "model": "minecraft:item/dark_oak_sapling"
     },
     {
       "predicate": {
-        "forestry:tree": 0.022727
+        "arboretum:tree": 0.022727
       },
       "model": "minecraft:item/birch_sapling"
     },
     {
       "predicate": {
-        "forestry:tree": 0.030303
+        "arboretum:tree": 0.030303
       },
-      "model": "forestry:item/germlings/sapling.tree_lime"
+      "model": "arboretum:item/germlings/sapling.tree_lime"
     },
     {
       "predicate": {
-        "forestry:tree": 0.037878
+        "arboretum:tree": 0.037878
       },
-      "model": "forestry:item/germlings/sapling.tree_walnut"
+      "model": "arboretum:item/germlings/sapling.tree_walnut"
     },
     {
       "predicate": {
-        "forestry:tree": 0.045454
+        "arboretum:tree": 0.045454
       },
-      "model": "forestry:item/germlings/sapling.tree_chestnut"
+      "model": "arboretum:item/germlings/sapling.tree_chestnut"
     },
     {
       "predicate": {
-        "forestry:tree": 0.05303
+        "arboretum:tree": 0.05303
       },
-      "model": "forestry:item/germlings/sapling.tree_cherry"
+      "model": "arboretum:item/germlings/sapling.tree_cherry"
     },
     {
       "predicate": {
-        "forestry:tree": 0.060606
+        "arboretum:tree": 0.060606
       },
-      "model": "forestry:item/germlings/sapling.tree_lemon"
+      "model": "arboretum:item/germlings/sapling.tree_lemon"
     },
     {
       "predicate": {
-        "forestry:tree": 0.068181
+        "arboretum:tree": 0.068181
       },
-      "model": "forestry:item/germlings/sapling.tree_plum"
+      "model": "arboretum:item/germlings/sapling.tree_plum"
     },
     {
       "predicate": {
-        "forestry:tree": 0.075757
+        "arboretum:tree": 0.075757
       },
-      "model": "forestry:item/germlings/sapling.tree_maple"
+      "model": "arboretum:item/germlings/sapling.tree_maple"
     },
     {
       "predicate": {
-        "forestry:tree": 0.083333
+        "arboretum:tree": 0.083333
       },
       "model": "minecraft:item/spruce_sapling"
     },
     {
       "predicate": {
-        "forestry:tree": 0.090909
+        "arboretum:tree": 0.090909
       },
-      "model": "forestry:item/germlings/sapling.tree_larch"
+      "model": "arboretum:item/germlings/sapling.tree_larch"
     },
     {
       "predicate": {
-        "forestry:tree": 0.098484
+        "arboretum:tree": 0.098484
       },
-      "model": "forestry:item/germlings/sapling.tree_pine"
+      "model": "arboretum:item/germlings/sapling.tree_pine"
     },
     {
       "predicate": {
-        "forestry:tree": 0.10606
+        "arboretum:tree": 0.10606
       },
-      "model": "forestry:item/germlings/sapling.tree_sequoia"
+      "model": "arboretum:item/germlings/sapling.tree_sequoia"
     },
     {
       "predicate": {
-        "forestry:tree": 0.113636
+        "arboretum:tree": 0.113636
       },
-      "model": "forestry:item/germlings/sapling.tree_gigant"
+      "model": "arboretum:item/germlings/sapling.tree_gigant"
     },
     {
       "predicate": {
-        "forestry:tree": 0.121212
+        "arboretum:tree": 0.121212
       },
       "model": "minecraft:item/jungle_sapling"
     },
     {
       "predicate": {
-        "forestry:tree": 0.128787
+        "arboretum:tree": 0.128787
       },
-      "model": "forestry:item/germlings/sapling.tree_teak"
+      "model": "arboretum:item/germlings/sapling.tree_teak"
     },
     {
       "predicate": {
-        "forestry:tree": 0.136363
+        "arboretum:tree": 0.136363
       },
-      "model": "forestry:item/germlings/sapling.tree_ipe"
+      "model": "arboretum:item/germlings/sapling.tree_ipe"
     },
     {
       "predicate": {
-        "forestry:tree": 0.143939
+        "arboretum:tree": 0.143939
       },
-      "model": "forestry:item/germlings/sapling.tree_kapok"
+      "model": "arboretum:item/germlings/sapling.tree_kapok"
     },
     {
       "predicate": {
-        "forestry:tree": 0.151515
+        "arboretum:tree": 0.151515
       },
-      "model": "forestry:item/germlings/sapling.tree_ebony"
+      "model": "arboretum:item/germlings/sapling.tree_ebony"
     },
     {
       "predicate": {
-        "forestry:tree": 0.15909
+        "arboretum:tree": 0.15909
       },
-      "model": "forestry:item/germlings/sapling.tree_zebrawood"
+      "model": "arboretum:item/germlings/sapling.tree_zebrawood"
     },
     {
       "predicate": {
-        "forestry:tree": 0.166666
+        "arboretum:tree": 0.166666
       },
-      "model": "forestry:item/germlings/sapling.tree_mahogony"
+      "model": "arboretum:item/germlings/sapling.tree_mahogony"
     },
     {
       "predicate": {
-        "forestry:tree": 0.174242
+        "arboretum:tree": 0.174242
       },
       "model": "minecraft:item/acacia_sapling"
     },
     {
       "predicate": {
-        "forestry:tree": 0.181818
+        "arboretum:tree": 0.181818
       },
-      "model": "forestry:item/germlings/sapling.tree_acacia"
+      "model": "arboretum:item/germlings/sapling.tree_acacia"
     },
     {
       "predicate": {
-        "forestry:tree": 0.189393
+        "arboretum:tree": 0.189393
       },
-      "model": "forestry:item/germlings/sapling.tree_padauk"
+      "model": "arboretum:item/germlings/sapling.tree_padauk"
     },
     {
       "predicate": {
-        "forestry:tree": 0.196969
+        "arboretum:tree": 0.196969
       },
-      "model": "forestry:item/germlings/sapling.tree_balsa"
+      "model": "arboretum:item/germlings/sapling.tree_balsa"
     },
     {
       "predicate": {
-        "forestry:tree": 0.204545
+        "arboretum:tree": 0.204545
       },
-      "model": "forestry:item/germlings/sapling.tree_cocobolo"
+      "model": "arboretum:item/germlings/sapling.tree_cocobolo"
     },
     {
       "predicate": {
-        "forestry:tree": 0.212121
+        "arboretum:tree": 0.212121
       },
-      "model": "forestry:item/germlings/sapling.tree_wenge"
+      "model": "arboretum:item/germlings/sapling.tree_wenge"
     },
     {
       "predicate": {
-        "forestry:tree": 0.219696
+        "arboretum:tree": 0.219696
       },
-      "model": "forestry:item/germlings/sapling.tree_baobab"
+      "model": "arboretum:item/germlings/sapling.tree_baobab"
     },
     {
       "predicate": {
-        "forestry:tree": 0.227272
+        "arboretum:tree": 0.227272
       },
-      "model": "forestry:item/germlings/sapling.tree_mahoe"
+      "model": "arboretum:item/germlings/sapling.tree_mahoe"
     },
     {
       "predicate": {
-        "forestry:tree": 0.234848
+        "arboretum:tree": 0.234848
       },
-      "model": "forestry:item/germlings/sapling.tree_willow"
+      "model": "arboretum:item/germlings/sapling.tree_willow"
     },
     {
       "predicate": {
-        "forestry:tree": 0.242424
+        "arboretum:tree": 0.242424
       },
-      "model": "forestry:item/germlings/sapling.tree_sipiri"
+      "model": "arboretum:item/germlings/sapling.tree_sipiri"
     },
     {
       "predicate": {
-        "forestry:tree": 0.25
+        "arboretum:tree": 0.25
       },
-      "model": "forestry:item/germlings/sapling.tree_papaya"
+      "model": "arboretum:item/germlings/sapling.tree_papaya"
     },
     {
       "predicate": {
-        "forestry:tree": 0.257575
+        "arboretum:tree": 0.257575
       },
-      "model": "forestry:item/germlings/sapling.tree_date"
+      "model": "arboretum:item/germlings/sapling.tree_date"
     },
     {
       "predicate": {
-        "forestry:tree": 0.265151
+        "arboretum:tree": 0.265151
       },
-      "model": "forestry:item/germlings/sapling.tree_poplar"
+      "model": "arboretum:item/germlings/sapling.tree_poplar"
     },
     {
       "predicate": {
-        "forestry:tree": 0.272727
+        "arboretum:tree": 0.272727
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.280303
+        "arboretum:tree": 0.280303
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.287878
+        "arboretum:tree": 0.287878
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.295454
+        "arboretum:tree": 0.295454
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.30303
+        "arboretum:tree": 0.30303
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.310606
+        "arboretum:tree": 0.310606
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.318181
+        "arboretum:tree": 0.318181
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.325757
+        "arboretum:tree": 0.325757
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.333333
+        "arboretum:tree": 0.333333
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.340909
+        "arboretum:tree": 0.340909
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.348484
+        "arboretum:tree": 0.348484
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.35606
+        "arboretum:tree": 0.35606
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.363636
+        "arboretum:tree": 0.363636
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.371212
+        "arboretum:tree": 0.371212
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.378787
+        "arboretum:tree": 0.378787
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.386363
+        "arboretum:tree": 0.386363
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.393939
+        "arboretum:tree": 0.393939
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.401515
+        "arboretum:tree": 0.401515
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.40909
+        "arboretum:tree": 0.40909
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.416666
+        "arboretum:tree": 0.416666
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.424242
+        "arboretum:tree": 0.424242
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.431818
+        "arboretum:tree": 0.431818
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.439393
+        "arboretum:tree": 0.439393
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.446969
+        "arboretum:tree": 0.446969
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.454545
+        "arboretum:tree": 0.454545
       },
-      "model": "forestry:item/saplings/tree_fruit"
+      "model": "arboretum:item/saplings/tree_fruit"
     },
     {
       "predicate": {
-        "forestry:tree": 0.462121
+        "arboretum:tree": 0.462121
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.469696
+        "arboretum:tree": 0.469696
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.477272
+        "arboretum:tree": 0.477272
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.484848
+        "arboretum:tree": 0.484848
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.492424
+        "arboretum:tree": 0.492424
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.5
+        "arboretum:tree": 0.5
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.507575
+        "arboretum:tree": 0.507575
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.515151
+        "arboretum:tree": 0.515151
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.522727
+        "arboretum:tree": 0.522727
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.530303
+        "arboretum:tree": 0.530303
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.537878
+        "arboretum:tree": 0.537878
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.545454
+        "arboretum:tree": 0.545454
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.55303
+        "arboretum:tree": 0.55303
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.560606
+        "arboretum:tree": 0.560606
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.568181
+        "arboretum:tree": 0.568181
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.575757
+        "arboretum:tree": 0.575757
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.583333
+        "arboretum:tree": 0.583333
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.590909
+        "arboretum:tree": 0.590909
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.598484
+        "arboretum:tree": 0.598484
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.60606
+        "arboretum:tree": 0.60606
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.613636
+        "arboretum:tree": 0.613636
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.621212
+        "arboretum:tree": 0.621212
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.628787
+        "arboretum:tree": 0.628787
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.636363
+        "arboretum:tree": 0.636363
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.643939
+        "arboretum:tree": 0.643939
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.651515
+        "arboretum:tree": 0.651515
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.65909
+        "arboretum:tree": 0.65909
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.666666
+        "arboretum:tree": 0.666666
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.674242
+        "arboretum:tree": 0.674242
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.681818
+        "arboretum:tree": 0.681818
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.689393
+        "arboretum:tree": 0.689393
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.696969
+        "arboretum:tree": 0.696969
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.704545
+        "arboretum:tree": 0.704545
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.712121
+        "arboretum:tree": 0.712121
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.719696
+        "arboretum:tree": 0.719696
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.727272
+        "arboretum:tree": 0.727272
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.734848
+        "arboretum:tree": 0.734848
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.742424
+        "arboretum:tree": 0.742424
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.75
+        "arboretum:tree": 0.75
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.757575
+        "arboretum:tree": 0.757575
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.765151
+        "arboretum:tree": 0.765151
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.772727
+        "arboretum:tree": 0.772727
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.780303
+        "arboretum:tree": 0.780303
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.787878
+        "arboretum:tree": 0.787878
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.795454
+        "arboretum:tree": 0.795454
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.80303
+        "arboretum:tree": 0.80303
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.810606
+        "arboretum:tree": 0.810606
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.818181
+        "arboretum:tree": 0.818181
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.825757
+        "arboretum:tree": 0.825757
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.833333
+        "arboretum:tree": 0.833333
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.840909
+        "arboretum:tree": 0.840909
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.848484
+        "arboretum:tree": 0.848484
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.85606
+        "arboretum:tree": 0.85606
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.863636
+        "arboretum:tree": 0.863636
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.871212
+        "arboretum:tree": 0.871212
       },
-      "model": "forestry:item/saplings/tree_poplar"
+      "model": "arboretum:item/saplings/tree_poplar"
     },
     {
       "predicate": {
-        "forestry:tree": 0.878787
+        "arboretum:tree": 0.878787
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.886363
+        "arboretum:tree": 0.886363
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.893939
+        "arboretum:tree": 0.893939
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.901515
+        "arboretum:tree": 0.901515
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.90909
+        "arboretum:tree": 0.90909
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.916666
+        "arboretum:tree": 0.916666
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.924242
+        "arboretum:tree": 0.924242
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.931818
+        "arboretum:tree": 0.931818
       },
-      "model": "forestry:item/saplings/tree_default"
+      "model": "arboretum:item/saplings/tree_default"
     },
     {
       "predicate": {
-        "forestry:tree": 0.939393
+        "arboretum:tree": 0.939393
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.946969
+        "arboretum:tree": 0.946969
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.954545
+        "arboretum:tree": 0.954545
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.962121
+        "arboretum:tree": 0.962121
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.969696
+        "arboretum:tree": 0.969696
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.977272
+        "arboretum:tree": 0.977272
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.984848
+        "arboretum:tree": 0.984848
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 0.992424
+        "arboretum:tree": 0.992424
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     },
     {
       "predicate": {
-        "forestry:tree": 1
+        "arboretum:tree": 1
       },
-      "model": "forestry:item/saplings/tree_shrub"
+      "model": "arboretum:item/saplings/tree_shrub"
     }
   ]
 }

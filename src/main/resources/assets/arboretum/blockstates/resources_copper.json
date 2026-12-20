@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "forestry:block/ores/copper" }
+        "": { "model": "arboretum:block/ores/copper" }
     }
 }

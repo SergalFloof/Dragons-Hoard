@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/mahogany",
+    "parent": "arboretum:block/arboriculture/log/mahogany",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

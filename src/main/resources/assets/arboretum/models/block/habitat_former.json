@@ -1,8 +1,8 @@
 {
 	"textures": {
-		"particle": "forestry:block/habitat_former/particle",
-		"base": "forestry:block/habitat_former/base",
-		"sides": "forestry:block/habitat_former/base_sides"
+		"particle": "arboretum:block/habitat_former/particle",
+		"base": "arboretum:block/habitat_former/base",
+		"sides": "arboretum:block/habitat_former/base_sides"
 	},
 	"elements": [ 	 
 		{

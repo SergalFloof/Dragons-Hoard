@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/doors/cherry"
+    "layer0": "arboretum:item/doors/cherry"
   },
   "display": {
     "gui": {

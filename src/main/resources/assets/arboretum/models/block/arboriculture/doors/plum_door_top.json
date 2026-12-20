@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/plum_upper",
-    "bottom": "forestry:block/doors/plum_lower",
-    "top": "forestry:block/doors/plum_upper"
+    "particle": "arboretum:block/doors/plum_upper",
+    "bottom": "arboretum:block/doors/plum_lower",
+    "top": "arboretum:block/doors/plum_upper"
   },
   "elements": [
     {

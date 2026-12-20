@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/imprinter"
+        "layer0": "arboretum:item/imprinter"
     },
     "display": {
         "thirdperson_righthand": {

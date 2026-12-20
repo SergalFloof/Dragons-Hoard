@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/cylinder_empty"
+        "layer0": "arboretum:item/cylinder_empty"
     }
 }

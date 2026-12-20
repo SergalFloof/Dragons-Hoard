@@ -1,7 +1,7 @@
 {
   "parent": "block/cocoa_age0_s",
   "textures": {
-    "particle": "forestry:block/pods/redbanana.0",
-    "cocoa": "forestry:block/pods/redbanana.0"
+    "particle": "arboretum:block/pods/redbanana.0",
+    "cocoa": "arboretum:block/pods/redbanana.0"
   }
 }

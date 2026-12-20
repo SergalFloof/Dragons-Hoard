@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/iroko",
+    "parent": "arboretum:block/arboriculture/log/iroko",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

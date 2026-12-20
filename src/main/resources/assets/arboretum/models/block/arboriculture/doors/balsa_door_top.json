@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/balsa_upper",
-    "bottom": "forestry:block/doors/balsa_lower",
-    "top": "forestry:block/doors/balsa_upper"
+    "particle": "arboretum:block/doors/balsa_upper",
+    "bottom": "arboretum:block/doors/balsa_lower",
+    "top": "arboretum:block/doors/balsa_upper"
   },
   "elements": [
     {

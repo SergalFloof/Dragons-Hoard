@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/apiculture/alveary_mutator",
+  "parent": "arboretum:block/apiculture/alveary_mutator",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

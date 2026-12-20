@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/propolis.0"
+        "layer0": "arboretum:item/propolis.0"
     },
     "display": {
         "thirdperson_righthand": {

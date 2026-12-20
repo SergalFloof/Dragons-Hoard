@@ -1,9 +1,9 @@
 {
   "parent": "block/slab_top",
   "textures": {
-    "particle": "forestry:block/wood/planks.baobab",
-    "side": "forestry:block/wood/planks.baobab",
-    "top": "forestry:block/wood/planks.baobab",
-    "bottom": "forestry:block/wood/planks.baobab"
+    "particle": "arboretum:block/wood/planks.baobab",
+    "side": "arboretum:block/wood/planks.baobab",
+    "top": "arboretum:block/wood/planks.baobab",
+    "bottom": "arboretum:block/wood/planks.baobab"
   }
 }

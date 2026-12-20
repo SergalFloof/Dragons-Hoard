@@ -2,7 +2,7 @@
   "sources": [
     {
       "type": "minecraft:single",
-      "resource": "forestry:entity/particles/swarm_bee"
+      "resource": "arboretum:entity/particles/swarm_bee"
     }
   ]
 }

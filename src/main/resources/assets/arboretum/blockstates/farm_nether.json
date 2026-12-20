@@ -1,49 +1,49 @@
 {
   "variants": {
     "facing=north,manual=false": {
-      "model": "forestry:block/farm_nether"
+      "model": "arboretum:block/farm_nether"
     },
     "facing=north,manual=true": {
-      "model": "forestry:block/farm_nether"
+      "model": "arboretum:block/farm_nether"
     },
     "facing=east,manual=false": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "y": 90
     },
     "facing=east,manual=true": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "y": 90
     },
     "facing=south,manual=false": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "y": 180
     },
     "facing=south,manual=true": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "y": 180
     },
     "facing=west,manual=false": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "y": 270
     },
     "facing=west,manual=true": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "y": 270
     },
     "facing=up,manual=false": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "x": 270
     },
     "facing=up,manual=true": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "x": 270
     },
     "facing=down,manual=false": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "x": 90
     },
     "facing=down,manual=true": {
-      "model": "forestry:block/farm_nether",
+      "model": "arboretum:block/farm_nether",
       "x": 90
     }
   }

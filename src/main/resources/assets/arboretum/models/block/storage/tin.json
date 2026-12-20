@@ -1,6 +1,6 @@
 {
     "parent": "block/cube_all",
     "textures": {
-        "all": "forestry:block/storage/tin"
+        "all": "arboretum:block/storage/tin"
     }
 }

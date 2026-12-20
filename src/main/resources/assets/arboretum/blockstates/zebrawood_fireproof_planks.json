@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/zebrawood_planks"
+      "model": "arboretum:block/zebrawood_planks"
     }
   }
 }

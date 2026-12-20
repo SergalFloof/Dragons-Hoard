@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/storage/apatite",
+    "parent": "arboretum:block/storage/apatite",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/padauk"
+      "model": "arboretum:block/arboriculture/log/padauk"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/padauk",
+      "model": "arboretum:block/arboriculture/log/padauk",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/padauk",
+      "model": "arboretum:block/arboriculture/log/padauk",
       "x": 90,
       "y": 90
     }

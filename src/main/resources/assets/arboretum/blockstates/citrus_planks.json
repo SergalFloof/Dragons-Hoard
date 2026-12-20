@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/citrus_planks"
+      "model": "arboretum:block/citrus_planks"
     }
   }
 }

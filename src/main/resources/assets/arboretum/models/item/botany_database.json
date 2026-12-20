@@ -1,14 +1,14 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/botanist_database"
+    "layer0": "arboretum:item/botanist_database"
   },
   "overrides": [
     {
       "predicate": {
-        "forestry:master": 1
+        "arboretum:master": 1
       },
-      "model": "forestry:item/botanist_database_master"
+      "model": "arboretum:item/botanist_database_master"
     }
   ]
 }

@@ -1,74 +1,74 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forestry:item/casing_iron"
+    "layer0": "arboretum:item/casing_iron"
   },
   "overrides": [
     {
       "predicate": {
-        "forestry:genetics_variant": 0.5
+        "arboretum:genetics_variant": 0.5
       },
-      "model": "forestry:item/misc/dna_dye"
+      "model": "arboretum:item/misc/dna_dye"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 1.5
+        "arboretum:genetics_variant": 1.5
       },
-      "model": "forestry:item/misc/dye_fluor"
+      "model": "arboretum:item/misc/dye_fluor"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 2.5
+        "arboretum:genetics_variant": 2.5
       },
-      "model": "forestry:item/misc/enzyme"
+      "model": "arboretum:item/misc/enzyme"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 3.5
+        "arboretum:genetics_variant": 3.5
       },
-      "model": "forestry:item/misc/growth_medium"
+      "model": "arboretum:item/misc/growth_medium"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 4.5
+        "arboretum:genetics_variant": 4.5
       },
-      "model": "forestry:item/misc/sequencer_empty"
+      "model": "arboretum:item/misc/sequencer_empty"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 5.5
+        "arboretum:genetics_variant": 5.5
       },
-      "model": "forestry:item/misc/serum_empty"
+      "model": "arboretum:item/misc/serum_empty"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 6.5
+        "arboretum:genetics_variant": 6.5
       },
-      "model": "forestry:item/misc/genome_empty"
+      "model": "arboretum:item/misc/genome_empty"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 7.5
+        "arboretum:genetics_variant": 7.5
       },
-      "model": "forestry:item/misc/integrated_circuit"
+      "model": "arboretum:item/misc/integrated_circuit"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 8.5
+        "arboretum:genetics_variant": 8.5
       },
-      "model": "forestry:item/misc/integrated_cpu"
+      "model": "arboretum:item/misc/integrated_cpu"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 9.5
+        "arboretum:genetics_variant": 9.5
       },
-      "model": "forestry:item/misc/casing_circuit"
+      "model": "arboretum:item/misc/casing_circuit"
     },
     {
       "predicate": {
-        "forestry:genetics_variant": 10.5
+        "arboretum:genetics_variant": 10.5
       },
-      "model": "forestry:item/misc/dna"
+      "model": "arboretum:item/misc/dna"
     }
   ]
 }

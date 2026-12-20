@@ -4,8 +4,8 @@
         "inventory": {
             "model": "forge:forgebucket",
             "textures": {
-                "base": "forestry:items/liquids/refractory.bottle",
-                "fluid": "forestry:items/liquids/refractory.contents"
+                "base": "arboretum:items/liquids/refractory.bottle",
+                "fluid": "arboretum:items/liquids/refractory.contents"
             },
             "transform": "forge:default-item"
         }

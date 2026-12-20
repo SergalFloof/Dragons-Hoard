@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/locust",
+    "parent": "arboretum:block/arboriculture/log/locust",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

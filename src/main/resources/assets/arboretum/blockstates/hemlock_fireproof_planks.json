@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/hemlock_planks"
+      "model": "arboretum:block/hemlock_planks"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/maclura_trunk",
-    "side": "forestry:block/logs/maclura_bark"
+    "end": "arboretum:block/logs/maclura_trunk",
+    "side": "arboretum:block/logs/maclura_bark"
   }
 }

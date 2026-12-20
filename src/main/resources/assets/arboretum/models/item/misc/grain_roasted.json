@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forestry:item/misc/grain_roasted"
+    "layer0": "arboretum:item/misc/grain_roasted"
   }
 }

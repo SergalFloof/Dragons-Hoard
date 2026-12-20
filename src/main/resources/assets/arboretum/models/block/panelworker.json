@@ -1,6 +1,6 @@
 {
-  "parent": "forestry:block/machine",
+  "parent": "arboretum:block/machine",
   "textures": {
-    "texture": "forestry:block/paneler"
+    "texture": "arboretum:block/paneler"
   }
 }

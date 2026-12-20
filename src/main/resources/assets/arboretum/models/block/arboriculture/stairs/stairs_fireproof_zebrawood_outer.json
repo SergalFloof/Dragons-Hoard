@@ -1,9 +1,9 @@
 {
   "parent": "block/outer_stairs",
   "textures": {
-    "particle": "forestry:block/wood/planks.zebrawood",
-    "bottom": "forestry:block/wood/planks.zebrawood",
-    "top": "forestry:block/wood/planks.zebrawood",
-    "side": "forestry:block/wood/planks.zebrawood"
+    "particle": "arboretum:block/wood/planks.zebrawood",
+    "bottom": "arboretum:block/wood/planks.zebrawood",
+    "top": "arboretum:block/wood/planks.zebrawood",
+    "side": "arboretum:block/wood/planks.zebrawood"
   }
 }

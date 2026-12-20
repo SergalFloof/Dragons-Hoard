@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/raintank",
+  "parent": "arboretum:block/raintank",
   "display": {
     "gui": {
       "rotation": [ 30, 225, 0 ],

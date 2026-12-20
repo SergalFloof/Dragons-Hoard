@@ -1,7 +1,7 @@
 {
-  "parent": "forestry:block/soil",
+  "parent": "arboretum:block/soil",
   "textures": {
-    "top": "forestry:block/soil/flowerbed.alkaline.damp.2",
-    "side": "forestry:block/soil/flowerbed.alkaline.damp.1"
+    "top": "arboretum:block/soil/flowerbed.alkaline.damp.2",
+    "side": "arboretum:block/soil/flowerbed.alkaline.damp.1"
   }
 }

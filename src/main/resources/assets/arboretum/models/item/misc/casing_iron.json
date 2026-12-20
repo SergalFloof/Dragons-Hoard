@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/casing_iron"
+        "layer0": "arboretum:item/casing_iron"
     }
 }

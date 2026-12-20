@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/wood_pile",
+  "parent": "arboretum:block/wood_pile",
   "display": {
     "thirdperson_righthand": {
       "rotation": [10, -45, 170],

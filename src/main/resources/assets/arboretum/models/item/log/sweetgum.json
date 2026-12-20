@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/sweetgum",
+    "parent": "arboretum:block/arboriculture/log/sweetgum",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

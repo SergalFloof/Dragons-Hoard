@@ -1,8 +1,8 @@
 {
     "ambientocclusion": false,
     "textures": {
-      "particle": "forestry:block/stump",
-      "stump":  "forestry:block/stump"
+      "particle": "arboretum:block/stump",
+      "stump":  "arboretum:block/stump"
     },
     "elements": [
       {

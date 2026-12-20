@@ -1,13 +1,13 @@
 {
   "variants": {
     "type=bottom": {
-      "model": "forestry:block/arboriculture/slabs/citrus_wood_slab"
+      "model": "arboretum:block/arboriculture/slabs/citrus_wood_slab"
     },
     "type=top": {
-      "model": "forestry:block/arboriculture/slabs/citrus_wood_slab_top"
+      "model": "arboretum:block/arboriculture/slabs/citrus_wood_slab_top"
     },
     "type=double": {
-      "model": "forestry:block/arboriculture/slabs/citrus_wood_double_slab"
+      "model": "arboretum:block/arboriculture/slabs/citrus_wood_double_slab"
     }
   }
 }

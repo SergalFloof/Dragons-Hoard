@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/logwood_planks"
+      "model": "arboretum:block/logwood_planks"
     }
   }
 }

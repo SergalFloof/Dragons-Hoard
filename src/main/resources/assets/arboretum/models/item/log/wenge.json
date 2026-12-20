@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/wenge",
+    "parent": "arboretum:block/arboriculture/log/wenge",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

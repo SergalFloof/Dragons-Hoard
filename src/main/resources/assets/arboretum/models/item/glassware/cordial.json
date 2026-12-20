@@ -3,7 +3,7 @@
   "loader": "forge:fluid_container",
   "fluid": "minecraft:empty",
   "textures": {
-    "base": "forestry:item/glassware/cordial.glass",
-    "fluid": "forestry:item/glassware/cordial.contents"
+    "base": "arboretum:item/glassware/cordial.glass",
+    "fluid": "arboretum:item/glassware/cordial.contents"
   }
 }

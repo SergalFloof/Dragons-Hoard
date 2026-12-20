@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/rowan_planks"
+      "model": "arboretum:block/rowan_planks"
     }
   }
 }

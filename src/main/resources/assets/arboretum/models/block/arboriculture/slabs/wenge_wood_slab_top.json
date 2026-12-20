@@ -1,9 +1,9 @@
 {
   "parent": "block/slab_top",
   "textures": {
-    "particle": "forestry:block/wood/planks.wenge",
-    "side": "forestry:block/wood/planks.wenge",
-    "top": "forestry:block/wood/planks.wenge",
-    "bottom": "forestry:block/wood/planks.wenge"
+    "particle": "arboretum:block/wood/planks.wenge",
+    "side": "arboretum:block/wood/planks.wenge",
+    "top": "arboretum:block/wood/planks.wenge",
+    "bottom": "arboretum:block/wood/planks.wenge"
   }
 }

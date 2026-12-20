@@ -1,53 +1,53 @@
 {
-  "parent": "forestry:block/lumbermill",
+  "parent": "arboretum:block/lumbermill",
   "overrides": [
     {
       "predicate": {
-        "forestry:machine_type": 0.5
+        "arboretum:machine_type": 0.5
       },
-      "model": "forestry:block/fruit_press"
+      "model": "arboretum:block/fruit_press"
     },
     {
       "predicate": {
-        "forestry:machine_type": 1.5
+        "arboretum:machine_type": 1.5
       },
-      "model": "forestry:block/brewery"
+      "model": "arboretum:block/brewery"
     },
     {
       "predicate": {
-        "forestry:machine_type": 2.5
+        "arboretum:machine_type": 2.5
       },
-      "model": "forestry:block/distillery"
+      "model": "arboretum:block/distillery"
     },
     {
       "predicate": {
-        "forestry:machine_type": 3.5
+        "arboretum:machine_type": 3.5
       },
-      "model": "forestry:block/woodworker"
+      "model": "arboretum:block/woodworker"
     },
     {
       "predicate": {
-        "forestry:machine_type": 4.5
+        "arboretum:machine_type": 4.5
       },
-      "model": "forestry:block/woodworker"
+      "model": "arboretum:block/woodworker"
     },
     {
       "predicate": {
-        "forestry:machine_type": 5.5
+        "arboretum:machine_type": 5.5
       },
-      "model": "forestry:block/nursery"
+      "model": "arboretum:block/nursery"
     },
     {
       "predicate": {
-        "forestry:machine_type": 6.5
+        "arboretum:machine_type": 6.5
       },
-      "model": "forestry:block/glassworker"
+      "model": "arboretum:block/glassworker"
     },
     {
       "predicate": {
-        "forestry:machine_type": 7.5
+        "arboretum:machine_type": 7.5
       },
-      "model": "forestry:block/tileworker"
+      "model": "arboretum:block/tileworker"
     }
   ]
 }

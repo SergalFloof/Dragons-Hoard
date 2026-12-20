@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/ores/copper",
+    "parent": "arboretum:block/ores/copper",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

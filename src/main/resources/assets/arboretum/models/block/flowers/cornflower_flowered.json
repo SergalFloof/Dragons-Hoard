@@ -1,8 +1,8 @@
 {
-  "parent": "forestry:block/flowers/flower",
+  "parent": "arboretum:block/flowers/flower",
   "textures": {
-    "stem": "forestry:block/flowers/cornflower.0",
-    "petal": "forestry:block/flowers/cornflower.1",
-    "variant": "forestry:block/flowers/cornflower.2"
+    "stem": "arboretum:block/flowers/cornflower.0",
+    "petal": "arboretum:block/flowers/cornflower.1",
+    "variant": "arboretum:block/flowers/cornflower.2"
   }
 }

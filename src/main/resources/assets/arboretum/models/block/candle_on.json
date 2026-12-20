@@ -1,7 +1,7 @@
 {
-    "parent": "forestry:block/candle",
+    "parent": "arboretum:block/candle",
     "textures": {
-      "candle_stump": "forestry:block/candle_stump_lit",
-      "candle_tip":  "forestry:block/candle_tip_lit"
+      "candle_stump": "arboretum:block/candle_stump_lit",
+      "candle_tip":  "arboretum:block/candle_tip_lit"
     }
 }

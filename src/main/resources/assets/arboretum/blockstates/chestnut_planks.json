@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/chestnut_planks"
+      "model": "arboretum:block/chestnut_planks"
     }
   }
 }

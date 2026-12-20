@@ -1,7 +1,7 @@
 {
     "textures": {
-		"particle": "forestry:block/lepidopterology/cocoons/cocoon_late",
-        "0": "forestry:block/lepidopterology/cocoons/cocoon_late"
+		"particle": "arboretum:block/lepidopterology/cocoons/cocoon_late",
+        "0": "arboretum:block/lepidopterology/cocoons/cocoon_late"
     },
     "elements": [
         {

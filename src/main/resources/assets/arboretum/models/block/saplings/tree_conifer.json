@@ -1,7 +1,7 @@
 {
-  "parent": "forestry:block/saplings/base_sapling",
+  "parent": "arboretum:block/saplings/base_sapling",
   "textures": {
-    "leaves": "forestry:block/saplings/conifer.leaves",
-    "trunk": "forestry:block/saplings/conifer.trunk"
+    "leaves": "arboretum:block/saplings/conifer.leaves",
+    "trunk": "arboretum:block/saplings/conifer.trunk"
   }
 }

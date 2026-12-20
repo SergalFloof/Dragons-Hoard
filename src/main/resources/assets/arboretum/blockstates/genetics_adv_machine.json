@@ -1,7 +1,7 @@
 {
   "variants": {
     "machine_type=0": {
-      "model": "forestry:block/splicer"
+      "model": "arboretum:block/splicer"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/brazilwood_planks"
+      "model": "arboretum:block/brazilwood_planks"
     }
   }
 }

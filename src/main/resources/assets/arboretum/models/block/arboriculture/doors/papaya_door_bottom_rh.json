@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/papaya_lower",
-    "bottom": "forestry:block/doors/papaya_lower",
-    "top": "forestry:block/doors/papaya_upper"
+    "particle": "arboretum:block/doors/papaya_lower",
+    "bottom": "arboretum:block/doors/papaya_lower",
+    "top": "arboretum:block/doors/papaya_upper"
   },
   "elements": [
     {

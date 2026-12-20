@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/apiarist_boots"
+        "layer0": "arboretum:item/apiarist_boots"
     },
     "display": {
         "thirdperson_righthand": {

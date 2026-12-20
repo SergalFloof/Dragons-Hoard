@@ -18,13 +18,13 @@
     "farm_chiseled_quartz_block": "minecraft:block/chiseled_quartz_block",
     "farm_quartz_pillar_top": "minecraft:block/quartz_pillar_top",
     "farm_quartz_pillar": "minecraft:block/quartz_pillar",
-    "farm_plain": "forestry:block/farm/plain",
-    "farm_reverse": "forestry:block/farm/reverse",
-    "farm_top": "forestry:block/farm/top",
-    "farm_band": "forestry:block/farm/band",
-    "farm_gears": "forestry:block/farm/gears",
-    "farm_hatch": "forestry:block/farm/hatch",
-    "farm_valve": "forestry:block/farm/valve",
-    "farm_control": "forestry:block/farm/control"
+    "farm_plain": "arboretum:block/farm/plain",
+    "farm_reverse": "arboretum:block/farm/reverse",
+    "farm_top": "arboretum:block/farm/top",
+    "farm_band": "arboretum:block/farm/band",
+    "farm_gears": "arboretum:block/farm/gears",
+    "farm_hatch": "arboretum:block/farm/hatch",
+    "farm_valve": "arboretum:block/farm/valve",
+    "farm_control": "arboretum:block/farm/control"
   }
 }

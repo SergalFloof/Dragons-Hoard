@@ -1,10 +1,10 @@
 {
   "textures": {
-    "particle": "forestry:block/engine_clock_base",
-    "base": "forestry:block/engine_clock_base",
-    "piston": "forestry:block/engine_clock_piston",
-    "extension": "forestry:block/engine_clock_extension",
-    "trunk": "forestry:block/engine_trunk_low"
+    "particle": "arboretum:block/engine_clock_base",
+    "base": "arboretum:block/engine_clock_base",
+    "piston": "arboretum:block/engine_clock_piston",
+    "extension": "arboretum:block/engine_clock_extension",
+    "trunk": "arboretum:block/engine_trunk_low"
   },
   "elements": [
     {

@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/wenge_upper",
-    "bottom": "forestry:block/doors/wenge_lower",
-    "top": "forestry:block/doors/wenge_upper"
+    "particle": "arboretum:block/doors/wenge_upper",
+    "bottom": "arboretum:block/doors/wenge_lower",
+    "top": "arboretum:block/doors/wenge_upper"
   },
   "elements": [
     {

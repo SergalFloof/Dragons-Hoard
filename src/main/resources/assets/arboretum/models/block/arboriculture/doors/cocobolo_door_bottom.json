@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/cocobolo_lower",
-    "bottom": "forestry:block/doors/cocobolo_lower",
-    "top": "forestry:block/doors/cocobolo_upper"
+    "particle": "arboretum:block/doors/cocobolo_lower",
+    "bottom": "arboretum:block/doors/cocobolo_lower",
+    "top": "arboretum:block/doors/cocobolo_upper"
   },
   "elements": [
     {

@@ -1,23 +1,23 @@
 {
-  "parent": "forestry:block/isolator",
+  "parent": "arboretum:block/isolator",
   "overrides": [
     {
       "predicate": {
-        "forestry:machine_type": 0.5
+        "arboretum:machine_type": 0.5
       },
-      "model": "forestry:block/sequencer"
+      "model": "arboretum:block/sequencer"
     },
     {
       "predicate": {
-        "forestry:machine_type": 1.5
+        "arboretum:machine_type": 1.5
       },
-      "model": "forestry:block/polymeriser"
+      "model": "arboretum:block/polymeriser"
     },
     {
       "predicate": {
-        "forestry:machine_type": 2.5
+        "arboretum:machine_type": 2.5
       },
-      "model": "forestry:block/inoculator"
+      "model": "arboretum:block/inoculator"
     }
   ]
 }

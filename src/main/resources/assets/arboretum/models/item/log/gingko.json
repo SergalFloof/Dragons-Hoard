@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/gingko",
+    "parent": "arboretum:block/arboriculture/log/gingko",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

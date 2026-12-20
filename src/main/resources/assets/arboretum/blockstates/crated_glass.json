@@ -3,9 +3,9 @@
     "defaults": {
         "model": "forge:multi-layer",
         "custom": {
-            "base": "forestry:crate#crate",
-            "Solid": "forestry:crate#crate",
-            "Cutout": "forestry:crates/cratedWood#wood"
+            "base": "arboretum:crate#crate",
+            "Solid": "arboretum:crate#crate",
+            "Cutout": "arboretum:crates/cratedWood#wood"
         },
         "transform": "forge:default-item"
      },

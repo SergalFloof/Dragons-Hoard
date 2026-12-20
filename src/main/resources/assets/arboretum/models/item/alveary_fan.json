@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/apiculture/alveary_fan_off",
+  "parent": "arboretum:block/apiculture/alveary_fan_off",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

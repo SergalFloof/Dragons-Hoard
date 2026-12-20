@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/baobab_upper",
-    "bottom": "forestry:block/doors/baobab_lower",
-    "top": "forestry:block/doors/baobab_upper"
+    "particle": "arboretum:block/doors/baobab_upper",
+    "bottom": "arboretum:block/doors/baobab_lower",
+    "top": "arboretum:block/doors/baobab_upper"
   },
   "elements": [
     {

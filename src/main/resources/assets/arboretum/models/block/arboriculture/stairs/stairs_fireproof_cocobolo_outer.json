@@ -1,9 +1,9 @@
 {
   "parent": "block/outer_stairs",
   "textures": {
-    "particle": "forestry:block/wood/planks.cocobolo",
-    "bottom": "forestry:block/wood/planks.cocobolo",
-    "top": "forestry:block/wood/planks.cocobolo",
-    "side": "forestry:block/wood/planks.cocobolo"
+    "particle": "arboretum:block/wood/planks.cocobolo",
+    "bottom": "arboretum:block/wood/planks.cocobolo",
+    "top": "arboretum:block/wood/planks.cocobolo",
+    "side": "arboretum:block/wood/planks.cocobolo"
   }
 }

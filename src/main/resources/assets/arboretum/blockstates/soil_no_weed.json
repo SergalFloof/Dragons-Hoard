@@ -1,31 +1,31 @@
 {
   "variants": {
     "acidity=acid,moisture=damp": {
-      "model": "forestry:block/soil_no_weed/acid_damp"
+      "model": "arboretum:block/soil_no_weed/acid_damp"
     },
     "acidity=acid,moisture=dry": {
-      "model": "forestry:block/soil_no_weed/acid_dry"
+      "model": "arboretum:block/soil_no_weed/acid_dry"
     },
     "acidity=acid,moisture=normal": {
-      "model": "forestry:block/soil_no_weed/acid"
+      "model": "arboretum:block/soil_no_weed/acid"
     },
     "acidity=alkaline,moisture=damp": {
-      "model": "forestry:block/soil_no_weed/alkaline_damp"
+      "model": "arboretum:block/soil_no_weed/alkaline_damp"
     },
     "acidity=alkaline,moisture=dry": {
-      "model": "forestry:block/soil_no_weed/alkaline_dry"
+      "model": "arboretum:block/soil_no_weed/alkaline_dry"
     },
     "acidity=alkaline,moisture=normal": {
-      "model": "forestry:block/soil_no_weed/alkaline"
+      "model": "arboretum:block/soil_no_weed/alkaline"
     },
     "acidity=neutral,moisture=damp": {
-      "model": "forestry:block/soil_no_weed/damp"
+      "model": "arboretum:block/soil_no_weed/damp"
     },
     "acidity=neutral,moisture=dry": {
-      "model": "forestry:block/soil_no_weed/dry"
+      "model": "arboretum:block/soil_no_weed/dry"
     },
     "acidity=neutral,moisture=normal": {
-      "model": "forestry:block/soil_no_weed/normal"
+      "model": "arboretum:block/soil_no_weed/normal"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/walnut",
+    "parent": "arboretum:block/arboriculture/log/walnut",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

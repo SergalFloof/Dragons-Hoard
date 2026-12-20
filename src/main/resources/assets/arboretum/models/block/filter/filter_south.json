@@ -1,5 +1,5 @@
 {
-	"parent": "forestry:block/filter/filter_side",
+	"parent": "arboretum:block/filter/filter_side",
 	"textures": {
 		"wool": "block/blue_wool"
 	}

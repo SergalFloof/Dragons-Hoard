@@ -1,12 +1,12 @@
 {
-    "parent": "forestry:block/apiculture/alveary_plain_normal",
+    "parent": "arboretum:block/apiculture/alveary_plain_normal",
     "textures": {
-        "particle": "forestry:block/apiculture/alveary.stabiliser",
-        "down": "forestry:block/apiculture/alveary.bottom",
-        "up": "forestry:block/apiculture/alveary.bottom",
-        "north": "forestry:block/apiculture/alveary.stabiliser",
-        "east": "forestry:block/apiculture/alveary.stabiliser",
-        "south": "forestry:block/apiculture/alveary.stabiliser",
-        "west": "forestry:block/apiculture/alveary.stabiliser"
+        "particle": "arboretum:block/apiculture/alveary.stabiliser",
+        "down": "arboretum:block/apiculture/alveary.bottom",
+        "up": "arboretum:block/apiculture/alveary.bottom",
+        "north": "arboretum:block/apiculture/alveary.stabiliser",
+        "east": "arboretum:block/apiculture/alveary.stabiliser",
+        "south": "arboretum:block/apiculture/alveary.stabiliser",
+        "west": "arboretum:block/apiculture/alveary.stabiliser"
     }
 }

@@ -1,6 +1,6 @@
 {
     "parent": "item/handheld",
     "textures": {
-        "layer0": "forestry:item/bronze_pickaxe"
+        "layer0": "arboretum:item/bronze_pickaxe"
     }
 }

@@ -3,7 +3,7 @@
   "loader": "forge:fluid_container",
   "fluid": "minecraft:empty",
   "textures": {
-    "base": "forestry:item/glassware/shot.glass",
-    "fluid": "forestry:item/glassware/shot.contents"
+    "base": "arboretum:item/glassware/shot.glass",
+    "fluid": "arboretum:item/glassware/shot.contents"
   }
 }

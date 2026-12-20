@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/maclura_planks"
+      "model": "arboretum:block/maclura_planks"
     }
   }
 }

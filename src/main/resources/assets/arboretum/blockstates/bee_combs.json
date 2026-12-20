@@ -1,5 +1,5 @@
 {
     "variants": {
-        "normal": { "model": "forestry:bee_combs" }
+        "normal": { "model": "arboretum:bee_combs" }
 	}
 }

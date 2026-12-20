@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/butternut_planks"
+      "model": "arboretum:block/butternut_planks"
     }
   }
 }

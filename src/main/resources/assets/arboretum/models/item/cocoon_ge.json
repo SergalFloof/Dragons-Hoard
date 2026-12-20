@@ -1,17 +1,17 @@
 {
-  "parent": "forestry:item/cocoon_early",
+  "parent": "arboretum:item/cocoon_early",
   "overrides": [
     {
       "predicate": {
-        "forestry:cocoon": 0.333333
+        "arboretum:cocoon": 0.333333
       },
-      "model": "forestry:item/cocoon_middle"
+      "model": "arboretum:item/cocoon_middle"
     },
     {
       "predicate": {
-        "forestry:cocoon": 0.666666
+        "arboretum:cocoon": 0.666666
       },
-      "model": "forestry:item/cocoon_late"
+      "model": "arboretum:item/cocoon_late"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "parent": "block/inner_stairs",
   "textures": {
-    "particle": "forestry:block/wood/planks.ipe",
-    "bottom": "forestry:block/wood/planks.ipe",
-    "top": "forestry:block/wood/planks.ipe",
-    "side": "forestry:block/wood/planks.ipe"
+    "particle": "arboretum:block/wood/planks.ipe",
+    "bottom": "arboretum:block/wood/planks.ipe",
+    "top": "arboretum:block/wood/planks.ipe",
+    "side": "arboretum:block/wood/planks.ipe"
   }
 }

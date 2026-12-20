@@ -1,5 +1,5 @@
 {
     "variants": {
-		"" : { "model": "forestry:block/apiculture/alveary_hygro" }
+		"" : { "model": "arboretum:block/apiculture/alveary_hygro" }
 	}
 }

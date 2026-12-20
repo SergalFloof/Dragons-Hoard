@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/storage/copper",
+    "parent": "arboretum:block/storage/copper",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

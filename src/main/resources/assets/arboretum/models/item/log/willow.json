@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/willow",
+    "parent": "arboretum:block/arboriculture/log/willow",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

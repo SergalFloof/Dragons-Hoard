@@ -1,6 +1,6 @@
 {
-  "parent": "forestry:block/hedge/center_base",
+  "parent": "arboretum:block/hedge/center_base",
   "textures": {
-    "leaf": "forestry:block/leaves/conifers.plain"
+    "leaf": "arboretum:block/leaves/conifers.plain"
   }
 }

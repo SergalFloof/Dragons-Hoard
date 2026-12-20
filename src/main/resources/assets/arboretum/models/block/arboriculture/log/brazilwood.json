@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/brazilwood_trunk",
-    "side": "forestry:block/logs/brazilwood_bark"
+    "end": "arboretum:block/logs/brazilwood_trunk",
+    "side": "arboretum:block/logs/brazilwood_bark"
   }
 }

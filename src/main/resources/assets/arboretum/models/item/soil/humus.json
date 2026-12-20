@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/soil/humus",
+    "parent": "arboretum:block/soil/humus",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/slab_half",
+    "parent": "arboretum:block/arboriculture/slab_half",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

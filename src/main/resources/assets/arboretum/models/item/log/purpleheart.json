@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/purpleheart",
+    "parent": "arboretum:block/arboriculture/log/purpleheart",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

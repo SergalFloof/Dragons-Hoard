@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/doors/plum"
+        "layer0": "arboretum:item/doors/plum"
     },
     "display": {
         "thirdperson_righthand": {

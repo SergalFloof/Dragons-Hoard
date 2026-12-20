@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/soil/bog",
+    "parent": "arboretum:block/soil/bog",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

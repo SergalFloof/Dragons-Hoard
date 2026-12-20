@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/storage/bronze",
+    "parent": "arboretum:block/storage/bronze",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

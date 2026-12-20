@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/cedar"
+      "model": "arboretum:block/arboriculture/log/cedar"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/cedar",
+      "model": "arboretum:block/arboriculture/log/cedar",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/cedar",
+      "model": "arboretum:block/arboriculture/log/cedar",
       "x": 90,
       "y": 90
     }

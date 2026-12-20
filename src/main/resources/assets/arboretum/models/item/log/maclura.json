@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/maclura",
+    "parent": "arboretum:block/arboriculture/log/maclura",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

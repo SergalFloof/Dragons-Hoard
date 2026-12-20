@@ -3,7 +3,7 @@
   "loader": "forge:fluid_container",
   "fluid": "minecraft:empty",
   "textures": {
-    "base": "forestry:item/glassware/coupe.glass",
-    "fluid": "forestry:item/glassware/coupe.contents"
+    "base": "arboretum:item/glassware/coupe.glass",
+    "fluid": "arboretum:item/glassware/coupe.contents"
   }
 }

@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/cinnamon",
+    "parent": "arboretum:block/arboriculture/log/cinnamon",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

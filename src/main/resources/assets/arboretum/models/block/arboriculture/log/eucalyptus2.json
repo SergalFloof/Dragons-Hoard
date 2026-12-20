@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/eucalyptus2_trunk",
-    "side": "forestry:block/logs/eucalyptus2_bark"
+    "end": "arboretum:block/logs/eucalyptus2_trunk",
+    "side": "arboretum:block/logs/eucalyptus2_bark"
   }
 }

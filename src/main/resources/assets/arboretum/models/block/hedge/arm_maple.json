@@ -1,6 +1,6 @@
 {
-  "parent": "forestry:block/hedge/arm_base",
+  "parent": "arboretum:block/hedge/arm_base",
   "textures": {
-    "leaf": "forestry:block/leaves/maple.plain"
+    "leaf": "arboretum:block/leaves/maple.plain"
   }
 }

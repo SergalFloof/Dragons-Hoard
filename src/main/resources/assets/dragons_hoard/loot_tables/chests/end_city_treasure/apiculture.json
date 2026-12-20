@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "item",
-          "name": "forestry:ambrosia",
+          "name": "arboretum:ambrosia",
           "functions": [
             {
               "function": "set_count",
@@ -31,7 +31,7 @@
         {
           "type": "item",
           "entryName": "bee_steadfast_drone",
-          "name": "forestry:bee_drone_ge",
+          "name": "arboretum:bee_drone_ge",
           "functions": [
             {
               "function": "set_species_nbt",
@@ -50,7 +50,7 @@
         {
           "type": "item",
           "entryName": "bee_steadfast_princess",
-          "name": "forestry:bee_princess_ge",
+          "name": "arboretum:bee_princess_ge",
           "functions": [
             {
               "function": "set_species_nbt",
@@ -62,7 +62,7 @@
         {
           "type": "item",
           "entryName": "bee_ended_drone",
-          "name": "forestry:bee_drone_ge",
+          "name": "arboretum:bee_drone_ge",
           "functions": [
             {
               "function": "set_species_nbt",

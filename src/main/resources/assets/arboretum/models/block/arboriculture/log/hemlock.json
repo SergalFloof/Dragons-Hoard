@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/hemlock_trunk",
-    "side": "forestry:block/logs/hemlock_bark"
+    "end": "arboretum:block/logs/hemlock_trunk",
+    "side": "arboretum:block/logs/hemlock_bark"
   }
 }

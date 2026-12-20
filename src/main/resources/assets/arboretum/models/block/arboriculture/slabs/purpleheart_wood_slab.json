@@ -1,9 +1,9 @@
 {
   "parent": "block/slab",
   "textures": {
-    "particle": "forestry:block/wood/planks.purpleheart",
-    "side": "forestry:block/wood/planks.purpleheart",
-    "top": "forestry:block/wood/planks.purpleheart",
-    "bottom": "forestry:block/wood/planks.purpleheart"
+    "particle": "arboretum:block/wood/planks.purpleheart",
+    "side": "arboretum:block/wood/planks.purpleheart",
+    "top": "arboretum:block/wood/planks.purpleheart",
+    "bottom": "arboretum:block/wood/planks.purpleheart"
   }
 }

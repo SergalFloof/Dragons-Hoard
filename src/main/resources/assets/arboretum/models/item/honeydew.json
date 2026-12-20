@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/honeydew"
+        "layer0": "arboretum:item/honeydew"
     },
     "display": {
         "thirdperson_righthand": {

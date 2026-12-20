@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/backpacks/normal.cloth",
-		"layer1": "forestry:item/backpacks/normal.outline"
+        "layer0": "arboretum:item/backpacks/normal.cloth",
+		"layer1": "arboretum:item/backpacks/normal.outline"
     }
 }

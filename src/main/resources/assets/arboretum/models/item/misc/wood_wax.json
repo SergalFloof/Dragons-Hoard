@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forestry:item/misc/wood_wax"
+    "layer0": "arboretum:item/misc/wood_wax"
   }
 }

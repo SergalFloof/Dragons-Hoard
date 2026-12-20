@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "forestry:block/wood/planks.apple"
+    "all": "arboretum:block/wood/planks.apple"
   }
 }

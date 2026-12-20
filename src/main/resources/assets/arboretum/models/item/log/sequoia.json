@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/sequoia",
+    "parent": "arboretum:block/arboriculture/log/sequoia",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

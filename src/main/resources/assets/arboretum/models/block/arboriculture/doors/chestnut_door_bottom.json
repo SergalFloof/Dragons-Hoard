@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/chestnut_lower",
-    "bottom": "forestry:block/doors/chestnut_lower",
-    "top": "forestry:block/doors/chestnut_upper"
+    "particle": "arboretum:block/doors/chestnut_lower",
+    "bottom": "arboretum:block/doors/chestnut_lower",
+    "top": "arboretum:block/doors/chestnut_upper"
   },
   "elements": [
     {

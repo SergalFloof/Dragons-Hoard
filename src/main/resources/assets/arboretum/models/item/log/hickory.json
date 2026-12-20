@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/hickory",
+    "parent": "arboretum:block/arboriculture/log/hickory",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/locust_trunk",
-    "side": "forestry:block/logs/locust_bark"
+    "end": "arboretum:block/logs/locust_trunk",
+    "side": "arboretum:block/logs/locust_bark"
   }
 }

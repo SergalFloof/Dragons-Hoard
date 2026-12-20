@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/doors/pine"
+        "layer0": "arboretum:item/doors/pine"
     },
     "display": {
         "thirdperson_righthand": {

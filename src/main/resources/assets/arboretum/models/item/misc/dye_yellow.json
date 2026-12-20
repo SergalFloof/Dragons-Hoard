@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/misc/dye_yellow"
+    "layer0": "arboretum:item/misc/dye_yellow"
   }
 }

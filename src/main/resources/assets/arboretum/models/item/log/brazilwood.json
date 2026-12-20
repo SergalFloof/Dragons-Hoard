@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/brazilwood",
+    "parent": "arboretum:block/arboriculture/log/brazilwood",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

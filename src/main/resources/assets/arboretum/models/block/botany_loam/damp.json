@@ -1,7 +1,7 @@
 {
-  "parent": "forestry:block/soil",
+  "parent": "arboretum:block/soil",
   "textures": {
-    "top": "forestry:block/soil/loam.neutral.damp.0",
-    "side": "forestry:block/soil/loam.neutral.damp.1"
+    "top": "arboretum:block/soil/loam.neutral.damp.0",
+    "side": "arboretum:block/soil/loam.neutral.damp.1"
   }
 }

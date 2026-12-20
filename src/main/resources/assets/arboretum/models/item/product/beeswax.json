@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/beeswax",
+    "parent": "arboretum:block/beeswax",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

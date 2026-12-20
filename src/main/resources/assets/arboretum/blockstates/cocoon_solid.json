@@ -1,10 +1,10 @@
 {
     "variants": {
-        "age=0,cocoon=default": { "model": "forestry:block/cocoon_early" },
-        "age=1,cocoon=default": { "model": "forestry:block/cocoon_middle" },
-        "age=2,cocoon=default": { "model": "forestry:block/cocoon_late" },
-        "age=0,cocoon=silk": { "model": "forestry:block/cocoon_early" },
-        "age=1,cocoon=silk": { "model": "forestry:block/cocoon_middle" },
-        "age=2,cocoon=silk": { "model": "forestry:block/cocoon_silk_late" }
+        "age=0,cocoon=default": { "model": "arboretum:block/cocoon_early" },
+        "age=1,cocoon=default": { "model": "arboretum:block/cocoon_middle" },
+        "age=2,cocoon=default": { "model": "arboretum:block/cocoon_late" },
+        "age=0,cocoon=silk": { "model": "arboretum:block/cocoon_early" },
+        "age=1,cocoon=silk": { "model": "arboretum:block/cocoon_middle" },
+        "age=2,cocoon=silk": { "model": "arboretum:block/cocoon_silk_late" }
     }
 }

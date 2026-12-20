@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/eucalyptus2",
+    "parent": "arboretum:block/arboriculture/log/eucalyptus2",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

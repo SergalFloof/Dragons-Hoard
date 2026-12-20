@@ -1,8 +1,8 @@
 {
     "variants": {
-        "resource=apatite": { "model": "forestry:block/storage/apatite" },
-        "resource=copper": { "model": "forestry:block/storage/copper" },
-        "resource=tin": { "model": "forestry:block/storage/tin" },
-        "resource=bronze": { "model": "forestry:block/storage/bronze" }
+        "resource=apatite": { "model": "arboretum:block/storage/apatite" },
+        "resource=copper": { "model": "arboretum:block/storage/copper" },
+        "resource=tin": { "model": "arboretum:block/storage/tin" },
+        "resource=bronze": { "model": "arboretum:block/storage/bronze" }
     }
 }

@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/padauk_lower",
-    "bottom": "forestry:block/doors/padauk_lower",
-    "top": "forestry:block/doors/padauk_upper"
+    "particle": "arboretum:block/doors/padauk_lower",
+    "bottom": "arboretum:block/doors/padauk_lower",
+    "top": "arboretum:block/doors/padauk_upper"
   },
   "elements": [
     {

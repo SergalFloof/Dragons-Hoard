@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/rowan",
+    "parent": "arboretum:block/arboriculture/log/rowan",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "forestry:block/storage/apatite" }
+        "": { "model": "arboretum:block/storage/apatite" }
     }
 }

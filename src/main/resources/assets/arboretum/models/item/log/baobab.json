@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/baobab",
+    "parent": "arboretum:block/arboriculture/log/baobab",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,7 +1,7 @@
 {
   "parent": "block/template_fence_gate",
   "textures": {
-    "particle": "forestry:block/wood/planks.oak",
-    "texture": "forestry:block/wood/planks.oak"
+    "particle": "arboretum:block/wood/planks.oak",
+    "texture": "arboretum:block/wood/planks.oak"
   }
 }

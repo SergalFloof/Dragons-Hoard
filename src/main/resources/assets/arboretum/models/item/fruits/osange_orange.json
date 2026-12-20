@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/fruits/osange_orange"
+    "layer0": "arboretum:item/fruits/osange_orange"
   }
 }

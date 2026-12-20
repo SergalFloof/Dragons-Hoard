@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/yew",
+    "parent": "arboretum:block/arboriculture/log/yew",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

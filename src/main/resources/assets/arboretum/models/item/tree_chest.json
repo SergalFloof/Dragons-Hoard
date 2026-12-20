@@ -1,7 +1,7 @@
 {
     "textures": {
-        "particle": "forestry:block/arb_chest.0",
-        "all": "forestry:block/arbchest"
+        "particle": "arboretum:block/arb_chest.0",
+        "all": "arboretum:block/arbchest"
     },
     "elements": [
         {

@@ -1,7 +1,7 @@
 {
-  "parent": "forestry:block/arboriculture/fence_post",
+  "parent": "arboretum:block/arboriculture/fence_post",
   "textures": {
-    "particle": "forestry:block/wood/planks.cedar",
-    "texture": "forestry:block/wood/planks.cedar"
+    "particle": "arboretum:block/wood/planks.cedar",
+    "texture": "arboretum:block/wood/planks.cedar"
   }
 }

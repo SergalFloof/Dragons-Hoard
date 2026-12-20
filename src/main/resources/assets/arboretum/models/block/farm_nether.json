@@ -1,7 +1,7 @@
 {
-	"parent": "forestry:block/farm_parent",
+	"parent": "arboretum:block/farm_parent",
 	"textures": {
-		"particle": "forestry:block/farm_nether_particle",
-		"farm": "forestry:block/farm_nether"
+		"particle": "arboretum:block/farm_nether_particle",
+		"farm": "arboretum:block/farm_nether"
 	}
 }

@@ -1,9 +1,9 @@
 {
   "parent": "block/block",
   "textures": {
-    "particle": "forestry:block/bee_combs.0",
-    "texture": "forestry:block/bee_combs.0",
-    "overlay": "forestry:block/bee_combs.1"
+    "particle": "arboretum:block/bee_combs.0",
+    "texture": "arboretum:block/bee_combs.0",
+    "overlay": "arboretum:block/bee_combs.1"
   },
   "elements": [
     {

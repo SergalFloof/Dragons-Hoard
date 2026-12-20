@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/doors/cocobolo"
+    "layer0": "arboretum:item/doors/cocobolo"
   },
   "display": {
     "gui": {

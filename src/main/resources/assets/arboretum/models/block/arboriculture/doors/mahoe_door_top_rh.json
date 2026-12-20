@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/mahoe_upper",
-    "bottom": "forestry:block/doors/mahoe_lower",
-    "top": "forestry:block/doors/mahoe_upper"
+    "particle": "arboretum:block/doors/mahoe_upper",
+    "bottom": "arboretum:block/doors/mahoe_lower",
+    "top": "arboretum:block/doors/mahoe_upper"
   },
   "elements": [
     {

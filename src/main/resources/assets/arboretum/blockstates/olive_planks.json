@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/olive_planks"
+      "model": "arboretum:block/olive_planks"
     }
   }
 }

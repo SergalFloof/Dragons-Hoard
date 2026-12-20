@@ -1,44 +1,44 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/powder_ash"
+    "layer0": "arboretum:item/powder_ash"
   },
   "overrides": [
     {
       "predicate": {
-        "forestry:botany_misc": 0.5
+        "arboretum:botany_misc": 0.5
       },
-      "model": "forestry:item/misc/powder_pulp"
+      "model": "arboretum:item/misc/powder_pulp"
     },
     {
       "predicate": {
-        "forestry:botany_misc": 1.5
+        "arboretum:botany_misc": 1.5
       },
-      "model": "forestry:item/misc/powder_mulch"
+      "model": "arboretum:item/misc/powder_mulch"
     },
     {
       "predicate": {
-        "forestry:botany_misc": 2.5
+        "arboretum:botany_misc": 2.5
       },
-      "model": "forestry:item/misc/powder_sulphur"
+      "model": "arboretum:item/misc/powder_sulphur"
     },
     {
       "predicate": {
-        "forestry:botany_misc": 3.5
+        "arboretum:botany_misc": 3.5
       },
-      "model": "forestry:item/misc/powder_fertiliser"
+      "model": "arboretum:item/misc/powder_fertiliser"
     },
     {
       "predicate": {
-        "forestry:botany_misc": 4.5
+        "arboretum:botany_misc": 4.5
       },
-      "model": "forestry:item/misc/powder_compost"
+      "model": "arboretum:item/misc/powder_compost"
     },
     {
       "predicate": {
-        "forestry:botany_misc": 6.5
+        "arboretum:botany_misc": 6.5
       },
-      "model": "forestry:item/misc/weedkiller"
+      "model": "arboretum:item/misc/weedkiller"
     }
   ]
 }

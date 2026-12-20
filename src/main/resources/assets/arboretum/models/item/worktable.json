@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/worktable",
+    "parent": "arboretum:block/worktable",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/ores/apatite",
+    "parent": "arboretum:block/ores/apatite",
     "display": {
         "thirdperson": {
             "rotation": [ 10, -45, 170 ],

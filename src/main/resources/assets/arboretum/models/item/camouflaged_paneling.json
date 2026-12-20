@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/camouflaged_paneling"
+        "layer0": "arboretum:item/camouflaged_paneling"
     },
     "display": {
         "thirdperson_righthand": {

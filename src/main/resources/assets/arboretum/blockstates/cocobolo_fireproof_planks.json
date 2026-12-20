@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/cocobolo_planks"
+      "model": "arboretum:block/cocobolo_planks"
     }
   }
 }

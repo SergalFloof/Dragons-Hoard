@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/apiculture/alveary_rain_shield",
+  "parent": "arboretum:block/apiculture/alveary_rain_shield",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/willow_planks"
+      "model": "arboretum:block/willow_planks"
     }
   }
 }

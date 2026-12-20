@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/olive",
+    "parent": "arboretum:block/arboriculture/log/olive",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

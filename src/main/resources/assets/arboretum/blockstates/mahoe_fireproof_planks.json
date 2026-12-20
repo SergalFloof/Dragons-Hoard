@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/mahoe_planks"
+      "model": "arboretum:block/mahoe_planks"
     }
   }
 }

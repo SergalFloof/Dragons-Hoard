@@ -1,7 +1,7 @@
 {
   "parent": "block/cube_all",
   "textures": {
-    "particle": "forestry:block/wood/planks.ipe",
-    "all": "forestry:block/wood/planks.ipe"
+    "particle": "arboretum:block/wood/planks.ipe",
+    "all": "arboretum:block/wood/planks.ipe"
   }
 }

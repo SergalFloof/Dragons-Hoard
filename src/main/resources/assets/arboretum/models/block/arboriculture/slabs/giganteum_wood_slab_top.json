@@ -1,9 +1,9 @@
 {
   "parent": "block/slab_top",
   "textures": {
-    "particle": "forestry:block/wood/planks.giganteum",
-    "side": "forestry:block/wood/planks.giganteum",
-    "top": "forestry:block/wood/planks.giganteum",
-    "bottom": "forestry:block/wood/planks.giganteum"
+    "particle": "arboretum:block/wood/planks.giganteum",
+    "side": "arboretum:block/wood/planks.giganteum",
+    "top": "arboretum:block/wood/planks.giganteum",
+    "bottom": "arboretum:block/wood/planks.giganteum"
   }
 }

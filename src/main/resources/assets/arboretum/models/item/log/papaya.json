@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/papaya",
+    "parent": "arboretum:block/arboriculture/log/papaya",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

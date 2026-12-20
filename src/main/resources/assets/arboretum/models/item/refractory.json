@@ -1,8 +1,8 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/liquids/refractory.bottle",
-        "layer1": "forestry:item/liquids/refractory.contents"
+        "layer0": "arboretum:item/liquids/refractory.bottle",
+        "layer1": "arboretum:item/liquids/refractory.contents"
     },
     "elements": [
         {

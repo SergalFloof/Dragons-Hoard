@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/beehives/swarm",
+    "parent": "arboretum:block/beehives/swarm",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/hornbeam",
+    "parent": "arboretum:block/arboriculture/log/hornbeam",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

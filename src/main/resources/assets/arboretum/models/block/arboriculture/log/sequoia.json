@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/legacy/sequoia_trunk",
-    "side": "forestry:block/logs/legacy/sequoia_bark"
+    "end": "arboretum:block/logs/legacy/sequoia_trunk",
+    "side": "arboretum:block/logs/legacy/sequoia_bark"
   }
 }

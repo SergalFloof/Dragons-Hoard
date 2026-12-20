@@ -1,98 +1,98 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forestry:item/glassware/beermug"
+    "layer0": "arboretum:item/glassware/beermug"
   },
   "overrides": [
     {
       "predicate": {
-        "forestry:glassware": 0
+        "arboretum:glassware": 0
       },
-      "model": "forestry:item/glassware/beermug"
+      "model": "arboretum:item/glassware/beermug"
     },
     {
       "predicate": {
-        "forestry:glassware": 1
+        "arboretum:glassware": 1
       },
-      "model": "forestry:item/glassware/pint"
+      "model": "arboretum:item/glassware/pint"
     },
     {
       "predicate": {
-        "forestry:glassware": 2
+        "arboretum:glassware": 2
       },
-      "model": "forestry:item/glassware/snifter"
+      "model": "arboretum:item/glassware/snifter"
     },
     {
       "predicate": {
-        "forestry:glassware": 3
+        "arboretum:glassware": 3
       },
-      "model": "forestry:item/glassware/flute"
+      "model": "arboretum:item/glassware/flute"
     },
     {
       "predicate": {
-        "forestry:glassware": 4
+        "arboretum:glassware": 4
       },
-      "model": "forestry:item/glassware/cocktail"
+      "model": "arboretum:item/glassware/cocktail"
     },
     {
       "predicate": {
-        "forestry:glassware": 5
+        "arboretum:glassware": 5
       },
-      "model": "forestry:item/glassware/cordial"
+      "model": "arboretum:item/glassware/cordial"
     },
     {
       "predicate": {
-        "forestry:glassware": 6
+        "arboretum:glassware": 6
       },
-      "model": "forestry:item/glassware/collins"
+      "model": "arboretum:item/glassware/collins"
     },
     {
       "predicate": {
-        "forestry:glassware": 7
+        "arboretum:glassware": 7
       },
-      "model": "forestry:item/glassware/highball"
+      "model": "arboretum:item/glassware/highball"
     },
     {
       "predicate": {
-        "forestry:glassware": 8
+        "arboretum:glassware": 8
       },
-      "model": "forestry:item/glassware/hurricane"
+      "model": "arboretum:item/glassware/hurricane"
     },
     {
       "predicate": {
-        "forestry:glassware": 9
+        "arboretum:glassware": 9
       },
-      "model": "forestry:item/glassware/margarita"
+      "model": "arboretum:item/glassware/margarita"
     },
     {
       "predicate": {
-        "forestry:glassware": 10
+        "arboretum:glassware": 10
       },
-      "model": "forestry:item/glassware/oldfashioned"
+      "model": "arboretum:item/glassware/oldfashioned"
     },
     {
       "predicate": {
-        "forestry:glassware": 11
+        "arboretum:glassware": 11
       },
-      "model": "forestry:item/glassware/wine"
+      "model": "arboretum:item/glassware/wine"
     },
     {
       "predicate": {
-        "forestry:glassware": 12
+        "arboretum:glassware": 12
       },
-      "model": "forestry:item/glassware/shot"
+      "model": "arboretum:item/glassware/shot"
     },
     {
       "predicate": {
-        "forestry:glassware": 13
+        "arboretum:glassware": 13
       },
-      "model": "forestry:item/glassware/sherry"
+      "model": "arboretum:item/glassware/sherry"
     },
     {
       "predicate": {
-        "forestry:glassware": 14
+        "arboretum:glassware": 14
       },
-      "model": "forestry:item/glassware/coupe"
+      "model": "arboretum:item/glassware/coupe"
     }
   ]
 }

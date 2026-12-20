@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/cedar",
+    "parent": "arboretum:block/arboriculture/log/cedar",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/integrated_cpu"
+        "layer0": "arboretum:item/integrated_cpu"
     }
 }

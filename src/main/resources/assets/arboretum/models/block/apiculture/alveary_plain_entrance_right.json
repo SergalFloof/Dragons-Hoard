@@ -1,12 +1,12 @@
 {
     "parent": "block/cube",
     "textures": {
-        "particle": "forestry:block/apiculture/alveary.right",
-        "down": "forestry:block/apiculture/alveary.bottom",
-        "up": "forestry:block/apiculture/alveary.bottom",
-        "north": "forestry:block/apiculture/alveary.left",
-        "east": "forestry:block/apiculture/alveary.right",
-        "south": "forestry:block/apiculture/alveary.left",
-        "west": "forestry:block/apiculture/alveary.right"
+        "particle": "arboretum:block/apiculture/alveary.right",
+        "down": "arboretum:block/apiculture/alveary.bottom",
+        "up": "arboretum:block/apiculture/alveary.bottom",
+        "north": "arboretum:block/apiculture/alveary.left",
+        "east": "arboretum:block/apiculture/alveary.right",
+        "south": "arboretum:block/apiculture/alveary.left",
+        "west": "arboretum:block/apiculture/alveary.right"
     }
 }

@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/larch_upper",
-    "bottom": "forestry:block/doors/larch_lower",
-    "top": "forestry:block/doors/larch_upper"
+    "particle": "arboretum:block/doors/larch_upper",
+    "bottom": "arboretum:block/doors/larch_lower",
+    "top": "arboretum:block/doors/larch_upper"
   },
   "elements": [
     {

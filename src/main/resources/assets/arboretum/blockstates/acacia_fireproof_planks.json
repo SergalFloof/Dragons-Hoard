@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/acacia_planks"
+      "model": "arboretum:block/acacia_planks"
     }
   }
 }

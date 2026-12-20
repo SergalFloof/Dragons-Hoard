@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/carpentry_hammer"
+    "layer0": "arboretum:item/carpentry_hammer"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:block/weeds_very_long"
+    "layer0": "arboretum:block/weeds_very_long"
   }
 }

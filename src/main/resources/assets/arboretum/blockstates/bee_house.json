@@ -1,8 +1,8 @@
 {
     "variants": {
-        "facing=north": { "model": "forestry:block/bee_house" },
-        "facing=east": { "model": "forestry:block/bee_house", "y": 90 },
-        "facing=south": { "model": "forestry:block/bee_house", "y": 180 },
-        "facing=west": { "model": "forestry:block/bee_house", "y": -90 }
+        "facing=north": { "model": "arboretum:block/bee_house" },
+        "facing=east": { "model": "arboretum:block/bee_house", "y": 90 },
+        "facing=south": { "model": "arboretum:block/bee_house", "y": 180 },
+        "facing=west": { "model": "arboretum:block/bee_house", "y": -90 }
     }
 }

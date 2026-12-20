@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/ffarm",
+    "parent": "arboretum:block/ffarm",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

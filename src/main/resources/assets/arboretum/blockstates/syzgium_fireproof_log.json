@@ -1,14 +1,14 @@
 {
   "variants": {
     "axis=y": {
-      "model": "forestry:block/arboriculture/log/syzgium"
+      "model": "arboretum:block/arboriculture/log/syzgium"
     },
     "axis=z": {
-      "model": "forestry:block/arboriculture/log/syzgium",
+      "model": "arboretum:block/arboriculture/log/syzgium",
       "x": 90
     },
     "axis=x": {
-      "model": "forestry:block/arboriculture/log/syzgium",
+      "model": "arboretum:block/arboriculture/log/syzgium",
       "x": 90,
       "y": 90
     }

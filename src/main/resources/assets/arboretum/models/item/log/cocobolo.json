@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/cocobolo",
+    "parent": "arboretum:block/arboriculture/log/cocobolo",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

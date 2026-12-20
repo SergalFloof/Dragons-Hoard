@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "forestry:block/storage/tin" }
+        "": { "model": "arboretum:block/storage/tin" }
     }
 }

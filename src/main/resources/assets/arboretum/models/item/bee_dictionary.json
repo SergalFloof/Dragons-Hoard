@@ -1,14 +1,14 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "forestry:item/apiarist_database"
+    "layer0": "arboretum:item/apiarist_database"
   },
   "overrides": [
     {
       "predicate": {
         "custom_model_data": 1
       },
-      "model": "forestry:item/dictionary_master"
+      "model": "arboretum:item/dictionary_master"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "parent": "forestry:block/machines/base_machine",
+  "parent": "arboretum:block/machines/base_machine",
   "textures": {
-    "base": "forestry:block/machines/moistener/base",
-    "product_tank": "forestry:block/machines/tank_empty",
-    "resource_tank": "forestry:block/machines/tank_empty",
-    "particle": "forestry:block/machines/moistener/particles"
+    "base": "arboretum:block/machines/moistener/base",
+    "product_tank": "arboretum:block/machines/tank_empty",
+    "resource_tank": "arboretum:block/machines/tank_empty",
+    "particle": "arboretum:block/machines/moistener/particles"
   }
 }

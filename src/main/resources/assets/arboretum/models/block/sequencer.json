@@ -1,6 +1,6 @@
 {
-  "parent": "forestry:block/genetics_machine_base",
+  "parent": "arboretum:block/genetics_machine_base",
   "textures": {
-    "all": "forestry:block/sequencer"
+    "all": "arboretum:block/sequencer"
   }
 }

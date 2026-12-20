@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "forestry:item/silk_wisp"
+        "layer0": "arboretum:item/silk_wisp"
     }
 }

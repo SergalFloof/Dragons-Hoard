@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/hemlock",
+    "parent": "arboretum:block/arboriculture/log/hemlock",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

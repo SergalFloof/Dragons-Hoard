@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "forestry:block/doors/citrus_lower",
-    "bottom": "forestry:block/doors/citrus_lower",
-    "top": "forestry:block/doors/citrus_upper"
+    "particle": "arboretum:block/doors/citrus_lower",
+    "bottom": "arboretum:block/doors/citrus_lower",
+    "top": "arboretum:block/doors/citrus_upper"
   },
   "elements": [
     {

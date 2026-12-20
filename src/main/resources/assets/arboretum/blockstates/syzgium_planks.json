@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/syzgium_planks"
+      "model": "arboretum:block/syzgium_planks"
     }
   }
 }

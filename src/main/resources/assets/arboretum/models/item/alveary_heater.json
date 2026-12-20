@@ -1,5 +1,5 @@
 {
-  "parent": "forestry:block/apiculture/alveary_heater_off",
+  "parent": "arboretum:block/apiculture/alveary_heater_off",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

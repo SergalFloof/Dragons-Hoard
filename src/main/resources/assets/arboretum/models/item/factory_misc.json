@@ -1,74 +1,74 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forestry:item/misc/sawdust"
+    "layer0": "arboretum:item/misc/sawdust"
   },
   "overrides": [
     {
       "predicate": {
-        "forestry:misc_variant": 0.5
+        "arboretum:misc_variant": 0.5
       },
-      "model": "forestry:item/misc/bark"
+      "model": "arboretum:item/misc/bark"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 1.5
+        "arboretum:misc_variant": 1.5
       },
-      "model": "forestry:item/misc/proven_gear"
+      "model": "arboretum:item/misc/proven_gear"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 2.5
+        "arboretum:misc_variant": 2.5
       },
-      "model": "forestry:item/misc/yeast"
+      "model": "arboretum:item/misc/yeast"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 3.5
+        "arboretum:misc_variant": 3.5
       },
-      "model": "forestry:item/misc/wood_wax"
+      "model": "arboretum:item/misc/wood_wax"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 4.5
+        "arboretum:misc_variant": 4.5
       },
-      "model": "forestry:item/misc/yeast_lager"
+      "model": "arboretum:item/misc/yeast_lager"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 5.5
+        "arboretum:misc_variant": 5.5
       },
-      "model": "forestry:item/misc/grain_wheat"
+      "model": "arboretum:item/misc/grain_wheat"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 6.5
+        "arboretum:misc_variant": 6.5
       },
-      "model": "forestry:item/misc/grain_barley"
+      "model": "arboretum:item/misc/grain_barley"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 7.5
+        "arboretum:misc_variant": 7.5
       },
-      "model": "forestry:item/misc/grain_rye"
+      "model": "arboretum:item/misc/grain_rye"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 8.5
+        "arboretum:misc_variant": 8.5
       },
-      "model": "forestry:item/misc/grain_corn"
+      "model": "arboretum:item/misc/grain_corn"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 9.5
+        "arboretum:misc_variant": 9.5
       },
-      "model": "forestry:item/misc/grain_roasted"
+      "model": "arboretum:item/misc/grain_roasted"
     },
     {
       "predicate": {
-        "forestry:misc_variant": 10.5
+        "arboretum:misc_variant": 10.5
       },
-      "model": "forestry:item/misc/glass_fitting"
+      "model": "arboretum:item/misc/glass_fitting"
     }
   ]
 }

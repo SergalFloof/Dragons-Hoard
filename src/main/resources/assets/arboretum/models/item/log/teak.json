@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/teak",
+    "parent": "arboretum:block/arboriculture/log/teak",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

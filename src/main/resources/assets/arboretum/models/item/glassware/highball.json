@@ -3,7 +3,7 @@
   "loader": "forge:fluid_container",
   "fluid": "minecraft:empty",
   "textures": {
-    "base": "forestry:item/glassware/highball.glass",
-    "fluid": "forestry:item/glassware/highball.contents"
+    "base": "arboretum:item/glassware/highball.glass",
+    "fluid": "arboretum:item/glassware/highball.contents"
   }
 }

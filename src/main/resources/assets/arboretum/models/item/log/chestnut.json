@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/chestnut",
+    "parent": "arboretum:block/arboriculture/log/chestnut",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

@@ -1,8 +1,8 @@
 
 {
   "variants": {
-    "type=bottom": { "model": "forestry:block/arboriculture/slab_half" },
-    "type=top": { "model": "forestry:block/arboriculture/slab_upper" },
-    "type=double": { "model": "forestry:block/arboriculture/slab_double" }
+    "type=bottom": { "model": "arboretum:block/arboriculture/slab_half" },
+    "type=top": { "model": "arboretum:block/arboriculture/slab_upper" },
+    "type=double": { "model": "arboretum:block/arboriculture/slab_double" }
   }
 }

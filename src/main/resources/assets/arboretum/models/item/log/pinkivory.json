@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/pinkivory",
+    "parent": "arboretum:block/arboriculture/log/pinkivory",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

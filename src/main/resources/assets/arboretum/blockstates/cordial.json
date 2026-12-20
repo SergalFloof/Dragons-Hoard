@@ -4,8 +4,8 @@
         "inventory": {
             "model": "forge:forgebucket",
             "textures": {
-                "base": "forestry:item/glassware/cordial.glass",
-                "fluid": "forestry:item/glassware/cordial.contents"
+                "base": "arboretum:item/glassware/cordial.glass",
+                "fluid": "arboretum:item/glassware/cordial.contents"
             },
             "transform": "forge:default-item"
         }

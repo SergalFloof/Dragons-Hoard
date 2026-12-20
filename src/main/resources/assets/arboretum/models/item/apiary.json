@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/apiary",
+    "parent": "arboretum:block/apiary",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

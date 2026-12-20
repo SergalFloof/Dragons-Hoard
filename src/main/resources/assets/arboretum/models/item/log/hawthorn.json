@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/hawthorn",
+    "parent": "arboretum:block/arboriculture/log/hawthorn",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

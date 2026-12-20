@@ -1,5 +1,5 @@
 {
-    "parent": "forestry:block/arboriculture/log/zebrawood",
+    "parent": "arboretum:block/arboriculture/log/zebrawood",
     "display": {
         "thirdperson_righthand": {
             "rotation": [

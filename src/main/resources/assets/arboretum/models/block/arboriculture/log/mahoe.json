@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "forestry:block/logs/legacy/mahoe_trunk",
-    "side": "forestry:block/logs/legacy/mahoe_bark"
+    "end": "arboretum:block/logs/legacy/mahoe_trunk",
+    "side": "arboretum:block/logs/legacy/mahoe_bark"
   }
 }

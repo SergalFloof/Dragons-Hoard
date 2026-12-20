@@ -1,10 +1,10 @@
 {
     "parent": "item/generated",
 	"textures": {
-        "layer0":"forestry:item/machines/serum.glass",
-        "layer1":"forestry:item/machines/serum.cap",
-        "layer2":"forestry:item/machines/serum.edges",
-        "layer3":"forestry:item/machines/serum.dna"
+        "layer0":"arboretum:item/machines/serum.glass",
+        "layer1":"arboretum:item/machines/serum.cap",
+        "layer2":"arboretum:item/machines/serum.edges",
+        "layer3":"arboretum:item/machines/serum.dna"
       },
     "display": {
         "thirdperson": {
