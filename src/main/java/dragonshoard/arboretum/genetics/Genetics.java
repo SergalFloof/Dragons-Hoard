@@ -68,7 +68,7 @@ public class Genetics extends BlankModuleContainer {
 
         // Register Genetics machine settings before any machine block entity
         // can construct its logic and read these values.
-        ConfigHandler geneticsConfig = new ConfigHandler("forestry/genetics/main.toml");
+        ConfigHandler geneticsConfig = new ConfigHandler("arboretum/genetics/main.toml");
         geneticsConfig.addConfigurable(new ConfigurationMain());
         geneticsConfig.register();
 
