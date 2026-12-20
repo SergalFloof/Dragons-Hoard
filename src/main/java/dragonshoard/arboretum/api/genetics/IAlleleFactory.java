@@ -9,7 +9,7 @@ import net.minecraft.core.Vec3i;
  * UID is created like this:
  * modId + '.' + category + WordUtils.capitalize(valueName);
  * For Example:
- * modId:forestry, category:height, valueName:smallest => dragonshoard.arboretum.heightSmallest
+ * modId:arboretum, category:height, valueName:smallest => dragonshoard.arboretum.heightSmallest
  * This is mainly for legacy compatibility and may change in future major versions.
  * <p>
  * <p>
