@@ -1,0 +1,55 @@
+package dragonshoard.arboretum.design.gui;
+
+import dragonshoard.arboretum.core.config.Constants;
+import dragonshoard.arboretum.core.machines.errors.EnumErrorType;
+import dragonshoard.arboretum.core.machines.errors.IErrorStateDefinition;
+import dragonshoard.arboretum.core.machines.errors.MachineErrorCode;
+import dragonshoard.core.util.Translator;
+import net.minecraft.resources.ResourceLocation;
+
+import javax.annotation.Nullable;
+
+public enum DesignErrorCode implements IErrorStateDefinition {
+	DESIGNER_NO_ADHESIVE("designer.no.adhesive", MachineErrorCode.NO_ITEM);
+
+	private final String name;
+	@Nullable
+	private final IErrorStateDefinition parent;
+	@Nullable
+	private final EnumErrorType type;
+
+	DesignErrorCode(String name, IErrorStateDefinition parent) {
+		this(name, parent, EnumErrorType.NONE);
+	}
+
+	DesignErrorCode(String name, IErrorStateDefinition parent, EnumErrorType type) {
+		this.name = name;
+		this.parent = parent;
+		this.type = type;
+	}
+
+	@Override
+	public String getUID() {
+	    return Constants.MOD_ID + ':' + name;
+	}
+
+	public String getDescription() {
+		return Translator.translateToLocal(new ResourceLocation(Constants.ASSETS, "errors." + name + ".desc"));
+	}
+
+	public String getName() {
+		if (parent != null) {
+			return parent.getName();
+		}
+		return Translator.translateToLocal(new ResourceLocation(Constants.ASSETS, "errors." + name + ".name"));
+	}
+
+	@Override
+	@Nullable
+	public EnumErrorType getType() {
+		if (parent != null) {
+			return parent.getType();
+		}
+		return type;
+	}
+}

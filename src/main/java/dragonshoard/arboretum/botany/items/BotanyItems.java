@@ -1,0 +1,54 @@
+package dragonshoard.arboretum.botany.items;
+
+
+import dragonshoard.arboretum.botany.modules.ModuleGardening;
+import dragonshoard.arboretum.core.items.IItemMiscProvider;
+import dragonshoard.core.util.Translator;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+import java.util.List;
+import java.util.Locale;
+
+public enum BotanyItems implements IItemMiscProvider {
+    POWDER_ASH,
+    POWDER_PULP,
+    POWDER_MULCH,
+    POWDER_SULPHUR,
+    POWDER_FERTILISER,
+    POWDER_COMPOST,
+    WEEDKILLER;
+
+    private final String name;
+
+    BotanyItems() {
+        name = name().toLowerCase(Locale.ROOT);
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void addInformation(List<String> tooltip) {
+        // No additional tooltip information for these Botany items.
+    }
+
+    @Override
+    public String getDisplayName(ItemStack stack) {
+        return Translator.translateToLocal("item.botany." + name + ".name");
+    }
+
+    @Override
+    public String getModelPath() {
+        return name;
+    }
+
+    @Override
+    public ItemStack get(int size) {
+        return ModuleGardening.misc.getStack(this, size);
+    }
+
+    @Override
+    public boolean isActive() {
+        return true;
+    }
+}

@@ -1,0 +1,38 @@
+package dragonshoard.arboretum.genetics.machine.incubator;
+
+import dragonshoard.arboretum.core.gui.minecraft.IMachineInformation;
+import dragonshoard.arboretum.core.machines.Machine;
+import dragonshoard.arboretum.core.machines.inventory.ComponentInventorySlots;
+import dragonshoard.arboretum.core.machines.inventory.ComponentTankContainer;
+import dragonshoard.arboretum.core.machines.inventory.InventorySlot;
+import dragonshoard.arboretum.core.machines.power.ComponentPowerReceptor;
+import dragonshoard.arboretum.genetics.core.GeneticsGUI;
+import dragonshoard.arboretum.genetics.machine.ComponentGeneticGUI;
+import dragonshoard.arboretum.genetics.machine.GeneticMachine;
+
+public class PackageIncubator extends GeneticMachine.PackageGeneticBase implements IMachineInformation {
+	public PackageIncubator() {
+		super("incubator", 16767313);
+	}
+
+	@Override
+	public void createMachine(final Machine machine) {
+		new ComponentGeneticGUI(machine, GeneticsGUI.INCUBATOR);
+		ComponentInventorySlots inventory = new ComponentInventorySlots(machine);
+		for (InventorySlot slot : inventory.addSlotArray(Incubator.SLOT_QUEUE, getSlotRL("input"))) {
+			slot.forbidExtraction();
+		}
+		InventorySlot slotIncubator = inventory.addSlot(Incubator.SLOT_INCUBATOR, getSlotRL("incubator"));
+		slotIncubator.forbidInteraction();
+		for (InventorySlot slot : inventory.addSlotArray(Incubator.SLOT_OUTPUT, getSlotRL("output"))) {
+			slot.setReadOnly();
+		}
+		new ComponentPowerReceptor(machine, 2000);
+		ComponentTankContainer tanks = new ComponentTankContainer(machine);
+		tanks.addTank(Incubator.TANK_INPUT, "input", 2000).forbidExtraction();
+		tanks.addTank(Incubator.TANK_OUTPUT, "output", 2000).setReadOnly();
+		new IncubatorLogic(machine);
+	}
+
+
+}

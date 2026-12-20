@@ -1,0 +1,56 @@
+package dragonshoard.arboretum.core.machines.errors;
+
+import dragonshoard.arboretum.core.config.Constants;
+import dragonshoard.core.util.Translator;
+
+import javax.annotation.Nullable;
+
+public enum MachineErrorCode implements IErrorStateDefinition {
+	UNKNOWN("unknown"),
+	NO_ITEM("no.item", EnumErrorType.ITEM),
+	NO_SPACE("no.space", EnumErrorType.ITEM),
+	NO_SPACE_TANK("no.space.tank", EnumErrorType.TANK),
+	INVALID_ITEM("invalid.item", EnumErrorType.ITEM),
+	INSUFFICIENT_POWER("insufficient.power", EnumErrorType.POWER),
+	TANK_FULL("tank.full", EnumErrorType.TANK),
+	TANK_EMPTY("tank.empty", EnumErrorType.TANK),
+	TANK_DIFFRENT_FLUID("tank.different", EnumErrorType.TANK),
+	INSUFFICIENT_LIQUID("insufficient.liquid", EnumErrorType.TANK),
+	NO_RECIPE("no.recipe"),
+	INVALID_RECIPE("invalid.recipe"),
+	
+	TASK_CANCELLED("task.cancelled"),
+	TASK_PAUSED("task.paused");
+
+
+	private final String name;
+	private final EnumErrorType type;
+
+	MachineErrorCode(String name) {
+		this(name, EnumErrorType.NONE);
+	}
+
+	MachineErrorCode(String name, EnumErrorType type) {
+		this.name = name;
+		this.type = type;
+	}
+
+	public String getDescription() {
+		return Translator.translateToLocal("forestry.errors." + name + ".desc");
+	}
+
+	public String getName() {
+		return Translator.translateToLocal("forestry.errors." + name + ".name");
+	}
+
+	@Override
+	public String getUID() {
+	    return Constants.MOD_ID + ':' + name;
+	}
+
+	@Override
+	@Nullable
+	public EnumErrorType getType() {
+		return type;
+	}
+}

@@ -1,0 +1,187 @@
+
+package dragonshoard.arboretum.core.utils;
+
+import java.util.Collections;
+import java.util.List;
+
+import dragonshoard.arboretum.factory.items.FactoryItems;
+import dragonshoard.arboretum.registration.ItemRegistration;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+public final class OreDictUtil {
+
+    private OreDictUtil() {
+    }
+
+    public static final String ORE_COPPER = "oreCopper";
+    public static final String ORE_TIN = "oreTin";
+    public static final String ORE_APATITE = "oreApatite";
+
+    public static final String BLOCK_APATITE = "blockApatite";
+    public static final String BLOCK_COPPER = "blockCopper";
+    public static final String BLOCK_TIN = "blockTin";
+    public static final String BLOCK_BRONZE = "blockBronze";
+    public static final String BLOCK_CHARCOAL = "blockCharcoal";
+    public static final String BLOCK_WOOL = "blockWool";
+    public static final String BLOCK_GLASS = "blockGlass";
+    public static final String BLOCK_CACTUS = "blockCactus";
+
+    public static final String GEM_APATITE = "gemApatite";
+    public static final String GEM_DIAMOND = "gemDiamond";
+    public static final String GEM_QUARTZ = "gemQuartz";
+
+    public static final String INGOT_COPPER = "ingotCopper";
+    public static final String INGOT_TIN = "ingotTin";
+    public static final String INGOT_BRONZE = "ingotBronze";
+    public static final String INGOT_GOLD = "ingotGold";
+    public static final String INGOT_IRON = "ingotIron";
+
+    public static final String GEAR_BRONZE = "gearBronze";
+    public static final String GEAR_COPPER = "gearCopper";
+    public static final String GEAR_TIN = "gearTin";
+    public static final String GEAR_STONE = "gearStone";
+
+    public static final String TREE_SAPLING = "treeSapling";
+    public static final String LOG_WOOD = "logWood";
+    public static final String PLANK_WOOD = "plankWood";
+    public static final String SLAB_WOOD = "slabWood";
+    public static final String FENCE_WOOD = "fenceWood";
+    public static final String FENCE_GATE_WOOD = "fenceGateWood";
+    public static final String STAIR_WOOD = "stairWood";
+    public static final String DOOR_WOOD = "doorWood";
+    public static final String TRAPDOOR_WOOD = "trapdoorWood";
+    public static final String TREE_LEAVES = "treeLeaves";
+
+    public static final String CRAFTING_TABLE_WOOD = "craftingTableWood";
+    public static final String PANE_GLASS = "paneGlass";
+    public static final String SAND = "sand";
+    public static final String STICK_WOOD = "stickWood";
+    public static final String STONE = "stone";
+    public static final String DIRT = "dirt";
+    public static final String CHEST_WOOD = "chestWood";
+    public static final String LEATHER = "leather";
+
+    public static final String BEE_COMB = "beeComb";
+    public static final String DROP_ROYAL_JELLY = "dropRoyalJelly";
+    public static final String DROP_HONEYDEW = "dropHoneydew";
+    public static final String ITEM_POLLEN = "itemPollen";
+    public static final String DROP_HONEY = "dropHoney";
+    public static final String ITEM_BEESWAX = "itemBeeswax";
+    public static final String CHARCOAL = "itemCharcoal";
+
+    public static final String DUST_ASH = "dustAsh";
+    public static final String DUST_REDSTONE = "dustRedstone";
+    public static final String BRICK_PEAT = "brickPeat";
+    public static final String PULP_WOOD = "pulpWood";
+
+    public static final String CROP_CHERRY = "cropCherry";
+    public static final String CROP_WALNUT = "cropWalnut";
+    public static final String CROP_CHESTNUT = "cropChestnut";
+    public static final String CROP_LEMON = "cropLemon";
+    public static final String CROP_PLUM = "cropPlum";
+    public static final String CROP_DATE = "cropDate";
+    public static final String CROP_PAPAYA = "cropPapaya";
+    public static final String CROP_WHEAT = "cropWheat";
+    public static final String CROP_POTATO = "cropPotato";
+    public static final String CROP_CARROT = "cropCarrot";
+    public static final String SUGARCANE = "sugarcane";
+    public static final String FRUIT_FORESTRY = "fruitForestry";
+
+    public static final String DYE_BLACK = "dyeBlack";
+    public static final String DYE_RED = "dyeRed";
+    public static final String DYE_GREEN = "dyeGreen";
+    public static final String DYE_BROWN = "dyeBrown";
+    public static final String DYE_BLUE = "dyeBlue";
+    public static final String DYE_PURPLE = "dyePurple";
+    public static final String DYE_CYAN = "dyeCyan";
+    public static final String DYE_LIGHT_GRAY = "dyeLightGray";
+    public static final String DYE_GRAY = "dyeGray";
+    public static final String DYE_PINK = "dyePink";
+    public static final String DYE_LIME = "dyeLime";
+    public static final String DYE_YELLOW = "dyeYellow";
+    public static final String DYE_LIGHT_BLUE = "dyeLightBlue";
+    public static final String DYE_MAGENTA = "dyeMagenta";
+    public static final String DYE_ORANGE = "dyeOrange";
+    public static final String DYE_WHITE = "dyeWhite";
+
+    public static final String SLIMEBALL = "slimeball";
+
+    // Binnie grain and crop names
+    public static final String GRAIN_BARLEY = "seedBarley";
+    public static final String GRAIN_WHEAT = "seedWheat";
+    public static final String GRAIN_RYE = "seedRye";
+    public static final String GRAIN_CORN = "seedCorn";
+    public static final String GRAIN_ROASTED = "seedRoasted";
+    public static final String HOPS = "cropHops";
+    
+    private static ItemStack getLegacyBreweryItem(String name) {
+        return switch (name) {
+            case GRAIN_BARLEY -> FactoryItems.GRAIN_BARLEY.get(1);
+            case GRAIN_WHEAT -> FactoryItems.GRAIN_WHEAT.get(1);
+            case GRAIN_RYE -> FactoryItems.GRAIN_RYE.get(1);
+            case GRAIN_CORN -> FactoryItems.GRAIN_CORN.get(1);
+            case GRAIN_ROASTED -> FactoryItems.GRAIN_ROASTED.get(1);
+            case HOPS -> new ItemStack(ItemRegistration.HOPS.get());
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    public static List<ItemStack> getOres(String tagName) {
+        ItemStack breweryItem = getLegacyBreweryItem(tagName);
+
+        if (!breweryItem.isEmpty()) {
+            return Collections.singletonList(breweryItem);
+        }
+
+        TagKey<Item> tag = getItemTag(tagName);
+
+        if (tag == null) {
+            return Collections.emptyList();
+        }
+
+        return BuiltInRegistries.ITEM.getTag(tag)
+                .map(namedTag -> namedTag.stream()
+                        .map(ItemStack::new)
+                        .toList())
+                .orElse(Collections.emptyList());
+    }
+
+    public static NonNullList<ItemStack> getOresList(String tagName) {
+        NonNullList<ItemStack> result = NonNullList.create();
+        result.addAll(getOres(tagName));
+        return result;
+    }
+
+    public static boolean hasOreName(ItemStack itemStack, String tagName) {
+        if (itemStack.isEmpty()) {
+            return false;
+        }
+
+        ItemStack breweryItem = getLegacyBreweryItem(tagName);
+
+        if (!breweryItem.isEmpty()) {
+            return itemStack.getItem() == breweryItem.getItem()
+                    && itemStack.getDamageValue()
+                    == breweryItem.getDamageValue();
+        }
+
+        TagKey<Item> tag = getItemTag(tagName);
+        return tag != null && itemStack.is(tag);
+    }
+
+    private static TagKey<Item> getItemTag(String tagName) {
+        ResourceLocation location = ResourceLocation.tryParse(tagName);
+
+        if (location == null) {
+            return null;
+        }
+
+        return TagKey.create(Registries.ITEM, location);
+    }
+}

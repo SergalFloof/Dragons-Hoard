@@ -1,0 +1,44 @@
+
+package dragonshoard.arboretum.factory.integration.jei.lumbermill;
+
+import dragonshoard.arboretum.factory.items.FactoryItems;
+import dragonshoard.arboretum.factory.machines.lumbermill.LumbermillLogic;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.fluids.FluidStack;
+
+public class LumbermillRecipeWrapper {
+
+    private static final FluidStack WATER = new FluidStack(
+            Fluids.WATER,
+            LumbermillLogic.WATER_PER_TICK * LumbermillLogic.PROCESS_LENGTH
+    );
+
+    private final ItemStack inputLog;
+    private final ItemStack outputPlanks;
+
+    public LumbermillRecipeWrapper(ItemStack inputLog, ItemStack outputPlanks) {
+        this.inputLog = inputLog;
+        this.outputPlanks = outputPlanks;
+    }
+
+    public ItemStack getInputLog() {
+        return inputLog;
+    }
+
+    public FluidStack getWater() {
+        return WATER.copy();
+    }
+
+    public ItemStack getBark() {
+        return FactoryItems.BARK.get(2);
+    }
+
+    public ItemStack getOutputPlanks() {
+        return outputPlanks;
+    }
+
+    public ItemStack getSawdust() {
+        return FactoryItems.SAWDUST.get(2);
+    }
+}

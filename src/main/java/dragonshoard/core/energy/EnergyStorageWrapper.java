@@ -1,7 +1,7 @@
 package dragonshoard.core.energy;
 
+import dragonshoard.arboretum.energy.EnergyManager;
 import net.minecraftforge.energy.IEnergyStorage;
-import dragonshoard.forestry.energy.EnergyManager;
 
 /**
  * Wraps an {@link EnergyManager} to provide restrictions on extraction of receiving of energy.

@@ -3,7 +3,7 @@ package dragonshoard.core.util;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 
-import dragonshoard.forestry.core.config.Constants;
+import dragonshoard.arboretum.core.config.Constants;
 
 public class Log {
 

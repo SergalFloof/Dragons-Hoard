@@ -1,0 +1,47 @@
+package dragonshoard.arboretum.database.gui;
+
+import dragonshoard.arboretum.core.gui.ContainerAnalyzerProvider;
+import dragonshoard.arboretum.core.gui.ContainerForestry;
+import dragonshoard.arboretum.core.gui.slots.SlotFilteredInventory;
+import dragonshoard.arboretum.database.tiles.TileDatabase;
+import dragonshoard.arboretum.registration.MenuRegistry;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
+
+public class ContainerDatabase extends ContainerAnalyzerProvider<TileDatabase> {
+
+    public ContainerDatabase(TileDatabase tileForestry, Inventory playerInventory) {
+        this(-1, playerInventory, tileForestry);
+    }
+
+    public ContainerDatabase(
+            int containerId,
+            Inventory playerInventory,
+            TileDatabase tileForestry
+    ) {
+        super(
+                MenuRegistry.DATABASE.get(),
+                containerId,
+                tileForestry,
+                playerInventory,
+                29,
+                120
+        );
+
+        addInventory(this, tileForestry);
+    }
+
+    private static void addInventory(ContainerForestry container, TileDatabase inventory) {
+        // Hidden slots used to synchronize the database inventory with the client.
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            container.addForestrySlot(
+                    new SlotFilteredInventory(inventory, i, -10000, -10000)
+            );
+        }
+    }
+
+    public IItemHandler getItemHandler() {
+        return new InvWrapper(tile.getInternalInventory());
+    }
+}

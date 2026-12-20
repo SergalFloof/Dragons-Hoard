@@ -2,8 +2,7 @@ package dragonshoard.core.util;
 
 import javax.annotation.Nullable;
 
-import dragonshoard.forestry.api.core.ForestryAPI;
-
+import dragonshoard.arboretum.api.core.ForestryAPI;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;

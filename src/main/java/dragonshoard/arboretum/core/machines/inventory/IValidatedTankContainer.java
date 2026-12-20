@@ -1,0 +1,9 @@
+package dragonshoard.arboretum.core.machines.inventory;
+
+import net.minecraftforge.fluids.FluidStack;
+
+public interface IValidatedTankContainer {
+	boolean isTankReadOnly(int index);
+
+	boolean isLiquidValidForTank(FluidStack liquid, int index);
+}

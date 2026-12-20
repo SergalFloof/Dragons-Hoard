@@ -1,0 +1,45 @@
+package dragonshoard.arboretum.core.gui.controls;
+
+
+import dragonshoard.arboretum.api.core.gui.IArea;
+import dragonshoard.arboretum.api.core.gui.IPoint;
+import dragonshoard.arboretum.api.core.gui.IWidget;
+import dragonshoard.arboretum.core.gui.controls.core.Control;
+import dragonshoard.arboretum.core.gui.controls.core.IControlValue;
+import dragonshoard.arboretum.core.gui.geometry.Area;
+import dragonshoard.arboretum.core.gui.geometry.Point;
+import dragonshoard.arboretum.core.gui.renderer.RenderUtil;
+import dragonshoard.core.client.gui.TextJustification;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+public class ControlText extends Control implements IControlValue<String> {
+	private String text;
+	private final TextJustification align;
+
+	public ControlText(final IWidget parent, final IPoint pos, final String text) {
+		this(parent, new Area(pos, new Point(500, 0)), text, TextJustification.TOP_LEFT);
+	}
+
+	public ControlText(final IWidget parent, final IArea area, final String text, final TextJustification align) {
+		super(parent, area.pos().xPos(), area.pos().yPos(), area.size().xPos(), area.size().yPos());
+		this.text = text;
+		this.align = align;
+	}
+
+	@Override
+	@OnlyIn(Dist.CLIENT)
+	public void onRenderBackground(int guiWidth, int guiHeight) {
+		RenderUtil.drawText(this.getArea(), this.align, this.text, this.getColor());
+	}
+
+	@Override
+	public String getValue() {
+		return this.text;
+	}
+
+	@Override
+	public void setValue(final String text) {
+		this.text = text;
+	}
+}

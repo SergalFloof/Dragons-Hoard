@@ -1,7 +1,7 @@
 package dragonshoard;
 
+import dragonshoard.arboretum.Forestry;
 import dragonshoard.computers.ComputerCraft;
-import dragonshoard.forestry.Forestry;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
