@@ -24,6 +24,40 @@ public class DyeCardRecipe extends CustomRecipe
         super(id, category);
     }
 
+    private boolean isCorrectCard(ItemStack stack)
+    {
+        String recipePath = getId().getPath();
+
+        if (recipePath.equals("dye_rfid_card"))
+        {
+            return stack.is(ItemRegistration.RFID_CARD.get());
+        }
+
+        if (recipePath.equals("dye_magnetic_card"))
+        {
+            return stack.is(ItemRegistration.MAGNETIC_CARD.get());
+        }
+
+        return false;
+    }
+
+    private ItemStack getCardResult()
+    {
+        String recipePath = getId().getPath();
+
+        if (recipePath.equals("dye_rfid_card"))
+        {
+            return new ItemStack(ItemRegistration.RFID_CARD.get());
+        }
+
+        if (recipePath.equals("dye_magnetic_card"))
+        {
+            return new ItemStack(ItemRegistration.MAGNETIC_CARD.get());
+        }
+
+        return ItemStack.EMPTY;
+    }
+
     @Override
     public boolean matches(CraftingContainer inventory, Level level)
     {
@@ -39,8 +73,7 @@ public class DyeCardRecipe extends CustomRecipe
                 continue;
             }
 
-            if (stack.is(ItemRegistration.RFID_CARD.get())
-                || stack.is(ItemRegistration.MAGNETIC_CARD.get()))
+            if (isCorrectCard(stack))
             {
                 if (++cards > 1)
                 {
@@ -81,8 +114,7 @@ public class DyeCardRecipe extends CustomRecipe
                 continue;
             }
 
-            if (stack.is(ItemRegistration.RFID_CARD.get())
-                || stack.is(ItemRegistration.MAGNETIC_CARD.get()))
+            if (isCorrectCard(stack))
             {
                 card = stack;
             }
@@ -99,6 +131,7 @@ public class DyeCardRecipe extends CustomRecipe
 
         ItemStack result = card.copy();
         ItemCard.setColor(result, dye.getDyeColor().getId());
+
         return result;
     }
 
@@ -111,7 +144,7 @@ public class DyeCardRecipe extends CustomRecipe
     @Override
     public ItemStack getResultItem(RegistryAccess registryAccess)
     {
-        return new ItemStack(ItemRegistration.RFID_CARD.get());
+        return getCardResult();
     }
 
     @Override
