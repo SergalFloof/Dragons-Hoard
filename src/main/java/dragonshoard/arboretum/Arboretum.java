@@ -138,9 +138,9 @@ import dragonshoard.arboretum.worktable.gui.GuiWorktable;
 import dragonshoard.core.util.Log;
 
 
-public class Forestry {
+public class Arboretum {
 
-	public static Forestry instance;
+	public static Arboretum instance;
 
 	public static final ManagerMachine MACHINE = new ManagerMachine();
 	public static final ManagerGenetics GENETICS = new ManagerGenetics();
@@ -155,7 +155,7 @@ public class Forestry {
 	private static PacketHandler packetHandler;
 
 
-	public Forestry(IEventBus modEventBus) {
+	public Arboretum(IEventBus modEventBus) {
 		instance = this;
 
 

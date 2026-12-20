@@ -1,6 +1,6 @@
 package dragonshoard;
 
-import dragonshoard.arboretum.Forestry;
+import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.ComputerCraft;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
@@ -46,7 +46,7 @@ public class DragonsHoard {
         CreativeTabs.register(modEventBus);
 
         // Initialize Forestry as part of Dragons Hoard.
-        new Forestry(modEventBus);
+        new Arboretum(modEventBus);
         
      // Initialize ComputerCraft as part of Dragons Hoard.
         new ComputerCraft();
