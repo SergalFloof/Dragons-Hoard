@@ -306,7 +306,7 @@ public class ModuleMachine extends BlankForestryModule {
                 "Genetics ModuleMachine registration reached"
         );
 
-        MachineRegistrationDebug.log("Creating forestry:genetics_machine");
+        MachineRegistrationDebug.log("Creating arboretum:genetics_machine");
         packageGenetic = new MachineGroup(
         		Constants.ASSETS,
                 Genetics.instance.getProxy(),
@@ -315,7 +315,7 @@ public class ModuleMachine extends BlankForestryModule {
                 GeneticMachine.values()
         );
 
-        MachineRegistrationDebug.log("Creating forestry:genetics_lab_machine");
+        MachineRegistrationDebug.log("Creating arboretum:genetics_lab_machine");
         packageLabMachine = new MachineGroup(
         		Constants.ASSETS,
                 Genetics.instance.getProxy(),
@@ -324,7 +324,7 @@ public class ModuleMachine extends BlankForestryModule {
                 LaboratoryMachine.values()
         );
 
-        MachineRegistrationDebug.log("Creating forestry:genetics_adv_machine");
+        MachineRegistrationDebug.log("Creating arboretum:genetics_adv_machine");
         packageAdvGenetic = new MachineGroup(
         		Constants.ASSETS,
                 Genetics.instance.getProxy(),

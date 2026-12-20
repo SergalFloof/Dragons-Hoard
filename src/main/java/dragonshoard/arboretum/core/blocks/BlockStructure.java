@@ -70,7 +70,7 @@ public abstract class BlockStructure extends BlockForestry {
 
                 if (validationError != null && level.isClientSide) {
                     if (controller.getClass().getName().equals(
-                            "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
+                            "dragonshoard.arboretum.apiculture.multiblock.AlvearyController")) {
                         logAlvearyValidationClick(
                                 level,
                                 pos,
@@ -132,7 +132,7 @@ public abstract class BlockStructure extends BlockForestry {
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
-                .resolve("forestry-alveary-debug.log");
+                .resolve("arboretum-alveary-debug.log");
 
         try {
             Files.createDirectories(logFile.getParent());

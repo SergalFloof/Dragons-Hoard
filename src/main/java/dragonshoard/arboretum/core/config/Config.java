@@ -37,7 +37,7 @@ public class Config {
     public static final String CATEGORY_COMMON = "common";
     public static final String CATEGORY_FLUIDS = "fluids";
     public static final String CATEGORY_FARM = "farm";
- // Forestry module settings
+ // Arboretum module settings
     public static boolean additionalTrees = true;
     public static boolean hopeField = true;
 
@@ -90,7 +90,7 @@ public class Config {
 
     private static float generateBeehivesAmount = 1.0F;
     
- // Forestry hive spawn rates
+ // Arboretum hive spawn rates
     public static float waterHiveRate = 2.0F;
     public static float rockHiveRate = 2.0F;
     public static float netherHiveRate = 2.0F;
@@ -163,9 +163,9 @@ public class Config {
     }
 
     /**
-     * Register Forestry's configuration specifications.
+     * Register Arboretum's configuration specifications.
      *
-     * Call once from the Forestry mod constructor.
+     * Call once from the Arboretum constructor.
      */
     public static void registerConfigs() {
         ModLoadingContext context = ModLoadingContext.get();
@@ -413,7 +413,7 @@ public class Config {
 
         try (InputStream stream =
                      Config.class.getResourceAsStream(
-                             "/config/forestry/hints.properties")) {
+                             "/config/arboretum/hints.properties")) {
 
             if (stream == null) {
                 Log.error("Failed to load hints file: resource not found.");
@@ -749,7 +749,7 @@ public class Config {
             
             builder.push("modules");
 
-            builder.comment("Enables the additional Forestry tree species.");
+            builder.comment("Enables the additional Arboretum tree species.");
             additionalTrees = builder.define("additionalTrees", true);
 
             builder.pop();

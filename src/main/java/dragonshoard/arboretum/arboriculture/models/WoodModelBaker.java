@@ -198,7 +198,7 @@ public final class WoodModelBaker {
     /**
      * Finds the static Forestry acacia stair model baked for the same state.
      * The original acacia resources provide the vanilla facing, half, and
-     * straight/inner/outer transforms for every Forestry stair block.
+     * straight/inner/outer transforms for every Arboretum stair block.
      */
     private static BakedModel getTransformedStairTemplate(
             BlockState state,
@@ -242,12 +242,12 @@ public final class WoodModelBaker {
         ModelResourceLocation sourceLocation =
                 woodBlock.getBlockKind() == WoodBlockKind.STAIRS
                         ? new ModelResourceLocation(
-                                new ResourceLocation("forestry", "stairs"),
+                                new ResourceLocation("arboretum", "stairs"),
                                 "inventory"
                         )
                         : woodBlock.getBlockKind() == WoodBlockKind.DOOR
                                 ? new ModelResourceLocation(
-                                        new ResourceLocation("forestry", "door"),
+                                        new ResourceLocation("arboretum", "door"),
                                         "inventory"
                                 )
                                 : definition.getDefaultModelLocation(sampleStack);
@@ -423,7 +423,7 @@ public final class WoodModelBaker {
             case STAIRS:
                 addReplacement(
                         replacements,
-                        "forestry:block/wood/planks.acacia",
+                        "arboretum:block/wood/planks.acacia",
                         plank
                 );
                 addReplacement(
@@ -439,17 +439,17 @@ public final class WoodModelBaker {
                 // until their plank-and-overlay textures are generated.
                 addReplacement(
                         replacements,
-                        "forestry:item/doors/acacia",
+                        "arboretum:item/doors/acacia",
                         getDoorItemTexture(woodType)
                 );
                 addReplacement(
                         replacements,
-                        "forestry:block/doors/acacia_lower",
+                        "arboretum:block/doors/acacia_lower",
                         doorLower
                 );
                 addReplacement(
                         replacements,
-                        "forestry:block/doors/acacia_upper",
+                        "arboretum:block/doors/acacia_upper",
                         doorUpper
                 );
                 break;
@@ -464,10 +464,10 @@ public final class WoodModelBaker {
             // Additional tree species do not have dedicated door item sprites.
             // Keep the complete door silhouette instead of substituting a
             // square plank texture.
-            return "forestry:item/doors/acacia";
+            return "arboretum:item/doors/acacia";
         }
 
-        return "forestry:item/doors/" + woodType.getSerializedName();
+        return "arboretum:item/doors/" + woodType.getSerializedName();
     }
 
     private static String getTexture(

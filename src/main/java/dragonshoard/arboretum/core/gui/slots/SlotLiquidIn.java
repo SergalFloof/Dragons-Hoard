@@ -1,6 +1,7 @@
 package dragonshoard.arboretum.core.gui.slots;
 
 import dragonshoard.arboretum.core.tiles.IFilterSlotDelegate;
+import dragonshoard.arboretum.core.config.Constants;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -16,7 +17,7 @@ public class SlotLiquidIn extends SlotFiltered {
         super(inventory, slotIndex, xPos, yPos);
         setBackground(
                 InventoryMenu.BLOCK_ATLAS,
-                new ResourceLocation("forestry", "gui/slots/liquid")
+                new ResourceLocation(Constants.ASSETS, "gui/slots/liquid")
         );
     }
 }

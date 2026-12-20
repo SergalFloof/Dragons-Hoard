@@ -47,12 +47,13 @@ import dragonshoard.arboretum.book.data.deserializer.BookCategoryDeserializer;
 import dragonshoard.arboretum.book.data.deserializer.BookContentDeserializer;
 import dragonshoard.arboretum.book.pages.JsonPageFactory;
 import dragonshoard.arboretum.modules.ModuleHelper;
+import dragonshoard.arboretum.core.config.Constants;
 import dragonshoard.core.util.JsonUtil;
 import dragonshoard.core.util.Log;
 import dragonshoard.core.util.ResourceUtil;
 
 /**
- * Loads and manages the Forestry guide book.
+ * Loads and manages the Arboretum guide book.
  */
 @OnlyIn(Dist.CLIENT)
 public class BookLoader implements ResourceManagerReloadListener, IBookLoader {
@@ -90,7 +91,7 @@ public class BookLoader implements ResourceManagerReloadListener, IBookLoader {
 
     public static final BookLoader INSTANCE = new BookLoader();
 
-    private static final String BOOK_LOCATION = "forestry:manual/";
+    private static final String BOOK_LOCATION = Constants.ASSETS + ":manual/";
     private static final String BOOK_LOCATION_LANG = BOOK_LOCATION + "%s/%s";
     private static final String DEFAULT_LANG = "en_US";
 

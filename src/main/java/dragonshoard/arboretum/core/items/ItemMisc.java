@@ -137,7 +137,7 @@ public class ItemMisc extends ItemCore {
 
         // Factory and apiculture misc items share one registered Item.
         // Select their metadata variants through a single root model and
-        // the forestry:misc_variant item property.
+        // the arboretum:misc_variant item property.
         if (items.length > 0
                 && (items[0] instanceof FactoryItems
                         || items[0] instanceof BeeMiscItems)) {

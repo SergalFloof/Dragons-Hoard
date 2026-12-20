@@ -80,28 +80,28 @@ public final class LegacyOreTagUtil {
             case "sugarcane" -> "forge:crops/sugar_cane";
             case "slimeball" -> "forge:slimeballs";
 
-            // Forestry and cross-mod legacy groups. These tags provide stable
+            // Arboretum and cross-mod legacy groups. These tags provide stable
             // targets for datapacks and integrations to contribute their items.
-            case "beeComb" -> "forestry:bee_combs";
-            case "dropRoyalJelly" -> "forestry:drops/royal_jelly";
-            case "dropHoneydew" -> "forestry:drops/honeydew";
-            case "itemPollen" -> "forestry:pollen";
-            case "dropHoney" -> "forestry:drops/honey";
-            case "itemBeeswax" -> "forestry:beeswax";
-            case "itemCharcoal" -> "forestry:charcoal";
-            case "brickPeat" -> "forestry:bricks/peat";
+            case "beeComb" -> "arboretum:bee_combs";
+            case "dropRoyalJelly" -> "arboretum:drops/royal_jelly";
+            case "dropHoneydew" -> "arboretum:drops/honeydew";
+            case "itemPollen" -> "arboretum:pollen";
+            case "dropHoney" -> "arboretum:drops/honey";
+            case "itemBeeswax" -> "arboretum:beeswax";
+            case "itemCharcoal" -> "arboretum:charcoal";
+            case "brickPeat" -> "arboretum:bricks/peat";
             case "pulpWood" -> "forge:pulp/wood";
             case "cropCherry" -> "forge:crops/cherry";
-            case "cropWalnut" -> "forestry:crops/walnut";
-            case "cropChestnut" -> "forestry:crops/chestnut";
+            case "cropWalnut" -> "arboretum:crops/walnut";
+            case "cropChestnut" -> "arboretum:crops/chestnut";
             case "cropLemon" -> "forge:crops/lemon";
             case "cropPlum" -> "forge:crops/plum";
-            case "cropDate" -> "forestry:crops/date";
+            case "cropDate" -> "arboretum:crops/date";
             case "cropPapaya" -> "forge:crops/papaya";
             case "cropWheat" -> "forge:crops/wheat";
             case "cropPotato" -> "forge:crops/potato";
             case "cropCarrot" -> "forge:crops/carrot";
-            case "fruitForestry" -> "forestry:fruits";
+            case "fruitForestry" -> "arboretum:fruits";
             case "dyeBlack" -> "forge:dyes/black";
             case "dyeRed" -> "forge:dyes/red";
             case "dyeGreen" -> "forge:dyes/green";

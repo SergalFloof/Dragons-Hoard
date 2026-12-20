@@ -32,7 +32,7 @@ public class ItemDatabase extends Item implements IGuiHandlerItem, IItemModelReg
     @Override
     public void registerModel(Item item, IModelManager manager) {
         // One root model selects the standard or Master database icon
-        // through the forestry:master item property.
+        // through the arboretum:master item property.
         manager.registerItemModel(
                 item,
                 0,

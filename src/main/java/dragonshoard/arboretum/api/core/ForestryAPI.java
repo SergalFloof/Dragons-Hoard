@@ -33,7 +33,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class ForestryAPI {
 
 	/**
-	 * The main mod instance for dragonshoard.forestry.
+	 * The main mod instance for dragonshoard.arboretum.
 	 */
 	public static Object instance;
 
@@ -53,7 +53,7 @@ public class ForestryAPI {
 	public static IClimateManager climateManager;
 
 	/**
-	 * Instance of the module manager of dragonshoard.forestry.
+	 * Instance of the module manager of dragonshoard.arboretum.
 	 * This can be used to register {@link IModuleContainer}s in the constructor of your mod.
 	 */
 	public static IModuleManager moduleManager;
@@ -83,7 +83,7 @@ public class ForestryAPI {
 	/**
 	 * The currently enabled Forestry modules.
 	 * Can be used to check if certain features are available, for example:
-	 * ForestryAPI.enabledPlugins.contains("dragonshoard.forestry.apiculture")
+	 * ForestryAPI.enabledPlugins.contains("dragonshoard.arboretum.apiculture")
 	 *
 	 * @deprecated Use {@link #enabledModules}
 	 */
