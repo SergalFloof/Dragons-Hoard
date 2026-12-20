@@ -555,10 +555,10 @@ public class ModuleFarming extends BlankForestryModule {
         }
 
         ICircuitLayout layoutManaged =
-                ChipsetManager.circuitRegistry.getLayout("dragonshoard.forestry.farms.managed");
+                ChipsetManager.circuitRegistry.getLayout("dragonshoard.arboretum.farms.managed");
 
         ICircuitLayout layoutManual =
-                ChipsetManager.circuitRegistry.getLayout("dragonshoard.forestry.farms.manual");
+                ChipsetManager.circuitRegistry.getLayout("dragonshoard.arboretum.farms.manual");
 
         ChipsetManager.circuitRegistry.registerDeprecatedCircuitReplacement(
                 "managedCereal",

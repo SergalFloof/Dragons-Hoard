@@ -24,7 +24,7 @@ public enum EnumFruitFamily implements IFruitFamily {
 
 	@Override
 	public String getUID() {
-		return "dragonshoard.forestry." + uid;
+		return "dragonshoard.arboretum." + uid;
 	}
 
 	@Override

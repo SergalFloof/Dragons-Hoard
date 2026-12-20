@@ -25,7 +25,7 @@ public enum ArboricultureLiquid implements ILiquidDefinition {
                 ident,
                 String.format(
                         "%s.fluid.%s.%s",
-                        "dragonshoard.forestry",
+                        "dragonshoard.arboretum",
                         "ArboricultureLiquid",
                         this.name()
                 ),

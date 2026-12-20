@@ -45,14 +45,14 @@ public enum ErrorCode implements IErrorStateDefinition {
 	}
 
 	public String getDescription() {
-		return Translator.translateToLocal("dragonshoard.forestry.errors." + name + ".desc");
+		return Translator.translateToLocal("dragonshoard.arboretum.errors." + name + ".desc");
 	}
 
 	public String getName() {
 		if (parent != null) {
 			return parent.getName();
 		}
-		return Translator.translateToLocal("dragonshoard.forestry.errors." + name + ".name");
+		return Translator.translateToLocal("dragonshoard.arboretum.errors." + name + ".name");
 	}
 
 	@Override

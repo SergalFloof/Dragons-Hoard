@@ -39,7 +39,7 @@ public class SlotValidatorLog extends SlotValidator {
     @Override
     public String getTooltip() {
         return Translator.translateToLocal(
-                "dragonshoard.forestry.machine.lumbermill.tooltips.logs"
+                "dragonshoard.arboretum.machine.lumbermill.tooltips.logs"
         );
     }
 }

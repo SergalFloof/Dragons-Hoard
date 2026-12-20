@@ -53,7 +53,7 @@ public class ItemBlockFarm extends BlockItem {
             TooltipFlag flag) {
 
         if (Screen.hasShiftDown()) {
-            tooltip.add(Component.translatable("block.dragonshoard.forestry.ffarm.tooltip"));
+            tooltip.add(Component.translatable("block.dragonshoard.arboretum.ffarm.tooltip"));
 
             if (!stack.hasTag()) {
                 return;
@@ -63,7 +63,7 @@ public class ItemBlockFarm extends BlockItem {
                     EnumFarmBlockTexture.getFromCompound(stack.getTag());
 
             tooltip.add(
-                    Component.translatable("block.dragonshoard.forestry.ffarm.material.tooltip")
+                    Component.translatable("block.dragonshoard.arboretum.ffarm.material.tooltip")
                             .append(Component.literal(texture.getName())
                                     .withStyle(
                                             texture.getFormatting(),

@@ -114,7 +114,7 @@ public class BlockCarpentryPanel extends BlockCarpentry {
         );
 
         return Translator.translateToLocalFormatted(
-                "dragonshoard.forestry.block.woodenpanel.name",
+                "dragonshoard.arboretum.block.woodenpanel.name",
                 block.getDesign().getName()
         );
     }

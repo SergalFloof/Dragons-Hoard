@@ -114,7 +114,7 @@ public class GuiHabitatLocator extends GuiForestry<ContainerHabitatLocator> {
         super.renderBg(graphics, partialTick, mouseX, mouseY);
 
         String text = Translator.translateToLocal(
-                "item.dragonshoard.forestry.habitat_locator"
+                "item.dragonshoard.arboretum.habitat_locator"
         ).toUpperCase(Locale.ENGLISH);
 
         graphics.drawString(

@@ -119,7 +119,7 @@ public class ItemIndustrialHiveFrame extends ItemForestry
 
         if (!stack.isDamaged()) {
             tooltip.add(Component.translatable(
-                    "item.dragonshoard.forestry.durability",
+                    "item.dragonshoard.arboretum.durability",
                     stack.getMaxDamage()
             ));
         }

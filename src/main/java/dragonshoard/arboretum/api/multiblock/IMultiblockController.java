@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 
 /**
  * IMultiblockController is used to handle the assembly of Multiblocks.
- * This class is created and updated by IMultiblockLogic and dragonshoard.forestry.
+ * This class is created and updated by IMultiblockLogic and dragonshoard.arboretum.
  * This is a minimal interface to hide the ugly details from the multiblock tile entities.
  */
 public interface IMultiblockController {

@@ -125,8 +125,8 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
         );
 
         final String[] tabHelp = {
-                Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_help.title"),
-                Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_help.description")
+                Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.tab_help.title"),
+                Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.tab_help.description")
         };
 
         tab.addHelp(tabHelp);
@@ -253,11 +253,11 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 Alignment.LEFT
         );
 
-        slide.setLabel(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.properties"));
+        slide.setLabel(Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.properties"));
         slide.setSlide(false);
-        slide.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.properties"));
+        slide.addHelp(Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.properties"));
         slide.addHelp(Translator.translateToLocal(
-                "dragonshoard.forestry.gui.compartment.properties_help"
+                "dragonshoard.arboretum.gui.compartment.properties_help"
         ));
 
         final Panel tabPropertyPanel = new Panel(
@@ -271,7 +271,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
         int y2 = 4;
 
-        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_name_label"));
+        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.tab_name_label"));
 
         final Panel parent = tabPropertyPanel;
         final int x2 = 4;
@@ -297,7 +297,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
         y2 += 20;
 
-        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.forestry.gui.compartment.tab_icon_label"));
+        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.tab_icon_label"));
 
         this.tabIcon = new ControlItemDisplay(
                 tabPropertyPanel,
@@ -334,12 +334,12 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 EnumColor.WHITE
         );
 
-        this.tabIcon.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.current_tab_icon"));
-        this.tabIcon.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.change_icon_help"));
+        this.tabIcon.addHelp(Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.current_tab_icon"));
+        this.tabIcon.addHelp(Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.change_icon_help"));
 
         y2 += 20;
 
-        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.forestry.gui.compartment.color_label"));
+        new ControlText(tabPropertyPanel, new Point(4, y2), Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.color_label"));
 
         final int cw = 8;
 
@@ -372,8 +372,8 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                 WindowCompartment.this.sendClientAction("comp-change-tab", nbt);
             });
 
-            color.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.color_selector"));
-            color.addHelp(Translator.translateToLocal("dragonshoard.forestry.gui.compartment.color_help"));
+            color.addHelp(Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.color_selector"));
+            color.addHelp(Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.color_help"));
         }
 
         y2 += 20;
@@ -386,10 +386,10 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
         );
 
         searchButton.addHelp(Translator.translateToLocal(
-                "dragonshoard.forestry.gui.compartment.search"
+                "dragonshoard.arboretum.gui.compartment.search"
         ));
         searchButton.addHelp(Translator.translateToLocal(
-                "dragonshoard.forestry.gui.compartment.search_help"
+                "dragonshoard.arboretum.gui.compartment.search_help"
         ));
     }
 
@@ -429,7 +429,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
 
     @Override
     public String getTitle() {
-        return Translator.translateToLocal("dragonshoard.forestry.gui.compartment.title");
+        return Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.title");
     }
 
     @Override
@@ -552,7 +552,7 @@ public class WindowCompartment extends WindowMachine implements IWindowAffectsSh
                     compartmentPageHeight,
                     64,
                     16,
-                    Translator.translateToLocal("dragonshoard.forestry.gui.compartment.search")
+                    Translator.translateToLocal("dragonshoard.arboretum.gui.compartment.search")
             );
 
             this.windowCompartment = windowCompartment;

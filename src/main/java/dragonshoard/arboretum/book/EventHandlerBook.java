@@ -11,7 +11,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
 
 public class EventHandlerBook {
 
-    private static final String HAS_BOOK = "dragonshoard.forestry.spawned_book";
+    private static final String HAS_BOOK = "dragonshoard.arboretum.spawned_book";
 
     @SubscribeEvent
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {

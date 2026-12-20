@@ -45,7 +45,7 @@ public enum ApicultureFilterRuleType implements IFilterRuleType {
 	private final String uid;
 
 	ApicultureFilterRuleType() {
-		this.uid = "dragonshoard.forestry.apiculture." + name().toLowerCase(Locale.ENGLISH);
+		this.uid = "dragonshoard.arboretum.apiculture." + name().toLowerCase(Locale.ENGLISH);
 	}
 
 	public static void init() {

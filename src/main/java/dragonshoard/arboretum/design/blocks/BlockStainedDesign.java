@@ -129,7 +129,7 @@ public class BlockStainedDesign extends BlockDesign {
     @Override
     public String getBlockName(final DesignBlock design) {
         return Translator.translateToLocalFormatted(
-                "dragonshoard.forestry.block.stainedglass.name",
+                "dragonshoard.arboretum.block.stainedglass.name",
                 design.getDesign().getName()
         );
     }

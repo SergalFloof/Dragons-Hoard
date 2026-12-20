@@ -18,6 +18,6 @@ public class SlotValidatorSqueezable extends SlotValidator {
 
 	@Override
 	public String getTooltip() {
-		return Translator.translateToLocal("dragonshoard.forestry.machine.press.tooltips.fruit");
+		return Translator.translateToLocal("dragonshoard.arboretum.machine.press.tooltips.fruit");
 	}
 }

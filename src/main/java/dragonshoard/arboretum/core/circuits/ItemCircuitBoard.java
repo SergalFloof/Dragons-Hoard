@@ -105,7 +105,7 @@ public class ItemCircuitBoard extends ItemForestry implements IColoredItem {
         EnumCircuitBoardType type = getBoardType(stack);
 
         return Component.translatable(
-                "item.dragonshoard.forestry.circuitboard."
+                "item.dragonshoard.arboretum.circuitboard."
                         + type.name().toLowerCase(Locale.ENGLISH)
         );
     }

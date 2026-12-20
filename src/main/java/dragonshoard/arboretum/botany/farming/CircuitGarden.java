@@ -32,9 +32,9 @@ public class CircuitGarden extends Circuit {
     ) {
         super(
                 getName(moisture, ph, manual, fertilised),
-                "for.dragonshoard.forestry.circuit."
+                "for.dragonshoard.arboretum.circuit."
                         + getName(moisture, ph, manual, fertilised),
-                "for.dragonshoard.forestry.circuit."
+                "for.dragonshoard.arboretum.circuit."
                         + getName(moisture, ph, manual, fertilised)
         );
 
@@ -66,8 +66,8 @@ public class CircuitGarden extends Circuit {
         }
 
         String fertilizedKey = fertilised
-                ? "for.dragonshoard.forestry.circuit.garden.fertilized"
-                : "for.dragonshoard.forestry.circuit.garden.unfertilized";
+                ? "for.dragonshoard.arboretum.circuit.garden.fertilized"
+                : "for.dragonshoard.arboretum.circuit.garden.unfertilized";
 
         info += (fertilised ? ChatFormatting.GREEN : ChatFormatting.RED)
                 + Translator.translateToLocal(fertilizedKey)
@@ -75,7 +75,7 @@ public class CircuitGarden extends Circuit {
 
         addTooltipString(
         		Translator.translateToLocalFormatted(
-                        "for.dragonshoard.forestry.circuit.garden.info",
+                        "for.dragonshoard.arboretum.circuit.garden.info",
                         info
                 )
         );
@@ -83,8 +83,8 @@ public class CircuitGarden extends Circuit {
 
     private static ICircuitLayout getLayout(boolean manual) {
         String layoutUid = manual
-                ? "dragonshoard.forestry.farms.manual"
-                : "dragonshoard.forestry.farms.managed";
+                ? "dragonshoard.arboretum.farms.manual"
+                : "dragonshoard.arboretum.farms.managed";
 
         ICircuitLayout layout =
                 ChipsetManager.circuitRegistry.getLayout(layoutUid);

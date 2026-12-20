@@ -15,7 +15,7 @@ import dragonshoard.arboretum.modules.ForestryModuleUids;
         moduleID = ForestryModuleUids.CARPENTRY,
         containerID = Constants.ASSETS,
         name = "Carpentry",
-        unlocalizedDescription = "dragonshoard.forestry.module.carpentry"
+        unlocalizedDescription = "dragonshoard.arboretum.module.carpentry"
 )
 public class ModuleCarpentry extends BlankForestryModule {
 

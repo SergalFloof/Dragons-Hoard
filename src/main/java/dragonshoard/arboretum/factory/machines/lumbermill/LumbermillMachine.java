@@ -52,7 +52,7 @@ implements IMachineInformation {
                                 machine.getWorld()
                         ).isEmpty(),
                 Translator.translateToLocal(
-                        "dragonshoard.forestry.machine.lumbermill.tooltips.logs"
+                        "dragonshoard.arboretum.machine.lumbermill.tooltips.logs"
                 ),
                 ManagerMachine.getSpriteBlock()
         ));

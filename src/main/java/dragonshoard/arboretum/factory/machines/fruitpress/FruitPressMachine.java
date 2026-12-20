@@ -45,7 +45,7 @@ implements IMachineInformation {
         input.setValidator(new SlotValidator.Custom(
                 FruitPressRecipeManager::isInput,
                 Translator.translateToLocal(
-                        "dragonshoard.forestry.machine.press.tooltips.fruit"
+                        "dragonshoard.arboretum.machine.press.tooltips.fruit"
                 ),
                 ManagerMachine.getSpriteBlock()
         ));
@@ -59,7 +59,7 @@ implements IMachineInformation {
         process.setValidator(new SlotValidator.Custom(
                 FruitPressRecipeManager::isInput,
                 Translator.translateToLocal(
-                        "dragonshoard.forestry.machine.press.tooltips.fruit"
+                        "dragonshoard.arboretum.machine.press.tooltips.fruit"
                 ),
                 ManagerMachine.getSpriteBlock()
         ));

@@ -71,7 +71,7 @@ public class ItemCraftingMaterial extends ItemForestry {
     @Override
     public Component getName(ItemStack stack) {
         return Component.translatable(
-                "item.dragonshoard.forestry.crafting_material." + getMaterialName(stack)
+                "item.dragonshoard.arboretum.crafting_material." + getMaterialName(stack)
         );
     }
 

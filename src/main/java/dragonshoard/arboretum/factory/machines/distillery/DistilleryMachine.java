@@ -42,7 +42,7 @@ extends FactoryMachine.PackageFactoryMachine
 
         input.setValidator(new TankValidator.Custom(
                 DistilleryRecipeManager::isValidInputLiquid,
-                Translator.translateToLocal("dragonshoard.forestry.machine.distillery.tooltips.tank.distillable")
+                Translator.translateToLocal("dragonshoard.arboretum.machine.distillery.tooltips.tank.distillable")
         ));
         input.forbidExtraction();
 
@@ -54,7 +54,7 @@ extends FactoryMachine.PackageFactoryMachine
 
         output.setValidator(new TankValidator.Custom(
                 DistilleryRecipeManager::isValidOutputLiquid,
-                Translator.translateToLocal("dragonshoard.forestry.machine.distillery.tooltips.tank.distilled")
+                Translator.translateToLocal("dragonshoard.arboretum.machine.distillery.tooltips.tank.distilled")
         ));
         output.setReadOnly();
 

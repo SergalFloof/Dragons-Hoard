@@ -23,7 +23,7 @@ public class StimulatorCircuit extends Circuit implements IBeeModifier {
     ) {
         super(
                 "alveary_stimulator." + type.name().toLowerCase(Locale.ENGLISH),
-                "dragonshoard.forestry.alveary.stimulator."
+                "dragonshoard.arboretum.alveary.stimulator."
                         + type.name().toLowerCase(Locale.ENGLISH),
                 "for.circuit.alveary.stimulator."
                         + type.name().toLowerCase(Locale.ENGLISH)

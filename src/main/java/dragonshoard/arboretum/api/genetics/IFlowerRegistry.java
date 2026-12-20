@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-// See {@link dragonshoard.forestry.api.apiculture.FlowerManager}.FlowerType___ for basic Forestry flower types.
+// See {@link dragonshoard.arboretum.api.apiculture.FlowerManager}.FlowerType___ for basic Forestry flower types.
 // Each IFlowerProvider has one flower type, and multiple IFlowerProviders may share one type.
 // "Acceptable flowers" allow nearby bees to do work.
 // "Plantable flowers" are "Acceptable flowers" and are also planted randomly by bees.

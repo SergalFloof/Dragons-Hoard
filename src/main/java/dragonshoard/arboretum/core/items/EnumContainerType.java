@@ -45,7 +45,7 @@ public enum EnumContainerType {
     }
 
     public String getDisplayName() {
-        return Translator.translateToLocal("dragonshoard.forestry.item.container." + getName());
+        return Translator.translateToLocal("dragonshoard.arboretum.item.container." + getName());
     }
 
     public void setItem(Item item) {

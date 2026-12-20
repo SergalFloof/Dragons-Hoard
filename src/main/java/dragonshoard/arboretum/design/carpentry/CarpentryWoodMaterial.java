@@ -60,35 +60,35 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
     BANANA(67, EnumForestryWoodType.BANANA, 9466691, "banana"),
 
     // Forestry woods: indexes 128-156
-    LARCH(128, EnumForestryWoodType.LARCH, 14131085, "dragonshoard.forestry.larch"),
-    TEAK(129, EnumForestryWoodType.TEAK, 8223075, "dragonshoard.forestry.teak"),
-    FORESTRY_ACACIA(130, EnumForestryWoodType.ACACIA, 9745287, "dragonshoard.forestry.acacia"),
-    LIME(131, EnumForestryWoodType.LIME, 13544048, "dragonshoard.forestry.lime"),
-    CHESTNUT(132, EnumForestryWoodType.CHESTNUT, 12298845, "dragonshoard.forestry.chestnut"),
-    WENGE(133, EnumForestryWoodType.WENGE, 6182474, "dragonshoard.forestry.wenge"),
-    BAOBAB(134, EnumForestryWoodType.BAOBAB, 9608290, "dragonshoard.forestry.baobab"),
-    SEQUOIA(135, EnumForestryWoodType.SEQUOIA, 10050135, "dragonshoard.forestry.sequoia"),
-    KAPOK(136, EnumForestryWoodType.KAPOK, 8156212, "dragonshoard.forestry.kapok"),
-    EBONY(137, EnumForestryWoodType.EBONY, 3946288, "dragonshoard.forestry.ebony"),
-    MAHOGANY(138, EnumForestryWoodType.MAHOGANY, 7749432, "dragonshoard.forestry.mahogany"),
-    BALSA(139, EnumForestryWoodType.BALSA, 11117209, "dragonshoard.forestry.balsa"),
-    WILLOW(140, EnumForestryWoodType.WILLOW, 11710818, "dragonshoard.forestry.willow"),
-    WALNUT(141, EnumForestryWoodType.WALNUT, 6836802, "dragonshoard.forestry.walnut"),
-    GREENHEART(142, EnumForestryWoodType.GREENHEART, 5144156, "dragonshoard.forestry.greenheart"),
-    FORESTRY_CHERRY(143, EnumForestryWoodType.CHERRY, 11895348, "dragonshoard.forestry.cherry"),
-    MAHOE(144, EnumForestryWoodType.MAHOE, 8362154, "dragonshoard.forestry.mahoe"),
-    POPLAR(145, EnumForestryWoodType.POPLAR, 13619074, "dragonshoard.forestry.poplar"),
-    PALM(146, EnumForestryWoodType.PALM, 13271115, "dragonshoard.forestry.palm"),
-    PAPAYA(147, EnumForestryWoodType.PAPAYA, 14470005, "dragonshoard.forestry.papaya"),
-    PINE(148, EnumForestryWoodType.PINE, 12885585, "dragonshoard.forestry.pine"),
-    PLUM(149, EnumForestryWoodType.PLUM, 11364479, "dragonshoard.forestry.plum"),
-    MAPLE(150, EnumForestryWoodType.MAPLE, 11431211, "dragonshoard.forestry.maple"),
-    CITRUS(151, EnumForestryWoodType.CITRUS, 10266653, "dragonshoard.forestry.citrus"),
-    GIGANTEUM(152, EnumForestryWoodType.GIGANTEUM, 5186590, "dragonshoard.forestry.giganteum"),
-    IPE(153, EnumForestryWoodType.IPE, 5057822, "dragonshoard.forestry.ipe"),
-    PADAUK(154, EnumForestryWoodType.PADAUK, 11756341, "dragonshoard.forestry.padauk"),
-    COCOBOLO(155, EnumForestryWoodType.COCOBOLO, 7541506, "dragonshoard.forestry.cocobolo"),
-    ZEBRAWOOD(156, EnumForestryWoodType.ZEBRAWOOD, 10912334, "dragonshoard.forestry.zebrawood");
+    LARCH(128, EnumForestryWoodType.LARCH, 14131085, "dragonshoard.arboretum.larch"),
+    TEAK(129, EnumForestryWoodType.TEAK, 8223075, "dragonshoard.arboretum.teak"),
+    FORESTRY_ACACIA(130, EnumForestryWoodType.ACACIA, 9745287, "dragonshoard.arboretum.acacia"),
+    LIME(131, EnumForestryWoodType.LIME, 13544048, "dragonshoard.arboretum.lime"),
+    CHESTNUT(132, EnumForestryWoodType.CHESTNUT, 12298845, "dragonshoard.arboretum.chestnut"),
+    WENGE(133, EnumForestryWoodType.WENGE, 6182474, "dragonshoard.arboretum.wenge"),
+    BAOBAB(134, EnumForestryWoodType.BAOBAB, 9608290, "dragonshoard.arboretum.baobab"),
+    SEQUOIA(135, EnumForestryWoodType.SEQUOIA, 10050135, "dragonshoard.arboretum.sequoia"),
+    KAPOK(136, EnumForestryWoodType.KAPOK, 8156212, "dragonshoard.arboretum.kapok"),
+    EBONY(137, EnumForestryWoodType.EBONY, 3946288, "dragonshoard.arboretum.ebony"),
+    MAHOGANY(138, EnumForestryWoodType.MAHOGANY, 7749432, "dragonshoard.arboretum.mahogany"),
+    BALSA(139, EnumForestryWoodType.BALSA, 11117209, "dragonshoard.arboretum.balsa"),
+    WILLOW(140, EnumForestryWoodType.WILLOW, 11710818, "dragonshoard.arboretum.willow"),
+    WALNUT(141, EnumForestryWoodType.WALNUT, 6836802, "dragonshoard.arboretum.walnut"),
+    GREENHEART(142, EnumForestryWoodType.GREENHEART, 5144156, "dragonshoard.arboretum.greenheart"),
+    FORESTRY_CHERRY(143, EnumForestryWoodType.CHERRY, 11895348, "dragonshoard.arboretum.cherry"),
+    MAHOE(144, EnumForestryWoodType.MAHOE, 8362154, "dragonshoard.arboretum.mahoe"),
+    POPLAR(145, EnumForestryWoodType.POPLAR, 13619074, "dragonshoard.arboretum.poplar"),
+    PALM(146, EnumForestryWoodType.PALM, 13271115, "dragonshoard.arboretum.palm"),
+    PAPAYA(147, EnumForestryWoodType.PAPAYA, 14470005, "dragonshoard.arboretum.papaya"),
+    PINE(148, EnumForestryWoodType.PINE, 12885585, "dragonshoard.arboretum.pine"),
+    PLUM(149, EnumForestryWoodType.PLUM, 11364479, "dragonshoard.arboretum.plum"),
+    MAPLE(150, EnumForestryWoodType.MAPLE, 11431211, "dragonshoard.arboretum.maple"),
+    CITRUS(151, EnumForestryWoodType.CITRUS, 10266653, "dragonshoard.arboretum.citrus"),
+    GIGANTEUM(152, EnumForestryWoodType.GIGANTEUM, 5186590, "dragonshoard.arboretum.giganteum"),
+    IPE(153, EnumForestryWoodType.IPE, 5057822, "dragonshoard.arboretum.ipe"),
+    PADAUK(154, EnumForestryWoodType.PADAUK, 11756341, "dragonshoard.arboretum.padauk"),
+    COCOBOLO(155, EnumForestryWoodType.COCOBOLO, 7541506, "dragonshoard.arboretum.cocobolo"),
+    ZEBRAWOOD(156, EnumForestryWoodType.ZEBRAWOOD, 10912334, "dragonshoard.arboretum.zebrawood");
 
     private final int index;
     private final IWoodType woodType;
@@ -127,22 +127,22 @@ public enum CarpentryWoodMaterial implements IDesignMaterial {
 
     @Override
     public String getDesignMaterialName() {
-        String woodKey = translationKey.startsWith("dragonshoard.forestry.")
-                ? translationKey.substring("dragonshoard.forestry.".length())
+        String woodKey = translationKey.startsWith("dragonshoard.arboretum.")
+                ? translationKey.substring("dragonshoard.arboretum.".length())
                 : translationKey;
 
         return Translator.translateToLocal(
-                "dragonshoard.forestry.planks." + woodKey
+                "dragonshoard.arboretum.planks." + woodKey
         );
     }
     
     public String getDescription() {
-        String woodKey = translationKey.startsWith("dragonshoard.forestry.")
-                ? translationKey.substring("dragonshoard.forestry.".length())
+        String woodKey = translationKey.startsWith("dragonshoard.arboretum.")
+                ? translationKey.substring("dragonshoard.arboretum.".length())
                 : translationKey;
 
         return Translator.translateToLocal(
-                "dragonshoard.forestry.block.planks."
+                "dragonshoard.arboretum.block.planks."
                         + woodKey
                         + ".desc"
         );

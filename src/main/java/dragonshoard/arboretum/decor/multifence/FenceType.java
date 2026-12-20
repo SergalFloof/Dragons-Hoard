@@ -56,11 +56,11 @@ public class FenceType {
 
         if (this.size == 1) {
             prefix += Translator.translateToLocal(
-                    "dragonshoard.forestry.multifence.full.type"
+                    "dragonshoard.arboretum.multifence.full.type"
             );
         } else if (this.size == 2) {
             prefix += Translator.translateToLocal(
-                    "dragonshoard.forestry.multifence.low.type"
+                    "dragonshoard.arboretum.multifence.low.type"
             );
         }
 
@@ -69,7 +69,7 @@ public class FenceType {
                 prefix += " ";
             }
             prefix += Translator.translateToLocal(
-                    "dragonshoard.forestry.multifence.solid.type"
+                    "dragonshoard.arboretum.multifence.solid.type"
             );
         }
 
@@ -78,7 +78,7 @@ public class FenceType {
                 prefix += " ";
             }
             prefix += Translator.translateToLocal(
-                    "dragonshoard.forestry.multifence.embedded.type"
+                    "dragonshoard.arboretum.multifence.embedded.type"
             );
         }
 

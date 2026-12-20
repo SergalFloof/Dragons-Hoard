@@ -58,7 +58,7 @@ public enum LepidopterologyFilterRuleType implements IFilterRuleType {
     private final String uid;
 
     LepidopterologyFilterRuleType() {
-        this.uid = "dragonshoard.forestry.lepidopterology."
+        this.uid = "dragonshoard.arboretum.lepidopterology."
                 + name().toLowerCase(Locale.ENGLISH);
     }
 

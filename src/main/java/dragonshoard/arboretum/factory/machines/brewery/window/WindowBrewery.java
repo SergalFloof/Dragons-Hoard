@@ -22,7 +22,7 @@ import dragonshoard.arboretum.factory.machines.brewery.BreweryMachine;
 
 public class WindowBrewery extends Window {
 
-    public static final String LANG_KEY = "dragonshoard.forestry.machine.brewery";
+    public static final String LANG_KEY = "dragonshoard.arboretum.machine.brewery";
 
     public WindowBrewery(
             final Player player,

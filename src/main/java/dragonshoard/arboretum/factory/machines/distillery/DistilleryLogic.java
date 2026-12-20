@@ -224,7 +224,7 @@ public class DistilleryLogic extends ComponentProcessSetCost
     public String getTooltip() {
         if (this.currentFluid == null || this.currentFluid.isEmpty()) {
             return Translator.translateToLocal(
-                    "dragonshoard.forestry.machine.distillery.tooltips.empty"
+                    "dragonshoard.arboretum.machine.distillery.tooltips.empty"
             );
         }
 
@@ -236,12 +236,12 @@ public class DistilleryLogic extends ComponentProcessSetCost
 
         if (output == null) {
             return Translator.translateToLocal(
-                    "dragonshoard.forestry.machine.distillery.tooltips.empty"
+                    "dragonshoard.arboretum.machine.distillery.tooltips.empty"
             );
         }
 
         return Translator.translateToLocalFormatted(
-                "dragonshoard.forestry.machine.distillery.tooltips.creating",
+                "dragonshoard.arboretum.machine.distillery.tooltips.creating",
                 output.getDisplayName().getString()
         );
     }

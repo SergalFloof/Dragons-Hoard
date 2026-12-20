@@ -70,7 +70,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
                 topPos + 137,
                 82,
                 16,
-                Component.translatable("dragonshoard.forestry.gui.compartment.tab_name")
+                Component.translatable("dragonshoard.arboretum.gui.compartment.tab_name")
         );
 
         tabName.setMaxLength(32);
@@ -79,7 +79,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
         addRenderableWidget(tabName);
 
         addRenderableWidget(Button.builder(
-                Component.translatable("dragonshoard.forestry.gui.compartment.apply"),
+                Component.translatable("dragonshoard.arboretum.gui.compartment.apply"),
                 button -> menu.renameSelectedTab(tabName.getValue())
         ).bounds(
                 leftPos + 92,
@@ -89,7 +89,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
         ).build());
 
         addRenderableWidget(Button.builder(
-                Component.translatable("dragonshoard.forestry.gui.compartment.icon"),
+                Component.translatable("dragonshoard.arboretum.gui.compartment.icon"),
                 button -> menu.setSelectedTabIcon()
         ).bounds(
                 leftPos + 138,
@@ -99,7 +99,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
         ).build());
 
         addRenderableWidget(Button.builder(
-                Component.translatable("dragonshoard.forestry.gui.compartment.color"),
+                Component.translatable("dragonshoard.arboretum.gui.compartment.color"),
                 button -> menu.cycleSelectedTabColor()
         ).bounds(
                 leftPos + 184,
@@ -196,7 +196,7 @@ public class GuiCompartment extends AbstractContainerScreen<ContainerCompartment
 
         graphics.drawString(
                 font,
-                Component.translatable("dragonshoard.forestry.gui.compartment.inventory"),
+                Component.translatable("dragonshoard.arboretum.gui.compartment.inventory"),
                 8,
                 148,
                 0x404040,

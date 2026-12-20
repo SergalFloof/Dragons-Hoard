@@ -436,7 +436,7 @@ public class ModuleFactory extends BlankForestryModule {
 
         ICircuitLayout machineUpgradeLayout =
                 ChipsetManager.circuitRegistry.getLayout(
-                        "dragonshoard.forestry.machine.upgrade"
+                        "dragonshoard.arboretum.machine.upgrade"
                 );
 
         if (machineUpgradeLayout != null) {

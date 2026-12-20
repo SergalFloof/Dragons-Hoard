@@ -84,13 +84,13 @@ public enum DesignerType implements IDesignerType {
         switch (this) {
             case GlassWorker:
                 return Translator.translateToLocal(
-                        "dragonshoard.forestry.machine.designer.material.glass"
+                        "dragonshoard.arboretum.machine.designer.material.glass"
                 );
 
 
             case Woodworker:
                 return Translator.translateToLocal(
-                        "dragonshoard.forestry.machine.designer.material.wood"
+                        "dragonshoard.arboretum.machine.designer.material.wood"
                 );
 
             default:

@@ -52,7 +52,7 @@ public final class CommandMode {
 
                             source.sendSuccess(
                                     () -> Component.translatable(
-                                            "for.chat.command.dragonshoard.forestry.mode.info.current",
+                                            "for.chat.command.dragonshoard.arboretum.mode.info.current",
                                             currentMode,
                                             worldName
                                     ),
@@ -61,7 +61,7 @@ public final class CommandMode {
 
                             source.sendSuccess(
                                     () -> Component.translatable(
-                                            "for.chat.command.dragonshoard.forestry.mode.info.available",
+                                            "for.chat.command.dragonshoard.arboretum.mode.info.available",
                                             String.join(", ", modes)
                                     ),
                                     false
@@ -88,7 +88,7 @@ public final class CommandMode {
                                     if (!found) {
                                         context.getSource().sendFailure(
                                                 Component.translatable(
-                                                        "for.chat.command.dragonshoard.forestry.mode.info.error",
+                                                        "for.chat.command.dragonshoard.arboretum.mode.info.error",
                                                         modeName
                                                 )
                                         );
@@ -138,7 +138,7 @@ public final class CommandMode {
                                     )) {
                                         source.sendSuccess(
                                                 () -> Component.translatable(
-                                                        "for.chat.command.dragonshoard.forestry.mode.set.success",
+                                                        "for.chat.command.dragonshoard.arboretum.mode.set.success",
                                                         modeName
                                                 ),
                                                 false
@@ -149,14 +149,14 @@ public final class CommandMode {
 
                                     source.sendFailure(
                                             Component.translatable(
-                                                    "for.chat.command.dragonshoard.forestry.mode.set.error",
+                                                    "for.chat.command.dragonshoard.arboretum.mode.set.error",
                                                     modeName
                                             )
                                     );
 
                                     source.sendFailure(
                                             Component.translatable(
-                                                    "for.chat.command.dragonshoard.forestry.mode.info.available",
+                                                    "for.chat.command.dragonshoard.arboretum.mode.info.available",
                                                     String.join(", ", modes)
                                             )
                                     );

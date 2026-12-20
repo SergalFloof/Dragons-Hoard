@@ -15,7 +15,7 @@ public class ItemBlockPlanter extends ItemBlockForestry<BlockPlanter> {
     @Override
     public Component getName(ItemStack stack) {
         return Component.translatable(
-                "block.dragonshoard.forestry.planter." + (BlockPlanter.isManual(stack) ? "manual" : "managed"),
+                "block.dragonshoard.arboretum.planter." + (BlockPlanter.isManual(stack) ? "manual" : "managed"),
                 super.getName(stack)
         );
     }

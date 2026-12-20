@@ -33,7 +33,7 @@ public interface IAlleleSpecies extends IAllele {
 	String getBinomial();
 
 	/**
-	 * Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.forestry.
+	 * Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.arboretum.
 	 *
 	 * @return flavour text
 	 */

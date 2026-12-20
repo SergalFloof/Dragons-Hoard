@@ -402,8 +402,8 @@ public class AlleleHelper implements IAlleleHelper {
                 .replace("_", "");
 
         String translationKey = key == null
-                ? "dragonshoard.forestry.allele." + name
-                : "dragonshoard.forestry.allele." + key + '.' + name;
+                ? "dragonshoard.arboretum.allele." + name
+                : "dragonshoard.arboretum.allele." + key + '.' + name;
 
         return Translator.translateToLocal(translationKey);
     }

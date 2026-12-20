@@ -52,7 +52,7 @@ public class ItemArboristDatabase extends Item
         if (isMaster(stack)) {
             tooltip.add(
                     Component.translatable(
-                            "dragonshoard.forestry.item.database.arborist.master.tooltip"
+                            "dragonshoard.arboretum.item.database.arborist.master.tooltip"
                     )
             );
         }
@@ -122,7 +122,7 @@ public class ItemArboristDatabase extends Item
     @Override
     public Component getName(ItemStack stack) {
         return Component.translatable(
-                "dragonshoard.forestry.item.database.arborist."
+                "dragonshoard.arboretum.item.database.arborist."
                         + (isMaster(stack) ? "master.name" : "name")
         );
     }

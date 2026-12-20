@@ -63,16 +63,16 @@ public class FlowerBreedingSystem extends BreedingSystem {
 	public String getAlleleName(IChromosomeType chromosome, IAllele allele) {
 		if (chromosome == EnumFlowerChromosome.FERTILITY) {
 			if (allele.getUID().contains("Low")) {
-				return Translator.translateToLocal("dragonshoard.forestry.allele.fertility.low");
+				return Translator.translateToLocal("dragonshoard.arboretum.allele.fertility.low");
 			}
 			if (allele.getUID().contains("Normal")) {
-				return Translator.translateToLocal("dragonshoard.forestry.allele.fertility.normal");
+				return Translator.translateToLocal("dragonshoard.arboretum.allele.fertility.normal");
 			}
 			if (allele.getUID().contains("High")) {
-				return Translator.translateToLocal("dragonshoard.forestry.allele.fertility.high");
+				return Translator.translateToLocal("dragonshoard.arboretum.allele.fertility.high");
 			}
 			if (allele.getUID().contains("Maximum")) {
-				return Translator.translateToLocal("dragonshoard.forestry.allele.fertility.maximum");
+				return Translator.translateToLocal("dragonshoard.arboretum.allele.fertility.maximum");
 			}
 		}
 		return super.getAlleleName(chromosome, allele);

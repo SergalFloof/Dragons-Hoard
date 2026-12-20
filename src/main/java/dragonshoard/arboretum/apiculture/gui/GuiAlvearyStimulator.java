@@ -157,7 +157,7 @@ public class GuiAlvearyStimulator
             NumberFormat format = NumberFormat.getIntegerInstance();
 
             Component tooltip = Component.translatable(
-                    "dragonshoard.forestry.gui.alveary.energy",
+                    "dragonshoard.arboretum.gui.alveary.energy",
                     format.format(energy.getEnergyStored()),
                     format.format(energy.getMaxEnergyStored())
             );

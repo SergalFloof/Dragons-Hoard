@@ -12,7 +12,7 @@ public interface IButterflyFactory {
 	 *
 	 * @param uid                    Unique Identifier for this species
 	 * @param unlocalizedName        Unlocalized name for this species
-	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.forestry.
+	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.arboretum.
 	 * @param unlocalizedDescription Unlocalized description for this species
 	 * @param modID                  The modID form the mod of the butterfly
 	 * @param texturePath            String texture path for this butterfly e.g. "arboretum:butterfly/..."

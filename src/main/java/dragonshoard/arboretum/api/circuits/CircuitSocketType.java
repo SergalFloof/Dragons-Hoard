@@ -2,9 +2,9 @@ package dragonshoard.arboretum.api.circuits;
 
 public enum CircuitSocketType implements ICircuitSocketType {
 	NONE("none"),
-	FARM("dragonshoard.forestry.farm"),
-	ELECTRIC_ENGINE("dragonshoard.forestry.electric.engine"),
-	MACHINE("dragonshoard.forestry.machine");
+	FARM("dragonshoard.arboretum.farm"),
+	ELECTRIC_ENGINE("dragonshoard.arboretum.electric.engine"),
+	MACHINE("dragonshoard.arboretum.machine");
 
 	private final String uid;
 

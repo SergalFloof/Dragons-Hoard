@@ -116,7 +116,7 @@ public class WindowFieldKit extends Window {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void initialiseClient() {
-        this.setTitle(Translator.translateToLocal("dragonshoard.forestry.gui.fieldkit.title"));
+        this.setTitle(Translator.translateToLocal("dragonshoard.arboretum.gui.fieldkit.title"));
 
         CraftGUI.RENDER.setStyleSheet(
                 StyleSheetManager.getSheet(StyleSheetManager.PUNNETT_SHEET)
@@ -158,7 +158,7 @@ public class WindowFieldKit extends Window {
         new ControlText(
                 this,
                 new Point(232, 13),
-                Translator.translateToLocal("dragonshoard.forestry.gui.fieldkit.paper")
+                Translator.translateToLocal("dragonshoard.arboretum.gui.fieldkit.paper")
         ).setColor(2236962);
 
         this.text = new ControlText(
@@ -353,7 +353,7 @@ public class WindowFieldKit extends Window {
             if (!item.isEmpty() && !ManagerGenetics.isAnalysed(item)) {
                 if (inventory.getItem(PAPER_SLOT).isEmpty()) {
                     this.text.setValue(
-                    		Translator.translateToLocal("dragonshoard.forestry.gui.fieldkit.paper.no")
+                    		Translator.translateToLocal("dragonshoard.arboretum.gui.fieldkit.paper.no")
                     );
 
                     this.isAnalysing = false;
@@ -392,7 +392,7 @@ public class WindowFieldKit extends Window {
 
     @Override
     public String showInfoButton() {
-        return Translator.translateToLocal("dragonshoard.forestry.gui.fieldkit.info");
+        return Translator.translateToLocal("dragonshoard.arboretum.gui.fieldkit.info");
     }
 
     @Override

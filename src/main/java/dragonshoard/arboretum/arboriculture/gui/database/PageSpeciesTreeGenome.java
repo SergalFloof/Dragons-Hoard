@@ -120,7 +120,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                 contents,
                 new Area(0, y, labelWidth, textHeight),
                 Translator.translateToLocal(
-                        "dragonshoard.forestry.gui.temperature.short"
+                        "dragonshoard.arboretum.gui.temperature.short"
                 ) + " : ",
                 TextJustification.MIDDLE_RIGHT
         );
@@ -153,7 +153,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                 contents,
                 new Area(0, y, labelWidth, itemHeight),
                 Translator.translateToLocal(
-                        "dragonshoard.forestry.gui.database.leaves"
+                        "dragonshoard.arboretum.gui.database.leaves"
                 ) + " : ",
                 TextJustification.MIDDLE_RIGHT
         );
@@ -178,7 +178,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
 
             if (fruitLocation != null
                     && !treeSpecies.getUID().equals(
-                            "dragonshoard.forestry.treeOak"
+                            "dragonshoard.arboretum.treeOak"
                     )) {
 
                 final TextureAtlasSprite fruitSprite =
@@ -212,7 +212,7 @@ public class PageSpeciesTreeGenome extends PageSpecies {
                     contents,
                     new Area(0, y, labelWidth, itemHeight),
                     Translator.translateToLocal(
-                            "dragonshoard.forestry.gui.database.log"
+                            "dragonshoard.arboretum.gui.database.log"
                     ) + " : ",
                     TextJustification.MIDDLE_RIGHT
             );

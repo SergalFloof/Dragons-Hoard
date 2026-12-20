@@ -44,7 +44,7 @@ public final class RootCommand {
     private static void sendHelp(CommandSourceStack source) {
         source.sendSuccess(
                 () -> Component.translatable(
-                        "for.chat.command.dragonshoard.forestry.format",
+                        "for.chat.command.dragonshoard.arboretum.format",
                         ROOT_COMMAND_NAME
                 ),
                 false
@@ -60,7 +60,7 @@ public final class RootCommand {
 
         source.sendSuccess(
                 () -> Component.translatable(
-                        "for.chat.command.dragonshoard.forestry.help"
+                        "for.chat.command.dragonshoard.arboretum.help"
                 ),
                 false
         );

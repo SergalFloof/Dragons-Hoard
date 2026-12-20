@@ -65,7 +65,7 @@ public class GuiAlvearyMutator
         super.renderLabels(graphics, mouseX, mouseY);
 
         Component mutagensLabel = Component.translatable(
-                "dragonshoard.forestry.gui.alveary.mutagens"
+                "dragonshoard.arboretum.gui.alveary.mutagens"
         );
         graphics.drawString(
                 font,
@@ -89,7 +89,7 @@ public class GuiAlvearyMutator
                 graphics.renderTooltip(
                         font,
                         Component.translatable(
-                                "dragonshoard.forestry.gui.alveary.multiplier",
+                                "dragonshoard.arboretum.gui.alveary.multiplier",
                                 numberFormat.format(mutagen.getValue()) + "x"
                         ),
                         mouseX + leftPos,

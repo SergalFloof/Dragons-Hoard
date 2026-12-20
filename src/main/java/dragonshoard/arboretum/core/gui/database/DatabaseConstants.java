@@ -7,7 +7,7 @@ public class DatabaseConstants {
 	public static final String PRODUCTS_PRE_FIX = ".products";
 	public static final String PAGES_PRE_FIX = ".pages";
 
-	public static final String KEY = "dragonshoard.forestry.gui.database";
+	public static final String KEY = "dragonshoard.arboretum.gui.database";
 	public static final String DISCOVERED_KEY = KEY + ".discovered";
 	public static final String MUTATIONS_KEY = KEY + ".mutations";
 	public static final String BREEDER_KEY = KEY + ".breeder";
@@ -28,5 +28,5 @@ public class DatabaseConstants {
 	public static final String BOTANY_TAB_KEY = BOTANY_KEY + TAB_PRE_FIX;
 	public static final String BOTANY_GENOME_KEY = BOTANY_TAB_KEY + ".genome";
 
-	public static final String FORESTRY_KEY = "dragonshoard.forestry.gui.database";
+	public static final String FORESTRY_KEY = "dragonshoard.arboretum.gui.database";
 }

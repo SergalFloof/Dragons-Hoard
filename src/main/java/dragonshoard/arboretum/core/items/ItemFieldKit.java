@@ -115,12 +115,12 @@ public class ItemFieldKit extends ItemCore implements IGuiHandlerItem {
         int remaining = stack.getMaxDamage() - stack.getDamageValue();
 
         if (remaining == 0) {
-            tooltip.add(Component.translatable("dragonshoard.forestry.item.field_kit.no_paper"));
+            tooltip.add(Component.translatable("dragonshoard.arboretum.item.field_kit.no_paper"));
         } else {
             tooltip.add(Component.translatable(
                     remaining == 1
-                            ? "dragonshoard.forestry.item.field_kit.paper.one"
-                            : "dragonshoard.forestry.item.field_kit.paper.many",
+                            ? "dragonshoard.arboretum.item.field_kit.paper.one"
+                            : "dragonshoard.arboretum.item.field_kit.paper.many",
                     remaining
             ));
         }

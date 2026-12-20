@@ -20,7 +20,7 @@ public abstract class Circuit implements ICircuit {
     protected Circuit(String uid) {
         this(
                 uid,
-                "dragonshoard.forestry." + uid,
+                "dragonshoard.arboretum." + uid,
                 "for.circuit." + uid
         );
     }

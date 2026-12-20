@@ -5,7 +5,7 @@ import java.util.Collection;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * The module manager of dragonshoard.forestry.
+ * The module manager of dragonshoard.arboretum.
  */
 public interface IModuleManager {
 

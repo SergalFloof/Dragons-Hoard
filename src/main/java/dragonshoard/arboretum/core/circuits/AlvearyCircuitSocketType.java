@@ -4,7 +4,7 @@ import dragonshoard.arboretum.api.circuits.ICircuitSocketType;
 
 public enum AlvearyCircuitSocketType implements ICircuitSocketType {
 
-    STIMULATOR("dragonshoard.forestry.alveary.stimulator");
+    STIMULATOR("dragonshoard.arboretum.alveary.stimulator");
 
     private final String uid;
 
