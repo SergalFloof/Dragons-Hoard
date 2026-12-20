@@ -354,7 +354,7 @@ public abstract class BlockAlveary extends BlockStructure
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
-                .resolve("forestry-alveary-debug.log");
+                .resolve("arboretum-alveary-debug.log");
 
         try {
             Files.createDirectories(logFile.getParent());
@@ -392,7 +392,7 @@ public abstract class BlockAlveary extends BlockStructure
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
-                .resolve("forestry-alveary-debug.log");
+                .resolve("arboretum-alveary-debug.log");
 
         try {
             Files.createDirectories(logFile.getParent());

@@ -44,7 +44,6 @@ public interface IBeeHousing extends IHousing, IErrorLogicSource, IClimateProvid
 
 	/**
 	 * @return exact coordinates where bee particle FX should spawn from
-	 * @since Forestry 4.2
 	 */
 	Vec3 getBeeFXCoordinates();
 }

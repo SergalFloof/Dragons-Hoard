@@ -120,7 +120,7 @@ public final class CommandBeeGive {
 
         source.sendSuccess(
                 () -> Component.translatable(
-                        "for.chat.command.dragonshoard.forestry.bee.give.given",
+                        "for.chat.command.dragonshoard.arboretum.bee.give.given",
                         player.getName(),
                         bee.getGenome().getPrimary().getAlleleName(),
                         beeType.getName()

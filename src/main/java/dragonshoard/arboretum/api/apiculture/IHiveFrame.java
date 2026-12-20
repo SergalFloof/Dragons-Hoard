@@ -18,7 +18,6 @@ public interface IHiveFrame {
 	/**
 	 * @param frame ItemStack containing the actual frame.
 	 * @return the {@link IBeeModifier} for this frame.
-	 * @since Forestry 5.5.1
 	 */
 	default IBeeModifier getBeeModifier(ItemStack frame) {
 		return getBeeModifier();

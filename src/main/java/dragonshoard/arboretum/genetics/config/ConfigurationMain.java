@@ -5,7 +5,7 @@ import dragonshoard.core.config.ConfigFile;
 import dragonshoard.core.util.Translator;
 import net.minecraftforge.common.ForgeConfigSpec;
 
-@ConfigFile(filename = "/config/forestry/genetics/main.conf")
+@ConfigFile(filename = "/config/arboretum/genetics/main.conf")
 public class ConfigurationMain implements IConfigurable {
 
     private static final String MACHINES = "Machines";

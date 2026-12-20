@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 
 /**
- * Other implementations than Forestry's default one are not supported.
+ * Other implementations than arboretum's default one are not supported.
  */
 public interface IBee extends IIndividualLiving {
 
@@ -91,7 +91,6 @@ public interface IBee extends IIndividualLiving {
 	 * @param housing          the location the bee is living
 	 * @param potentialFlowers the flowers to choose from
 	 * @return the position of the planted flower, or null of none were planted
-	 * @since Forestry 5.5.4
 	 */
 	@Nullable
 	default BlockPos plantFlowerRandom(IBeeHousing housing, List<BlockState> potentialFlowers) {

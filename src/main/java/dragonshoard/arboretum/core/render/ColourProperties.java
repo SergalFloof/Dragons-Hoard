@@ -19,7 +19,7 @@ public class ColourProperties implements PreparableReloadListener {
     public static final ColourProperties INSTANCE = new ColourProperties();
 
     private static final String DEFAULT_COLOUR = "d67fff";
-    private static final String COLOUR_PROPERTIES_PATH = "/config/forestry/colour.properties";
+    private static final String COLOUR_PROPERTIES_PATH = "/config/arboretum/colour.properties";
 
     private final Properties defaultMappings = new Properties();
     private final Properties mappings = new Properties();

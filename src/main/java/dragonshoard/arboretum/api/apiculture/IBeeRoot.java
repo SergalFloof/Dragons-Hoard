@@ -15,7 +15,7 @@ import dragonshoard.arboretum.api.genetics.ISpeciesRoot;
 public interface IBeeRoot extends ISpeciesRoot {
 
 	/**
-	 * @return true if passed item is a Forestry bee. Equal to getType(ItemStack stack) != null
+	 * @return true if passed item is a arboretum bee. Equal to getType(ItemStack stack) != null
 	 */
 	@Override
 	boolean isMember(ItemStack stack);
