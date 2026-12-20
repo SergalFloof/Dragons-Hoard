@@ -276,9 +276,18 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
         }
 
         @SubscribeEvent
+        public void onConfigLoading(ModConfigEvent.Loading event)
+        {
+            if (event.getConfig().getModId().equals("dragons_hoard"))
+            {
+                ComputerCraft.syncConfig();
+            }
+        }
+
+        @SubscribeEvent
         public void onConfigChanged(ModConfigEvent.Reloading event)
         {
-            if (event.getConfig().getModId().equals(ComputerCraft.MOD_ID))
+            if (event.getConfig().getModId().equals("dragons_hoard"))
             {
                 ComputerCraft.syncConfig();
             }
