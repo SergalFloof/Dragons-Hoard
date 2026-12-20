@@ -53,8 +53,8 @@ import net.minecraftforge.fluids.FluidStack;
 )
 public class ModuleLepidopterology extends BlankForestryModule {
 
-    private static final String CONFIG_FILE =
-            "forestry/lepidopterology.toml";
+	private static final String CONFIG_FILE =
+	        "arboretum/lepidopterology.toml";
 
 
     public static int spawnConstraint = 100;
