@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.pocket.peripherals;
+package dragonshoard.computers.shared.pocket.peripherals;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.peripheral.speaker.SpeakerPeripheral;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.peripheral.speaker.SpeakerPeripheral;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;

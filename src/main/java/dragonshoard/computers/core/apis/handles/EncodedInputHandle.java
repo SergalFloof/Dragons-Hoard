@@ -1,12 +1,12 @@
-package dan200.computercraft.core.apis.handles;
+package dragonshoard.computers.core.apis.handles;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
 
 import javax.annotation.Nonnull;
 import java.io.*;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.*;
+import static dragonshoard.computers.core.apis.ArgumentHelper.*;
 
 public class EncodedInputHandle extends HandleGeneric
 {

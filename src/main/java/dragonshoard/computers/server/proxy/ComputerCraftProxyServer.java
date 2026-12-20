@@ -1,9 +1,9 @@
-package dan200.computercraft.server.proxy;
+package dragonshoard.computers.server.proxy;
 
-import dan200.computercraft.shared.computer.blocks.TileComputer;
-import dan200.computercraft.shared.peripheral.diskdrive.TileDiskDrive;
-import dan200.computercraft.shared.peripheral.printer.TilePrinter;
-import dan200.computercraft.shared.proxy.ComputerCraftProxyCommon;
+import dragonshoard.computers.shared.computer.blocks.TileComputer;
+import dragonshoard.computers.shared.peripheral.diskdrive.TileDiskDrive;
+import dragonshoard.computers.shared.peripheral.printer.TilePrinter;
+import dragonshoard.computers.shared.proxy.ComputerCraftProxyCommon;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;

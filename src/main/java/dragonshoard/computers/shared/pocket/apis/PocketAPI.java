@@ -1,11 +1,11 @@
-package dan200.computercraft.shared.pocket.apis;
+package dragonshoard.computers.shared.pocket.apis;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.core.apis.ILuaAPI;
-import dan200.computercraft.shared.pocket.core.PocketServerComputer;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.core.apis.ILuaAPI;
+import dragonshoard.computers.shared.pocket.core.PocketServerComputer;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.Entity;

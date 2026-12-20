@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.computer.items;
+package dragonshoard.computers.shared.computer.items;
 
-import dan200.computercraft.shared.computer.blocks.IComputerTile;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.registry.BlockRegistration;
+import dragonshoard.computers.shared.computer.blocks.IComputerTile;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.registry.BlockRegistration;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;

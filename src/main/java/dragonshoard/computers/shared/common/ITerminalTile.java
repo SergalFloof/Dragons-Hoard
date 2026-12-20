@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.common;
+package dragonshoard.computers.shared.common;
 
-import dan200.computercraft.core.terminal.Terminal;
+import dragonshoard.computers.core.terminal.Terminal;
 
 public interface ITerminalTile
 {

@@ -1,11 +1,11 @@
-package dan200.computercraft.shared.peripheral.printer;
+package dragonshoard.computers.shared.peripheral.printer;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.core.terminal.Terminal;
-import dan200.computercraft.shared.media.items.ItemPrintout;
-import dan200.computercraft.shared.peripheral.common.TilePeripheralBase;
-import dan200.computercraft.shared.util.InventoryUtil;
-import dan200.computercraft.shared.util.ColourUtils;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.core.terminal.Terminal;
+import dragonshoard.computers.shared.media.items.ItemPrintout;
+import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
+import dragonshoard.computers.shared.util.InventoryUtil;
+import dragonshoard.computers.shared.util.ColourUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,7 +21,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraftforge.network.NetworkHooks;
-import dan200.computercraft.shared.registry.MenuRegistration;
+import dragonshoard.computers.shared.registry.MenuRegistration;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;

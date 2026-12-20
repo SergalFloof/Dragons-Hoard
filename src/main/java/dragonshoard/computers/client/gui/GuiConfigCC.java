@@ -1,6 +1,6 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
-import dan200.computercraft.ComputerCraftConfig;
+import dragonshoard.computers.ComputerCraftConfig;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;

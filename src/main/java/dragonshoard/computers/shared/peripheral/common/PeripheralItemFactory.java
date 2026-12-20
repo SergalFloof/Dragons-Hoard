@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 
 import net.minecraft.world.item.ItemStack;
 

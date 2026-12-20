@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.computer.blocks;
+package dragonshoard.computers.shared.computer.blocks;
 
-import dan200.computercraft.shared.computer.apis.CommandAPI;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.computer.core.ServerComputer;
+import dragonshoard.computers.shared.computer.apis.CommandAPI;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.computer.core.ServerComputer;
 
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;

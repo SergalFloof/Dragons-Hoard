@@ -1,4 +1,4 @@
-package dan200.computercraft.client.render;
+package dragonshoard.computers.client.render;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -9,14 +9,15 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.ComputerCraftUtil;
-import dan200.computercraft.client.gui.FixedWidthFontRenderer;
-import dan200.computercraft.core.terminal.Terminal;
-import dan200.computercraft.core.terminal.TextBuffer;
-import dan200.computercraft.shared.common.ClientTerminal;
-import dan200.computercraft.shared.peripheral.monitor.TileMonitor;
-import dan200.computercraft.shared.util.Palette;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.ComputerCraftUtil;
+import dragonshoard.computers.client.gui.FixedWidthFontRenderer;
+import dragonshoard.computers.core.terminal.Terminal;
+import dragonshoard.computers.core.terminal.TextBuffer;
+import dragonshoard.computers.shared.common.ClientTerminal;
+import dragonshoard.computers.shared.peripheral.monitor.TileMonitor;
+import dragonshoard.computers.shared.util.DirectionUtil;
+import dragonshoard.computers.shared.util.Palette;
 
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -73,10 +74,10 @@ public class TileEntityMonitorRenderer
             );
 
             // Determine monitor orientation.
-            float yaw = dan200.computercraft.shared.util.DirectionUtil
+            float yaw = DirectionUtil
                 .toYawAngle(origin.getDirection());
 
-            float pitch = dan200.computercraft.shared.util.DirectionUtil
+            float pitch = DirectionUtil
                 .toPitchAngle(origin.getFront());
 
             poseStack.translate(0.5, 0.5, 0.5);

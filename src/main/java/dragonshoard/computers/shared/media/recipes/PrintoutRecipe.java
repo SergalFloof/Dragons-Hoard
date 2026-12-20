@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.media.recipes;
+package dragonshoard.computers.shared.media.recipes;
 
-import dan200.computercraft.shared.media.items.ItemPrintout;
-import dan200.computercraft.shared.registry.RecipeRegistration;
+import dragonshoard.computers.shared.media.items.ItemPrintout;
+import dragonshoard.computers.shared.registry.RecipeRegistration;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;

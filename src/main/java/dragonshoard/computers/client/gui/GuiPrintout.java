@@ -1,9 +1,9 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
-import dan200.computercraft.core.terminal.TextBuffer;
-import dan200.computercraft.shared.media.inventory.ContainerHeldItem;
-import dan200.computercraft.shared.media.items.ItemPrintout;
-import dan200.computercraft.shared.util.Palette;
+import dragonshoard.computers.core.terminal.TextBuffer;
+import dragonshoard.computers.shared.media.inventory.ContainerHeldItem;
+import dragonshoard.computers.shared.media.items.ItemPrintout;
+import dragonshoard.computers.shared.util.Palette;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

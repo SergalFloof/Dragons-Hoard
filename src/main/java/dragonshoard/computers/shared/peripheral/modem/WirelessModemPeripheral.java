@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.peripheral.modem;
+package dragonshoard.computers.shared.peripheral.modem;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.network.IPacketNetwork;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.network.IPacketNetwork;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;

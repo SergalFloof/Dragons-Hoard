@@ -1,19 +1,19 @@
-package dan200.computercraft.shared.peripheral.diskdrive;
+package dragonshoard.computers.shared.peripheral.diskdrive;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.media.IMedia;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.media.items.ItemDiskLegacy;
-import dan200.computercraft.shared.util.StringUtil;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.media.IMedia;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.media.items.ItemDiskLegacy;
+import dragonshoard.computers.shared.util.StringUtil;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.optString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.optString;
 
 public class DiskDrivePeripheral implements IPeripheral
 {

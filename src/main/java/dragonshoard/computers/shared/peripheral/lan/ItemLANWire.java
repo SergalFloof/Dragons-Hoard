@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral.lan;
+package dragonshoard.computers.shared.peripheral.lan;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

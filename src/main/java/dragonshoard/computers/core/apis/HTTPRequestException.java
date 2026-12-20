@@ -1,4 +1,4 @@
-package dan200.computercraft.core.apis;
+package dragonshoard.computers.core.apis;
 
 public class HTTPRequestException extends Exception
 {

@@ -1,10 +1,10 @@
-package dan200.computercraft.shared.computer.blocks;
+package dragonshoard.computers.shared.computer.blocks;
 
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.computer.items.ItemComputer;
-import dan200.computercraft.shared.registry.BlockEntityRegistration;
-import dan200.computercraft.shared.util.DirectionUtil;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.computer.items.ItemComputer;
+import dragonshoard.computers.shared.registry.BlockEntityRegistration;
+import dragonshoard.computers.shared.util.DirectionUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;

@@ -1,22 +1,16 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
+package dragonshoard.computers.core.apis;
 
-package dan200.computercraft.core.apis;
-
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.core.apis.http.HTTPCheck;
-import dan200.computercraft.core.apis.http.HTTPRequest;
-import dan200.computercraft.core.apis.http.HTTPTask;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.core.apis.http.HTTPCheck;
+import dragonshoard.computers.core.apis.http.HTTPRequest;
+import dragonshoard.computers.core.apis.http.HTTPTask;
 
 import javax.annotation.Nonnull;
 import java.net.URL;
 import java.util.*;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.*;
+import static dragonshoard.computers.core.apis.ArgumentHelper.*;
 
 public class HTTPAPI implements ILuaAPI
 {

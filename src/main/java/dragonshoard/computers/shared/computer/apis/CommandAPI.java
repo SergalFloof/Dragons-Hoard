@@ -1,10 +1,10 @@
-package dan200.computercraft.shared.computer.apis;
+package dragonshoard.computers.shared.computer.apis;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.core.apis.ILuaAPI;
-import dan200.computercraft.shared.computer.blocks.TileCommandComputer;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.core.apis.ILuaAPI;
+import dragonshoard.computers.shared.computer.blocks.TileCommandComputer;
 
 import net.minecraft.commands.CommandSourceStack;
 import com.mojang.brigadier.tree.CommandNode;
@@ -21,8 +21,8 @@ import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Map;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getInt;
-import static dan200.computercraft.core.apis.ArgumentHelper.getString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getInt;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getString;
 
 public class CommandAPI implements ILuaAPI
 {

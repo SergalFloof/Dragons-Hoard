@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.registry;
+package dragonshoard.computers.shared.registry;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.media.recipes.DiskRecipe;
-import dan200.computercraft.shared.media.recipes.PrintoutRecipe;
-import dan200.computercraft.shared.peripheral.cardsystem.recipes.DyeCardRecipe;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.media.recipes.DiskRecipe;
+import dragonshoard.computers.shared.media.recipes.PrintoutRecipe;
+import dragonshoard.computers.shared.peripheral.cardsystem.recipes.DyeCardRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 

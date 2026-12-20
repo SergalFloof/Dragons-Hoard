@@ -1,6 +1,6 @@
-package dan200.computercraft.api.pocket;
+package dragonshoard.computers.api.pocket;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;

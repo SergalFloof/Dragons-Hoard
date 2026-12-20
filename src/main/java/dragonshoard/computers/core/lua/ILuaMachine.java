@@ -1,5 +1,5 @@
-package dan200.computercraft.core.lua;
-import dan200.computercraft.core.apis.ILuaAPI;
+package dragonshoard.computers.core.lua;
+import dragonshoard.computers.core.apis.ILuaAPI;
 
 import java.io.InputStream;
 import java.io.OutputStream;

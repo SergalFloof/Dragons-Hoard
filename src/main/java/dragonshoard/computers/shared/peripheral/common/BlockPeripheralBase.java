@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.shared.common.BlockDirectional;
-import dan200.computercraft.shared.common.TileGeneric;
-import dan200.computercraft.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.common.BlockDirectional;
+import dragonshoard.computers.shared.common.TileGeneric;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

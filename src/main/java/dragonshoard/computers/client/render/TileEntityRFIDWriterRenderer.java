@@ -1,11 +1,11 @@
-package dan200.computercraft.client.render;
+package dragonshoard.computers.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
-import dan200.computercraft.shared.peripheral.cardsystem.ItemCard;
-import dan200.computercraft.shared.peripheral.cardsystem.TileRFIDWriter;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.peripheral.cardsystem.ItemCard;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileRFIDWriter;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;

@@ -1,6 +1,6 @@
-package dan200.computercraft.core.terminal;
+package dragonshoard.computers.core.terminal;
 
-import dan200.computercraft.shared.util.Palette;
+import dragonshoard.computers.shared.util.Palette;
 import net.minecraft.nbt.CompoundTag;
 
 public class Terminal

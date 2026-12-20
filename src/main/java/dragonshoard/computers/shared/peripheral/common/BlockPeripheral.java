@@ -1,17 +1,17 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.peripheral.cardsystem.TileMagneticReader;
-import dan200.computercraft.shared.peripheral.cardsystem.TileRFIDReader;
-import dan200.computercraft.shared.peripheral.cardsystem.TileRFIDWriter;
-import dan200.computercraft.shared.peripheral.diskdrive.TileDiskDrive;
-//import dan200.computercraft.shared.peripheral.lan.TileLANNIC;
-import dan200.computercraft.shared.peripheral.modem.TileWirelessModem;
-import dan200.computercraft.shared.peripheral.monitor.TileMonitor;
-import dan200.computercraft.shared.peripheral.printer.TilePrinter;
-import dan200.computercraft.shared.peripheral.speaker.TileSpeaker;
-import dan200.computercraft.shared.registry.BlockEntityRegistration;
-import dan200.computercraft.shared.util.DirectionUtil;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileMagneticReader;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileRFIDReader;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileRFIDWriter;
+import dragonshoard.computers.shared.peripheral.diskdrive.TileDiskDrive;
+//import dragonshoard.computers.shared.peripheral.lan.TileLANNIC;
+import dragonshoard.computers.shared.peripheral.modem.TileWirelessModem;
+import dragonshoard.computers.shared.peripheral.monitor.TileMonitor;
+import dragonshoard.computers.shared.peripheral.printer.TilePrinter;
+import dragonshoard.computers.shared.peripheral.speaker.TileSpeaker;
+import dragonshoard.computers.shared.registry.BlockEntityRegistration;
+import dragonshoard.computers.shared.util.DirectionUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

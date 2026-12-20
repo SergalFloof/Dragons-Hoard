@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.peripheral.commandblock;
+package dragonshoard.computers.shared.peripheral.commandblock;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.BaseCommandBlock;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getString;
 
 public class CommandBlockPeripheral implements IPeripheral
 {

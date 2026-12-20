@@ -1,11 +1,11 @@
-package dan200.computercraft.shared.peripheral.modem;
+package dragonshoard.computers.shared.peripheral.modem;
 
 import com.google.common.base.Preconditions;
 
-import dan200.computercraft.api.network.IPacketNetwork;
-import dan200.computercraft.api.network.IPacketReceiver;
-import dan200.computercraft.api.network.IPacketSender;
-import dan200.computercraft.api.network.Packet;
+import dragonshoard.computers.api.network.IPacketNetwork;
+import dragonshoard.computers.api.network.IPacketReceiver;
+import dragonshoard.computers.api.network.IPacketSender;
+import dragonshoard.computers.api.network.Packet;
 
 import net.minecraft.world.phys.Vec3;
 

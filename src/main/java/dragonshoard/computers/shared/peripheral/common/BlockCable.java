@@ -1,12 +1,12 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.peripheral.modem.TileCable;
-import dan200.computercraft.shared.registry.BlockEntityRegistration;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.modem.TileCable;
+import dragonshoard.computers.shared.registry.BlockEntityRegistration;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import dan200.computercraft.shared.registry.BlockRegistration;
+import dragonshoard.computers.shared.registry.BlockRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;

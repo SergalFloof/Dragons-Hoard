@@ -1,17 +1,17 @@
-package dan200.computercraft.shared.peripheral.monitor;
+package dragonshoard.computers.shared.peripheral.monitor;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.core.apis.TermAPI;
-import dan200.computercraft.core.terminal.Terminal;
-import dan200.computercraft.shared.util.Palette;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.core.apis.TermAPI;
+import dragonshoard.computers.core.terminal.Terminal;
+import dragonshoard.computers.shared.util.Palette;
 import org.apache.commons.lang3.ArrayUtils;
 
 import javax.annotation.Nonnull;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.*;
+import static dragonshoard.computers.core.apis.ArgumentHelper.*;
 
 public class MonitorPeripheral implements IPeripheral
 {

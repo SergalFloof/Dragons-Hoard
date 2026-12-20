@@ -1,7 +1,7 @@
-package dan200.computercraft.api.pocket;
+package dragonshoard.computers.api.pocket;
 
-import dan200.computercraft.api.ComputerCraftAPI;
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.ComputerCraftAPI;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;

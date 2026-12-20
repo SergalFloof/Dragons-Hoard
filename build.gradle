@@ -53,6 +53,11 @@ repositories {
             includeGroup "org.spongepowered"
         }
     }
+    
+    maven {
+        name = "Dragons Hoard Local Libraries"
+        url = uri("$rootDir/libs/maven")
+    }
 }
 
 dependencies {
@@ -69,6 +74,12 @@ dependencies {
     modCompileOnly(
         "mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}"
     )
+    
+    // LuaJ is required on the compile classpath.
+    implementation("dragons_hoard.local:luaj-jse:2.0.3")
+
+    // Include LuaJ inside the finished mod.
+    jarJar("dragons_hoard.local:luaj-jse:2.0.3")
 
     modCompileOnly(
         "mezz.jei:jei-${jei_minecraft_version}-forge-api:${jei_version}"
@@ -77,6 +88,14 @@ dependencies {
     modRuntimeOnly(
         "mezz.jei:jei-${jei_minecraft_version}-forge:${jei_version}"
     )
+}
+
+configurations.configureEach {
+    if (name == "additionalRuntimeClasspath") {
+        dependencies.add(
+            project.dependencies.create("dragons_hoard.local:luaj-jse:2.0.3")
+        )
+    }
 }
 
 legacyForge {

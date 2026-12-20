@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.peripheral.speaker;
+package dragonshoard.computers.shared.peripheral.speaker;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.peripheral.common.TilePeripheralBase;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

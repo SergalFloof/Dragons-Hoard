@@ -1,13 +1,13 @@
-package dan200.computercraft.shared.peripheral.cardsystem;
+package dragonshoard.computers.shared.peripheral.cardsystem;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import javax.annotation.Nonnull;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getString;
 
 public class RFIDWriterPeripheral implements IPeripheral
 {

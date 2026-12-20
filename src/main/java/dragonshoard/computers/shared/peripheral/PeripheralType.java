@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral;
+package dragonshoard.computers.shared.peripheral;
 
 import net.minecraft.util.StringRepresentable;
 

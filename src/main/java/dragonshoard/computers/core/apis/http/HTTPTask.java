@@ -1,7 +1,7 @@
-package dan200.computercraft.core.apis.http;
+package dragonshoard.computers.core.apis.http;
 
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
-import dan200.computercraft.core.apis.IAPIEnvironment;
+import dragonshoard.computers.core.apis.IAPIEnvironment;
 
 import java.util.concurrent.*;
 

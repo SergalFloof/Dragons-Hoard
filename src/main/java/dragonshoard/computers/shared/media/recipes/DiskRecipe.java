@@ -1,10 +1,10 @@
-package dan200.computercraft.shared.media.recipes;
+package dragonshoard.computers.shared.media.recipes;
 
-import dan200.computercraft.shared.media.items.ItemDiskLegacy;
-import dan200.computercraft.shared.registry.RecipeRegistration;
-import dan200.computercraft.shared.util.Colour;
-import dan200.computercraft.shared.util.ColourTracker;
-import dan200.computercraft.shared.util.ColourUtils;
+import dragonshoard.computers.shared.media.items.ItemDiskLegacy;
+import dragonshoard.computers.shared.registry.RecipeRegistration;
+import dragonshoard.computers.shared.util.Colour;
+import dragonshoard.computers.shared.util.ColourTracker;
+import dragonshoard.computers.shared.util.ColourUtils;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;

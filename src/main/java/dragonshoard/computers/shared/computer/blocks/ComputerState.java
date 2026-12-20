@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.computer.blocks;
+package dragonshoard.computers.shared.computer.blocks;
 
 import net.minecraft.util.StringRepresentable;
 

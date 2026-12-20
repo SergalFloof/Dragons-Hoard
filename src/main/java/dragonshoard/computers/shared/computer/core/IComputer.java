@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.computer.core;
+package dragonshoard.computers.shared.computer.core;
 
-import dan200.computercraft.shared.common.ITerminal;
+import dragonshoard.computers.shared.common.ITerminal;
 
 public interface IComputer extends ITerminal
 {

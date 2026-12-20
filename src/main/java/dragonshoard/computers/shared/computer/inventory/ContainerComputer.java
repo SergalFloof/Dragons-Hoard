@@ -1,11 +1,11 @@
-package dan200.computercraft.shared.computer.inventory;
+package dragonshoard.computers.shared.computer.inventory;
 
-import dan200.computercraft.shared.computer.blocks.TileComputer;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.computer.core.ClientComputer;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.IContainerComputer;
-import dan200.computercraft.shared.registry.MenuRegistration;
+import dragonshoard.computers.shared.computer.blocks.TileComputer;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.computer.core.ClientComputer;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.IContainerComputer;
+import dragonshoard.computers.shared.registry.MenuRegistration;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;

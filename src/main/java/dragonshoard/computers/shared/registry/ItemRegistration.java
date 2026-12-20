@@ -1,20 +1,20 @@
-package dan200.computercraft.shared.registry;
+package dragonshoard.computers.shared.registry;
 
-import dan200.computercraft.ComputerCraft;
+import dragonshoard.computers.ComputerCraft;
 
-import dan200.computercraft.shared.computer.items.ItemComputer;
-import dan200.computercraft.shared.computer.items.ItemCommandComputer;
+import dragonshoard.computers.shared.computer.items.ItemComputer;
+import dragonshoard.computers.shared.computer.items.ItemCommandComputer;
 
-import dan200.computercraft.shared.peripheral.common.ItemPeripheral;
-//import dan200.computercraft.shared.peripheral.lan.ItemLANWire;
-import dan200.computercraft.shared.peripheral.common.ItemCable;
-import dan200.computercraft.shared.peripheral.cardsystem.ItemCard;
-import dan200.computercraft.shared.peripheral.common.ItemAdvancedModem;
-import dan200.computercraft.shared.media.items.ItemDiskLegacy;
-import dan200.computercraft.shared.media.items.ItemDiskExpanded;
-import dan200.computercraft.shared.media.items.ItemPrintout;
-import dan200.computercraft.shared.media.items.ItemTreasureDisk;
-import dan200.computercraft.shared.pocket.items.ItemPocketComputer;
+import dragonshoard.computers.shared.peripheral.common.ItemPeripheral;
+//import dragonshoard.computers.shared.peripheral.lan.ItemLANWire;
+import dragonshoard.computers.shared.peripheral.common.ItemCable;
+import dragonshoard.computers.shared.peripheral.cardsystem.ItemCard;
+import dragonshoard.computers.shared.peripheral.common.ItemAdvancedModem;
+import dragonshoard.computers.shared.media.items.ItemDiskLegacy;
+import dragonshoard.computers.shared.media.items.ItemDiskExpanded;
+import dragonshoard.computers.shared.media.items.ItemPrintout;
+import dragonshoard.computers.shared.media.items.ItemTreasureDisk;
+import dragonshoard.computers.shared.pocket.items.ItemPocketComputer;
 
 import net.minecraft.world.item.Item;
 

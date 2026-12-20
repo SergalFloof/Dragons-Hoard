@@ -1,7 +1,7 @@
-package dan200.computercraft.core.apis.handles;
+package dragonshoard.computers.core.apis.handles;
 
-import dan200.computercraft.api.lua.ILuaObject;
-import dan200.computercraft.api.lua.LuaException;
+import dragonshoard.computers.api.lua.ILuaObject;
+import dragonshoard.computers.api.lua.LuaException;
 
 import java.io.Closeable;
 import java.io.IOException;

@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.peripheral.modem;
+package dragonshoard.computers.shared.peripheral.modem;
 
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.peripheral.common.BlockPeripheralBase;
-import dan200.computercraft.shared.peripheral.common.TilePeripheralBase;
-import dan200.computercraft.shared.registry.BlockEntityRegistration;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.common.BlockPeripheralBase;
+import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
+import dragonshoard.computers.shared.registry.BlockEntityRegistration;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

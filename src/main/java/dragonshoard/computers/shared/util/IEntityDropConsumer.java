@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;

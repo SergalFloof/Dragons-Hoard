@@ -1,16 +1,10 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
+package dragonshoard.computers.shared.computer.blocks;
 
-package dan200.computercraft.shared.computer.blocks;
-
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.computer.core.ServerComputer;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.computer.core.ServerComputer;
 
 import javax.annotation.Nonnull;
 

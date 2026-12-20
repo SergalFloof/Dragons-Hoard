@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.peripheral.commandblock;
+package dragonshoard.computers.shared.peripheral.commandblock;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.peripheral.IPeripheralProvider;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.peripheral.IPeripheralProvider;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

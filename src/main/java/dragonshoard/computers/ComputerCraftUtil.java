@@ -1,4 +1,4 @@
-package dan200.computercraft;
+package dragonshoard.computers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;

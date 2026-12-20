@@ -1,4 +1,4 @@
-package dan200.computercraft.client.gui.widgets;
+package dragonshoard.computers.client.gui.widgets;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

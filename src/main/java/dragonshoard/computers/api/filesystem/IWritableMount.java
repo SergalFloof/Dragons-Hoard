@@ -1,7 +1,4 @@
-package dan200.computercraft.api.filesystem;
-
-import dan200.computercraft.api.ComputerCraftAPI;
-import dan200.computercraft.api.peripheral.IComputerAccess;
+package dragonshoard.computers.api.filesystem;
 
 import javax.annotation.Nonnull;
 import java.io.IOException;

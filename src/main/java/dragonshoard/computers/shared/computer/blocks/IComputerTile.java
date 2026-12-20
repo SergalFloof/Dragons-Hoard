@@ -1,14 +1,8 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
+package dragonshoard.computers.shared.computer.blocks;
 
-package dan200.computercraft.shared.computer.blocks;
-
-import dan200.computercraft.shared.common.ITerminalTile;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.common.ITerminalTile;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.IComputer;
 
 public interface IComputerTile extends ITerminalTile
 {

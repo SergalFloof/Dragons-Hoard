@@ -1,11 +1,11 @@
-package dan200.computercraft.shared.peripheral.speaker;
+package dragonshoard.computers.shared.peripheral.speaker;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.ILuaTask;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.ILuaTask;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -18,8 +18,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getString;
-import static dan200.computercraft.core.apis.ArgumentHelper.optReal;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.optReal;
 
 public class SpeakerPeripheral implements IPeripheral
 {

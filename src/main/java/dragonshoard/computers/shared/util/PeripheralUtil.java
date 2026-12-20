@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

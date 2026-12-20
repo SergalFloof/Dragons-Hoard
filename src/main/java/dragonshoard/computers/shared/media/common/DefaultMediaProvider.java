@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.media.common;
+package dragonshoard.computers.shared.media.common;
 
-import dan200.computercraft.api.media.IMedia;
-import dan200.computercraft.api.media.IMediaProvider;
-import dan200.computercraft.shared.media.items.RecordMedia;
+import dragonshoard.computers.api.media.IMedia;
+import dragonshoard.computers.api.media.IMediaProvider;
+import dragonshoard.computers.shared.media.items.RecordMedia;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

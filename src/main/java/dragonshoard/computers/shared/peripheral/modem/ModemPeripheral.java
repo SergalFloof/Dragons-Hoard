@@ -1,13 +1,13 @@
-package dan200.computercraft.shared.peripheral.modem;
+package dragonshoard.computers.shared.peripheral.modem;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.network.IPacketNetwork;
-import dan200.computercraft.api.network.IPacketReceiver;
-import dan200.computercraft.api.network.IPacketSender;
-import dan200.computercraft.api.network.Packet;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.network.IPacketNetwork;
+import dragonshoard.computers.api.network.IPacketReceiver;
+import dragonshoard.computers.api.network.IPacketSender;
+import dragonshoard.computers.api.network.Packet;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -17,7 +17,7 @@ import java.util.Set;
 
 import javax.annotation.Nonnull;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getInt;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getInt;
 
 public abstract class ModemPeripheral
     implements IPeripheral, IPacketSender, IPacketReceiver

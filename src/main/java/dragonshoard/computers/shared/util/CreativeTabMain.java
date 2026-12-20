@@ -1,10 +1,11 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.media.items.ItemDiskLegacy;
-import dan200.computercraft.shared.media.items.ItemPrintout;
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.media.items.ItemDiskLegacy;
+import dragonshoard.computers.shared.media.items.ItemPrintout;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -141,7 +142,7 @@ public final class CreativeTabMain
 							));
 
 					// Wireless portable computers
-					var wirelessModem = dan200.computercraft.ComputerCraft.getPocketUpgrade(
+					var wirelessModem = ComputerCraft.getPocketUpgrade(
 							"computercraft:wireless_modem"
 					);
 

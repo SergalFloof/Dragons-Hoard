@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
-import dan200.computercraft.ComputerCraft;
+import dragonshoard.computers.ComputerCraft;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

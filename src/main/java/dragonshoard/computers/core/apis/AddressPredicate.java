@@ -1,7 +1,7 @@
-package dan200.computercraft.core.apis;
+package dragonshoard.computers.core.apis;
 
 import com.google.common.net.InetAddresses;
-import dan200.computercraft.ComputerCraft;
+import dragonshoard.computers.ComputerCraft;
 
 import java.net.Inet6Address;
 import java.net.InetAddress;

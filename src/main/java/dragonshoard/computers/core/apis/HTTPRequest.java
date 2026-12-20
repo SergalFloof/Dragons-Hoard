@@ -1,14 +1,8 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
-
-package dan200.computercraft.core.apis;
+package dragonshoard.computers.core.apis;
 
 import com.google.common.base.Joiner;
 import com.google.common.io.ByteStreams;
-import dan200.computercraft.ComputerCraft;
+import dragonshoard.computers.ComputerCraft;
 
 import java.io.*;
 import java.net.HttpURLConnection;

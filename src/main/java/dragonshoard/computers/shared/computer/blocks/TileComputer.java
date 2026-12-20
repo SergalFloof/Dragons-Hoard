@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.computer.blocks;
+package dragonshoard.computers.shared.computer.blocks;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.computer.core.ServerComputer;
-import dan200.computercraft.shared.computer.items.ComputerItemFactory;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.computer.core.ServerComputer;
+import dragonshoard.computers.shared.computer.items.ComputerItemFactory;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,8 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraftforge.network.NetworkHooks;
-import dan200.computercraft.shared.computer.inventory.ContainerComputer;
-import dan200.computercraft.shared.registry.MenuRegistration;
+import dragonshoard.computers.shared.computer.inventory.ContainerComputer;
+import dragonshoard.computers.shared.registry.MenuRegistration;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;

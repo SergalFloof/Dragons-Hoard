@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.common;
+package dragonshoard.computers.shared.common;
 
-import dan200.computercraft.shared.util.Colour;
-import dan200.computercraft.shared.util.ColourTracker;
+import dragonshoard.computers.shared.util.Colour;
+import dragonshoard.computers.shared.util.ColourTracker;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;

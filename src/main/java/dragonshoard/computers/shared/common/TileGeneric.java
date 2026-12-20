@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.common;
+package dragonshoard.computers.shared.common;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.network.ComputerCraftPacket;
-import dan200.computercraft.shared.util.InputDebugLog;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.network.ComputerCraftPacket;
+import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

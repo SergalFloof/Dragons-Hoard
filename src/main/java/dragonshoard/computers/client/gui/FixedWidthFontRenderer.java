@@ -1,4 +1,4 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
 import java.util.Arrays;
 
@@ -12,8 +12,8 @@ import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
-import dan200.computercraft.core.terminal.TextBuffer;
-import dan200.computercraft.shared.util.Palette;
+import dragonshoard.computers.core.terminal.TextBuffer;
+import dragonshoard.computers.shared.util.Palette;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderType;

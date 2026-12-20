@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;

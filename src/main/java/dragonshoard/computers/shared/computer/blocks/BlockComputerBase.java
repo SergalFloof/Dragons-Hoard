@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.computer.blocks;
+package dragonshoard.computers.shared.computer.blocks;
 
-import dan200.computercraft.shared.common.BlockDirectional;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.items.ItemComputerBase;
+import dragonshoard.computers.shared.common.BlockDirectional;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.items.ItemComputerBase;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

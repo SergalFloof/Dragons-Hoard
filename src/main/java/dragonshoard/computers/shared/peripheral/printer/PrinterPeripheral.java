@@ -1,15 +1,15 @@
-package dan200.computercraft.shared.peripheral.printer;
+package dragonshoard.computers.shared.peripheral.printer;
 
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.core.terminal.Terminal;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.core.terminal.Terminal;
 
 import javax.annotation.Nonnull;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getInt;
-import static dan200.computercraft.core.apis.ArgumentHelper.optString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getInt;
+import static dragonshoard.computers.core.apis.ArgumentHelper.optString;
 
 public class PrinterPeripheral implements IPeripheral
 {

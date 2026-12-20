@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

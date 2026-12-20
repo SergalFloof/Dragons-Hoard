@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.network;
+package dragonshoard.computers.shared.network;
 
 import net.minecraft.world.entity.player.Player;
 

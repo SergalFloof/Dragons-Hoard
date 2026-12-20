@@ -1,12 +1,12 @@
-package dan200.computercraft.shared.registry;
+package dragonshoard.computers.shared.registry;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.computer.blocks.BlockCommandComputer;
-import dan200.computercraft.shared.computer.blocks.BlockComputer;
-import dan200.computercraft.shared.peripheral.common.BlockCable;
-import dan200.computercraft.shared.peripheral.common.BlockPeripheral;
-//import dan200.computercraft.shared.peripheral.lan.BlockLANWire;
-import dan200.computercraft.shared.peripheral.modem.BlockAdvancedModem;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.computer.blocks.BlockCommandComputer;
+import dragonshoard.computers.shared.computer.blocks.BlockComputer;
+import dragonshoard.computers.shared.peripheral.common.BlockCable;
+import dragonshoard.computers.shared.peripheral.common.BlockPeripheral;
+//import dragonshoard.computers.shared.peripheral.lan.BlockLANWire;
+import dragonshoard.computers.shared.peripheral.modem.BlockAdvancedModem;
 
 import net.minecraft.world.level.block.Block;
 

@@ -1,10 +1,10 @@
-package dan200.computercraft.shared.peripheral.cardsystem;
+package dragonshoard.computers.shared.peripheral.cardsystem;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
 
-import dan200.computercraft.shared.peripheral.common.TilePeripheralBase;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

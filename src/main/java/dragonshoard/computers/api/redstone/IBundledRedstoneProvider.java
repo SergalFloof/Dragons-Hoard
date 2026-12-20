@@ -1,4 +1,4 @@
-package dan200.computercraft.api.redstone;
+package dragonshoard.computers.api.redstone;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

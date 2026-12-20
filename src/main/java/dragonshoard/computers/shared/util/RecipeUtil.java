@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

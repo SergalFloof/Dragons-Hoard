@@ -1,11 +1,11 @@
-package dan200.computercraft.shared.computer.core;
+package dragonshoard.computers.shared.computer.core;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.common.ClientTerminal;
-import dan200.computercraft.shared.network.ComputerCraftPacket;
-import dan200.computercraft.shared.network.INetworkedThing;
-import dan200.computercraft.shared.util.NBTUtil;
-import dan200.computercraft.shared.util.InputDebugLog;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.common.ClientTerminal;
+import dragonshoard.computers.shared.network.ComputerCraftPacket;
+import dragonshoard.computers.shared.network.INetworkedThing;
+import dragonshoard.computers.shared.util.NBTUtil;
+import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 

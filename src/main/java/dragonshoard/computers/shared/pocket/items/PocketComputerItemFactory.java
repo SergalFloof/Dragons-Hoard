@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.pocket.items;
+package dragonshoard.computers.shared.pocket.items;
 
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;

@@ -1,6 +1,6 @@
-package dan200.computercraft.core.apis;
+package dragonshoard.computers.core.apis;
 
-import dan200.computercraft.api.lua.LuaException;
+import dragonshoard.computers.api.lua.LuaException;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

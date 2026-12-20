@@ -1,12 +1,6 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
+package dragonshoard.computers.core.filesystem;
 
-package dan200.computercraft.core.filesystem;
-
-import dan200.computercraft.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IMount;
 
 import javax.annotation.Nonnull;
 import java.io.File;

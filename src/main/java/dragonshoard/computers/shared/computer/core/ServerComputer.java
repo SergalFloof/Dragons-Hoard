@@ -1,19 +1,19 @@
-package dan200.computercraft.shared.computer.core;
+package dragonshoard.computers.shared.computer.core;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.ComputerCraftAPI;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.filesystem.IWritableMount;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.core.apis.IAPIEnvironment;
-import dan200.computercraft.core.apis.ILuaAPI;
-import dan200.computercraft.core.computer.Computer;
-import dan200.computercraft.core.computer.IComputerEnvironment;
-import dan200.computercraft.shared.common.ServerTerminal;
-import dan200.computercraft.shared.network.ComputerCraftPacket;
-import dan200.computercraft.shared.network.INetworkedThing;
-import dan200.computercraft.shared.util.NBTUtil;
-import dan200.computercraft.shared.util.InputDebugLog;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.ComputerCraftAPI;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IWritableMount;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.core.apis.IAPIEnvironment;
+import dragonshoard.computers.core.apis.ILuaAPI;
+import dragonshoard.computers.core.computer.Computer;
+import dragonshoard.computers.core.computer.IComputerEnvironment;
+import dragonshoard.computers.shared.common.ServerTerminal;
+import dragonshoard.computers.shared.network.ComputerCraftPacket;
+import dragonshoard.computers.shared.network.INetworkedThing;
+import dragonshoard.computers.shared.util.NBTUtil;
+import dragonshoard.computers.shared.util.InputDebugLog;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;

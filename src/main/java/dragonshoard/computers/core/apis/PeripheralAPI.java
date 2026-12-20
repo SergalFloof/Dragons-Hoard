@@ -1,27 +1,21 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
+package dragonshoard.computers.core.apis;
 
-package dan200.computercraft.core.apis;
-
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.filesystem.IWritableMount;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.core.computer.Computer;
-import dan200.computercraft.core.computer.ComputerThread;
-import dan200.computercraft.core.computer.ITask;
-import dan200.computercraft.core.filesystem.FileSystem;
-import dan200.computercraft.core.filesystem.FileSystemException;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IWritableMount;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.core.computer.Computer;
+import dragonshoard.computers.core.computer.ComputerThread;
+import dragonshoard.computers.core.computer.ITask;
+import dragonshoard.computers.core.filesystem.FileSystem;
+import dragonshoard.computers.core.filesystem.FileSystemException;
 
 import javax.annotation.Nonnull;
 import java.util.*;
 
-import static dan200.computercraft.core.apis.ArgumentHelper.getString;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getString;
 
 public class PeripheralAPI implements ILuaAPI, IAPIEnvironment.IPeripheralChangeListener
 {

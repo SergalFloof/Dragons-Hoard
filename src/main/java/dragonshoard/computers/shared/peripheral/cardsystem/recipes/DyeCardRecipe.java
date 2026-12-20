@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.peripheral.cardsystem.recipes;
+package dragonshoard.computers.shared.peripheral.cardsystem.recipes;
 
-import dan200.computercraft.shared.peripheral.cardsystem.ItemCard;
-import dan200.computercraft.shared.registry.ItemRegistration;
-import dan200.computercraft.shared.registry.RecipeRegistration;
+import dragonshoard.computers.shared.peripheral.cardsystem.ItemCard;
+import dragonshoard.computers.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.registry.RecipeRegistration;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;

@@ -1,7 +1,7 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
-import dan200.computercraft.shared.peripheral.printer.ContainerPrinter;
-import dan200.computercraft.shared.peripheral.printer.TilePrinter;
+import dragonshoard.computers.shared.peripheral.printer.ContainerPrinter;
+import dragonshoard.computers.shared.peripheral.printer.TilePrinter;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

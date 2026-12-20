@@ -1,12 +1,12 @@
-package dan200.computercraft.shared.pocket.inventory;
+package dragonshoard.computers.shared.pocket.inventory;
 
-import dan200.computercraft.shared.computer.core.ClientComputer;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.IContainerComputer;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.pocket.items.ItemPocketComputer;
-import dan200.computercraft.shared.registry.ItemRegistration;
-import dan200.computercraft.shared.registry.MenuRegistration;
+import dragonshoard.computers.shared.computer.core.ClientComputer;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.IContainerComputer;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.pocket.items.ItemPocketComputer;
+import dragonshoard.computers.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.registry.MenuRegistration;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.InteractionHand;

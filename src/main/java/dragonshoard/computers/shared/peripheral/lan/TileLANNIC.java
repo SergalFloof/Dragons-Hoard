@@ -1,12 +1,12 @@
-package dan200.computercraft.shared.peripheral.lan;
+package dragonshoard.computers.shared.peripheral.lan;
 
-import dan200.computercraft.ComputerCraftConfig;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.peripheral.common.BlockPeripheral;
-import dan200.computercraft.shared.peripheral.common.TilePeripheralBase;
+import dragonshoard.computers.ComputerCraftConfig;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.peripheral.common.BlockPeripheral;
+import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

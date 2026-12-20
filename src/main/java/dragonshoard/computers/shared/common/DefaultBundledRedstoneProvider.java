@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.common;
+package dragonshoard.computers.shared.common;
 
-import dan200.computercraft.api.redstone.IBundledRedstoneProvider;
+import dragonshoard.computers.api.redstone.IBundledRedstoneProvider;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

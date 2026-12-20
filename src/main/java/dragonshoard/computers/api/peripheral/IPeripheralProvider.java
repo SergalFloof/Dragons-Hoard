@@ -1,4 +1,4 @@
-package dan200.computercraft.api.peripheral;
+package dragonshoard.computers.api.peripheral;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

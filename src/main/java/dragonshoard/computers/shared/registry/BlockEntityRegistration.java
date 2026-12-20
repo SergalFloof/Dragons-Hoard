@@ -1,20 +1,20 @@
-package dan200.computercraft.shared.registry;
+package dragonshoard.computers.shared.registry;
 
-import dan200.computercraft.ComputerCraft;
+import dragonshoard.computers.ComputerCraft;
 
-import dan200.computercraft.shared.computer.blocks.TileCommandComputer;
-import dan200.computercraft.shared.computer.blocks.TileComputer;
-import dan200.computercraft.shared.peripheral.cardsystem.TileMagneticReader;
-import dan200.computercraft.shared.peripheral.cardsystem.TileRFIDReader;
-import dan200.computercraft.shared.peripheral.cardsystem.TileRFIDWriter;
-import dan200.computercraft.shared.peripheral.diskdrive.TileDiskDrive;
-//import dan200.computercraft.shared.peripheral.lan.TileLANNIC;
-import dan200.computercraft.shared.peripheral.modem.TileCable;
-import dan200.computercraft.shared.peripheral.modem.TileWirelessModem;
-import dan200.computercraft.shared.peripheral.modem.TileAdvancedModem;
-import dan200.computercraft.shared.peripheral.monitor.TileMonitor;
-import dan200.computercraft.shared.peripheral.printer.TilePrinter;
-import dan200.computercraft.shared.peripheral.speaker.TileSpeaker;
+import dragonshoard.computers.shared.computer.blocks.TileCommandComputer;
+import dragonshoard.computers.shared.computer.blocks.TileComputer;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileMagneticReader;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileRFIDReader;
+import dragonshoard.computers.shared.peripheral.cardsystem.TileRFIDWriter;
+import dragonshoard.computers.shared.peripheral.diskdrive.TileDiskDrive;
+//import dragonshoard.computers.shared.peripheral.lan.TileLANNIC;
+import dragonshoard.computers.shared.peripheral.modem.TileCable;
+import dragonshoard.computers.shared.peripheral.modem.TileWirelessModem;
+import dragonshoard.computers.shared.peripheral.modem.TileAdvancedModem;
+import dragonshoard.computers.shared.peripheral.monitor.TileMonitor;
+import dragonshoard.computers.shared.peripheral.printer.TilePrinter;
+import dragonshoard.computers.shared.peripheral.speaker.TileSpeaker;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 

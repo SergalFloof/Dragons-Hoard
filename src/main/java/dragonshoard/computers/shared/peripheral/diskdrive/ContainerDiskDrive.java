@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral.diskdrive;
+package dragonshoard.computers.shared.peripheral.diskdrive;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

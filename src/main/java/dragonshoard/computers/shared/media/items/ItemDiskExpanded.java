@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.media.items;
+package dragonshoard.computers.shared.media.items;
 
-import dan200.computercraft.shared.registry.ItemRegistration;
-import dan200.computercraft.shared.util.Colour;
+import dragonshoard.computers.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.util.Colour;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;

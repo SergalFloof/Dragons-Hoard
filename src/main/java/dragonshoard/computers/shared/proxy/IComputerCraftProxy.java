@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.proxy;
+package dragonshoard.computers.shared.proxy;
 
-import dan200.computercraft.shared.computer.blocks.TileComputer;
-import dan200.computercraft.shared.network.ComputerCraftPacket;
-import dan200.computercraft.shared.peripheral.diskdrive.TileDiskDrive;
-import dan200.computercraft.shared.peripheral.printer.TilePrinter;
+import dragonshoard.computers.shared.computer.blocks.TileComputer;
+import dragonshoard.computers.shared.network.ComputerCraftPacket;
+import dragonshoard.computers.shared.peripheral.diskdrive.TileDiskDrive;
+import dragonshoard.computers.shared.peripheral.printer.TilePrinter;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;

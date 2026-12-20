@@ -1,11 +1,6 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
+package dragonshoard.computers.core.apis;
 
-package dan200.computercraft.core.apis;
-import dan200.computercraft.api.lua.ILuaObject;
+import dragonshoard.computers.api.lua.ILuaObject;
 
 public interface ILuaAPI extends ILuaObject
 {

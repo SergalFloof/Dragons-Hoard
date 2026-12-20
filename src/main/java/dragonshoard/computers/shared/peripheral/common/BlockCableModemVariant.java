@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;

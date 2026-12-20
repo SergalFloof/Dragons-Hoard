@@ -1,13 +1,13 @@
-package dan200.computercraft.client.gui.widgets;
+package dragonshoard.computers.client.gui.widgets;
 
-import dan200.computercraft.ComputerCraftUtil;
-import dan200.computercraft.client.gui.FixedWidthFontRenderer;
-import dan200.computercraft.core.terminal.Terminal;
-import dan200.computercraft.core.terminal.TextBuffer;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.util.InputDebugLog;
-import dan200.computercraft.shared.computer.core.IComputerContainer;
-import dan200.computercraft.shared.util.Palette;
+import dragonshoard.computers.ComputerCraftUtil;
+import dragonshoard.computers.client.gui.FixedWidthFontRenderer;
+import dragonshoard.computers.core.terminal.Terminal;
+import dragonshoard.computers.core.terminal.TextBuffer;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.util.InputDebugLog;
+import dragonshoard.computers.shared.computer.core.IComputerContainer;
+import dragonshoard.computers.shared.util.Palette;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;

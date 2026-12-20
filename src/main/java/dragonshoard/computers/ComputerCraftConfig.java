@@ -1,4 +1,4 @@
-package dan200.computercraft;
+package dragonshoard.computers;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 

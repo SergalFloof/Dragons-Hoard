@@ -1,12 +1,12 @@
-package dan200.computercraft.shared.registry;
+package dragonshoard.computers.shared.registry;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.computer.inventory.ContainerComputer;
-import dan200.computercraft.shared.peripheral.diskdrive.ContainerDiskDrive;
-import dan200.computercraft.shared.peripheral.printer.ContainerPrinter;
-import dan200.computercraft.shared.pocket.inventory.ContainerPocketComputer;
-import dan200.computercraft.shared.peripheral.diskdrive.TileDiskDrive;
-import dan200.computercraft.shared.peripheral.printer.TilePrinter;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.computer.inventory.ContainerComputer;
+import dragonshoard.computers.shared.peripheral.diskdrive.ContainerDiskDrive;
+import dragonshoard.computers.shared.peripheral.printer.ContainerPrinter;
+import dragonshoard.computers.shared.pocket.inventory.ContainerPocketComputer;
+import dragonshoard.computers.shared.peripheral.diskdrive.TileDiskDrive;
+import dragonshoard.computers.shared.peripheral.printer.TilePrinter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.network.FriendlyByteBuf;

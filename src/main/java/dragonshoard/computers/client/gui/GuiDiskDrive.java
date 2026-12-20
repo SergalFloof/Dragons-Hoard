@@ -1,7 +1,7 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
-import dan200.computercraft.shared.peripheral.diskdrive.ContainerDiskDrive;
-import dan200.computercraft.shared.peripheral.diskdrive.TileDiskDrive;
+import dragonshoard.computers.shared.peripheral.diskdrive.ContainerDiskDrive;
+import dragonshoard.computers.shared.peripheral.diskdrive.TileDiskDrive;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

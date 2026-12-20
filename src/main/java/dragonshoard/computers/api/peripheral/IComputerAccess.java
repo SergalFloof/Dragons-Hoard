@@ -1,8 +1,8 @@
-package dan200.computercraft.api.peripheral;
+package dragonshoard.computers.api.peripheral;
 
-import dan200.computercraft.api.ComputerCraftAPI;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.filesystem.IWritableMount;
+import dragonshoard.computers.api.ComputerCraftAPI;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IWritableMount;
 
 
 import javax.annotation.Nonnull;

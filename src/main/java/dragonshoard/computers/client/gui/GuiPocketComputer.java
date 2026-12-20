@@ -1,8 +1,8 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.media.inventory.ContainerHeldItem;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.media.inventory.ContainerHeldItem;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.world.entity.player.Inventory;
 
 public class GuiPocketComputer extends GuiComputer<ContainerHeldItem>

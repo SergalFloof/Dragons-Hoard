@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;

@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.registry;
+package dragonshoard.computers.shared.registry;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.util.CreativeTabMain;
-import dan200.computercraft.shared.util.CreativeTabTreasure;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.util.CreativeTabMain;
+import dragonshoard.computers.shared.util.CreativeTabTreasure;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;

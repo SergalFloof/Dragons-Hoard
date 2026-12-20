@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.util;
+package dragonshoard.computers.shared.util;
 
 /**
  * A reimplementation of the colour system in {@link net.minecraft.item.crafting.RecipesArmorDyes}, but

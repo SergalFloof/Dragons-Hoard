@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral.printer;
+package dragonshoard.computers.shared.peripheral.printer;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -6,9 +6,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import dan200.computercraft.shared.util.ColourUtils;
+import dragonshoard.computers.shared.util.ColourUtils;
 import net.minecraft.world.item.Items;
-import dan200.computercraft.shared.media.items.ItemPrintout;
+import dragonshoard.computers.shared.media.items.ItemPrintout;
 
 import javax.annotation.Nullable;
 

@@ -1,10 +1,10 @@
-package dan200.computercraft.shared.pocket.peripherals;
+package dragonshoard.computers.shared.pocket.peripherals;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.pocket.IPocketAccess;
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.peripheral.common.PeripheralItemFactory;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.pocket.IPocketAccess;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.common.PeripheralItemFactory;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;

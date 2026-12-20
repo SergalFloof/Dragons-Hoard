@@ -1,12 +1,12 @@
-package dan200.computercraft.shared.pocket.core;
+package dragonshoard.computers.shared.pocket.core;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.pocket.IPocketAccess;
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.ServerComputer;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.pocket.IPocketAccess;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.ServerComputer;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;

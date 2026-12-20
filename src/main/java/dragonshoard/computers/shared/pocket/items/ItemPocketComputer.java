@@ -1,19 +1,19 @@
-package dan200.computercraft.shared.pocket.items;
+package dragonshoard.computers.shared.pocket.items;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.media.IMedia;
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.shared.common.IColouredItem;
-import dan200.computercraft.shared.computer.blocks.ComputerState;
-import dan200.computercraft.shared.computer.core.ClientComputer;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.ServerComputer;
-import dan200.computercraft.shared.computer.items.IComputerItem;
-import dan200.computercraft.shared.pocket.apis.PocketAPI;
-import dan200.computercraft.shared.pocket.core.PocketServerComputer;
-import dan200.computercraft.shared.pocket.inventory.ContainerPocketComputer;
-import dan200.computercraft.shared.registry.MenuRegistration;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.media.IMedia;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.shared.common.IColouredItem;
+import dragonshoard.computers.shared.computer.blocks.ComputerState;
+import dragonshoard.computers.shared.computer.core.ClientComputer;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.ServerComputer;
+import dragonshoard.computers.shared.computer.items.IComputerItem;
+import dragonshoard.computers.shared.pocket.apis.PocketAPI;
+import dragonshoard.computers.shared.pocket.core.PocketServerComputer;
+import dragonshoard.computers.shared.pocket.inventory.ContainerPocketComputer;
+import dragonshoard.computers.shared.registry.MenuRegistration;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkHooks;
 

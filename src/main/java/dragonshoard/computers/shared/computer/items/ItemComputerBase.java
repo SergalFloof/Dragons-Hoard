@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.computer.items;
+package dragonshoard.computers.shared.computer.items;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.media.IMedia;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.media.IMedia;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

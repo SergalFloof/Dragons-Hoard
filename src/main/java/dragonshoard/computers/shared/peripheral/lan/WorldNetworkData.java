@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral.lan;
+package dragonshoard.computers.shared.peripheral.lan;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;

@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.media.inventory;
+package dragonshoard.computers.shared.media.inventory;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;

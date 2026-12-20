@@ -1,31 +1,33 @@
-package dan200.computercraft;
+package dragonshoard.computers;
 
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.filesystem.IWritableMount;
-import dan200.computercraft.api.media.IMedia;
-import dan200.computercraft.api.media.IMediaProvider;
-import dan200.computercraft.api.network.IPacketNetwork;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.peripheral.IPeripheralProvider;
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.api.redstone.IBundledRedstoneProvider;
-import dan200.computercraft.core.apis.AddressPredicate;
-import dan200.computercraft.shared.common.DefaultBundledRedstoneProvider;
-import dan200.computercraft.shared.computer.core.ClientComputerRegistry;
-import dan200.computercraft.shared.computer.core.ServerComputerRegistry;
-import dan200.computercraft.shared.network.ComputerCraftPacket;
-import dan200.computercraft.shared.peripheral.modem.WirelessNetwork;
-import dan200.computercraft.shared.pocket.peripherals.PocketModem;
-import dan200.computercraft.shared.pocket.peripherals.PocketSpeaker;
-import dan200.computercraft.shared.proxy.IComputerCraftProxy;
-import dan200.computercraft.shared.registry.BlockEntityRegistration;
-import dan200.computercraft.shared.registry.BlockRegistration;
-import dan200.computercraft.shared.registry.CreativeTabRegistration;
-import dan200.computercraft.shared.registry.ItemRegistration;
-import dan200.computercraft.shared.registry.MenuRegistration;
-import dan200.computercraft.shared.registry.RecipeRegistration;
-import dan200.computercraft.shared.util.CreativeTabMain;
-import dan200.computercraft.shared.util.InventoryUtil;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IWritableMount;
+import dragonshoard.computers.api.media.IMedia;
+import dragonshoard.computers.api.media.IMediaProvider;
+import dragonshoard.computers.api.network.IPacketNetwork;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.peripheral.IPeripheralProvider;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.api.redstone.IBundledRedstoneProvider;
+import dragonshoard.computers.client.proxy.ComputerCraftProxyClient;
+import dragonshoard.computers.core.apis.AddressPredicate;
+import dragonshoard.computers.server.proxy.ComputerCraftProxyServer;
+import dragonshoard.computers.shared.common.DefaultBundledRedstoneProvider;
+import dragonshoard.computers.shared.computer.core.ClientComputerRegistry;
+import dragonshoard.computers.shared.computer.core.ServerComputerRegistry;
+import dragonshoard.computers.shared.network.ComputerCraftPacket;
+import dragonshoard.computers.shared.peripheral.modem.WirelessNetwork;
+import dragonshoard.computers.shared.pocket.peripherals.PocketModem;
+import dragonshoard.computers.shared.pocket.peripherals.PocketSpeaker;
+import dragonshoard.computers.shared.proxy.IComputerCraftProxy;
+import dragonshoard.computers.shared.registry.BlockEntityRegistration;
+import dragonshoard.computers.shared.registry.BlockRegistration;
+import dragonshoard.computers.shared.registry.CreativeTabRegistration;
+import dragonshoard.computers.shared.registry.ItemRegistration;
+import dragonshoard.computers.shared.registry.MenuRegistration;
+import dragonshoard.computers.shared.registry.RecipeRegistration;
+import dragonshoard.computers.shared.util.CreativeTabMain;
+import dragonshoard.computers.shared.util.InventoryUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,6 +41,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -163,15 +166,15 @@ public class ComputerCraft
 
     private static IComputerCraftProxy createClientProxy()
     {
-        return net.minecraftforge.fml.DistExecutor.safeRunForDist(
-            () -> dan200.computercraft.client.proxy.ComputerCraftProxyClient::new,
-            () -> dan200.computercraft.server.proxy.ComputerCraftProxyServer::new
+        return DistExecutor.safeRunForDist(
+            () -> ComputerCraftProxyClient::new,
+            () -> ComputerCraftProxyServer::new
         );
     }
 
     private static IComputerCraftProxy createServerProxy()
     {
-        return new dan200.computercraft.server.proxy.ComputerCraftProxyServer();
+        return new ComputerCraftProxyServer();
     }
 
     public static void syncConfig()

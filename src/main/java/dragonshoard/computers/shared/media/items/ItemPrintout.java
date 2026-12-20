@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.media.items;
+package dragonshoard.computers.shared.media.items;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;

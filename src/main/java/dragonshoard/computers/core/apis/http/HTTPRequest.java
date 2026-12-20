@@ -1,21 +1,15 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
-
-package dan200.computercraft.core.apis.http;
+package dragonshoard.computers.core.apis.http;
 
 import com.google.common.base.Joiner;
 import com.google.common.io.ByteStreams;
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.ILuaObject;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.core.apis.HTTPRequestException;
-import dan200.computercraft.core.apis.IAPIEnvironment;
-import dan200.computercraft.core.apis.handles.BinaryInputHandle;
-import dan200.computercraft.core.apis.handles.EncodedInputHandle;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.ILuaObject;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.core.apis.HTTPRequestException;
+import dragonshoard.computers.core.apis.IAPIEnvironment;
+import dragonshoard.computers.core.apis.handles.BinaryInputHandle;
+import dragonshoard.computers.core.apis.handles.EncodedInputHandle;
 
 import javax.annotation.Nonnull;
 import java.io.*;

@@ -1,7 +1,7 @@
-package dan200.computercraft.core.apis.http;
+package dragonshoard.computers.core.apis.http;
 
-import dan200.computercraft.core.apis.HTTPRequestException;
-import dan200.computercraft.core.apis.IAPIEnvironment;
+import dragonshoard.computers.core.apis.HTTPRequestException;
+import dragonshoard.computers.core.apis.IAPIEnvironment;
 
 import java.net.URL;
 

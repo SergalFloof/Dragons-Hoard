@@ -1,13 +1,13 @@
-package dan200.computercraft.client.gui;
+package dragonshoard.computers.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import dan200.computercraft.client.gui.widgets.WidgetTerminal;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.computer.core.IComputer;
-import dan200.computercraft.shared.computer.core.IContainerComputer;
-import dan200.computercraft.shared.computer.inventory.ContainerComputer;
-import dan200.computercraft.shared.util.InputDebugLog;
+import dragonshoard.computers.client.gui.widgets.WidgetTerminal;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.core.IComputer;
+import dragonshoard.computers.shared.computer.core.IContainerComputer;
+import dragonshoard.computers.shared.computer.inventory.ContainerComputer;
+import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

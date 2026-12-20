@@ -1,6 +1,6 @@
-package dan200.computercraft.api.media;
+package dragonshoard.computers.api.media;
 
-import dan200.computercraft.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IMount;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.sounds.SoundEvent;

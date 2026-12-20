@@ -1,6 +1,6 @@
-package dan200.computercraft;
+package dragonshoard.computers;
 
-import dan200.computercraft.shared.network.ComputerCraftPacket;
+import dragonshoard.computers.shared.network.ComputerCraftPacket;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;

@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.peripheral.cardsystem;
+package dragonshoard.computers.shared.peripheral.cardsystem;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

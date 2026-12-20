@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.computer.core;
+package dragonshoard.computers.shared.computer.core;
 
 import javax.annotation.Nullable;
 

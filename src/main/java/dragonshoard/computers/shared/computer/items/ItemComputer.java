@@ -1,7 +1,7 @@
-package dan200.computercraft.shared.computer.items;
+package dragonshoard.computers.shared.computer.items;
 
-import dan200.computercraft.shared.computer.blocks.IComputerTile;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.computer.blocks.IComputerTile;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

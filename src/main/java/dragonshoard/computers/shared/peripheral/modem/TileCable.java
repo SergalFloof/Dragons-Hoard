@@ -1,20 +1,20 @@
-package dan200.computercraft.shared.peripheral.modem;
+package dragonshoard.computers.shared.peripheral.modem;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.filesystem.IWritableMount;
-import dan200.computercraft.api.lua.ILuaContext;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.network.IPacketNetwork;
-import dan200.computercraft.api.network.IPacketReceiver;
-import dan200.computercraft.api.network.Packet;
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.common.BlockGeneric;
-import dan200.computercraft.shared.peripheral.PeripheralType;
-import dan200.computercraft.shared.peripheral.common.BlockCable;
-import dan200.computercraft.shared.peripheral.common.BlockCableModemVariant;
-import dan200.computercraft.shared.peripheral.common.PeripheralItemFactory;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IWritableMount;
+import dragonshoard.computers.api.lua.ILuaContext;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.network.IPacketNetwork;
+import dragonshoard.computers.api.network.IPacketReceiver;
+import dragonshoard.computers.api.network.Packet;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.common.BlockGeneric;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.common.BlockCable;
+import dragonshoard.computers.shared.peripheral.common.BlockCableModemVariant;
+import dragonshoard.computers.shared.peripheral.common.PeripheralItemFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -31,9 +31,9 @@ import javax.annotation.Nullable;
 
 import java.io.File;
 import java.util.*;
-import static dan200.computercraft.core.apis.ArgumentHelper.getString;
-import dan200.computercraft.shared.util.IDAssigner;
-import dan200.computercraft.shared.util.PeripheralUtil;
+import static dragonshoard.computers.core.apis.ArgumentHelper.getString;
+import dragonshoard.computers.shared.util.IDAssigner;
+import dragonshoard.computers.shared.util.PeripheralUtil;
 
 public class TileCable extends TileModemBase
     implements IPacketNetwork

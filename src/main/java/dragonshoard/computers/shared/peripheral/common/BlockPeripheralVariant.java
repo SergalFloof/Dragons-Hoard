@@ -1,6 +1,6 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.shared.peripheral.PeripheralType;
+import dragonshoard.computers.shared.peripheral.PeripheralType;
 import net.minecraft.util.StringRepresentable;
 
 public enum BlockPeripheralVariant implements StringRepresentable

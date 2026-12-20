@@ -1,4 +1,4 @@
-package dan200.computercraft.shared.common;
+package dragonshoard.computers.shared.common;
 
 import net.minecraft.core.Direction;
 

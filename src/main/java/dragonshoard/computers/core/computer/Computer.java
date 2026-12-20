@@ -1,22 +1,16 @@
-/*
- * This file is part of ComputerCraft - http://www.computercraft.info
- * Copyright Daniel Ratcliffe, 2011-2017. Do not distribute without permission.
- * Send enquiries to dratcliffe@gmail.com
- */
-
-package dan200.computercraft.core.computer;
+package dragonshoard.computers.core.computer;
 
 import com.google.common.base.Objects;
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.filesystem.IWritableMount;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.core.apis.*;
-import dan200.computercraft.core.filesystem.FileSystem;
-import dan200.computercraft.core.filesystem.FileSystemException;
-import dan200.computercraft.core.lua.ILuaMachine;
-import dan200.computercraft.core.lua.LuaJLuaMachine;
-import dan200.computercraft.core.terminal.Terminal;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.filesystem.IWritableMount;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.core.apis.*;
+import dragonshoard.computers.core.filesystem.FileSystem;
+import dragonshoard.computers.core.filesystem.FileSystemException;
+import dragonshoard.computers.core.lua.ILuaMachine;
+import dragonshoard.computers.core.lua.LuaJLuaMachine;
+import dragonshoard.computers.core.terminal.Terminal;
 
 import java.io.IOException;
 import java.io.InputStream;

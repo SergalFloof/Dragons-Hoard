@@ -1,8 +1,8 @@
-package dan200.computercraft.shared.media.items;
+package dragonshoard.computers.shared.media.items;
 
-import dan200.computercraft.ComputerCraftUtil;
-import dan200.computercraft.api.filesystem.IMount;
-import dan200.computercraft.api.media.IMedia;
+import dragonshoard.computers.ComputerCraftUtil;
+import dragonshoard.computers.api.filesystem.IMount;
+import dragonshoard.computers.api.media.IMedia;
 
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ItemStack;

@@ -1,9 +1,9 @@
-package dan200.computercraft.shared.peripheral.common;
+package dragonshoard.computers.shared.peripheral.common;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.api.peripheral.IPeripheralProvider;
-import dan200.computercraft.shared.computer.blocks.ComputerPeripheral;
-import dan200.computercraft.shared.computer.blocks.TileComputerBase;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.api.peripheral.IPeripheralProvider;
+import dragonshoard.computers.shared.computer.blocks.ComputerPeripheral;
+import dragonshoard.computers.shared.computer.blocks.TileComputerBase;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

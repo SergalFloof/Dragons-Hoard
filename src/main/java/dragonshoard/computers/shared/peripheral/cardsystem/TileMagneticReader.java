@@ -1,9 +1,10 @@
-package dan200.computercraft.shared.peripheral.cardsystem;
+package dragonshoard.computers.shared.peripheral.cardsystem;
 
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
-import dan200.computercraft.shared.peripheral.common.TilePeripheralBase;
-import dan200.computercraft.shared.registry.ItemRegistration;
+import dragonshoard.computers.api.lua.LuaException;
+import dragonshoard.computers.api.peripheral.IComputerAccess;
+import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
+import dragonshoard.computers.shared.registry.ItemRegistration;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,11 +85,11 @@ public class TileMagneticReader extends TilePeripheralBase
     // ---------------------------------------------------------------------
 
     public synchronized Object[] beginWrite(Object[] arguments)
-        throws dan200.computercraft.api.lua.LuaException
+        throws LuaException
     {
         if (arguments.length != 2)
         {
-            throw new dan200.computercraft.api.lua.LuaException(
+            throw new LuaException(
                 "Expected two arguments"
             );
         }
@@ -96,14 +97,14 @@ public class TileMagneticReader extends TilePeripheralBase
         if (!(arguments[0] instanceof String)
             || !(arguments[1] instanceof String))
         {
-            throw new dan200.computercraft.api.lua.LuaException(
+            throw new LuaException(
                 "Expected string"
             );
         }
 
         if (m_writeData != null)
         {
-            throw new dan200.computercraft.api.lua.LuaException(
+            throw new LuaException(
                 "Already writing"
             );
         }
@@ -113,14 +114,14 @@ public class TileMagneticReader extends TilePeripheralBase
 
         if (data.length() > MAX_DATA_LENGTH)
         {
-            throw new dan200.computercraft.api.lua.LuaException(
+            throw new LuaException(
                 "Max data length is " + MAX_DATA_LENGTH + " chars"
             );
         }
 
         if (label.length() > MAX_LABEL_LENGTH)
         {
-            throw new dan200.computercraft.api.lua.LuaException(
+            throw new LuaException(
                 "Max label length is " + MAX_LABEL_LENGTH + " chars"
             );
         }

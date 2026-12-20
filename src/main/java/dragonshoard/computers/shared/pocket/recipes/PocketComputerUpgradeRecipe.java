@@ -1,10 +1,10 @@
-package dan200.computercraft.shared.pocket.recipes;
+package dragonshoard.computers.shared.pocket.recipes;
 
-import dan200.computercraft.ComputerCraft;
-import dan200.computercraft.api.pocket.IPocketUpgrade;
-import dan200.computercraft.shared.computer.core.ComputerFamily;
-import dan200.computercraft.shared.pocket.items.ItemPocketComputer;
-import dan200.computercraft.shared.pocket.items.PocketComputerItemFactory;
+import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.api.pocket.IPocketUpgrade;
+import dragonshoard.computers.shared.computer.core.ComputerFamily;
+import dragonshoard.computers.shared.pocket.items.ItemPocketComputer;
+import dragonshoard.computers.shared.pocket.items.PocketComputerItemFactory;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
