@@ -68,7 +68,7 @@ public class ControlEnergyBar extends Control implements ITooltip {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void getTooltip(final Tooltip tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + "." + "gui.energy.bar"));
+        tooltip.add(Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + "." + "gui.energy.bar"));
 
         NumberFormat numberFormat = Translator.getNumberFormat();
         String storedEnergy = numberFormat.format(this.getStoredEnergy());
@@ -80,10 +80,10 @@ public class ControlEnergyBar extends Control implements ITooltip {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void getHelpTooltip(final Tooltip tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + "." + "gui.energy.bar"));
+        tooltip.add(Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + "." + "gui.energy.bar"));
 
         if (tooltipFlag.isAdvanced()) {
-            String currentFormat = Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + "." + "gui.energy.amount.current");
+            String currentFormat = Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + "." + "gui.energy.amount.current");
             NumberFormat numberFormat = Translator.getNumberFormat();
 
             String currentString = currentFormat
@@ -99,7 +99,7 @@ public class ControlEnergyBar extends Control implements ITooltip {
             tooltip.add(
                     ChatFormatting.GRAY
                             + Translator.translateToLocalFormatted(
-                                    Constants.FORESTRY_LANG_PREFIX + ".gui.energy.capacity",
+                                    Constants.ARBORETUM_LANG_PREFIX + ".gui.energy.capacity",
                                     maxEnergy
                             )
             );
@@ -117,7 +117,7 @@ public class ControlEnergyBar extends Control implements ITooltip {
                 tooltip.add(
                         ChatFormatting.GRAY
                                 + Translator.translateToLocalFormatted(
-                                        Constants.FORESTRY_LANG_PREFIX + ".gui.energy.cost.per.tick",
+                                        Constants.ARBORETUM_LANG_PREFIX + ".gui.energy.cost.per.tick",
                                         energyPerTick
                                 )
                 );

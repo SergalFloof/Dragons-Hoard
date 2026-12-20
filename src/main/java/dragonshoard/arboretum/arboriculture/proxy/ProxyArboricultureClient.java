@@ -78,10 +78,10 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         // Forestry leaves
         BlockModelEntry leavesEntry = new BlockModelEntry(
                 new net.minecraft.resources.ResourceLocation(
-                        "forestry", "leaves"),
+                        "arboretum", "leaves"),
                 new ModelResourceLocation(
                         new net.minecraft.resources.ResourceLocation(
-                                "forestry", "leaves"),
+                                "arboretum", "leaves"),
                         "inventory"
                 ),
                 new ModelLeaves(),
@@ -173,7 +173,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
                     @Override
                     public ModelResourceLocation getDefaultModelResourceLocation(BlockState state) {
                         return new ModelResourceLocation(
-                                new ResourceLocation("forestry",
+                                new ResourceLocation("arboretum",
                                         "block/arboriculture/" + modelSuffix(state)),
                                 "normal"
                         );
@@ -182,7 +182,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
                     @Override
                     public ModelResourceLocation getModelLocation(BlockState state) {
                         return new ModelResourceLocation(
-                                new ResourceLocation("forestry",
+                                new ResourceLocation("arboretum",
                                         "block/arboriculture/doors/" + woodType.getName()
                                                 + "_" + modelSuffix(state)),
                                 "normal"
@@ -268,7 +268,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
 
                 return new ModelResourceLocation(
                         new ResourceLocation(
-                                "forestry",
+                                "arboretum",
                                 "block/arboriculture/" + model
                         ),
                         "normal"
@@ -282,7 +282,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
 
                 return new ModelResourceLocation(
                         new ResourceLocation(
-                                "forestry",
+                                "arboretum",
                                 "block/arboriculture/stairs/"
                                         + blockId.getPath()
                                         + modelSuffix(state)
@@ -299,7 +299,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
         ModelManager.getInstance().registerItemModel(
                 log.asItem(),
                 0,
-                "forestry",
+                "arboretum",
                 modelPath
         );
     }
@@ -311,7 +311,7 @@ public class ProxyArboricultureClient extends ProxyArboriculture {
 
         net.minecraft.resources.ResourceLocation location =
                 new net.minecraft.resources.ResourceLocation(
-                        "forestry", path
+                        "arboretum", path
                 );
 
         // Multipart blockstates reference a model ResourceLocation directly,

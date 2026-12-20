@@ -1,5 +1,7 @@
 package dragonshoard.arboretum.api.genetics;
 
+import dragonshoard.arboretum.core.config.Constants;
+
 /**
  * An {@link IIndividual}'s {@link IGenome} is composed of {@link IChromosome}s consisting each of a primary and secondary {@link IAllele}.
  * <p>
@@ -19,7 +21,7 @@ public interface IAllele {
 	 * @since Forestry 5.6.0
 	 */
 	default String getModID() {
-		return "forestry";
+		return Constants.ASSETS;
 	}
 
 	/**

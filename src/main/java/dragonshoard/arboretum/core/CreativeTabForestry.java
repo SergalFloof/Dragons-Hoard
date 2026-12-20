@@ -101,7 +101,7 @@ public final class CreativeTabForestry {
 
 	public static final CreativeModeTab tabForestry =
 			createTab(
-					"forestry",
+					"arboretum",
 					() -> new ItemStack(ItemRegistration.WRENCH.get()),
 					CreativeTabForestry::belongsInForestry
 					);
@@ -138,7 +138,7 @@ public final class CreativeTabForestry {
 			.icon(() -> GeneticsItems.EMPTY_SERUM.get(1))
 			.withTabsBefore(new ResourceLocation(Constants.MOD_ID, "carpentry"))
 			.displayItems((parameters, output) -> {
-				// Populate the Genetics tab from Forestry's central item registry.
+				// Populate the Genetics tab from Arboretum's central item registry.
 				// The old implementation only added the shared misc variants,
 				// leaving the actual Genetics tools and databases out of the tab.
 				for (RegistryObject<Item> itemEntry : ItemRegistration.ITEMS.getEntries()) {
@@ -240,8 +240,8 @@ public final class CreativeTabForestry {
 			case "arboriculture" -> "lepidopterology";
 			case "lepidopterology" -> "ceramic";
 			case "ceramic" -> "botany";
-			case "botany" -> "forestry";
-			case "forestry" -> "food";
+			case "botany" -> "arboretum";
+			case "arboretum" -> "food";
 			case "food" -> "genetics";
 			case "genetics" -> "carpentry";
 			default -> null;
@@ -256,7 +256,7 @@ public final class CreativeTabForestry {
 		return builder
 				.displayItems((parameters, output) -> {
 					// Keep the four basic arboriculture blocks at the front
-					// of the Tree tab, matching the original Forestry order.
+					// of the Tree tab, matching the original Arboretum order.
 					Set<String> arboricultureOpeningItems = Set.of(
 							"charcoal",
 							"wood_pile",
@@ -283,7 +283,7 @@ public final class CreativeTabForestry {
 							"hops"
 							);
 
-					if (name.equals("forestry")) {
+					if (name.equals("arboretum")) {
 						addItemsInOrder(output, List.of(
 								"fertilizer_bio", "fertilizer_compound", "apatite",
 								"ingot_copper", "ingot_tin", "ingot_bronze",
@@ -353,13 +353,13 @@ public final class CreativeTabForestry {
 						Item registeredItem = item.get();
 
 						// Keep the vanilla Oak Fence out of the Machines tab even if
-						// it is exposed through a shared Forestry item registration.
-						if (name.equals("forestry") && registeredItem == Items.OAK_FENCE) {
+						// it is exposed through a shared Arboretum item registration.
+						if (name.equals("arboretum") && registeredItem == Items.OAK_FENCE) {
 							continue;
 						}
 
 						String itemName = item.getId().getPath();
-						if ((name.equals("forestry") && forestryOpeningItems().contains(itemName))
+						if ((name.equals("arboretum") && forestryOpeningItems().contains(itemName))
 								|| (name.equals("food") && foodOpeningItems.contains(itemName))
 								|| (name.equals("arboriculture")
 										&& arboricultureOpeningItems.contains(itemName))
@@ -971,7 +971,7 @@ public final class CreativeTabForestry {
 	}
 
 	public static void register(IEventBus modEventBus) {
-		TABS.register("forestry", () -> tabForestry);
+		TABS.register("arboretum", () -> tabForestry);
 		TABS.register("food", () -> tabFood);
 		TABS.register("ceramic", () -> tabCeramic);
 		TABS.register("botany", () -> tabBotany);

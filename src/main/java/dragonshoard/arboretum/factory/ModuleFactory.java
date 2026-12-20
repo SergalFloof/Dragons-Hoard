@@ -398,7 +398,7 @@ public class ModuleFactory extends BlankForestryModule {
 
     @Override
     public void addLootPoolNames(Set<String> lootPoolNames) {
-        lootPoolNames.add("forestry_factory_items");
+        lootPoolNames.add("arboretum_factory_items");
     }
 
     @Override

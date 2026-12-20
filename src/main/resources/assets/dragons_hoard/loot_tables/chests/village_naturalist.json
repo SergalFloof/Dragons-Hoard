@@ -1,7 +1,7 @@
 {
   "pools": [
     {
-      "name": "forestry_apiculture_items",
+      "name": "arboretum_apiculture_items",
       "rolls": 4,
       "entries": [
         {
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "forestry_apiculture_bees",
+      "name": "arboretum_apiculture_bees",
       "rolls": 3,
       "entries": [
         {
@@ -55,7 +55,7 @@
           "functions": [
             {
               "function": "set_species_nbt",
-              "speciesUid": "dragonshoard.forestry.speciesForest"
+              "speciesUid": "dragonshoard.arboretum.speciesForest"
             }
           ],
           "weight": 6
@@ -67,7 +67,7 @@
           "functions": [
             {
               "function": "set_species_nbt",
-              "speciesUid": "dragonshoard.forestry.speciesCommon"
+              "speciesUid": "dragonshoard.arboretum.speciesCommon"
             }
           ],
           "weight": 6
@@ -79,7 +79,7 @@
           "functions": [
             {
               "function": "set_species_nbt",
-              "speciesUid": "dragonshoard.forestry.speciesMeadows"
+              "speciesUid": "dragonshoard.arboretum.speciesMeadows"
             }
           ],
           "weight": 6

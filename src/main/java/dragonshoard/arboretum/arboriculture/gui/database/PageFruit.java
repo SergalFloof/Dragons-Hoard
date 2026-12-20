@@ -45,7 +45,7 @@ public class PageFruit extends PageAbstract<ItemStack> {
                 this,
                 new Area(0, 0, this.getSize().xPos(), 24),
                 Translator.translateToLocal(
-                        Constants.FORESTRY_LANG_PREFIX + ".gui.database.tab.fruit."
+                        Constants.ARBORETUM_LANG_PREFIX + ".gui.database.tab.fruit."
                                 + (this.treesThatBearFruit ? "natural" : "potential")
                 ),
                 TextJustification.MIDDLE_CENTER

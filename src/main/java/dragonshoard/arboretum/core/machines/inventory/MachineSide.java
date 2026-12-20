@@ -43,15 +43,15 @@ public class MachineSide {
 
     public static String asString(Collection<Direction> sides) {
         if (sides.containsAll(ALL)) {
-            return Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".side.any");
+            return Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + ".side.any");
         }
 
         if (sides.isEmpty()) {
-            return Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".side.none");
+            return Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + ".side.none");
         }
 
         if (sides.containsAll(SIDES) && SIDES.containsAll(sides)) {
-            return Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".side.sides");
+            return Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + ".side.sides");
         }
 
         StringBuilder text = new StringBuilder();
@@ -62,7 +62,7 @@ public class MachineSide {
 
         for (Direction side : sortedSides) {
             String localized = Translator.translateToLocal(
-            		Constants.FORESTRY_LANG_PREFIX +
+            		Constants.ARBORETUM_LANG_PREFIX +
                     ".side." + side.getName()
             );
 

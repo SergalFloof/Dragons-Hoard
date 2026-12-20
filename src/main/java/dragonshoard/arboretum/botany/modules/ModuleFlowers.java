@@ -128,10 +128,10 @@ public void registerItemsAndBlocks() {
     FlowerColorMutations.registerFlowerColorMutations();
     FlowerDefinition.preInitFlowers();
 
-    // Register the botanist backpack when the Forestry backpacks module
+    // Register the botanist backpack when the Arboretum backpacks module
     // is enabled.
     if (ForestryAPI.moduleManager.isModuleEnabled(
-            "forestry",
+            Constants.ASSETS,
             ForestryModuleUids.BACKPACKS
     )) {
         IBackpackInterface backpackInterface =
@@ -269,7 +269,7 @@ public void registerItemsAndBlocks() {
                 }
             } catch (Exception exception) {
                 throw new IllegalStateException(
-                        "Failed to create shared Forestry alleles",
+                        "Failed to create shared Arboretum alleles",
                         exception
                 );
             }

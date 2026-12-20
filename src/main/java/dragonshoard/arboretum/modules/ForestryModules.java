@@ -25,7 +25,7 @@ public class ForestryModules implements IModuleContainer {
 		ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
 		builder.comment(
-				"Disabling these modules can greatly change how Forestry functions.",
+				"Disabling these modules can greatly change how Arboretum functions.",
 				"Your mileage may vary; please report any issues.")
 				.push(CONFIG_CATEGORY);
 

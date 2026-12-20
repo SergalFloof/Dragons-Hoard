@@ -42,10 +42,10 @@ public class ControlHelp extends Control implements ITooltip {
     private void getTooltip(final Tooltip tooltip) {
         tooltip.setMaxWidth(140);
         tooltip.setType(Tooltip.Type.HELP);
-        tooltip.add(Translator.translateToLocal(Constants.FORESTRY_LANG_PREFIX + ".gui.help.title"));
+        tooltip.add(Translator.translateToLocal(Constants.ARBORETUM_LANG_PREFIX + ".gui.help.title"));
         tooltip.add(
         		Translator.translateToLocalFormatted(
-                        Constants.FORESTRY_LANG_PREFIX + ".gui.help.desc",
+                        Constants.ARBORETUM_LANG_PREFIX + ".gui.help.desc",
                         KeyBindings.holdForHelpTooltips.getTranslatedKeyMessage().getString()
                 )
         );

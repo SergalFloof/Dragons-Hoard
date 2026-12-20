@@ -58,43 +58,43 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
     protected void addTabs() {
         new PageSpeciesOverview(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "species.overview")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "species.overview")
         );
 
         new PageSpeciesTreeGenome(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "species.genome")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "species.genome")
         );
 
         new PageSpeciesClassification(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "species.classification")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "species.classification")
         );
 
         new PageSpeciesResultant(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "species.resultant")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "species.resultant")
         );
 
         new PageSpeciesMutations(
                 this.getInfoPages(Mode.SPECIES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "species.further")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "species.further")
         );
 
         new PageBranchOverview(
                 this.getInfoPages(Mode.BRANCHES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "branches.overview")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "branches.overview")
         );
 
         new PageBranchSpecies(
                 this.getInfoPages(Mode.BRANCHES),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "branches.species")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "branches.species")
         );
 
         new PageBreeder(
                 this.getInfoPages(Mode.BREEDER),
                 this.getUsername(),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "breeder")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "breeder")
         );
 
         this.createMode(
@@ -151,29 +151,29 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
 
         new PageFruit(
                 this.getInfoPages(TreeMode.FRUIT),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "fruit.natural"),
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "fruit.natural"),
                 true
         );
 
         new PageFruit(
                 this.getInfoPages(TreeMode.FRUIT),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "fruit.potential"),
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "fruit.potential"),
                 false
         );
 
         new PageWood(
                 this.getInfoPages(TreeMode.WOOD),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "wood.natural")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "wood.natural")
         );
 
         new PagePlanksOverview(
                 this.getInfoPages(TreeMode.PLANKS),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "planks.overview")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "planks.overview")
         );
 
         new PagePlanksTrees(
                 this.getInfoPages(TreeMode.PLANKS),
-                new DatabaseTab(Constants.FORESTRY_LANG_PREFIX, "planks.natural")
+                new DatabaseTab(Constants.ARBORETUM_LANG_PREFIX, "planks.natural")
         );
     }
 
@@ -200,7 +200,7 @@ public class WindowArboristDatabase extends WindowAbstractDatabase {
         @Override
         public String getName() {
             return Translator.translateToLocal(
-                    Constants.FORESTRY_LANG_PREFIX + ".gui.database.mode."
+                    Constants.ARBORETUM_LANG_PREFIX + ".gui.database.mode."
                             + this.name().toLowerCase()
             );
         }

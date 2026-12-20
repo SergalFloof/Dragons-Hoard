@@ -98,7 +98,7 @@ public class InventorySlot extends BaseSlot<ItemStack> {
 
         if (validator != null) {
             return Translator.translateToLocalFormatted(
-                    Constants.FORESTRY_LANG_PREFIX + ".gui.slot.validated",
+                    Constants.ARBORETUM_LANG_PREFIX + ".gui.slot.validated",
                     validator.getTooltip()
             );
         }

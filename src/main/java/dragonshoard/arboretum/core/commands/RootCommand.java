@@ -19,7 +19,7 @@ public final class RootCommand {
     public static void registerCommands(
             CommandDispatcher<CommandSourceStack> dispatcher) {
 
-        // Register the main Forestry command.
+        // Register the main Dragons-Hoard command.
         dispatcher.register(
                 Commands.literal(ROOT_COMMAND_NAME)
                         .executes(context -> {

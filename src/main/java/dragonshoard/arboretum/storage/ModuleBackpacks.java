@@ -43,7 +43,7 @@ import dragonshoard.core.util.CoreItemStackUtil;
 )
 public class ModuleBackpacks extends BlankForestryModule {
 
-    private static final List<String> FORESTRY_BACKPACK_UIDS = Arrays.asList(
+    private static final List<String> ARBORETUM_BACKPACK_UIDS = Arrays.asList(
             BackpackManager.MINER_UID,
             BackpackManager.DIGGER_UID,
             BackpackManager.FORESTER_UID,
@@ -166,7 +166,7 @@ public class ModuleBackpacks extends BlankForestryModule {
     }
 
     /**
-     * Initializes the default filters for Forestry backpacks.
+     * Initializes the default filters for Arboretum backpacks.
      *
      * Configurable item and tag lists are loaded separately from the common
      * Forge configuration.
@@ -175,7 +175,7 @@ public class ModuleBackpacks extends BlankForestryModule {
         BackpackInterface backpackInterface =
                 (BackpackInterface) BackpackManager.backpackInterface;
 
-        for (String backpackUid : FORESTRY_BACKPACK_UIDS) {
+        for (String backpackUid : ARBORETUM_BACKPACK_UIDS) {
             IBackpackDefinition definition =
                     backpackInterface.getBackpackDefinition(backpackUid);
 
@@ -328,7 +328,7 @@ public class ModuleBackpacks extends BlankForestryModule {
                 new ItemStack(Items.SPRUCE_DOOR)
         );
 
-        // Include items added through the Forestry backpack API.
+        // Include items added through the Arboretum backpack API.
         backpackInterface.getBackpackAcceptedItems().forEach(
                 (uid, itemStrings) -> {
                     IBackpackDefinition definition =
@@ -503,6 +503,6 @@ public class ModuleBackpacks extends BlankForestryModule {
 
     @Override
     public void addLootPoolNames(Set<String> lootPoolNames) {
-        lootPoolNames.add("forestry_storage_items");
+        lootPoolNames.add("arboretum_storage_items");
     }
 }

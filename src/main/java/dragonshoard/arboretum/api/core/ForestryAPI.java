@@ -76,7 +76,7 @@ public class ForestryAPI {
 	/**
 	 * The currently enabled Forestry modules.
 	 * Can be used to check if certain features are available, for example:
-	 * ForestryAPI.enabledModules.contains(new ResourceLocation("forestry", "apiculture"))
+	 * ForestryAPI.enabledModules.contains(new ResourceLocation("arboretum", "apiculture"))
 	 */
 	public static Set<ResourceLocation> enabledModules;
 

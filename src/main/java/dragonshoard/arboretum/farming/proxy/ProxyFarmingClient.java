@@ -25,8 +25,8 @@ public class ProxyFarmingClient extends ProxyFarming {
     public void initializeModels() {
         ModelManager.getInstance().registerCustomBlockModel(
                 new BlockModelEntry(
-                        new ResourceLocation("forestry", "ffarm"),
-                        new ModelResourceLocation("forestry", "ffarm", "inventory"),
+                        new ResourceLocation("arboretum", "ffarm"),
+                        new ModelResourceLocation("arboretum", "ffarm", "inventory"),
                         new ModelFarmBlock(),
                         BlockRegistration.FARM.get()
                 )

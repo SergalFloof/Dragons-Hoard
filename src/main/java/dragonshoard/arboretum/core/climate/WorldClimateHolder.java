@@ -33,7 +33,7 @@ public class WorldClimateHolder extends SavedData implements IWorldClimateHolder
 			0L, ClimateStateHelper.INSTANCE.absent(), 0, false, new long[0]
 			);
 
-	static final String NAME = "forestry_climate";
+	static final String NAME = "arboretum_climate";
 
 	private static final String TRANSFORMERS_KEY = "Transformers";
 	private static final String CHUNK_KEY = "Chunk";

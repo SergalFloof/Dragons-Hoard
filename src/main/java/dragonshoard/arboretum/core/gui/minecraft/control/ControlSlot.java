@@ -288,7 +288,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                    		Constants.FORESTRY_LANG_PREFIX + "." +
+                                    		Constants.ARBORETUM_LANG_PREFIX + "." +
                                             "gui.side.insert",
                                             MachineSide.asString(inputSides)
                                     )
@@ -302,7 +302,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocalFormatted(
-                                    		Constants.FORESTRY_LANG_PREFIX + "." +
+                                    		Constants.ARBORETUM_LANG_PREFIX + "." +
                                             "gui.side.extract",
                                             MachineSide.asString(outputSides)
                                     )
@@ -313,7 +313,7 @@ public class ControlSlot extends ControlSlotBase {
                     tooltip.add(
                             ChatFormatting.GRAY
                                     + Translator.translateToLocal(
-                                    		Constants.FORESTRY_LANG_PREFIX + "." +
+                                    		Constants.ARBORETUM_LANG_PREFIX + "." +
                                             "gui.slot.pickup.only"
                                     )
                     );
@@ -335,7 +335,7 @@ public class ControlSlot extends ControlSlotBase {
             if (tooltipFlag.isAdvanced()) {
                 tooltip.add(
                 		Translator.translateToLocal(
-                				Constants.FORESTRY_LANG_PREFIX + "." +
+                				Constants.ARBORETUM_LANG_PREFIX + "." +
                                 "gui.slot.player.inventory"
                         )
                 );

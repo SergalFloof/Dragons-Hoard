@@ -38,7 +38,7 @@ public class BreweryRecipeCategory implements IRecipeCategory<BreweryRecipeWrapp
         this.tankOverlay = ForestryJeiPlugin.drawables.getTankOverlay();
 
         IDrawableStatic arrowDrawable = ForestryJeiPlugin.guiHelper.createDrawable(
-                new net.minecraft.resources.ResourceLocation("forestry", "textures/gui/arrow.png"),
+                new net.minecraft.resources.ResourceLocation("arboretum", "textures/gui/arrow.png"),
                 0, 0, 24, 17
         );
 

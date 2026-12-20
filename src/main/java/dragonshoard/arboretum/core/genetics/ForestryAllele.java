@@ -17,7 +17,7 @@ public class ForestryAllele {
 
 	    if (allele == null) {
 	        throw new IllegalStateException(
-	                "Missing Forestry allele registration: " + uid
+	                "Missing Arboretum allele registration: " + uid
 	        );
 	    }
 
@@ -229,7 +229,7 @@ public class ForestryAllele {
 		Tropical;
 
 		public IAllele getAllele() {
-			return AlleleManager.alleleRegistry.getAllele("forestry.growth" + this.toString());
+			return AlleleManager.alleleRegistry.getAllele(Constants.ARBORETUM_LANG_PREFIX + ".growth" + this.toString());
 		}
 	}
 
@@ -287,7 +287,7 @@ public class ForestryAllele {
 		Demonic;
 
 		public IAlleleBeeSpecies getAllele() {
-			return (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele("forestry.species" + this.toString());
+			return (IAlleleBeeSpecies) AlleleManager.alleleRegistry.getAllele(Constants.ARBORETUM_LANG_PREFIX + ".species" + this.toString());
 		}
 
 		public IAllele[] getTemplate() {

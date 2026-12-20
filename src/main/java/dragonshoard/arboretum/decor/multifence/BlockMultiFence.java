@@ -119,7 +119,7 @@ IStateMapperRegister, IItemModelRegister, IBlockFence {
                 getDescription(TileEntityMetadata.getItemDamage(stack));
 
         if (description == null) {
-            return Translator.translateToLocal("block.forestry.multifence");
+            return Translator.translateToLocal("block.arboretum.multifence");
         }
 
         CarpentryWoodMaterial primary =

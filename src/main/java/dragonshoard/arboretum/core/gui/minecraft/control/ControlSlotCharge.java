@@ -72,7 +72,7 @@ public class ControlSlotCharge extends Control {
 
         tooltip.add(
         		Translator.translateToLocalFormatted(
-        				Constants.FORESTRY_LANG_PREFIX + "." +
+        				Constants.ARBORETUM_LANG_PREFIX + "." +
                         "gui.charge.remaining.percent",
                         chargePercent
                 )

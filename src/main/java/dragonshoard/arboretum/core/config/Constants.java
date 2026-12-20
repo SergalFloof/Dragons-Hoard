@@ -10,7 +10,7 @@ public class Constants implements IForestryConstants {
 	public static final String MOD_NAME = "Arboretum";
 	public static final String ASSETS = "arboretum";
 	public static final String MOD_ID = DragonsHoard.MOD_ID;
-	public static final String URL = "http://dragonshoard.forestry.sengir.net/";
+	public static final String URL = "https://github.com/SergalFloof/Dragons-Hoard";
 
 	public static final String VERSION = "TAG_VERSION";
 	public static final String BUILD_NUMBER = "TAG_BUILD_NUMBER";
@@ -54,10 +54,10 @@ public class Constants implements IForestryConstants {
 
 	// Module identifiers
 	public static final String BOTANY_MOD_ID = "botany";
-	public static final String FORESTRY_LANG_PREFIX = "dragonshoard.arboretum";
+	public static final String ARBORETUM_LANG_PREFIX = "dragonshoard.arboretum";
 	public static final String GENETICS_MOD_ID = "genetics";
 
-	// Forestry values
+	// Arboretum values
 	public static final float SPAWN_COEFFICIENT = 1365.3999f;
 	
 	

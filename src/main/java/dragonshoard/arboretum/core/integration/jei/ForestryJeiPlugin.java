@@ -42,7 +42,7 @@ import dragonshoard.arboretum.registration.ItemRegistration;
 public class ForestryJeiPlugin implements IModPlugin {
 
 	private static final ResourceLocation ID =
-	        new ResourceLocation(Constants.MOD_ID, "forestry_jei");
+	        new ResourceLocation(Constants.MOD_ID, "arboretum_jei");
 
     public static mezz.jei.api.helpers.IGuiHelper guiHelper;
     public static Drawables drawables;

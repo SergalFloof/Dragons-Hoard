@@ -30,7 +30,7 @@ public class ModelFarmBlock
             new ModelProperty<>();
 
     private static final ResourceLocation FARM_TEXTURE_DIRECTORY =
-            new ResourceLocation("forestry", "block/farm");
+            new ResourceLocation("arboretum", "block/farm");
 
     public static class Key {
         public final EnumFarmBlockTexture texture;

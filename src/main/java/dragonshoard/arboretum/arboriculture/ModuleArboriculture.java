@@ -158,7 +158,7 @@ public class ModuleArboriculture extends BlankForestryModule {
 
     @Override
     public void addLootPoolNames(Set<String> lootPoolNames) {
-        lootPoolNames.add("forestry_arboriculture_items");
+        lootPoolNames.add("arboretum_arboriculture_items");
     }
 
     /*

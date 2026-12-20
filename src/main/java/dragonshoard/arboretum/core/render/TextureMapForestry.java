@@ -9,7 +9,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Provides access to Forestry's GUI texture atlas.
+ * Provides access to Arboretum's GUI texture atlas.
  *
  * Sprite registration and atlas stitching are handled by Forge's
  * modern texture atlas lifecycle.
@@ -21,7 +21,7 @@ public class TextureMapForestry {
 
     public TextureMapForestry(String basePath) {
         this.atlasLocation = new ResourceLocation(
-                "forestry",
+                "arboretum",
                 "textures/atlas/" + basePath + ".png"
         );
     }
@@ -31,7 +31,7 @@ public class TextureMapForestry {
     }
 
     /**
-     * Returns the sprite registered in Forestry's GUI atlas.
+     * Returns the sprite registered in Arboretum's GUI atlas.
      *
      * The atlas itself is managed by Minecraft, so sprite lookup
      * should be performed through the registered atlas instance.
@@ -41,7 +41,7 @@ public class TextureMapForestry {
     }
 
     /**
-     * Returns a sprite location within Forestry's GUI atlas.
+     * Returns a sprite location within Arboretum's GUI atlas.
      */
     public ResourceLocation getSpriteLocation(ResourceLocation location) {
         return location;

@@ -12,10 +12,10 @@ import javax.annotation.Nullable;
 
 public class Drawables {
 	public static final ResourceLocation guiTank =
-	        new ResourceLocation("forestry", "textures/gui/craftgui-slots.png");
+	        new ResourceLocation("arboretum", "textures/gui/craftgui-slots.png");
 
 	public static final ResourceLocation guiArrow =
-	        new ResourceLocation("forestry", "textures/gui/craftgui-panels.png");
+	        new ResourceLocation("arboretum", "textures/gui/craftgui-panels.png");
 
     @Nullable
     private static Drawables INSTANCE;

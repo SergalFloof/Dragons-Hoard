@@ -173,7 +173,7 @@ public class Arboretum {
 		// Register recipe serializers.
 		RecipeRegistration.register(modEventBus);
 
-		// Initialize the Forestry API.
+		// Initialize the Arboretum API.
 		ForestryAPI.instance = this;
 		ForestryAPI.forestryConstants = new Constants();
 		ForestryAPI.errorStateRegistry = new ErrorStateRegistry();
@@ -189,7 +189,7 @@ public class Arboretum {
 
 		EnumErrorCode.init();
 		
-		// Register Forestry machine error definitions.
+		// Register Arboretum machine error definitions.
 		for (MachineErrorCode errorCode : MachineErrorCode.values()) {
 			dragonshoard.arboretum.core.machines.errors.ErrorStateRegistry
 	        .registerErrorState(errorCode);
@@ -243,7 +243,7 @@ public class Arboretum {
 				.anyMatch(ModuleCore.class::isInstance);
 
 		Log.info(
-				"[Forestry] Discovered modules: {}",
+				"[Arboretum] Discovered modules: {}",
 				ModuleManager.getLoadedModules().stream()
 				.map(module -> module.getClass().getName())
 				.toList()
@@ -251,17 +251,17 @@ public class Arboretum {
 
 		if (!coreLoaded) {
 			throw new IllegalStateException(
-					"Forestry module discovery did not load ModuleCore."
+					"Arboretum module discovery did not load ModuleCore."
 					);
 		}
 
 		// Initialize module APIs. Core creates the allele registry here.
 		ModuleManager.getInternalHandler().runSetup();
 
-		// Register all enabled fluid definitions through Forestry.
+		// Register all enabled fluid definitions through Arboretum.
 		FluidRegistration.registerDefinitions();
 
-		// Register Forestry's storage machine before machine registries attach.
+		// Register Arboretum's storage machine before machine registries attach.
 		ModuleStorage.registerMachine();
 
 		if (dragonshoard.arboretum.api.genetics.AlleleManager.alleleRegistry == null) {
@@ -315,7 +315,7 @@ public class Arboretum {
 		modEventBus.addListener(this::clientSetup);
 		modEventBus.addListener(this::loadComplete);
 
-		// Register Forestry's command handler.
+		// Register Arboretum's command handler.
 		MinecraftForge.EVENT_BUS.register(this);
 	}
 
@@ -490,7 +490,7 @@ public class Arboretum {
 				        BlockHedgeRegistration.HEDGE.get(),
 				        RenderType.cutout()
 				);
-				// Initialize Forestry's rendering resources.
+				// Initialize Arboretum's rendering resources.
 				Proxies.common.initRendering();
 				Proxies.common.registerModels();
 				MenuScreens.register(MenuRegistry.FARM.get(), GuiFarm::new);
