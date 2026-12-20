@@ -6,7 +6,6 @@ import com.google.common.collect.LinkedListMultimap;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -174,19 +173,19 @@ public class Config {
         context.registerConfig(
                 ModConfig.Type.COMMON,
                 COMMON_SPEC,
-                "forestry/common.toml"
+                "arboretum/common.toml"
         );
 
         context.registerConfig(
                 ModConfig.Type.CLIENT,
                 CLIENT_SPEC,
-                "forestry/client.toml"
+                "arboretum/client.toml"
         );
 
         context.registerConfig(
                 ModConfig.Type.COMMON,
                 FLUIDS_SPEC,
-                "forestry/fluids.toml"
+                "arboretum/fluids.toml"
         );
     }
 
