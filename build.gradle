@@ -76,10 +76,10 @@ dependencies {
     )
     
     // LuaJ is required on the compile classpath.
-    implementation("dragons_hoard.local:luaj-jse:2.0.3")
+    implementation("dragonshoard.local:luaj-jse:2.0.3")
 
     // Include LuaJ inside the finished mod.
-    jarJar("dragons_hoard.local:luaj-jse:2.0.3")
+    jarJar("dragonshoard.local:luaj-jse:2.0.3")
 
     modCompileOnly(
         "mezz.jei:jei-${jei_minecraft_version}-forge-api:${jei_version}"
@@ -93,7 +93,7 @@ dependencies {
 configurations.configureEach {
     if (name == "additionalRuntimeClasspath") {
         dependencies.add(
-            project.dependencies.create("dragons_hoard.local:luaj-jse:2.0.3")
+            project.dependencies.create("dragonshoard.local:luaj-jse:2.0.3")
         )
     }
 }
