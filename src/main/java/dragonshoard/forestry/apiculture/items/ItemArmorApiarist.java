@@ -62,7 +62,7 @@ public class ItemArmorApiarist extends ArmorItem {
 
         @Override
         public String getName() {
-            return "forestry:apiarist";
+            return "arboretum:apiarist";
         }
 
         @Override

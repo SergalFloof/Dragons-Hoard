@@ -15,7 +15,7 @@ public interface IButterflyFactory {
 	 * @param authority              Authority for the binomial name, e.g. "Sengir" on species of base dragonshoard.forestry.
 	 * @param unlocalizedDescription Unlocalized description for this species
 	 * @param modID                  The modID form the mod of the butterfly
-	 * @param texturePath            String texture path for this butterfly e.g. "forestry:butterfly/..."
+	 * @param texturePath            String texture path for this butterfly e.g. "arboretum:butterfly/..."
 	 * @param dominant               Whether this species is genetically dominant (false means it is recessive)
 	 * @param branch                 Classification of this species
 	 * @param binomial               Binomial name of the species sans genus. "humboldti" will have the bee species flavour name be "Apis humboldti". Feel free to use fun names or null.

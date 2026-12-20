@@ -34,7 +34,7 @@ public class WoodTextureManager {
     protected static final Map<String, WoodTexture> WOOD_TEXTURES = new HashMap<>();
 
     public static final String KIND_KEY = "kind";
-    public static final String LOCATION = "/assets/forestry/textures/wood_textures.json";
+    public static final String LOCATION = "/assets/arboretum/textures/wood_textures.json";
 
     public static void parseFile() {
         try (InputStream stream = WoodTextureManager.class.getResourceAsStream(LOCATION)) {
