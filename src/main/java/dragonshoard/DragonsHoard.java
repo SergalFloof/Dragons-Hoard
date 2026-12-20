@@ -1,5 +1,6 @@
 package dragonshoard;
 
+import dragonshoard.computers.ComputerCraft;
 import dragonshoard.forestry.Forestry;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
@@ -46,6 +47,9 @@ public class DragonsHoard {
 
         // Initialize Forestry as part of Dragons Hoard.
         new Forestry(modEventBus);
+        
+     // Initialize ComputerCraft as part of Dragons Hoard.
+        new ComputerCraft();
     }
     
  
