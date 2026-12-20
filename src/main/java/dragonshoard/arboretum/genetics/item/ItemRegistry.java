@@ -51,6 +51,6 @@ public class ItemRegistry extends ItemCore implements IGuiItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable("item.forestry.registry");
+        return Component.translatable("item.arboretum.registry");
     }
 }

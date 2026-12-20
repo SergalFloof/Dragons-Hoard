@@ -37,8 +37,8 @@ public class ItemHammer extends Item implements IToolHammer, IItemModelRegister 
     public Component getName(ItemStack itemStack) {
         return Component.translatable(
                 this.isDurableHammer
-                        ? "item.forestry.durable_hammer"
-                        : "item.forestry.hammer"
+                        ? "item.arboretum.durable_hammer"
+                        : "item.arboretum.hammer"
         );
     }
 

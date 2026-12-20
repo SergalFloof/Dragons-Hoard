@@ -109,6 +109,6 @@ public class ItemHops extends Item implements IPlantable {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable("item.forestry.hops");
+        return Component.translatable("item.arboretum.hops");
     }
 }

@@ -43,7 +43,7 @@ public enum FactoryItems implements IItemMiscProvider {
     @Override
     public String getDisplayName(ItemStack stack) {
         return Translator.translateToLocal(
-                "item.forestry.factory_misc." + name
+                "item.arboretum.factory_misc." + name
         );
     }
 
