@@ -224,12 +224,9 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
             new DefaultPeripheralProvider()
         );
 
-        if (ComputerCraft.enableCommandBlock)
-        {
-            ComputerCraftAPI.registerPeripheralProvider(
-                new CommandBlockPeripheralProvider()
-            );
-        }
+        ComputerCraftAPI.registerPeripheralProvider(
+        	    new CommandBlockPeripheralProvider()
+        	);
 
         ComputerCraftAPI.registerBundledRedstoneProvider(
             new DefaultBundledRedstoneProvider()

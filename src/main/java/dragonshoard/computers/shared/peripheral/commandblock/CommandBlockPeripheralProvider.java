@@ -1,5 +1,6 @@
 package dragonshoard.computers.shared.peripheral.commandblock;
 
+import dragonshoard.computers.ComputerCraft;
 import dragonshoard.computers.api.peripheral.IPeripheral;
 import dragonshoard.computers.api.peripheral.IPeripheralProvider;
 
@@ -17,11 +18,16 @@ public class CommandBlockPeripheralProvider implements IPeripheralProvider
     @Nullable
     @Override
     public IPeripheral getPeripheral(
+    		
         @Nonnull Level world,
         @Nonnull BlockPos pos,
         @Nonnull Direction side
     )
     {
+    	if (!ComputerCraft.enableCommandBlock)
+    	{
+    	    return null;
+    	}
         BlockEntity tile = world.getBlockEntity(pos);
 
         if (tile instanceof CommandBlockEntity commandBlock)
