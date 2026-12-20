@@ -1,0 +1,94 @@
+package dan200.computercraft.shared.pocket.peripherals;
+
+import dan200.computercraft.api.peripheral.IPeripheral;
+import dan200.computercraft.api.pocket.IPocketAccess;
+import dan200.computercraft.api.pocket.IPocketUpgrade;
+import dan200.computercraft.shared.peripheral.PeripheralType;
+import dan200.computercraft.shared.peripheral.common.PeripheralItemFactory;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
+public class PocketModem implements IPocketUpgrade
+{
+    private final boolean m_advanced;
+
+    public PocketModem(boolean advanced)
+    {
+        this.m_advanced = advanced;
+    }
+
+    @Nonnull
+    @Override
+    public ResourceLocation getUpgradeID()
+    {
+        return m_advanced
+            ? new ResourceLocation("computercraft", "advanved_modem")
+            : new ResourceLocation("computercraft", "wireless_modem");
+    }
+
+    @Nonnull
+    @Override
+    public String getUnlocalisedAdjective()
+    {
+        return m_advanced
+            ? "upgrade.computercraft:advanced_modem.adjective"
+            : "upgrade.computercraft:wireless_modem.adjective";
+    }
+
+    @Nonnull
+    @Override
+    public ItemStack getCraftingItem()
+    {
+        return PeripheralItemFactory.create(
+            m_advanced ? PeripheralType.AdvancedModem : PeripheralType.WirelessModem,
+            null,
+            1
+        );
+    }
+
+    @Nullable
+    @Override
+    public IPeripheral createPeripheral(@Nonnull IPocketAccess access)
+    {
+        return new PocketModemPeripheral(m_advanced);
+    }
+
+    @Override
+    public void update(
+        @Nonnull IPocketAccess access,
+        @Nullable IPeripheral peripheral
+    )
+    {
+        if (peripheral instanceof PocketModemPeripheral modem)
+        {
+            Entity entity = access.getEntity();
+
+            if (entity instanceof LivingEntity livingEntity)
+            {
+                modem.setLocation(
+                    entity.level(),
+                    livingEntity.getX(),
+                    livingEntity.getY() + livingEntity.getEyeHeight(),
+                    livingEntity.getZ()
+                );
+            }
+            else if (entity != null)
+            {
+                modem.setLocation(
+                    entity.level(),
+                    entity.getX(),
+                    entity.getY(),
+                    entity.getZ()
+                );
+            }
+
+            access.setLight(modem.isActive() ? 0xBA0000 : -1);
+        }
+    }
+}

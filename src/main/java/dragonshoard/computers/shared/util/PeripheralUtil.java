@@ -1,0 +1,29 @@
+package dan200.computercraft.shared.util;
+
+import dan200.computercraft.ComputerCraft;
+import dan200.computercraft.api.peripheral.IPeripheral;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+
+public class PeripheralUtil
+{
+    public static IPeripheral getPeripheral(
+        Level world,
+        BlockPos pos,
+        Direction side
+    )
+    {
+        int y = pos.getY();
+
+        if (y >= world.getMinBuildHeight()
+            && y < world.getMaxBuildHeight()
+            && !world.isClientSide)
+        {
+            return ComputerCraft.getPeripheralAt(world, pos, side);
+        }
+
+        return null;
+    }
+}
