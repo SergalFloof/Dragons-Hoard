@@ -149,6 +149,13 @@ public class ComputerCraft
             ModConfig.Type.COMMON,
             ComputerCraftConfig.SPEC
         );
+        
+     // Register pocket computer upgrades.
+        PocketUpgrades.wirelessModem = new PocketModem(false);
+        PocketUpgrades.advancedModem = new PocketModem(true);
+
+        registerPocketUpgrade(PocketUpgrades.wirelessModem);
+        registerPocketUpgrade(PocketUpgrades.advancedModem);
 
         proxy = FMLEnvironment.dist.isClient()
             ? createClientProxy()

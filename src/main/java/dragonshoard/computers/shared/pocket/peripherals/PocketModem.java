@@ -28,7 +28,7 @@ public class PocketModem implements IPocketUpgrade
     public ResourceLocation getUpgradeID()
     {
         return m_advanced
-            ? new ResourceLocation("computercraft", "advanved_modem")
+        	? new ResourceLocation("computercraft", "advanced_modem")
             : new ResourceLocation("computercraft", "wireless_modem");
     }
 
