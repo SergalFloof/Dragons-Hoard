@@ -1,7 +1,7 @@
 package dragonshoard.pistons.blocks;
 
-import dragonshoard.pistons.init.ModBlockEntities;
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
+import dragonshoard.registry.BlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -23,7 +23,7 @@ public class MorePistonsMovingBlock extends BaseEntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return ModBlockEntities.MORE_PISTONS.get().create(pos, state);
+        return BlockEntities.MORE_PISTONS.get().create(pos, state);
     }
 
     @Override
@@ -84,7 +84,7 @@ public class MorePistonsMovingBlock extends BaseEntityBlock {
             net.minecraft.world.level.block.state.BlockState state,
             BlockEntityType<T> type) {
 
-        return type == ModBlockEntities.MORE_PISTONS.get()
+        return type == BlockEntities.MORE_PISTONS.get()
                 ? (tickLevel, pos, tickState, blockEntity) ->
                         TileEntityMorePistons.tick(
                                 tickLevel,

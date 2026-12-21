@@ -2,7 +2,7 @@ package dragonshoard.pistons.client;
 
 import dragonshoard.pistons.MorePistons;
 import dragonshoard.pistons.client.renderer.MorePistonsMovingRenderer;
-import dragonshoard.pistons.init.ModBlockEntities;
+import dragonshoard.registry.BlockEntities;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -20,7 +20,7 @@ public class MorePistonsClientEvents {
             EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerBlockEntityRenderer(
-                ModBlockEntities.MORE_PISTONS.get(),
+                BlockEntities.MORE_PISTONS.get(),
                 MorePistonsMovingRenderer::new
         );
     }

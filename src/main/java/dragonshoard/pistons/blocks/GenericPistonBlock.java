@@ -19,7 +19,6 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.ArrayList;
 import java.util.List;
 
-import dragonshoard.pistons.init.ModBlocks;
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 import dragonshoard.pistons.utility.PlacementDebugLog;
 
@@ -300,7 +299,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
             BlockState next = level.getBlockState(cursor);
 
             // A piston that is already moving cannot be extended through.
-            if (next.is(ModBlocks.MOVING_BLOCK.get())
+            if (next.is(dragonshoard.registry.Blocks.MOVING_BLOCK.get())
                     || next.is(Blocks.MOVING_PISTON)) {
                 return -1;
             }
@@ -417,7 +416,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         return block != Blocks.OBSIDIAN
                 && !state.is(Blocks.MOVING_PISTON)
-                && !state.is(ModBlocks.MOVING_BLOCK.get())
+                && !state.is(dragonshoard.registry.Blocks.MOVING_BLOCK.get())
                 && state.getPistonPushReaction() != PushReaction.BLOCK
                 && !(block instanceof PistonRod)
                 && !(block instanceof PistonExtension)
@@ -510,7 +509,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
                     BlockPos oldHeadPos = pos.relative(facing, currentLength);
                     level.setBlock(
                             oldHeadPos,
-                            ModBlocks.ROD.get().defaultBlockState()
+                            dragonshoard.registry.Blocks.PISTON_ROD.get().defaultBlockState()
                                     .setValue(PistonRod.FACING, facing),
                             Block.UPDATE_ALL
                     );
@@ -584,14 +583,14 @@ public class GenericPistonBlock extends PistonBaseBlock {
         level.removeBlock(oldHeadPos, false);
         level.setBlock(
                 newHeadPos,
-                ModBlocks.MOVING_BLOCK.get().defaultBlockState(),
+                dragonshoard.registry.Blocks.MOVING_BLOCK.get().defaultBlockState(),
                 Block.UPDATE_ALL
         );
 
         if (level.getBlockEntity(newHeadPos)
                 instanceof TileEntityMorePistons moving) {
             moving.setMovementData(
-                    ModBlocks.EXTENSION.get().defaultBlockState()
+            		dragonshoard.registry.Blocks.PISTON_EXTENSION.get().defaultBlockState()
                             .setValue(PistonExtension.FACING, facing)
                             .setValue(PistonExtension.STICKY, sticky),
                     facing,
@@ -620,7 +619,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
         level.removeBlock(headPos, false);
 
         BlockState movingState =
-                ModBlocks.MOVING_BLOCK.get().defaultBlockState();
+        		dragonshoard.registry.Blocks.MOVING_BLOCK.get().defaultBlockState();
 
         level.setBlock(pos, movingState, Block.UPDATE_ALL);
 
@@ -664,7 +663,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         level.setBlock(
                 destination,
-                ModBlocks.MOVING_BLOCK.get().defaultBlockState(),
+                dragonshoard.registry.Blocks.MOVING_BLOCK.get().defaultBlockState(),
                 Block.UPDATE_ALL
         );
 
@@ -768,7 +767,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
             level.setBlock(
                     cursor,
-                    ModBlocks.MOVING_BLOCK.get().defaultBlockState(),
+                    dragonshoard.registry.Blocks.MOVING_BLOCK.get().defaultBlockState(),
                     Block.UPDATE_ALL
             );
 
@@ -790,7 +789,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         level.setBlock(
                 extensionPos,
-                ModBlocks.MOVING_BLOCK.get().defaultBlockState(),
+                dragonshoard.registry.Blocks.MOVING_BLOCK.get().defaultBlockState(),
                 Block.UPDATE_ALL
         );
 
@@ -798,7 +797,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         if (blockEntity instanceof TileEntityMorePistons moving) {
             moving.setMovementData(
-                    ModBlocks.EXTENSION.get().defaultBlockState()
+            		dragonshoard.registry.Blocks.PISTON_EXTENSION.get().defaultBlockState()
                             .setValue(PistonExtension.FACING, facing)
                             .setValue(PistonExtension.STICKY, sticky),
                     facing,

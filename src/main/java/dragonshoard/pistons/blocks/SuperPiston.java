@@ -24,7 +24,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import dragonshoard.pistons.init.ModBlocks;
 import dragonshoard.pistons.reference.Configurations;
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 
@@ -118,7 +117,7 @@ public class SuperPiston extends GenericPistonBlock {
 
             if (aboveState.isAir()
                     || aboveState.is(Blocks.MOVING_PISTON)
-                    || aboveState.is(ModBlocks.MOVING_BLOCK.get())
+                    || aboveState.is(dragonshoard.registry.Blocks.MOVING_BLOCK.get())
                     || aboveState.getBlock() instanceof PistonRod
                     || aboveState.getBlock() instanceof PistonExtension
                     || aboveState.getBlock() instanceof LadderBlock
@@ -310,7 +309,7 @@ public class SuperPiston extends GenericPistonBlock {
 
         level.setBlock(
                 destination,
-                ModBlocks.MOVING_BLOCK.get().defaultBlockState(),
+                dragonshoard.registry.Blocks.MOVING_BLOCK.get().defaultBlockState(),
                 Block.UPDATE_ALL
         );
 

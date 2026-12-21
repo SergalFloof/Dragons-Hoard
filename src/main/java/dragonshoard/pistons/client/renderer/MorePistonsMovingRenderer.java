@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dragonshoard.pistons.blocks.GenericPistonBlock;
 import dragonshoard.pistons.blocks.PistonExtension;
 import dragonshoard.pistons.blocks.PistonRod;
-import dragonshoard.pistons.init.ModBlocks;
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -111,10 +110,10 @@ public class MorePistonsMovingRenderer implements BlockEntityRenderer<TileEntity
                 BlockPos rodPos = basePos.relative(facing, i);
                 BlockState existing = level.getBlockState(rodPos);
 
-                if (existing.isAir() || existing.is(ModBlocks.ROD.get())) {
+                if (existing.isAir() || existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())) {
                     level.setBlock(
                             rodPos,
-                            ModBlocks.ROD.get().defaultBlockState()
+                            dragonshoard.registry.Blocks.PISTON_ROD.get().defaultBlockState()
                                     .setValue(PistonRod.FACING, facing),
                             Block.UPDATE_CLIENTS
                     );
@@ -131,8 +130,8 @@ public class MorePistonsMovingRenderer implements BlockEntityRenderer<TileEntity
                 BlockPos rodPos = movingPos.relative(facing, i);
                 BlockState existing = level.getBlockState(rodPos);
 
-                if (existing.is(ModBlocks.ROD.get())
-                        || existing.is(ModBlocks.EXTENSION.get())) {
+                if (existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())
+                        || existing.is(dragonshoard.registry.Blocks.PISTON_EXTENSION.get())) {
                     level.removeBlock(rodPos, false);
                 }
             }

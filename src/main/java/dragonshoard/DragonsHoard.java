@@ -3,6 +3,8 @@ package dragonshoard;
 import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
 import dragonshoard.registry.AE2;
+import dragonshoard.registry.BlockEntities;
+import dragonshoard.registry.Blocks;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +36,10 @@ public class DragonsHoard {
     public DragonsHoard() {
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
+        
+     // Core block registrations
+        Blocks.register(modEventBus);
+        BlockEntities.register(modEventBus);
 
         if (ModList.get().isLoaded("ae2")) {
             AE2.register(modEventBus);

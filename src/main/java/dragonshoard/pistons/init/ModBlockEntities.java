@@ -1,5 +1,5 @@
 package dragonshoard.pistons.init;
-
+/*
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -27,4 +27,4 @@ public class ModBlockEntities {
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);
     }
-}
+}*/

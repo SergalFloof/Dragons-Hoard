@@ -24,8 +24,8 @@ import java.util.Set;
 
 import dragonshoard.pistons.blocks.GenericPistonBlock;
 import dragonshoard.pistons.blocks.PistonRod;
-import dragonshoard.pistons.init.ModBlockEntities;
-import dragonshoard.pistons.init.ModBlocks;
+import dragonshoard.registry.BlockEntities;
+
 
 public class TileEntityMorePistons extends BlockEntity {
 
@@ -44,7 +44,7 @@ public class TileEntityMorePistons extends BlockEntity {
     private boolean movementFinished;
 
     public TileEntityMorePistons(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.MORE_PISTONS.get(), pos, state);
+        super(BlockEntities.MORE_PISTONS.get(), pos, state);
     }
 
     public void setMovementData(
@@ -186,10 +186,10 @@ public class TileEntityMorePistons extends BlockEntity {
                 BlockPos rodPos = basePos.relative(orientation, i);
                 BlockState existing = level.getBlockState(rodPos);
 
-                if (existing.isAir() || existing.is(ModBlocks.ROD.get())) {
+                if (existing.isAir() || existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())) {
                     level.setBlock(
                             rodPos,
-                            ModBlocks.ROD.get().defaultBlockState()
+                            dragonshoard.registry.Blocks.PISTON_ROD.get().defaultBlockState()
                                     .setValue(PistonRod.FACING, orientation),
                             Block.UPDATE_ALL
                     );
@@ -204,8 +204,8 @@ public class TileEntityMorePistons extends BlockEntity {
                 BlockPos rodPos = worldPosition.relative(orientation, i);
                 BlockState existing = level.getBlockState(rodPos);
 
-                if (existing.is(ModBlocks.ROD.get())
-                        || existing.is(ModBlocks.EXTENSION.get())) {
+                if (existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())
+                        || existing.is(dragonshoard.registry.Blocks.PISTON_EXTENSION.get())) {
                     level.removeBlock(rodPos, false);
                 }
             }
@@ -218,9 +218,9 @@ public class TileEntityMorePistons extends BlockEntity {
         for (int i = 1; i < distance; i++) {
             BlockPos rodPos = basePos.relative(orientation, i);
             BlockState existing = level.getBlockState(rodPos);
-            if (existing.isAir() || existing.is(ModBlocks.ROD.get())) {
+            if (existing.isAir() || existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())) {
                 level.setBlock(rodPos,
-                        ModBlocks.ROD.get().defaultBlockState()
+                		dragonshoard.registry.Blocks.PISTON_ROD.get().defaultBlockState()
                                 .setValue(PistonRod.FACING, orientation),
                         Block.UPDATE_ALL);
             }
@@ -232,8 +232,8 @@ public class TileEntityMorePistons extends BlockEntity {
         for (int i = 1; i <= distance; i++) {
             BlockPos rodPos = worldPosition.relative(orientation, i);
             BlockState existing = level.getBlockState(rodPos);
-            if (existing.is(ModBlocks.ROD.get())
-                    || existing.is(ModBlocks.EXTENSION.get())) {
+            if (existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())
+                    || existing.is(dragonshoard.registry.Blocks.PISTON_EXTENSION.get())) {
                 level.removeBlock(rodPos, false);
             }
         }
