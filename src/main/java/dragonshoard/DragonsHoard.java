@@ -4,6 +4,7 @@ import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
 import dragonshoard.config.Configurations;
 import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
+import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntitieReg;
 import dragonshoard.registry.BlockReg;
@@ -43,6 +44,10 @@ public class DragonsHoard {
     	ModLoadingContext.get().registerConfig(
     	        ModConfig.Type.COMMON,
     	        Configurations.SPEC
+    	);
+    	
+    	ChunkLoaderFuels.loadFromConfig(
+    	        Configurations.CHUNKLOADER_FUELS.get()
     	);
     	
         IEventBus modEventBus =

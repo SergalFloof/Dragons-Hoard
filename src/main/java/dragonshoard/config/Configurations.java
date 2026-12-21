@@ -58,6 +58,7 @@ public final class Configurations {
     public static final ForgeConfigSpec.BooleanValue CHUNKLOADER_REQUIRE_ONLINE;
     public static final ForgeConfigSpec.BooleanValue CHUNKLOADER_REQUIRE_FUEL;
     public static final ForgeConfigSpec.BooleanValue CHUNKLOADER_ALLOW_FUEL_PIPING;
+    public static final ForgeConfigSpec.ConfigValue<String> CHUNKLOADER_FUELS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -154,6 +155,27 @@ public final class Configurations {
         CHUNKLOADER_ALLOW_FUEL_PIPING = builder
                 .comment("If true, fuel can be supplied through pipes.")
                 .define("allow_fuel_piping", false);
+        
+        CHUNKLOADER_FUELS = builder
+                .comment(
+                        "Comma-separated list of item IDs and fuel durations in ticks.",
+                        "Format: minecraft:coal=12000,minecraft:charcoal=1200"
+                )
+                .define(
+                        "fuels",
+                        "minecraft:coal=12000,"
+                        + "minecraft:charcoal=1200,"
+                        + "minecraft:redstone=1200,"
+                        + "minecraft:ender_pearl=18000,"
+                        + "minecraft:magma_cream=18000,"
+                        + "minecraft:ender_eye=36000,"
+                        + "minecraft:dirt=20,"
+                        + "minecraft:cobblestone=20,"
+                        + "minecraft:stone=60,"
+                        + "minecraft:netherrack=80,"
+                        + "minecraft:nether_bricks=200,"
+                        + "minecraft:glowstone_dust=2400"
+                );
 
         builder.pop();
 
