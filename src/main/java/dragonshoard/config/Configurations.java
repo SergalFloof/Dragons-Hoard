@@ -1,5 +1,5 @@
 
-package dragonshoard.pistons.reference;
+package dragonshoard.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 

@@ -2,6 +2,7 @@ package dragonshoard;
 
 import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
+import dragonshoard.config.Configurations;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntitieReg;
 import dragonshoard.registry.BlockReg;
@@ -12,9 +13,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 
 @Mod(DragonsHoard.MOD_ID)
 public class DragonsHoard {
@@ -34,6 +37,12 @@ public class DragonsHoard {
     }
 
     public DragonsHoard() {
+    	
+    	ModLoadingContext.get().registerConfig(
+    	        ModConfig.Type.COMMON,
+    	        Configurations.SPEC
+    	);
+    	
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
         

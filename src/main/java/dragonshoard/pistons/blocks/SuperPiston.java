@@ -24,7 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import dragonshoard.pistons.reference.Configurations;
+import dragonshoard.config.Configurations;
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 import dragonshoard.registry.BlockReg;
 

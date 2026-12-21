@@ -1,13 +1,13 @@
 
 package dragonshoard.pistons;
-
+/*
 import com.mojang.logging.LogUtils;
 
+import dragonshoard.config.Configurations;
 import dragonshoard.pistons.init.ModBlockEntities;
 import dragonshoard.pistons.init.ModBlocks;
 import dragonshoard.pistons.init.ModCreativeTabs;
 import dragonshoard.pistons.init.ModItems;
-import dragonshoard.pistons.reference.Configurations;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -40,4 +40,4 @@ public class MorePistons {
         ModBlockEntities.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
     }
-}
+}*/

@@ -1,6 +1,6 @@
 package dragonshoard.pistons.client;
 
-import dragonshoard.pistons.MorePistons;
+import dragonshoard.DragonsHoard;
 import dragonshoard.pistons.client.renderer.MorePistonsMovingRenderer;
 import dragonshoard.registry.BlockEntitieReg;
 import net.minecraftforge.api.distmarker.Dist;
@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 
 @Mod.EventBusSubscriber(
-        modid = MorePistons.MOD_ID,
+        modid = DragonsHoard.MOD_ID,
         bus = Mod.EventBusSubscriber.Bus.MOD,
         value = Dist.CLIENT
 )

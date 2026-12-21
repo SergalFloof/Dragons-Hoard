@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
-import dragonshoard.pistons.utility.PlacementDebugLog;
 
 public class GenericPistonBlock extends PistonBaseBlock {
 
@@ -77,19 +76,6 @@ public class GenericPistonBlock extends PistonBaseBlock {
         Direction calculatedFacing = nearestLooking.getOpposite();
         LivingEntity player = context.getPlayer();
 
-        PlacementDebugLog.write(
-                "GET_STATE_FOR_PLACEMENT"
-                + " block=" + this
-                + " clickedFace=" + context.getClickedFace()
-                + " nearestLooking=" + nearestLooking
-                + " calculatedFacing=" + calculatedFacing
-                + " player=" + (player == null ? "null" : player.getName().getString())
-                + " playerPosition=" + (player == null ? "null" : player.position())
-                + " playerYaw=" + (player == null ? "null" : player.getYRot())
-                + " playerPitch=" + (player == null ? "null" : player.getXRot())
-                + " horizontalDirection=" + (player == null ? "null" : player.getDirection())
-        );
-
         return defaultBlockState().setValue(FACING, calculatedFacing);
     }
 
@@ -102,22 +88,6 @@ public class GenericPistonBlock extends PistonBaseBlock {
             ItemStack stack) {
 
         BlockState placedState = level.getBlockState(pos);
-
-        PlacementDebugLog.write(
-                "SET_PLACED_BY"
-                + " block=" + this
-                + " position=" + pos
-                + " logicalSide=" + (level.isClientSide ? "CLIENT" : "SERVER")
-                + " methodStateFacing=" + (state.hasProperty(FACING) ? state.getValue(FACING) : "no-facing-property")
-                + " worldStateBlock=" + placedState.getBlock()
-                + " worldStateFacing=" + (placedState.hasProperty(FACING) ? placedState.getValue(FACING) : "no-facing-property")
-                + " worldState=" + placedState
-                + " placer=" + (placer == null ? "null" : placer.getName().getString())
-                + " placerPosition=" + (placer == null ? "null" : placer.position())
-                + " placerYaw=" + (placer == null ? "null" : placer.getYRot())
-                + " placerPitch=" + (placer == null ? "null" : placer.getXRot())
-                + " item=" + stack.getItem()
-        );
 
         if (!level.isClientSide && placedState.getBlock() == this) {
             checkForMovement(level, pos, placedState);

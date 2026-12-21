@@ -1,8 +1,11 @@
 package dragonshoard.pistons.utility;
 
-import dragonshoard.pistons.MorePistons;
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
 
 public final class Log {
+
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     private Log() {
     }
@@ -12,30 +15,30 @@ public final class Log {
     }
 
     public static void debug(Object object) {
-        MorePistons.LOGGER.debug("{}", object);
+        LOGGER.debug("{}", object);
     }
 
     public static void error(Object object) {
-        MorePistons.LOGGER.error("{}", object);
+        LOGGER.error("{}", object);
     }
 
     public static void fatal(Object object) {
-        MorePistons.LOGGER.error("{}", object);
+        LOGGER.error("{}", object);
     }
 
     public static void info(Object object) {
-        MorePistons.LOGGER.info("{}", object);
+        LOGGER.info("{}", object);
     }
 
     public static void off(Object object) {
-        // Intentionally does not log, matching the old OFF level.
+        // Intentionally does not log.
     }
 
     public static void trace(Object object) {
-        MorePistons.LOGGER.trace("{}", object);
+        LOGGER.trace("{}", object);
     }
 
     public static void warn(Object object) {
-        MorePistons.LOGGER.warn("{}", object);
+        LOGGER.warn("{}", object);
     }
 }
