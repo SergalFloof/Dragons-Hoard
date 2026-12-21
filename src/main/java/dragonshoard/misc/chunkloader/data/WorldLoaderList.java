@@ -1,12 +1,16 @@
 package dragonshoard.misc.chunkloader.data;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
+import dragonshoard.misc.chunkloader.Owner;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -249,6 +253,174 @@ public class WorldLoaderList extends SavedData {
             numChunksByOwner.remove(owner);
         } else {
             numChunksByOwner.put(owner, updated);
+        }
+    }
+    
+    public void addLoader(ServerLevel level, Loader loader) {
+        initialize(level);
+
+        if (loader.isAdded()) {
+            throw new IllegalStateException("Loader is already registered.");
+        }
+
+        if (loaders.contains(loader)) {
+            throw new IllegalStateException("Loader is already in the world loader list.");
+        }
+
+        loader.setAdded(true);
+        loaders.add(loader);
+
+        if (loader.isActive()) {
+            adjustChunksByOwner(
+                    loader.getOwner(),
+                    loader.getCoveredChunks().size()
+            );
+
+            for (ChunkPos chunk : loader.getCoveredChunks()) {
+                addChunkReference(level, chunk);
+            }
+        }
+
+        setDirty();
+    }
+    
+    public void delayRemoveLoader(ServerLevel level, Loader loader) {
+        initialize(level);
+
+        if (!loader.isAdded()) {
+            throw new IllegalStateException("Loader is not registered.");
+        }
+
+        loader.setAdded(false);
+
+        long removalTime = level.getGameTime() + 20L;
+
+        if (loader.isActive()) {
+            adjustChunksByOwner(
+                    loader.getOwner(),
+                    -loader.getCoveredChunks().size()
+            );
+
+            // Keep the chunk references until the delayed unrefs are processed.
+            for (ChunkPos chunk : loader.getCoveredChunks()) {
+                delayedUnrefQueue.add(
+                        new DelayedUnrefEntry(
+                                removalTime,
+                                chunk.x,
+                                chunk.z
+                        )
+                );
+            }
+        }
+
+        loaders.remove(loader);
+
+        recentlyRemovedLoaders.add(
+                new RemovedLoaderEntry(
+                        level.getGameTime() + KEEP_REMOVED_LOADER_TIME,
+                        loader
+                )
+        );
+
+        setDirty();
+    }
+    
+    public void tick(ServerLevel level) {
+        initialize(level);
+
+        long currentTime = level.getGameTime();
+
+        var delayedIterator = delayedUnrefQueue.iterator();
+
+        while (delayedIterator.hasNext()) {
+            DelayedUnrefEntry entry = delayedIterator.next();
+
+            if (entry.time <= currentTime) {
+                removeChunkReference(
+                        level,
+                        new ChunkPos(entry.x, entry.z)
+                );
+
+                delayedIterator.remove();
+                setDirty();
+            }
+        }
+
+        var removedIterator = recentlyRemovedLoaders.iterator();
+
+        while (removedIterator.hasNext()) {
+            RemovedLoaderEntry entry = removedIterator.next();
+
+            if (entry.maxTime < currentTime) {
+                removedIterator.remove();
+                setDirty();
+            }
+        }
+    }
+    
+    public Loader getLoaderAt(BlockPos pos) {
+        for (Loader loader : loaders) {
+            if (loader.getPos().equals(pos)) {
+                return loader;
+            }
+        }
+
+        return null;
+    }
+
+    public Loader getRecentlyRemovedLoader(BlockPos pos) {
+        var iterator = recentlyRemovedLoaders.iterator();
+
+        while (iterator.hasNext()) {
+            RemovedLoaderEntry entry = iterator.next();
+            Loader loader = entry.loader;
+
+            if (loader.getPos().equals(pos)) {
+                iterator.remove();
+                setDirty();
+                return loader;
+            }
+        }
+
+        return null;
+    }
+    
+    public Loader getOrCreateLoaderAt(ServerLevel level, BlockPos pos) {
+        Loader loader = getLoaderAt(pos);
+
+        if (loader != null) {
+            return loader;
+        }
+
+        loader = new Loader(
+                pos,
+                Owner.DATA_LOST_STRING,
+                Collections.emptySet()
+        );
+
+        addLoader(level, loader);
+
+        return loader;
+    }
+    
+    public void onPlayerLogin(UUID uuid) {
+        onPlayerStateChange(uuid, true);
+    }
+
+    public void onPlayerLogout(UUID uuid) {
+        onPlayerStateChange(uuid, false);
+    }
+
+    private void onPlayerStateChange(UUID uuid, boolean online) {
+        for (Loader loader : loaders) {
+            UUID ownerId = Owner.getGameProfileID(loader.getOwner());
+
+            if (uuid.equals(ownerId)) {
+                if (loader.isOnline() != online) {
+                    loader.setOnlineOK(online);
+                    setDirty();
+                }
+            }
         }
     }
 }

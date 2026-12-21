@@ -20,6 +20,7 @@ public class Loader {
     private boolean fuelOK;
     private boolean onlineOK;
     private boolean quotaOK;
+    private boolean added;
 
     private Set<ChunkPos> coveredChunks = new HashSet<>();
 
@@ -129,6 +130,14 @@ public class Loader {
     public boolean isOnline() {
         return onlineOK;
     }
+    
+    public boolean isAdded() {
+        return added;
+    }
+
+    public void setAdded(boolean added) {
+        this.added = added;
+    }
 
     public boolean hasQuota() {
         return quotaOK;
@@ -175,5 +184,35 @@ public class Loader {
     @Override
     public String toString() {
         return "(" + pos + ", #chunks=" + coveredChunks.size() + ")";
+    }
+    
+    public boolean shouldBeActive(
+            boolean requireFuel,
+            boolean requireOnline,
+            int chunksUsed,
+            int maxQuota
+    ) {
+        boolean quotaAllowed;
+
+        if (maxQuota == -2) {
+            // Unlimited quota.
+            quotaAllowed = true;
+        } else if (active) {
+            // An active loader is allowed to remain active
+            // while its current usage does not exceed the quota.
+            quotaAllowed = chunksUsed <= maxQuota;
+        } else {
+            // An inactive loader must fit within the remaining quota.
+            quotaAllowed = chunksUsed + coveredChunks.size() <= maxQuota;
+        }
+
+        setQuotaOK(quotaAllowed);
+
+        return owner.equals(Owner.SERVER_OWNER_STRING)
+                || (
+                        (!requireFuel || fuelOK)
+                        && (!requireOnline || onlineOK)
+                        && quotaAllowed
+                );
     }
 }

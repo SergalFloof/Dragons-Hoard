@@ -7,6 +7,8 @@ public final class Configurations {
 
     public static final ForgeConfigSpec SPEC;
 
+    // Pistons
+    
     public static final ForgeConfigSpec.IntValue SUPER_PISTON_ROW;
     public static final ForgeConfigSpec.DoubleValue GRAVI_POWER;
 
@@ -49,6 +51,13 @@ public final class Configurations {
 
     public static final ForgeConfigSpec.BooleanValue GRAVITATION_PISTON;
     public static final ForgeConfigSpec.BooleanValue GRAVITATION_STICKY_PISTON;
+    
+    // Dimensional Anchors
+    
+    public static final ForgeConfigSpec.IntValue CHUNKLOADER_MAX_CHUNKS_PER_PLAYER;
+    public static final ForgeConfigSpec.BooleanValue CHUNKLOADER_REQUIRE_ONLINE;
+    public static final ForgeConfigSpec.BooleanValue CHUNKLOADER_REQUIRE_FUEL;
+    public static final ForgeConfigSpec.BooleanValue CHUNKLOADER_ALLOW_FUEL_PIPING;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -123,6 +132,28 @@ public final class Configurations {
 
         GRAVITATION_PISTON = builder.define("gravitational_piston", true);
         GRAVITATION_STICKY_PISTON = builder.define("gravitational_sticky_piston", true);
+
+        builder.pop();
+        
+        // Dimensional Anchors
+        
+        builder.push("dimensional_anchors");
+
+        CHUNKLOADER_MAX_CHUNKS_PER_PLAYER = builder
+                .comment("Maximum number of chunks loaded by each player. Use -2 for unlimited.")
+                .defineInRange("max_chunks_per_player", 9, -2, 1000000);
+
+        CHUNKLOADER_REQUIRE_ONLINE = builder
+                .comment("If true, player-owned chunk loaders only operate while their owner is online.")
+                .define("require_online", false);
+
+        CHUNKLOADER_REQUIRE_FUEL = builder
+                .comment("If true, chunk loaders require fuel to operate.")
+                .define("require_fuel", false);
+
+        CHUNKLOADER_ALLOW_FUEL_PIPING = builder
+                .comment("If true, fuel can be supplied through pipes.")
+                .define("allow_fuel_piping", false);
 
         builder.pop();
 
