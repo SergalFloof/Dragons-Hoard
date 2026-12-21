@@ -1,11 +1,13 @@
 package dragonshoard.misc.tile;
 
 import dragonshoard.config.Configurations;
+import dragonshoard.misc.chunkloader.Owner;
 import dragonshoard.misc.chunkloader.Shape;
 import dragonshoard.misc.chunkloader.data.Loader;
 import dragonshoard.misc.chunkloader.data.WorldLoaderList;
 import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
 import dragonshoard.registry.BlockEntitieReg;
+import dragonshoard.registry.BlockReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +25,7 @@ import net.minecraftforge.items.ItemStackHandler;
 public class TileChunkLoader extends BlockEntity {
 
     private Loader loader;
+    private BlockPos previousPosition;
     
     private int radius = 0;
     private Shape shape = Shape.SQUARE;
@@ -51,9 +54,46 @@ public class TileChunkLoader extends BlockEntity {
     public void onLoad() {
         super.onLoad();
 
-        if (level instanceof ServerLevel serverLevel) {
-            getOrCreateLoader(serverLevel);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
         }
+
+        WorldLoaderList worldLoaders = WorldLoaderList.get(serverLevel);
+
+        if (previousPosition != null
+                && !previousPosition.equals(worldPosition)
+                && serverLevel.hasChunkAt(previousPosition)
+                && !serverLevel.getBlockState(previousPosition)
+                        .is(BlockReg.CHUNK_LOADER.get())) {
+
+            Loader movedLoader =
+                    worldLoaders.getRecentlyRemovedLoader(previousPosition);
+
+            if (movedLoader != null) {
+                movedLoader.setPosition(worldPosition);
+
+                // The old record has already released its quota accounting.
+                movedLoader.setActive(false);
+
+                movedLoader.setCoveredChunks(
+                        shape.getLoadedChunks(
+                                worldPosition.getX() >> 4,
+                                worldPosition.getZ() >> 4,
+                                radius
+                        )
+                );
+
+                loader = movedLoader;
+
+                worldLoaders.addLoader(serverLevel, movedLoader);
+                worldLoaders.updateLoaderActiveState(serverLevel, movedLoader);
+
+                setChanged();
+                return;
+            }
+        }
+
+        getOrCreateLoader(serverLevel);
     }
 
     private Loader getOrCreateLoader(ServerLevel level) {
@@ -73,7 +113,19 @@ public class TileChunkLoader extends BlockEntity {
         Loader loader = getOrCreateLoader(serverLevel);
         loader.setOwner(owner);
 
-        WorldLoaderList.get(serverLevel).setDirty();
+        java.util.UUID ownerId = Owner.getGameProfileID(owner);
+
+        boolean online = ownerId != null
+                && serverLevel.getServer()
+                        .getPlayerList()
+                        .getPlayer(ownerId) != null;
+
+        loader.setOnlineOK(online);
+
+        WorldLoaderList loaderList = WorldLoaderList.get(serverLevel);
+        loaderList.updateLoaderActiveState(serverLevel, loader);
+        loaderList.setDirty();
+
         setChanged();
     }
 
@@ -112,11 +164,16 @@ public class TileChunkLoader extends BlockEntity {
         tag.put("fuelInventory", fuelInventory.serializeNBT());
         tag.putInt("currentFuelTicks", currentFuelTicks);
         tag.putInt("remainingFuelTicks", remainingFuelTicks);
+        tag.putLong("previousPosition", worldPosition.asLong());
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        
+        previousPosition = tag.contains("previousPosition")
+                ? BlockPos.of(tag.getLong("previousPosition"))
+                : worldPosition;
 
         radius = Math.max(
                 0,
@@ -301,5 +358,13 @@ public class TileChunkLoader extends BlockEntity {
     
     public ItemStackHandler getFuelInventory() {
         return fuelInventory;
+    }
+    
+    public int getCurrentFuelTicks() {
+        return currentFuelTicks;
+    }
+
+    public int getRemainingFuelTicks() {
+        return remainingFuelTicks;
     }
 }

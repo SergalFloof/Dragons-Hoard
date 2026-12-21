@@ -1,6 +1,7 @@
 
 package dragonshoard.misc.chunkloader.menu;
 
+import dragonshoard.misc.chunkloader.Owner;
 import dragonshoard.misc.chunkloader.Shape;
 import dragonshoard.misc.tile.TileChunkLoader;
 import dragonshoard.registry.BlockReg;
@@ -29,6 +30,8 @@ public class ChunkLoaderMenu extends AbstractContainerMenu {
             return switch (index) {
                 case 0 -> tile.getRadius();
                 case 1 -> tile.getShape().ordinal();
+                case 2 -> tile.getCurrentFuelTicks();
+                case 3 -> tile.getRemainingFuelTicks();
                 default -> 0;
             };
         }
@@ -40,7 +43,7 @@ public class ChunkLoaderMenu extends AbstractContainerMenu {
 
         @Override
         public int getCount() {
-            return 2;
+            return 4;
         }
     };
 
@@ -95,6 +98,19 @@ public class ChunkLoaderMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int buttonId) {
         if (player.level().isClientSide) {
             return true;
+        }
+
+        if (tile.getLoader() == null) {
+            return false;
+        }
+
+        boolean isOp = player.hasPermissions(2);
+        boolean isOwner = player.getUUID().equals(
+                Owner.getGameProfileID(tile.getLoader().getOwner())
+        );
+
+        if (!isOp && !isOwner) {
+            return false;
         }
 
         switch (buttonId) {
@@ -173,5 +189,23 @@ public class ChunkLoaderMenu extends AbstractContainerMenu {
                 player,
                 BlockReg.CHUNK_LOADER.get()
         );
+    }
+    
+    public int getCurrentFuelTicks() {
+        return data.get(2);
+    }
+
+    public int getRemainingFuelTicks() {
+        return data.get(3);
+    }
+
+    public int getScaledFuelTime(int max) {
+        int current = getCurrentFuelTicks();
+
+        if (current <= 0) {
+            return 0;
+        }
+
+        return Math.min(max, getRemainingFuelTicks() * max / current);
     }
 }

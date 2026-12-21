@@ -102,8 +102,30 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderMenu> 
                 top + 33,
                 left + 98,
                 top + 53,
-                0xFF555555
-        );
+                0xFF555555);
+                
+             // Fuel progress bar background
+                graphics.fill(
+                        left + 104,
+                        top + 35,
+                        left + 164,
+                        top + 53,
+                        0xFF555555
+                );
+
+                // Fuel progress
+                int fuelWidth = menu.getScaledFuelTime(56);
+
+                if (fuelWidth > 0) {
+                    graphics.fill(
+                            left + 106,
+                            top + 37,
+                            left + 106 + fuelWidth,
+                            top + 51,
+                            0xFF55AA55
+                    );
+                }
+        
     }
 
     @Override

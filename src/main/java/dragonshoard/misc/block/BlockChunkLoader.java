@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
@@ -26,15 +27,17 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
 public class BlockChunkLoader extends BaseEntityBlock {
 
     public BlockChunkLoader() {
-        super(BlockBehaviour.Properties.of()
-                .strength(2.0F)
-                .sound(SoundType.METAL));
+    	super(BlockBehaviour.Properties.of()
+    	        .strength(2.0F)
+    	        .sound(SoundType.METAL)
+    	        .pushReaction(PushReaction.BLOCK));
     }
 
     @Override
@@ -140,6 +143,20 @@ public class BlockChunkLoader extends BaseEntityBlock {
             if (loader != null && loader.isAdded()) {
                 WorldLoaderList.get(serverLevel)
                         .delayRemoveLoader(serverLevel, loader);
+            }
+
+            ItemStack fuel = tile.getFuelInventory().getStackInSlot(0);
+
+            if (!fuel.isEmpty()) {
+                Containers.dropItemStack(
+                        level,
+                        pos.getX() + 0.5,
+                        pos.getY() + 0.5,
+                        pos.getZ() + 0.5,
+                        fuel
+                );
+
+                tile.getFuelInventory().setStackInSlot(0, ItemStack.EMPTY);
             }
         }
 
