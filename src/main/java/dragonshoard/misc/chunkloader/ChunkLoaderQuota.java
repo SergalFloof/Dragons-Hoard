@@ -26,7 +26,11 @@ public final class ChunkLoaderQuota {
             return UNLIMITED;
         }
 
-        return Configurations.CHUNKLOADER_MAX_CHUNKS_PER_PLAYER.get();
+        int configuredQuota = Configurations.CHUNKLOADER_MAX_CHUNKS_PER_PLAYER.get();
+
+        return configuredQuota == UNLIMITED
+                ? UNLIMITED
+                : Math.max(0, configuredQuota);
     }
 
     public static int getUsedChunks(String owner, MinecraftServer server) {

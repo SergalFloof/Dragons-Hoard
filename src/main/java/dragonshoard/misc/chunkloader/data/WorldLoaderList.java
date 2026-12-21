@@ -353,6 +353,15 @@ public class WorldLoaderList extends SavedData {
         initialize(level);
 
         long currentTime = level.getGameTime();
+        
+     // Periodically retry inactive loaders in case quota has become available.
+        if (currentTime % 20L == 0L) {
+            for (Loader loader : loaders) {
+                if (!loader.isActive()) {
+                    updateLoaderActiveState(level, loader);
+                }
+            }
+        }
 
         var delayedIterator = delayedUnrefQueue.iterator();
 
