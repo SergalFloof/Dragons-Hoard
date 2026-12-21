@@ -1,9 +1,9 @@
 {
   "textures": {
-    "particle": "computercraft:block/magnetic_reader_side0",
-    "front": "computercraft:block/magnetic_reader_side0",
-    "side": "computercraft:block/magnetic_reader_side0",
-    "top": "computercraft:block/magnetic_reader_top0"
+    "particle": "dragons_computers:block/magnetic_reader_side0",
+    "front": "dragons_computers:block/magnetic_reader_side0",
+    "side": "dragons_computers:block/magnetic_reader_side0",
+    "top": "dragons_computers:block/magnetic_reader_top0"
   },
   "elements": [
     {

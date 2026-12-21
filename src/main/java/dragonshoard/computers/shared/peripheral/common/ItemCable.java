@@ -64,7 +64,7 @@ public class ItemCable extends ItemPeripheralBase
         {
             stack.setHoverName(
                 Component.translatable(
-                    "block.computercraft.wired_modem"
+                    "block.dragons_computers.wired_modem"
                 )
             );
         }

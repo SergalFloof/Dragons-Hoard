@@ -1,9 +1,9 @@
 {
-    "parent": "computercraft:block/monitor_base",
+    "parent": "dragons_computers:block/monitor_base",
     "textures": {
-        "front": "computercraft:block/adv_monitor23",
-        "side": "computercraft:block/adv_monitor38",
-        "top": "computercraft:block/adv_monitor3",
-        "back": "computercraft:block/adv_monitor41"
+        "front": "dragons_computers:block/adv_monitor23",
+        "side": "dragons_computers:block/adv_monitor38",
+        "top": "dragons_computers:block/adv_monitor3",
+        "back": "dragons_computers:block/adv_monitor41"
     }
 }

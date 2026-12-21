@@ -81,47 +81,47 @@ public class ItemPeripheral extends ItemPeripheralBase
 			switch (type)
 			{
 			case DiskDrive:
-				nameKey = "block.computercraft.disk_drive";
+				nameKey = "block.dragons_computers.disk_drive";
 				break;
 
 			case WirelessModem:
-				nameKey = "block.computercraft.wireless_modem";
+				nameKey = "block.dragons_computers.wireless_modem";
 				break;
 
 			case Monitor:
-				nameKey = "block.computercraft.monitor";
+				nameKey = "block.dragons_computers.monitor";
 				break;
 
 			case Printer:
-				nameKey = "block.computercraft.printer";
+				nameKey = "block.dragons_computers.printer";
 				break;
 
 			case AdvancedMonitor:
-				nameKey = "block.computercraft.advanced_monitor";
+				nameKey = "block.dragons_computers.advanced_monitor";
 				break;
 
 			case Speaker:
-				nameKey = "block.computercraft.speaker";
+				nameKey = "block.dragons_computers.speaker";
 				break;
 
 			case RFIDReader:
-				nameKey = "block.computercraft.rfid_reader";
+				nameKey = "block.dragons_computers.rfid_reader";
 				break;
 
 			case RFIDWriter:
-				nameKey = "block.computercraft.rfid_writer";
+				nameKey = "block.dragons_computers.rfid_writer";
 				break;
 
 			case MagneticReader:
-				nameKey = "block.computercraft.magnetic_reader";
+				nameKey = "block.dragons_computers.magnetic_reader";
 				break;
 
 				// case LANNIC:
-				//      nameKey = "block.computercraft.lan_nic";
+				//      nameKey = "block.dragons_computers.lan_nic";
 				//      break;
 
 			default:
-				nameKey = "block.computercraft.peripheral";
+				nameKey = "block.dragons_computers.peripheral";
 				break;
 			}
 

@@ -152,12 +152,12 @@ public class ItemComputer extends ItemComputerBase
         if (getFamily(stack) == ComputerFamily.Advanced)
         {
             return Component.translatable(
-                "block.computercraft.advanced_computer"
+                "block.dragons_computers.advanced_computer"
             );
         }
 
         return Component.translatable(
-            "block.computercraft.computer"
+            "block.dragons_computers.computer"
         );
     }
 }

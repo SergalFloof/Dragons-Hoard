@@ -1,7 +1,7 @@
 {
   "textures": {
-    "particle": "computercraft:block/lan_wire_orange",
-    "wire": "computercraft:block/lan_wire_orange"
+    "particle": "dragons_computers:block/lan_wire_orange",
+    "wire": "dragons_computers:block/lan_wire_orange"
   },
   "elements": [
     {

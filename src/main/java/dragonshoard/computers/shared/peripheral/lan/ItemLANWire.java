@@ -40,7 +40,7 @@ public class ItemLANWire extends BlockItem
     	    int type = Math.max(0, Math.min(15, stack.getDamageValue()));
 
     	    return Component.translatable(
-    	        "item.computercraft.lan_wire." + CHANNEL_NAMES[type]
+    	        "item.dragons_computers.lan_wire." + CHANNEL_NAMES[type]
     	    );
     	}
 

@@ -302,8 +302,8 @@ public class ItemPocketComputer extends Item
     {
         String baseString =
             getFamily(stack) == ComputerFamily.Advanced
-                ? "item.computercraft.advanced_pocket_computer"
-                : "item.computercraft.pocket_computer";
+                ? "item.dragons_computers.advanced_pocket_computer"
+                : "item.dragons_computers.pocket_computer";
 
         IPocketUpgrade upgrade = getUpgrade(stack);
 
@@ -689,7 +689,7 @@ public class ItemPocketComputer extends Item
             if (id == 1)
             {
                 return DragonsComputers.getPocketUpgrade(
-                    "computercraft:wireless_modem"
+                    "dragons_computers:wireless_modem"
                 );
             }
         }

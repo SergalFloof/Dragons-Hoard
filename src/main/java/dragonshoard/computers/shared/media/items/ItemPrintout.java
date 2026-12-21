@@ -44,14 +44,14 @@ public class ItemPrintout extends Item
         switch (getType(stack))
         {
             case Multiple:
-                return Component.translatable("item.computercraft.pages");
+                return Component.translatable("item.dragons_computers.pages");
 
             case Book:
-                return Component.translatable("item.computercraft.book");
+                return Component.translatable("item.dragons_computers.book");
 
             case Single:
             default:
-                return Component.translatable("item.computercraft.printout");
+                return Component.translatable("item.dragons_computers.printout");
         }
     }
 

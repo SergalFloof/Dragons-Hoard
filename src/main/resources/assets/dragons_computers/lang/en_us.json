@@ -71,5 +71,7 @@
     "item.dragons_computers.lan_wire.brown": "LAN Cable (Brown)",
     "item.dragons_computers.lan_wire.light_blue": "LAN Cable (Light Blue)",
     "item.dragons_computers.lan_wire.magenta": "LAN Cable (Magenta)",
-    "item.dragons_computers.lan_wire.light_gray": "LAN Cable (Light Gray)"
+    "item.dragons_computers.lan_wire.light_gray": "LAN Cable (Light Gray)",
+    "item.dragons_computers.pocket_computer.upgraded.name": "%s Pocket Computer",
+    "item.dragons_computers.advanced_pocket_computer.upgraded.name": "%s Advanced Pocket Computer"
 }

@@ -1,6 +1,6 @@
 {
-    "parent": "computercraft:block/turtle_base",
+    "parent": "dragons_computers:block/turtle_base",
     "textures": {
-        "texture": "computercraft:block/turtle_advanced"
+        "texture": "dragons_computers:block/turtle_advanced"
     }
 }

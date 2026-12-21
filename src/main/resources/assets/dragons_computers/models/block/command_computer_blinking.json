@@ -1,8 +1,8 @@
 {
     "parent": "block/orientable",
     "textures": {
-        "front": "computercraft:block/command_computer_front_blink",
-        "side": "computercraft:block/command_computer_side",
-        "top": "computercraft:block/command_computer_top"
+        "front": "dragons_computers:block/command_computer_front_blink",
+        "side": "dragons_computers:block/command_computer_side",
+        "top": "dragons_computers:block/command_computer_top"
     }
 }

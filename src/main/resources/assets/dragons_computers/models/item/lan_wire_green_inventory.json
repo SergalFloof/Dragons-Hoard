@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "computercraft:block/lan_wire_green",
-    "wire": "computercraft:block/lan_wire_green"
+    "particle": "dragons_computers:block/lan_wire_green",
+    "wire": "dragons_computers:block/lan_wire_green"
   },
   "elements": [
     {
