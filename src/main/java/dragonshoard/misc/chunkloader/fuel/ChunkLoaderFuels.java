@@ -12,6 +12,7 @@ import dragonshoard.config.Configurations;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public final class ChunkLoaderFuels {
@@ -88,5 +89,16 @@ public final class ChunkLoaderFuels {
 
     public static Map<Item, Integer> getAll() {
         return Map.copyOf(FUELS);
+    }
+    
+    public static void onConfigEvent(ModConfigEvent event) {
+        if (event.getConfig().getSpec() != Configurations.SPEC) {
+            return;
+        }
+
+        if (event instanceof ModConfigEvent.Loading
+                || event instanceof ModConfigEvent.Reloading) {
+            loadFromConfig();
+        }
     }
 }

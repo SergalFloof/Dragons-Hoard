@@ -47,9 +47,7 @@ public class DragonsHoard {
     	        Configurations.SPEC
     	);
     	
-    	ChunkLoaderFuels.loadFromConfig(
-    	        Configurations.CHUNKLOADER_FUELS.get()
-    	);
+    	ChunkLoaderFuels.loadFromConfig();
     	
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
@@ -70,6 +68,7 @@ public class DragonsHoard {
         CreativeTabs.register(modEventBus);
         
         MinecraftForge.EVENT_BUS.register(new ChunkLoaderEvents());
+        modEventBus.addListener(ChunkLoaderFuels::onConfigEvent);
 
         // Initialize Forestry as part of Dragons Hoard.
         new Arboretum(modEventBus);

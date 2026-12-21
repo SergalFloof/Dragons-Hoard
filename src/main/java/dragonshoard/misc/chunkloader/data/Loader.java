@@ -211,7 +211,11 @@ public class Loader {
         return owner.equals(Owner.SERVER_OWNER_STRING)
                 || (
                         (!requireFuel || fuelOK)
-                        && (!requireOnline || onlineOK)
+                        && (
+                                !requireOnline
+                                || onlineOK
+                                || owner.equals(Owner.NON_PLAYER_STRING)
+                        )
                         && quotaAllowed
                 );
     }
