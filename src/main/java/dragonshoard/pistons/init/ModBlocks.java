@@ -1,12 +1,5 @@
 
-package com.jiraiyah.morePistons.init;
-
-import com.jiraiyah.morePistons.blocks.GenericPistonBlock;
-import com.jiraiyah.morePistons.blocks.GravitationalPiston;
-import com.jiraiyah.morePistons.blocks.MorePistonsMovingBlock;
-import com.jiraiyah.morePistons.blocks.PistonExtension;
-import com.jiraiyah.morePistons.blocks.PistonRod;
-import com.jiraiyah.morePistons.blocks.SuperPiston;
+package dragonshoard.pistons.init;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -16,6 +9,13 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Supplier;
+
+import dragonshoard.pistons.blocks.GenericPistonBlock;
+import dragonshoard.pistons.blocks.GravitationalPiston;
+import dragonshoard.pistons.blocks.MorePistonsMovingBlock;
+import dragonshoard.pistons.blocks.PistonExtension;
+import dragonshoard.pistons.blocks.PistonRod;
+import dragonshoard.pistons.blocks.SuperPiston;
 
 public final class ModBlocks {
 

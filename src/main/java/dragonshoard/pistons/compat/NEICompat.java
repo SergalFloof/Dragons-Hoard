@@ -1,4 +1,4 @@
-package com.jiraiyah.morePistons.compat;
+package dragonshoard.pistons.compat;
 
 public class NEICompat {
   public static void load() {}

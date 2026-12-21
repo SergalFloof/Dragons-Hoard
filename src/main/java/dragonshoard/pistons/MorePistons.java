@@ -1,13 +1,13 @@
 
-package com.jiraiyah.morePistons;
+package dragonshoard.pistons;
 
-import com.jiraiyah.morePistons.init.ModBlockEntities;
-import com.jiraiyah.morePistons.init.ModBlocks;
-import com.jiraiyah.morePistons.init.ModCreativeTabs;
-import com.jiraiyah.morePistons.init.ModItems;
-import com.jiraiyah.morePistons.reference.Configurations;
 import com.mojang.logging.LogUtils;
 
+import dragonshoard.pistons.init.ModBlockEntities;
+import dragonshoard.pistons.init.ModBlocks;
+import dragonshoard.pistons.init.ModCreativeTabs;
+import dragonshoard.pistons.init.ModItems;
+import dragonshoard.pistons.reference.Configurations;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;

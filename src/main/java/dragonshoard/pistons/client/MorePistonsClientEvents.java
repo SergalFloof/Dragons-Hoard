@@ -1,8 +1,8 @@
-package com.jiraiyah.morePistons.client;
+package dragonshoard.pistons.client;
 
-import com.jiraiyah.morePistons.MorePistons;
-import com.jiraiyah.morePistons.client.renderer.MorePistonsMovingRenderer;
-import com.jiraiyah.morePistons.init.ModBlockEntities;
+import dragonshoard.pistons.MorePistons;
+import dragonshoard.pistons.client.renderer.MorePistonsMovingRenderer;
+import dragonshoard.pistons.init.ModBlockEntities;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;

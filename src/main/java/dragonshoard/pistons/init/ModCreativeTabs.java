@@ -1,6 +1,6 @@
-package com.jiraiyah.morePistons.init;
+package dragonshoard.pistons.init;
 
-import com.jiraiyah.morePistons.MorePistons;
+import dragonshoard.pistons.MorePistons;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;

@@ -1,5 +1,5 @@
 
-package com.jiraiyah.morePistons.init;
+package dragonshoard.pistons.init;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;

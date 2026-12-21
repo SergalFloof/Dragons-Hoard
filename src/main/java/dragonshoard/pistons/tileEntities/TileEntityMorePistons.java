@@ -1,9 +1,5 @@
-package com.jiraiyah.morePistons.tileEntities;
+package dragonshoard.pistons.tileEntities;
 
-import com.jiraiyah.morePistons.init.ModBlockEntities;
-import com.jiraiyah.morePistons.init.ModBlocks;
-import com.jiraiyah.morePistons.blocks.PistonRod;
-import com.jiraiyah.morePistons.blocks.GenericPistonBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -25,6 +21,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import dragonshoard.pistons.blocks.GenericPistonBlock;
+import dragonshoard.pistons.blocks.PistonRod;
+import dragonshoard.pistons.init.ModBlockEntities;
+import dragonshoard.pistons.init.ModBlocks;
 
 public class TileEntityMorePistons extends BlockEntity {
 

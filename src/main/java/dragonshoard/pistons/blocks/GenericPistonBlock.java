@@ -1,8 +1,4 @@
-package com.jiraiyah.morePistons.blocks;
-
-import com.jiraiyah.morePistons.init.ModBlocks;
-import com.jiraiyah.morePistons.tileEntities.TileEntityMorePistons;
-import com.jiraiyah.morePistons.utility.PlacementDebugLog;
+package dragonshoard.pistons.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +18,10 @@ import net.minecraft.world.level.material.PushReaction;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import dragonshoard.pistons.init.ModBlocks;
+import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
+import dragonshoard.pistons.utility.PlacementDebugLog;
 
 public class GenericPistonBlock extends PistonBaseBlock {
 

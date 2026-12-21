@@ -1,6 +1,6 @@
-package com.jiraiyah.morePistons.utility;
+package dragonshoard.pistons.utility;
 
-import com.jiraiyah.morePistons.MorePistons;
+import dragonshoard.pistons.MorePistons;
 
 public final class Log {
 

@@ -1,8 +1,4 @@
-package com.jiraiyah.morePistons.blocks;
-
-import com.jiraiyah.morePistons.reference.Configurations;
-import com.jiraiyah.morePistons.tileEntities.TileEntityMorePistons;
-import com.jiraiyah.morePistons.init.ModBlocks;
+package dragonshoard.pistons.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,6 +23,10 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import dragonshoard.pistons.init.ModBlocks;
+import dragonshoard.pistons.reference.Configurations;
+import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 
 public class SuperPiston extends GenericPistonBlock {
 

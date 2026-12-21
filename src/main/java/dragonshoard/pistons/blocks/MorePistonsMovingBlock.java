@@ -1,7 +1,7 @@
-package com.jiraiyah.morePistons.blocks;
+package dragonshoard.pistons.blocks;
 
-import com.jiraiyah.morePistons.tileEntities.TileEntityMorePistons;
-import com.jiraiyah.morePistons.init.ModBlockEntities;
+import dragonshoard.pistons.init.ModBlockEntities;
+import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;

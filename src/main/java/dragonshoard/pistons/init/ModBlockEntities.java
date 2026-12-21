@@ -1,6 +1,6 @@
-package com.jiraiyah.morePistons.init;
+package dragonshoard.pistons.init;
 
-import com.jiraiyah.morePistons.tileEntities.TileEntityMorePistons;
+import dragonshoard.pistons.tileEntities.TileEntityMorePistons;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;

@@ -1,4 +1,4 @@
-package com.jiraiyah.morePistons.utility;
+package dragonshoard.pistons.utility;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -7,9 +7,8 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 
+import dragonshoard.pistons.MorePistons;
 import net.minecraftforge.fml.loading.FMLPaths;
-
-import com.jiraiyah.morePistons.MorePistons;
 
 /**
  * Writes piston placement diagnostics to a dedicated file so the normal

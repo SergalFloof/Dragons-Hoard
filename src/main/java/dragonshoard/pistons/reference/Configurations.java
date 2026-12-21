@@ -1,5 +1,5 @@
 
-package com.jiraiyah.morePistons.reference;
+package dragonshoard.pistons.reference;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 

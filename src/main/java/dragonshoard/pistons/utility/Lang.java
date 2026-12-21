@@ -1,4 +1,4 @@
-package com.jiraiyah.morePistons.utility;
+package dragonshoard.pistons.utility;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.resources.language.I18n;
