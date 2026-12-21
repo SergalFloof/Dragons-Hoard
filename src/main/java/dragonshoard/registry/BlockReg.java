@@ -3,6 +3,7 @@ package dragonshoard.registry;
 import java.util.function.Supplier;
 
 import dragonshoard.DragonsHoard;
+import dragonshoard.misc.block.BlockChunkLoader;
 import dragonshoard.pistons.blocks.GenericPistonBlock;
 import dragonshoard.pistons.blocks.GravitationalPiston;
 import dragonshoard.pistons.blocks.MovingBlock;
@@ -229,6 +230,14 @@ public final class BlockReg {
                                     .noCollission()
                                     .noOcclusion()
                     )
+            );
+    
+ // Dimensional Anchors
+
+    public static final RegistryObject<Block> CHUNK_LOADER =
+            register(
+                    "chunk_loader",
+                    BlockChunkLoader::new
             );
 
     public static void register(IEventBus modEventBus) {

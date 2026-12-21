@@ -1,6 +1,7 @@
 package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
+import dragonshoard.misc.tile.TileChunkLoader;
 import dragonshoard.pistons.tileEntities.TileEntityPiston;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -26,6 +27,15 @@ public final class BlockEntitieReg {
                             BlockReg.MOVING_BLOCK.get()
                     ).build(null)
             );
+    
+    public static final RegistryObject<BlockEntityType<TileChunkLoader>>
+    CHUNK_LOADER = BLOCK_ENTITIES.register(
+            "chunk_loader",
+            () -> BlockEntityType.Builder.of(
+                    TileChunkLoader::new,
+                    BlockReg.CHUNK_LOADER.get()
+            ).build(null)
+    );
 
     private BlockEntitieReg() {
     }
