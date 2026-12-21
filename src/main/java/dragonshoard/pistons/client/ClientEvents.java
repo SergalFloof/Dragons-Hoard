@@ -20,7 +20,7 @@ public class ClientEvents {
             EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerBlockEntityRenderer(
-                BlockEntitieReg.MORE_PISTONS.get(),
+                BlockEntitieReg.PISTONS.get(),
                 MovingRenderer::new
         );
     }

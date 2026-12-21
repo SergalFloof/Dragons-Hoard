@@ -51,9 +51,9 @@ public final class CreativeTabs {
     // Pistons
     // =========================================================
 
-    public static final RegistryObject<CreativeModeTab> MORE_PISTONS =
+    public static final RegistryObject<CreativeModeTab> PISTONS =
             CREATIVE_TABS.register(
-                    "more_pistons",
+                    "pistons",
                     () -> CreativeModeTab.builder()
                             .title(Component.literal("Pistons"))
                             .icon(() -> new ItemStack(

@@ -23,7 +23,7 @@ public class MovingBlock extends BaseEntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return BlockEntitieReg.MORE_PISTONS.get().create(pos, state);
+        return BlockEntitieReg.PISTONS.get().create(pos, state);
     }
 
     @Override
@@ -84,7 +84,7 @@ public class MovingBlock extends BaseEntityBlock {
             BlockState state,
             BlockEntityType<T> type) {
 
-        return type == BlockEntitieReg.MORE_PISTONS.get()
+        return type == BlockEntitieReg.PISTONS.get()
                 ? (tickLevel, pos, tickState, blockEntity) ->
                         TileEntityPiston.tick(
                                 tickLevel,

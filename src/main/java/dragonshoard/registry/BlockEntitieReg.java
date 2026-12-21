@@ -19,8 +19,8 @@ public final class BlockEntitieReg {
     // Moving piston block entity
 
     public static final RegistryObject<BlockEntityType<TileEntityPiston>>
-            MORE_PISTONS = BLOCK_ENTITIES.register(
-                    "more_pistons",
+            PISTONS = BLOCK_ENTITIES.register(
+                    "pistons",
                     () -> BlockEntityType.Builder.of(
                             TileEntityPiston::new,
                             BlockReg.MOVING_BLOCK.get()

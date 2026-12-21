@@ -44,7 +44,7 @@ public class TileEntityPiston extends BlockEntity {
     private boolean movementFinished;
 
     public TileEntityPiston(BlockPos pos, BlockState state) {
-        super(BlockEntitieReg.MORE_PISTONS.get(), pos, state);
+        super(BlockEntitieReg.PISTONS.get(), pos, state);
     }
 
     public void setMovementData(
