@@ -6,9 +6,8 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.music.cmd.ItemCustomRecord;
-import dragonshoard.music.datagen.DiscManager.DiscDefinition;
-
+import dragonshoard.music.HoardMusicDiscItem;
+import dragonshoard.music.DiscCatalog.DiscEntry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
@@ -44,47 +43,39 @@ public final class ItemReg {
     // Custom Music Discs
     // =========================================================
 
-    public static void registerDiscs(List<DiscDefinition> definitions) {
-        for (DiscDefinition definition : definitions) {
-
-            String name = definition.getName();
-            String encodedName = ItemCustomRecord.encodeName(name);
-
-            ResourceLocation soundId =
-                    new ResourceLocation(
-                            DragonsHoard.MOD_ID,
-                            encodedName
-                    );
+    public static void registerDiscs(List<DiscEntry> entries) {
+        for (DiscEntry entry : entries) {
+            String slug = entry.registrySlug();
+            ResourceLocation soundId = new ResourceLocation(DragonsHoard.MOD_ID, slug);
 
             RegistryObject<SoundEvent> sound = SOUND_EVENTS.register(
-                    encodedName,
+                    slug,
                     () -> SoundEvent.createVariableRangeEvent(soundId)
             );
 
             RegistryObject<Item> disc = ITEMS.register(
-                    encodedName,
-                    () -> new ItemCustomRecord(
-                            name,
+                    slug,
+                    () -> new HoardMusicDiscItem(
+                            entry.displayName(),
+                            entry.comparatorOutput(),
                             sound,
-                            songLengthInTicks(definition)
+                            entry.durationTicks()
                     )
             );
 
-            DISCS.put(name, disc);
+            DISCS.put(slug, disc);
         }
     }
-
-    private static int songLengthInTicks(DiscDefinition definition) {
-        return 20 * 60 * 3;
-    }
-
-    public static RegistryObject<Item> getDisc(String name) {
-        return DISCS.get(name);
+    
+    public static RegistryObject<Item> getDisc(String slug) {
+        return DISCS.get(slug);
     }
 
     public static List<RegistryObject<Item>> getDiscs() {
         return List.copyOf(DISCS.values());
     }
+
+
 
     // =========================================================
     // Block Item Registration Helper

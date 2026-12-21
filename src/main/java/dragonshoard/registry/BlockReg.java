@@ -4,7 +4,7 @@ import java.util.function.Supplier;
 
 import dragonshoard.DragonsHoard;
 import dragonshoard.misc.block.BlockChunkLoader;
-import dragonshoard.pistons.blocks.GenericPistonBlock;
+import dragonshoard.pistons.blocks.ExtendedPistonBlock;
 import dragonshoard.pistons.blocks.GravitationalPiston;
 import dragonshoard.pistons.blocks.MovingBlock;
 import dragonshoard.pistons.blocks.PistonExtension;
@@ -52,172 +52,105 @@ public final class BlockReg {
     // Ordinary pistons
 
     public static final RegistryObject<Block> DOUBLE_PISTON_BASE =
-            register("double_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "double_", 2, "DoublePistonBase"));
+            register("double_piston_base", () -> new ExtendedPistonBlock(false, 2));
 
     public static final RegistryObject<Block> DOUBLE_STICKY_PISTON_BASE =
-            register("double_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "double_", 2, "DoubleStickyPistonBase"));
+            register("double_sticky_piston_base", () -> new ExtendedPistonBlock(true, 2));
 
     public static final RegistryObject<Block> TRIPLE_PISTON_BASE =
-            register("triple_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "triple_", 3, "TriplePistonBase"));
+            register("triple_piston_base", () -> new ExtendedPistonBlock(false, 3));
 
     public static final RegistryObject<Block> TRIPLE_STICKY_PISTON_BASE =
-            register("triple_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "triple_", 3, "TripleStickyPistonBase"));
+            register("triple_sticky_piston_base", () -> new ExtendedPistonBlock(true, 3));
 
     public static final RegistryObject<Block> QUADRUPLE_PISTON_BASE =
-            register("quadruple_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "quad_", 4, "QuadruplePistonBase"));
+            register("quadruple_piston_base", () -> new ExtendedPistonBlock(false, 4));
 
     public static final RegistryObject<Block> QUADRUPLE_STICKY_PISTON_BASE =
-            register("quadruple_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "quad_", 4, "QuadrupleStickyPistonBase"));
+            register("quadruple_sticky_piston_base", () -> new ExtendedPistonBlock(true, 4));
 
     public static final RegistryObject<Block> QUINTUPLE_PISTON_BASE =
-            register("quintuple_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "quint_", 5, "QuintuplePistonBase"));
+            register("quintuple_piston_base", () -> new ExtendedPistonBlock(false, 5));
 
     public static final RegistryObject<Block> QUINTUPLE_STICKY_PISTON_BASE =
-            register("quintuple_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "quint_", 5, "QuintupleStickyPistonBase"));
+            register("quintuple_sticky_piston_base", () -> new ExtendedPistonBlock(true, 5));
 
     public static final RegistryObject<Block> SEXTUPLE_PISTON_BASE =
-            register("sextuple_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "sext_", 6, "SextuplePistonBase"));
+            register("sextuple_piston_base", () -> new ExtendedPistonBlock(false, 6));
 
     public static final RegistryObject<Block> SEXTUPLE_STICKY_PISTON_BASE =
-            register("sextuple_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "sext_", 6, "SextupleStickyPistonBase"));
+            register("sextuple_sticky_piston_base", () -> new ExtendedPistonBlock(true, 6));
 
     public static final RegistryObject<Block> SEPTUPLE_PISTON_BASE =
-            register("septuple_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "sept_", 7, "SeptuplePistonBase"));
+            register("septuple_piston_base", () -> new ExtendedPistonBlock(false, 7));
 
     public static final RegistryObject<Block> SEPTUPLE_STICKY_PISTON_BASE =
-            register("septuple_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "sept_", 7, "SeptupleStickyPistonBase"));
+            register("septuple_sticky_piston_base", () -> new ExtendedPistonBlock(true, 7));
 
     public static final RegistryObject<Block> OCTUPLE_PISTON_BASE =
-            register("octuple_piston_base",
-                    () -> new GenericPistonBlock(
-                            false, "oct_", 8, "OctuplePistonBase"));
+            register("octuple_piston_base", () -> new ExtendedPistonBlock(false, 8));
 
     public static final RegistryObject<Block> OCTUPLE_STICKY_PISTON_BASE =
-            register("octuple_sticky_piston_base",
-                    () -> new GenericPistonBlock(
-                            true, "oct_", 8, "OctupleStickyPistonBase"));
+            register("octuple_sticky_piston_base", () -> new ExtendedPistonBlock(true, 8));
 
     // Gravitational pistons
 
     public static final RegistryObject<Block> GRAVITATIONAL_PISTON_BASE =
-            register(
-                    "gravitational_piston_base",
-                    () -> new GravitationalPiston(
-                            false, "GravitationalPistonBase")
-            );
+            register("gravitational_piston_base", () -> new GravitationalPiston(false));
 
     public static final RegistryObject<Block> GRAVITATIONAL_STICKY_PISTON_BASE =
-            register(
-                    "gravitational_sticky_piston_base",
-                    () -> new GravitationalPiston(
-                            true, "GravitationalStickyPistonBase")
-            );
+            register("gravitational_sticky_piston_base", () -> new GravitationalPiston(true));
 
     // Super pistons
 
     public static final RegistryObject<Block> SUPER_PISTON_BASE =
-            register("super_piston_base",
-                    () -> new SuperPiston(
-                            false, "", 1, "SuperPistonBase"));
+            register("super_piston_base", () -> new SuperPiston(false, 1));
 
     public static final RegistryObject<Block> SUPER_STICKY_PISTON_BASE =
-            register("super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "", 1, "SuperStickyPistonBase"));
+            register("super_sticky_piston_base", () -> new SuperPiston(true, 1));
 
     public static final RegistryObject<Block> DOUBLE_SUPER_PISTON_BASE =
-            register("double_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "double_", 2, "DoubleSuperPistonBase"));
+            register("double_super_piston_base", () -> new SuperPiston(false, 2));
 
     public static final RegistryObject<Block> DOUBLE_SUPER_STICKY_PISTON_BASE =
-            register("double_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "double_", 2, "DoubleSuperStickyPistonBase"));
+            register("double_super_sticky_piston_base", () -> new SuperPiston(true, 2));
 
     public static final RegistryObject<Block> TRIPLE_SUPER_PISTON_BASE =
-            register("triple_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "triple_", 3, "TripleSuperPistonBase"));
+            register("triple_super_piston_base", () -> new SuperPiston(false, 3));
 
     public static final RegistryObject<Block> TRIPLE_SUPER_STICKY_PISTON_BASE =
-            register("triple_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "triple_", 3, "TripleSuperStickyPistonBase"));
+            register("triple_super_sticky_piston_base", () -> new SuperPiston(true, 3));
 
     public static final RegistryObject<Block> QUADRUPLE_SUPER_PISTON_BASE =
-            register("quadruple_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "quad_", 4, "QuadrupleSuperPistonBase"));
+            register("quadruple_super_piston_base", () -> new SuperPiston(false, 4));
 
     public static final RegistryObject<Block> QUADRUPLE_SUPER_STICKY_PISTON_BASE =
-            register("quadruple_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "quad_", 4, "QuadrupleSuperStickyPistonBase"));
+            register("quadruple_super_sticky_piston_base", () -> new SuperPiston(true, 4));
 
     public static final RegistryObject<Block> QUINTUPLE_SUPER_PISTON_BASE =
-            register("quintuple_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "quint_", 5, "QuintupleSuperPistonBase"));
+            register("quintuple_super_piston_base", () -> new SuperPiston(false, 5));
 
     public static final RegistryObject<Block> QUINTUPLE_SUPER_STICKY_PISTON_BASE =
-            register("quintuple_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "quint_", 5, "QuintupleSuperStickyPistonBase"));
+            register("quintuple_super_sticky_piston_base", () -> new SuperPiston(true, 5));
 
     public static final RegistryObject<Block> SEXTUPLE_SUPER_PISTON_BASE =
-            register("sextuple_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "sext_", 6, "SextupleSuperPistonBase"));
+            register("sextuple_super_piston_base", () -> new SuperPiston(false, 6));
 
     public static final RegistryObject<Block> SEXTUPLE_SUPER_STICKY_PISTON_BASE =
-            register("sextuple_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "sext_", 6, "SextupleSuperStickyPistonBase"));
+            register("sextuple_super_sticky_piston_base", () -> new SuperPiston(true, 6));
 
     public static final RegistryObject<Block> SEPTUPLE_SUPER_PISTON_BASE =
-            register("septuple_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "sept_", 7, "SeptupleSuperPistonBase"));
+            register("septuple_super_piston_base", () -> new SuperPiston(false, 7));
 
     public static final RegistryObject<Block> SEPTUPLE_SUPER_STICKY_PISTON_BASE =
-            register("septuple_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "sept_", 7, "SeptupleSuperStickyPistonBase"));
+            register("septuple_super_sticky_piston_base", () -> new SuperPiston(true, 7));
 
     public static final RegistryObject<Block> OCTUPLE_SUPER_PISTON_BASE =
-            register("octuple_super_piston_base",
-                    () -> new SuperPiston(
-                            false, "oct_", 8, "OctupleSuperPistonBase"));
+            register("octuple_super_piston_base", () -> new SuperPiston(false, 8));
 
     public static final RegistryObject<Block> OCTUPLE_SUPER_STICKY_PISTON_BASE =
-            register("octuple_super_sticky_piston_base",
-                    () -> new SuperPiston(
-                            true, "oct_", 8, "OctupleSuperStickyPistonBase"));
+            register("octuple_super_sticky_piston_base", () -> new SuperPiston(true, 8));
+
 
     // Internal moving block
 

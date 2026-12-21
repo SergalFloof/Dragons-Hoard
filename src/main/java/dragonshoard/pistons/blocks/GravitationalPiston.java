@@ -1,11 +1,14 @@
 package dragonshoard.pistons.blocks;
 
+import dragonshoard.pistons.util.PistonMovePlan;
+import dragonshoard.pistons.util.PistonMovePlan.PushedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -13,133 +16,83 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-public class GravitationalPiston extends GenericPistonBlock {
+public class GravitationalPiston extends ExtendedPistonBlock {
 
-    public double power = 1.5D;
+    private final double launchStrength;
 
-    public GravitationalPiston(boolean isSticky, String name) {
-        super(isSticky, "gravi_", 1, name);
+    public GravitationalPiston(boolean sticky) {
+        this(sticky, 1.6D);
+    }
+
+    public GravitationalPiston(boolean sticky, double launchStrength) {
+        super(sticky, 1);
+        this.launchStrength = launchStrength;
     }
 
     @Override
-    protected void extend(
+    protected void onBeforeExtend(
             Level level,
-            BlockPos pos,
+            BlockPos basePos,
             Direction facing,
-            int openedLength) {
+            int targetReach,
+            List<PushedBlock> pushedBlocks) {
 
-        /*
-         * Find the first empty position beyond the current piston chain.
-         * Falling blocks above the piston can then be launched upward.
-         */
-        BlockPos cursor = pos;
-        int distance = 0;
-
-        while (distance < openedLength + getMaxBlockMove()) {
-            cursor = cursor.relative(facing);
-            distance++;
-
-            if (cursor.getY() < level.getMinBuildHeight()
-                    || cursor.getY() >= level.getMaxBuildHeight()) {
-                break;
-            }
-
-            BlockState state = level.getBlockState(cursor);
-
-            if (isEmptyBlock(state, level, cursor)) {
-                dropMobilityFlag1(state, level, cursor);
-                break;
-            }
-        }
-
-        if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
-            launchFallingBlocks(serverLevel, pos, facing, cursor);
-            launchNearbyEntities(serverLevel, cursor, facing);
-        }
-
-        super.extend(level, pos, facing, openedLength);
-    }
-
-    /**
-     * Launches a vertical column of falling blocks when the piston faces up.
-     */
-    private void launchFallingBlocks(
-            ServerLevel level,
-            BlockPos pistonPos,
-            Direction facing,
-            BlockPos targetPos) {
-
-        if (facing != Direction.UP) {
+        if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
 
-        BlockPos cursor = targetPos.below();
-        int launched = 0;
-
-        while (launched < getMaxBlockMove()) {
-            BlockState state = level.getBlockState(cursor);
-
-            if (!(state.getBlock() instanceof FallingBlock)
-                    || state.isAir()) {
+        BlockPos targetPos = basePos.relative(facing);
+        for (int i = 0; i != getMaxPushLimit() + 1 && level.isInWorldBounds(targetPos); i++) {
+            BlockState state = level.getBlockState(targetPos);
+            if (PistonMovePlan.isPassable(state)) {
+                if (!state.isAir() && state.canBeReplaced()) {
+                    Block.dropResources(state, level, targetPos);
+                    level.removeBlock(targetPos, false);
+                }
                 break;
             }
+            targetPos = targetPos.relative(facing);
+        }
 
-            if (!state.getFluidState().isEmpty()
+        if (facing == Direction.UP) {
+            launchFallingColumn(serverLevel, targetPos);
+        }
+        launchEntities(serverLevel, targetPos, facing);
+    }
+
+    private void launchFallingColumn(ServerLevel level, BlockPos openPos) {
+        BlockPos cursor = openPos.below();
+        for (int i = 0; i != getMaxPushLimit() && level.isInWorldBounds(cursor); i++) {
+            BlockState state = level.getBlockState(cursor);
+            if (!(state.getBlock() instanceof FallingBlock)
+                    || state.isAir()
+                    || !state.getFluidState().isEmpty()
                     || state.getDestroySpeed(level, cursor) < 0.0F) {
                 break;
             }
 
             level.removeBlock(cursor, false);
-
-            FallingBlockEntity fallingEntity =
-                    FallingBlockEntity.fall(level, cursor, state);
-
-            fallingEntity.setPos(
-                    targetPos.getX() + 0.5D,
-                    targetPos.getY() + 0.5D,
-                    targetPos.getZ() + 0.5D
-            );
-
-            fallingEntity.setDeltaMovement(
-                    fallingEntity.getDeltaMovement().add(
-                            0.0D,
-                            power - 1.5D + launched * 0.1D,
-                            0.0D
-                    )
-            );
-
-            fallingEntity.time = 1;
-            level.addFreshEntity(fallingEntity);
+            FallingBlockEntity falling = FallingBlockEntity.fall(level, cursor, state);
+            falling.setPos(openPos.getX() + 0.5D, openPos.getY() + 0.5D, openPos.getZ() + 0.5D);
+            falling.setDeltaMovement(falling.getDeltaMovement().add(0.0D, 0.25D + i * 0.08D, 0.0D));
+            falling.time = 1;
+            level.addFreshEntity(falling);
 
             cursor = cursor.below();
-            launched++;
         }
     }
 
-    /**
-     * Applies the gravitational piston's directional force to nearby entities.
-     */
-    private void launchNearbyEntities(
-            ServerLevel level,
-            BlockPos targetPos,
-            Direction facing) {
-
-        AABB area = new AABB(targetPos);
-
-        List<Entity> entities = level.getEntities(
-                (Entity) null,
-                area,
-                entity -> entity.isAlive()
-        );
+    private void launchEntities(ServerLevel level, BlockPos targetPos, Direction facing) {
+        AABB area = new AABB(targetPos).inflate(0.15D);
+        List<Entity> entities = level.getEntities((Entity) null, area, Entity::isAlive);
 
         for (Entity entity : entities) {
             Vec3 motion = entity.getDeltaMovement();
-
-            double x = motion.x + facing.getStepX() * power * 7.0D;
-            double y = motion.y + facing.getStepY() * power;
-            double z = motion.z + facing.getStepZ() * power * 7.0D;
-
-            entity.setDeltaMovement(x, y, z);
+            entity.setDeltaMovement(
+                    motion.x + facing.getStepX() * launchStrength,
+                    motion.y + facing.getStepY() * launchStrength,
+                    motion.z + facing.getStepZ() * launchStrength
+            );
             entity.hurtMarked = true;
         }
     }

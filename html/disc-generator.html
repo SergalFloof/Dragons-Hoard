@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragon's Hoard — Custom Music Disc JSON Generator</title>
+  <link rel="stylesheet" href="disc-generator.css">
+</head>
+<body>
+
+  <h1>Dragon's Hoard — Custom Music Disc Generator</h1>
+  <p class="subtitle">Place the downloaded <code>.json</code> file next to your matching <code>.ogg</code> file inside <code>dragons_hoard_discs/</code>.</p>
+
+  <div class="container">
+    <div>
+      <div class="card">
+        <h2>1. Disc Details</h2>
+        <div class="row">
+          <div>
+            <label for="fileBase">Audio File Name (without .ogg)</label>
+            <input type="text" id="fileBase" value="dragons_flight" placeholder="e.g. dragons_flight">
+          </div>
+          <div>
+            <label for="displayName">In-Game Song Title</label>
+            <input type="text" id="displayName" value="Dragon's Flight" placeholder="e.g. Dragon's Flight">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="durationSec">Song Duration (seconds)</label>
+            <input type="number" id="durationSec" value="180" min="1" max="3600">
+          </div>
+          <div>
+            <label for="comparatorOut">Comparator Redstone Output (1–15)</label>
+            <input type="number" id="comparatorOut" value="12" min="1" max="15">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Crafting Recipe (Optional)</h2>
+        <label class="toggle-line">
+          <input type="checkbox" id="enableRecipe" checked>
+          Include 3×3 Shaped Crafting Recipe
+        </label>
+        <div id="recipeSection">
+          <div class="craft-grid" id="craftGrid">
+            <div class="craft-slot"><input type="text" data-slot="0" placeholder="Top-Left"></div>
+            <div class="craft-slot"><input type="text" data-slot="1" value="minecraft:diamond" placeholder="Top-Mid"></div>
+            <div class="craft-slot"><input type="text" data-slot="2" placeholder="Top-Right"></div>
+            <div class="craft-slot"><input type="text" data-slot="3" value="minecraft:diamond" placeholder="Mid-Left"></div>
+            <div class="craft-slot"><input type="text" data-slot="4" value="minecraft:fire_charge" placeholder="Center"></div>
+            <div class="craft-slot"><input type="text" data-slot="5" value="minecraft:diamond" placeholder="Mid-Right"></div>
+            <div class="craft-slot"><input type="text" data-slot="6" placeholder="Bot-Left"></div>
+            <div class="craft-slot"><input type="text" data-slot="7" value="minecraft:diamond" placeholder="Bot-Mid"></div>
+            <div class="craft-slot"><input type="text" data-slot="8" placeholder="Bot-Right"></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="clearGridBtn">Clear Grid</button>
+          </div>
+          <p class="hint">Use item IDs (<code>minecraft:gold_ingot</code>) or tags prefixed with <code>#</code> (<code>#minecraft:music_discs</code>).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Mob Drop Rules (Optional)</h2>
+        <div id="dropsList"></div>
+        <button type="button" class="secondary" id="addDropBtn">+ Add Mob Drop</button>
+        <p class="hint">Use entity IDs like <code>minecraft:ender_dragon</code>, <code>minecraft:creeper</code>, or <code>all</code>.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Generated JSON (<span id="targetFilename">dragons_flight.json</span>)</h2>
+        <pre id="jsonPreview"></pre>
+        <div class="actions">
+          <button type="button" id="downloadBtn">Download .json</button>
+          <button type="button" class="secondary" id="copyBtn">Copy JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="disc-generator.js"></script>
+</body>
+</html>

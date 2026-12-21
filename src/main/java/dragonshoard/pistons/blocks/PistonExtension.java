@@ -91,8 +91,9 @@ public class PistonExtension extends Block {
         }
 
         BlockState baseState = level.getBlockState(checkPos);
-        if (baseState.getBlock() instanceof GenericPistonBlock piston) {
-            piston.checkForMovement(level, checkPos, baseState);
+        if (baseState.getBlock() instanceof ExtendedPistonBlock piston) {
+        	piston.evaluateRedstone(level, checkPos, baseState);
+
         }
     }
 }

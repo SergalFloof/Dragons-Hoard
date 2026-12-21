@@ -1,6 +1,6 @@
 package dragonshoard.ae2.client;
 
-import dragonshoard.advancesolar.gui.SolarPanelScreen;
+import dragonshoard.ae2solar.gui.SolarPanelScreen;
 import dragonshoard.registry.AE2;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;

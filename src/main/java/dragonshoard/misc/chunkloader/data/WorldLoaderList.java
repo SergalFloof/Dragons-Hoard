@@ -1,6 +1,7 @@
 package dragonshoard.misc.chunkloader.data;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -478,5 +479,25 @@ public class WorldLoaderList extends SavedData {
         }
     }
     
+    public void updateLoaderChunks(
+            ServerLevel level,
+            Loader loader,
+            Collection<ChunkPos> chunks
+    ) {
+        initialize(level);
+
+        boolean wasActive = loader.isActive();
+
+        if (wasActive) {
+            deactivateLoader(level, loader);
+        }
+
+        loader.setCoveredChunks(chunks);
+        setDirty();
+
+        if (wasActive) {
+            updateLoaderActiveState(level, loader);
+        }
+    }
     
 }

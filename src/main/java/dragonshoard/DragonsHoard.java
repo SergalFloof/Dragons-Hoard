@@ -7,7 +7,7 @@ import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntitieReg;
 import dragonshoard.registry.BlockReg;
-import dragonshoard.registry.CMD;
+import dragonshoard.registry.MusicDiscModule;
 import dragonshoard.registry.CreativeTabs;
 import net.minecraft.core.registries.BuiltInRegistries;
 //import dragonshoard.registry.Particles;
@@ -59,7 +59,7 @@ public class DragonsHoard {
         } 
 
         // Standalone registrations do not require Applied Energistics 2.
-        CMD.register();
+        MusicDiscModule.register();
         CreativeTabs.register(modEventBus);
         
         MinecraftForge.EVENT_BUS.register(new ChunkLoaderEvents());
