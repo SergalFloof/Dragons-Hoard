@@ -19,17 +19,18 @@ public final class ChunkLoaderFuels {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final Map<Item, Integer> FUELS = new HashMap<>();
+    private static volatile Map<Item, Integer> FUELS = Map.of();
 
     private ChunkLoaderFuels() {
     }
 
-    public static void loadFromConfig() {
-        FUELS.clear();
+    public static synchronized void loadFromConfig() {
+        Map<Item, Integer> loadedFuels = new HashMap<>();
 
         String configuredFuels = Configurations.CHUNKLOADER_FUELS.get();
 
         if (configuredFuels == null || configuredFuels.isBlank()) {
+            FUELS = Map.of();
             return;
         }
 
@@ -59,12 +60,14 @@ public final class ChunkLoaderFuels {
                 int ticks = Integer.parseInt(parts[1].trim());
 
                 if (ticks > 0) {
-                    FUELS.put(item, ticks);
+                    loadedFuels.put(item, ticks);
                 }
             } catch (NumberFormatException exception) {
                 LOGGER.warn("Invalid fuel duration for {}: {}", itemId, parts[1]);
             }
         }
+
+        FUELS = Map.copyOf(loadedFuels);
     }
 
     public static int get(ItemStack stack) {
@@ -75,20 +78,24 @@ public final class ChunkLoaderFuels {
         return FUELS.getOrDefault(stack.getItem(), 0);
     }
 
-    public static void set(Item item, int ticks) {
+    public static synchronized void set(Item item, int ticks) {
         if (item == null || item == net.minecraft.world.item.Items.AIR) {
             return;
         }
 
+        Map<Item, Integer> updatedFuels = new HashMap<>(FUELS);
+
         if (ticks <= 0) {
-            FUELS.remove(item);
+            updatedFuels.remove(item);
         } else {
-            FUELS.put(item, ticks);
+            updatedFuels.put(item, ticks);
         }
+
+        FUELS = Map.copyOf(updatedFuels);
     }
 
     public static Map<Item, Integer> getAll() {
-        return Map.copyOf(FUELS);
+        return FUELS;
     }
     
     public static void onConfigEvent(ModConfigEvent event) {

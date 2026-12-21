@@ -25,6 +25,10 @@ public final class ChunkLoaderQuota {
                 && server.getPlayerList().isOp(Owner.getGameProfile(owner))) {
             return UNLIMITED;
         }
+        
+        if (Owner.SERVER_OWNER_STRING.equals(owner)) {
+            return UNLIMITED;
+        }
 
         int configuredQuota = Configurations.CHUNKLOADER_MAX_CHUNKS_PER_PLAYER.get();
 

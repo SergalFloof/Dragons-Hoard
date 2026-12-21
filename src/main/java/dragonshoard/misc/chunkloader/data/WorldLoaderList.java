@@ -44,7 +44,9 @@ public class WorldLoaderList extends SavedData {
 
         ListTag loaderList = tag.getList("loaders", Tag.TAG_COMPOUND);
         for (int i = 0; i < loaderList.size(); i++) {
-            data.loaders.add(new Loader(loaderList.getCompound(i)));
+            Loader loader = new Loader(loaderList.getCompound(i));
+            loader.setAdded(true);
+            data.loaders.add(loader);
         }
 
         ListTag delayedList = tag.getList("duq", Tag.TAG_COMPOUND);
@@ -157,6 +159,21 @@ public class WorldLoaderList extends SavedData {
         }
 
         initialized = true;
+        
+     // Keep delayed chunk removals within a sensible window after
+     // loading a world, in case its game time changed while offline.
+     long minTime = level.getGameTime() - 5L;
+     long maxTime = level.getGameTime() + 100L;
+
+     for (DelayedUnrefEntry entry : delayedUnrefQueue) {
+         if (entry.time < minTime) {
+             entry.time = minTime;
+             setDirty();
+         } else if (entry.time > maxTime) {
+             entry.time = maxTime;
+             setDirty();
+         }
+     }
 
         for (Loader loader : loaders) {
             if (Configurations.CHUNKLOADER_REQUIRE_ONLINE.get()
