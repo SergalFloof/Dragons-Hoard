@@ -2,15 +2,18 @@ package dragonshoard;
 
 import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
+import dragonshoard.pistons.MorePistons;
+import dragonshoard.pistons.reference.Configurations;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
 import net.minecraft.core.registries.BuiltInRegistries;
-//import dragonshoard.registry.Particles;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -19,38 +22,34 @@ public class DragonsHoard {
 
     public static final String MOD_ID = "dragons_hoard";
 
-   
-
     public static ResourceLocation id(String path) {
         return new ResourceLocation(MOD_ID, path);
     }
-    
+
     private void checkCreativeTab(FMLLoadCompleteEvent event) {
-        boolean registered = BuiltInRegistries.CREATIVE_MODE_TAB
-                .getOptional(id("item_group"))
-                .isPresent();
+        BuiltInRegistries.CREATIVE_MODE_TAB.getOptional(id("item_group")).isPresent();
     }
 
     public DragonsHoard() {
-        IEventBus modEventBus =
-                FMLJavaModLoadingContext.get().getModEventBus();
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        // Register the integrated More Pistons feature under Dragons-Hoard.
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                Configurations.SPEC,
+                "dragons_hoard-pistons.toml"
+        );
+        MorePistons.register(modEventBus);
 
         if (ModList.get().isLoaded("ae2")) {
             AE2.register(modEventBus);
             modEventBus.addListener(this::checkCreativeTab);
+        }
 
-        } 
-
-        // Standalone registrations do not require Applied Energistics 2.
         CMD.register();
         CreativeTabs.register(modEventBus);
 
-        // Initialize Forestry as part of Dragons Hoard.
         new Arboretum(modEventBus);
-        
-     // Initialize ComputerCraft as part of Dragons Hoard.
         new DragonsComputers();
     }
-    
- 
 }
