@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.pocket.apis;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.lua.ILuaContext;
 import dragonshoard.computers.api.lua.LuaException;
 import dragonshoard.computers.api.pocket.IPocketUpgrade;
@@ -180,7 +180,7 @@ public class PocketAPI implements ILuaAPI
 
             if (!stack.isEmpty())
             {
-                IPocketUpgrade newUpgrade = ComputerCraft.getPocketUpgrade(stack);
+                IPocketUpgrade newUpgrade = DragonsComputers.getPocketUpgrade(stack);
 
                 if (newUpgrade != null && newUpgrade != previous)
                 {

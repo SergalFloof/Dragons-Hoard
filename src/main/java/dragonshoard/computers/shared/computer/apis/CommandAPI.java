@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.computer.apis;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.lua.ILuaContext;
 import dragonshoard.computers.api.lua.LuaException;
 import dragonshoard.computers.core.apis.ILuaAPI;
@@ -109,9 +109,9 @@ public class CommandAPI implements ILuaAPI
         }
         catch (Throwable t)
         {
-            if (ComputerCraft.logPeripheralErrors && ComputerCraft.log != null)
+            if (DragonsComputers.logPeripheralErrors && DragonsComputers.log != null)
             {
-                ComputerCraft.log.error("Error running command.", t);
+                DragonsComputers.log.error("Error running command.", t);
             }
 
             return new Object[]
@@ -223,10 +223,10 @@ public class CommandAPI implements ILuaAPI
                             catch (Throwable t)
                             {
                                 // Ignore commands with broken permission checks.
-                                if (ComputerCraft.logPeripheralErrors
-                                    && ComputerCraft.log != null)
+                                if (DragonsComputers.logPeripheralErrors
+                                    && DragonsComputers.log != null)
                                 {
-                                    ComputerCraft.log.error(
+                                    DragonsComputers.log.error(
                                         "Error checking permissions of command.",
                                         t
                                     );

@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.util;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import java.io.*;
 
@@ -52,7 +52,7 @@ public class IDAssigner
                     }
                     catch( NumberFormatException e )
                     {
-                        ComputerCraft.log.error( "Unexpected file '" + content + "' in '" + location.getAbsolutePath() + "'", e );
+                        DragonsComputers.log.error( "Unexpected file '" + content + "' in '" + location.getAbsolutePath() + "'", e );
                     }
                 }
             }
@@ -80,7 +80,7 @@ public class IDAssigner
             }
             catch( IOException e )
             {
-                ComputerCraft.log.error( "Cannot open ID file '" + lastidFile + "'", e );
+                DragonsComputers.log.error( "Cannot open ID file '" + lastidFile + "'", e );
                 return 0;
             }
 
@@ -90,7 +90,7 @@ public class IDAssigner
             }
             catch( NumberFormatException e )
             {
-                ComputerCraft.log.error( "Cannot parse ID file '" + lastidFile + "', perhaps it is corrupt?", e );
+                DragonsComputers.log.error( "Cannot parse ID file '" + lastidFile + "', perhaps it is corrupt?", e );
                 return 0;
             }
         }
@@ -105,7 +105,7 @@ public class IDAssigner
         }
         catch( IOException e )
         {
-            ComputerCraft.log.error( "An error occured while trying to create the computer folder. Please check you have relevant permissions.", e );
+            DragonsComputers.log.error( "An error occured while trying to create the computer folder. Please check you have relevant permissions.", e );
         }
         
         return id;

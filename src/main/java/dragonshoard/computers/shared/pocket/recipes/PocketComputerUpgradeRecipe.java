@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.pocket.recipes;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.pocket.IPocketUpgrade;
 import dragonshoard.computers.shared.computer.core.ComputerFamily;
 import dragonshoard.computers.shared.pocket.items.ItemPocketComputer;
@@ -92,7 +92,7 @@ public class PocketComputerUpgradeRecipe extends CustomRecipe
                 }
                 else if (x == computerX && y == computerY - 1)
                 {
-                    upgrade = ComputerCraft.getPocketUpgrade(item);
+                    upgrade = DragonsComputers.getPocketUpgrade(item);
 
                     if (upgrade == null)
                     {

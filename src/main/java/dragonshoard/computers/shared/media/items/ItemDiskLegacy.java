@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.media.items;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.ComputerCraftAPI;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.media.IMedia;
@@ -136,14 +136,14 @@ public class ItemDiskLegacy extends Item implements IMedia, IColouredItem
 
         if (diskID < 0)
         {
-            diskID = ComputerCraft.createUniqueNumberedSaveDir(world, "computer/disk");
+            diskID = DragonsComputers.createUniqueNumberedSaveDir(world, "computer/disk");
             setDiskID(stack, diskID);
         }
 
         return ComputerCraftAPI.createSaveDirMount(
             world,
             "computer/disk/" + diskID,
-            ComputerCraft.floppySpaceLimit
+            DragonsComputers.floppySpaceLimit
         );
     }
 

@@ -1,6 +1,6 @@
 package dragonshoard.computers.core.computer;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -101,7 +101,7 @@ public class ComputerThread
                                 try {
                                     task.execute();
                                 } catch( Throwable e ) {
-                                    ComputerCraft.log.error( "Error running task", e );
+                                    DragonsComputers.log.error( "Error running task", e );
                                 }
                             } );
                             

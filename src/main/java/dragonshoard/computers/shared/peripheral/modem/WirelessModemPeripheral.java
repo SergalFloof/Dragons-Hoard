@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.peripheral.modem;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.network.IPacketNetwork;
 
 import net.minecraft.world.level.Level;
@@ -35,13 +35,13 @@ public abstract class WirelessModemPeripheral extends ModemPeripheral
         {
             Vec3 position = getPosition();
 
-            double minRange = ComputerCraft.modem_range;
-            double maxRange = ComputerCraft.modem_highAltitudeRange;
+            double minRange = DragonsComputers.modem_range;
+            double maxRange = DragonsComputers.modem_highAltitudeRange;
 
             if (world.isRaining() && world.isThundering())
             {
-                minRange = ComputerCraft.modem_rangeDuringStorm;
-                maxRange = ComputerCraft.modem_highAltitudeRangeDuringStorm;
+                minRange = DragonsComputers.modem_rangeDuringStorm;
+                maxRange = DragonsComputers.modem_highAltitudeRangeDuringStorm;
             }
 
             if (position.y() > 96.0 && maxRange > minRange)

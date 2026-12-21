@@ -9,8 +9,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 
-import dragonshoard.computers.ComputerCraft;
-import dragonshoard.computers.ComputerCraftUtil;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.client.gui.FixedWidthFontRenderer;
 import dragonshoard.computers.core.terminal.Terminal;
 import dragonshoard.computers.core.terminal.TextBuffer;
@@ -18,7 +17,7 @@ import dragonshoard.computers.shared.common.ClientTerminal;
 import dragonshoard.computers.shared.peripheral.monitor.TileMonitor;
 import dragonshoard.computers.shared.util.DirectionUtil;
 import dragonshoard.computers.shared.util.Palette;
-
+import dragonshoard.computers.util.Utilities;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -104,7 +103,7 @@ public class TileEntityMonitorRenderer
 
             if (terminalChanged)
             {
-                ComputerCraft.log.info(
+                DragonsComputers.log.info(
                     "Monitor renderer UPDATE: renderedBlock={}, origin={}, terminal={}, firstLine={}",
                     monitorPos,
                     originPos,
@@ -115,7 +114,7 @@ public class TileEntityMonitorRenderer
 
             FixedWidthFontRenderer fontRenderer =
                 (FixedWidthFontRenderer)
-                    ComputerCraft.proxy.getFixedWidthFontRenderer();
+                    DragonsComputers.proxy.getFixedWidthFontRenderer();
 
             // The monitor block's front face has already written to the depth
             // buffer. Do not depth-test the terminal against that coplanar face,
@@ -300,7 +299,7 @@ public class TileEntityMonitorRenderer
             int cursorX = terminal.getCursorX();
             int cursorY = terminal.getCursorY();
 
-            if (ComputerCraftUtil.getGlobalCursorBlink() &&
+            if (Utilities.getGlobalCursorBlink() &&
                 terminal.getCursorBlink() &&
                 cursorX >= 0 && cursorX < width &&
                 cursorY >= 0 && cursorY < height)

@@ -1,9 +1,8 @@
 package dragonshoard.computers.shared.media.items;
 
-import dragonshoard.computers.ComputerCraftUtil;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.media.IMedia;
-
+import dragonshoard.computers.util.Utilities;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
@@ -36,7 +35,7 @@ public class RecordMedia implements IMedia
     @Nullable
     public String getAudioTitle(@Nonnull ItemStack stack)
     {
-        return ComputerCraftUtil.getRecordInfo(stack);
+        return Utilities.getRecordInfo(stack);
     }
 
     @Override

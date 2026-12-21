@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.registry;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.util.CreativeTabMain;
 import dragonshoard.computers.shared.util.CreativeTabTreasure;
 
@@ -16,7 +16,7 @@ public final class CreativeTabRegistration
     public static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(
             Registries.CREATIVE_MODE_TAB,
-            ComputerCraft.MOD_ID
+            DragonsComputers.MOD_ID
         );
 
     public static final RegistryObject<CreativeModeTab> MAIN =

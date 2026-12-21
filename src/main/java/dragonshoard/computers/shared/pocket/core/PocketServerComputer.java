@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.pocket.core;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.peripheral.IPeripheral;
 import dragonshoard.computers.api.pocket.IPocketAccess;
 import dragonshoard.computers.api.pocket.IPocketUpgrade;
@@ -39,8 +39,8 @@ public class PocketServerComputer extends ServerComputer implements IPocketAcces
             label,
             instanceID,
             family,
-            ComputerCraft.terminalWidth_pocketComputer,
-            ComputerCraft.terminalHeight_pocketComputer
+            DragonsComputers.terminalWidth_pocketComputer,
+            DragonsComputers.terminalHeight_pocketComputer
         );
 
         m_upgrade = null;

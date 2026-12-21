@@ -1,10 +1,10 @@
 package dragonshoard.computers.shared.peripheral.lan;
 
-import dragonshoard.computers.ComputerCraftConfig;
 import dragonshoard.computers.api.lua.ILuaContext;
 import dragonshoard.computers.api.lua.LuaException;
 import dragonshoard.computers.api.peripheral.IComputerAccess;
 import dragonshoard.computers.api.peripheral.IPeripheral;
+import dragonshoard.computers.config.Config;
 import dragonshoard.computers.shared.peripheral.common.BlockPeripheral;
 import dragonshoard.computers.shared.peripheral.common.TilePeripheralBase;
 
@@ -486,7 +486,7 @@ public class TileLANNIC extends TilePeripheralBase
             
             case 6: // sendFrom
             {
-            	if (!ComputerCraftConfig.ENABLE_LAN_SEND_FROM.get())
+            	if (!Config.ENABLE_LAN_SEND_FROM.get())
                 {
                     throw new LuaException(
                         "sendFrom is disabled on this server"

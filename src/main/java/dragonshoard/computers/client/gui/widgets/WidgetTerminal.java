@@ -1,6 +1,5 @@
 package dragonshoard.computers.client.gui.widgets;
 
-import dragonshoard.computers.ComputerCraftUtil;
 import dragonshoard.computers.client.gui.FixedWidthFontRenderer;
 import dragonshoard.computers.core.terminal.Terminal;
 import dragonshoard.computers.core.terminal.TextBuffer;
@@ -8,7 +7,7 @@ import dragonshoard.computers.shared.computer.core.IComputer;
 import dragonshoard.computers.shared.util.InputDebugLog;
 import dragonshoard.computers.shared.computer.core.IComputerContainer;
 import dragonshoard.computers.shared.util.Palette;
-
+import dragonshoard.computers.util.Utilities;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -729,12 +728,12 @@ public class WidgetTerminal extends Widget
             Palette palette = terminal.getPalette();
 
             FixedWidthFontRenderer fontRenderer =
-                (FixedWidthFontRenderer) ComputerCraftUtil.getFixedWidthFontRenderer();
+                (FixedWidthFontRenderer) Utilities.getFixedWidthFontRenderer();
 
             boolean cursorBlink =
                 m_focus &&
                 terminal.getCursorBlink() &&
-            	ComputerCraftUtil.getGlobalCursorBlink();
+            	Utilities.getGlobalCursorBlink();
 
             int terminalWidth = terminal.getWidth();
             int terminalHeight = terminal.getHeight();

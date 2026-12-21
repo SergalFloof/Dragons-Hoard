@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.util;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.computer.core.ComputerFamily;
 import dragonshoard.computers.shared.media.items.ItemDiskLegacy;
 import dragonshoard.computers.shared.media.items.ItemPrintout;
@@ -142,7 +142,7 @@ public final class CreativeTabMain
 							));
 
 					// Wireless portable computers
-					var wirelessModem = ComputerCraft.getPocketUpgrade(
+					var wirelessModem = DragonsComputers.getPocketUpgrade(
 							"dragons_computers:wireless_modem"
 					);
 

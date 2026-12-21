@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.computer.blocks;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.computer.core.ServerComputer;
 import dragonshoard.computers.shared.computer.items.ComputerItemFactory;
 
@@ -50,8 +50,8 @@ public class TileComputer extends TileComputerBase
             getLabel(),
             instanceID,
             getFamily(),
-            ComputerCraft.terminalWidth_computer,
-            ComputerCraft.terminalHeight_computer
+            DragonsComputers.terminalWidth_computer,
+            DragonsComputers.terminalHeight_computer
         );
 
         computer.setPosition(getBlockPos());

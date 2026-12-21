@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.pocket.items;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.media.IMedia;
 import dragonshoard.computers.api.pocket.IPocketUpgrade;
@@ -137,7 +137,7 @@ public class ItemPocketComputer extends Item
             )
         );
 
-        for (IPocketUpgrade upgrade : ComputerCraft.getVanillaPocketUpgrades())
+        for (IPocketUpgrade upgrade : DragonsComputers.getVanillaPocketUpgrades())
         {
             items.add(
                 PocketComputerItemFactory.create(
@@ -371,21 +371,21 @@ public class ItemPocketComputer extends Item
         int sessionID = getSessionID(stack);
 
         int correctSessionID =
-            ComputerCraft.serverComputerRegistry.getSessionID();
+            DragonsComputers.serverComputerRegistry.getSessionID();
 
         if (instanceID >= 0
             && sessionID == correctSessionID
-            && ComputerCraft.serverComputerRegistry.contains(instanceID))
+            && DragonsComputers.serverComputerRegistry.contains(instanceID))
         {
             computer = (PocketServerComputer)
-                ComputerCraft.serverComputerRegistry.get(instanceID);
+                DragonsComputers.serverComputerRegistry.get(instanceID);
         }
         else
         {
             if (instanceID < 0 || sessionID != correctSessionID)
             {
                 instanceID =
-                    ComputerCraft.serverComputerRegistry.getUnusedInstanceID();
+                    DragonsComputers.serverComputerRegistry.getUnusedInstanceID();
 
                 setInstanceID(stack, instanceID);
                 setSessionID(stack, correctSessionID);
@@ -395,7 +395,7 @@ public class ItemPocketComputer extends Item
 
             if (computerID < 0)
             {
-                computerID = ComputerCraft.createUniqueNumberedSaveDir(
+                computerID = DragonsComputers.createUniqueNumberedSaveDir(
                     level,
                     "computer"
                 );
@@ -419,7 +419,7 @@ public class ItemPocketComputer extends Item
 
             computer.addAPI(new PocketAPI(computer));
 
-            ComputerCraft.serverComputerRegistry.add(
+            DragonsComputers.serverComputerRegistry.add(
                 instanceID,
                 computer
             );
@@ -441,7 +441,7 @@ public class ItemPocketComputer extends Item
 
         if (instanceID >= 0)
         {
-            return ComputerCraft.serverComputerRegistry.get(instanceID);
+            return DragonsComputers.serverComputerRegistry.get(instanceID);
         }
 
         return null;
@@ -457,15 +457,15 @@ public class ItemPocketComputer extends Item
 
         if (instanceID >= 0)
         {
-            if (!ComputerCraft.clientComputerRegistry.contains(instanceID))
+            if (!DragonsComputers.clientComputerRegistry.contains(instanceID))
             {
-                ComputerCraft.clientComputerRegistry.add(
+                DragonsComputers.clientComputerRegistry.add(
                     instanceID,
                     new ClientComputer(instanceID)
                 );
             }
 
-            return ComputerCraft.clientComputerRegistry.get(instanceID);
+            return DragonsComputers.clientComputerRegistry.get(instanceID);
         }
 
         return null;
@@ -478,7 +478,7 @@ public class ItemPocketComputer extends Item
 
         if (instanceID >= 0)
         {
-            return ComputerCraft.clientComputerRegistry.get(instanceID);
+            return DragonsComputers.clientComputerRegistry.get(instanceID);
         }
 
         return null;
@@ -676,7 +676,7 @@ public class ItemPocketComputer extends Item
 
         if (tag.contains(TAG_UPGRADE, Tag.TAG_STRING))
         {
-            return ComputerCraft.getPocketUpgrade(
+            return DragonsComputers.getPocketUpgrade(
                 tag.getString(TAG_UPGRADE)
             );
         }
@@ -688,7 +688,7 @@ public class ItemPocketComputer extends Item
 
             if (id == 1)
             {
-                return ComputerCraft.getPocketUpgrade(
+                return DragonsComputers.getPocketUpgrade(
                     "computercraft:wireless_modem"
                 );
             }

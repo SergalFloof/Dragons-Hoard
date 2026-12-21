@@ -1,7 +1,5 @@
 package dragonshoard.computers.client.gui;
 
-import dragonshoard.computers.ComputerCraftConfig;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -12,6 +10,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
+
+import dragonshoard.computers.config.Config;
 
 public class GuiConfigCC extends Screen
 {
@@ -63,108 +63,108 @@ public class GuiConfigCC extends Screen
 
         entries.add(new ConfigEntry(
             "HTTP Enabled",
-            String.valueOf(ComputerCraftConfig.HTTP_ENABLE.get()),
-            value -> ComputerCraftConfig.HTTP_ENABLE.set(parseBoolean(value))
+            String.valueOf(Config.HTTP_ENABLE.get()),
+            value -> Config.HTTP_ENABLE.set(parseBoolean(value))
         ));
 
         entries.add(new ConfigEntry(
             "HTTP Whitelist",
-            String.join("; ", ComputerCraftConfig.HTTP_WHITELIST.get()),
-            value -> ComputerCraftConfig.HTTP_WHITELIST.set(parseList(value))
+            String.join("; ", Config.HTTP_WHITELIST.get()),
+            value -> Config.HTTP_WHITELIST.set(parseList(value))
         ));
 
         entries.add(new ConfigEntry(
             "HTTP Blacklist",
-            String.join("; ", ComputerCraftConfig.HTTP_BLACKLIST.get()),
-            value -> ComputerCraftConfig.HTTP_BLACKLIST.set(parseList(value))
+            String.join("; ", Config.HTTP_BLACKLIST.get()),
+            value -> Config.HTTP_BLACKLIST.set(parseList(value))
         ));
 
         // General computer settings
 
         entries.add(new ConfigEntry(
             "Disable Lua 5.1 Features",
-            String.valueOf(ComputerCraftConfig.DISABLE_LUA51_FEATURES.get()),
-            value -> ComputerCraftConfig.DISABLE_LUA51_FEATURES.set(parseBoolean(value))
+            String.valueOf(Config.DISABLE_LUA51_FEATURES.get()),
+            value -> Config.DISABLE_LUA51_FEATURES.set(parseBoolean(value))
         ));
 
         entries.add(new ConfigEntry(
             "Default Computer Settings",
-            ComputerCraftConfig.DEFAULT_COMPUTER_SETTINGS.get(),
-            value -> ComputerCraftConfig.DEFAULT_COMPUTER_SETTINGS.set(value)
+            Config.DEFAULT_COMPUTER_SETTINGS.get(),
+            value -> Config.DEFAULT_COMPUTER_SETTINGS.set(value)
         ));
         
         entries.add(new ConfigEntry(
         	    "Enable LAN sendFrom",
-        	    String.valueOf(ComputerCraftConfig.ENABLE_LAN_SEND_FROM.get()),
-        	    value -> ComputerCraftConfig.ENABLE_LAN_SEND_FROM.set(parseBoolean(value))
+        	    String.valueOf(Config.ENABLE_LAN_SEND_FROM.get()),
+        	    value -> Config.ENABLE_LAN_SEND_FROM.set(parseBoolean(value))
         	));
 
         entries.add(new ConfigEntry(
             "Log Peripheral Errors",
-            String.valueOf(ComputerCraftConfig.LOG_PERIPHERAL_ERRORS.get()),
-            value -> ComputerCraftConfig.LOG_PERIPHERAL_ERRORS.set(parseBoolean(value))
+            String.valueOf(Config.LOG_PERIPHERAL_ERRORS.get()),
+            value -> Config.LOG_PERIPHERAL_ERRORS.set(parseBoolean(value))
         ));
 
         // Command blocks
 
         entries.add(new ConfigEntry(
             "Enable Command Blocks",
-            String.valueOf(ComputerCraftConfig.ENABLE_COMMAND_BLOCK.get()),
-            value -> ComputerCraftConfig.ENABLE_COMMAND_BLOCK.set(parseBoolean(value))
+            String.valueOf(Config.ENABLE_COMMAND_BLOCK.get()),
+            value -> Config.ENABLE_COMMAND_BLOCK.set(parseBoolean(value))
         ));
 
         // Wireless modem settings
 
         entries.add(new ConfigEntry(
             "Modem Range",
-            String.valueOf(ComputerCraftConfig.MODEM_RANGE.get()),
-            value -> ComputerCraftConfig.MODEM_RANGE.set(Integer.parseInt(value))
+            String.valueOf(Config.MODEM_RANGE.get()),
+            value -> Config.MODEM_RANGE.set(Integer.parseInt(value))
         ));
 
         entries.add(new ConfigEntry(
             "Modem High Altitude Range",
-            String.valueOf(ComputerCraftConfig.MODEM_HIGH_ALTITUDE_RANGE.get()),
-            value -> ComputerCraftConfig.MODEM_HIGH_ALTITUDE_RANGE.set(Integer.parseInt(value))
+            String.valueOf(Config.MODEM_HIGH_ALTITUDE_RANGE.get()),
+            value -> Config.MODEM_HIGH_ALTITUDE_RANGE.set(Integer.parseInt(value))
         ));
 
         entries.add(new ConfigEntry(
             "Modem Range During Storm",
-            String.valueOf(ComputerCraftConfig.MODEM_RANGE_DURING_STORM.get()),
-            value -> ComputerCraftConfig.MODEM_RANGE_DURING_STORM.set(Integer.parseInt(value))
+            String.valueOf(Config.MODEM_RANGE_DURING_STORM.get()),
+            value -> Config.MODEM_RANGE_DURING_STORM.set(Integer.parseInt(value))
         ));
 
         entries.add(new ConfigEntry(
             "Modem High Altitude Range During Storm",
-            String.valueOf(ComputerCraftConfig.MODEM_HIGH_ALTITUDE_RANGE_DURING_STORM.get()),
-            value -> ComputerCraftConfig.MODEM_HIGH_ALTITUDE_RANGE_DURING_STORM.set(Integer.parseInt(value))
+            String.valueOf(Config.MODEM_HIGH_ALTITUDE_RANGE_DURING_STORM.get()),
+            value -> Config.MODEM_HIGH_ALTITUDE_RANGE_DURING_STORM.set(Integer.parseInt(value))
         ));
 
         // Storage settings
 
         entries.add(new ConfigEntry(
             "Computer Space Limit",
-            String.valueOf(ComputerCraftConfig.COMPUTER_SPACE_LIMIT.get()),
-            value -> ComputerCraftConfig.COMPUTER_SPACE_LIMIT.set(Integer.parseInt(value))
+            String.valueOf(Config.COMPUTER_SPACE_LIMIT.get()),
+            value -> Config.COMPUTER_SPACE_LIMIT.set(Integer.parseInt(value))
         ));
 
         entries.add(new ConfigEntry(
             "Floppy Space Limit",
-            String.valueOf(ComputerCraftConfig.FLOPPY_SPACE_LIMIT.get()),
-            value -> ComputerCraftConfig.FLOPPY_SPACE_LIMIT.set(Integer.parseInt(value))
+            String.valueOf(Config.FLOPPY_SPACE_LIMIT.get()),
+            value -> Config.FLOPPY_SPACE_LIMIT.set(Integer.parseInt(value))
         ));
 
         entries.add(new ConfigEntry(
             "Maximum Files Open",
-            String.valueOf(ComputerCraftConfig.MAXIMUM_FILES_OPEN.get()),
-            value -> ComputerCraftConfig.MAXIMUM_FILES_OPEN.set(Integer.parseInt(value))
+            String.valueOf(Config.MAXIMUM_FILES_OPEN.get()),
+            value -> Config.MAXIMUM_FILES_OPEN.set(Integer.parseInt(value))
         ));
 
         // Speaker settings
 
         entries.add(new ConfigEntry(
             "Maximum Notes Per Tick",
-            String.valueOf(ComputerCraftConfig.MAX_NOTES_PER_TICK.get()),
-            value -> ComputerCraftConfig.MAX_NOTES_PER_TICK.set(Integer.parseInt(value))
+            String.valueOf(Config.MAX_NOTES_PER_TICK.get()),
+            value -> Config.MAX_NOTES_PER_TICK.set(Integer.parseInt(value))
         ));
     }
 
@@ -316,7 +316,7 @@ public class GuiConfigCC extends Screen
                 entry.apply.accept(entry.value);
             }
 
-            ComputerCraftConfig.SPEC.save();
+            Config.SPEC.save();
 
             statusMessage = Component.literal(
                 "Configuration saved."

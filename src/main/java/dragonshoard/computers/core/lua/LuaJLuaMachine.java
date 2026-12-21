@@ -1,6 +1,6 @@
 package dragonshoard.computers.core.lua;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.lua.ILuaContext;
 import dragonshoard.computers.api.lua.ILuaObject;
 import dragonshoard.computers.api.lua.ILuaTask;
@@ -104,8 +104,8 @@ public class LuaJLuaMachine implements ILuaMachine
         // Add version globals
         m_globals.set( "_VERSION", "Lua 5.1" );
         m_globals.set( "_HOST", computer.getAPIEnvironment().getComputerEnvironment().getHostString() );
-        m_globals.set( "_CC_DEFAULT_SETTINGS", toValue( ComputerCraft.default_computer_settings ) );
-        if( ComputerCraft.disable_lua51_features )
+        m_globals.set( "_CC_DEFAULT_SETTINGS", toValue( DragonsComputers.default_computer_settings ) );
+        if( DragonsComputers.disable_lua51_features )
         {
             m_globals.set( "_CC_DISABLE_LUA51_FEATURES", toValue( true ) );
         }
@@ -179,7 +179,7 @@ public class LuaJLuaMachine implements ILuaMachine
         }
         catch( LuaError e )
         {
-            ComputerCraft.log.warn( "Could not load bios.lua ", e );
+            DragonsComputers.log.warn( "Could not load bios.lua ", e );
             if( m_mainRoutine != null )
             {
                 ((LuaThread)m_mainRoutine).abandon();
@@ -410,9 +410,9 @@ public class LuaJLuaMachine implements ILuaMachine
                                             }
                                             catch( Throwable t )
                                             {
-                                                if( ComputerCraft.logPeripheralErrors )
+                                                if( DragonsComputers.logPeripheralErrors )
                                                 {
-                                                    ComputerCraft.log.error( "Error running task", t );
+                                                    DragonsComputers.log.error( "Error running task", t );
                                                 }
                                                 m_computer.queueEvent( "task_complete", new Object[] {
                                                     taskID, false, "Java Exception Thrown: " + t.toString()
@@ -480,9 +480,9 @@ public class LuaJLuaMachine implements ILuaMachine
                         }
                         catch( Throwable t )
                         {
-                            if( ComputerCraft.logPeripheralErrors )
+                            if( DragonsComputers.logPeripheralErrors )
                             {
-                                ComputerCraft.log.error( "Error calling " + methodName + " on " + apiObject, t );
+                                DragonsComputers.log.error( "Error calling " + methodName + " on " + apiObject, t );
                             }
                             throw new LuaError( "Java Exception Thrown: " + t.toString(), 0 );
                         }

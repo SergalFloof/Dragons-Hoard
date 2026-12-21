@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.registry;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import dragonshoard.computers.shared.computer.items.ItemComputer;
 import dragonshoard.computers.shared.computer.items.ItemCommandComputer;
@@ -26,7 +26,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ItemRegistration
 {
     public static final DeferredRegister<Item> ITEMS =
-        DeferredRegister.create(ForgeRegistries.ITEMS, ComputerCraft.MOD_ID);
+        DeferredRegister.create(ForgeRegistries.ITEMS, DragonsComputers.MOD_ID);
 
     // Computers
     public static final RegistryObject<ItemComputer> COMPUTER =

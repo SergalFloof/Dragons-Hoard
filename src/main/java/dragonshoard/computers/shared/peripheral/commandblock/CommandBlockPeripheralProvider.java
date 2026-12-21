@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.peripheral.commandblock;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.peripheral.IPeripheral;
 import dragonshoard.computers.api.peripheral.IPeripheralProvider;
 
@@ -24,7 +24,7 @@ public class CommandBlockPeripheralProvider implements IPeripheralProvider
         @Nonnull Direction side
     )
     {
-    	if (!ComputerCraft.enableCommandBlock)
+    	if (!DragonsComputers.enableCommandBlock)
     	{
     	    return null;
     	}

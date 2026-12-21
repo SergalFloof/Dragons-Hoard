@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.computer.items;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.media.IMedia;
 import dragonshoard.computers.shared.computer.core.ComputerFamily;
@@ -110,10 +110,10 @@ public abstract class ItemComputerBase extends BlockItem implements IComputerIte
 
             if (id >= 0)
             {
-                return ComputerCraft.createSaveDirMount(
+                return DragonsComputers.createSaveDirMount(
                     level,
                     "computer/" + id,
-                    ComputerCraft.computerSpaceLimit
+                    DragonsComputers.computerSpaceLimit
                 );
             }
         }

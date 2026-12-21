@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.peripheral.diskdrive;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.filesystem.IWritableMount;
 import dragonshoard.computers.api.media.IMedia;
@@ -111,7 +111,7 @@ public class TileDiskDrive extends TilePeripheralBase
 
                 if (!held.isEmpty()
                     && m_diskStack.isEmpty()
-                    && ComputerCraft.getMedia(held) != null)
+                    && DragonsComputers.getMedia(held) != null)
                 {
                     ItemStack disk = held.copyWithCount(1);
 
@@ -438,7 +438,7 @@ public class TileDiskDrive extends TilePeripheralBase
 
     public IMedia getDiskMedia()
     {
-        return ComputerCraft.getMedia(getDiskStack());
+        return DragonsComputers.getMedia(getDiskStack());
     }
 
     public String getDiskMountPath(IComputerAccess computer)
@@ -711,7 +711,7 @@ public class TileDiskDrive extends TilePeripheralBase
             ? media.getAudioTitle(m_diskStack)
             : null;
 
-        ComputerCraft.proxy.playRecord(
+        DragonsComputers.proxy.playRecord(
             record,
             title,
             level,
@@ -721,7 +721,7 @@ public class TileDiskDrive extends TilePeripheralBase
 
     private void stopRecord()
     {
-        ComputerCraft.proxy.playRecord(
+        DragonsComputers.proxy.playRecord(
             null,
             null,
             level,

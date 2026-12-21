@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.util;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.peripheral.IPeripheral;
 
 import net.minecraft.core.BlockPos;
@@ -21,7 +21,7 @@ public class PeripheralUtil
             && y < world.getMaxBuildHeight()
             && !world.isClientSide)
         {
-            return ComputerCraft.getPeripheralAt(world, pos, side);
+            return DragonsComputers.getPeripheralAt(world, pos, side);
         }
 
         return null;

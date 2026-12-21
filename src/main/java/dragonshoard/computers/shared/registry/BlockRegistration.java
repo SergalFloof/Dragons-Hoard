@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.registry;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.computer.blocks.BlockCommandComputer;
 import dragonshoard.computers.shared.computer.blocks.BlockComputer;
 import dragonshoard.computers.shared.peripheral.common.BlockCable;
@@ -18,7 +18,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class BlockRegistration
 {
     public static final DeferredRegister<Block> BLOCKS =
-        DeferredRegister.create(ForgeRegistries.BLOCKS, ComputerCraft.MOD_ID);
+        DeferredRegister.create(ForgeRegistries.BLOCKS, DragonsComputers.MOD_ID);
 
     // Computers
     public static final RegistryObject<BlockComputer> COMPUTER =

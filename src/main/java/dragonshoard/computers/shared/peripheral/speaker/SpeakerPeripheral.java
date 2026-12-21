@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.peripheral.speaker;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.lua.ILuaContext;
 import dragonshoard.computers.api.lua.ILuaTask;
 import dragonshoard.computers.api.lua.LuaException;
@@ -180,7 +180,7 @@ public class SpeakerPeripheral implements IPeripheral
         if (m_clock - m_lastPlayTime >= TileSpeaker.MIN_TICKS_BETWEEN_SOUNDS
             || (
                 m_clock - m_lastPlayTime == 0
-                && m_notesThisTick < ComputerCraft.maxNotesPerTick
+                && m_notesThisTick < DragonsComputers.maxNotesPerTick
                 && isNote
             ))
         {

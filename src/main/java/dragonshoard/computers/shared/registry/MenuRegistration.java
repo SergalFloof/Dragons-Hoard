@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.registry;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.computer.inventory.ContainerComputer;
 import dragonshoard.computers.shared.peripheral.diskdrive.ContainerDiskDrive;
 import dragonshoard.computers.shared.peripheral.printer.ContainerPrinter;
@@ -23,7 +23,7 @@ public final class MenuRegistration
     public static final DeferredRegister<MenuType<?>> MENUS =
         DeferredRegister.create(
             ForgeRegistries.MENU_TYPES,
-            ComputerCraft.MOD_ID
+            DragonsComputers.MOD_ID
         );
 
     public static final RegistryObject<MenuType<ContainerComputer>> COMPUTER =

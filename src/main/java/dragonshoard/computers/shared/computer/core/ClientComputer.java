@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.computer.core;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.common.ClientTerminal;
 import dragonshoard.computers.shared.network.ComputerCraftPacket;
 import dragonshoard.computers.shared.network.INetworkedThing;
@@ -65,7 +65,7 @@ public class ClientComputer extends ClientTerminal
         packet.m_packetType = ComputerCraftPacket.RequestComputerUpdate;
         packet.m_dataInt = new int[] { getInstanceID() };
 
-        ComputerCraft.sendToServer(packet);
+        DragonsComputers.sendToServer(packet);
     }
 
     // IComputer
@@ -107,7 +107,7 @@ public class ClientComputer extends ClientTerminal
         packet.m_packetType = ComputerCraftPacket.TurnOn;
         packet.m_dataInt = new int[] { m_instanceID };
 
-        ComputerCraft.sendToServer(packet);
+        DragonsComputers.sendToServer(packet);
     }
 
     @Override
@@ -117,7 +117,7 @@ public class ClientComputer extends ClientTerminal
         packet.m_packetType = ComputerCraftPacket.Shutdown;
         packet.m_dataInt = new int[] { m_instanceID };
 
-        ComputerCraft.sendToServer(packet);
+        DragonsComputers.sendToServer(packet);
     }
 
     @Override
@@ -127,7 +127,7 @@ public class ClientComputer extends ClientTerminal
         packet.m_packetType = ComputerCraftPacket.Reboot;
         packet.m_dataInt = new int[] { m_instanceID };
 
-        ComputerCraft.sendToServer(packet);
+        DragonsComputers.sendToServer(packet);
     }
 
     @Override
@@ -153,7 +153,7 @@ public class ClientComputer extends ClientTerminal
             packet.m_dataNBT = NBTUtil.encodeObjects(arguments);
         }
 
-        ComputerCraft.sendToServer(packet);
+        DragonsComputers.sendToServer(packet);
     }
 
     @Override

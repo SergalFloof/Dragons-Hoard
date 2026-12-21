@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.media.items;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.media.IMedia;
 import dragonshoard.computers.core.filesystem.SubMount;
@@ -137,8 +137,8 @@ public class ItemTreasureDisk extends Item implements IMedia
     @Nonnull
     private static IMount getTreasureMount()
     {
-        return ComputerCraft.createResourceMount(
-            ComputerCraft.class,
+        return DragonsComputers.createResourceMount(
+            DragonsComputers.class,
             "dragons_computers",
             "lua/treasure"
         );

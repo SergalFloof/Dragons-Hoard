@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.common;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.network.ComputerCraftPacket;
 import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.core.BlockPos;
@@ -50,7 +50,7 @@ public abstract class TileGeneric extends BlockEntity
             InputDebugLog.log(
                 "CLIENT requesting block-entity update; pos=" + pos
             );
-            ComputerCraft.sendToServer(packet);
+            DragonsComputers.sendToServer(packet);
         }
     }
 

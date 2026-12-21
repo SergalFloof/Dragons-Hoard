@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.computer.blocks;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.core.terminal.Terminal;
 import dragonshoard.computers.shared.common.BlockGeneric;
 import dragonshoard.computers.shared.common.IDirectionalTile;
@@ -70,7 +70,7 @@ public abstract class TileComputerBase extends TileGeneric
         {
             if (level != null && !level.isClientSide)
             {
-                ComputerCraft.serverComputerRegistry.remove(m_instanceID);
+                DragonsComputers.serverComputerRegistry.remove(m_instanceID);
             }
 
             m_instanceID = -1;
@@ -648,7 +648,7 @@ public abstract class TileComputerBase extends TileGeneric
         {
             int previousInstanceID = m_instanceID;
             m_instanceID =
-                ComputerCraft.serverComputerRegistry.getUnusedInstanceID();
+                DragonsComputers.serverComputerRegistry.getUnusedInstanceID();
 
             InputDebugLog.log(
                 "SERVER assigned instanceID=" + m_instanceID
@@ -659,14 +659,14 @@ public abstract class TileComputerBase extends TileGeneric
             changed = true;
         }
 
-        if (!ComputerCraft.serverComputerRegistry.contains(m_instanceID))
+        if (!DragonsComputers.serverComputerRegistry.contains(m_instanceID))
         {
             ServerComputer computer = createComputer(
                 m_instanceID,
                 m_computerID
             );
 
-            ComputerCraft.serverComputerRegistry.add(
+            DragonsComputers.serverComputerRegistry.add(
                 m_instanceID,
                 computer
             );
@@ -679,14 +679,14 @@ public abstract class TileComputerBase extends TileGeneric
             InputDebugLog.log(
                 "SERVER computer registry ready; instanceID=" + m_instanceID
                     + ", computerID=" + m_computerID
-                    + ", registered=" + ComputerCraft.serverComputerRegistry.contains(m_instanceID)
+                    + ", registered=" + DragonsComputers.serverComputerRegistry.contains(m_instanceID)
                     + ", pos=" + getBlockPos()
             );
             updateBlock();
             updateInput();
         }
 
-        return ComputerCraft.serverComputerRegistry.get(m_instanceID);
+        return DragonsComputers.serverComputerRegistry.get(m_instanceID);
     }
 
     @Nullable
@@ -694,7 +694,7 @@ public abstract class TileComputerBase extends TileGeneric
     {
         if (level != null && !level.isClientSide)
         {
-            return ComputerCraft.serverComputerRegistry.get(m_instanceID);
+            return DragonsComputers.serverComputerRegistry.get(m_instanceID);
         }
 
         return null;
@@ -707,22 +707,22 @@ public abstract class TileComputerBase extends TileGeneric
             "CLIENT createComputer; instanceID=" + m_instanceID
                 + ", computerID=" + m_computerID
                 + ", level=" + (level == null ? "null" : level.isClientSide ? "client" : "server")
-                + ", registryContains=" + (m_instanceID >= 0 && ComputerCraft.clientComputerRegistry.contains(m_instanceID))
+                + ", registryContains=" + (m_instanceID >= 0 && DragonsComputers.clientComputerRegistry.contains(m_instanceID))
                 + ", pos=" + getBlockPos()
         );
 
         if (level != null && level.isClientSide && m_instanceID >= 0)
         {
-            if (!ComputerCraft.clientComputerRegistry.contains(m_instanceID))
+            if (!DragonsComputers.clientComputerRegistry.contains(m_instanceID))
             {
-                ComputerCraft.clientComputerRegistry.add(
+                DragonsComputers.clientComputerRegistry.add(
                     m_instanceID,
                     new ClientComputer(m_instanceID)
                 );
             }
 
             ClientComputer clientComputer =
-                ComputerCraft.clientComputerRegistry.get(m_instanceID);
+                DragonsComputers.clientComputerRegistry.get(m_instanceID);
             InputDebugLog.log(
                 "CLIENT createComputer result=" + (clientComputer != null)
                     + ", instanceID=" + m_instanceID
@@ -743,7 +743,7 @@ public abstract class TileComputerBase extends TileGeneric
     {
         if (level != null && level.isClientSide)
         {
-            return ComputerCraft.clientComputerRegistry.get(m_instanceID);
+            return DragonsComputers.clientComputerRegistry.get(m_instanceID);
         }
 
         return null;

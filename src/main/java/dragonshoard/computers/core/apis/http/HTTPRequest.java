@@ -2,7 +2,7 @@ package dragonshoard.computers.core.apis.http;
 
 import com.google.common.base.Joiner;
 import com.google.common.io.ByteStreams;
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.lua.ILuaContext;
 import dragonshoard.computers.api.lua.ILuaObject;
 import dragonshoard.computers.api.lua.LuaException;
@@ -41,7 +41,7 @@ public class HTTPRequest implements HTTPTask.IHTTPTask
         }
 
         // Compare the URL to the whitelist
-        if( !ComputerCraft.http_whitelist.matches( url.getHost() ) || ComputerCraft.http_blacklist.matches( url.getHost() ) )
+        if( !DragonsComputers.http_whitelist.matches( url.getHost() ) || DragonsComputers.http_blacklist.matches( url.getHost() ) )
         {
             throw new HTTPRequestException( "Domain not permitted" );
         }
@@ -54,7 +54,7 @@ public class HTTPRequest implements HTTPTask.IHTTPTask
         try
         {
             InetAddress resolved = InetAddress.getByName( url.getHost() );
-            if( !ComputerCraft.http_whitelist.matches( resolved ) || ComputerCraft.http_blacklist.matches( resolved ) )
+            if( !DragonsComputers.http_whitelist.matches( resolved ) || DragonsComputers.http_blacklist.matches( resolved ) )
             {
                 throw new HTTPRequestException( "Domain not permitted" );
             }

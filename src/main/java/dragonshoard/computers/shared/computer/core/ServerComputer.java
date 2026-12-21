@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.computer.core;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.ComputerCraftAPI;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.filesystem.IWritableMount;
@@ -148,7 +148,7 @@ public class ServerComputer extends ServerTerminal
 
         writeDescription(packet.m_dataNBT);
 
-        ComputerCraft.sendToAllPlayers(packet);
+        DragonsComputers.sendToAllPlayers(packet);
     }
 
     public void sendState(ServerPlayer player)
@@ -160,7 +160,7 @@ public class ServerComputer extends ServerTerminal
 
         writeDescription(packet.m_dataNBT);
 
-        ComputerCraft.sendToPlayer(player, packet);
+        DragonsComputers.sendToPlayer(player, packet);
     }
 
     public void broadcastDelete()
@@ -169,7 +169,7 @@ public class ServerComputer extends ServerTerminal
         packet.m_packetType = ComputerCraftPacket.ComputerDeleted;
         packet.m_dataInt = new int[] { getInstanceID() };
 
-        ComputerCraft.sendToAllPlayers(packet);
+        DragonsComputers.sendToAllPlayers(packet);
     }
 
     public IWritableMount getRootMount()
@@ -312,19 +312,19 @@ public class ServerComputer extends ServerTerminal
     @Override
     public IMount createResourceMount(String domain, String subPath)
     {
-        return ComputerCraftAPI.createResourceMount(ComputerCraft.class, domain, subPath);
+        return ComputerCraftAPI.createResourceMount(DragonsComputers.class, domain, subPath);
     }
 
     @Override
     public InputStream createResourceFile(String domain, String subPath)
     {
-        return ComputerCraft.getResourceFile(ComputerCraft.class, domain, subPath);
+        return DragonsComputers.getResourceFile(DragonsComputers.class, domain, subPath);
     }
 
     @Override
     public long getComputerSpaceLimit()
     {
-        return ComputerCraft.computerSpaceLimit;
+        return DragonsComputers.computerSpaceLimit;
     }
 
     @Override
@@ -337,7 +337,7 @@ public class ServerComputer extends ServerTerminal
     @Override
     public int assignNewID()
     {
-        return ComputerCraft.createUniqueNumberedSaveDir(m_world, "computer");
+        return DragonsComputers.createUniqueNumberedSaveDir(m_world, "computer");
     }
 
     // Networking

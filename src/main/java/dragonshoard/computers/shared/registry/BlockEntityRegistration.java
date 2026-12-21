@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.registry;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import dragonshoard.computers.shared.computer.blocks.TileCommandComputer;
 import dragonshoard.computers.shared.computer.blocks.TileComputer;
@@ -28,7 +28,7 @@ public final class BlockEntityRegistration
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
         DeferredRegister.create(
             ForgeRegistries.BLOCK_ENTITY_TYPES,
-            ComputerCraft.MOD_ID
+            DragonsComputers.MOD_ID
         );
 
     // Computers

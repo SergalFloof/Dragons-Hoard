@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.peripheral.monitor;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.peripheral.IComputerAccess;
 import dragonshoard.computers.api.peripheral.IPeripheral;
 import dragonshoard.computers.core.terminal.Terminal;
@@ -252,7 +252,7 @@ public class TileMonitor extends TilePeripheralBase implements ITerminalTile
         serverTerminal.writeDescription(tag);
 
         Terminal terminal = serverTerminal.getTerminal();
-        ComputerCraft.log.info(
+        DragonsComputers.log.info(
             "Monitor sync SEND at {}: terminal={}, firstLine={}",
             getBlockPos(),
             terminal != null,
@@ -283,7 +283,7 @@ public class TileMonitor extends TilePeripheralBase implements ITerminalTile
         clientTerminal.readDescription(tag);
 
         Terminal terminal = clientTerminal.getTerminal();
-        ComputerCraft.log.info(
+        DragonsComputers.log.info(
             "Monitor sync RECEIVE at {}: hasTerminalTag={}, terminal={}, firstLine={}",
             getBlockPos(),
             tag.contains("terminal", CompoundTag.TAG_COMPOUND),

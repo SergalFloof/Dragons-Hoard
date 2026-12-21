@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.util;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -79,7 +79,7 @@ public class RedstoneUtil
         Direction side
     )
     {
-        int signal = ComputerCraft.getBundledRedstoneOutput(
+        int signal = DragonsComputers.getBundledRedstoneOutput(
             world,
             pos,
             side

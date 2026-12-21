@@ -1,7 +1,7 @@
 package dragonshoard.computers.core.apis;
 
 import com.google.common.net.InetAddresses;
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -63,7 +63,7 @@ public class AddressPredicate
                 }
                 catch( NumberFormatException e )
                 {
-                    ComputerCraft.log.warn( "Cannot parse CIDR size from {} ({})", filter, prefixSizeStr );
+                    DragonsComputers.log.warn( "Cannot parse CIDR size from {} ({})", filter, prefixSizeStr );
                     continue;
                 }
 
@@ -74,7 +74,7 @@ public class AddressPredicate
                 }
                 catch( IllegalArgumentException e )
                 {
-                    ComputerCraft.log.warn( "Cannot parse IP address from {} ({})", filter, addressStr );
+                    DragonsComputers.log.warn( "Cannot parse IP address from {} ({})", filter, addressStr );
                     continue;
                 }
 

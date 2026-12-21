@@ -1,7 +1,6 @@
 package dragonshoard.computers.client.proxy;
 
-import dragonshoard.computers.ComputerCraft;
-import dragonshoard.computers.ComputerCraftResources;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.client.gui.FixedWidthFontRenderer;
 import dragonshoard.computers.client.render.TileEntityMonitorRenderer;
 import dragonshoard.computers.client.render.TileEntityRFIDWriterRenderer;
@@ -26,7 +25,7 @@ import dragonshoard.computers.shared.registry.ItemRegistration;
 import dragonshoard.computers.shared.registry.MenuRegistration;
 import dragonshoard.computers.shared.registry.BlockEntityRegistration;
 import dragonshoard.computers.shared.util.Colour;
-
+import dragonshoard.computers.util.Resources;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.texture.TextureManager;
@@ -146,8 +145,8 @@ public class ComputerCraftProxyClient extends ComputerCraftProxyCommon
                     inventory,
                     menu.getFamily(),
                     menu.getComputer(),
-                    ComputerCraft.terminalWidth_computer,
-                    ComputerCraft.terminalHeight_computer
+                    DragonsComputers.terminalWidth_computer,
+                    DragonsComputers.terminalHeight_computer
                 )
             );
 
@@ -158,8 +157,8 @@ public class ComputerCraftProxyClient extends ComputerCraftProxyCommon
                     inventory,
                     menu.getFamily(),
                     menu.getComputer(),
-                    ComputerCraft.terminalWidth_pocketComputer,
-                    ComputerCraft.terminalHeight_pocketComputer
+                    DragonsComputers.terminalWidth_pocketComputer,
+                    DragonsComputers.terminalHeight_pocketComputer
                 )
             );
         });
@@ -405,7 +404,7 @@ public class ComputerCraftProxyClient extends ComputerCraftProxyCommon
             return minecraft.gameDirectory;
         }
 
-        return ComputerCraftResources.getBaseDir();
+        return Resources.getBaseDir();
     }
 
     // ---------------------------------------------------------------------
@@ -467,16 +466,16 @@ public class ComputerCraftProxyClient extends ComputerCraftProxyCommon
 
                 int instanceID = packet.m_dataInt[0];
 
-                if (!ComputerCraft.clientComputerRegistry.contains(instanceID))
+                if (!DragonsComputers.clientComputerRegistry.contains(instanceID))
                 {
-                    ComputerCraft.clientComputerRegistry.add(
+                    DragonsComputers.clientComputerRegistry.add(
                         instanceID,
                         new ClientComputer(instanceID)
                     );
                 }
 
                 ClientComputer computer =
-                    ComputerCraft.clientComputerRegistry.get(instanceID);
+                    DragonsComputers.clientComputerRegistry.get(instanceID);
 
                 if (computer != null)
                 {
@@ -496,9 +495,9 @@ public class ComputerCraftProxyClient extends ComputerCraftProxyCommon
 
                 int instanceID = packet.m_dataInt[0];
 
-                if (ComputerCraft.clientComputerRegistry.contains(instanceID))
+                if (DragonsComputers.clientComputerRegistry.contains(instanceID))
                 {
-                    ComputerCraft.clientComputerRegistry.remove(instanceID);
+                    DragonsComputers.clientComputerRegistry.remove(instanceID);
                 }
 
                 break;

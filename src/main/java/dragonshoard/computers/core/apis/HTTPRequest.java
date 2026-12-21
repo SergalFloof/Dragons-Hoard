@@ -2,7 +2,7 @@ package dragonshoard.computers.core.apis;
 
 import com.google.common.base.Joiner;
 import com.google.common.io.ByteStreams;
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 
 import java.io.*;
 import java.net.HttpURLConnection;
@@ -34,7 +34,7 @@ public class HTTPRequest
         }
 
         // Compare the URL to the whitelist
-        if( !ComputerCraft.http_whitelist.matches( url.getHost() ) || ComputerCraft.http_blacklist.matches( url.getHost() ) )
+        if( !DragonsComputers.http_whitelist.matches( url.getHost() ) || DragonsComputers.http_blacklist.matches( url.getHost() ) )
         {
             throw new HTTPRequestException( "Domain not permitted" );
         }

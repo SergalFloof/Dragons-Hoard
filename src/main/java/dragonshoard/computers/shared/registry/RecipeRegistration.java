@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.registry;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.media.recipes.DiskRecipe;
 import dragonshoard.computers.shared.media.recipes.PrintoutRecipe;
 import dragonshoard.computers.shared.peripheral.cardsystem.recipes.DyeCardRecipe;
@@ -15,7 +15,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class RecipeRegistration
 {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
-        DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, ComputerCraft.MOD_ID);
+        DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, DragonsComputers.MOD_ID);
 
     // Disk Recipe
     public static final RegistryObject<RecipeSerializer<DiskRecipe>> DISK =

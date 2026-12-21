@@ -1,6 +1,6 @@
 package dragonshoard.computers.core.filesystem;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.filesystem.IWritableMount;
 
@@ -645,8 +645,8 @@ public class FileSystem
     {
         synchronized( m_openFiles )
         {
-            if( ComputerCraft.maximumFilesOpen > 0 &&
-                m_openFiles.size() >= ComputerCraft.maximumFilesOpen )
+            if( DragonsComputers.maximumFilesOpen > 0 &&
+                m_openFiles.size() >= DragonsComputers.maximumFilesOpen )
             {
                 if( handle != null )
                 {

@@ -1,7 +1,7 @@
 package dragonshoard.computers.core.computer;
 
 import com.google.common.base.Objects;
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.filesystem.IWritableMount;
 import dragonshoard.computers.api.peripheral.IPeripheral;
@@ -452,7 +452,7 @@ public class Computer
             IWritableMount rootMount = getRootMount();
             if (rootMount == null)
             {
-                ComputerCraft.log.error("Failed to create computer root save mount for computer ID {}", id);
+                DragonsComputers.log.error("Failed to create computer root save mount for computer ID {}", id);
                 return false;
             }
 
@@ -470,7 +470,7 @@ public class Computer
         }
         catch( FileSystemException e )
         {
-            ComputerCraft.log.error("Cannot initialise computer filesystem or mount ROM", e);
+            DragonsComputers.log.error("Cannot initialise computer filesystem or mount ROM", e);
             return false;
         }
     }
@@ -614,7 +614,7 @@ public class Computer
         m_apis.add( new OSAPI( m_apiEnvironment ) );
         m_apis.add( new BitAPI( m_apiEnvironment ) );
         //m_apis.add( new BufferAPI( m_apiEnvironment ) );
-        if( ComputerCraft.http_enable )
+        if( DragonsComputers.http_enable )
         {
             m_apis.add( new HTTPAPI( m_apiEnvironment ) );
         }

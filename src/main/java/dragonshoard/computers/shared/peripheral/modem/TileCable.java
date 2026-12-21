@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.peripheral.modem;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.filesystem.IWritableMount;
 import dragonshoard.computers.api.lua.ILuaContext;
@@ -799,7 +799,7 @@ public class TileCable extends TileModemBase
         if (m_attachedPeripheralID < 0)
         {
             File idFile = new File(
-                ComputerCraft.getWorldDir(getLevel()),
+                DragonsComputers.getWorldDir(getLevel()),
                 "computer/lastid_" + type + ".txt"
             );
 

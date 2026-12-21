@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.proxy;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.api.ComputerCraftAPI;
 import dragonshoard.computers.core.computer.MainThread;
 import dragonshoard.computers.shared.common.DefaultBundledRedstoneProvider;
@@ -148,7 +148,7 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
                 int instance = packet.m_dataInt[0];
 
                 ServerComputer computer =
-                    ComputerCraft.serverComputerRegistry.get(instance);
+                    DragonsComputers.serverComputerRegistry.get(instance);
 
                 if (computer != null)
                 {
@@ -258,7 +258,7 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
             if (event.phase == TickEvent.Phase.START)
             {
                 MainThread.executePendingTasks();
-                ComputerCraft.serverComputerRegistry.update();
+                DragonsComputers.serverComputerRegistry.update();
             }
         }
 
@@ -277,7 +277,7 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
         {
             if (event.getConfig().getModId().equals("dragons_hoard"))
             {
-                ComputerCraft.syncConfig();
+                DragonsComputers.syncConfig();
             }
         }
 
@@ -286,7 +286,7 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
         {
             if (event.getConfig().getModId().equals("dragons_hoard"))
             {
-                ComputerCraft.syncConfig();
+                DragonsComputers.syncConfig();
             }
         }
     }

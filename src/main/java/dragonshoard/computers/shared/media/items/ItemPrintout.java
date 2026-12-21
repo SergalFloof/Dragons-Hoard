@@ -1,6 +1,6 @@
 package dragonshoard.computers.shared.media.items;
 
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.registry.ItemRegistration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -127,7 +127,7 @@ public class ItemPrintout extends Item
 
         if (level.isClientSide)
         {
-            ComputerCraft.proxy.getPrintoutGUI(player, hand);
+            DragonsComputers.proxy.getPrintoutGUI(player, hand);
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

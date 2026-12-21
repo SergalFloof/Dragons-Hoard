@@ -1,7 +1,7 @@
 package dragonshoard;
 
 import dragonshoard.arboretum.Arboretum;
-import dragonshoard.computers.ComputerCraft;
+import dragonshoard.computers.DragonsComputers;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.CMD;
 import dragonshoard.registry.CreativeTabs;
@@ -49,7 +49,7 @@ public class DragonsHoard {
         new Arboretum(modEventBus);
         
      // Initialize ComputerCraft as part of Dragons Hoard.
-        new ComputerCraft();
+        new DragonsComputers();
     }
     
  
