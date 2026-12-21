@@ -1,0 +1,254 @@
+package dragonshoard.misc.chunkloader.data;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.saveddata.SavedData;
+
+public class WorldLoaderList extends SavedData {
+
+    private static final String DATA_NAME = "dimanchor_loaders";
+
+    private final List<Loader> loaders = new ArrayList<>();
+    private final List<DelayedUnrefEntry> delayedUnrefQueue = new ArrayList<>();
+    private final List<RemovedLoaderEntry> recentlyRemovedLoaders = new ArrayList<>();
+    private final Map<String, Integer> numChunksByOwner = new HashMap<>();
+    
+    private final Map<ChunkPos, Integer> refcounts = new HashMap<>();
+    private boolean initialized;
+
+    public static final int KEEP_REMOVED_LOADER_TIME = 100;
+
+    private WorldLoaderList() {
+    }
+
+    private static WorldLoaderList load(CompoundTag tag) {
+        WorldLoaderList data = new WorldLoaderList();
+
+        ListTag loaderList = tag.getList("loaders", Tag.TAG_COMPOUND);
+        for (int i = 0; i < loaderList.size(); i++) {
+            data.loaders.add(new Loader(loaderList.getCompound(i)));
+        }
+
+        ListTag delayedList = tag.getList("duq", Tag.TAG_COMPOUND);
+        for (int i = 0; i < delayedList.size(); i++) {
+            CompoundTag entry = delayedList.getCompound(i);
+
+            data.delayedUnrefQueue.add(
+                    new DelayedUnrefEntry(
+                            entry.getLong("time"),
+                            entry.getInt("x"),
+                            entry.getInt("z")
+                    )
+            );
+        }
+
+        ListTag removedList = tag.getList("rrl", Tag.TAG_COMPOUND);
+        for (int i = 0; i < removedList.size(); i++) {
+            CompoundTag entry = removedList.getCompound(i);
+
+            data.recentlyRemovedLoaders.add(
+                    new RemovedLoaderEntry(
+                            entry.getLong("max_time"),
+                            new Loader(entry)
+                    )
+            );
+        }
+
+        return data;
+    }
+
+    public static WorldLoaderList get(ServerLevel level) {
+        WorldLoaderList data = level.getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(
+                        WorldLoaderList::new,
+                        WorldLoaderList::load
+                ),
+                DATA_NAME
+        );
+
+        data.initialize(level);
+        return data;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag) {
+        ListTag loaderList = new ListTag();
+
+        for (Loader loader : loaders) {
+            loaderList.add(loader.save());
+        }
+
+        tag.put("loaders", loaderList);
+
+        ListTag delayedList = new ListTag();
+
+        for (DelayedUnrefEntry entry : delayedUnrefQueue) {
+            CompoundTag compound = new CompoundTag();
+            compound.putLong("time", entry.time);
+            compound.putInt("x", entry.x);
+            compound.putInt("z", entry.z);
+            delayedList.add(compound);
+        }
+
+        tag.put("duq", delayedList);
+
+        ListTag removedList = new ListTag();
+
+        for (RemovedLoaderEntry entry : recentlyRemovedLoaders) {
+            CompoundTag compound = entry.loader.save();
+            compound.putLong("max_time", entry.maxTime);
+            removedList.add(compound);
+        }
+
+        tag.put("rrl", removedList);
+
+        return tag;
+    }
+
+    public List<Loader> getAllLoaders() {
+        return loaders;
+    }
+
+    private static class DelayedUnrefEntry {
+
+        private long time;
+        private final int x;
+        private final int z;
+
+        private DelayedUnrefEntry(long time, int x, int z) {
+            this.time = time;
+            this.x = x;
+            this.z = z;
+        }
+    }
+
+    private static class RemovedLoaderEntry {
+
+        private final long maxTime;
+        private final Loader loader;
+
+        private RemovedLoaderEntry(long maxTime, Loader loader) {
+            this.maxTime = maxTime;
+            this.loader = loader;
+        }
+    }
+    
+    private void initialize(ServerLevel level) {
+        if (initialized) {
+            return;
+        }
+
+        initialized = true;
+
+        for (Loader loader : loaders) {
+            if (loader.isActive()) {
+            	adjustChunksByOwner(loader.getOwner(), loader.getCoveredChunks().size());
+                for (ChunkPos chunk : loader.getCoveredChunks()) {
+                    addChunkReference(level, chunk);
+                }
+            }
+        }
+
+        for (DelayedUnrefEntry entry : delayedUnrefQueue) {
+            addChunkReference(level, new ChunkPos(entry.x, entry.z));
+        }
+    }
+
+    private void addChunkReference(ServerLevel level, ChunkPos chunk) {
+        int count = refcounts.getOrDefault(chunk, 0);
+
+        refcounts.put(chunk, count + 1);
+
+        if (count == 0) {
+            level.setChunkForced(chunk, true);
+        }
+    }
+
+    private void removeChunkReference(ServerLevel level, ChunkPos chunk) {
+        Integer count = refcounts.get(chunk);
+
+        if (count == null) {
+            throw new IllegalStateException(
+                    "Attempted to remove a chunk reference that does not exist: " + chunk
+            );
+        }
+
+        if (count <= 1) {
+            refcounts.remove(chunk);
+            level.setChunkForced(chunk, false);
+        } else {
+            refcounts.put(chunk, count - 1);
+        }
+    }
+
+    public void activateLoader(ServerLevel level, Loader loader) {
+        if (loader.isActive()) {
+            return;
+        }
+
+        loader.setActive(true);
+        
+        adjustChunksByOwner(loader.getOwner(), loader.getCoveredChunks().size());
+
+        for (ChunkPos chunk : loader.getCoveredChunks()) {
+            addChunkReference(level, chunk);
+        }
+
+        setDirty();
+    }
+
+    public void deactivateLoader(ServerLevel level, Loader loader) {
+        if (!loader.isActive()) {
+            return;
+        }
+
+        loader.setActive(false);
+        
+        adjustChunksByOwner(loader.getOwner(), -loader.getCoveredChunks().size());
+
+        for (ChunkPos chunk : loader.getCoveredChunks()) {
+            removeChunkReference(level, chunk);
+        }
+
+        setDirty();
+    }
+
+    public Set<ChunkPos> getLoadedChunks() {
+        return new HashSet<>(refcounts.keySet());
+    }
+
+    public boolean isChunkLoaded(ChunkPos chunk) {
+        return refcounts.containsKey(chunk);
+    }
+
+    public int getUsedChunks(String owner) {
+        return numChunksByOwner.getOrDefault(owner, 0);
+    }
+    
+    private void adjustChunksByOwner(String owner, int delta) {
+        int previous = numChunksByOwner.getOrDefault(owner, 0);
+        int updated = previous + delta;
+
+        if (updated < 0) {
+            throw new IllegalStateException(
+                    "Owner chunk count cannot be negative: " + owner
+            );
+        }
+
+        if (updated == 0) {
+            numChunksByOwner.remove(owner);
+        } else {
+            numChunksByOwner.put(owner, updated);
+        }
+    }
+}
