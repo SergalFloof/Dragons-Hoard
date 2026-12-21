@@ -1,6 +1,6 @@
 package dragonshoard.pistons.blocks;
 
-import dragonshoard.pistons.tileEntities.TileEntityPiston;
+import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import dragonshoard.registry.BlockEntitieReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -17,82 +17,82 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class MovingBlock extends BaseEntityBlock {
 
-    public MovingBlock(Properties properties) {
-        super(properties);
-    }
+	public MovingBlock(Properties properties) {
+		super(properties);
+	}
 
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return BlockEntitieReg.PISTONS.get().create(pos, state);
-    }
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return BlockEntitieReg.PISTONS.get().create(pos, state);
+	}
 
-    @Override
+	@Override
 	public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
-    }
+		return RenderShape.INVISIBLE;
+	}
 
-    @Override
-    public VoxelShape getShape(
-            BlockState state,
-            BlockGetter level,
-            BlockPos pos,
-            CollisionContext context) {
-        return Shapes.empty();
-    }
+	@Override
+	public VoxelShape getShape(
+			BlockState state,
+			BlockGetter level,
+			BlockPos pos,
+			CollisionContext context) {
+		return Shapes.empty();
+	}
 
-    @Override
-    public VoxelShape getCollisionShape(
-            BlockState state,
-            BlockGetter level,
-            BlockPos pos,
-            CollisionContext context) {
-        return Shapes.empty();
-    }
+	@Override
+	public VoxelShape getCollisionShape(
+			BlockState state,
+			BlockGetter level,
+			BlockPos pos,
+			CollisionContext context) {
+		return Shapes.empty();
+	}
 
-    @Override
-    public boolean triggerEvent(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            int eventId,
-            int eventParam) {
+	@Override
+	public boolean triggerEvent(
+			BlockState state,
+			Level level,
+			BlockPos pos,
+			int eventId,
+			int eventParam) {
 
-        super.triggerEvent(state, level, pos, eventId, eventParam);
+		super.triggerEvent(state, level, pos, eventId, eventParam);
 
-        BlockEntity blockEntity = level.getBlockEntity(pos);
+		BlockEntity blockEntity = level.getBlockEntity(pos);
 
-        return blockEntity != null
-                && blockEntity.triggerEvent(eventId, eventParam);
-    }
+		return blockEntity != null
+				&& blockEntity.triggerEvent(eventId, eventParam);
+	}
 
-    @Override
-    public void onRemove(
-            BlockState state,
-            Level level,
-            BlockPos pos,
-            BlockState newState,
-            boolean isMoving) {
+	@Override
+	public void onRemove(
+			BlockState state,
+			Level level,
+			BlockPos pos,
+			BlockState newState,
+			boolean isMoving) {
 
-        if (!state.is(newState.getBlock())) {
-            super.onRemove(state, level, pos, newState, isMoving);
-        }
-    }
-    
-    @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
-            Level level,
-            BlockState state,
-            BlockEntityType<T> type) {
+		if (!state.is(newState.getBlock())) {
+			super.onRemove(state, level, pos, newState, isMoving);
+		}
+	}
 
-        return type == BlockEntitieReg.PISTONS.get()
-                ? (tickLevel, pos, tickState, blockEntity) ->
-                        TileEntityPiston.tick(
-                                tickLevel,
-                                pos,
-                                tickState,
-                                (TileEntityPiston) blockEntity
-                        )
-                : null;
-    }
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+			Level level,
+			BlockState state,
+			BlockEntityType<T> type) {
+
+		return type == BlockEntitieReg.PISTONS.get()
+				? (tickLevel, pos, tickState, blockEntity) ->
+		MultiPistonBlockEntity.tick(
+				tickLevel,
+				pos,
+				tickState,
+				(MultiPistonBlockEntity) blockEntity
+				)
+		: null;
+	}
 
 }

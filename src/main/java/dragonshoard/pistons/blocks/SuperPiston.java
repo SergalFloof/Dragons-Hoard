@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Set;
 
 import dragonshoard.config.Configurations;
-import dragonshoard.pistons.tileEntities.TileEntityPiston;
+import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import dragonshoard.registry.BlockReg;
 
 public class SuperPiston extends GenericPistonBlock {
@@ -315,7 +315,7 @@ public class SuperPiston extends GenericPistonBlock {
         );
 
         if (level.getBlockEntity(destination)
-                instanceof TileEntityPiston moving) {
+                instanceof MultiPistonBlockEntity moving) {
 
             moving.setMovementData(
                     attachment.state,

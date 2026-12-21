@@ -2,7 +2,7 @@ package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
 import dragonshoard.misc.tile.TileChunkLoader;
-import dragonshoard.pistons.tileEntities.TileEntityPiston;
+import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -19,11 +19,11 @@ public final class BlockEntitieReg {
 
     // Moving piston block entity
 
-    public static final RegistryObject<BlockEntityType<TileEntityPiston>>
+    public static final RegistryObject<BlockEntityType<MultiPistonBlockEntity>>
             PISTONS = BLOCK_ENTITIES.register(
                     "pistons",
                     () -> BlockEntityType.Builder.of(
-                            TileEntityPiston::new,
+                    		MultiPistonBlockEntity::new,
                             BlockReg.MOVING_BLOCK.get()
                     ).build(null)
             );

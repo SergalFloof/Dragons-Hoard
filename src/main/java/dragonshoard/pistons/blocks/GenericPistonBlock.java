@@ -19,7 +19,7 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.ArrayList;
 import java.util.List;
 
-import dragonshoard.pistons.tileEntities.TileEntityPiston;
+import dragonshoard.pistons.util.MultiPistonBlockEntity;
 
 public class GenericPistonBlock extends PistonBaseBlock {
 
@@ -428,7 +428,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
             BlockEntity blockEntity = level.getBlockEntity(cursor);
 
-            if (blockEntity instanceof TileEntityPiston moving
+            if (blockEntity instanceof MultiPistonBlockEntity moving
                     && (moving.getStoredBlockState().getBlock()
                     instanceof PistonRod
                     || moving.getStoredBlockState().getBlock()
@@ -558,7 +558,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
         );
 
         if (level.getBlockEntity(newHeadPos)
-                instanceof TileEntityPiston moving) {
+                instanceof MultiPistonBlockEntity moving) {
             moving.setMovementData(
             		dragonshoard.registry.BlockReg.PISTON_EXTENSION.get().defaultBlockState()
                             .setValue(PistonExtension.FACING, facing)
@@ -595,7 +595,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
-        if (blockEntity instanceof TileEntityPiston moving) {
+        if (blockEntity instanceof MultiPistonBlockEntity moving) {
             moving.setMovementData(
                     baseState.setValue(EXTENDED, false),
                     facing,
@@ -639,7 +639,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         BlockEntity blockEntity = level.getBlockEntity(destination);
 
-        if (blockEntity instanceof TileEntityPiston moving) {
+        if (blockEntity instanceof MultiPistonBlockEntity moving) {
             moving.setMovementData(
                     sourceState,
                     facing,
@@ -743,7 +743,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
             BlockEntity blockEntity = level.getBlockEntity(cursor);
 
-            if (blockEntity instanceof TileEntityPiston moving) {
+            if (blockEntity instanceof MultiPistonBlockEntity moving) {
                 moving.setMovementData(
                         info.state,
                         facing,
@@ -765,7 +765,7 @@ public class GenericPistonBlock extends PistonBaseBlock {
 
         BlockEntity blockEntity = level.getBlockEntity(extensionPos);
 
-        if (blockEntity instanceof TileEntityPiston moving) {
+        if (blockEntity instanceof MultiPistonBlockEntity moving) {
             moving.setMovementData(
             		dragonshoard.registry.BlockReg.PISTON_EXTENSION.get().defaultBlockState()
                             .setValue(PistonExtension.FACING, facing)
