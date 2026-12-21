@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Y",
+    "X"
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:tnt"
+    },
+    "X": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "item": "dragons_hoard:gravitational_piston_base"
+  }
+}

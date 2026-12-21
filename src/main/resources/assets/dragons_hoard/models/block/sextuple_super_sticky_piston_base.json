@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/piston",
+  "textures": {
+    "particle": "dragons_hoard:block/super_sext_side",
+    "bottom": "dragons_hoard:block/super_sext_bottom",
+    "platform": "dragons_hoard:block/top_sticky",
+    "side": "dragons_hoard:block/super_sext_side"
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": ["S", "P"],
-  "key": {
-    "S": { "item": "minecraft:slime_ball" },
-    "P": { "item": "morepistons:double_piston_base" }
-  },
-  "result": { "item": "morepistons:double_sticky_piston_base" }
-}

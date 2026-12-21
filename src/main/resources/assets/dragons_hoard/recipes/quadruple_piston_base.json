@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PPP", " I ", " T "],
+  "key": {
+    "P": { "tag": "minecraft:planks" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "T": { "item": "dragons_hoard:triple_piston_base" }
+  },
+  "result": {
+    "item": "dragons_hoard:quadruple_piston_base"
+  }
+}

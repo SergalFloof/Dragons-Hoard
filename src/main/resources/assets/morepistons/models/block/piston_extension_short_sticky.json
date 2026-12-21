@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/piston_head_short",
-  "textures": {
-    "particle": "morepistons:block/top_sticky",
-    "platform": "morepistons:block/top_sticky",
-    "side": "morepistons:block/super_side",
-    "unsticky": "morepistons:block/top"
-  }
-}

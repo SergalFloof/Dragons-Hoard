@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    " I ",
+    " S "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "dragons_hoard:super_septuple_sticky_piston_base"
+    }
+  },
+  "result": {
+    "item": "dragons_hoard:super_octuple_sticky_piston_base"
+  }
+}

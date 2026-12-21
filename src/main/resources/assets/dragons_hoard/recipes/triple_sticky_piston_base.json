@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["S", "P"],
+  "key": {
+    "S": { "item": "minecraft:slime_ball" },
+    "P": { "item": "dragons_hoard:triple_piston_base" }
+  },
+  "result": { "item": "dragons_hoard:triple_sticky_piston_base" }
+}

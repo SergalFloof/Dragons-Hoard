@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "dragons_hoard:block/quad_side",
+    "bottom": "dragons_hoard:block/quad_bottom",
+    "side": "dragons_hoard:block/quad_side",
+    "top": "dragons_hoard:block/top_sticky"
+  }
+}

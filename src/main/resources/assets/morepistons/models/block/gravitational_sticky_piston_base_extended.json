@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/piston_extended",
-  "textures": {
-    "particle": "morepistons:block/gravi_side",
-    "bottom": "morepistons:block/gravi_bottom",
-    "side": "morepistons:block/gravi_side",
-    "inside": "morepistons:block/gravi_top"
-  }
-}

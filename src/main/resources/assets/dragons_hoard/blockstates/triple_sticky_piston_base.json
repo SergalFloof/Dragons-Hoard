@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,extended=false": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base",
+      "x": 90
+    },
+    "facing=down,extended=true": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base_extended",
+      "x": 90
+    },
+    "facing=up,extended=false": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base",
+      "x": 270
+    },
+    "facing=up,extended=true": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base_extended",
+      "x": 270
+    },
+    "facing=north,extended=false": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base"
+    },
+    "facing=north,extended=true": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base_extended"
+    },
+    "facing=south,extended=false": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base",
+      "y": 180
+    },
+    "facing=south,extended=true": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base_extended",
+      "y": 180
+    },
+    "facing=east,extended=false": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base",
+      "y": 90
+    },
+    "facing=east,extended=true": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base_extended",
+      "y": 90
+    },
+    "facing=west,extended=false": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base",
+      "y": 270
+    },
+    "facing=west,extended=true": {
+      "model": "dragons_hoard:block/triple_sticky_piston_base_extended",
+      "y": 270
+    }
+  }
+}

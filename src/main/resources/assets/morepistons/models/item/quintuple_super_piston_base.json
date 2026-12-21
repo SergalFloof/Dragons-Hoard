@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "particle": "morepistons:block/super_quint_side",
-    "bottom": "morepistons:block/super_quint_bottom",
-    "side": "morepistons:block/super_quint_side",
-    "top": "morepistons:block/top"
-  }
-}

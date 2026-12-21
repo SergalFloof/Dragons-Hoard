@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/piston",
-  "textures": {
-    "particle": "morepistons:block/quint_side",
-    "bottom": "morepistons:block/quint_bottom",
-    "platform": "morepistons:block/top_sticky",
-    "side": "morepistons:block/quint_side"
-  }
-}

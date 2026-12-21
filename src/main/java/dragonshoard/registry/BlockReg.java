@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import dragonshoard.DragonsHoard;
 import dragonshoard.pistons.blocks.GenericPistonBlock;
 import dragonshoard.pistons.blocks.GravitationalPiston;
-import dragonshoard.pistons.blocks.MorePistonsMovingBlock;
+import dragonshoard.pistons.blocks.MovingBlock;
 import dragonshoard.pistons.blocks.PistonExtension;
 import dragonshoard.pistons.blocks.PistonRod;
 import dragonshoard.pistons.blocks.SuperPiston;
@@ -223,7 +223,7 @@ public final class BlockReg {
     public static final RegistryObject<Block> MOVING_BLOCK =
             register(
                     "moving_block",
-                    () -> new MorePistonsMovingBlock(
+                    () -> new MovingBlock(
                             BlockBehaviour.Properties.of()
                                     .strength(-1.0F)
                                     .noCollission()

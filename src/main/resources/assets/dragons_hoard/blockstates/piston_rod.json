@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "dragons_hoard:block/piston_rod",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "dragons_hoard:block/piston_rod"
+    },
+    "facing=north": {
+      "model": "dragons_hoard:block/piston_rod_horizontal"
+    },
+    "facing=south": {
+      "model": "dragons_hoard:block/piston_rod_horizontal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dragons_hoard:block/piston_rod_sideways",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "dragons_hoard:block/piston_rod_sideways",
+      "y": 270
+    }
+  }
+}

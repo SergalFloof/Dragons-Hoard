@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/piston_extended",
+  "textures": {
+    "particle": "dragons_hoard:block/gravi_side",
+    "bottom": "dragons_hoard:block/gravi_bottom",
+    "side": "dragons_hoard:block/gravi_side",
+    "inside": "dragons_hoard:block/gravi_top"
+  }
+}

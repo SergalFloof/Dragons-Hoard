@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/piston_head",
+  "textures": {
+    "particle": "dragons_hoard:block/top",
+    "platform": "dragons_hoard:block/top",
+    "side": "dragons_hoard:block/super_side",
+    "unsticky": "dragons_hoard:block/top"
+  }
+}

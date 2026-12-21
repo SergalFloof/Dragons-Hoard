@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/piston_extended",
-  "textures": {
-    "particle": "morepistons:block/super_triple_side",
-    "bottom": "morepistons:block/super_triple_bottom",
-    "side": "morepistons:block/super_triple_side",
-    "inside": "morepistons:block/super_triple_top"
-  }
-}
