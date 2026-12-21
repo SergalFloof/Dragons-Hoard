@@ -6,7 +6,7 @@ import java.util.List;
 import dragonshoard.config.CMDConfig;
 import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.CMD;
-import dragonshoard.registry.ModItems;
+import dragonshoard.registry.ItemReg;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
@@ -39,7 +39,7 @@ private static Item getRandomRecord(ServerLevel level) {
     List<Item> records = new ArrayList<>(VANILLA_RECORDS);
 
     for (DiscDefinition definition : CMD.discDefinitions) {
-        var registeredDisc = ModItems.getDisc(definition.getName());
+        var registeredDisc = ItemReg.getDisc(definition.getName());
 
         if (registeredDisc != null && registeredDisc.isPresent()) {
             records.add(registeredDisc.get());

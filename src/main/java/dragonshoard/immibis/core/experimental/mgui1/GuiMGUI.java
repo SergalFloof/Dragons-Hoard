@@ -71,7 +71,7 @@ public class GuiMGUI extends GuiContainer implements IControlRenderHook {
 			icon = f.getStillIcon();
 		
 		if(icon == null)
-			icon = Blocks.fire.getIcon(0, 0);
+			icon = BlockReg.fire.getIcon(0, 0);
 		
 		this.mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
 		

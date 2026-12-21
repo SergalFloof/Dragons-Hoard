@@ -19,7 +19,7 @@ import java.util.jar.JarOutputStream;
 import dragonshoard.DragonsHoard;
 import dragonshoard.config.CMDConfig;
 import dragonshoard.music.cmd.ItemCustomRecord;
-import dragonshoard.registry.ModItems;
+import dragonshoard.registry.ItemReg;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -316,7 +316,7 @@ public class CMDClientProxy {
 	}
 
 	public static Collection<RegistryObject<Item>> getDiscs() {
-		return List.copyOf(ModItems.getDiscs());
+		return List.copyOf(ItemReg.getDiscs());
 	}
 
 

@@ -276,7 +276,7 @@ public class DimensionalAnchors extends PortableBaseMod implements IPacketMap {
 				"GIG",
 				" G ",
 				'G', Items.gold_ingot,
-				'I', Blocks.iron_block
+				'I', BlockReg.iron_block
 				);
 		}
 	}

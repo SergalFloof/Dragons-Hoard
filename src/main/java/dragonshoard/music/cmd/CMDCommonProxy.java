@@ -6,7 +6,7 @@ import java.util.List;
 import dragonshoard.music.datagen.DiscManager;
 import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.CMD;
-import dragonshoard.registry.ModItems;
+import dragonshoard.registry.ItemReg;
 
 
 
@@ -19,7 +19,7 @@ public void preInit() {
 
         CMD.discDefinitions = List.copyOf(definitions);
 
-        ModItems.registerDiscs(definitions);
+        ItemReg.registerDiscs(definitions);
     } catch (IOException exception) {
         throw new RuntimeException(
                 "Failed to load custom music disc definitions.",

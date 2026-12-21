@@ -14,7 +14,7 @@ import java.util.List;
 
 import dragonshoard.music.datagen.DiscManager.DiscDefinition;
 import dragonshoard.registry.CMD;
-import dragonshoard.registry.ModItems;
+import dragonshoard.registry.ItemReg;
 
 public class EntityLivingHandler {
 
@@ -53,7 +53,7 @@ public class EntityLivingHandler {
 			int chance = Math.min(totalChance, 100);
 
 			if (level.random.nextInt(100) < chance) {
-				var registeredDisc = ModItems.getDisc(definition.getName());
+				var registeredDisc = ItemReg.getDisc(definition.getName());
 
 				if (registeredDisc != null && registeredDisc.isPresent()) {
 					entity.spawnAtLocation(

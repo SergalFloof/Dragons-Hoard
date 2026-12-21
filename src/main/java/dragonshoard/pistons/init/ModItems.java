@@ -1,6 +1,6 @@
 
 package dragonshoard.pistons.init;
-
+/*
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -163,4 +163,4 @@ public final class ModItems {
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
     }
-}
+}*/

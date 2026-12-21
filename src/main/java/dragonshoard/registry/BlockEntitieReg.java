@@ -8,7 +8,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-public final class BlockEntities {
+public final class BlockEntitieReg {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(
@@ -23,11 +23,11 @@ public final class BlockEntities {
                     "more_pistons",
                     () -> BlockEntityType.Builder.of(
                             TileEntityMorePistons::new,
-                            Blocks.MOVING_BLOCK.get()
+                            BlockReg.MOVING_BLOCK.get()
                     ).build(null)
             );
 
-    private BlockEntities() {
+    private BlockEntitieReg() {
     }
 
     public static void register(IEventBus modEventBus) {

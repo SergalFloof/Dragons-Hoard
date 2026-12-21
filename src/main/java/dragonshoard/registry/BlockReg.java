@@ -16,7 +16,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-public final class Blocks {
+public final class BlockReg {
 
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(
@@ -24,7 +24,7 @@ public final class Blocks {
                     DragonsHoard.MOD_ID
             );
 
-    private Blocks() {
+    private BlockReg() {
     }
 
     private static RegistryObject<Block> register(

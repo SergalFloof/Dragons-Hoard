@@ -98,11 +98,11 @@ public class Fuels {
 		set(Items.ender_pearl, 15*MINUTES);		// ender pearl		15 minutes
 		set(Items.magma_cream, 15*MINUTES);		// magma cream		15 minutes 
 		set(Items.ender_eye, 30*MINUTES);		// ender eye		30 minutes
-		set(Blocks.dirt, 1*SECONDS);			// dirt				1 second
-		set(Blocks.cobblestone, 1*SECONDS);		// cobblestone		1 second
-		set(Blocks.stone, 3*SECONDS);			// stone			3 seconds
-		set(Blocks.netherrack, 4*SECONDS);		// netherrack		4 seconds
-		set(Blocks.nether_brick, 10*SECONDS);	// nether brick		10 seconds
+		set(BlockReg.dirt, 1*SECONDS);			// dirt				1 second
+		set(BlockReg.cobblestone, 1*SECONDS);		// cobblestone		1 second
+		set(BlockReg.stone, 3*SECONDS);			// stone			3 seconds
+		set(BlockReg.netherrack, 4*SECONDS);		// netherrack		4 seconds
+		set(BlockReg.nether_brick, 10*SECONDS);	// nether brick		10 seconds
 		set(Items.glowstone_dust, 2*MINUTES);	// glowstone dust	2 minutes
 	}
 	

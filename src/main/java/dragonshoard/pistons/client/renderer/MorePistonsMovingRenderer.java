@@ -110,10 +110,10 @@ public class MorePistonsMovingRenderer implements BlockEntityRenderer<TileEntity
                 BlockPos rodPos = basePos.relative(facing, i);
                 BlockState existing = level.getBlockState(rodPos);
 
-                if (existing.isAir() || existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())) {
+                if (existing.isAir() || existing.is(dragonshoard.registry.BlockReg.PISTON_ROD.get())) {
                     level.setBlock(
                             rodPos,
-                            dragonshoard.registry.Blocks.PISTON_ROD.get().defaultBlockState()
+                            dragonshoard.registry.BlockReg.PISTON_ROD.get().defaultBlockState()
                                     .setValue(PistonRod.FACING, facing),
                             Block.UPDATE_CLIENTS
                     );
@@ -130,8 +130,8 @@ public class MorePistonsMovingRenderer implements BlockEntityRenderer<TileEntity
                 BlockPos rodPos = movingPos.relative(facing, i);
                 BlockState existing = level.getBlockState(rodPos);
 
-                if (existing.is(dragonshoard.registry.Blocks.PISTON_ROD.get())
-                        || existing.is(dragonshoard.registry.Blocks.PISTON_EXTENSION.get())) {
+                if (existing.is(dragonshoard.registry.BlockReg.PISTON_ROD.get())
+                        || existing.is(dragonshoard.registry.BlockReg.PISTON_EXTENSION.get())) {
                     level.removeBlock(rodPos, false);
                 }
             }

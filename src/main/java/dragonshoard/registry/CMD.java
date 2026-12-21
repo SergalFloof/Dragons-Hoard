@@ -38,7 +38,7 @@ public final class CMD {
                     DiscManager.loadDefinitions();
 
             discDefinitions = List.copyOf(definitions);
-            ModItems.registerDiscs(definitions);
+            ItemReg.registerDiscs(definitions);
         } catch (IOException e) {
             throw new RuntimeException(
                     "Failed to load custom disc definitions.",
@@ -46,7 +46,7 @@ public final class CMD {
             );
         }
 
-        ModItems.register(modEventBus);
+        ItemReg.register(modEventBus);
         ModNetwork.register();
 
         MinecraftForge.EVENT_BUS.register(

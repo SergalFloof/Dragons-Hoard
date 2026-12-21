@@ -58,7 +58,7 @@ public abstract class TileCombined extends PortableTileEntity {
 	private void notifyComparator(int x, int y, int z) {
 		if(worldObj.blockExists(x, y, z)) {
 			Block block = worldObj.getBlock(x, y, z);
-			if(block.equals(Blocks.unpowered_comparator)|| block.equals(Blocks.powered_comparator))
+			if(block.equals(BlockReg.unpowered_comparator)|| block.equals(BlockReg.powered_comparator))
 				worldObj.notifyBlockOfNeighborChange(x, y, z, getBlockType());
 		}
 	}
