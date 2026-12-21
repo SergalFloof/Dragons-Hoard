@@ -658,7 +658,7 @@ public class Computer
                 m_terminal.reset();
                 m_terminal.write("Error starting bios.lua" );
                 m_terminal.setCursorPos( 0, 1 );
-                m_terminal.write( "ComputerCraft may be installed incorrectly" );
+                m_terminal.write( "Dragons Computers may be installed incorrectly" );
 
                 machine.unload();
                 m_machine = null;
@@ -673,7 +673,7 @@ public class Computer
             m_terminal.reset();
             m_terminal.write("Error loading bios.lua" );
             m_terminal.setCursorPos( 0, 1 );
-            m_terminal.write( "ComputerCraft may be installed incorrectly" );
+            m_terminal.write( "Dragons Computers may be installed incorrectly" );
 
             machine.unload();
             m_machine = null;
@@ -724,7 +724,7 @@ public class Computer
                         m_terminal.reset();
                         m_terminal.write( "Error mounting lua/rom" );
                         m_terminal.setCursorPos( 0, 1 );
-                        m_terminal.write( "ComputerCraft may be installed incorrectly" );
+                        m_terminal.write( "Dragons Computers may be installed incorrectly" );
 
                         m_state = State.Running;
                         stopComputer( false );
@@ -738,7 +738,7 @@ public class Computer
                         m_terminal.reset();
                         m_terminal.write( "Error loading bios.lua" );
                         m_terminal.setCursorPos( 0, 1 );
-                        m_terminal.write( "ComputerCraft may be installed incorrectly" );
+                        m_terminal.write( "Dragons Computers may be installed incorrectly" );
 
                         // Init failed, so shutdown
                         m_state = State.Running;
@@ -875,7 +875,7 @@ public class Computer
                         m_terminal.reset();
                         m_terminal.write( "Error resuming bios.lua" );
                         m_terminal.setCursorPos( 0, 1 );
-                        m_terminal.write( "ComputerCraft may be installed incorrectly" );
+                        m_terminal.write( "Dragons Computers may be installed incorrectly" );
 
                         stopComputer( false );
                     }

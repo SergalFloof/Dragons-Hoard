@@ -1,7 +1,6 @@
 package dragonshoard.computers.shared.media.items;
 
 import dragonshoard.computers.DragonsComputers;
-import dragonshoard.computers.api.ComputerCraftAPI;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.media.IMedia;
 import dragonshoard.computers.shared.common.IColouredItem;
@@ -140,7 +139,7 @@ public class ItemDiskLegacy extends Item implements IMedia, IColouredItem
             setDiskID(stack, diskID);
         }
 
-        return ComputerCraftAPI.createSaveDirMount(
+        return DragonsComputers.createSaveDirMount(
             world,
             "computer/disk/" + diskID,
             DragonsComputers.floppySpaceLimit

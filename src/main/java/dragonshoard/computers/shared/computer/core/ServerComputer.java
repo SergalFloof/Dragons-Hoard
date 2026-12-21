@@ -1,7 +1,6 @@
 package dragonshoard.computers.shared.computer.core;
 
 import dragonshoard.computers.DragonsComputers;
-import dragonshoard.computers.api.ComputerCraftAPI;
 import dragonshoard.computers.api.filesystem.IMount;
 import dragonshoard.computers.api.filesystem.IWritableMount;
 import dragonshoard.computers.api.peripheral.IPeripheral;
@@ -306,13 +305,13 @@ public class ServerComputer extends ServerTerminal
     @Override
     public IWritableMount createSaveDirMount(String subPath, long capacity)
     {
-        return ComputerCraftAPI.createSaveDirMount(m_world, subPath, capacity);
+        return DragonsComputers.createSaveDirMount(m_world, subPath, capacity);
     }
 
     @Override
     public IMount createResourceMount(String domain, String subPath)
     {
-        return ComputerCraftAPI.createResourceMount(DragonsComputers.class, domain, subPath);
+        return DragonsComputers.createResourceMount(DragonsComputers.class, domain, subPath);
     }
 
     @Override
@@ -330,7 +329,7 @@ public class ServerComputer extends ServerTerminal
     @Override
     public String getHostString()
     {
-        return "ComputerCraft ${version} (Minecraft "
+        return "Dragons Computers ${version} (Minecraft "
             + SharedConstants.getCurrentVersion().getName() + ")";
     }
 
