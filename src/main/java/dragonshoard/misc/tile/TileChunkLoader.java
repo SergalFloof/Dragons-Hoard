@@ -1,15 +1,23 @@
 package dragonshoard.misc.tile;
 
-import dragonshoard.misc.chunkloader.Owner;
+import dragonshoard.config.Configurations;
 import dragonshoard.misc.chunkloader.Shape;
 import dragonshoard.misc.chunkloader.data.Loader;
 import dragonshoard.misc.chunkloader.data.WorldLoaderList;
+import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
 import dragonshoard.registry.BlockEntitieReg;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
 public class TileChunkLoader extends BlockEntity {
@@ -23,6 +31,11 @@ public class TileChunkLoader extends BlockEntity {
         @Override
         protected void onContentsChanged(int slot) {
             TileChunkLoader.this.setChanged();
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return slot == 0 && ChunkLoaderFuels.get(stack) > 0;
         }
     };
 
@@ -44,8 +57,8 @@ public class TileChunkLoader extends BlockEntity {
 
     private Loader getOrCreateLoader(ServerLevel level) {
         if (loader == null) {
-            loader = WorldLoaderList.get(level)
-                    .getOrCreateLoaderAt(worldPosition);
+        	loader = WorldLoaderList.get(level)
+        	        .getOrCreateLoaderAt(level, worldPosition);
         }
 
         return loader;
@@ -140,5 +153,149 @@ public class TileChunkLoader extends BlockEntity {
         );
 
         setChanged();
+    }
+    
+    public static void serverTick(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            TileChunkLoader tile
+    ) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+
+        Loader loader = tile.getOrCreateLoader(serverLevel);
+
+        boolean requireFuel = Configurations.CHUNKLOADER_REQUIRE_FUEL.get();
+        boolean previousFuelState = loader.hasFuel();
+
+        if (!requireFuel) {
+            loader.setFuelOK(true);
+        } else {
+            int usedFuel = tile.getNumChunks();
+
+            while (tile.remainingFuelTicks < usedFuel
+                    && tile.consumeFuelItem()) {
+                // Keep adding fuel until there is enough for one tick.
+            }
+
+            if (tile.remainingFuelTicks < usedFuel) {
+                tile.remainingFuelTicks = 0;
+                loader.setFuelOK(false);
+            } else {
+                loader.setFuelOK(true);
+            }
+        }
+
+        if (previousFuelState != loader.hasFuel()) {
+            WorldLoaderList.get(serverLevel)
+                    .updateLoaderActiveState(serverLevel, loader);
+        }
+
+        if (requireFuel && loader.isActive()) {
+            tile.remainingFuelTicks -= tile.getNumChunks();
+            tile.setChanged();
+        }
+    }
+
+    private boolean consumeFuelItem() {
+        ItemStack stack = fuelInventory.getStackInSlot(0);
+
+        int fuelTicks = ChunkLoaderFuels.get(stack);
+
+        if (fuelTicks <= 0) {
+            return false;
+        }
+
+        fuelInventory.extractItem(0, 1, false);
+
+        remainingFuelTicks += fuelTicks;
+        currentFuelTicks = fuelTicks;
+
+        setChanged();
+
+        return true;
+    }
+    
+    private LazyOptional<IItemHandler> externalFuelHandler =
+            LazyOptional.of(this::createExternalFuelHandler);
+
+    private IItemHandler createExternalFuelHandler() {
+        return new IItemHandler() {
+
+            @Override
+            public int getSlots() {
+                return fuelInventory.getSlots();
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return fuelInventory.getStackInSlot(slot);
+            }
+
+            @Override
+            public ItemStack insertItem(
+                    int slot,
+                    ItemStack stack,
+                    boolean simulate
+            ) {
+                if (!Configurations.CHUNKLOADER_ALLOW_FUEL_PIPING.get()
+                        || slot != 0
+                        || ChunkLoaderFuels.get(stack) <= 0) {
+                    return stack;
+                }
+
+                return fuelInventory.insertItem(slot, stack, simulate);
+            }
+
+            @Override
+            public ItemStack extractItem(
+                    int slot,
+                    int amount,
+                    boolean simulate
+            ) {
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public int getSlotLimit(int slot) {
+                return fuelInventory.getSlotLimit(slot);
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return Configurations.CHUNKLOADER_ALLOW_FUEL_PIPING.get()
+                        && fuelInventory.isItemValid(slot, stack);
+            }
+        };
+    }
+    
+    @Override
+    public <T> LazyOptional<T> getCapability(
+            Capability<T> capability,
+            Direction side
+    ) {
+        if (capability == ForgeCapabilities.ITEM_HANDLER) {
+            return externalFuelHandler.cast();
+        }
+
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        externalFuelHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        externalFuelHandler = LazyOptional.of(this::createExternalFuelHandler);
+    }
+    
+    public ItemStackHandler getFuelInventory() {
+        return fuelInventory;
     }
 }

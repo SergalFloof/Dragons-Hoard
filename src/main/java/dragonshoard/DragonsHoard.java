@@ -5,6 +5,7 @@ import dragonshoard.computers.DragonsComputers;
 import dragonshoard.config.Configurations;
 import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
 import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
+import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntitieReg;
 import dragonshoard.registry.BlockReg;
@@ -56,6 +57,7 @@ public class DragonsHoard {
      // Core block registrations
         BlockReg.register(modEventBus);
         BlockEntitieReg.register(modEventBus);
+        ChunkLoaderMenus.register(modEventBus);
 
         if (ModList.get().isLoaded("ae2")) {
             AE2.register(modEventBus);

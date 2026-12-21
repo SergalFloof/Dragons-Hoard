@@ -1,11 +1,19 @@
+
 package dragonshoard.misc.block;
 
 import dragonshoard.misc.chunkloader.Owner;
+import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
+import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenu;
 import dragonshoard.misc.tile.TileChunkLoader;
 import dragonshoard.registry.BlockEntitieReg;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -15,6 +23,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.network.NetworkHooks;
 
 public class BlockChunkLoader extends BaseEntityBlock {
 
@@ -28,7 +38,7 @@ public class BlockChunkLoader extends BaseEntityBlock {
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TileChunkLoader(pos, state);
     }
-    
+
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
             Level level,
@@ -44,6 +54,45 @@ public class BlockChunkLoader extends BaseEntityBlock {
                 BlockEntitieReg.CHUNK_LOADER.get(),
                 TileChunkLoader::serverTick
         );
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hit
+    ) {
+        if (!(level.getBlockEntity(pos) instanceof TileChunkLoader tile)) {
+            return InteractionResult.PASS;
+        }
+
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        if (player instanceof ServerPlayer serverPlayer) {
+            NetworkHooks.openScreen(
+                    serverPlayer,
+                    new SimpleMenuProvider(
+                            (containerId, inventory, menuPlayer) ->
+                                    new ChunkLoaderMenu(
+                                            ChunkLoaderMenus.CHUNK_LOADER.get(),
+                                            containerId,
+                                            inventory,
+                                            tile
+                                    ),
+                            Component.translatable(
+                                    state.getBlock().getDescriptionId()
+                            )
+                    ),
+                    buffer -> buffer.writeBlockPos(pos)
+            );
+        }
+
+        return InteractionResult.CONSUME;
     }
 
     @Override
