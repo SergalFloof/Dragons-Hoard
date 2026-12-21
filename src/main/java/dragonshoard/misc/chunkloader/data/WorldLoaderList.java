@@ -79,10 +79,8 @@ public class WorldLoaderList extends SavedData {
 
     public static WorldLoaderList get(ServerLevel level) {
         WorldLoaderList data = level.getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(
-                        WorldLoaderList::new,
-                        WorldLoaderList::load
-                ),
+                WorldLoaderList::load,
+                WorldLoaderList::new,
                 DATA_NAME
         );
 
@@ -215,7 +213,7 @@ public class WorldLoaderList extends SavedData {
         refcounts.put(chunk, count + 1);
 
         if (count == 0) {
-            level.setChunkForced(chunk, true);
+        	level.setChunkForced(chunk.x, chunk.z, true);
         }
     }
 
@@ -230,7 +228,7 @@ public class WorldLoaderList extends SavedData {
 
         if (count <= 1) {
             refcounts.remove(chunk);
-            level.setChunkForced(chunk, false);
+            level.setChunkForced(chunk.x, chunk.z, false);
         } else {
             refcounts.put(chunk, count - 1);
         }
