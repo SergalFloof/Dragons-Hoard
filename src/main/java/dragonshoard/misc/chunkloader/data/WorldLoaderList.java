@@ -159,8 +159,28 @@ public class WorldLoaderList extends SavedData {
         initialized = true;
 
         for (Loader loader : loaders) {
+            if (Configurations.CHUNKLOADER_REQUIRE_ONLINE.get()
+                    && !Owner.SERVER_OWNER_STRING.equals(loader.getOwner())) {
+
+                UUID ownerId = Owner.getGameProfileID(loader.getOwner());
+
+                boolean online = ownerId != null
+                        && level.getServer().getPlayerList().getPlayer(ownerId) != null;
+
+                loader.setOnlineOK(online);
+
+                if (!online && loader.isActive()) {
+                    loader.setActive(false);
+                    setDirty();
+                }
+            }
+
             if (loader.isActive()) {
-            	adjustChunksByOwner(loader.getOwner(), loader.getCoveredChunks().size());
+                adjustChunksByOwner(
+                        loader.getOwner(),
+                        loader.getCoveredChunks().size()
+                );
+
                 for (ChunkPos chunk : loader.getCoveredChunks()) {
                     addChunkReference(level, chunk);
                 }
@@ -407,23 +427,26 @@ public class WorldLoaderList extends SavedData {
         return loader;
     }
     
-    public void onPlayerLogin(UUID uuid) {
-        onPlayerStateChange(uuid, true);
+    public void onPlayerLogin(ServerLevel level, UUID uuid) {
+        onPlayerStateChange(level, uuid, true);
     }
 
-    public void onPlayerLogout(UUID uuid) {
-        onPlayerStateChange(uuid, false);
+    public void onPlayerLogout(ServerLevel level, UUID uuid) {
+        onPlayerStateChange(level, uuid, false);
     }
 
-    private void onPlayerStateChange(UUID uuid, boolean online) {
+    private void onPlayerStateChange(
+            ServerLevel level,
+            UUID uuid,
+            boolean online
+    ) {
         for (Loader loader : loaders) {
             UUID ownerId = Owner.getGameProfileID(loader.getOwner());
 
-            if (uuid.equals(ownerId)) {
-                if (loader.isOnline() != online) {
-                    loader.setOnlineOK(online);
-                    setDirty();
-                }
+            if (uuid.equals(ownerId) && loader.isOnline() != online) {
+                loader.setOnlineOK(online);
+                updateLoaderActiveState(level, loader);
+                setDirty();
             }
         }
     }
@@ -486,18 +509,14 @@ public class WorldLoaderList extends SavedData {
     ) {
         initialize(level);
 
-        boolean wasActive = loader.isActive();
-
-        if (wasActive) {
+        if (loader.isActive()) {
             deactivateLoader(level, loader);
         }
 
         loader.setCoveredChunks(chunks);
         setDirty();
 
-        if (wasActive) {
-            updateLoaderActiveState(level, loader);
-        }
+        updateLoaderActiveState(level, loader);
     }
     
 }

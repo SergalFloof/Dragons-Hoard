@@ -26,6 +26,7 @@ public class TileChunkLoader extends BlockEntity {
     
     private int radius = 0;
     private Shape shape = Shape.SQUARE;
+    public static final int MAX_RADIUS = 4;
     
     private final ItemStackHandler fuelInventory = new ItemStackHandler(1) {
         @Override
@@ -85,7 +86,7 @@ public class TileChunkLoader extends BlockEntity {
     }
 
     public void setRadius(int radius) {
-        this.radius = Math.max(0, radius);
+        this.radius = Math.max(0, Math.min(MAX_RADIUS, radius));
         updateShape();
     }
 
@@ -117,7 +118,10 @@ public class TileChunkLoader extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
 
-        radius = Math.max(0, tag.getInt("radius"));
+        radius = Math.max(
+                0,
+                Math.min(MAX_RADIUS, tag.getInt("radius"))
+        );
 
         int shapeIndex = tag.getInt("shape");
         Shape[] shapes = Shape.values();

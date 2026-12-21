@@ -3,11 +3,14 @@ package dragonshoard.misc.chunkloader.client;
 
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenu;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderMenu> {
+
+    private Button shapeButton;
 
     public ChunkLoaderScreen(
             ChunkLoaderMenu menu,
@@ -19,6 +22,51 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderMenu> 
         this.imageWidth = 176;
         this.imageHeight = 166;
         this.inventoryLabelY = 72;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+
+        addRenderableWidget(Button.builder(
+                Component.literal("-"),
+                button -> minecraft.gameMode.handleInventoryButtonClick(
+                        menu.containerId,
+                        ChunkLoaderMenu.BUTTON_RADIUS_DOWN
+                )
+        ).bounds(leftPos + 28, topPos + 55, 20, 18).build());
+
+        addRenderableWidget(Button.builder(
+                Component.literal("+"),
+                button -> minecraft.gameMode.handleInventoryButtonClick(
+                        menu.containerId,
+                        ChunkLoaderMenu.BUTTON_RADIUS_UP
+                )
+        ).bounds(leftPos + 55, topPos + 55, 20, 18).build());
+
+        shapeButton = addRenderableWidget(Button.builder(
+                Component.translatable(menu.getShape().getTranslationKey()),
+                button -> minecraft.gameMode.handleInventoryButtonClick(
+                        menu.containerId,
+                        ChunkLoaderMenu.BUTTON_SHAPE_NEXT
+                )
+        ).bounds(leftPos + 95, topPos + 55, 68, 18).build());
+    }
+
+    @Override
+    public void render(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY,
+            float partialTick
+    ) {
+        shapeButton.setMessage(
+                Component.translatable(menu.getShape().getTranslationKey())
+        );
+
+        renderBackground(graphics);
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override
@@ -84,9 +132,31 @@ public class ChunkLoaderScreen extends AbstractContainerScreen<ChunkLoaderMenu> 
 
         graphics.drawString(
                 font,
-                Component.translatable("container.dragons_hoard.chunk_loader.fuel"),
+                Component.translatable(
+                        "container.dragons_hoard.chunk_loader.fuel"
+                ),
                 80,
                 20,
+                0x404040,
+                false
+        );
+
+        graphics.drawString(
+                font,
+                Component.translatable(
+                        "container.dragons_hoard.chunk_loader.radius"
+                ),
+                8,
+                60,
+                0x404040,
+                false
+        );
+
+        graphics.drawString(
+                font,
+                Integer.toString(menu.getRadius()),
+                80,
+                60,
                 0x404040,
                 false
         );

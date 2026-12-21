@@ -258,5 +258,11 @@
   "item.dragons_hoard.octuple_super_piston_base": "Octuple Super Piston",
   "item.dragons_hoard.octuple_super_sticky_piston_base": "Octuple Super Sticky Piston",
 
-  "itemGroup.dragons_hoard.pistons": "Pistons"
+  "itemGroup.dragons_hoard.pistons": "Pistons",
+  
+  "container.dragons_hoard.chunk_loader.fuel": "Fuel",
+"container.dragons_hoard.chunk_loader.radius": "Radius",
+"gui.dimanchor.shape.square": "Square",
+"gui.dimanchor.shape.lineX": "Line X",
+"gui.dimanchor.shape.lineZ": "Line Z"
 }
