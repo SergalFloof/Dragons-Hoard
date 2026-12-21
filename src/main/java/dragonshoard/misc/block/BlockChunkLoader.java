@@ -2,12 +2,15 @@
 package dragonshoard.misc.block;
 
 import dragonshoard.misc.chunkloader.Owner;
+import dragonshoard.misc.chunkloader.data.Loader;
+import dragonshoard.misc.chunkloader.data.WorldLoaderList;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenu;
 import dragonshoard.misc.tile.TileChunkLoader;
 import dragonshoard.registry.BlockEntitieReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -118,5 +121,28 @@ public class BlockChunkLoader extends BaseEntityBlock {
                 : Owner.NON_PLAYER_STRING;
 
         tile.onPlaced(owner);
+    }
+    
+    @Override
+    public void onRemove(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            BlockState newState,
+            boolean isMoving
+    ) {
+        if (!state.is(newState.getBlock())
+                && level instanceof ServerLevel serverLevel
+                && level.getBlockEntity(pos) instanceof TileChunkLoader tile) {
+
+            Loader loader = tile.getLoader();
+
+            if (loader != null && loader.isAdded()) {
+                WorldLoaderList.get(serverLevel)
+                        .delayRemoveLoader(serverLevel, loader);
+            }
+        }
+
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 }
