@@ -1,0 +1,59 @@
+{
+  "parent": "dragons_computers:block/disk_drive_empty",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "dragons_computers:item/wireless_modem"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "dragons_computers:item/monitor"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "dragons_computers:item/printer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "dragons_computers:item/advanced_monitor"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "dragons_computers:item/speaker"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "dragons_computers:item/rfid_reader"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "dragons_computers:item/rfid_writer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "dragons_computers:item/magnetic_reader"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "dragons_computers:item/lan_nic"
+    }
+  ]
+}

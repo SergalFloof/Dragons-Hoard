@@ -116,7 +116,7 @@ public class TilePrinter extends TilePeripheralBase
                         inventory,
                         this
                     ),
-                Component.translatable("gui.computercraft.printer")
+                Component.translatable("gui.dragons_computers.printer")
             );
 
             NetworkHooks.openScreen(

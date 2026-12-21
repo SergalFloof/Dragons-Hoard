@@ -23,7 +23,7 @@ import java.util.Set;
 public class WidgetTerminal extends Widget
 {
     private static final ResourceLocation BACKGROUND =
-        new ResourceLocation("computercraft", "textures/gui/term_background.png");
+        new ResourceLocation("dragons_computers", "textures/gui/term_background.png");
 
     private static final float TERMINATE_TIME = 0.5f;
 

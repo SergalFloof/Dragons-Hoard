@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " T ",
+        "SIS",
+        "SRS"
+    ],
+    "key": {
+        "T": { "item": "minecraft:redstone_torch" },
+        "S": { "item": "minecraft:stone" },
+        "I": { "item": "minecraft:iron_ingot" },
+        "R": { "item": "minecraft:redstone" }
+    },
+    "result": {
+        "item": "dragons_computers:peripheral",
+        "count": 1,
+        "nbt": { "Damage": 6, "CustomModelData": 6 }
+    }
+}

@@ -18,7 +18,7 @@ public interface IPocketUpgrade
 {
 
     /**
-     * Gets a unique identifier representing this type of turtle upgrade. eg: "computercraft:wireless_modem" or
+     * Gets a unique identifier representing this type of turtle upgrade. eg: "dragons_computers:wireless_modem" or
      * "my_mod:my_upgrade".
      *
      * You should use a unique resource domain to ensure this upgrade is uniquely identified. The upgrade will fail

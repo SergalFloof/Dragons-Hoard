@@ -119,14 +119,14 @@ public class ComputerCraftProxyClient extends ComputerCraftProxyCommon
         {
             ItemProperties.register(
                 ItemRegistration.PRINTOUT.get(),
-                new ResourceLocation("computercraft", "type"),
+                new ResourceLocation("dragons_computers", "type"),
                 (stack, level, entity, seed) ->
                     ItemPrintout.getType(stack).ordinal()
             );
 
             ItemProperties.register(
                 ItemRegistration.POCKET_COMPUTER.get(),
-                new ResourceLocation("computercraft", "advanced"),
+                new ResourceLocation("dragons_computers", "advanced"),
                 (stack, level, entity, seed) ->
                     stack.getDamageValue() == 1 ? 1.0F : 0.0F
             );

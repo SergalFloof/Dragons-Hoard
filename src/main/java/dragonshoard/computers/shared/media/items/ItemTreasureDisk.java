@@ -139,7 +139,7 @@ public class ItemTreasureDisk extends Item implements IMedia
     {
         return ComputerCraft.createResourceMount(
             ComputerCraft.class,
-            "computercraft",
+            "dragons_computers",
             "lua/treasure"
         );
     }

@@ -20,7 +20,7 @@ import org.lwjgl.glfw.GLFW;
 public class GuiPrintout extends AbstractContainerScreen<ContainerHeldItem>
 {
     private static final ResourceLocation BACKGROUND =
-        new ResourceLocation("computercraft", "textures/gui/printout.png");
+        new ResourceLocation("dragons_computers", "textures/gui/printout.png");
 
     private static final int PRINT_WIDTH = 172;
     private static final int PRINT_HEIGHT = 209;

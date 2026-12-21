@@ -28,8 +28,8 @@ public class PocketModem implements IPocketUpgrade
     public ResourceLocation getUpgradeID()
     {
         return m_advanced
-        	? new ResourceLocation("computercraft", "advanced_modem")
-            : new ResourceLocation("computercraft", "wireless_modem");
+        	? new ResourceLocation("dragons_computers", "advanced_modem")
+            : new ResourceLocation("dragons_computers", "wireless_modem");
     }
 
     @Nonnull
@@ -37,8 +37,8 @@ public class PocketModem implements IPocketUpgrade
     public String getUnlocalisedAdjective()
     {
         return m_advanced
-            ? "upgrade.computercraft:advanced_modem.adjective"
-            : "upgrade.computercraft:wireless_modem.adjective";
+            ? "upgrade.dragons_computers.advanced_modem.adjective"
+            : "upgrade.dragons_computers.wireless_modem.adjective";
     }
 
     @Nonnull

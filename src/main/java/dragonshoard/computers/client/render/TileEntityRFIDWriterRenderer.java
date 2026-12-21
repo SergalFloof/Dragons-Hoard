@@ -68,7 +68,7 @@ public class TileEntityRFIDWriterRenderer
     private static ResourceLocation texture(String name)
     {
         return new ResourceLocation(
-            "computercraft",
+            "dragons_computers",
             "textures/block/" + name + ".png"
         );
     }

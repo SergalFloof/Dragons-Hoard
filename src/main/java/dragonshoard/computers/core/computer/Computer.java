@@ -459,7 +459,7 @@ public class Computer
             m_fileSystem = new FileSystem("hdd", rootMount);
             if( s_romMount == null )
             {
-                s_romMount = m_environment.createResourceMount( "computercraft", "lua/rom" );
+                s_romMount = m_environment.createResourceMount( "dragons_computers", "lua/rom" );
             }
             if( s_romMount != null )
             {
@@ -636,7 +636,7 @@ public class Computer
         InputStream biosStream;
         try
         {
-            biosStream = m_environment.createResourceFile( "computercraft", "lua/bios.lua" );
+            biosStream = m_environment.createResourceFile( "dragons_computers", "lua/bios.lua" );
         }
         catch( Exception e )
         {

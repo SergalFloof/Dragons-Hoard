@@ -59,8 +59,8 @@ import java.util.Map;
 
 public class ComputerCraft
 {
-    public static final String MOD_ID = "computercraft";
-    public static final String LOWER_ID = "computercraft";
+    public static final String MOD_ID = "dragons_computers";
+    public static final String LOWER_ID = "dragons_computers";
 
     public static final int diskDriveGUIID = 100;
     public static final int computerGUIID = 101;

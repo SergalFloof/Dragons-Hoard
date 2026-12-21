@@ -24,14 +24,14 @@ public class PocketSpeaker implements IPocketUpgrade
     @Override
     public ResourceLocation getUpgradeID()
     {
-        return new ResourceLocation("computercraft", "speaker");
+        return new ResourceLocation("dragons_computers", "speaker");
     }
 
     @Nonnull
     @Override
     public String getUnlocalisedAdjective()
     {
-        return "upgrade.computercraft:speaker.adjective";
+        return "upgrade.dragons_computers.speaker.adjective";
     }
 
     @Nonnull

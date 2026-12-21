@@ -1,0 +1,26 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "#R#",
+        "#D#"
+    ],
+    "key": {
+        "#": {
+            "item": "minecraft:stone"
+        },
+        "R": {
+            "item": "minecraft:redstone"
+        },
+        "D": {
+            "item": "minecraft:black_dye"
+        }
+    },
+    "result": {
+        "item": "dragons_computers:peripheral",
+        "nbt": {
+            "Damage": 3,
+            "CustomModelData": 3
+        }
+    }
+}

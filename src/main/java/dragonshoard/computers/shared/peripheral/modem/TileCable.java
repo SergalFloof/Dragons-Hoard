@@ -725,7 +725,7 @@ public class TileCable extends TileModemBase
         {
             player.displayClientMessage(
                 Component.translatable(
-                    "gui.computercraft:wired_modem.peripheral_disconnected",
+                    "gui.dragons_computers:wired_modem.peripheral_disconnected",
                     previousName
                 ),
                 true
@@ -736,7 +736,7 @@ public class TileCable extends TileModemBase
         {
             player.displayClientMessage(
                 Component.translatable(
-                    "gui.computercraft:wired_modem.peripheral_connected",
+                    "gui.dragons_computers:wired_modem.peripheral_connected",
                     currentName
                 ),
                 true
