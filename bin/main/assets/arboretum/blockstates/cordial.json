@@ -1,0 +1,13 @@
+{
+    "forge_marker": 1,
+    "variants": {
+        "inventory": {
+            "model": "forge:forgebucket",
+            "textures": {
+                "base": "arboretum:item/glassware/cordial.glass",
+                "fluid": "arboretum:item/glassware/cordial.contents"
+            },
+            "transform": "forge:default-item"
+        }
+    }
+}

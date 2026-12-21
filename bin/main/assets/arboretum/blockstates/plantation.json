@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": { "model": "arboretum:plantation" },
+		"facing=east": { "model": "arboretum:plantation", "y": 90 },
+		"facing=south": { "model": "arboretum:plantation", "y": 180 },
+		"facing=west": { "model": "arboretum:plantation", "y": -90 }
+	}
+}

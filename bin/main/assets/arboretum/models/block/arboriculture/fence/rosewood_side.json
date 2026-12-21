@@ -1,0 +1,7 @@
+{
+  "parent": "arboretum:block/arboriculture/fence_side",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.rosewood",
+    "texture": "arboretum:block/wood/planks.rosewood"
+  }
+}

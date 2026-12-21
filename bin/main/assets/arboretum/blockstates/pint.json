@@ -1,0 +1,13 @@
+{
+    "forge_marker": 1,
+    "variants": {
+        "inventory": {
+            "model": "forge:forgebucket",
+            "textures": {
+                "base": "arboretum:item/glassware/pint.glass",
+                "fluid": "arboretum:item/glassware/pint.contents"
+            },
+            "transform": "forge:default-item"
+        }
+    }
+}

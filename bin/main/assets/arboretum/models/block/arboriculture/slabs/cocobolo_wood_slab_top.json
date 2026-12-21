@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.cocobolo",
+    "side": "arboretum:block/wood/planks.cocobolo",
+    "top": "arboretum:block/wood/planks.cocobolo",
+    "bottom": "arboretum:block/wood/planks.cocobolo"
+  }
+}

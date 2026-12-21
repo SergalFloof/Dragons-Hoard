@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arboretum:block/arboriculture/log/brazilwood"
+    },
+    "axis=z": {
+      "model": "arboretum:block/arboriculture/log/brazilwood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "arboretum:block/arboriculture/log/brazilwood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

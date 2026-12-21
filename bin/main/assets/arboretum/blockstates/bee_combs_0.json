@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "type=honey": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=cocoa": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=simmering": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=stringy": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=frozen": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=dripping": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=silky": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=parched": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=mysterious": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=irradiated": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=powdery": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=reddened": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=darkened": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=omega": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=wheaten": {
+      "model": "arboretum:block/bee_combs"
+    },
+    "type=mossy": {
+      "model": "arboretum:block/bee_combs"
+    }
+  }
+}

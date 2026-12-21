@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.zebrawood",
+    "bottom": "arboretum:block/wood/planks.zebrawood",
+    "top": "arboretum:block/wood/planks.zebrawood",
+    "side": "arboretum:block/wood/planks.zebrawood"
+  }
+}

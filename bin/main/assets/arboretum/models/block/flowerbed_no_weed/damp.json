@@ -1,0 +1,7 @@
+{
+  "parent": "arboretum:block/soil",
+  "textures": {
+    "top": "arboretum:block/soil/flowerbed.neutral.damp.2",
+    "side": "arboretum:block/soil/flowerbed.neutral.damp.1"
+  }
+}

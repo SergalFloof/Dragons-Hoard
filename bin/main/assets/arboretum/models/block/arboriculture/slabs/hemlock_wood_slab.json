@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.hemlock",
+    "side": "arboretum:block/wood/planks.hemlock",
+    "top": "arboretum:block/wood/planks.hemlock",
+    "bottom": "arboretum:block/wood/planks.hemlock"
+  }
+}

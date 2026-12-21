@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arboretum:item/glassware/beermug"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:glassware": 0
+      },
+      "model": "arboretum:item/glassware/beermug"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 1
+      },
+      "model": "arboretum:item/glassware/pint"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 2
+      },
+      "model": "arboretum:item/glassware/snifter"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 3
+      },
+      "model": "arboretum:item/glassware/flute"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 4
+      },
+      "model": "arboretum:item/glassware/cocktail"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 5
+      },
+      "model": "arboretum:item/glassware/cordial"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 6
+      },
+      "model": "arboretum:item/glassware/collins"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 7
+      },
+      "model": "arboretum:item/glassware/highball"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 8
+      },
+      "model": "arboretum:item/glassware/hurricane"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 9
+      },
+      "model": "arboretum:item/glassware/margarita"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 10
+      },
+      "model": "arboretum:item/glassware/oldfashioned"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 11
+      },
+      "model": "arboretum:item/glassware/wine"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 12
+      },
+      "model": "arboretum:item/glassware/shot"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 13
+      },
+      "model": "arboretum:item/glassware/sherry"
+    },
+    {
+      "predicate": {
+        "arboretum:glassware": 14
+      },
+      "model": "arboretum:item/glassware/coupe"
+    }
+  ]
+}

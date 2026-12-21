@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "arboretum:block/logs/legacy/papaya_trunk",
+    "side": "arboretum:block/logs/legacy/papaya_bark"
+  }
+}

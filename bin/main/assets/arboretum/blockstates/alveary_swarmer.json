@@ -1,0 +1,6 @@
+{
+    "variants": {
+		"state=on": { "model": "arboretum:block/apiculture/alveary_swarmer_on" },
+		"state=off": { "model": "arboretum:block/apiculture/alveary_swarmer_off" }
+	}
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "meta=plain": {
+      "model": "arboretum:ffarm"
+    },
+    "meta=band": {
+      "model": "arboretum:ffarm"
+    },
+    "meta=gearbox": {
+      "model": "arboretum:ffarm"
+    },
+    "meta=hatch": {
+      "model": "arboretum:ffarm"
+    },
+    "meta=valve": {
+      "model": "arboretum:ffarm"
+    },
+    "meta=control": {
+      "model": "arboretum:ffarm"
+    }
+  }
+}

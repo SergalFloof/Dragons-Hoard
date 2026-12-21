@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arboretum:item/misc/sawdust"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:misc_variant": 0.5
+      },
+      "model": "arboretum:item/misc/bark"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 1.5
+      },
+      "model": "arboretum:item/misc/proven_gear"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 2.5
+      },
+      "model": "arboretum:item/misc/yeast"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 3.5
+      },
+      "model": "arboretum:item/misc/wood_wax"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 4.5
+      },
+      "model": "arboretum:item/misc/yeast_lager"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 5.5
+      },
+      "model": "arboretum:item/misc/grain_wheat"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 6.5
+      },
+      "model": "arboretum:item/misc/grain_barley"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 7.5
+      },
+      "model": "arboretum:item/misc/grain_rye"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 8.5
+      },
+      "model": "arboretum:item/misc/grain_corn"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 9.5
+      },
+      "model": "arboretum:item/misc/grain_roasted"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 10.5
+      },
+      "model": "arboretum:item/misc/glass_fitting"
+    }
+  ]
+}

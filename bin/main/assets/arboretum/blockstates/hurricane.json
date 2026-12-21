@@ -1,0 +1,13 @@
+{
+    "forge_marker": 1,
+    "variants": {
+        "inventory": {
+            "model": "forge:forgebucket",
+            "textures": {
+                "base": "arboretum:item/glassware/hurricane.glass",
+                "fluid": "arboretum:item/glassware/hurricane.contents"
+            },
+            "transform": "forge:default-item"
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "arboretum:block/arboriculture/fence_post",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.greenheart",
+    "texture": "arboretum:block/wood/planks.greenheart"
+  }
+}

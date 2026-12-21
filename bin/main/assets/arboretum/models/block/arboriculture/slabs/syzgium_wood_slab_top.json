@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.syzgium",
+    "side": "arboretum:block/wood/planks.syzgium",
+    "top": "arboretum:block/wood/planks.syzgium",
+    "bottom": "arboretum:block/wood/planks.syzgium"
+  }
+}

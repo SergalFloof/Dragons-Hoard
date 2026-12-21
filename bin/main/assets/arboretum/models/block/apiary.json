@@ -1,0 +1,12 @@
+{
+    "parent": "block/cube",
+    "textures": {
+        "particle": "arboretum:block/apiary.4",
+        "down": "arboretum:block/apiary.0",
+        "up": "arboretum:block/apiary.1",
+        "north": "arboretum:block/apiary.2",
+        "east": "arboretum:block/apiary.4",
+        "south": "arboretum:block/apiary.4",
+        "west": "arboretum:block/apiary.4"
+    }
+}

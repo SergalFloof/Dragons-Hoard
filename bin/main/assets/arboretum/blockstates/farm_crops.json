@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": { "model": "arboretum:farm_crops" },
+		"facing=east": { "model": "arboretum:farm_crops", "y": 90 },
+		"facing=south": { "model": "arboretum:farm_crops", "y": 180 },
+		"facing=west": { "model": "arboretum:farm_crops", "y": -90 }
+	}
+}

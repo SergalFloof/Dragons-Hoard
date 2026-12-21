@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.mahoe",
+    "bottom": "arboretum:block/wood/planks.mahoe",
+    "top": "arboretum:block/wood/planks.mahoe",
+    "side": "arboretum:block/wood/planks.mahoe"
+  }
+}

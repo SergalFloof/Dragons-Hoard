@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "machine_type=0": {
+      "model": "arboretum:block/lab_machine"
+    },
+    "machine_type=1": {
+      "model": "arboretum:block/analyser"
+    },
+    "machine_type=2": {
+      "model": "arboretum:block/incubator"
+    },
+    "machine_type=3": {
+      "model": "arboretum:block/genepool"
+    },
+    "machine_type=4": {
+      "model": "arboretum:block/acclimatiser"
+    }
+  }
+}

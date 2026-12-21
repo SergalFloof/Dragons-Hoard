@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arboretum:block/arboriculture/log/locust"
+    },
+    "axis=z": {
+      "model": "arboretum:block/arboriculture/log/locust",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "arboretum:block/arboriculture/log/locust",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

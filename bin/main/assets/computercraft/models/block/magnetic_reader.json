@@ -1,0 +1,22 @@
+{
+  "textures": {
+    "particle": "computercraft:block/magnetic_reader_side0",
+    "front": "computercraft:block/magnetic_reader_side0",
+    "side": "computercraft:block/magnetic_reader_side0",
+    "top": "computercraft:block/magnetic_reader_top0"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": { "texture": "#side" },
+        "up": { "texture": "#top" },
+        "north": { "texture": "#front" },
+        "south": { "texture": "#side" },
+        "west": { "texture": "#side" },
+        "east": { "texture": "#side" }
+      }
+    }
+  ]
+}

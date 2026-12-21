@@ -1,0 +1,6 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "arboretum:item/broken_bronze_pickaxe"
+    }
+}

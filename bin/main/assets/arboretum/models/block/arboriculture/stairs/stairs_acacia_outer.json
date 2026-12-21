@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.acacia",
+    "bottom": "arboretum:block/wood/planks.acacia",
+    "top": "arboretum:block/wood/planks.acacia",
+    "side": "arboretum:block/wood/planks.acacia"
+  }
+}

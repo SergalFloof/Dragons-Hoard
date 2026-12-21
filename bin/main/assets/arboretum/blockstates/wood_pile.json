@@ -1,0 +1,52 @@
+{
+    "variants": {
+        "active=false,age=0": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=1": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=2": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=3": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=4": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=5": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=6": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=false,age=7": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=0": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=1": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=2": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=3": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=4": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=5": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=6": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "active=true,age=7": {
+            "model": "arboretum:block/wood_pile"
+        }
+    }
+}

@@ -1,0 +1,452 @@
+{
+  "elements": [
+    {
+      "from": [
+        0.5,
+        14,
+        1
+      ],
+      "to": [
+        7.5,
+        14.001,
+        13.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            7,
+            13
+          ],
+          "texture": "#butterfly"
+        },
+        "up": {
+          "uv": [
+            9,
+            0,
+            16,
+            13
+          ],
+          "texture": "#butterfly",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        14,
+        1
+      ],
+      "to": [
+        15.5,
+        14.001,
+        13.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            9,
+            0,
+            16,
+            13
+          ],
+          "texture": "#butterfly"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            7,
+            13
+          ],
+          "texture": "#butterfly",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [
+        7.3123,
+        13,
+        3.5
+      ],
+      "to": [
+        8.3123,
+        14,
+        9.5
+      ],
+      "rotation": {
+        "origin": [
+          7.3125,
+          14,
+          3.5
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            7,
+            8,
+            13
+          ],
+          "texture": "#butterfly"
+        },
+        "up": {
+          "uv": [
+            8,
+            7,
+            9,
+            13
+          ],
+          "texture": "#butterfly"
+        },
+        "north": {
+          "uv": [
+            7,
+            13,
+            8,
+            14
+          ],
+          "texture": "#butterfly"
+        },
+        "south": {
+          "uv": [
+            14,
+            13,
+            15,
+            14
+          ],
+          "texture": "#butterfly"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            7,
+            14
+          ],
+          "texture": "#butterfly"
+        },
+        "east": {
+          "uv": [
+            8,
+            13,
+            14,
+            14
+          ],
+          "texture": "#butterfly"
+        }
+      }
+    },
+    {
+      "from": [
+        6.9,
+        14,
+        3
+      ],
+      "to": [
+        7.9,
+        15,
+        4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            12,
+            15,
+            11,
+            14
+          ],
+          "texture": "#butterfly"
+        },
+        "up": {
+          "uv": [
+            12,
+            14,
+            13,
+            15
+          ],
+          "texture": "#butterfly"
+        },
+        "north": {
+          "uv": [
+            11,
+            15,
+            12,
+            16
+          ],
+          "texture": "#butterfly"
+        },
+        "south": {
+          "uv": [
+            13,
+            15,
+            14,
+            16
+          ],
+          "texture": "#butterfly"
+        },
+        "west": {
+          "uv": [
+            12,
+            15,
+            13,
+            16
+          ],
+          "texture": "#butterfly"
+        },
+        "east": {
+          "uv": [
+            10,
+            15,
+            11,
+            16
+          ],
+          "texture": "#butterfly"
+        }
+      }
+    },
+    {
+      "from": [
+        8.099999,
+        14,
+        2.9375
+      ],
+      "to": [
+        9.099999,
+        15,
+        3.9375
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            14,
+            4,
+            15
+          ],
+          "texture": "#butterfly"
+        },
+        "up": {
+          "uv": [
+            4,
+            14,
+            5,
+            15
+          ],
+          "texture": "#butterfly"
+        },
+        "north": {
+          "uv": [
+            3,
+            15,
+            4,
+            16
+          ],
+          "texture": "#butterfly"
+        },
+        "south": {
+          "uv": [
+            5,
+            15,
+            6,
+            16
+          ],
+          "texture": "#butterfly"
+        },
+        "west": {
+          "uv": [
+            4,
+            15,
+            5,
+            16
+          ],
+          "texture": "#butterfly"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            3,
+            16
+          ],
+          "texture": "#butterfly"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        -2.65,
+        2.46
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        -2.65,
+        2.46
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        21,
+        0,
+        0
+      ],
+      "translation": [
+        -0.25,
+        -0.76,
+        0.76
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        21,
+        0,
+        0
+      ],
+      "translation": [
+        -0.25,
+        -0.76,
+        0.76
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        90,
+        0,
+        3
+      ],
+      "translation": [
+        0.4,
+        -1.053,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "head": {
+      "translation": [
+        0,
+        2.5,
+        0
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        -180
+      ],
+      "translation": [
+        0,
+        0,
+        6.2608
+      ]
+    }
+  },
+  "loader": "dragons_hoard:butterfly",
+  "textures": {
+    "butterfly": "arboretum:item/butterflies/lepi_brimstone",
+    "species_camberwell_beauty": "arboretum:item/butterflies/camberwell_beauty",
+    "species_crimson_rose": "arboretum:item/butterflies/crimson_rose",
+    "species_gatekeeper": "arboretum:item/butterflies/gatekeeper",
+    "species_golden_birdwing": "arboretum:item/butterflies/golden_birdwing",
+    "species_kaiser_i_hind": "arboretum:item/butterflies/kaiser_i_hind",
+    "species_lepi_aurora": "arboretum:item/butterflies/lepi_aurora",
+    "species_lepi_batesia": "arboretum:item/butterflies/lepi_batesia",
+    "species_lepi_black_swallow": "arboretum:item/butterflies/lepi_black_swallow",
+    "species_lepi_blue_duke": "arboretum:item/butterflies/lepi_blue_duke",
+    "species_lepi_blue_wing": "arboretum:item/butterflies/lepi_blue_wing",
+    "species_lepi_brimstone": "arboretum:item/butterflies/lepi_brimstone",
+    "species_lepi_cabbage_white": "arboretum:item/butterflies/lepi_cabbage_white",
+    "species_lepi_citrus_swallow": "arboretum:item/butterflies/lepi_citrus_swallow",
+    "species_lepi_comma": "arboretum:item/butterflies/lepi_comma",
+    "species_lepi_cspeckled_wood": "arboretum:item/butterflies/lepi_cspeckled_wood",
+    "species_lepi_diana_frit": "arboretum:item/butterflies/lepi_diana_frit",
+    "species_lepi_emerald_peacock": "arboretum:item/butterflies/lepi_emerald_peacock",
+    "species_lepi_glasswing": "arboretum:item/butterflies/lepi_glasswing",
+    "species_lepi_glassy_tiger": "arboretum:item/butterflies/lepi_glassy_tiger",
+    "species_lepi_gozora_azure": "arboretum:item/butterflies/lepi_gozora_azure",
+    "species_lepi_llacewing": "arboretum:item/butterflies/lepi_llacewing",
+    "species_lepi_malachite": "arboretum:item/butterflies/lepi_malachite",
+    "species_lepi_mblue_morpho": "arboretum:item/butterflies/lepi_mblue_morpho",
+    "species_lepi_monarch": "arboretum:item/butterflies/lepi_monarch",
+    "species_lepi_mspeckled_wood": "arboretum:item/butterflies/lepi_mspeckled_wood",
+    "species_lepi_palaeno_sulphur": "arboretum:item/butterflies/lepi_palaeno_sulphur",
+    "species_lepi_pblue_morpho": "arboretum:item/butterflies/lepi_pblue_morpho",
+    "species_lepi_postillion": "arboretum:item/butterflies/lepi_postillion",
+    "species_lepi_postman": "arboretum:item/butterflies/lepi_postman",
+    "species_lepi_rblue_morpho": "arboretum:item/butterflies/lepi_rblue_morpho",
+    "species_lepi_reseda": "arboretum:item/butterflies/lepi_reseda",
+    "species_lepi_speckled_wood": "arboretum:item/butterflies/lepi_speckled_wood",
+    "species_lepi_spicebush": "arboretum:item/butterflies/lepi_spicebush",
+    "species_lepi_spring_azure": "arboretum:item/butterflies/lepi_spring_azure",
+    "species_lepi_thoas_swallow": "arboretum:item/butterflies/lepi_thoas_swallow",
+    "species_lepi_zebra_swallow": "arboretum:item/butterflies/lepi_zebra_swallow",
+    "species_marbled_white": "arboretum:item/butterflies/marbled_white",
+    "species_marsh_fritillary": "arboretum:item/butterflies/marsh_fritillary",
+    "species_meadow_brown": "arboretum:item/butterflies/meadow_brown",
+    "species_monarch": "arboretum:item/butterflies/monarch",
+    "species_moth_atlas": "arboretum:item/butterflies/moth_atlas",
+    "species_moth_bombyx_mori": "arboretum:item/butterflies/moth_bombyx_mori",
+    "species_moth_brimstone": "arboretum:item/butterflies/moth_brimstone",
+    "species_moth_latticed_heath": "arboretum:item/butterflies/moth_latticed_heath",
+    "species_painted_lady": "arboretum:item/butterflies/painted_lady",
+    "species_peacock": "arboretum:item/butterflies/peacock",
+    "species_pearl_bordered_fritillary": "arboretum:item/butterflies/pearl_bordered_fritillary",
+    "species_purple_emperor": "arboretum:item/butterflies/purple_emperor",
+    "species_queen_of_spain_fritillary": "arboretum:item/butterflies/queen_of_spain_fritillary",
+    "species_red_admiral": "arboretum:item/butterflies/red_admiral",
+    "species_ringlet": "arboretum:item/butterflies/ringlet",
+    "species_scotch_angus": "arboretum:item/butterflies/scotch_angus",
+    "species_small_heath": "arboretum:item/butterflies/small_heath",
+    "species_small_tortoiseshell": "arboretum:item/butterflies/small_tortoiseshell",
+    "species_speckled_wood": "arboretum:item/butterflies/speckled_wood",
+    "species_wall": "arboretum:item/butterflies/wall",
+    "species_white_admiral": "arboretum:item/butterflies/white_admiral"
+  }
+}

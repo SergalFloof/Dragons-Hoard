@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.rosewood",
+    "side": "arboretum:block/wood/planks.rosewood",
+    "top": "arboretum:block/wood/planks.rosewood",
+    "bottom": "arboretum:block/wood/planks.rosewood"
+  }
+}

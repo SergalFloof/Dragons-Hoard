@@ -1,0 +1,6 @@
+{
+  "parent": "arboretum:block/genetics_machine_base",
+  "textures": {
+    "all": "arboretum:block/polymeriser"
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "parent": "arboretum:block/apiculture/alveary_plain_normal",
+    "textures": {
+        "particle": "arboretum:block/apiculture/alveary.stabiliser",
+        "down": "arboretum:block/apiculture/alveary.bottom",
+        "up": "arboretum:block/apiculture/alveary.bottom",
+        "north": "arboretum:block/apiculture/alveary.stabiliser",
+        "east": "arboretum:block/apiculture/alveary.stabiliser",
+        "south": "arboretum:block/apiculture/alveary.stabiliser",
+        "west": "arboretum:block/apiculture/alveary.stabiliser"
+    }
+}

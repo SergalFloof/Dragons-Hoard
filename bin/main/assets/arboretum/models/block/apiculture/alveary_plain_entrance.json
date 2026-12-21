@@ -1,0 +1,10 @@
+{
+    "parent": "arboretum:block/apiculture/alveary_plain_normal",
+    "textures": {
+        "particle": "arboretum:block/apiculture/alveary.entrance",
+        "north": "arboretum:block/apiculture/alveary.entrance",
+        "east": "arboretum:block/apiculture/alveary.entrance",
+        "south": "arboretum:block/apiculture/alveary.entrance",
+        "west": "arboretum:block/apiculture/alveary.entrance"
+    }
+}

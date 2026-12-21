@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "arboretum:block/fabricator" },
+    "facing=east": { "model": "arboretum:block/fabricator", "y": 90 },
+    "facing=south": { "model": "arboretum:block/fabricator", "y": 180 },
+    "facing=west": { "model": "arboretum:block/fabricator", "y": 270 },
+    "facing=up": { "model": "arboretum:block/fabricator", "x": 270 },
+    "facing=down": { "model": "arboretum:block/fabricator", "x": 90 }
+  }
+}

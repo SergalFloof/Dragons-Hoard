@@ -1,0 +1,7 @@
+{
+  "parent": "block/template_fence_gate_wall",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.sweetgum",
+    "texture": "arboretum:block/wood/planks.sweetgum"
+  }
+}

@@ -1,0 +1,804 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "variant": "0"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_deciduous"
+      }
+    },
+    {
+      "when": {
+        "variant": "0",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous"
+      }
+    },
+    {
+      "when": {
+        "variant": "0",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "0",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "0",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "1"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_conifers"
+      }
+    },
+    {
+      "when": {
+        "variant": "1",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers"
+      }
+    },
+    {
+      "when": {
+        "variant": "1",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "1",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "1",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "2"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_jungle"
+      }
+    },
+    {
+      "when": {
+        "variant": "2",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle"
+      }
+    },
+    {
+      "when": {
+        "variant": "2",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "2",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "2",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "3"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_willow"
+      }
+    },
+    {
+      "when": {
+        "variant": "3",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow"
+      }
+    },
+    {
+      "when": {
+        "variant": "3",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "3",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "3",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "4"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_maple"
+      }
+    },
+    {
+      "when": {
+        "variant": "4",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple"
+      }
+    },
+    {
+      "when": {
+        "variant": "4",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "4",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "4",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "5"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_palm"
+      }
+    },
+    {
+      "when": {
+        "variant": "5",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm"
+      }
+    },
+    {
+      "when": {
+        "variant": "5",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "5",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "5",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "6"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_deciduous"
+      }
+    },
+    {
+      "when": {
+        "variant": "6",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous"
+      }
+    },
+    {
+      "when": {
+        "variant": "6",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "6",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "6",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "7"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_conifers"
+      }
+    },
+    {
+      "when": {
+        "variant": "7",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers"
+      }
+    },
+    {
+      "when": {
+        "variant": "7",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "7",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "7",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "8"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_jungle"
+      }
+    },
+    {
+      "when": {
+        "variant": "8",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle"
+      }
+    },
+    {
+      "when": {
+        "variant": "8",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "8",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "8",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "9"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_willow"
+      }
+    },
+    {
+      "when": {
+        "variant": "9",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow"
+      }
+    },
+    {
+      "when": {
+        "variant": "9",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "9",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "9",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "10"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_maple"
+      }
+    },
+    {
+      "when": {
+        "variant": "10",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple"
+      }
+    },
+    {
+      "when": {
+        "variant": "10",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "10",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "10",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_maple",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "11"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_palm"
+      }
+    },
+    {
+      "when": {
+        "variant": "11",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm"
+      }
+    },
+    {
+      "when": {
+        "variant": "11",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "11",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "11",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_palm",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "12"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_deciduous"
+      }
+    },
+    {
+      "when": {
+        "variant": "12",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous"
+      }
+    },
+    {
+      "when": {
+        "variant": "12",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "12",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "12",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_deciduous",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "13"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_conifers"
+      }
+    },
+    {
+      "when": {
+        "variant": "13",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers"
+      }
+    },
+    {
+      "when": {
+        "variant": "13",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "13",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "13",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_conifers",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "14"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_jungle"
+      }
+    },
+    {
+      "when": {
+        "variant": "14",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle"
+      }
+    },
+    {
+      "when": {
+        "variant": "14",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "14",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "14",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_jungle",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "15"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/center_willow"
+      }
+    },
+    {
+      "when": {
+        "variant": "15",
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow"
+      }
+    },
+    {
+      "when": {
+        "variant": "15",
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "15",
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "variant": "15",
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/hedge/arm_willow",
+        "y": 270,
+        "uvlock": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "forge_marker": 1,
+    "defaults": {
+        "model": "forge:multi-layer",
+        "custom": {
+            "base": "arboretum:crates/cratedWood#contained",
+            "Solid": "arboretum:crate#crate",
+            "TRANSLUCENT": "arboretum:crates/cratedWood#contained"
+        },
+        "transform": "forge:default-item"
+     },
+    "variants": {
+      "normal": [{}],
+      "inventory": [{ }],
+      "contained": [{
+          "model": "oak_log",
+          "transform": { "scale": 0.5, "translation":[ -0.0625, 0, 0 ] }
+        }]
+    }
+}

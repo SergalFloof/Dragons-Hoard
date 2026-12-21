@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arboretum:block/arboriculture/log/purpleheart"
+    },
+    "axis=z": {
+      "model": "arboretum:block/arboriculture/log/purpleheart",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "arboretum:block/arboriculture/log/purpleheart",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

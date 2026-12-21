@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "arboretum:item/liquids/cylinder.bottle",
+    "layer1": "arboretum:item/liquids/cylinder.contents"
+  }
+}

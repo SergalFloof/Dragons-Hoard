@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,manual=false": {
+      "model": "arboretum:block/farm_gourd"
+    },
+    "facing=north,manual=true": {
+      "model": "arboretum:block/farm_gourd"
+    },
+    "facing=east,manual=false": {
+      "model": "arboretum:block/farm_gourd",
+      "y": 90
+    },
+    "facing=east,manual=true": {
+      "model": "arboretum:block/farm_gourd",
+      "y": 90
+    },
+    "facing=south,manual=false": {
+      "model": "arboretum:block/farm_gourd",
+      "y": 180
+    },
+    "facing=south,manual=true": {
+      "model": "arboretum:block/farm_gourd",
+      "y": 180
+    },
+    "facing=west,manual=false": {
+      "model": "arboretum:block/farm_gourd",
+      "y": 270
+    },
+    "facing=west,manual=true": {
+      "model": "arboretum:block/farm_gourd",
+      "y": 270
+    },
+    "facing=up,manual=false": {
+      "model": "arboretum:block/farm_gourd",
+      "x": 270
+    },
+    "facing=up,manual=true": {
+      "model": "arboretum:block/farm_gourd",
+      "x": 270
+    },
+    "facing=down,manual=false": {
+      "model": "arboretum:block/farm_gourd",
+      "x": 90
+    },
+    "facing=down,manual=true": {
+      "model": "arboretum:block/farm_gourd",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/template_fence_gate",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.mahoe",
+    "texture": "arboretum:block/wood/planks.mahoe"
+  }
+}

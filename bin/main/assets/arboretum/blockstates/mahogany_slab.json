@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "arboretum:block/arboriculture/slabs/mahogany_wood_slab"
+    },
+    "type=top": {
+      "model": "arboretum:block/arboriculture/slabs/mahogany_wood_slab_top"
+    },
+    "type=double": {
+      "model": "arboretum:block/arboriculture/slabs/mahogany_wood_double_slab"
+    }
+  }
+}

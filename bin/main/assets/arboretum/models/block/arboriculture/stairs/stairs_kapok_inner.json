@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.kapok",
+    "bottom": "arboretum:block/wood/planks.kapok",
+    "top": "arboretum:block/wood/planks.kapok",
+    "side": "arboretum:block/wood/planks.kapok"
+  }
+}

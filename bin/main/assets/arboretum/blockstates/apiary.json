@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": { "model": "arboretum:block/apiary" },
+        "facing=east": { "model": "arboretum:block/apiary", "y": 90 },
+        "facing=south": { "model": "arboretum:block/apiary", "y": 180 },
+        "facing=west": { "model": "arboretum:block/apiary", "y": -90 }
+    }
+}

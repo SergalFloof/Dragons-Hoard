@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arboretum:item/casing_iron"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 0.5
+      },
+      "model": "arboretum:item/misc/dna_dye"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 1.5
+      },
+      "model": "arboretum:item/misc/dye_fluor"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 2.5
+      },
+      "model": "arboretum:item/misc/enzyme"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 3.5
+      },
+      "model": "arboretum:item/misc/growth_medium"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 4.5
+      },
+      "model": "arboretum:item/misc/sequencer_empty"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 5.5
+      },
+      "model": "arboretum:item/misc/serum_empty"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 6.5
+      },
+      "model": "arboretum:item/misc/genome_empty"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 7.5
+      },
+      "model": "arboretum:item/misc/integrated_circuit"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 8.5
+      },
+      "model": "arboretum:item/misc/integrated_cpu"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 9.5
+      },
+      "model": "arboretum:item/misc/casing_circuit"
+    },
+    {
+      "predicate": {
+        "arboretum:genetics_variant": 10.5
+      },
+      "model": "arboretum:item/misc/dna"
+    }
+  ]
+}

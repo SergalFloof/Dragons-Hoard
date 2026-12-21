@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "arboretum:block/machines/still/still"
+    },
+    "facing=east": {
+      "model": "arboretum:block/machines/still/still",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "arboretum:block/machines/still/still",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "arboretum:block/machines/still/still",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "arboretum:block/machines/still/still",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "arboretum:block/machines/still/still",
+      "x": 90
+    }
+  }
+}

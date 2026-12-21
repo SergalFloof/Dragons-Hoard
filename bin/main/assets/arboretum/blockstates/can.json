@@ -1,0 +1,13 @@
+{
+    "forge_marker": 1,
+    "variants": {
+        "inventory": {
+            "model": "forge:forgebucket",
+            "textures": {
+                "base": "arboretum:items/liquids/can.bottle",
+                "fluid": "arboretum:items/liquids/can.contents"
+            },
+            "transform": "forge:default-item"
+        }
+    }
+}

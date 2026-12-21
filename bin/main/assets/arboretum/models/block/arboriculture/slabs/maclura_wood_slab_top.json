@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab_top",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.maclura",
+    "side": "arboretum:block/wood/planks.maclura",
+    "top": "arboretum:block/wood/planks.maclura",
+    "bottom": "arboretum:block/wood/planks.maclura"
+  }
+}

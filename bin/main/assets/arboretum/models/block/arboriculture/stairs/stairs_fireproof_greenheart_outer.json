@@ -1,0 +1,9 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.greenheart",
+    "bottom": "arboretum:block/wood/planks.greenheart",
+    "top": "arboretum:block/wood/planks.greenheart",
+    "side": "arboretum:block/wood/planks.greenheart"
+  }
+}

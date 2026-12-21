@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arboretum:item/gene_database"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:master": 1
+      },
+      "model": "arboretum:item/geneticdatabase_master"
+    }
+  ]
+}

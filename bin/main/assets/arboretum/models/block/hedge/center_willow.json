@@ -1,0 +1,6 @@
+{
+  "parent": "arboretum:block/hedge/center_base",
+  "textures": {
+    "leaf": "arboretum:block/leaves/willow.plain"
+  }
+}

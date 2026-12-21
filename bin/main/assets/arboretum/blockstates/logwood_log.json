@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arboretum:block/arboriculture/log/logwood"
+    },
+    "axis=z": {
+      "model": "arboretum:block/arboriculture/log/logwood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "arboretum:block/arboriculture/log/logwood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "arboretum:leaves.default.18"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "item": "minecraft:wither_skeleton_skull"
+        },
+        {
+            "item": "computercraft:computer",
+            "nbt": {
+                "ComputerFamily": 0
+            }
+        }
+    ],
+    "result": {
+        "item": "minecraft:player_head",
+        "nbt": {
+            "SkullOwner": "dan200"
+        }
+    }
+}

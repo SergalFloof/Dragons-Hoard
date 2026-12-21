@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/stone_bricks",
+    "farm_mossy_stone_bricks": "minecraft:block/mossy_stone_bricks",
+    "farm_cracked_stone_bricks": "minecraft:block/cracked_stone_bricks",
+    "farm_bricks": "minecraft:block/bricks",
+    "farm_sandstone_top": "minecraft:block/sandstone_top",
+    "farm_sandstone_bottom": "minecraft:block/sandstone_bottom",
+    "farm_smooth_sandstone": "minecraft:block/sandstone",
+    "farm_chiseled_sandstone": "minecraft:block/chiseled_sandstone",
+    "farm_nether_bricks": "minecraft:block/nether_bricks",
+    "farm_chiseled_stone_bricks": "minecraft:block/chiseled_stone_bricks",
+    "farm_quartz_block_top": "minecraft:block/quartz_block_top",
+    "farm_quartz_block_bottom": "minecraft:block/quartz_block_bottom",
+    "farm_quartz_block_side": "minecraft:block/quartz_block_side",
+    "farm_chiseled_quartz_block_top": "minecraft:block/chiseled_quartz_block_top",
+    "farm_chiseled_quartz_block": "minecraft:block/chiseled_quartz_block",
+    "farm_quartz_pillar_top": "minecraft:block/quartz_pillar_top",
+    "farm_quartz_pillar": "minecraft:block/quartz_pillar",
+    "farm_plain": "arboretum:block/farm/plain",
+    "farm_reverse": "arboretum:block/farm/reverse",
+    "farm_top": "arboretum:block/farm/top",
+    "farm_band": "arboretum:block/farm/band",
+    "farm_gears": "arboretum:block/farm/gears",
+    "farm_hatch": "arboretum:block/farm/hatch",
+    "farm_valve": "arboretum:block/farm/valve",
+    "farm_control": "arboretum:block/farm/control"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "arboretum:block/flowers/flower",
+  "textures": {
+    "stem": "arboretum:block/flowers/double/rose.0",
+    "petal": "arboretum:block/flowers/double/rose.1",
+    "variant": "arboretum:block/flowers/double/rose.3"
+  }
+}

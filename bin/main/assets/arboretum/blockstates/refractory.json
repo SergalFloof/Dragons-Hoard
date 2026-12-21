@@ -1,0 +1,13 @@
+{
+    "forge_marker": 1,
+    "variants": {
+        "inventory": {
+            "model": "forge:forgebucket",
+            "textures": {
+                "base": "arboretum:items/liquids/refractory.bottle",
+                "fluid": "arboretum:items/liquids/refractory.contents"
+            },
+            "transform": "forge:default-item"
+        }
+    }
+}

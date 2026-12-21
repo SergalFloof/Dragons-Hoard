@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "plant_type=dead_flower": {
+      "model": "arboretum:block/dead_flower"
+    },
+    "plant_type=decaying_flower": {
+      "model": "arboretum:block/decaying_flower"
+    },
+    "plant_type=weeds": {
+      "model": "arboretum:block/weeds"
+    },
+    "plant_type=weeds_long": {
+      "model": "arboretum:block/weeds_long"
+    },
+    "plant_type=weeds_very_long": {
+      "model": "arboretum:block/weeds_very_long"
+    }
+  }
+}

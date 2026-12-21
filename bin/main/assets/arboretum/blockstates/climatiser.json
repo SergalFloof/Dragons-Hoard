@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "type=hygro": { "model": "arboretum:block/greenhouse/hygro" },
+    "type=heater": { "model": "arboretum:block/greenhouse/heater" },
+    "type=fan": { "model": "arboretum:block/greenhouse/fan" },
+    "type=humidifier": { "model": "arboretum:block/greenhouse/humidifier" },
+    "type=dehumidifier": { "model": "arboretum:block/greenhouse/dehumidifier" }
+  }
+}

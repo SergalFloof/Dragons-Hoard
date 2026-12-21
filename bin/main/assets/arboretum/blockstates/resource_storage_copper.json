@@ -1,0 +1,5 @@
+{
+    "variants": {
+        "": { "model": "arboretum:block/storage/copper" }
+    }
+}

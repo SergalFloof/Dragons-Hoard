@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "arboretum:block/saplings/palm.trunk",
+    "layer1": "arboretum:block/saplings/palm.leaves"
+  }
+}

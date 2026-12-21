@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "arboretum:block/raintank.0",
+    "down": "arboretum:block/raintank.0",
+    "up": "arboretum:block/raintank.1",
+    "north": "arboretum:block/raintank.0",
+    "east": "arboretum:block/raintank.0",
+    "south": "arboretum:block/raintank.0",
+    "west": "arboretum:block/raintank.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+    "variants": {
+        "facing=up": { "model": "arboretum:stump_up" },
+        "facing=east": { "model": "arboretum:stump" },
+        "facing=south": { "model": "arboretum:stump", "y": 90 },
+        "facing=west": { "model": "arboretum:stump", "y": 180 },
+        "facing=north": { "model": "arboretum:stump", "y": 270 }
+    }
+}

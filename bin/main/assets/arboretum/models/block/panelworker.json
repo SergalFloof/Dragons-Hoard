@@ -1,0 +1,6 @@
+{
+  "parent": "arboretum:block/machine",
+  "textures": {
+    "texture": "arboretum:block/paneler"
+  }
+}

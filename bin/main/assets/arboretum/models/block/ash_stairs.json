@@ -1,0 +1,8 @@
+{
+    "parent": "block/stairs",
+    "textures": {
+        "bottom": "arboretum:block/ash_brick",
+        "top": "arboretum:block/ash_brick",
+        "side": "arboretum:block/ash_brick"
+    }
+}

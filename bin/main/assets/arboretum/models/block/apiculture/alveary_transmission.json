@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "arboretum:tile/alveary/alveary_transmission_top",
+    "side": "arboretum:tile/alveary/alveary_transmission_side"
+  }
+}

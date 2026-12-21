@@ -1,0 +1,12 @@
+{
+  "parent": "arboretum:block/beehives/forest",
+  "overrides": [
+    { "predicate": { "arboretum:hive": 0.5 }, "model": "arboretum:item/beehives/meadows" },
+    { "predicate": { "arboretum:hive": 1.5 }, "model": "arboretum:item/beehives/desert" },
+    { "predicate": { "arboretum:hive": 2.5 }, "model": "arboretum:item/beehives/jungle" },
+    { "predicate": { "arboretum:hive": 3.5 }, "model": "arboretum:item/beehives/end" },
+    { "predicate": { "arboretum:hive": 4.5 }, "model": "arboretum:item/beehives/snow" },
+    { "predicate": { "arboretum:hive": 5.5 }, "model": "arboretum:item/beehives/swamp" },
+    { "predicate": { "arboretum:hive": 6.5 }, "model": "arboretum:item/beehives/swarm" }
+  ]
+}

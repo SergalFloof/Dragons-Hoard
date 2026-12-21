@@ -1,0 +1,6 @@
+{
+  "parent": "arboretum:block/hedge/arm_base",
+  "textures": {
+    "leaf": "arboretum:block/leaves/jungle.plain"
+  }
+}

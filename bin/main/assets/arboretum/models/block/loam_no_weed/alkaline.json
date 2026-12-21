@@ -1,0 +1,7 @@
+{
+  "parent": "arboretum:block/soil",
+  "textures": {
+    "top": "arboretum:block/soil/loam.alkaline.normal.2",
+    "side": "arboretum:block/soil/loam.alkaline.normal.1"
+  }
+}

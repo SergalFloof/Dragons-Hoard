@@ -1,0 +1,400 @@
+{
+  "variants": {
+    "tree=oak": {
+      "model": "arboretum:block/germlings/sapling.tree_oak"
+    },
+    "tree=darkoak": {
+      "model": "arboretum:block/germlings/sapling.tree_dark_oak"
+    },
+    "tree=birch": {
+      "model": "arboretum:block/germlings/sapling.tree_birch"
+    },
+    "tree=walnut": {
+      "model": "arboretum:block/germlings/sapling.tree_walnut"
+    },
+    "tree=chestnut": {
+      "model": "arboretum:block/germlings/sapling.tree_chestnut"
+    },
+    "tree=cherry": {
+      "model": "arboretum:block/germlings/sapling.tree_cherry"
+    },
+    "tree=lemon": {
+      "model": "arboretum:block/germlings/sapling.tree_lemon"
+    },
+    "tree=plum": {
+      "model": "arboretum:block/germlings/sapling.tree_plum"
+    },
+    "tree=maple": {
+      "model": "arboretum:block/germlings/sapling.tree_maple"
+    },
+    "tree=spruce": {
+      "model": "arboretum:block/germlings/sapling.tree_spruce"
+    },
+    "tree=larch": {
+      "model": "arboretum:block/germlings/sapling.tree_larch"
+    },
+    "tree=pine": {
+      "model": "arboretum:block/germlings/sapling.tree_pine"
+    },
+    "tree=sequoia": {
+      "model": "arboretum:block/germlings/sapling.tree_sequoia"
+    },
+    "tree=gigant": {
+      "model": "arboretum:block/germlings/sapling.tree_gigant"
+    },
+    "tree=jungle": {
+      "model": "arboretum:block/germlings/sapling.tree_jungle"
+    },
+    "tree=teak": {
+      "model": "arboretum:block/germlings/sapling.tree_teak"
+    },
+    "tree=ipe": {
+      "model": "arboretum:block/germlings/sapling.tree_ipe"
+    },
+    "tree=kapok": {
+      "model": "arboretum:block/germlings/sapling.tree_kapok"
+    },
+    "tree=ebony": {
+      "model": "arboretum:block/germlings/sapling.tree_ebony"
+    },
+    "tree=zebrawood": {
+      "model": "arboretum:block/germlings/sapling.tree_zebrawood"
+    },
+    "tree=mahogony": {
+      "model": "arboretum:block/germlings/sapling.tree_mahogony"
+    },
+    "tree=acaciavanilla": {
+      "model": "arboretum:block/germlings/sapling.tree_acacia_vanilla"
+    },
+    "tree=acacia": {
+      "model": "arboretum:block/germlings/sapling.tree_acacia"
+    },
+    "tree=padauk": {
+      "model": "arboretum:block/germlings/sapling.tree_padauk"
+    },
+    "tree=balsa": {
+      "model": "arboretum:block/germlings/sapling.tree_balsa"
+    },
+    "tree=cocobolo": {
+      "model": "arboretum:block/germlings/sapling.tree_cocobolo"
+    },
+    "tree=wenge": {
+      "model": "arboretum:block/germlings/sapling.tree_wenge"
+    },
+    "tree=baobab": {
+      "model": "arboretum:block/germlings/sapling.tree_baobab"
+    },
+    "tree=mahoe": {
+      "model": "arboretum:block/germlings/sapling.tree_mahoe"
+    },
+    "tree=willow": {
+      "model": "arboretum:block/germlings/sapling.tree_willow"
+    },
+    "tree=sipiri": {
+      "model": "arboretum:block/germlings/sapling.tree_sipiri"
+    },
+    "tree=papaya": {
+      "model": "arboretum:block/germlings/sapling.tree_papaya"
+    },
+    "tree=date": {
+      "model": "arboretum:block/germlings/sapling.tree_date"
+    },
+    "tree=poplar": {
+      "model": "arboretum:block/germlings/sapling.tree_poplar"
+    },
+    "tree=silverlime": {
+      "model": "arboretum:block/germlings/sapling.tree_lime"
+    },
+    "tree=orchardapple": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=sweetcrabapple": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=floweringcrabapple": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=prairiecrabapple": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=blackthorn": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=cherryplum": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=almond": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=apricot": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=peach": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=nectarine": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=wildcherry": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=sourcherry": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=blackcherry": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=orange": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=manderin": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=satsuma": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=tangerine": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=lime": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=keylime": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=fingerlime": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=pomelo": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=grapefruit": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=kumquat": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=citron": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=buddhahand": {
+      "model": "arboretum:block/saplings/tree_fruit"
+    },
+    "tree=banana": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=redbanana": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=plantain": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=hemlock": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=butternut": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=rowan": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=ash": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=alder": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=beech": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=copperbeech": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=aspen": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=yew": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=cypress": {
+      "model": "arboretum:block/saplings/tree_poplar"
+    },
+    "tree=douglasfir": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=hazel": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=dwarfhazel": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=sycamore": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=whitebeam": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=hawthorn": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=pecan": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=fir": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=cedar": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=sallow": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=elm": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=elder": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=holly": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=hornbeam": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=acornoak": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=redmaple": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=balsamfir": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=loblollypine": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=olive": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=sweetgum": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=locust": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=pear": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=osangeorange": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=oldfustic": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=brazilwood": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=logwood": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=rosewood": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=purpleheart": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=iroko": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=gingko": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=brazilnut": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=rosegum": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=swampgum": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=box": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=clove": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=coffee": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=monkeypuzzle": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=rainbowgum": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=pinkivory": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=blackcurrant": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=redcurrant": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=blackberry": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=raspberry": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=blueberry": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=cranberry": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=juniper": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=gooseberry": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=goldenraspberry": {
+      "model": "arboretum:block/saplings/tree_shrub"
+    },
+    "tree=cinnamon": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=coconut": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=cashew": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=avocado": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=nutmeg": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=allspice": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=chilli": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=staranise": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=mango": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=starfruit": {
+      "model": "arboretum:block/saplings/tree_default"
+    },
+    "tree=candlenut": {
+      "model": "arboretum:block/saplings/tree_default"
+    }
+  }
+}

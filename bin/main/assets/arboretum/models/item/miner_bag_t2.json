@@ -1,0 +1,23 @@
+{
+    "parent": "arboretum:item/backpacks/woven_neutral",
+    "overrides": [
+        {
+            "predicate": {
+                "arboretum:backpack_mode": 1
+            },
+            "model": "arboretum:item/backpacks/woven_locked"
+        },
+        {
+            "predicate": {
+                "arboretum:backpack_mode": 2
+            },
+            "model": "arboretum:item/backpacks/woven_receive"
+        },
+        {
+            "predicate": {
+                "arboretum:backpack_mode": 3
+            },
+            "model": "arboretum:item/backpacks/woven_resupply"
+        }
+    ]
+}

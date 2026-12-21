@@ -1,0 +1,53 @@
+{
+  "parent": "arboretum:block/lumbermill",
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:machine_type": 0.5
+      },
+      "model": "arboretum:block/fruit_press"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 1.5
+      },
+      "model": "arboretum:block/brewery"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 2.5
+      },
+      "model": "arboretum:block/distillery"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 3.5
+      },
+      "model": "arboretum:block/woodworker"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 4.5
+      },
+      "model": "arboretum:block/woodworker"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 5.5
+      },
+      "model": "arboretum:block/nursery"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 6.5
+      },
+      "model": "arboretum:block/glassworker"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 7.5
+      },
+      "model": "arboretum:block/tileworker"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+	"parent": "arboretum:block/farm_parent",
+	"textures": {
+		"particle": "arboretum:block/farm_gourd_particle",
+		"farm": "arboretum:block/farm_gourd"
+	}
+}

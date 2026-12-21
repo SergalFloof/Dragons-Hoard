@@ -1,0 +1,15 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "computercraft:item/pocket_computer_frame",
+        "layer1": "computercraft:item/pocket_computer"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "computercraft:advanced": 1.0
+            },
+            "model": "computercraft:item/advanced_pocket_computer"
+        }
+    ]
+}

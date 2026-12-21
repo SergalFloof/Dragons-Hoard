@@ -1,0 +1,17 @@
+{
+  "parent": "arboretum:item/cocoon_early",
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:cocoon": 0.333333
+      },
+      "model": "arboretum:item/cocoon_middle"
+    },
+    {
+      "predicate": {
+        "arboretum:cocoon": 0.666666
+      },
+      "model": "arboretum:item/cocoon_late"
+    }
+  ]
+}

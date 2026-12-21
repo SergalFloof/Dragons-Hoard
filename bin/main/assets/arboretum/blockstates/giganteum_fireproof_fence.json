@@ -1,0 +1,48 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "arboretum:block/arboriculture/fence/giganteum_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "arboretum:block/arboriculture/fence/giganteum_side",
+        "uvlock": true,
+        "y": 270
+      }
+    }
+  ]
+}

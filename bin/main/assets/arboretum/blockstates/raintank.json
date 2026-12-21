@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "arboretum:block/raintank" },
+    "facing=east": { "model": "arboretum:block/raintank", "y": 90 },
+    "facing=south": { "model": "arboretum:block/raintank", "y": 180 },
+    "facing=west": { "model": "arboretum:block/raintank", "y": 270 },
+    "facing=up": { "model": "arboretum:block/raintank", "x": 270 },
+    "facing=down": { "model": "arboretum:block/raintank", "x": 90 }
+  }
+}

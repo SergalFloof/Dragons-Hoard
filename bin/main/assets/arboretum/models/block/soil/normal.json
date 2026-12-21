@@ -1,0 +1,7 @@
+{
+  "parent": "arboretum:block/soil",
+  "textures": {
+    "top": "arboretum:block/soil/soil.neutral.normal.0",
+    "side": "arboretum:block/soil/soil.neutral.normal.1"
+  }
+}

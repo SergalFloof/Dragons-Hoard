@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.pinkivory",
+    "side": "arboretum:block/wood/planks.pinkivory",
+    "top": "arboretum:block/wood/planks.pinkivory",
+    "bottom": "arboretum:block/wood/planks.pinkivory"
+  }
+}

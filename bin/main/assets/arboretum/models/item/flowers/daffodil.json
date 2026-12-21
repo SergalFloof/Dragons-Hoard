@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "arboretum:block/flowers/daffodil.0",
+    "layer1": "arboretum:block/flowers/daffodil.1",
+    "layer2": "arboretum:block/flowers/daffodil.2"
+  }
+}

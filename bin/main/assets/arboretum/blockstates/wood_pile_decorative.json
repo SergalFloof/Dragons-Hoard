@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "axis=x": {
+            "model": "arboretum:block/wood_pile",
+            "x": 90,
+            "y": 90
+        },
+        "axis=y": {
+            "model": "arboretum:block/wood_pile"
+        },
+        "axis=z": {
+            "model": "arboretum:block/wood_pile",
+            "x": 90
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "variants": {
+        "resource=apatite": { "model": "arboretum:block/ores/apatite" },
+        "resource=copper": { "model": "arboretum:block/ores/copper" },
+        "resource=tin": { "model": "arboretum:block/ores/tin" }
+    }
+}

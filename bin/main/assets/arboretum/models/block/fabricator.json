@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "arboretum:block/fabricator.4",
+    "down": "arboretum:block/fabricator.0",
+    "up": "arboretum:block/fabricator.1",
+    "north": "arboretum:block/fabricator.3",
+    "east": "arboretum:block/fabricator.4",
+    "south": "arboretum:block/fabricator.2",
+    "west": "arboretum:block/fabricator.4"
+  }
+}

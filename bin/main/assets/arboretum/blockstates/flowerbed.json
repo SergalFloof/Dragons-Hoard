@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "acidity=acid,moisture=damp": {
+      "model": "arboretum:block/flowerbed/acid_damp"
+    },
+    "acidity=acid,moisture=dry": {
+      "model": "arboretum:block/flowerbed/acid_dry"
+    },
+    "acidity=acid,moisture=normal": {
+      "model": "arboretum:block/flowerbed/acid"
+    },
+    "acidity=alkaline,moisture=damp": {
+      "model": "arboretum:block/flowerbed/alkaline_damp"
+    },
+    "acidity=alkaline,moisture=dry": {
+      "model": "arboretum:block/flowerbed/alkaline_dry"
+    },
+    "acidity=alkaline,moisture=normal": {
+      "model": "arboretum:block/flowerbed/alkaline"
+    },
+    "acidity=neutral,moisture=damp": {
+      "model": "arboretum:block/flowerbed/damp"
+    },
+    "acidity=neutral,moisture=dry": {
+      "model": "arboretum:block/flowerbed/dry"
+    },
+    "acidity=neutral,moisture=normal": {
+      "model": "arboretum:block/flowerbed/normal"
+    }
+  }
+}

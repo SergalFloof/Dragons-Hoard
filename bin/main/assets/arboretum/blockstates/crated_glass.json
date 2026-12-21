@@ -1,0 +1,20 @@
+{
+    "forge_marker": 1,
+    "defaults": {
+        "model": "forge:multi-layer",
+        "custom": {
+            "base": "arboretum:crate#crate",
+            "Solid": "arboretum:crate#crate",
+            "Cutout": "arboretum:crates/cratedWood#wood"
+        },
+        "transform": "forge:default-item"
+     },
+    "variants": {
+      "normal": [{}],
+      "inventory": [{ }],
+      "wood": [{
+          "model": "oak_log",
+          "transform": { "scale": 0.5, "translation":[ -0.0625, 0, 0 ] }
+        }]
+    }
+}

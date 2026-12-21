@@ -1,0 +1,12 @@
+{
+    "parent": "block/cube",
+    "textures": {
+        "particle": "arboretum:block/apiculture/alveary.right",
+        "down": "arboretum:block/apiculture/alveary.bottom",
+        "up": "arboretum:block/apiculture/alveary.bottom",
+        "north": "arboretum:block/apiculture/alveary.left",
+        "east": "arboretum:block/apiculture/alveary.right",
+        "south": "arboretum:block/apiculture/alveary.left",
+        "west": "arboretum:block/apiculture/alveary.right"
+    }
+}

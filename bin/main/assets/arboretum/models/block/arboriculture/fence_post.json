@@ -1,0 +1,7 @@
+{
+  "parent": "block/fence_post",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.acacia",
+    "texture": "arboretum:block/wood/planks.acacia"
+  }
+}

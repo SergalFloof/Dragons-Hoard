@@ -1,0 +1,9 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "arboretum:block/wood/planks.eucalyptus",
+    "side": "arboretum:block/wood/planks.eucalyptus",
+    "top": "arboretum:block/wood/planks.eucalyptus",
+    "bottom": "arboretum:block/wood/planks.eucalyptus"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "arboretum:block/hops/hops_stage_7_up"
+  }
+}

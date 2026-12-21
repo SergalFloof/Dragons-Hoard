@@ -1,0 +1,29 @@
+{
+  "parent": "arboretum:block/lab_machine",
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:machine_type": 0.5
+      },
+      "model": "arboretum:block/analyser"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 1.5
+      },
+      "model": "arboretum:block/incubator"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 2.5
+      },
+      "model": "arboretum:block/genepool"
+    },
+    {
+      "predicate": {
+        "arboretum:machine_type": 3.5
+      },
+      "model": "arboretum:block/acclimatiser"
+    }
+  ]
+}

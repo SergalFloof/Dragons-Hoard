@@ -1,0 +1,12 @@
+{
+    "parent": "block/cube",
+    "textures": {
+        "particle": "arboretum:block/beehives/desert.side",
+        "down": "arboretum:block/beehives/desert.top",
+        "up": "arboretum:block/beehives/desert.top",
+        "north": "arboretum:block/beehives/desert.side",
+        "east": "arboretum:block/beehives/desert.side",
+        "south": "arboretum:block/beehives/desert.side",
+        "west": "arboretum:block/beehives/desert.side"
+    }
+}

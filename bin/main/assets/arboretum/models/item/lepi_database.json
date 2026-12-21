@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "arboretum:item/lepi_database"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:database_master": 1.0
+      },
+      "model": "arboretum:item/master_lepi_database"
+    }
+  ]
+}

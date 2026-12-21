@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "hive=forest": { "model": "arboretum:block/beehives/forest" },
+        "hive=meadows": { "model": "arboretum:block/beehives/meadows" },
+        "hive=desert": { "model": "arboretum:block/beehives/desert" },
+        "hive=jungle": { "model": "arboretum:block/beehives/jungle" },
+        "hive=end": { "model": "arboretum:block/beehives/end" },
+        "hive=snow": { "model": "arboretum:block/beehives/snow" },
+        "hive=swamp": { "model": "arboretum:block/beehives/swamp" },
+        "hive=swarm": { "model": "arboretum:block/beehives/swarm" }
+    }
+}

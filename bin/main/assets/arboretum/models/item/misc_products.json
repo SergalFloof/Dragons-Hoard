@@ -1,0 +1,158 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arboretum:item/misc/scented_gear"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "arboretum:misc_variant": 0.5
+      },
+      "model": "arboretum:item/misc/diamond_shard"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 1.5
+      },
+      "model": "arboretum:item/misc/emerald_shard"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 2.5
+      },
+      "model": "arboretum:item/misc/ruby_shard"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 3.5
+      },
+      "model": "arboretum:item/misc/sapphire_shard"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 4.5
+      },
+      "model": "arboretum:item/misc/lapis_shard"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 5.5
+      },
+      "model": "arboretum:item/misc/iron_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 6.5
+      },
+      "model": "arboretum:item/misc/gold_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 7.5
+      },
+      "model": "arboretum:item/misc/silver_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 8.5
+      },
+      "model": "arboretum:item/misc/platinum_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 9.5
+      },
+      "model": "arboretum:item/misc/copper_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 10.5
+      },
+      "model": "arboretum:item/misc/tin_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 11.5
+      },
+      "model": "arboretum:item/misc/nickel_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 12.5
+      },
+      "model": "arboretum:item/misc/lead_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 13.5
+      },
+      "model": "arboretum:item/misc/zinc_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 14.5
+      },
+      "model": "arboretum:item/misc/titanium_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 15.5
+      },
+      "model": "arboretum:item/misc/tungsten_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 16.5
+      },
+      "model": "arboretum:item/misc/coal_dust"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 17.5
+      },
+      "model": "arboretum:item/misc/dye_red"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 18.5
+      },
+      "model": "arboretum:item/misc/dye_yellow"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 19.5
+      },
+      "model": "arboretum:item/misc/dye_blue"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 20.5
+      },
+      "model": "arboretum:item/misc/dye_green"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 21.5
+      },
+      "model": "arboretum:item/misc/dye_white"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 22.5
+      },
+      "model": "arboretum:item/misc/dye_black"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 23.5
+      },
+      "model": "arboretum:item/misc/dye_brown"
+    },
+    {
+      "predicate": {
+        "arboretum:misc_variant": 24.5
+      },
+      "model": "arboretum:item/misc/clay_dust"
+    }
+  ]
+}

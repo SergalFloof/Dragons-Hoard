@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "acidity=acid,moisture=damp": {
+      "model": "arboretum:block/soil/acid_damp"
+    },
+    "acidity=acid,moisture=dry": {
+      "model": "arboretum:block/soil/acid_dry"
+    },
+    "acidity=acid,moisture=normal": {
+      "model": "arboretum:block/soil/acid"
+    },
+    "acidity=alkaline,moisture=damp": {
+      "model": "arboretum:block/soil/alkaline_damp"
+    },
+    "acidity=alkaline,moisture=dry": {
+      "model": "arboretum:block/soil/alkaline_dry"
+    },
+    "acidity=alkaline,moisture=normal": {
+      "model": "arboretum:block/soil/alkaline"
+    },
+    "acidity=neutral,moisture=damp": {
+      "model": "arboretum:block/soil/damp"
+    },
+    "acidity=neutral,moisture=dry": {
+      "model": "arboretum:block/soil/dry"
+    },
+    "acidity=neutral,moisture=normal": {
+      "model": "arboretum:block/soil/normal"
+    }
+  }
+}

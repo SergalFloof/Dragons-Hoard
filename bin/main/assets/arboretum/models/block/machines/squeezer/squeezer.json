@@ -1,0 +1,9 @@
+{
+  "parent": "arboretum:block/machines/base_machine",
+  "textures": {
+    "base": "arboretum:block/machines/squeezer/base",
+    "product_tank": "arboretum:block/machines/tank_empty",
+    "resource_tank": "arboretum:block/machines/tank_empty",
+    "particle": "arboretum:block/machines/squeezer/particles"
+  }
+}

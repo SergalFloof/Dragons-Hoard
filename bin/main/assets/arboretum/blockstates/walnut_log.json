@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "arboretum:block/arboriculture/log/walnut"
+    },
+    "axis=z": {
+      "model": "arboretum:block/arboriculture/log/walnut",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "arboretum:block/arboriculture/log/walnut",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

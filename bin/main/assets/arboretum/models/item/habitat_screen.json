@@ -1,0 +1,9 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "arboretum:item/habitat_screen_0",
+		"layer1": "arboretum:item/habitat_screen_1",
+		"layer2": "arboretum:item/habitat_screen_2",
+		"layer3": "arboretum:item/habitat_screen_3"
+    }
+}
