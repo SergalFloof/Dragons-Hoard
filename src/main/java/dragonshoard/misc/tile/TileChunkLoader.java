@@ -94,6 +94,7 @@ public class TileChunkLoader extends BlockEntity {
         }
 
         getOrCreateLoader(serverLevel);
+        updateShape();
     }
 
     private Loader getOrCreateLoader(ServerLevel level) {
