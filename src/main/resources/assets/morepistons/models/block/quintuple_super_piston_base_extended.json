@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/piston_extended",
+  "textures": {
+    "particle": "morepistons:block/super_quint_side",
+    "bottom": "morepistons:block/super_quint_bottom",
+    "side": "morepistons:block/super_quint_side",
+    "inside": "morepistons:block/super_quint_top"
+  }
+}

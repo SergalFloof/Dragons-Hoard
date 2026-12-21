@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "facing=down,sticky=false,short=false": {
+      "model": "morepistons:block/piston_extension",
+      "x": 90
+    },
+    "facing=down,sticky=false,short=true": {
+      "model": "morepistons:block/piston_extension_short",
+      "x": 90
+    },
+    "facing=down,sticky=true,short=false": {
+      "model": "morepistons:block/piston_extension_sticky",
+      "x": 90
+    },
+    "facing=down,sticky=true,short=true": {
+      "model": "morepistons:block/piston_extension_short_sticky",
+      "x": 90
+    },
+    "facing=up,sticky=false,short=false": {
+      "model": "morepistons:block/piston_extension",
+      "x": 270
+    },
+    "facing=up,sticky=false,short=true": {
+      "model": "morepistons:block/piston_extension_short",
+      "x": 270
+    },
+    "facing=up,sticky=true,short=false": {
+      "model": "morepistons:block/piston_extension_sticky",
+      "x": 270
+    },
+    "facing=up,sticky=true,short=true": {
+      "model": "morepistons:block/piston_extension_short_sticky",
+      "x": 270
+    },
+    "facing=north,sticky=false,short=false": {
+      "model": "morepistons:block/piston_extension"
+    },
+    "facing=north,sticky=false,short=true": {
+      "model": "morepistons:block/piston_extension_short"
+    },
+    "facing=north,sticky=true,short=false": {
+      "model": "morepistons:block/piston_extension_sticky"
+    },
+    "facing=north,sticky=true,short=true": {
+      "model": "morepistons:block/piston_extension_short_sticky"
+    },
+    "facing=south,sticky=false,short=false": {
+      "model": "morepistons:block/piston_extension",
+      "y": 180
+    },
+    "facing=south,sticky=false,short=true": {
+      "model": "morepistons:block/piston_extension_short",
+      "y": 180
+    },
+    "facing=south,sticky=true,short=false": {
+      "model": "morepistons:block/piston_extension_sticky",
+      "y": 180
+    },
+    "facing=south,sticky=true,short=true": {
+      "model": "morepistons:block/piston_extension_short_sticky",
+      "y": 180
+    },
+    "facing=east,sticky=false,short=false": {
+      "model": "morepistons:block/piston_extension",
+      "y": 90
+    },
+    "facing=east,sticky=false,short=true": {
+      "model": "morepistons:block/piston_extension_short",
+      "y": 90
+    },
+    "facing=east,sticky=true,short=false": {
+      "model": "morepistons:block/piston_extension_sticky",
+      "y": 90
+    },
+    "facing=east,sticky=true,short=true": {
+      "model": "morepistons:block/piston_extension_short_sticky",
+      "y": 90
+    },
+    "facing=west,sticky=false,short=false": {
+      "model": "morepistons:block/piston_extension",
+      "y": 270
+    },
+    "facing=west,sticky=false,short=true": {
+      "model": "morepistons:block/piston_extension_short",
+      "y": 270
+    },
+    "facing=west,sticky=true,short=false": {
+      "model": "morepistons:block/piston_extension_sticky",
+      "y": 270
+    },
+    "facing=west,sticky=true,short=true": {
+      "model": "morepistons:block/piston_extension_short_sticky",
+      "y": 270
+    }
+  }
+}

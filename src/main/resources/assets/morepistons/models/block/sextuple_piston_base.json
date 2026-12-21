@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/piston",
+  "textures": {
+    "particle": "morepistons:block/sext_side",
+    "bottom": "morepistons:block/sext_bottom",
+    "platform": "morepistons:block/top",
+    "side": "morepistons:block/sext_side"
+  }
+}

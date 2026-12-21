@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/piston_extended",
+  "textures": {
+    "particle": "morepistons:block/oct_side",
+    "bottom": "morepistons:block/oct_bottom",
+    "side": "morepistons:block/oct_side",
+    "inside": "morepistons:block/oct_top"
+  }
+}

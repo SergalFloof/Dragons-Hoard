@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "morepistons:block/gravi_side",
+    "bottom": "morepistons:block/gravi_bottom",
+    "side": "morepistons:block/gravi_side",
+    "top": "morepistons:block/top_sticky"
+  }
+}
