@@ -241,7 +241,7 @@ public final class ItemReg {
 
     public static final RegistryObject<Item> SEXTUPLE_SUPER_STICKY_PISTON_BASE =
             registerBlockItem("sextuple_super_sticky_piston_base",
-                    BlockReg.SEXTUPLE_SUPER_PISTON_BASE);
+            		BlockReg.SEXTUPLE_SUPER_STICKY_PISTON_BASE);
 
     public static final RegistryObject<Item> SEPTUPLE_SUPER_PISTON_BASE =
             registerBlockItem("septuple_super_piston_base",
