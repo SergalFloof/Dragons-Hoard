@@ -3,6 +3,7 @@ package dragonshoard;
 import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
 import dragonshoard.config.Configurations;
+import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntitieReg;
 import dragonshoard.registry.BlockReg;
@@ -11,6 +12,7 @@ import dragonshoard.registry.CreativeTabs;
 import net.minecraft.core.registries.BuiltInRegistries;
 //import dragonshoard.registry.Particles;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -59,6 +61,8 @@ public class DragonsHoard {
         // Standalone registrations do not require Applied Energistics 2.
         CMD.register();
         CreativeTabs.register(modEventBus);
+        
+        MinecraftForge.EVENT_BUS.register(new ChunkLoaderEvents());
 
         // Initialize Forestry as part of Dragons Hoard.
         new Arboretum(modEventBus);

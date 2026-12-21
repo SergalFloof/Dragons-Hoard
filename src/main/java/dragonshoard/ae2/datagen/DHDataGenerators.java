@@ -1,4 +1,4 @@
-package dragonshoard.music.datagen;
+package dragonshoard.ae2.datagen;
 
 import dragonshoard.DragonsHoard;
 import net.minecraftforge.data.event.GatherDataEvent;

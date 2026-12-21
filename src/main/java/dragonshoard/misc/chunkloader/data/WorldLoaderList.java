@@ -9,11 +9,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import dragonshoard.config.Configurations;
+import dragonshoard.misc.chunkloader.ChunkLoaderQuota;
 import dragonshoard.misc.chunkloader.Owner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -423,4 +426,57 @@ public class WorldLoaderList extends SavedData {
             }
         }
     }
+    
+    public void updateLoaderActiveState(
+            ServerLevel level,
+            Loader loader,
+            boolean requireFuel,
+            boolean requireOnline,
+            int chunksUsed,
+            int maxQuota
+    ) {
+        boolean shouldBeActive = loader.shouldBeActive(
+                requireFuel,
+                requireOnline,
+                chunksUsed,
+                maxQuota
+        );
+
+        if (shouldBeActive && !loader.isActive()) {
+            activateLoader(level, loader);
+        } else if (!shouldBeActive && loader.isActive()) {
+            deactivateLoader(level, loader);
+        }
+    }
+    
+    public void updateLoaderActiveState(ServerLevel level, Loader loader) {
+        initialize(level);
+
+        MinecraftServer server = level.getServer();
+
+        int chunksUsed = ChunkLoaderQuota.getUsedChunks(
+                loader.getOwner(),
+                server
+        );
+
+        int maxQuota = ChunkLoaderQuota.getMaxQuota(
+                loader.getOwner(),
+                server
+        );
+
+        boolean shouldBeActive = loader.shouldBeActive(
+                Configurations.CHUNKLOADER_REQUIRE_FUEL.get(),
+                Configurations.CHUNKLOADER_REQUIRE_ONLINE.get(),
+                chunksUsed,
+                maxQuota
+        );
+
+        if (shouldBeActive) {
+            activateLoader(level, loader);
+        } else {
+            deactivateLoader(level, loader);
+        }
+    }
+    
+    
 }
