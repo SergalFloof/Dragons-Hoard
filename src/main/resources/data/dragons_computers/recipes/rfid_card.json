@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "RRR",
+        "PPP",
+        "RRR"
+    ],
+    "key": {
+        "R": { "item": "minecraft:redstone" },
+        "P": { "item": "minecraft:paper" }
+    },
+    "result": {
+        "item": "dragons_computers:rfid_card",
+        "count": 1,
+        "nbt": { "CustomModelData": 0 }
+    }
+}

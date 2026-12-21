@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class GuiPrinter extends AbstractContainerScreen<ContainerPrinter>
 {
     private static final ResourceLocation BACKGROUND =
-        new ResourceLocation("computercraft", "textures/gui/printer.png");
+        new ResourceLocation("dragons_computers", "textures/gui/printer.png");
 
     private final TilePrinter printer;
     private final Component screenTitle;

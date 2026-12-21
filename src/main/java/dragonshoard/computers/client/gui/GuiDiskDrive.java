@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class GuiDiskDrive extends AbstractContainerScreen<ContainerDiskDrive>
 {
     private static final ResourceLocation BACKGROUND =
-        new ResourceLocation("computercraft", "textures/gui/diskdrive.png");
+        new ResourceLocation("dragons_computers", "textures/gui/diskdrive.png");
 
     private final TileDiskDrive diskDrive;
     private final Component screenTitle;

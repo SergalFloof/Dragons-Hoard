@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "PPP",
+        "IRI"
+    ],
+    "key": {
+        "P": { "item": "minecraft:paper" },
+        "I": { "item": "minecraft:iron_ingot" },
+        "R": { "item": "minecraft:redstone" }
+    },
+    "result": {
+        "item": "dragons_computers:magnetic_card",
+        "count": 1,
+        "nbt": { "CustomModelData": 0 }
+    }
+}

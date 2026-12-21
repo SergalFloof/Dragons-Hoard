@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "B B",
+        "SRS"
+    ],
+    "key": {
+        "L": { "item": "minecraft:redstone_lamp" },
+        "G": { "item": "minecraft:glass_pane" },
+        "B": { "item": "minecraft:gold_block" },
+        "S": { "item": "minecraft:stone" },
+        "R": { "item": "minecraft:repeater" }
+    },
+    "result": {
+        "item": "dragons_computers:peripheral",
+        "count": 1,
+        "nbt": { "Damage": 7, "CustomModelData": 7 }
+    }
+}

@@ -23,10 +23,10 @@ import net.minecraft.resources.ResourceLocation;
 public class FixedWidthFontRenderer
 {
     private static final ResourceLocation font =
-        new ResourceLocation("computercraft", "textures/gui/term_font.png");
+        new ResourceLocation("dragons_computers", "textures/gui/term_font.png");
 
     public static final ResourceLocation background =
-        new ResourceLocation("computercraft", "textures/gui/term_background.png");
+        new ResourceLocation("dragons_computers", "textures/gui/term_background.png");
 
     public static final int FONT_HEIGHT = 9;
     public static final int FONT_WIDTH = 6;

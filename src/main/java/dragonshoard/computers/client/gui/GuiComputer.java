@@ -20,13 +20,13 @@ public class GuiComputer<T extends AbstractContainerMenu>
 extends AbstractContainerScreen<T>
 {
     private static final ResourceLocation BACKGROUND =
-        new ResourceLocation("computercraft", "textures/gui/corners.png");
+        new ResourceLocation("dragons_computers", "textures/gui/corners.png");
 
     private static final ResourceLocation BACKGROUND_ADVANCED =
-        new ResourceLocation("computercraft", "textures/gui/corners_advanced.png");
+        new ResourceLocation("dragons_computers", "textures/gui/corners_advanced.png");
 
     private static final ResourceLocation BACKGROUND_COMMAND =
-        new ResourceLocation("computercraft", "textures/gui/corners_command.png");
+        new ResourceLocation("dragons_computers", "textures/gui/corners_command.png");
 
     private final ComputerFamily family;
     private final IComputer computer;

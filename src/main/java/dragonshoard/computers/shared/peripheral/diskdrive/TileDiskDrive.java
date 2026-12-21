@@ -144,7 +144,7 @@ public class TileDiskDrive extends TilePeripheralBase
                         inventory,
                         this
                     ),
-                Component.translatable("gui.computercraft.disk_drive")
+                Component.translatable("gui.dragons_computers.disk_drive")
             );
 
             NetworkHooks.openScreen(

@@ -1,9 +1,0 @@
-{
-    "parent": "computercraft:block/monitor_base",
-    "textures": {
-        "front": "computercraft:block/monitor31",
-        "side": "computercraft:block/monitor7",
-        "top": "computercraft:block/monitor1",
-        "back": "computercraft:block/monitor45"
-    }
-}

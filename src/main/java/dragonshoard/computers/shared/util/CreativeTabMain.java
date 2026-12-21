@@ -19,7 +19,7 @@ public final class CreativeTabMain
 	public static CreativeModeTab create()
 	{
 		return CreativeModeTab.builder()
-				.title(Component.translatable("itemGroup.computercraft"))
+				.title(Component.translatable("itemGroup.dragons_computers"))
 				.icon(() -> new ItemStack(ItemRegistration.COMPUTER.get()))
 				.displayItems((parameters, output) ->
 				{
@@ -143,7 +143,7 @@ public final class CreativeTabMain
 
 					// Wireless portable computers
 					var wirelessModem = ComputerCraft.getPocketUpgrade(
-							"computercraft:wireless_modem"
+							"dragons_computers:wireless_modem"
 					);
 
 					output.accept(ItemRegistration.POCKET_COMPUTER.get().create(

@@ -1,0 +1,20 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "dragons_computers:item/page"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "dragons_computers:type": 1
+            },
+            "model": "dragons_computers:item/pages"
+        },
+        {
+            "predicate": {
+                "dragons_computers:type": 2
+            },
+            "model": "dragons_computers:item/book"
+        }
+    ]
+}
