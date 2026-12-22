@@ -44,8 +44,6 @@ import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
@@ -146,11 +144,6 @@ public class DragonsComputers
         MenuRegistration.register(modEventBus);
         RecipeRegistration.register(modEventBus);
         CreativeTabRegistration.register(modEventBus);
-
-        ModLoadingContext.get().registerConfig(
-            ModConfig.Type.COMMON,
-            Config.SPEC
-        );
         
      // Register pocket computer upgrades.
         PocketUpgrades.wirelessModem = new PocketModem(false);

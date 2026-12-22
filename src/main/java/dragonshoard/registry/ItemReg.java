@@ -109,6 +109,16 @@ public final class ItemReg {
                     "piston_rod",
                     BlockReg.PISTON_ROD
             );
+    
+    // =========================================================
+    // Dimensional Anchor
+    // =========================================================
+
+    public static final RegistryObject<Item> CHUNK_LOADER =
+            registerBlockItem(
+                    "chunk_loader",
+                    BlockReg.CHUNK_LOADER
+            );
 
     // =========================================================
     // Ordinary Pistons

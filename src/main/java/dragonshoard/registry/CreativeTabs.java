@@ -21,24 +21,18 @@ public final class CreativeTabs {
             );
 
     // =========================================================
-    // Custom Music Discs
+    // Miscellaneous
     // =========================================================
 
-    public static final RegistryObject<CreativeModeTab> CUSTOM_DISCS =
+    public static final RegistryObject<CreativeModeTab> MISC =
             CREATIVE_TABS.register(
-                    "custom_discs",
+                    "misc",
                     () -> CreativeModeTab.builder()
-                            .title(Component.literal("Custom Discs"))
-                            .icon(() -> ItemReg.getDiscs().stream()
-                                    .findFirst()
-                                    .map(RegistryObject::get)
-                                    .map(ItemStack::new)
-                                    .orElseGet(() ->
-                                            new ItemStack(
-                                                    net.minecraft.world.item.Items.MUSIC_DISC_13
-                                            )
-                                    ))
+                            .title(Component.literal("Miscellaneous"))
+                            .icon(() -> new ItemStack(ItemReg.CHUNK_LOADER.get()))
                             .displayItems((parameters, output) -> {
+                            	output.accept(ItemReg.CHUNK_LOADER.get());
+
                                 for (RegistryObject<Item> disc
                                         : ItemReg.getDiscs()) {
                                     output.accept(disc.get());

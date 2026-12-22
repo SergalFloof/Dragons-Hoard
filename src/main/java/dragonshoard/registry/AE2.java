@@ -78,14 +78,14 @@ public class AE2 {
 					ForgeRegistries.RECIPE_SERIALIZERS,
 					DragonsHoard.MOD_ID
 					);
-	
-	 
-	 public static final RegistryObject<MenuType<SolarPanelMenu>>
-     SOLAR_PANEL_MENU =
-     MENUS.register(
-             "solar_panel",
-             () -> IForgeMenuType.create(SolarPanelMenu::new)
-     );
+
+
+	public static final RegistryObject<MenuType<SolarPanelMenu>>
+	SOLAR_PANEL_MENU =
+	MENUS.register(
+			"solar_panel",
+			() -> IForgeMenuType.create(SolarPanelMenu::new)
+			);
 
 	// Advanced Inscriber
 	public static final RegistryObject<BlockAdvancedInscriber>
@@ -117,13 +117,13 @@ public class AE2 {
 					ADVANCED_INSCRIBER.get()
 					).build(null)
 			);
-	
+
 	public static final RegistryObject<MenuType<AdvancedInscriberMenu>>
-    ADVANCED_INSCRIBER_MENU =
-    MENUS.register(
-            "advanced_inscriber",
-            () -> AdvancedInscriberMenu.ADVANCED_INSCRIBER_SHT
-    );
+	ADVANCED_INSCRIBER_MENU =
+	MENUS.register(
+			"advanced_inscriber",
+			() -> AdvancedInscriberMenu.ADVANCED_INSCRIBER_SHT
+			);
 
 	// Crystal Growth
 	public static final RegistryObject<BlockCrystalGrowth>
@@ -182,70 +182,72 @@ public class AE2 {
 			() -> CrystalGrowthRecipeSerializer.INSTANCE
 			);
 
-	
+
 	// Basic Solar Panel
 	public static final RegistryObject<Block> BASIC_SOLAR_PANEL =
-	        block("basic_solar_panel");
+			block("basic_solar_panel");
 
 	public static final RegistryObject<BlockEntityType<AE2SolarBlockEntity>>
-	        BE_BASIC_SOLAR_PANEL =
-	        be("basic_solar_panel", BASIC_SOLAR_PANEL,
-	                (pos, state) -> new AE2SolarBlockEntity(BE_BASIC_SOLAR_PANEL.get(), pos, state, AE2SolarTier.BASIC));
-
-	public static final RegistryObject<Item> ITEM_BASIC_SOLAR_PANEL =
-	        solarPanelItem("basic_solar_panel", BASIC_SOLAR_PANEL, AE2SolarTier.BASIC);
+	BE_BASIC_SOLAR_PANEL =
+	be("basic_solar_panel", BASIC_SOLAR_PANEL,
+			AE2::createBasicSolarPanel);
 
 
 	// Advanced Solar Panel
 	public static final RegistryObject<Block> ADVANCED_SOLAR_PANEL =
-	        block("advanced_solar_panel");
+			block("advanced_solar_panel");
 
 	public static final RegistryObject<BlockEntityType<AE2SolarBlockEntity>>
-	        BE_ADVANCED_SOLAR_PANEL =
-	        be("advanced_solar_panel", ADVANCED_SOLAR_PANEL,
-	                (pos, state) -> new AE2SolarBlockEntity(BE_ADVANCED_SOLAR_PANEL.get(), pos, state, AE2SolarTier.ADVANCED));
-
-	public static final RegistryObject<Item> ITEM_ADVANCED_SOLAR_PANEL =
-	        solarPanelItem("advanced_solar_panel", ADVANCED_SOLAR_PANEL, AE2SolarTier.ADVANCED);
+	BE_ADVANCED_SOLAR_PANEL =
+	be("advanced_solar_panel", ADVANCED_SOLAR_PANEL,
+			AE2::createAdvancedSolarPanel);
 
 
 	// Hybrid Solar Panel
 	public static final RegistryObject<Block> HYBRID_SOLAR_PANEL =
-	        block("hybrid_solar_panel");
+			block("hybrid_solar_panel");
 
 	public static final RegistryObject<BlockEntityType<AE2SolarBlockEntity>>
-	        BE_HYBRID_SOLAR_PANEL =
-	        be("hybrid_solar_panel", HYBRID_SOLAR_PANEL,
-	                (pos, state) -> new AE2SolarBlockEntity(BE_HYBRID_SOLAR_PANEL.get(), pos, state, AE2SolarTier.HYBRID));
-
-	public static final RegistryObject<Item> ITEM_HYBRID_SOLAR_PANEL =
-	        solarPanelItem("hybrid_solar_panel", HYBRID_SOLAR_PANEL, AE2SolarTier.HYBRID);
+	BE_HYBRID_SOLAR_PANEL =
+	be("hybrid_solar_panel", HYBRID_SOLAR_PANEL,
+			AE2::createHybridSolarPanel);
 
 
 	// Ultimate Hybrid Solar Panel
 	public static final RegistryObject<Block> ULTIMATE_SOLAR_PANEL =
-	        block("ultimate_solar_panel");
+			block("ultimate_solar_panel");
 
 	public static final RegistryObject<BlockEntityType<AE2SolarBlockEntity>>
-	        BE_ULTIMATE_SOLAR_PANEL =
-	        be("ultimate_solar_panel", ULTIMATE_SOLAR_PANEL,
-	                (pos, state) -> new AE2SolarBlockEntity(BE_ULTIMATE_SOLAR_PANEL.get(), pos, state, AE2SolarTier.ULTIMATE));
-
-	public static final RegistryObject<Item> ITEM_ULTIMATE_SOLAR_PANEL =
-	        solarPanelItem("ultimate_solar_panel", ULTIMATE_SOLAR_PANEL, AE2SolarTier.ULTIMATE);
+	BE_ULTIMATE_SOLAR_PANEL =
+	be("ultimate_solar_panel", ULTIMATE_SOLAR_PANEL,
+			AE2::createUltimateSolarPanel);
 
 
 	// Quantum Solar Panel
 	public static final RegistryObject<Block> QUANTUM_SOLAR_PANEL =
-	        block("quantum_solar_panel");
+			block("quantum_solar_panel");
 
 	public static final RegistryObject<BlockEntityType<AE2SolarBlockEntity>>
-	        BE_QUANTUM_SOLAR_PANEL =
-	        be("quantum_solar_panel", QUANTUM_SOLAR_PANEL,
-	                (pos, state) -> new AE2SolarBlockEntity(BE_QUANTUM_SOLAR_PANEL.get(), pos, state, AE2SolarTier.QUANTUM));
+	BE_QUANTUM_SOLAR_PANEL =
+	be("quantum_solar_panel", QUANTUM_SOLAR_PANEL,
+			AE2::createQuantumSolarPanel);
+
+
+	//Solar Panel Items
+	public static final RegistryObject<Item> ITEM_BASIC_SOLAR_PANEL =
+			solarPanelItem("basic_solar_panel", BASIC_SOLAR_PANEL, AE2SolarTier.BASIC);
+
+	public static final RegistryObject<Item> ITEM_ADVANCED_SOLAR_PANEL =
+			solarPanelItem("advanced_solar_panel", ADVANCED_SOLAR_PANEL, AE2SolarTier.ADVANCED);
+
+	public static final RegistryObject<Item> ITEM_HYBRID_SOLAR_PANEL =
+			solarPanelItem("hybrid_solar_panel", HYBRID_SOLAR_PANEL, AE2SolarTier.HYBRID);
+
+	public static final RegistryObject<Item> ITEM_ULTIMATE_SOLAR_PANEL =
+			solarPanelItem("ultimate_solar_panel", ULTIMATE_SOLAR_PANEL, AE2SolarTier.ULTIMATE);
 
 	public static final RegistryObject<Item> ITEM_QUANTUM_SOLAR_PANEL =
-	        solarPanelItem("quantum_solar_panel", QUANTUM_SOLAR_PANEL, AE2SolarTier.QUANTUM);
+			solarPanelItem("quantum_solar_panel", QUANTUM_SOLAR_PANEL, AE2SolarTier.QUANTUM);
 
 	public static void register(IEventBus modEventBus) {
 		BLOCKS.register(modEventBus);
@@ -260,7 +262,7 @@ public class AE2 {
 		DistExecutor.safeRunWhenOn(
 				Dist.CLIENT,
 				() -> AE2Client::register
-		);
+				);
 	}
 
 	private static void commonSetup(final FMLCommonSetupEvent event) {
@@ -291,89 +293,149 @@ public class AE2 {
 					3
 					);
 			configureBlock(
-			        BASIC_SOLAR_PANEL,
-			        AE2SolarBlockEntity.class,
-			        BE_BASIC_SOLAR_PANEL
-			);
+					BASIC_SOLAR_PANEL,
+					AE2SolarBlockEntity.class,
+					BE_BASIC_SOLAR_PANEL
+					);
 
 			configureBlock(
-			        ADVANCED_SOLAR_PANEL,
-			        AE2SolarBlockEntity.class,
-			        BE_ADVANCED_SOLAR_PANEL
-			);
+					ADVANCED_SOLAR_PANEL,
+					AE2SolarBlockEntity.class,
+					BE_ADVANCED_SOLAR_PANEL
+					);
 
 			configureBlock(
-			        HYBRID_SOLAR_PANEL,
-			        AE2SolarBlockEntity.class,
-			        BE_HYBRID_SOLAR_PANEL
-			);
+					HYBRID_SOLAR_PANEL,
+					AE2SolarBlockEntity.class,
+					BE_HYBRID_SOLAR_PANEL
+					);
 
 			configureBlock(
-			        ULTIMATE_SOLAR_PANEL,
-			        AE2SolarBlockEntity.class,
-			        BE_ULTIMATE_SOLAR_PANEL
-			);
+					ULTIMATE_SOLAR_PANEL,
+					AE2SolarBlockEntity.class,
+					BE_ULTIMATE_SOLAR_PANEL
+					);
 
 			configureBlock(
-			        QUANTUM_SOLAR_PANEL,
-			        AE2SolarBlockEntity.class,
-			        BE_QUANTUM_SOLAR_PANEL
-			);
+					QUANTUM_SOLAR_PANEL,
+					AE2SolarBlockEntity.class,
+					BE_QUANTUM_SOLAR_PANEL
+					);
 		});
 	}
-	
+
 	private static BlockBehaviour.Properties machineProps() {
-	    return BlockBehaviour.Properties.of()
-	            .mapColor(MapColor.COLOR_LIGHT_GRAY)
-	            .strength(3.0F, 15.0F)
-	            .requiresCorrectToolForDrops()
-	            .sound(SoundType.METAL);
+		return BlockBehaviour.Properties.of()
+				.mapColor(MapColor.COLOR_LIGHT_GRAY)
+				.strength(3.0F, 15.0F)
+				.requiresCorrectToolForDrops()
+				.sound(SoundType.METAL);
 	}
 
 	private static RegistryObject<Block> block(String name) {
-	    return BLOCKS.register(
-	            name,
-	            () -> new AE2SolarBlock(machineProps())
-	    );
+		return BLOCKS.register(
+				name,
+				() -> new AE2SolarBlock(machineProps())
+				);
 	}
 
 	private static <T extends BlockEntity>
 	RegistryObject<BlockEntityType<T>> be(
-	        String name,
-	        RegistryObject<Block> block,
-	        BlockEntityType.BlockEntitySupplier<T> factory) {
+			String name,
+			RegistryObject<Block> block,
+			BlockEntityType.BlockEntitySupplier<T> factory) {
 
-	    return BLOCK_ENTITIES.register(
-	            name,
-	            () -> BlockEntityType.Builder
-	                    .of(factory, block.get())
-	                    .build(null)
-	    );
+		return BLOCK_ENTITIES.register(
+				name,
+				() -> BlockEntityType.Builder
+				.of(factory, block.get())
+				.build(null)
+				);
 	}
 
 	private static RegistryObject<Item> solarPanelItem(
-	        String name,
-	        RegistryObject<Block> block,
-	        AE2SolarTier type) {
+			String name,
+			RegistryObject<Block> block,
+			AE2SolarTier type) {
 
-	    return ITEMS.register(
-	            name,
-	            () -> new AE2SolarBlockItem(block.get(), type)
-	    );
+		return ITEMS.register(
+				name,
+				() -> new AE2SolarBlockItem(block.get(), type)
+				);
 	}
-	
+
+	private static AE2SolarBlockEntity createBasicSolarPanel(
+			net.minecraft.core.BlockPos pos,
+			net.minecraft.world.level.block.state.BlockState state) {
+
+		return new AE2SolarBlockEntity(
+				BE_BASIC_SOLAR_PANEL.get(),
+				pos,
+				state,
+				AE2SolarTier.BASIC
+				);
+	}
+
+	private static AE2SolarBlockEntity createAdvancedSolarPanel(
+			net.minecraft.core.BlockPos pos,
+			net.minecraft.world.level.block.state.BlockState state) {
+
+		return new AE2SolarBlockEntity(
+				BE_ADVANCED_SOLAR_PANEL.get(),
+				pos,
+				state,
+				AE2SolarTier.ADVANCED
+				);
+	}
+
+	private static AE2SolarBlockEntity createHybridSolarPanel(
+			net.minecraft.core.BlockPos pos,
+			net.minecraft.world.level.block.state.BlockState state) {
+
+		return new AE2SolarBlockEntity(
+				BE_HYBRID_SOLAR_PANEL.get(),
+				pos,
+				state,
+				AE2SolarTier.HYBRID
+				);
+	}
+
+	private static AE2SolarBlockEntity createUltimateSolarPanel(
+			net.minecraft.core.BlockPos pos,
+			net.minecraft.world.level.block.state.BlockState state) {
+
+		return new AE2SolarBlockEntity(
+				BE_ULTIMATE_SOLAR_PANEL.get(),
+				pos,
+				state,
+				AE2SolarTier.ULTIMATE
+				);
+	}
+
+	private static AE2SolarBlockEntity createQuantumSolarPanel(
+			net.minecraft.core.BlockPos pos,
+			net.minecraft.world.level.block.state.BlockState state) {
+
+		return new AE2SolarBlockEntity(
+				BE_QUANTUM_SOLAR_PANEL.get(),
+				pos,
+				state,
+				AE2SolarTier.QUANTUM
+				);
+	}
+
 	@SuppressWarnings({"rawtypes", "unchecked"})
 	private static <T extends BlockEntity> void configureBlock(
-	        RegistryObject<Block> block,
-	        Class<T> entityClass,
-	        RegistryObject<BlockEntityType<T>> entityType) {
+			RegistryObject<Block> block,
+			Class<T> entityClass,
+			RegistryObject<BlockEntityType<T>> entityType) {
 
-	    ((AEBaseEntityBlock) block.get()).setBlockEntity(
-	            entityClass,
-	            entityType.get(),
-	            null,
-	            null
-	    );
+		((AEBaseEntityBlock) block.get()).setBlockEntity(
+				entityClass,
+				entityType.get(),
+				null,
+				null
+				);
 	}
-	
+
 }

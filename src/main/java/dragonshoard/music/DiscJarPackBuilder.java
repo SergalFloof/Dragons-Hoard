@@ -29,12 +29,12 @@ import java.util.jar.JarOutputStream;
 public final class DiscJarPackBuilder {
 
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final String PACK_MOD_ID = "dragons_hoard_discs";
+    private static final String PACK_MOD_ID = "dhd";
 
     public static final Path OUTPUT_JAR =
-            FMLPaths.GAMEDIR.get().resolve("mods").resolve("dragons_hoard_discs.jar");
+            FMLPaths.GAMEDIR.get().resolve("mods").resolve("dhd.jar");
     private static final Path TEMP_JAR =
-            FMLPaths.GAMEDIR.get().resolve("mods").resolve("dragons_hoard_discs.jar.tmp");
+            FMLPaths.GAMEDIR.get().resolve("mods").resolve("dhd.jar.tmp");
 
     private DiscJarPackBuilder() {}
 
@@ -42,7 +42,7 @@ public final class DiscJarPackBuilder {
         try {
             buildJar(entries);
         } catch (IOException ex) {
-            throw new RuntimeException("Failed to build dragons_hoard_discs.jar", ex);
+            throw new RuntimeException("Failed to build dhd.jar", ex);
         }
 
         modEventBus.addListener(DiscJarPackBuilder::onAddPackFinders);
@@ -167,19 +167,19 @@ public final class DiscJarPackBuilder {
                 showAsResourcePack=false
 
                 [[mods]]
-                modId="dragons_hoard_discs"
+                modId="dhd"
                 version="1.0.0"
                 displayName="Dragon's Hoard Custom Discs"
                 description="Generated custom music disc resources and recipes for Dragon's Hoard."
 
-                [[dependencies.dragons_hoard_discs]]
+                [[dependencies.dhd]]
                 modId="forge"
                 mandatory=true
                 versionRange="[47.1.47,48)"
                 ordering="NONE"
                 side="BOTH"
 
-                [[dependencies.dragons_hoard_discs]]
+                [[dependencies.dhd]]
                 modId="minecraft"
                 mandatory=true
                 versionRange="[1.20.1,1.20.2)"

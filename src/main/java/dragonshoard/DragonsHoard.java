@@ -47,8 +47,6 @@ public class DragonsHoard {
     	        Configurations.SPEC
     	);
     	
-    	ChunkLoaderFuels.loadFromConfig();
-    	
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
         
