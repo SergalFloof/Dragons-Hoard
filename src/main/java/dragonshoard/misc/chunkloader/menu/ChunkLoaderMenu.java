@@ -24,28 +24,36 @@ public class ChunkLoaderMenu extends AbstractContainerMenu {
     private final TileChunkLoader tile;
     private final ContainerLevelAccess access;
 
-    private final ContainerData data = new ContainerData() {
-        @Override
-        public int get(int index) {
-            return switch (index) {
-                case 0 -> tile.getRadius();
-                case 1 -> tile.getShape().ordinal();
-                case 2 -> tile.getCurrentFuelTicks();
-                case 3 -> tile.getRemainingFuelTicks();
-                default -> 0;
-            };
+
+private final int[] syncedData = new int[4];
+
+private final ContainerData data = new ContainerData() {
+    @Override
+    public int get(int index) {
+        if (tile.getLevel() != null && tile.getLevel().isClientSide) {
+            return syncedData[index];
         }
 
-        @Override
-        public void set(int index, int value) {
-            // Values are synchronized from the server.
-        }
+        return switch (index) {
+            case 0 -> tile.getRadius();
+            case 1 -> tile.getShape().ordinal();
+            case 2 -> tile.getCurrentFuelTicks();
+            case 3 -> tile.getRemainingFuelTicks();
+            default -> 0;
+        };
+    }
 
-        @Override
-        public int getCount() {
-            return 4;
-        }
-    };
+    @Override
+    public void set(int index, int value) {
+        syncedData[index] = value;
+    }
+
+    @Override
+    public int getCount() {
+        return 4;
+    }
+};
+
 
     public ChunkLoaderMenu(
             MenuType<?> menuType,

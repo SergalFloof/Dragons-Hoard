@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EFE",
+    "PBP",
+    "GDG"
+  ],
+  "key": {
+    "E": { "item": "ae2:engineering_processor" },
+    "F": { "item": "ae2:fluix_block" },
+    "P": { "item": "dragons_hoard:advanced_solar_panel" },
+    "B": { "item": "ae2:quartz_vibrant_glass" },
+    "G": { "item": "minecraft:glowstone" },
+    "D": { "item": "ae2:dense_energy_cell" }
+  },
+  "result": {
+    "item": "dragons_hoard:hybrid_solar_panel"
+  }
+}

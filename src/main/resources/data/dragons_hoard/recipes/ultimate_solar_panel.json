@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SQS",
+    "PHP",
+    "NDN"
+  ],
+  "key": {
+    "S": { "item": "ae2:singularity" },
+    "Q": { "item": "ae2:quartz_vibrant_glass" },
+    "P": { "item": "dragons_hoard:hybrid_solar_panel" },
+    "H": { "item": "ae2:dense_energy_cell" },
+    "N": { "item": "minecraft:netherite_ingot" },
+    "D": { "item": "ae2:engineering_processor" }
+  },
+  "result": {
+    "item": "dragons_hoard:ultimate_solar_panel"
+  }
+}

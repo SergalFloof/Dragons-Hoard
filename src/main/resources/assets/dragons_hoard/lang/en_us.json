@@ -262,7 +262,26 @@
   
   "container.dragons_hoard.chunk_loader.fuel": "Fuel",
 "container.dragons_hoard.chunk_loader.radius": "Radius",
-"gui.dimanchor.shape.square": "Square",
-"gui.dimanchor.shape.lineX": "Line X",
-"gui.dimanchor.shape.lineZ": "Line Z"
+"gui.dragons_hoard.shape.square": "Square",
+"gui.dragons_hoard.shape.lineX": "Line X",
+"gui.dragons_hoard.shape.lineZ": "Line Z",
+  "block.dragons_hoard.chunk_loader": "Dimensional Anchor",
+  "gui.dragons_hoard.setOwnerToYou": "Set owner to you",
+  "gui.dragons_hoard.setOwnerToServer": "Set owner to server",
+  "gui.dragons_hoard.shape": "Shape: %1$s",
+  "gui.dragons_hoard.shape.square": "Square",
+  "gui.dragons_hoard.shape.lineX": "X line",
+  "gui.dragons_hoard.shape.lineZ": "Z line",
+  "gui.dragons_hoard.owner.server": "Owned by server.",
+  "gui.dragons_hoard.owner": "Owner: %1$s",
+  "gui.dragons_hoard.unlimited": "unlimited",
+  "gui.dragons_hoard.limit.yours": "Your chunk limit: %1$s / %2$s",
+  "gui.dragons_hoard.limit.other": "Owner's chunk limit: %1$s / %2$s",
+  "gui.dragons_hoard.area": "Area: %1$s",
+  "gui.dragons_hoard.area.none": "Area: None",
+  "gui.dragons_hoard.lastline": "Only ops and owner can see this.",
+  "gui.dragons_hoard.active": "Chunk loader is active.",
+  "gui.dragons_hoard.inactive": "Chunk loader is not active.",
+  "gui.dragons_hoard.fuelleft": "Fuel left for: %1$s"
 }
+

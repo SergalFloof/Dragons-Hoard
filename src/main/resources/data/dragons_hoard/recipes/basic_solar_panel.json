@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QQQ",
+    "CLC",
+    "EAE"
+  ],
+  "key": {
+    "Q": { "item": "ae2:quartz_glass" },
+    "C": { "item": "ae2:charged_certus_quartz_crystal" },
+    "L": { "item": "ae2:logic_processor" },
+    "E": { "item": "ae2:fluix_crystal" },
+    "A": { "item": "ae2:energy_acceptor" }
+  },
+  "result": {
+    "item": "dragons_hoard:basic_solar_panel"
+  }
+}

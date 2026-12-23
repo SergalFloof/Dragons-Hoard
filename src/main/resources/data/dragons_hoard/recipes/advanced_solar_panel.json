@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QQQ",
+    "CPC",
+    "FEF"
+  ],
+  "key": {
+    "Q": { "item": "ae2:quartz_vibrant_glass" },
+    "C": { "item": "ae2:calculation_processor" },
+    "P": { "item": "dragons_hoard:basic_solar_panel" },
+    "F": { "item": "ae2:fluix_dust" },
+    "E": { "item": "ae2:energy_cell" }
+  },
+  "result": {
+    "item": "dragons_hoard:advanced_solar_panel"
+  }
+}
