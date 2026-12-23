@@ -1,5 +1,5 @@
 
-package buildcraft.api.facades;
+package dragonshoard.api.facades;
 
 public enum FacadeType {
     Basic,

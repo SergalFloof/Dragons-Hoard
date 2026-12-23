@@ -1,4 +1,4 @@
-package buildcraft.api.facades;
+package dragonshoard.api.facades;
 
 public interface IFacade {
   FacadeType getType();
