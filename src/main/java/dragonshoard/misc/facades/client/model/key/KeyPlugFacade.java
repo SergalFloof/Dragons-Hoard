@@ -1,48 +1,49 @@
-/*    */ package dragonshoard.misc.facades.client.model.key;
-/*    */ 
-/*    */ import buildcraft.api.transport.pluggable.PluggableModelKey;
-/*    */ import java.util.Objects;
-/*    */ import net.minecraft.block.state.IBlockState;
-/*    */ import net.minecraft.util.BlockRenderLayer;
-/*    */ import net.minecraft.util.EnumFacing;
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ public class KeyPlugFacade
-/*    */   extends PluggableModelKey
-/*    */ {
-/*    */   public final IBlockState state;
-/*    */   public final boolean isHollow;
-/*    */   private final int hash;
-/*    */   
-/*    */   public KeyPlugFacade(BlockRenderLayer layer, EnumFacing side, IBlockState state, boolean isHollow) {
-/* 23 */     super(layer, side);
-/* 24 */     this.state = state;
-/* 25 */     this.isHollow = isHollow;
-/* 26 */     this.hash = Objects.hash(new Object[] { layer, side, state, Boolean.valueOf(isHollow) });
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public int hashCode() {
-/* 31 */     return this.hash;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public boolean equals(Object obj) {
-/* 36 */     if (obj == this) return true; 
-/* 37 */     if (obj == null) return false; 
-/* 38 */     if (obj.getClass() != getClass()) return false; 
-/* 39 */     KeyPlugFacade other = (KeyPlugFacade)obj;
-/* 40 */     return (other.isHollow == this.isHollow && other.layer == this.layer && other.state == this.state && other.side == this.side);
-/*    */   }
-/*    */ }
 
+package dragonshoard.misc.facades.client.model.key;
 
-/* Location:              H:\jd-gui-windows-1.6.6\buildcraft-all-8.0.0.jar!\buildcraft\silicon\client\model\key\KeyPlugFacade.class
- * Java compiler version: 8 (52.0)
- * JD-Core Version:       1.1.3
- */
+import buildcraft.api.transport.pluggable.PluggableModelKey;
+
+import java.util.Objects;
+
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class KeyPlugFacade extends PluggableModelKey {
+
+    public final BlockState state;
+    public final boolean isHollow;
+
+    private final int hash;
+
+    public KeyPlugFacade(RenderType layer, Direction side, BlockState state, boolean isHollow) {
+        super(layer, side);
+
+        this.state = Objects.requireNonNull(state, "state");
+        this.isHollow = isHollow;
+        this.hash = Objects.hash(layer, side, state, isHollow);
+    }
+
+    @Override
+    public int hashCode() {
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+
+        if (obj == null || obj.getClass() != getClass()) {
+            return false;
+        }
+
+        KeyPlugFacade other = (KeyPlugFacade) obj;
+
+        return other.isHollow == isHollow
+                && other.layer == layer
+                && other.state == state
+                && other.side == side;
+    }
+}

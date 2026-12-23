@@ -1,122 +1,147 @@
-/*     */ package dragonshoard.misc.facades.client.model.plug;
-/*     */ 
-/*     */ import buildcraft.api.BCModules;
-/*     */ import buildcraft.lib.client.model.ModelItemSimple;
-/*     */ import buildcraft.lib.client.model.MutableQuad;
-/*     */ import buildcraft.silicon.client.model.key.KeyPlugFacade;
-/*     */ import buildcraft.silicon.item.ItemPluggableFacade;
-/*     */ import buildcraft.silicon.plug.FacadeInstance;
-/*     */ import buildcraft.silicon.plug.FacadePhasedState;
-/*     */ import buildcraft.transport.BCTransportModels;
-/*     */ import com.google.common.cache.CacheBuilder;
-/*     */ import com.google.common.cache.CacheLoader;
-/*     */ import com.google.common.cache.LoadingCache;
-/*     */ import com.google.common.collect.ImmutableList;
-/*     */ import java.util.ArrayList;
-/*     */ import java.util.List;
-/*     */ import java.util.concurrent.TimeUnit;
-/*     */ import net.minecraft.block.state.IBlockState;
-/*     */ import net.minecraft.client.renderer.block.model.BakedQuad;
-/*     */ import net.minecraft.client.renderer.block.model.IBakedModel;
-/*     */ import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-/*     */ import net.minecraft.client.renderer.block.model.ItemOverrideList;
-/*     */ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-/*     */ import net.minecraft.entity.EntityLivingBase;
-/*     */ import net.minecraft.item.ItemStack;
-/*     */ import net.minecraft.util.BlockRenderLayer;
-/*     */ import net.minecraft.util.EnumFacing;
-/*     */ import net.minecraft.world.World;
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ public enum ModelFacadeItem
-/*     */   implements IBakedModel
-/*     */ {
-/*  42 */   INSTANCE;
-/*     */   private static final LoadingCache<KeyPlugFacade, IBakedModel> cache;
-/*     */   
-/*     */   static {
-/*  46 */     cache = CacheBuilder.newBuilder().expireAfterAccess(1L, TimeUnit.MINUTES).build(CacheLoader.from(key -> new ModelItemSimple(bakeForKey(key), ModelItemSimple.TRANSFORM_PLUG_AS_BLOCK, false)));
-/*     */   }
-/*     */   public static void onModelBake() {
-/*  49 */     cache.invalidateAll();
-/*     */   }
-/*     */   
-/*     */   private static List<BakedQuad> bakeForKey(KeyPlugFacade key) {
-/*  53 */     List<BakedQuad> quads = new ArrayList<>();
-/*  54 */     for (MutableQuad quad : PlugBakerFacade.INSTANCE.bakeForKey(key)) {
-/*  55 */       quads.add(quad.toBakedItem());
-/*     */     }
-/*     */     
-/*  58 */     if (BCModules.TRANSPORT.isLoaded() && key.state.func_185913_b() && !key.isHollow) {
-/*  59 */       for (MutableQuad quad : BCTransportModels.BLOCKER.getCutoutQuads()) {
-/*  60 */         quads.add(quad.toBakedItem());
-/*     */       }
-/*     */     }
-/*  63 */     return quads;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public List<BakedQuad> func_188616_a(IBlockState state, EnumFacing side, long rand) {
-/*  68 */     return (List<BakedQuad>)ImmutableList.of();
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public boolean func_177555_b() {
-/*  73 */     return false;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public boolean func_177556_c() {
-/*  78 */     return false;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public boolean func_188618_c() {
-/*  83 */     return false;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public TextureAtlasSprite func_177554_e() {
-/*  88 */     return null;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public ItemCameraTransforms func_177552_f() {
-/*  93 */     return ModelItemSimple.TRANSFORM_PLUG_AS_BLOCK;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public ItemOverrideList func_188617_f() {
-/*  98 */     return FacadeOverride.FACADE_OVERRIDE;
-/*     */   }
-/*     */   
-/*     */   public static class FacadeOverride extends ItemOverrideList {
-/* 102 */     public static final FacadeOverride FACADE_OVERRIDE = new FacadeOverride();
-/*     */     
-/*     */     private FacadeOverride() {
-/* 105 */       super((List)ImmutableList.of());
-/*     */     }
-/*     */ 
-/*     */ 
-/*     */     
-/*     */     public IBakedModel handleItemState(IBakedModel originalModel, ItemStack stack, World world, EntityLivingBase entity) {
-/* 111 */       FacadeInstance inst = ItemPluggableFacade.getStates(stack);
-/* 112 */       FacadePhasedState state = inst.getCurrentStateForStack();
-/* 113 */       return (IBakedModel)ModelFacadeItem.cache.getUnchecked(new KeyPlugFacade(BlockRenderLayer.TRANSLUCENT, EnumFacing.WEST, state.stateInfo.state, inst.isHollow));
-/*     */     }
-/*     */   }
-/*     */ }
 
+package dragonshoard.misc.facades.client.model.plug;
 
-/* Location:              H:\jd-gui-windows-1.6.6\buildcraft-all-8.0.0.jar!\buildcraft\silicon\client\model\plug\ModelFacadeItem.class
- * Java compiler version: 8 (52.0)
- * JD-Core Version:       1.1.3
- */
+import buildcraft.lib.client.model.ModelItemSimple;
+import buildcraft.lib.client.model.MutableQuad;
+import buildcraft.transport.BCTransportModels;
+
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
+
+import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
+import dragonshoard.misc.facades.item.ItemPluggableFacade;
+import dragonshoard.misc.facades.plug.FacadeInstance;
+import dragonshoard.misc.facades.plug.FacadePhasedState;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+
+public enum ModelFacadeItem implements BakedModel {
+    INSTANCE;
+
+    private static final LoadingCache<KeyPlugFacade, BakedModel> CACHE =
+            CacheBuilder.newBuilder()
+                    .expireAfterAccess(1, TimeUnit.MINUTES)
+                    .build(CacheLoader.from(key ->
+                            new ModelItemSimple(
+                                    bakeForKey(key),
+                                    ModelItemSimple.TRANSFORM_PLUG_AS_BLOCK,
+                                    false
+                            )
+                    ));
+
+    private static final ItemOverrides OVERRIDES = new FacadeOverride();
+
+    public static void onModelBake() {
+        CACHE.invalidateAll();
+    }
+
+    private static List<BakedQuad> bakeForKey(KeyPlugFacade key) {
+        List<BakedQuad> quads = new ArrayList<>();
+
+        for (MutableQuad quad : PlugBakerFacade.INSTANCE.bakeForKey(key)) {
+            quads.add(quad.toBakedItem());
+        }
+
+        if (key.state.canOcclude() && !key.isHollow) {
+            for (MutableQuad quad : BCTransportModels.BLOCKER.getCutoutQuads()) {
+                quads.add(quad.toBakedItem());
+            }
+        }
+
+        return quads;
+    }
+
+    @Override
+    public List<BakedQuad> getQuads(
+            BlockState state,
+            Direction side,
+            RandomSource random
+    ) {
+        return List.of();
+    }
+
+    @Override
+    public boolean useAmbientOcclusion() {
+        return false;
+    }
+
+    @Override
+    public boolean isGui3d() {
+        return false;
+    }
+
+    @Override
+    public boolean usesBlockLight() {
+        return true;
+    }
+
+    @Override
+    public boolean isCustomRenderer() {
+        return false;
+    }
+
+    @Override
+    public TextureAtlasSprite getParticleIcon() {
+        return null;
+    }
+
+    @Override
+    public ItemTransforms getTransforms() {
+        return ModelItemSimple.TRANSFORM_PLUG_AS_BLOCK;
+    }
+
+    @Override
+    public ItemOverrides getOverrides() {
+        return OVERRIDES;
+    }
+
+    private static class FacadeOverride extends ItemOverrides {
+
+        @Override
+        public BakedModel resolve(
+                BakedModel originalModel,
+                ItemStack stack,
+                Level level,
+                LivingEntity entity,
+                int seed
+        ) {
+            if (!(stack.getItem() instanceof ItemPluggableFacade)) {
+                return originalModel;
+            }
+
+            FacadeInstance instance = ItemPluggableFacade.getStates(stack);
+            if (instance == null) {
+                return originalModel;
+            }
+
+            FacadePhasedState state = instance.getCurrentStateForStack();
+            if (state == null || state.stateInfo == null) {
+                return originalModel;
+            }
+
+            KeyPlugFacade key = new KeyPlugFacade(
+                    net.minecraft.client.renderer.RenderType.translucent(),
+                    Direction.WEST,
+                    state.stateInfo.state,
+                    instance.isHollow
+            );
+
+            return CACHE.getUnchecked(key);
+        }
+    }
+}
