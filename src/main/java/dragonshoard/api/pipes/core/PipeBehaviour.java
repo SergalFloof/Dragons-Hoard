@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import javax.annotation.Nonnull;
 
-import buildcraft.api.core.EnumPipePart;
+import dragonshoard.api.core.EnumPipePart;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;

@@ -3,7 +3,7 @@ package dragonshoard.api.pipes.core;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import buildcraft.api.core.IStackFilter;
+import dragonshoard.api.core.IStackFilter;
 import dragonshoard.api.pipes.IInjectable;
 
 import net.minecraft.core.Direction;

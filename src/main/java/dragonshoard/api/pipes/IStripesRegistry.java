@@ -1,6 +1,6 @@
 package dragonshoard.api.pipes;
 
-import buildcraft.api.core.EnumHandlerPriority;
+import dragonshoard.api.core.EnumHandlerPriority;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

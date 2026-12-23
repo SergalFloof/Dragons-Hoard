@@ -1,44 +1,42 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe;
+package dragonshoard.misc.pipes.core;
 
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.api.pipes.core.ICustomPipeConnection;
 
-import buildcraft.api.transport.pipe.ICustomPipeConnection;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+
 
 public enum DefaultPipeConnection implements ICustomPipeConnection {
     INSTANCE;
 
     @Override
-    public float getExtension(World world, BlockPos pos, EnumFacing face, IBlockState state) {
-        AxisAlignedBB bb = state.getCollisionBoundingBox(world, pos);
-        if (bb == null) {
+    public float getExtension(
+            BlockAndTintGetter level,
+            BlockPos pos,
+            Direction face,
+            net.minecraft.world.level.block.state.BlockState state
+    ) {
+        VoxelShape shape = state.getCollisionShape(level, pos, CollisionContext.empty());
+
+        if (shape.isEmpty()) {
             return 0;
         }
 
-        switch (face) {
-            case DOWN:
-                return (float) bb.minY;
-            case UP:
-                return 1 - (float) bb.maxY;
-            case NORTH:
-                return (float) bb.minZ;
-            case SOUTH:
-                return 1 - (float) bb.maxZ;
-            case WEST:
-                return (float) bb.minX;
-            case EAST:
-                return 1 - (float) bb.maxX;
-            default:
-                return 0;
-        }
+        AABB bb = shape.bounds();
+
+        return switch (face) {
+            case DOWN -> (float) bb.minY;
+            case UP -> 1 - (float) bb.maxY;
+            case NORTH -> (float) bb.minZ;
+            case SOUTH -> 1 - (float) bb.maxZ;
+            case WEST -> (float) bb.minX;
+            case EAST -> 1 - (float) bb.maxX;
+        };
     }
 }

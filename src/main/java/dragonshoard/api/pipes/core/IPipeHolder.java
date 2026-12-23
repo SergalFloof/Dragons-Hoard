@@ -4,7 +4,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import buildcraft.api.statements.containers.IRedstoneStatementContainer;
-import buildcraft.api.transport.IWireManager;
+//import buildcraft.api.transport.IWireManager;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
 
 import com.mojang.authlib.GameProfile;
@@ -44,7 +44,7 @@ public interface IPipeHolder extends IRedstoneStatementContainer {
             @Nonnull Capability<T> capability
     );
 
-    IWireManager getWireManager();
+    //IWireManager getWireManager();
 
     GameProfile getOwner();
 

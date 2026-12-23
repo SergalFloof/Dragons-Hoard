@@ -2,8 +2,7 @@ package dragonshoard.api.pipes.core;
 
 import javax.annotation.Nullable;
 
-import buildcraft.api.core.IFluidFilter;
-
+import dragonshoard.api.core.IFluidFilter;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraftforge.fluids.FluidStack;

@@ -1,8 +1,8 @@
 package dragonshoard.api.pipes.core;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.statements.IAction;
-import buildcraft.api.statements.IStatementParameter;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.statements.IAction;
+import dragonshoard.api.statements.IStatementParameter;
 
 public class PipeEventActionActivate extends PipeEvent {
 

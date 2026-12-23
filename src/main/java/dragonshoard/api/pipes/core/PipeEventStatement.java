@@ -4,10 +4,10 @@ import java.util.Collection;
 
 import javax.annotation.Nonnull;
 
-import buildcraft.api.statements.IActionInternal;
-import buildcraft.api.statements.IActionInternalSided;
-import buildcraft.api.statements.ITriggerInternal;
-import buildcraft.api.statements.ITriggerInternalSided;
+import dragonshoard.api.statements.IActionInternal;
+import dragonshoard.api.statements.IActionInternalSided;
+import dragonshoard.api.statements.ITriggerInternal;
+import dragonshoard.api.statements.ITriggerInternalSided;
 
 import net.minecraft.core.Direction;
 
