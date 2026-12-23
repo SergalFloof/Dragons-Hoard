@@ -1,19 +1,14 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.core.behaviour;
 
-package buildcraft.transport.pipe.behaviour;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
 
-import net.minecraft.nbt.NBTTagCompound;
-
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeBehaviour;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-import buildcraft.api.transport.pipe.PipeEventItem;
+import net.minecraft.nbt.CompoundTag;
 
 public class PipeBehaviourGold extends PipeBehaviour {
+
     private static final double SPEED_DELTA = 0.07;
     private static final double SPEED_TARGET = 0.25;
 
@@ -21,7 +16,7 @@ public class PipeBehaviourGold extends PipeBehaviour {
         super(pipe);
     }
 
-    public PipeBehaviourGold(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourGold(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
     }
 

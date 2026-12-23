@@ -1,37 +1,33 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.core.behaviour;
 
-package buildcraft.transport.pipe.behaviour;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeEventFluid;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
 
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeEventFluid;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-import buildcraft.api.transport.pipe.PipeEventItem;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 
 public class PipeBehaviourIron extends PipeBehaviourDirectional {
+
     public PipeBehaviourIron(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourIron(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourIron(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
     }
 
     @Override
-    public int getTextureIndex(EnumFacing face) {
+    public int getTextureIndex(Direction face) {
         return face == currentDir.face ? 0 : 1;
     }
 
     @Override
-    protected boolean canFaceDirection(EnumFacing dir) {
-        return pipe.isConnected(dir);
+    protected boolean canFaceDirection(Direction direction) {
+        return pipe.isConnected(direction);
     }
 
     @PipeEventHandler

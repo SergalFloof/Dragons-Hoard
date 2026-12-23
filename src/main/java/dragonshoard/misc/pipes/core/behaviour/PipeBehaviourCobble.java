@@ -1,18 +1,13 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.core.behaviour;
 
-package buildcraft.transport.pipe.behaviour;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
 
-import net.minecraft.nbt.NBTTagCompound;
-
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-import buildcraft.api.transport.pipe.PipeEventItem;
+import net.minecraft.nbt.CompoundTag;
 
 public class PipeBehaviourCobble extends PipeBehaviourSeparate {
+
     private static final double SPEED_DELTA = 0.02;
     private static final double SPEED_TARGET = 0.01;
 
@@ -20,7 +15,7 @@ public class PipeBehaviourCobble extends PipeBehaviourSeparate {
         super(pipe);
     }
 
-    public PipeBehaviourCobble(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourCobble(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
     }
 

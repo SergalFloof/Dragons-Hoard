@@ -1,7 +1,7 @@
 package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.misc.tile.TileChunkLoader;
+import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;

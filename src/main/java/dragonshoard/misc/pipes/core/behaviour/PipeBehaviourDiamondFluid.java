@@ -1,58 +1,67 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.core.behaviour;
 
-package buildcraft.transport.pipe.behaviour;
+import java.util.Optional;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeEventFluid;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeEventFluid;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-
 public class PipeBehaviourDiamondFluid extends PipeBehaviourDiamond {
-    public PipeBehaviourDiamondFluid(IPipe pipe, NBTTagCompound nbt) {
-        super(pipe, nbt);
-    }
 
     public PipeBehaviourDiamondFluid(IPipe pipe) {
         super(pipe);
     }
 
+    public PipeBehaviourDiamondFluid(IPipe pipe, net.minecraft.nbt.CompoundTag nbt) {
+        super(pipe, nbt);
+    }
+
     @PipeEventHandler
     public void sideCheck(PipeEventFluid.SideCheck sideCheck) {
         FluidStack toCompare = sideCheck.fluid;
-        for (EnumFacing face : EnumFacing.VALUES) {
-            if (sideCheck.isAllowed(face) && pipe.isConnected(face)) {
-                int offset = FILTERS_PER_SIDE * face.ordinal();
-                boolean sideAllowed = false;
-                boolean foundItem = false;
-                for (int i = 0; i < FILTERS_PER_SIDE; i++) {
-                    ItemStack compareTo = filters.getStackInSlot(offset + i);
-                    if (compareTo.isEmpty()) continue;
-                    FluidStack target = FluidUtil.getFluidContained(compareTo);
-                    if (target == null || target.amount <= 0) {
-                        continue;
-                    }
-                    foundItem = true;
-                    if (target.isFluidEqual(toCompare)) {
-                        sideAllowed = true;
-                        break;
-                    }
+
+        for (Direction face : Direction.values()) {
+            if (!sideCheck.isAllowed(face) || !pipe.isConnected(face)) {
+                continue;
+            }
+
+            int offset = FILTERS_PER_SIDE * face.ordinal();
+            boolean sideAllowed = false;
+            boolean foundItem = false;
+
+            for (int i = 0; i < FILTERS_PER_SIDE; i++) {
+                ItemStack compareTo = filters.getStackInSlot(offset + i);
+
+                if (compareTo.isEmpty()) {
+                    continue;
                 }
-                if (foundItem) {
-                    if (sideAllowed) {
-                        sideCheck.increasePriority(face, 12);
-                    } else {
-                        sideCheck.disallow(face);
-                    }
+
+                Optional<FluidStack> contained = FluidUtil.getFluidContained(compareTo);
+
+                if (contained.isEmpty() || contained.get().isEmpty()) {
+                    continue;
+                }
+
+                FluidStack target = contained.get();
+                foundItem = true;
+
+                if (FluidStack.isSameFluidSameComponents(target, toCompare)) {
+                    sideAllowed = true;
+                    break;
+                }
+            }
+
+            if (foundItem) {
+                if (sideAllowed) {
+                    sideCheck.increasePriority(face, 12);
+                } else {
+                    sideCheck.disallow(face);
                 }
             }
         }

@@ -3,7 +3,7 @@ package dragonshoard.registry;
 import java.util.function.Supplier;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.misc.block.BlockChunkLoader;
+import dragonshoard.misc.chunkloader.block.BlockChunkLoader;
 import dragonshoard.pistons.blocks.ExtendedPistonBlock;
 import dragonshoard.pistons.blocks.GravitationalPiston;
 import dragonshoard.pistons.blocks.MovingBlock;

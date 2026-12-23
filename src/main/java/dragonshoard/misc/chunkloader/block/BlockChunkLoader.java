@@ -1,12 +1,12 @@
 
-package dragonshoard.misc.block;
+package dragonshoard.misc.chunkloader.block;
 
 import dragonshoard.misc.chunkloader.Owner;
 import dragonshoard.misc.chunkloader.data.Loader;
 import dragonshoard.misc.chunkloader.data.WorldLoaderList;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
+import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenu;
-import dragonshoard.misc.tile.TileChunkLoader;
 import dragonshoard.registry.BlockEntitieReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

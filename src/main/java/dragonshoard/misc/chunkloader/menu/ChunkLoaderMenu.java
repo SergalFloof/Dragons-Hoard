@@ -3,7 +3,7 @@ package dragonshoard.misc.chunkloader.menu;
 
 import dragonshoard.misc.chunkloader.Owner;
 import dragonshoard.misc.chunkloader.Shape;
-import dragonshoard.misc.tile.TileChunkLoader;
+import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.registry.BlockReg;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

@@ -2,7 +2,7 @@
 package dragonshoard.misc.chunkloader.menu;
 
 import dragonshoard.DragonsHoard;
-import dragonshoard.misc.tile.TileChunkLoader;
+import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;

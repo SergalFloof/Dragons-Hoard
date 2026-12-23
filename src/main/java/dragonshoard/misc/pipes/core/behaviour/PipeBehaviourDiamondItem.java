@@ -1,26 +1,16 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
+import dragonshoard.api.pipes.core.PipeEventItem.ItemEntry;
 
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-import buildcraft.api.transport.pipe.PipeEventItem;
-import buildcraft.api.transport.pipe.PipeEventItem.ItemEntry;
-
-import buildcraft.lib.misc.MathUtil;
-import buildcraft.lib.misc.StackUtil;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 
 public class PipeBehaviourDiamondItem extends PipeBehaviourDiamond {
 
@@ -28,27 +18,35 @@ public class PipeBehaviourDiamondItem extends PipeBehaviourDiamond {
         super(pipe);
     }
 
-    public PipeBehaviourDiamondItem(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourDiamondItem(IPipe pipe, net.minecraft.nbt.CompoundTag nbt) {
         super(pipe, nbt);
     }
 
     @PipeEventHandler
     public void sideCheck(PipeEventItem.SideCheck sideCheck) {
         ItemStack toCompare = sideCheck.stack;
-        for (EnumFacing face : EnumFacing.VALUES) {
+
+        for (Direction face : Direction.values()) {
             if (sideCheck.isAllowed(face) && pipe.isConnected(face)) {
                 int offset = FILTERS_PER_SIDE * face.ordinal();
                 boolean sideAllowed = false;
                 boolean foundItem = false;
+
                 for (int i = 0; i < FILTERS_PER_SIDE; i++) {
                     ItemStack compareTo = filters.getStackInSlot(offset + i);
-                    if (compareTo.isEmpty()) continue;
+
+                    if (compareTo.isEmpty()) {
+                        continue;
+                    }
+
                     foundItem = true;
-                    if (StackUtil.isMatchingItemOrList(compareTo, toCompare)) {
+
+                    if (ItemStack.isSameItemSameComponents(compareTo, toCompare)) {
                         sideAllowed = true;
                         break;
                     }
                 }
+
                 if (foundItem) {
                     if (sideAllowed) {
                         sideCheck.increasePriority(face, 12);
@@ -62,97 +60,121 @@ public class PipeBehaviourDiamondItem extends PipeBehaviourDiamond {
 
     @PipeEventHandler
     public void split(PipeEventItem.Split split) {
-        EnumFacing[] allSides = split.getAllPossibleDestinations().toArray(new EnumFacing[0]);
+        Direction[] allSides = split.getAllPossibleDestinations()
+                .toArray(new Direction[0]);
 
-        if (allSides.length == 0 || allSides.length == 1) {
-            // Nothing to split
+        if (allSides.length <= 1) {
             return;
         }
 
         ItemEntry[] items = split.items.toArray(new ItemEntry[0]);
         split.items.clear();
-        // Note that the order doesn't matter
+
         for (ItemEntry item : items) {
             int[] countPerSide = new int[allSides.length];
             int totalCount = 0;
+
             for (int s = 0; s < allSides.length; s++) {
                 int offset = FILTERS_PER_SIDE * allSides[s].ordinal();
+
                 for (int i = 0; i < FILTERS_PER_SIDE; i++) {
                     ItemStack compareTo = filters.getStackInSlot(offset + i);
-                    if (compareTo.isEmpty()) continue;
-                    if (StackUtil.isMatchingItemOrList(compareTo, item.stack)) {
+
+                    if (compareTo.isEmpty()) {
+                        continue;
+                    }
+
+                    if (ItemStack.isSameItemSameComponents(compareTo, item.stack)) {
                         int count = compareTo.getCount();
                         totalCount += count;
                         countPerSide[s] += count;
                     }
                 }
             }
+
             if (totalCount == 0) {
                 totalCount = allSides.length;
                 Arrays.fill(countPerSide, 1);
             } else {
                 int hcf = countPerSide[0];
-                for (int c : countPerSide) {
-                    hcf = MathUtil.findHighestCommonFactor(hcf, c);
+
+                for (int count : countPerSide) {
+                    hcf = greatestCommonFactor(hcf, count);
                 }
-                if (hcf != 1) {
+
+                if (hcf > 1) {
                     totalCount /= hcf;
+
                     for (int i = 0; i < countPerSide.length; i++) {
                         countPerSide[i] /= hcf;
                     }
                 }
             }
-            /* If the stack count is divisible by the possible directions then we can just split the stack up evenly -
-             * making the distribution perfect. */
+
             ItemEntry[] entries = new ItemEntry[allSides.length];
             ItemStack toSplit = item.stack;
+
             if (toSplit.getCount() >= totalCount) {
                 int leftOver = toSplit.getCount() % totalCount;
                 int multiples = (toSplit.getCount() - leftOver) / totalCount;
+
                 for (int s = 0; s < allSides.length; s++) {
                     ItemStack toSide = toSplit.copy();
                     toSide.setCount(countPerSide[s] * multiples);
-                    entries[s] = new ItemEntry(item.colour, toSide, item.from);
 
-                    List<EnumFacing> dests = new ArrayList<>(1);
-                    dests.add(allSides[s]);
-                    entries[s].to = dests;
+                    ItemEntry entry = new ItemEntry(item.colour, toSide, item.from);
+                    entry.to = new ArrayList<>(List.of(allSides[s]));
+                    entries[s] = entry;
                 }
+
                 toSplit.setCount(leftOver);
             }
+
             if (!toSplit.isEmpty()) {
-                int[] randLookup = new int[totalCount];
-                int j = 0;
+                int[] randomLookup = new int[totalCount];
+                int index = 0;
+
                 for (int s = 0; s < allSides.length; s++) {
-                    int len = countPerSide[s];
-                    Arrays.fill(randLookup, j, j + len, s);
-                    j += len;
+                    int length = countPerSide[s];
+                    Arrays.fill(randomLookup, index, index + length, s);
+                    index += length;
                 }
 
                 while (!toSplit.isEmpty()) {
-                    // Pick a random number between 0 and total count.
-                    int rand = split.holder.getPipeWorld().rand.nextInt(totalCount);
-                    int face = randLookup[rand];
+                    int random = split.holder.getPipeWorld()
+                            .getRandom().nextInt(totalCount);
+                    int face = randomLookup[random];
+
                     if (entries[face] == null) {
                         ItemStack stack = toSplit.copy();
                         stack.setCount(1);
+
                         ItemEntry entry = new ItemEntry(item.colour, stack, item.from);
-                        List<EnumFacing> dests = entry.to = new ArrayList<>(1);
-                        dests.add(allSides[face]);
+                        entry.to = new ArrayList<>(List.of(allSides[face]));
                         entries[face] = entry;
                     } else {
                         entries[face].stack.grow(1);
                     }
+
                     toSplit.shrink(1);
                 }
             }
-            for (int s = 0; s < allSides.length; s++) {
-                ItemEntry entry = entries[s];
-                if (entry == null) {
-                    continue;
+
+            for (ItemEntry entry : entries) {
+                if (entry != null) {
+                    split.items.add(entry);
                 }
-                split.items.add(entry);
             }
         }
+    }
+
+    private static int greatestCommonFactor(int a, int b) {
+        while (b != 0) {
+            int remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+
+        return Math.abs(a);
     }
 }

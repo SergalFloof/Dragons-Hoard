@@ -1,4 +1,4 @@
-package dragonshoard.misc.tile;
+package dragonshoard.misc.chunkloader.tile;
 
 import dragonshoard.config.Configurations;
 import dragonshoard.misc.chunkloader.Owner;
