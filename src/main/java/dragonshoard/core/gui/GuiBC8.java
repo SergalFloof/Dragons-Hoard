@@ -1,175 +1,280 @@
-package buildcraft.lib.gui;
 
-import dragonshoard.api.core.render.ISprite;
-import buildcraft.lib.gui.json.BuildCraftJsonGui;
-import buildcraft.lib.gui.json.InventorySlotHolder;
-import buildcraft.lib.gui.ledger.LedgerHelp;
-import buildcraft.lib.gui.ledger.LedgerOwnership;
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.misc.GuiUtil;
-import buildcraft.lib.tile.TileBC_Neptune;
-import java.io.IOException;
-import java.util.List;
+package dragonshoard.core.gui;
+
 import java.util.function.Function;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.MathHelper;
+
+import dragonshoard.core.gui.json.BuildCraftJsonGui;
+import dragonshoard.core.gui.json.InventorySlotHolder;
+import dragonshoard.core.gui.ledger.LedgerHelp;
+import dragonshoard.core.gui.ledger.LedgerOwnership;
+import dragonshoard.core.tile.TileBC_Neptune;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 public abstract class GuiBC8<C extends ContainerBC_Neptune>
-  extends GuiContainer
-{
-  public final BuildCraftGui mainGui;
-  public final C container;
+        extends AbstractContainerScreen<C> {
 
-  public GuiBC8(C container) {
-    this(container, g -> new BuildCraftGui((GuiScreen)g, BuildCraftGui.createWindowedArea(g)));
-  }
+    public final BuildCraftGui mainGui;
+    public final C container;
 
-  public GuiBC8(C container, Function<GuiBC8<?>, BuildCraftGui> constructor) {
-    super((Container)container);
-    this.container = container;
-    this.mainGui = constructor.apply(this);
-    standardLedgerInit();
-  }
+    protected int xSize = 176;
+    protected int ySize = 166;
 
-  public GuiBC8(C container, ResourceLocation jsonGuiDef) {
-    super((Container)container);
-    this.container = container;
-    BuildCraftJsonGui jsonGui = new BuildCraftJsonGui((GuiScreen)this, BuildCraftGui.createWindowedArea(this), jsonGuiDef);
-    jsonGui.properties.put("player.inventory", new InventorySlotHolder((Container)container, (IInventory)((ContainerBC_Neptune)container).player.field_71071_by));
-    this.mainGui = (BuildCraftGui)jsonGui;
-    standardLedgerInit();
+    protected int guiLeft;
+    protected int guiTop;
 
-    this.field_146999_f = 10;
-    this.field_147000_g = 10;
-  }
+    protected GuiBC8(
+            C container,
+            Function<GuiBC8<?>, BuildCraftGui> constructor
+    ) {
+        super(
+                container,
+                container.player.getInventory(),
+                Component.empty()
+        );
 
-  private final void standardLedgerInit() {
-    if (this.container instanceof ContainerBCTile) {
-      this.mainGui.shownElements.add(new LedgerOwnership(this.mainGui, (TileBC_Neptune)((ContainerBCTile)this.container).tile, true));
+        this.container = container;
+        this.mainGui = constructor.apply(this);
     }
-    if (shouldAddHelpLedger()) {
-      this.mainGui.shownElements.add(new LedgerHelp(this.mainGui, false));
+
+    public GuiBC8(C container) {
+        this(
+                container,
+                gui -> new BuildCraftGui(
+                        gui,
+                        BuildCraftGui.createWindowedArea(gui)
+                )
+        );
+
+        standardLedgerInit();
     }
-  }
 
-  public void func_73863_a(int mouseX, int mouseY, float partialTicks) {
-    super.func_73863_a(mouseX, mouseY, partialTicks);
-    if (this.mainGui.currentMenu == null || !this.mainGui.currentMenu.shouldFullyOverride()) {
-      func_191948_b(mouseX, mouseY);
+    public GuiBC8(
+            C container,
+            ResourceLocation jsonGuiDef
+    ) {
+        super(
+                container,
+                container.player.getInventory(),
+                Component.empty()
+        );
+
+        this.container = container;
+
+        BuildCraftJsonGui jsonGui = new BuildCraftJsonGui(
+                this,
+                BuildCraftGui.createWindowedArea(this),
+                jsonGuiDef
+        );
+
+        jsonGui.properties.put(
+                "player.inventory",
+                new InventorySlotHolder(
+                        container,
+                        container.player.getInventory()
+                )
+        );
+
+        this.mainGui = jsonGui;
+
+        standardLedgerInit();
+
+        this.xSize = 10;
+        this.ySize = 10;
     }
-  }
 
-  protected boolean shouldAddHelpLedger() {
-    return true;
-  }
+    private void standardLedgerInit() {
+        if (this.container instanceof ContainerBCTile tileContainer) {
+            this.mainGui.shownElements.add(
+                    new LedgerOwnership(
+                            this.mainGui,
+                            (TileBC_Neptune) tileContainer.tile,
+                            true
+                    )
+            );
+        }
 
-  public void drawGradientRect(IGuiArea area, int startColor, int endColor) {
-    int left = (int)area.getX();
-    int right = (int)area.getEndX();
-    int top = (int)area.getY();
-    int bottom = (int)area.getEndY();
-    func_73733_a(left, top, right, bottom, startColor, endColor);
-  }
+        if (shouldAddHelpLedger()) {
+            this.mainGui.shownElements.add(
+                    new LedgerHelp(this.mainGui, false)
+            );
+        }
+    }
 
-  public void func_73733_a(int left, int top, int right, int bottom, int startColor, int endColor) {
-    super.func_73733_a(left, top, right, bottom, startColor, endColor);
-  }
+    protected boolean shouldAddHelpLedger() {
+        return true;
+    }
 
-  public List<GuiButton> getButtonList() {
-    return this.field_146292_n;
-  }
+    @Override
+    protected void init() {
+        this.imageWidth = this.xSize;
+        this.imageHeight = this.ySize;
 
-  public FontRenderer getFontRenderer() {
-    return this.field_146289_q;
-  }
+        super.init();
 
-  public void drawTexturedModalRect(double posX, double posY, double textureX, double textureY, double width, double height) {
-    int x = MathHelper.func_76128_c(posX);
-    int y = MathHelper.func_76128_c(posY);
-    int u = MathHelper.func_76128_c(textureX);
-    int v = MathHelper.func_76128_c(textureY);
-    int w = MathHelper.func_76128_c(width);
-    int h = MathHelper.func_76128_c(height);
-    func_73729_b(x, y, u, v, w, h);
-  }
+        this.guiLeft = this.leftPos;
+        this.guiTop = this.topPos;
 
-  public void drawString(FontRenderer fontRenderer, String text, double x, double y, int colour) {
-    drawString(fontRenderer, text, x, y, colour, true);
-  }
+        initGui();
+    }
 
-  public void drawString(FontRenderer fontRenderer, String text, double x, double y, int colour, boolean shadow) {
-    fontRenderer.func_175065_a(text, (float)x, (float)y, colour, shadow);
-  }
+    /**
+     * Compatibility hook for GUI subclasses that previously overrode
+     * initGui(). New GUI implementations should override init().
+     */
+    protected void initGui() {
+    }
 
-  @Deprecated
-  public static void drawItemStackAt(ItemStack stack, int x, int y) {
-    GuiUtil.drawItemStackAt(stack, x, y);
-  }
+    @Override
+    public void containerTick() {
+        super.containerTick();
+        this.mainGui.tick();
+    }
 
-  public void func_73876_c() {
-    super.func_73876_c();
-    this.mainGui.tick();
-  }
+    @Override
+    protected void renderBg(
+            GuiGraphics graphics,
+            float partialTicks,
+            int mouseX,
+            int mouseY
+    ) {
+        this.mainGui.drawBackgroundLayer(
+                graphics,
+                partialTicks,
+                mouseX,
+                mouseY,
+                () -> renderBackground(graphics)
+        );
 
-  protected final void func_146976_a(float partialTicks, int mouseX, int mouseY) {
-    this.mainGui.drawBackgroundLayer(partialTicks, mouseX, mouseY, this::func_146276_q_);
-    drawBackgroundLayer(partialTicks);
-    this.mainGui.drawElementBackgrounds();
-  }
+        drawBackgroundLayer(partialTicks);
+        this.mainGui.drawElementBackgrounds(graphics);
+    }
 
-  protected final void func_146979_b(int mouseX, int mouseY) {
-    this.mainGui.preDrawForeground();
+    @Override
+    protected void renderLabels(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY
+    ) {
+        this.mainGui.preDrawForeground(graphics);
 
-    drawForegroundLayer();
-    this.mainGui.drawElementForegrounds(this::func_146276_q_);
-    drawForegroundLayerAboveElements();
+        drawForegroundLayer();
 
-    this.mainGui.postDrawForeground();
-  }
+        this.mainGui.drawElementForegrounds(
+                graphics,
+                () -> renderBackground(graphics)
+        );
 
-  public void drawProgress(GuiRectangle rect, GuiIcon icon, double widthPercent, double heightPercent) {
-    double nWidth = rect.width * Math.abs(widthPercent);
-    double nHeight = rect.height * Math.abs(heightPercent);
-    ISprite sprite = GuiUtil.subRelative(icon.sprite, 0.0D, 0.0D, widthPercent, heightPercent);
-    double x = rect.x + this.mainGui.rootElement.getX();
-    double y = rect.y + this.mainGui.rootElement.getY();
-    GuiIcon.draw(sprite, x, y, x + nWidth, y + nHeight);
-  }
+        drawForegroundLayerAboveElements();
 
-  protected void func_73864_a(int mouseX, int mouseY, int mouseButton) throws IOException {
-    super.func_73864_a(mouseX, mouseY, mouseButton);
+        this.mainGui.postDrawForeground(graphics);
+    }
 
-    this.mainGui.onMouseClicked(mouseX, mouseY, mouseButton);
-  }
+    @Override
+    public void render(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY,
+            float partialTicks
+    ) {
+        super.render(graphics, mouseX, mouseY, partialTicks);
 
-  protected void func_146273_a(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
-    super.func_146273_a(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
+        if (this.mainGui.currentMenu == null
+                || !this.mainGui.currentMenu.shouldFullyOverride()) {
+            renderTooltip(graphics, mouseX, mouseY);
+        }
+    }
 
-    this.mainGui.onMouseDragged(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-  }
+    @Override
+    public boolean mouseClicked(
+            double mouseX,
+            double mouseY,
+            int mouseButton
+    ) {
+        if (this.mainGui.onMouseClicked(
+                (int) mouseX,
+                (int) mouseY,
+                mouseButton
+        )) {
+            return true;
+        }
 
-  protected void func_146286_b(int mouseX, int mouseY, int state) {
-    super.func_146286_b(mouseX, mouseY, state);
+        return super.mouseClicked(mouseX, mouseY, mouseButton);
+    }
 
-    this.mainGui.onMouseReleased(mouseX, mouseY, state);
-  }
+    @Override
+    public boolean mouseReleased(
+            double mouseX,
+            double mouseY,
+            int state
+    ) {
+        this.mainGui.onMouseReleased(
+                (int) mouseX,
+                (int) mouseY,
+                state
+        );
 
-  protected void func_73869_a(char typedChar, int keyCode) throws IOException {
-    if (!this.mainGui.onKeyTyped(typedChar, keyCode))
-      super.func_73869_a(typedChar, keyCode);
-  }
+        return super.mouseReleased(mouseX, mouseY, state);
+    }
 
-  protected void drawBackgroundLayer(float partialTicks) {}
+    @Override
+    public boolean mouseDragged(
+            double mouseX,
+            double mouseY,
+            int clickedMouseButton,
+            double dragX,
+            double dragY
+    ) {
+        this.mainGui.onMouseDragged(
+                (int) mouseX,
+                (int) mouseY,
+                clickedMouseButton,
+                0L
+        );
 
-  protected void drawForegroundLayer() {}
+        return super.mouseDragged(
+                mouseX,
+                mouseY,
+                clickedMouseButton,
+                dragX,
+                dragY
+        );
+    }
 
-  protected void drawForegroundLayerAboveElements() {}
+    @Override
+    public boolean keyPressed(
+            int keyCode,
+            int scanCode,
+            int modifiers
+    ) {
+        if (this.mainGui.onKeyTyped('\0', keyCode)) {
+            return true;
+        }
+
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(
+            char codePoint,
+            int modifiers
+    ) {
+        if (this.mainGui.onKeyTyped(codePoint, -1)) {
+            return true;
+        }
+
+        return super.charTyped(codePoint, modifiers);
+    }
+
+    protected void drawBackgroundLayer(float partialTicks) {
+    }
+
+    protected void drawForegroundLayer() {
+    }
+
+    protected void drawForegroundLayerAboveElements() {
+    }
 }
