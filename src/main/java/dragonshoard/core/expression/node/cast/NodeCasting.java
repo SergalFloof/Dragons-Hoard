@@ -116,15 +116,21 @@ public class NodeCasting
       throw new InvalidExpressionException("Cannot cast from " +
           NodeTypes.getName(from) + " to " + NodeTypes.getName(to));
     }
-    return new INodeFunc.INodeFuncObject<T>()
-      {
-        public IExpressionNode.INodeObject<T> getNode(INodeStack stack) throws InvalidExpressionException {
-          return (IExpressionNode.INodeObject<T>)caster.getNode((INodeStack)new NodeStack(new IExpressionNode[] { this.val$func.getNode(stack) }));
+    return new INodeFunc.INodeFuncObject<T>() {
+        @Override
+        public IExpressionNode.INodeObject<T> getNode(INodeStack stack)
+                throws InvalidExpressionException {
+            IExpressionNode node = func.getNode(stack);
+            IExpressionNode casted = caster.getNode(
+                new NodeStack(new IExpressionNode[] { node })
+            );
+            return (IExpressionNode.INodeObject<T>) casted;
         }
 
+        @Override
         public Class<T> getType() {
-          return to;
+            return to;
         }
-      };
+    };
   }
 }

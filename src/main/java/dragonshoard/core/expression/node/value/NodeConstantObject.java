@@ -7,8 +7,9 @@ import java.util.Objects;
 public final class NodeConstantObject<T>
   implements IExpressionNode.INodeObject<T>, IConstantNode
 {
-  public static final NodeConstantObject<String> EMPTY_STRING = new NodeConstantObject((Class)String.class, (T)"");
-
+	public static final NodeConstantObject<String> EMPTY_STRING =
+		    new NodeConstantObject<>(String.class, "");
+	
   public final Class<T> type;
   public final T value;
 
@@ -37,7 +38,8 @@ public final class NodeConstantObject<T>
     return Objects.hashCode(this.value);
   }
 
-  public boolean equals(Object obj) {
+  @SuppressWarnings("rawtypes")
+public boolean equals(Object obj) {
     if (obj == this) return true;
     if (obj == null || obj.getClass() != getClass()) {
       return false;

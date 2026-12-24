@@ -1,5 +1,6 @@
 package dragonshoard.core.expression.node.func;
 
+import dragonshoard.core.expression.api.IConstantNode;
 import dragonshoard.core.expression.api.IDependancyVisitor;
 import dragonshoard.core.expression.api.IDependantNode;
 import dragonshoard.core.expression.api.IExpressionNode;
@@ -124,7 +125,7 @@ public abstract class NodeFuncGeneric
       if (this == NONE) {
         return (before == after) ? NONE : PARTIAL;
       }
-      return (after instanceof buildcraft.lib.expression.api.IConstantNode) ? FULL : PARTIAL;
+      return (after instanceof IConstantNode) ? FULL : PARTIAL;
     }
   }
 }

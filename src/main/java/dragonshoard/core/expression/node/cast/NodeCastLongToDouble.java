@@ -21,8 +21,16 @@ public class NodeCastLongToDouble
   }
 
   public IExpressionNode.INodeDouble inline() {
-    return (IExpressionNode.INodeDouble)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.from, NodeCastLongToDouble::new, f -> new NodeConstantDouble(f.evaluate()));
-  }
+	    return NodeInliningHelper.<
+	            IExpressionNode.INodeLong,
+	            IExpressionNode.INodeDouble
+	            >tryInline(
+	        this,
+	        this.from,
+	        NodeCastLongToDouble::new,
+	        f -> new NodeConstantDouble(f.evaluate())
+	    );
+	}
 
   public void visitDependants(IDependancyVisitor visitor) {
     visitor.dependOn((IExpressionNode)this.from);

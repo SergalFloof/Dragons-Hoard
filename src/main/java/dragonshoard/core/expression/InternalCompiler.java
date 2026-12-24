@@ -449,7 +449,7 @@ public class InternalCompiler {
     }
   }
   private static void pushFunctionNode(NodeStack stack, String function, FunctionContext context) throws InvalidExpressionException {
-    NodeFuncObjectObjectToBoolean nodeFuncObjectObjectToBoolean1;
+    
     NodeStack realStack;
     String name = function.substring(0, function.indexOf("#"));
     String argCount = function.substring(function.indexOf("#") + 1);
@@ -576,7 +576,7 @@ public class InternalCompiler {
         Class<?> cls = functionOrder.get(0);
         NodeFuncObjectObjectToBoolean.IFuncObjectObjectToBoolean<?, ?> func = isEq ? Objects::equals : ((a, b) -> !Objects.equals(a, b));
 
-        nodeFuncObjectObjectToBoolean1 = new NodeFuncObjectObjectToBoolean(name, cls, cls, func);
+        bestFunction = new NodeFuncObjectObjectToBoolean(name, cls, cls, func);
         bestCastCount = 0;
         bestCasters = Collections.emptyList();
         bestClassesTo = new ArrayList<>(functionOrder);
@@ -608,12 +608,12 @@ public class InternalCompiler {
       ExpressionDebugManager.debugPrintln("Nodes = " + nodes);
       realStack = new NodeStack(nodes);
     }
-    NodeFuncObjectObjectToBoolean nodeFuncObjectObjectToBoolean2 = nodeFuncObjectObjectToBoolean1;
+    
 
     bestClassesTo = new ArrayList<>(bestClassesTo);
     Collections.reverse(bestClassesTo);
-    realStack.setRecorder(bestClassesTo, (INodeFunc)nodeFuncObjectObjectToBoolean2);
-    IExpressionNode node = nodeFuncObjectObjectToBoolean2.getNode(realStack);
+    realStack.setRecorder(bestClassesTo, bestFunction);
+    IExpressionNode node = bestFunction.getNode(realStack);
     realStack.checkAndRemoveRecorder();
 
     stack.push(node);

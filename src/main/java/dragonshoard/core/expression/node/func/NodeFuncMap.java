@@ -1,6 +1,7 @@
 package dragonshoard.core.expression.node.func;
 
 import dragonshoard.core.expression.NodeInliningHelper;
+import dragonshoard.core.expression.api.IConstantNode;
 import dragonshoard.core.expression.api.IDependancyVisitor;
 import dragonshoard.core.expression.api.IDependantNode;
 import dragonshoard.core.expression.api.IExpressionNode;
@@ -20,7 +21,8 @@ public class NodeFuncMap<K extends Enum<K>, V>
   private final Map<K, NodeVariableObject<V>> variableMap;
   private final NodeVariableObject<V> nullEntry;
 
-  public NodeFuncMap(Class<K> keyClass, Class<V> valueClass) {
+  @SuppressWarnings({ "unchecked", "rawtypes" })
+public NodeFuncMap(Class<K> keyClass, Class<V> valueClass) {
     this.keyClass = keyClass;
     this.valueClass = valueClass;
     this.variableMap = new EnumMap<>(keyClass);
@@ -36,9 +38,10 @@ public class NodeFuncMap<K extends Enum<K>, V>
     }
   }
 
-  public void putAll(V value) {
+  @SuppressWarnings({ "unchecked", "rawtypes" })
+public void putAll(V value) {
     this.nullEntry.set(value);
-    for (Enum enum_ : (Enum[])this.keyClass.getEnumConstants()) {
+    for ( Enum enum_ : (Enum[])this.keyClass.getEnumConstants()) {
       put((K)enum_, value);
     }
   }
@@ -87,8 +90,9 @@ public class NodeFuncMap<K extends Enum<K>, V>
       visitor.dependOnNodes(NodeFuncMap.this.variableMap.values());
     }
 
+    
     public V evaluate() {
-      return (V)NodeFuncMap.this.get((Enum)this.input.evaluate()).evaluate();
+        return NodeFuncMap.this.get(this.input.evaluate()).evaluate();
     }
 
     public Class<V> getType() {
@@ -96,11 +100,18 @@ public class NodeFuncMap<K extends Enum<K>, V>
     }
 
     public IExpressionNode.INodeObject<V> inline() {
-      return (IExpressionNode.INodeObject<V>)NodeInliningHelper.tryInline(this, this.input, x$0 -> new Node(x$0), i -> {
-            assert i instanceof buildcraft.lib.expression.api.IConstantNode;
-            Enum enum_ = (Enum)i.evaluate();
-            return NodeFuncMap.this.get(enum_).inline();
-          });
-    }
-  }
+        return NodeInliningHelper.<
+                IExpressionNode.INodeObject<K>,
+                IExpressionNode.INodeObject<V>
+                >tryInline(
+            this,
+            this.input,
+            input -> new Node(input),
+            input -> {
+                assert input instanceof IConstantNode;
+                K key = input.evaluate();
+                return NodeFuncMap.this.get(key).inline();
+            }
+        );
+    }  }
 }

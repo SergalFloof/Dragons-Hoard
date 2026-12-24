@@ -18,14 +18,15 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 //import buildcraft.api.mj.MjAPI;
 //import buildcraft.api.mj.MjRfConversion;
 
-import buildcraft.lib.BCLibConfig;
+
 import buildcraft.lib.BCLibConfig.ChunkLoaderLevel;
 import buildcraft.lib.BCLibConfig.PowerMode;
 import buildcraft.lib.BCLibConfig.RenderRotation;
 import buildcraft.lib.BCLibConfig.TimeGap;
-import buildcraft.lib.misc.ConfigUtil;
-import buildcraft.lib.misc.MathUtil;
+
+
 import buildcraft.lib.registry.RegistryConfig;
+import dragonshoard.core.util.ConfigUtil;
 
 public class BCCoreConfig {
     private static final List<Consumer<EnumRestartRequirement>> reloadListeners = new ArrayList<>();

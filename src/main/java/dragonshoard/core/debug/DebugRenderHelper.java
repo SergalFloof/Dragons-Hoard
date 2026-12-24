@@ -1,76 +1,122 @@
-package buildcraft.lib.debug;
 
-import buildcraft.lib.client.model.ModelUtil;
-import buildcraft.lib.client.model.MutableQuad;
-import buildcraft.lib.client.render.DetachedRenderer;
-import javax.vecmath.Point3f;
-import javax.vecmath.Tuple3f;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+package dragonshoard.core.debug;
 
-@SideOnly(Side.CLIENT)
-public enum DebugRenderHelper
-  implements DetachedRenderer.IDetachedRenderer
-{
-  INSTANCE;
+import org.joml.Vector3f;
 
-  private static final MutableQuad[] smallCuboid;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
-  static {
-    smallCuboid = new MutableQuad[6];
-    Point3f point3f1 = new Point3f(0.5F, 0.5F, 0.5F);
-    Point3f point3f2 = new Point3f(0.25F, 0.25F, 0.25F);
+import dragonshoard.core.client.model.MutableQuad;
+import dragonshoard.core.client.render.DetachedRenderer.IDetachedRenderer;
+import dragonshoard.core.util.ModelUtil;
 
-    for (EnumFacing face : EnumFacing.field_82609_l) {
-      MutableQuad quad = ModelUtil.createFace(face, (Tuple3f)point3f1, (Tuple3f)point3f2, null);
-      quad.lightf(1.0F, 1.0F);
-      smallCuboid[face.ordinal()] = quad;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
+public enum DebugRenderHelper implements IDetachedRenderer {
+
+    INSTANCE;
+
+    private static final MutableQuad[] SMALL_CUBOID;
+
+    static {
+        SMALL_CUBOID = new MutableQuad[6];
+
+        Vector3f center = new Vector3f(0.5F, 0.5F, 0.5F);
+        Vector3f radius = new Vector3f(0.25F, 0.25F, 0.25F);
+
+        for (Direction face : Direction.values()) {
+            MutableQuad quad = ModelUtil.createFace(face, center, radius, null);
+            quad.lightf(1.0F, 1.0F);
+            SMALL_CUBOID[face.ordinal()] = quad;
+        }
     }
-  }
 
-  @SideOnly(Side.CLIENT)
-  public void render(EntityPlayer player, float partialTicks) {
-    IAdvDebugTarget target = BCAdvDebugging.INSTANCE.targetClient;
-    if (target == null)
-      return;
-    if (!target.doesExistInWorld());
+    @Override
+    public void render(
+            Player player,
+            float partialTicks,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource
+    ) {
+        IAdvDebugTarget target = BCAdvDebugging.INSTANCE.targetClient;
 
-    DetachedRenderer.IDetachedRenderer renderer = target.getDebugRenderer();
-    if (renderer != null) {
-      renderer.render(player, partialTicks);
+        if (target == null || !target.doesExistInWorld()) {
+            return;
+        }
+
+        IDetachedRenderer renderer = target.getDebugRenderer();
+
+        if (renderer != null && renderer != this) {
+            renderer.render(player, partialTicks, poseStack, bufferSource);
+        }
     }
-  }
 
-  public static void renderAABB(BufferBuilder bb, AxisAlignedBB aabb, int colour) {
-    bb.func_178969_c(0.0D, 0.0D, 0.0D);
-    for (EnumFacing face : EnumFacing.field_82609_l) {
-      MutableQuad quad = ModelUtil.createFace(face, (Tuple3f)new Point3f(
+    public static void renderAABB(
+            PoseStack poseStack,
+            VertexConsumer consumer,
+            AABB aabb,
+            int colour
+    ) {
+        poseStack.pushPose();
 
-            (float)(aabb.func_189972_c()).field_72450_a,
-            (float)(aabb.func_189972_c()).field_72448_b,
-            (float)(aabb.func_189972_c()).field_72449_c), (Tuple3f)new Point3f((float)(aabb.field_72336_d - aabb.field_72340_a) / 2.0F, (float)(aabb.field_72337_e - aabb.field_72338_b) / 2.0F, (float)(aabb.field_72334_f - aabb.field_72339_c) / 2.0F), null);
+        try {
+            poseStack.translate(
+                    (aabb.minX + aabb.maxX) / 2.0D,
+                    (aabb.minY + aabb.maxY) / 2.0D,
+                    (aabb.minZ + aabb.maxZ) / 2.0D
+            );
 
-      quad.lightf(1.0F, 1.0F);
-      quad.texFromSprite((TextureAtlasSprite)ModelLoader.White.INSTANCE);
-      quad.colouri(colour);
-      quad.render(bb);
+            Vector3f center = new Vector3f(0.0F, 0.0F, 0.0F);
+            Vector3f radius = new Vector3f(
+                    (float) (aabb.maxX - aabb.minX) / 2.0F,
+                    (float) (aabb.maxY - aabb.minY) / 2.0F,
+                    (float) (aabb.maxZ - aabb.minZ) / 2.0F
+            );
+
+            for (Direction face : Direction.values()) {
+                MutableQuad quad = ModelUtil.createFace(
+                        face, center, radius, null
+                );
+
+                quad.lightf(1.0F, 1.0F);
+                quad.colouri(colour);
+                quad.render(consumer);
+            }
+        } finally {
+            poseStack.popPose();
+        }
     }
-  }
 
-  public static void renderSmallCuboid(BufferBuilder bb, BlockPos pos, int colour) {
-    bb.func_178969_c(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p());
-    for (MutableQuad q : smallCuboid) {
-      q.texFromSprite((TextureAtlasSprite)ModelLoader.White.INSTANCE);
-      q.colouri(colour);
-      q.render(bb);
+    public static void renderSmallCuboid(
+            PoseStack poseStack,
+            VertexConsumer consumer,
+            BlockPos pos,
+            int colour
+    ) {
+        poseStack.pushPose();
+
+        try {
+            poseStack.translate(
+                    pos.getX(),
+                    pos.getY(),
+                    pos.getZ()
+            );
+
+            for (MutableQuad quad : SMALL_CUBOID) {
+                quad.colouri(colour);
+                quad.render(consumer);
+            }
+        } finally {
+            poseStack.popPose();
+        }
     }
-    bb.func_178969_c(0.0D, 0.0D, 0.0D);
-  }
 }

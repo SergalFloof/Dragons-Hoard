@@ -1,6 +1,7 @@
 package dragonshoard.core.expression.node.condition;
 
 import dragonshoard.core.expression.ExpressionDebugManager;
+import dragonshoard.core.expression.api.IConstantNode;
 import dragonshoard.core.expression.api.IDependancyVisitor;
 import dragonshoard.core.expression.api.IDependantNode;
 import dragonshoard.core.expression.api.IExpressionNode;
@@ -31,7 +32,7 @@ public class NodeConditionalObject<T>
     IExpressionNode.INodeBoolean c = this.condition.inline();
     IExpressionNode.INodeObject<T> t = this.ifTrue.inline();
     IExpressionNode.INodeObject<T> f = this.ifFalse.inline();
-    if (c instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (c instanceof IConstantNode) {
       IExpressionNode.INodeObject<T> val = c.evaluate() ? t : f;
       ExpressionDebugManager.debugEnd("Fully inlined to " + val);
       return val;
