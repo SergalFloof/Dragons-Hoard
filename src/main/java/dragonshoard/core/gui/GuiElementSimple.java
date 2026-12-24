@@ -39,13 +39,9 @@ public class GuiElementSimple
 
   @Override
   public void addToolTips(List<ToolTip> tooltips) {
-	// TODO Auto-generated method stub
-	
   }
 
   @Override
   public void addHelpElements(List<HelpPosition> elements) {
-	// TODO Auto-generated method stub
-	
   }
 }
