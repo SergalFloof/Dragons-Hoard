@@ -79,10 +79,10 @@ public class NodeFuncObjectDoubleToObject<A, R>
     public IExpressionNode.INodeObject<R> inline() {
       if (!NodeFuncObjectDoubleToObject.this.canInline)
       {
-        return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (a, b) -> new FuncObjectDoubleToObject(a, b), (a, b) -> new FuncObjectDoubleToObject(a, b));
+        return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline(this, this.argA, this.argB, (a, b) -> new FuncObjectDoubleToObject(a, b), (a, b) -> new FuncObjectDoubleToObject(a, b));
       }
 
-      return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (a, b) -> new FuncObjectDoubleToObject(a, b), (a, b) -> new NodeConstantObject(NodeFuncObjectDoubleToObject.this.returnType, NodeFuncObjectDoubleToObject.this.function.apply(a.evaluate(), b.evaluate())));
+      return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline(this, this.argA, this.argB, (a, b) -> new FuncObjectDoubleToObject(a, b), (a, b) -> new NodeConstantObject(NodeFuncObjectDoubleToObject.this.returnType, NodeFuncObjectDoubleToObject.this.function.apply(a.evaluate(), b.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
