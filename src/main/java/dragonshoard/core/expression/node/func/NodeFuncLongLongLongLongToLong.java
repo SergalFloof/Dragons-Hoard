@@ -72,10 +72,10 @@ public class NodeFuncLongLongLongLongToLong
     public IExpressionNode.INodeLong inline() {
       if (!NodeFuncLongLongLongLongToLong.this.canInline)
       {
-        return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (IExpressionNode)this.argC, (IExpressionNode)this.argD, (a, b, c, d) -> new FuncLongLongLongLongToLong(a, b, c, d), (a, b, c, d) -> new FuncLongLongLongLongToLong(a, b, c, d));
+        return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline(this, this.argA, this.argB, this.argC, this.argD, (a, b, c, d) -> new FuncLongLongLongLongToLong(a, b, c, d), (a, b, c, d) -> new FuncLongLongLongLongToLong(a, b, c, d));
       }
 
-      return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (IExpressionNode)this.argC, (IExpressionNode)this.argD, (a, b, c, d) -> new FuncLongLongLongLongToLong(a, b, c, d), (a, b, c, d) -> NodeConstantLong.of(NodeFuncLongLongLongLongToLong.this.function.apply(a.evaluate(), b.evaluate(), c.evaluate(), d.evaluate())));
+      return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline(this, this.argA, this.argB, this.argC, this.argD, (a, b, c, d) -> new FuncLongLongLongLongToLong(a, b, c, d), (a, b, c, d) -> NodeConstantLong.of(NodeFuncLongLongLongLongToLong.this.function.apply(a.evaluate(), b.evaluate(), c.evaluate(), d.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
