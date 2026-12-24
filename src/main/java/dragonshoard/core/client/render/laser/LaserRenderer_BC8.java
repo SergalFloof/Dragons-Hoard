@@ -7,14 +7,12 @@ import java.util.concurrent.TimeUnit;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.inventory.InventoryMenu;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -150,29 +148,19 @@ public class LaserRenderer_BC8 {
                 : max;
     }
 
-    private static void bindBlockTextureMap() {
-        Minecraft.getInstance()
-                .getTextureManager()
-                .bindForSetup(InventoryMenu.BLOCK_ATLAS);
-    }
-
     public static void renderLaserStatic(
             LaserData_BC8 data,
-            BufferBuilder buffer
+            VertexConsumer consumer
     ) {
         LaserCompiledList compiled = COMPILED_STATIC_LASERS.getUnchecked(data);
-
-        bindBlockTextureMap();
-        compiled.render(buffer);
+        compiled.render(consumer);
     }
 
     public static void renderLaserDynamic(
             LaserData_BC8 data,
-            BufferBuilder buffer
+            VertexConsumer consumer
     ) {
         LaserCompiledBuffer compiled = COMPILED_DYNAMIC_LASERS.getUnchecked(data);
-
-        bindBlockTextureMap();
-        compiled.render(buffer);
+        compiled.render(consumer);
     }
 }

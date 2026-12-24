@@ -1,6 +1,6 @@
 package dragonshoard.core.client.render.laser;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -14,8 +14,8 @@ public final class LaserCompiledList {
         this.compiledBuffer = compiledBuffer;
     }
 
-    public void render(BufferBuilder buffer) {
-        compiledBuffer.render(buffer);
+    public void render(VertexConsumer consumer) {
+        compiledBuffer.render(consumer);
     }
 
     public static class Builder implements ILaserRenderer {

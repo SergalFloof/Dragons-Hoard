@@ -2,7 +2,7 @@ package dragonshoard.core.client.render.laser;
 
 import java.util.Arrays;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -23,39 +23,38 @@ public class LaserCompiledBuffer {
         this.intData = intData;
     }
 
-    public void render(BufferBuilder buffer) {
+    public void render(VertexConsumer consumer) {
         for (int i = 0; i < vertices; i++) {
             int doubleIndex = DOUBLE_STRIDE * i;
             int intIndex = INT_STRIDE * i;
 
-            buffer.vertex(
+            int color = intData[intIndex];
+            int lightmap = intData[intIndex + 1];
+
+            consumer.vertex(
                     doubleData[doubleIndex],
                     doubleData[doubleIndex + 1],
                     doubleData[doubleIndex + 2]
             );
 
-            int color = intData[intIndex];
-
-            buffer.color(
+            consumer.color(
                     color & 0xFF,
                     color >> 8 & 0xFF,
                     color >> 16 & 0xFF,
                     color >> 24 & 0xFF
             );
 
-            buffer.uv(
+            consumer.uv(
                     (float) doubleData[doubleIndex + 3],
                     (float) doubleData[doubleIndex + 4]
             );
 
-            int lightmap = intData[intIndex + 1];
-
-            buffer.uv2(
+            consumer.uv2(
                     lightmap >> 16 & 0xFFFF,
                     lightmap & 0xFFFF
             );
 
-            buffer.endVertex();
+            consumer.endVertex();
         }
     }
 

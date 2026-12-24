@@ -1,78 +1,84 @@
-package buildcraft.lib.client.render.tile;
+package dragonshoard.core.client.render.tile;
 
-import buildcraft.lib.client.model.MutableVertex;
-import javax.vecmath.Point3f;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import org.joml.Vector3f;
 
-@SideOnly(Side.CLIENT)
-public class RenderPartCube
-{
-  public final MutableVertex center = new MutableVertex();
-  public double sizeX = 0.0625D, sizeY = 0.0625D, sizeZ = 0.0625D;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
-  public RenderPartCube() {
-    this(0.0625D, 0.0625D, 0.0625D);
-  }
+import dragonshoard.core.client.model.MutableVertex;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-  public RenderPartCube(double x, double y, double z) {
-    this.center.positiond(x, y, z);
-  }
+@OnlyIn(Dist.CLIENT)
+public class RenderPartCube {
 
-  public void setWhiteTex() {
-    ModelLoader.White white = ModelLoader.White.INSTANCE;
+    public final MutableVertex center = new MutableVertex();
 
-    this.center.texf(white.func_94214_a(8.0D), white.func_94207_b(8.0D));
-  }
+    public double sizeX = 0.0625D;
+    public double sizeY = 0.0625D;
+    public double sizeZ = 0.0625D;
 
-  public void render(BufferBuilder bb) {
-    Point3f pos = this.center.positionvf();
-    double x = pos.x;
-    double y = pos.y;
-    double z = pos.z;
+    public RenderPartCube() {
+        this(0.0625D, 0.0625D, 0.0625D);
+    }
 
-    double rX = this.sizeX / 2.0D;
-    double rY = this.sizeY / 2.0D;
-    double rZ = this.sizeZ / 2.0D;
+    public RenderPartCube(double x, double y, double z) {
+        this.center.positiond(x, y, z);
+    }
 
-    vertex(bb, this.center, x - rX, y + rY, z + rZ);
-    vertex(bb, this.center, x + rX, y + rY, z + rZ);
-    vertex(bb, this.center, x + rX, y + rY, z - rZ);
-    vertex(bb, this.center, x - rX, y + rY, z - rZ);
+    public void setWhiteTex() {
+        center.texf(0.5F, 0.5F);
+    }
 
-    vertex(bb, this.center, x - rX, y - rY, z - rZ);
-    vertex(bb, this.center, x + rX, y - rY, z - rZ);
-    vertex(bb, this.center, x + rX, y - rY, z + rZ);
-    vertex(bb, this.center, x - rX, y - rY, z + rZ);
+    public void render(VertexConsumer consumer) {
+        Vector3f pos = center.positionvf();
 
-    vertex(bb, this.center, x - rX, y - rY, z + rZ);
-    vertex(bb, this.center, x - rX, y + rY, z + rZ);
-    vertex(bb, this.center, x - rX, y + rY, z - rZ);
-    vertex(bb, this.center, x - rX, y - rY, z - rZ);
+        double x = pos.x;
+        double y = pos.y;
+        double z = pos.z;
 
-    vertex(bb, this.center, x + rX, y - rY, z - rZ);
-    vertex(bb, this.center, x + rX, y + rY, z - rZ);
-    vertex(bb, this.center, x + rX, y + rY, z + rZ);
-    vertex(bb, this.center, x + rX, y - rY, z + rZ);
+        double rX = sizeX / 2.0D;
+        double rY = sizeY / 2.0D;
+        double rZ = sizeZ / 2.0D;
 
-    vertex(bb, this.center, x - rX, y - rY, z - rZ);
-    vertex(bb, this.center, x - rX, y + rY, z - rZ);
-    vertex(bb, this.center, x + rX, y + rY, z - rZ);
-    vertex(bb, this.center, x + rX, y - rY, z - rZ);
+        vertex(consumer, x - rX, y + rY, z + rZ);
+        vertex(consumer, x + rX, y + rY, z + rZ);
+        vertex(consumer, x + rX, y + rY, z - rZ);
+        vertex(consumer, x - rX, y + rY, z - rZ);
 
-    vertex(bb, this.center, x + rX, y - rY, z + rZ);
-    vertex(bb, this.center, x + rX, y + rY, z + rZ);
-    vertex(bb, this.center, x - rX, y + rY, z + rZ);
-    vertex(bb, this.center, x - rX, y - rY, z + rZ);
-  }
+        vertex(consumer, x - rX, y - rY, z - rZ);
+        vertex(consumer, x + rX, y - rY, z - rZ);
+        vertex(consumer, x + rX, y - rY, z + rZ);
+        vertex(consumer, x - rX, y - rY, z + rZ);
 
-  private static void vertex(BufferBuilder vb, MutableVertex center, double x, double y, double z) {
-    vb.func_181662_b(x, y, z);
-    center.renderColour(vb);
-    center.renderTex(vb);
-    center.renderLightMap(vb);
-    vb.func_181675_d();
-  }
+        vertex(consumer, x - rX, y - rY, z + rZ);
+        vertex(consumer, x - rX, y + rY, z + rZ);
+        vertex(consumer, x - rX, y + rY, z - rZ);
+        vertex(consumer, x - rX, y - rY, z - rZ);
+
+        vertex(consumer, x + rX, y - rY, z - rZ);
+        vertex(consumer, x + rX, y + rY, z - rZ);
+        vertex(consumer, x + rX, y + rY, z + rZ);
+        vertex(consumer, x + rX, y - rY, z + rZ);
+
+        vertex(consumer, x - rX, y - rY, z - rZ);
+        vertex(consumer, x - rX, y + rY, z - rZ);
+        vertex(consumer, x + rX, y + rY, z - rZ);
+        vertex(consumer, x + rX, y - rY, z - rZ);
+
+        vertex(consumer, x + rX, y - rY, z + rZ);
+        vertex(consumer, x + rX, y + rY, z + rZ);
+        vertex(consumer, x - rX, y + rY, z + rZ);
+        vertex(consumer, x - rX, y - rY, z + rZ);
+    }
+
+    private void vertex(
+            VertexConsumer consumer,
+            double x,
+            double y,
+            double z) {
+
+        MutableVertex vertex = new MutableVertex(center);
+        vertex.positiond(x, y, z);
+        vertex.render(consumer);
+    }
 }

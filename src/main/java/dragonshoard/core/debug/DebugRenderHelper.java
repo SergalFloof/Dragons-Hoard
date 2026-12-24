@@ -8,10 +8,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.core.client.model.MutableQuad;
 import dragonshoard.core.client.render.DetachedRenderer.IDetachedRenderer;
-import dragonshoard.core.util.ModelUtil;
-
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +31,7 @@ public enum DebugRenderHelper implements IDetachedRenderer {
         Vector3f radius = new Vector3f(0.25F, 0.25F, 0.25F);
 
         for (Direction face : Direction.values()) {
-            MutableQuad quad = ModelUtil.createFace(face, center, radius, null);
+            MutableQuad quad = createFace(face, center, radius);
             quad.lightf(1.0F, 1.0F);
             SMALL_CUBOID[face.ordinal()] = quad;
         }
@@ -83,13 +80,11 @@ public enum DebugRenderHelper implements IDetachedRenderer {
             );
 
             for (Direction face : Direction.values()) {
-                MutableQuad quad = ModelUtil.createFace(
-                        face, center, radius, null
-                );
-
+                MutableQuad quad = createFace(face, center, radius);
                 quad.lightf(1.0F, 1.0F);
                 quad.colouri(colour);
                 quad.render(consumer);
+            
             }
         } finally {
             poseStack.popPose();
@@ -118,5 +113,76 @@ public enum DebugRenderHelper implements IDetachedRenderer {
         } finally {
             poseStack.popPose();
         }
+    }
+    
+    private static MutableQuad createFace(
+            Direction face,
+            Vector3f center,
+            Vector3f radius) {
+
+        float x1 = center.x - radius.x;
+        float x2 = center.x + radius.x;
+        float y1 = center.y - radius.y;
+        float y2 = center.y + radius.y;
+        float z1 = center.z - radius.z;
+        float z2 = center.z + radius.z;
+
+        MutableQuad quad = new MutableQuad(-1, face, false);
+
+        switch (face) {
+            case DOWN:
+                quad.vertex_0.positionf(x1, y1, z1);
+                quad.vertex_1.positionf(x1, y1, z2);
+                quad.vertex_2.positionf(x2, y1, z2);
+                quad.vertex_3.positionf(x2, y1, z1);
+                break;
+
+            case UP:
+                quad.vertex_0.positionf(x1, y2, z1);
+                quad.vertex_1.positionf(x1, y2, z2);
+                quad.vertex_2.positionf(x2, y2, z2);
+                quad.vertex_3.positionf(x2, y2, z1);
+                break;
+
+            case NORTH:
+                quad.vertex_0.positionf(x1, y1, z1);
+                quad.vertex_1.positionf(x1, y2, z1);
+                quad.vertex_2.positionf(x2, y2, z1);
+                quad.vertex_3.positionf(x2, y1, z1);
+                break;
+
+            case SOUTH:
+                quad.vertex_0.positionf(x1, y1, z2);
+                quad.vertex_1.positionf(x2, y1, z2);
+                quad.vertex_2.positionf(x2, y2, z2);
+                quad.vertex_3.positionf(x1, y2, z2);
+                break;
+
+            case WEST:
+                quad.vertex_0.positionf(x1, y1, z1);
+                quad.vertex_1.positionf(x1, y1, z2);
+                quad.vertex_2.positionf(x1, y2, z2);
+                quad.vertex_3.positionf(x1, y2, z1);
+                break;
+
+            case EAST:
+                quad.vertex_0.positionf(x2, y1, z1);
+                quad.vertex_1.positionf(x2, y2, z1);
+                quad.vertex_2.positionf(x2, y2, z2);
+                quad.vertex_3.positionf(x2, y1, z2);
+                break;
+        }
+
+        quad.normalf(
+                face.getStepX(),
+                face.getStepY(),
+                face.getStepZ());
+
+        quad.vertex_0.texf(0, 0);
+        quad.vertex_1.texf(0, 1);
+        quad.vertex_2.texf(1, 1);
+        quad.vertex_3.texf(1, 0);
+
+        return quad;
     }
 }

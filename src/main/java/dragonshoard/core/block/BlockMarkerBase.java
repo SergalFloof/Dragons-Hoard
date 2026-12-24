@@ -6,13 +6,9 @@ import java.util.Map;
 
 import dragonshoard.api.blocks.ICustomRotationHandler;
 import dragonshoard.api.properties.BuildCraftProperties;
-import dragonshoard.core.tile.TileMarker;
-
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -75,7 +71,7 @@ public abstract class BlockMarkerBase
         );
     }
 
-    private static VoxelShape box(
+    private static VoxelShape createMarkerShape(
             double minX,
             double minY,
             double minZ,
@@ -99,7 +95,7 @@ public abstract class BlockMarkerBase
     }
 
     @Override
-    protected void createBlockStateDefinition(
+    public void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
         builder.add(FACING, ACTIVE);
@@ -193,13 +189,25 @@ public abstract class BlockMarkerBase
             BlockState state,
             Direction sideWrenched
     ) {
-        return VanillaRotationHandlers.rotateEnumFacing(
-                level,
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        Direction facing = state.getValue(FACING);
+
+        if (facing.getAxis() == sideWrenched.getAxis()) {
+            return InteractionResult.PASS;
+        }
+
+        Direction rotated = facing.getClockWise(sideWrenched.getAxis());
+
+        level.setBlock(
                 pos,
-                state,
-                FACING,
-                VanillaRotationHandlers.ROTATE_FACING
+                state.setValue(FACING, rotated),
+                Block.UPDATE_ALL
         );
+
+        return InteractionResult.SUCCESS;
     }
 
     @Override

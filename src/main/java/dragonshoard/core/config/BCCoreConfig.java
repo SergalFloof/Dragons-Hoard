@@ -14,9 +14,9 @@ import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.LoaderState;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-//import buildcraft.api.BCModules;
-//import buildcraft.api.mj.MjAPI;
-//import buildcraft.api.mj.MjRfConversion;
+//import dragonshoard.api.BCModules;
+//import dragonshoard.api.mj.MjAPI;
+//import dragonshoard.api.mj.MjRfConversion;
 
 
 import buildcraft.lib.BCLibConfig.ChunkLoaderLevel;

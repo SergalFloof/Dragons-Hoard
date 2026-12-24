@@ -1,100 +1,141 @@
-/* Copyright (c) 2016 SpaceToad and the BuildCraft team
- * 
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-package buildcraft.core.client.render;
+package dragonshoard.core.client.render;
 
 import java.util.Set;
 
-import com.google.common.collect.ImmutableSet;
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import dragonshoard.core.client.BuildCraftLaserManager;
+import dragonshoard.core.client.render.DetachedRenderer.IDetachedRenderer;
+import dragonshoard.core.client.render.DetachedRenderer.RenderMatrixType;
+import dragonshoard.core.client.render.laser.LaserData_BC8;
+import dragonshoard.core.client.render.laser.LaserData_BC8.LaserType;
+import dragonshoard.core.client.render.laser.LaserRenderer_BC8;
+import dragonshoard.core.tile.TileMarkerVolume;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumFacing.Axis;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.player.Player;
 
-import buildcraft.lib.client.render.DetachedRenderer;
-import buildcraft.lib.client.render.laser.LaserData_BC8;
-import buildcraft.lib.client.render.laser.LaserData_BC8.LaserType;
-import buildcraft.lib.client.render.laser.LaserRenderer_BC8;
-import buildcraft.lib.misc.VecUtil;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-import buildcraft.core.BCCoreConfig;
-import buildcraft.core.client.BuildCraftLaserManager;
-import buildcraft.core.marker.VolumeConnection;
-import buildcraft.core.tile.TileMarkerVolume;
+@OnlyIn(Dist.CLIENT)
+public final class RenderMarkerVolume implements IDetachedRenderer {
 
-public class RenderMarkerVolume extends TileEntitySpecialRenderer<TileMarkerVolume> {
-    private static final double SCALE = 1 / 16.2; // smaller than normal lasers
+    private static final double SCALE = 1.0D / 16.2D;
+    private static final double OFFSET = 1.0D / 16.0D;
 
-    public static final RenderMarkerVolume INSTANCE = new RenderMarkerVolume();
+    public static final RenderMarkerVolume INSTANCE =
+            new RenderMarkerVolume();
 
-    private static final LaserType LASER_TYPE = BuildCraftLaserManager.MARKER_VOLUME_SIGNAL;
-    private static final Vec3d VEC_HALF = new Vec3d(0.5, 0.5, 0.5);
+    private static final LaserType LASER_TYPE =
+            BuildCraftLaserManager.MARKER_VOLUME_SIGNAL;
 
-    @Override
-    public boolean isGlobalRenderer(TileMarkerVolume te) {
-        return true;
+    private RenderMarkerVolume() {
     }
 
     @Override
-    public void render(TileMarkerVolume marker, double tileX, double tileY, double tileZ, float partialTicks, int destroyStage, float alpha) {
-        if (marker == null || !marker.isShowingSignals()) return;
+    public void render(
+            Player player,
+            float partialTicks,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource
+    ) {
+        Minecraft minecraft = Minecraft.getInstance();
 
-        Minecraft.getMinecraft().mcProfiler.startSection("bc");
-        Minecraft.getMinecraft().mcProfiler.startSection("marker");
-        Minecraft.getMinecraft().mcProfiler.startSection("volume");
+        if (minecraft.level == null) {
+            return;
+        }
 
-        DetachedRenderer.fromWorldOriginPre(Minecraft.getMinecraft().player, partialTicks);
-        RenderHelper.disableStandardItemLighting();
-        Minecraft.getMinecraft().renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
+        var level = minecraft.level;
 
-        VolumeConnection volume = marker.getCurrentConnection();
-        Set<Axis> taken = volume == null ? ImmutableSet.of() : volume.getConnectedAxis();
+        var consumer = bufferSource.getBuffer(RenderType.translucent());
 
-        Vec3d start = VecUtil.add(VEC_HALF, marker.getPos());
-        for (EnumFacing face : EnumFacing.VALUES) {
+        for (BlockEntity blockEntity : level.getBlockEntities()) {
+            if (!(blockEntity instanceof TileMarkerVolume marker)) {
+                continue;
+            }
+
+            if (!marker.isShowingSignals()) {
+                continue;
+            }
+
+            renderMarker(marker, consumer);
+        }
+    }
+
+    private static void renderMarker(
+            TileMarkerVolume marker,
+            com.mojang.blaze3d.vertex.VertexConsumer consumer
+    ) {
+        var volume = marker.getCurrentConnection();
+
+        Set<?> taken = volume == null
+                ? Set.of()
+                : volume.getConnectedAxis();
+
+        Vec3 start = Vec3.atCenterOf(marker.getBlockPos());
+
+        for (Direction face : Direction.values()) {
             if (taken.contains(face.getAxis())) {
                 continue;
             }
-            Vec3d end = VecUtil.offset(start, face, BCCoreConfig.markerMaxDistance);
-            renderLaser(start, end, face.getAxis());
+
+            Vec3 end = start.add(
+                    face.getStepX() * dragonshoard.core.config.BCCoreConfig.markerMaxDistance,
+                    face.getStepY() * dragonshoard.core.config.BCCoreConfig.markerMaxDistance,
+                    face.getStepZ() * dragonshoard.core.config.BCCoreConfig.markerMaxDistance
+            );
+
+            renderLaser(start, end, face, consumer);
         }
-
-        RenderHelper.enableStandardItemLighting();
-        DetachedRenderer.fromWorldOriginPost();
-
-        Minecraft.getMinecraft().mcProfiler.endSection();
-        Minecraft.getMinecraft().mcProfiler.endSection();
-        Minecraft.getMinecraft().mcProfiler.endSection();
     }
 
-    private static void renderLaser(Vec3d min, Vec3d max, Axis axis) {
-        EnumFacing faceForMin = VecUtil.getFacing(axis, true);
-        EnumFacing faceForMax = VecUtil.getFacing(axis, false);
-        Vec3d one = offset(min, faceForMin);
-        Vec3d two = offset(max, faceForMax);
-        LaserData_BC8 data = new LaserData_BC8(LASER_TYPE, one, two, SCALE);
-        LaserRenderer_BC8.renderLaserStatic(data);
+    private static void renderLaser(
+            Vec3 start,
+            Vec3 end,
+            Direction face,
+            com.mojang.blaze3d.vertex.VertexConsumer consumer
+    ) {
+        Direction positive = switch (face.getAxis()) {
+            case X -> Direction.EAST;
+            case Y -> Direction.UP;
+            case Z -> Direction.SOUTH;
+        };
+
+        Direction negative = positive.getOpposite();
+
+        Vec3 one;
+        Vec3 two;
+
+        if (face == positive) {
+            one = offset(start, negative);
+            two = offset(end, positive);
+        } else {
+            one = offset(start, positive);
+            two = offset(end, negative);
+        }
+
+        LaserData_BC8 data = new LaserData_BC8(
+                LASER_TYPE,
+                one,
+                two,
+                SCALE
+        );
+
+        LaserRenderer_BC8.renderLaserStatic(data, consumer);
     }
 
-    private static Vec3d offset(Vec3d vec, EnumFacing face) {
-        double by = 1 / 16.0;
-        if (face == EnumFacing.DOWN) {
-            return vec.addVector(0, -by, 0);
-        } else if (face == EnumFacing.UP) {
-            return vec.addVector(0, by, 0);
-        } else if (face == EnumFacing.EAST) {
-            return vec.addVector(by, 0, 0);
-        } else if (face == EnumFacing.WEST) {
-            return vec.addVector(-by, 0, 0);
-        } else if (face == EnumFacing.SOUTH) {
-            return vec.addVector(0, 0, by);
-        } else {// North
-            return vec.addVector(0, 0, -by);
-        }
+    private static Vec3 offset(Vec3 vec, Direction face) {
+        return vec.add(
+                face.getStepX() * OFFSET,
+                face.getStepY() * OFFSET,
+                face.getStepZ() * OFFSET
+        );
     }
 }

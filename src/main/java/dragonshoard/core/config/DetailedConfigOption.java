@@ -1,6 +1,6 @@
 package dragonshoard.core.config;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 import buildcraft.core.BCCoreConfig;
 import dragonshoard.core.expression.DefaultContexts;
 import dragonshoard.core.expression.InternalCompiler;
