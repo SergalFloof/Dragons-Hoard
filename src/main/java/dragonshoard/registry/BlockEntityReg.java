@@ -5,6 +5,7 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.core.tile.TileMarkerPath;
 import dragonshoard.core.tile.TileMarkerVolume;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
+import dragonshoard.misc.pump.tile.TilePump;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import net.minecraft.world.level.block.Block;
@@ -58,6 +59,19 @@ public final class BlockEntityReg {
 							BlockReg.TANK.get()
 							)
 					);
+	
+	public static final RegistryObject<BlockEntityType<TilePump>> PUMP =
+	        BLOCK_ENTITIES.register(
+	                "pump",
+	                () -> createType(
+	                        (pos, state) -> new TilePump(
+	                                BlockEntityReg.PUMP.get(),
+	                                pos,
+	                                state
+	                        ),
+	                        BlockReg.PUMP.get()
+	                )
+	        );
 
 	// Core marker block entities
 
