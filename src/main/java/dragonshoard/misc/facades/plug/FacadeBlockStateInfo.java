@@ -1,7 +1,7 @@
 package dragonshoard.misc.facades.plug;
 
 
-import buildcraft.lib.world.SingleBlockAccess;
+import dragonshoard.core.world.SingleBlockAccess;
 import dragonshoard.api.facades.IFacadeState;
 
 import com.google.common.collect.ImmutableSet;

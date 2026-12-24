@@ -7,16 +7,13 @@ import dragonshoard.api.core.EnumPipePart;
 import dragonshoard.api.core.SafeTimeTracker;
 import dragonshoard.core.config.BCCoreConfig;
 import dragonshoard.core.fluid.Tank;
-import dragonshoard.core.tile.TileBC_Neptune;
 import dragonshoard.core.util.AdvancementUtil;
 import dragonshoard.core.util.BlockUtil;
 import dragonshoard.core.util.FluidUtilBC;
-import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.registry.BlockReg;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -28,11 +25,8 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -114,7 +108,7 @@ public class TilePump extends TileMiner {
     ) {
         super(type, pos, state);
 
-        tank.setCanFill(false);
+        
         tankManager.add(tank);
 
         caps.addCapabilityInstance(
@@ -122,6 +116,14 @@ public class TilePump extends TileMiner {
                 tank,
                 EnumPipePart.VALUES
         );
+    }
+    
+
+    public int fill(
+            FluidStack resource,
+            IFluidHandler.FluidAction action
+    ) {
+        return 0;
     }
 
     private void buildQueue() {
