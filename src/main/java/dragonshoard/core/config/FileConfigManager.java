@@ -1,17 +1,15 @@
 
 package dragonshoard.core.config;
 
-
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 
 import dragonshoard.api.core.BCLog;
 
-@Deprecated
 public class FileConfigManager extends StreamConfigManager {
 
     private final String comment;
@@ -26,60 +24,92 @@ public class FileConfigManager extends StreamConfigManager {
         read();
     }
 
+    @Override
     protected void read() {
         if (file == null) {
-            exportDefault();
             return;
         }
 
-        if (!file.exists()) {
-            exportDefault();
-        }
+        try {
+            File parent = file.getParentFile();
 
-        if (!file.exists()) {
-            write();
-        }
+            if (parent != null) {
+                Files.createDirectories(parent.toPath());
+            }
 
-        try (FileInputStream in = new FileInputStream(file)) {
-            read(in);
+            if (!file.exists()) {
+                exportDefault();
+            }
+
+            try (FileInputStream in = new FileInputStream(file)) {
+                read(in);
+            }
         } catch (FileNotFoundException e) {
             BCLog.logger.warn(
-                    "Did not find the file! odd... while opening the detailed config file ("
-                            + file.getAbsolutePath() + ")"
+                    "Could not open detailed configuration file: "
+                            + file.getAbsolutePath()
             );
         } catch (IOException e) {
             BCLog.logger.warn(
-                    "Caught an IOException while reading the detailed config file: " + e.getMessage()
+                    "Could not read detailed configuration file: "
+                            + e.getMessage()
             );
         }
     }
 
     public void exportDefault() {
+        if (file == null) {
+            return;
+        }
+
+        try {
+            File parent = file.getParentFile();
+
+            if (parent != null) {
+                Files.createDirectories(parent.toPath());
+            }
+
+            if (!file.exists()) {
+                Files.createFile(file.toPath());
+            }
+        } catch (IOException e) {
+            BCLog.logger.warn(
+                    "Could not create detailed configuration file: "
+                            + e.getMessage()
+            );
+        }
     }
 
+    @Override
     protected void write() {
         if (file == null) {
             return;
         }
 
-        if (file.exists()) {
-            file.delete();
-        }
+        try {
+            File parent = file.getParentFile();
 
-        try (FileOutputStream out = new FileOutputStream(file)) {
-            write(out);
+            if (parent != null) {
+                Files.createDirectories(parent.toPath());
+            }
+
+            try (FileOutputStream out = new FileOutputStream(file)) {
+                write(out);
+            }
         } catch (FileNotFoundException e) {
             BCLog.logger.warn(
-                    "Did not find the file! odd... while writing the detailed config file ("
-                            + file.getAbsolutePath() + ")"
+                    "Could not open detailed configuration for writing: "
+                            + file.getAbsolutePath()
             );
         } catch (IOException e) {
             BCLog.logger.warn(
-                    "Caught an IOException while writing the detailed config file: " + e.getMessage()
+                    "Could not write detailed configuration: "
+                            + e.getMessage()
             );
         }
     }
 
+    @Override
     protected String comment() {
         return comment;
     }

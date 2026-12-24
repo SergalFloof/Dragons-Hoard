@@ -1,57 +1,80 @@
-package buildcraft.lib.fluid;
+package dragonshoard.core.fluid;
 
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.Entity;
-import net.minecraft.init.Blocks;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-import net.minecraftforge.fluids.BlockFluidClassic;
-import net.minecraftforge.fluids.Fluid;
+import java.util.function.Supplier;
 
-public class BCFluidBlock
-  extends BlockFluidClassic
-{
-  private boolean sticky = false;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.phys.Vec3;
 
-  public BCFluidBlock(Fluid fluid, Material material) {
-    super(fluid, material);
-    Boolean displaceWater = Boolean.valueOf((fluid.getDensity() > 1000));
-    this.displacements.put(Blocks.field_150355_j, displaceWater);
-    this.displacements.put(Blocks.field_150358_i, displaceWater);
+public class BCFluidBlock extends LiquidBlock {
 
-    Boolean displaceLava = Boolean.valueOf((fluid.getDensity() > 9000));
-    this.displacements.put(Blocks.field_150353_l, displaceLava);
-    this.displacements.put(Blocks.field_150356_k, displaceLava);
+    private final BCFluid fluidType;
+    private boolean sticky = false;
 
-    this.renderLayer = BlockRenderLayer.SOLID;
-  }
+    public BCFluidBlock(
+            Supplier<? extends FlowingFluid> fluid,
+            BCFluid fluidType
+    ) {
+        super(
+                fluid,
+                Properties.of()
+                        .mapColor(fluidType.getMapColour())
+                        .replaceable()
+                        .noCollission()
+                        .strength(100.0F)
+                        .noLootTable()
+                        .lightLevel(state -> fluidType.getLightOpacity())
+        );
 
-  public Boolean isEntityInsideMaterial(IBlockAccess world, BlockPos pos, IBlockState state, Entity entity, double yToTest, Material material, boolean testingHead) {
-    if (material == Material.field_151586_h) {
-      return Boolean.valueOf(true);
+        this.fluidType = fluidType;
     }
-    return null;
-  }
 
-  public int getFlammability(IBlockAccess world, BlockPos pos, EnumFacing face) {
-    return this.field_149764_J.func_76217_h() ? 200 : 0;
-  }
-
-  public int getFireSpreadSpeed(IBlockAccess world, BlockPos pos, EnumFacing face) {
-    return this.field_149764_J.func_76217_h() ? 200 : 0;
-  }
-
-  public void func_180634_a(World worldIn, BlockPos pos, IBlockState state, Entity entityIn) {
-    if (this.sticky) {
-      entityIn.func_70110_aj();
+    @Override
+    public int getFlammability(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            Direction direction
+    ) {
+        return fluidType.isFlammable() ? 200 : 0;
     }
-  }
 
-  public void setSticky(boolean sticky) {
-    this.sticky = sticky;
-  }
+    @Override
+    public int getFireSpreadSpeed(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            Direction direction
+    ) {
+        return fluidType.isFlammable() ? 200 : 0;
+    }
+
+    @Override
+    public void entityInside(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Entity entity
+    ) {
+        super.entityInside(state, level, pos, entity);
+
+        if (sticky) {
+            entity.makeStuckInBlock(state, new Vec3(0.25D, 0.05D, 0.25D));
+        }
+    }
+
+    public void setSticky(boolean sticky) {
+        this.sticky = sticky;
+    }
+
+    public BCFluid getFluidType() {
+        return fluidType;
+    }
 }

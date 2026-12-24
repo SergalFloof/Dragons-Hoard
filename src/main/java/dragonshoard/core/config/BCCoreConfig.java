@@ -1,40 +1,29 @@
+
 package dragonshoard.core.config;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.function.Consumer;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.config.Configuration;
-import net.minecraftforge.common.config.Property;
-import net.minecraftforge.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.LoaderState;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-
-//import dragonshoard.api.BCModules;
-//import dragonshoard.api.mj.MjAPI;
-//import dragonshoard.api.mj.MjRfConversion;
-
-
-import buildcraft.lib.BCLibConfig.ChunkLoaderLevel;
-import buildcraft.lib.BCLibConfig.PowerMode;
-import buildcraft.lib.BCLibConfig.RenderRotation;
-import buildcraft.lib.BCLibConfig.TimeGap;
-
-
-import buildcraft.lib.registry.RegistryConfig;
 import dragonshoard.core.util.ConfigUtil;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
-public class BCCoreConfig {
-    private static final List<Consumer<EnumRestartRequirement>> reloadListeners = new ArrayList<>();
+public final class BCCoreConfig {
+
+    private BCCoreConfig() {
+    }
+
+    private static final List<Consumer<EnumRestartRequirement>> reloadListeners =
+            new ArrayList<>();
 
     public static File configFolder;
-
-    public static Configuration config;
-    public static Configuration objConfig;
     public static FileConfigManager detailedConfigManager;
 
     public static boolean worldGen;
@@ -43,285 +32,295 @@ public class BCCoreConfig {
     public static boolean hidePower;
     public static boolean hideFluid;
     public static boolean pumpsConsumeWater;
+
     public static int markerMaxDistance;
     public static int pumpMaxDistance;
     public static int networkUpdateRate = 10;
-    public static double miningMultiplier = 1;
+
+    public static double miningMultiplier = 1.0;
     public static int miningMaxDepth;
 
-    private static Property propColourBlindMode;
-    private static Property propWorldGen;
-    private static Property propWorldGenWaterSpring;
-    private static Property propMinePlayerProtected;
-    private static Property propUseColouredLabels;
-    private static Property propUseHighContrastColouredLabels;
-    private static Property propHidePower;
-    private static Property propHideFluid;
-    private static Property propGuideBookEnableDetail;
-    private static Property propGuideItemSearchLimit;
-    private static Property propUseBucketsStatic;
-    private static Property propUseBucketsFlow;
-    private static Property propUseLongLocalizedName;
-    private static Property propDisplayTimeGap;
-    private static Property propUseSwappableSprites;
-    private static Property propEnableAnimatedSprites;
-    private static Property propMaxGuideSearchResults;
-    private static Property propChunkLoadLevel;
-    private static Property propItemRenderRotation;
-    private static Property propItemLifespan;
-    private static Property propPumpsConsumeWater;
-    private static Property propMarkerMaxDistance;
-    private static Property propPumpMaxDistance;
-    private static Property propNetworkUpdateRate;
-    private static Property propMiningMultiplier;
-    private static Property propMiningMaxDepth;
-    private static Property propMjPerRf;
-    private static Property propPowerMode;
+    public static final ForgeConfigSpec SPEC;
 
-    public static void preInit(File cfgFolder) {
-        configFolder = cfgFolder;
-        config = new Configuration(new File(cfgFolder, "main.cfg"));
-        objConfig = RegistryConfig.setRegistryConfig(BCCore.MODID, new File(cfgFolder, "objects.cfg"));
-        BCLibConfig.guiConfigFile = new File(cfgFolder, "gui.json");
+    private static final ForgeConfigSpec.BooleanValue COLOUR_BLIND_MODE;
+    private static final ForgeConfigSpec.BooleanValue WORLD_GEN;
+    private static final ForgeConfigSpec.BooleanValue WORLD_GEN_WATER_SPRING;
+    private static final ForgeConfigSpec.BooleanValue MINE_PLAYER_PROTECTED;
 
-        detailedConfigManager = new FileConfigManager(
-            " The buildcraft detailed configuration file. This contains a lot of miscellaneous options that have no "
-                + "affect on gameplay.\n You should refer to the BC source code for a detailed description of what these do. (https://github.com/BuildCraft/BuildCraft)\n"
-                + " This file will be overwritten every time that buildcraft starts, so don't change anything other than the values.");
-        detailedConfigManager.setConfigFile(new File(cfgFolder, "detailed.properties"));
+    private static final ForgeConfigSpec.BooleanValue USE_COLOURED_LABELS;
+    private static final ForgeConfigSpec.BooleanValue USE_HIGH_CONTRAST_LABELS;
+    private static final ForgeConfigSpec.BooleanValue HIDE_POWER;
+    private static final ForgeConfigSpec.BooleanValue HIDE_FLUID;
+    private static final ForgeConfigSpec.BooleanValue GUIDE_BOOK_ENABLE_DETAIL;
 
-        // Variables to make
-        String general = Configuration.CATEGORY_GENERAL;
-        String display = "display";
-        String worldgen = "worldgen";
-        String performance = "performance";
+    private static final ForgeConfigSpec.IntValue GUIDE_ITEM_SEARCH_LIMIT;
+    private static final ForgeConfigSpec.BooleanValue USE_BUCKETS_STATIC;
+    private static final ForgeConfigSpec.BooleanValue USE_BUCKETS_FLOW;
+    private static final ForgeConfigSpec.BooleanValue USE_LONG_LOCALIZED_NAME;
+    private static final ForgeConfigSpec.ConfigValue<String> DISPLAY_TIME_GAP;
 
-        EnumRestartRequirement none = EnumRestartRequirement.NONE;
-        EnumRestartRequirement world = EnumRestartRequirement.WORLD;
-        EnumRestartRequirement game = EnumRestartRequirement.GAME;
+    private static final ForgeConfigSpec.BooleanValue USE_SWAPPABLE_SPRITES;
+    private static final ForgeConfigSpec.BooleanValue ENABLE_ANIMATED_SPRITES;
+    private static final ForgeConfigSpec.IntValue MAX_GUIDE_SEARCH_RESULTS;
 
-        propColourBlindMode = config.get(display, "colorBlindMode", false);
-        propColourBlindMode.setComment("Should I enable colorblind mode?");
-        none.setTo(propColourBlindMode);
+    private static final ForgeConfigSpec.ConfigValue<String> ITEM_RENDER_ROTATION;
+    private static final ForgeConfigSpec.ConfigValue<String> CHUNK_LOAD_LEVEL;
 
-        propWorldGen = config.get(worldgen, "enable", true);
-        propWorldGen.setComment("Should BuildCraft generate anything in the world?");
-        game.setTo(propWorldGen);
+    private static final ForgeConfigSpec.IntValue ITEM_LIFESPAN;
+    private static final ForgeConfigSpec.BooleanValue PUMPS_CONSUME_WATER;
 
-        propWorldGenWaterSpring = config.get(worldgen, "generateWaterSprings", true);
-        propWorldGenWaterSpring.setComment("Should BuildCraft generate water springs?");
-        game.setTo(propWorldGenWaterSpring);
+    private static final ForgeConfigSpec.IntValue MARKER_MAX_DISTANCE;
+    private static final ForgeConfigSpec.IntValue PUMP_MAX_DISTANCE;
+    private static final ForgeConfigSpec.IntValue NETWORK_UPDATE_RATE;
 
-        propMinePlayerProtected = config.get(general, "miningBreaksPlayerProtectedBlocks", false);
-        propMinePlayerProtected
-            .setComment("Should BuildCraft miners be allowed to break blocks using player-specific protection?");
-        none.setTo(propMinePlayerProtected);
+    private static final ForgeConfigSpec.DoubleValue MINING_MULTIPLIER;
+    private static final ForgeConfigSpec.IntValue MINING_MAX_DEPTH;
 
-        propUseColouredLabels = config.get(display, "useColouredLabels", true);
-        propUseColouredLabels.setComment("Should colours be displayed as their own (or a similar) colour in tooltips?");
-        none.setTo(propUseColouredLabels);
+    static {
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
-        propUseHighContrastColouredLabels = config.get(display, "useHighContrastColouredLabels", false);
-        propUseHighContrastColouredLabels
-            .setComment("Should colours displayed in tooltips use higher-contrast colours?");
-        none.setTo(propUseHighContrastColouredLabels);
+        builder.push("display");
 
-        propHidePower = config.get(display, "hidePowerValues", false);
-        propHidePower.setComment("Should all power values (MJ, MJ/t) be hidden?");
-        none.setTo(propHidePower);
+        COLOUR_BLIND_MODE = builder
+                .comment("Should colorblind mode be enabled?")
+                .define("colorBlindMode", false);
 
-        propHideFluid = config.get(display, "hideFluidValues", false);
-        propHideFluid.setComment("Should all fluid values (Buckets, mB, mB/t) be hidden?");
-        none.setTo(propHideFluid);
+        USE_COLOURED_LABELS = builder
+                .comment("Should colors be displayed as their own or similar colors in tooltips?")
+                .define("useColouredLabels", true);
 
-        propGuideBookEnableDetail = config.get(display, "guideBookEnableDetail", false);
-        none.setTo(propGuideBookEnableDetail);
+        USE_HIGH_CONTRAST_LABELS = builder
+                .comment("Should tooltip colors use higher-contrast colors?")
+                .define("useHighContrastColouredLabels", false);
 
-        propGuideItemSearchLimit = config.get(performance, "guideItemSearchLimit", 10_000);
-        propGuideItemSearchLimit.setComment("The maximum number of items that the guide book will index.");
-        propGuideItemSearchLimit.setMinValue(1_500);
-        propGuideItemSearchLimit.setMaxValue(5_000_000);
-        none.setTo(propGuideItemSearchLimit);
+        HIDE_POWER = builder
+                .comment("Should power values be hidden?")
+                .define("hidePowerValues", false);
 
-        propUseBucketsStatic = config.get(display, "useBucketsStatic", true);
-        propUseBucketsStatic.setComment(
-            "Should static fluid values be displayed in terms of buckets rather than thousandths of a bucket? (B vs mB)");
-        none.setTo(propUseBucketsStatic);
+        HIDE_FLUID = builder
+                .comment("Should fluid values be hidden?")
+                .define("hideFluidValues", false);
 
-        propUseBucketsFlow = config.get(display, "useBucketsFlow", true);
-        propUseBucketsFlow.setComment(
-            "Should flowing fluid values be displayed in terms of buckets per second rather than thousandths of a bucket per tick? (B/s vs mB/t)");
-        none.setTo(propUseBucketsFlow);
+        GUIDE_BOOK_ENABLE_DETAIL = builder
+                .define("guideBookEnableDetail", false);
 
-        propUseLongLocalizedName = config.get(display, "useLongLocalizedName", true);
-        propUseLongLocalizedName.setComment(
-            "Should localised strings be displayed in long or short form (10 mB / t vs 10 milli buckets per tick");
-        none.setTo(propUseLongLocalizedName);
+        USE_BUCKETS_STATIC = builder
+                .comment("Display static fluid amounts in buckets instead of millibuckets.")
+                .define("useBucketsStatic", true);
 
-        propDisplayTimeGap = config.get(display, "timeGap", TimeGap.SECONDS.name().toLowerCase(Locale.ROOT));
-        propDisplayTimeGap
-            .setComment("Should localised strings be displayed in terms of seconds (1 MJ/s) or ticks (20 MJ/t)");
-        ConfigUtil.setEnumProperty(propDisplayTimeGap, TimeGap.values());
-        none.setTo(propDisplayTimeGap);
+        USE_BUCKETS_FLOW = builder
+                .comment("Display flowing fluid amounts in buckets per second instead of millibuckets per tick.")
+                .define("useBucketsFlow", true);
 
-        propUseSwappableSprites = config.get(display, "useSwappableSprites", true);
-        propUseSwappableSprites.setComment(
-            "Disable this if you get texture errors with optifine. Disables some texture switching functionality "
-                + "when changing config options such as colour blind mode.");
-        game.setTo(propUseSwappableSprites);
+        USE_LONG_LOCALIZED_NAME = builder
+                .comment("Display localized strings in long or short form.")
+                .define("useLongLocalizedName", true);
 
-        propEnableAnimatedSprites = config.get(performance, "enableAnimatedSprites", true);
-        propEnableAnimatedSprites.setComment(
-            "Disable this if you get sub-standard framerates due to buildcraft's ~60 sprites animating every frame.");
-        none.setTo(propEnableAnimatedSprites);
+        DISPLAY_TIME_GAP = builder
+                .comment("Display time values in ticks or seconds.")
+                .define("timeGap", "seconds");
 
-        propMaxGuideSearchResults = config.get(performance, "maxGuideSearchResults", 1200);
-        propMaxGuideSearchResults.setComment("The maximum number of search results to display in the guide book.");
-        propMaxGuideSearchResults.setMinValue(500).setMaxValue(5000);
-        none.setTo(propMaxGuideSearchResults);
+        USE_SWAPPABLE_SPRITES = builder
+                .comment("Disable if texture switching causes compatibility problems.")
+                .define("useSwappableSprites", true);
 
-        propItemRenderRotation =
-            config.get(display, "itemRenderRotation", RenderRotation.ENABLED.name().toLowerCase(Locale.ROOT));
-        propItemRenderRotation.setComment(
-            "The rotation that items use when travelling through pipes. Set to 'enabled' for full rotation, "
-                + "'disabled' for no rotation, or 'horizontals_only' to only rotate items when going horizontally.");
-        ConfigUtil.setEnumProperty(propItemRenderRotation, RenderRotation.values());
+        ITEM_RENDER_ROTATION = builder
+                .comment("Item rotation: enabled, disabled, or horizontals_only.")
+                .define("itemRenderRotation", "enabled");
 
-        propChunkLoadLevel =
-            config.get(general, "chunkLoadLevel", ChunkLoaderLevel.SELF_TILES.name().toLowerCase(Locale.ROOT));
-        propChunkLoadLevel.setComment("");
-        ConfigUtil.setEnumProperty(propChunkLoadLevel, ChunkLoaderLevel.values());
-        world.setTo(propChunkLoadLevel);
+        builder.pop();
 
-        propItemLifespan = config.get(general, "itemLifespan", 60);
-        propItemLifespan.setMinValue(5).setMaxValue(600);
-        propItemLifespan
-            .setComment("How long, in seconds, should items stay on the ground? (Vanilla = 300, default = 60)");
-        none.setTo(propItemLifespan);
+        builder.push("worldgen");
 
-        propPumpsConsumeWater = config.get(general, "pumpsConsumeWater", false);
-        propPumpsConsumeWater.setComment("Should pumps consume water? Enabling this will disable"
-            + " minor optimisations, but work properly with finite water mods.");
-        none.setTo(propPumpsConsumeWater);
+        WORLD_GEN = builder
+                .comment("Should Dragons-Hoard generate world features?")
+                .define("enable", true);
 
-        propMarkerMaxDistance = config.get(general, "markerMaxDistance", 64);
-        propMarkerMaxDistance.setMinValue(16).setMaxValue(256);
-        propMarkerMaxDistance.setComment("How far, in minecraft blocks, should markers (volume and path) reach?");
-        none.setTo(propMarkerMaxDistance);
+        WORLD_GEN_WATER_SPRING = builder
+                .comment("Should water springs generate?")
+                .define("generateWaterSprings", true);
 
-        propPumpMaxDistance = config.get(general, "pumpMaxDistance", 64);
-        propPumpMaxDistance.setMinValue(16).setMaxValue(128);
-        propPumpMaxDistance.setComment("How far, in minecraft blocks, should pumps reach in fluids?");
-        none.setTo(propPumpMaxDistance);
+        builder.pop();
 
-        propNetworkUpdateRate = config.get(general, "updateFactor", networkUpdateRate);
-        propNetworkUpdateRate.setMinValue(1).setMaxValue(100);
-        propNetworkUpdateRate.setComment(
-            "How often, in ticks, should network update packets be sent? Increasing this might help network performance.");
-        none.setTo(propNetworkUpdateRate);
+        builder.push("performance");
 
-        propMiningMultiplier = config.get(general, "miningMultiplier", 1.0);
-        propMiningMultiplier.setMinValue(1).setMaxValue(200);
-        propMiningMultiplier.setComment("How much power should be required for all mining machines?");
-        none.setTo(propMiningMultiplier);
+        GUIDE_ITEM_SEARCH_LIMIT = builder
+                .comment("Maximum number of items indexed by the guide.")
+                .defineInRange("guideItemSearchLimit", 10_000, 1_500, 5_000_000);
 
-        propMiningMaxDepth = config.get(general, "miningMaxDepth", 512);
-        propMiningMaxDepth.setMinValue(32).setMaxValue(4096);
-        propMiningMaxDepth.setComment("How much further down can miners (like the quarry or the mining well) dig?"
-            + "\n(Note: values above 256 only have an effect if a mod like cubic chunks is installed).");
-        none.setTo(propMiningMaxDepth);
+        ENABLE_ANIMATED_SPRITES = builder
+                .comment("Disable if animated sprites cause poor performance.")
+                .define("enableAnimatedSprites", true);
 
-        propMjPerRf = config.get(general, "mjPerRf", MjRfConversion.DEFAULT_MJ_PER_RF / (double) MjAPI.MJ);
-        propMjPerRf.setMinValue(MjRfConversion.MIN_MJ_PER_RF / (double) MjAPI.MJ);
-        propMjPerRf.setMaxValue(MjRfConversion.MAX_MJ_PER_RF / (double) MjAPI.MJ);
-        propMjPerRf.setComment("The MJ to RF conversion constant (how much MJ is needed per 1 RF)");
-        game.setTo(propMjPerRf);
+        MAX_GUIDE_SEARCH_RESULTS = builder
+                .comment("Maximum number of search results displayed in the guide.")
+                .defineInRange("maxGuideSearchResults", 1200, 500, 5000);
 
-        propPowerMode = config.get(general, "powerMode", PowerMode.MJ_ONLY.name());
-        propPowerMode.setComment(
-            "Controls how BuildCraft handles Power."//
-                + "\nThere are three options:"//
-                + "\n\n'MJ_ONLY' - the default, all buildcraft machines only accept or generate MJ. This does NOT affect the MJ Dynamo or RF Engine, which can be enabled."//
-                + "\n\n'MJ_AUTOCONVERT_RF' - buildcraft machnes accept MJ or RF, and generate MJ and self-convert to RF for RF accepting machines"//
-                + "\n\n'DISPLAY_RF' - identical to 'MJ_AUTOCONVERT_RF', but also displays MJ as RF in all buildcraft machines."
-        );
-        ConfigUtil.setEnumProperty(propPowerMode, PowerMode.values());
-        game.setTo(propPowerMode);
+        builder.pop();
 
-        reloadConfig(game);
-        addReloadListener(BCCoreConfig::reloadConfig);
+        builder.push("general");
 
-        MinecraftForge.EVENT_BUS.register(BCCoreConfig.class);
+        MINE_PLAYER_PROTECTED = builder
+                .comment("Allow miners to break blocks protected by player-specific protection.")
+                .define("miningBreaksPlayerProtectedBlocks", false);
+
+        CHUNK_LOAD_LEVEL = builder
+                .comment("Chunk loading level: none, strict_tiles, self_tiles, or all_tiles.")
+                .define("chunkLoadLevel", "self_tiles");
+
+        ITEM_LIFESPAN = builder
+                .comment("How long, in seconds, should dropped items stay on the ground? Vanilla is 300.")
+                .defineInRange("itemLifespan", 60, 5, 600);
+
+        PUMPS_CONSUME_WATER = builder
+                .comment("Should pumps consume water? Enable for compatibility with finite-water mods.")
+                .define("pumpsConsumeWater", false);
+
+        MARKER_MAX_DISTANCE = builder
+                .comment("Maximum distance, in blocks, that markers can reach.")
+                .defineInRange("markerMaxDistance", 64, 16, 256);
+
+        PUMP_MAX_DISTANCE = builder
+                .comment("Maximum distance, in blocks, that pumps can reach.")
+                .defineInRange("pumpMaxDistance", 64, 16, 128);
+
+        NETWORK_UPDATE_RATE = builder
+                .comment("Ticks between network update packets.")
+                .defineInRange("updateFactor", 10, 1, 100);
+
+        MINING_MULTIPLIER = builder
+                .comment("Power multiplier used by mining machines.")
+                .defineInRange("miningMultiplier", 1.0, 1.0, 200.0);
+
+        MINING_MAX_DEPTH = builder
+                .comment("Maximum depth miners can dig.")
+                .defineInRange("miningMaxDepth", 512, 32, 4096);
+
+        builder.pop();
+
+        SPEC = builder.build();
     }
 
-    public static void addReloadListener(Consumer<EnumRestartRequirement> listener) {
+    /**
+     * Register this config on the mod event bus during mod construction.
+     */
+    public static void register(IEventBus modEventBus) {
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                SPEC,
+                "dragons_hoard-core.toml"
+        );
+
+        modEventBus.addListener(BCCoreConfig::onConfigEvent);
+
+        configFolder = FMLPaths.CONFIGDIR.get()
+                .resolve("dragons_hoard")
+                .toFile();
+
+        if (!configFolder.exists() && !configFolder.mkdirs()) {
+            throw new IllegalStateException(
+                    "Could not create Dragons-Hoard config directory: "
+                            + configFolder.getAbsolutePath()
+            );
+        }
+
+        BCLibConfig.guiConfigFile = new File(configFolder, "gui.json");
+
+        detailedConfigManager = new FileConfigManager(
+                "The Dragons-Hoard detailed configuration file. "
+                        + "This file contains miscellaneous options that are "
+                        + "not exposed in the main configuration."
+        );
+
+        detailedConfigManager.setConfigFile(
+                new File(configFolder, "detailed.properties")
+        );
+    }
+
+    public static void addReloadListener(
+            Consumer<EnumRestartRequirement> listener
+    ) {
         reloadListeners.add(listener);
     }
 
-    @SubscribeEvent
-    public static void onConfigChange(OnConfigChangedEvent cce) {
-        if (BCModules.isBcMod(cce.getModID())) {
-            EnumRestartRequirement req = EnumRestartRequirement.NONE;
-            if (Loader.instance().isInState(LoaderState.AVAILABLE)) {
-                // The loaders state will be LoaderState.SERVER_STARTED when we are in a world
-                req = EnumRestartRequirement.WORLD;
-            }
-            for (Consumer<EnumRestartRequirement> listener : reloadListeners) {
-                listener.accept(req);
-            }
+    private static void onConfigEvent(ModConfigEvent event) {
+        if (event.getConfig().getSpec() != SPEC) {
+            return;
         }
-    }
 
-    public static void postInit() {
-        ConfigUtil.setLang(config);
-        saveConfigs();
-    }
+        EnumRestartRequirement requirement;
 
-    public static void saveConfigs() {
-        if (config.hasChanged()) {
-            config.save();
+        if (ServerLifecycleHooks.getCurrentServer() == null) {
+            requirement = EnumRestartRequirement.GAME;
+        } else {
+            requirement = EnumRestartRequirement.WORLD;
         }
-        if (objConfig.hasChanged()) {
-            objConfig.save();
+
+        reloadConfig(requirement);
+
+        for (Consumer<EnumRestartRequirement> listener : reloadListeners) {
+            listener.accept(requirement);
         }
     }
 
     public static void reloadConfig(EnumRestartRequirement restarted) {
-        minePlayerProtected = propMinePlayerProtected.getBoolean();
-        BCLibConfig.useColouredLabels = propUseColouredLabels.getBoolean();
-        BCLibConfig.useHighContrastLabelColours = propUseHighContrastColouredLabels.getBoolean();
-        hidePower = propHidePower.getBoolean();
-        hideFluid = propHideFluid.getBoolean();
-        BCLibConfig.guideShowDetail = propGuideBookEnableDetail.getBoolean();
-        BCLibConfig.guideItemSearchLimit = MathUtil.clamp(propGuideItemSearchLimit.getInt(), 1_500, 5_000_000);
-        BCLibConfig.useBucketsStatic = propUseBucketsStatic.getBoolean();
-        BCLibConfig.useBucketsFlow = propUseBucketsFlow.getBoolean();
-        BCLibConfig.useLongLocalizedName = propUseLongLocalizedName.getBoolean();
-        BCLibConfig.itemLifespan = propItemLifespan.getInt();
-        pumpsConsumeWater = propPumpsConsumeWater.getBoolean();
-        markerMaxDistance = propMarkerMaxDistance.getInt();
-        pumpMaxDistance = propPumpMaxDistance.getInt();
-        BCLibConfig.colourBlindMode = propColourBlindMode.getBoolean();
-        BCLibConfig.displayTimeGap = ConfigUtil.parseEnumForConfig(propDisplayTimeGap, TimeGap.TICKS);
-        BCLibConfig.rotateTravelingItems =
-            ConfigUtil.parseEnumForConfig(propItemRenderRotation, RenderRotation.ENABLED);
-        BCLibConfig.enableAnimatedSprites = propEnableAnimatedSprites.getBoolean();
-        miningMultiplier = MathUtil.clamp(propMiningMultiplier.getDouble(), 1.0, 200.0);
-        miningMaxDepth = propMiningMaxDepth.getInt();
+        minePlayerProtected = MINE_PLAYER_PROTECTED.get();
+
+        BCLibConfig.useColouredLabels = USE_COLOURED_LABELS.get();
+        BCLibConfig.useHighContrastLabelColours = USE_HIGH_CONTRAST_LABELS.get();
+        BCLibConfig.colourBlindMode = COLOUR_BLIND_MODE.get();
+
+        hidePower = HIDE_POWER.get();
+        hideFluid = HIDE_FLUID.get();
+
+        BCLibConfig.guideShowDetail = GUIDE_BOOK_ENABLE_DETAIL.get();
+        BCLibConfig.guideItemSearchLimit = GUIDE_ITEM_SEARCH_LIMIT.get();
+
+        BCLibConfig.useBucketsStatic = USE_BUCKETS_STATIC.get();
+        BCLibConfig.useBucketsFlow = USE_BUCKETS_FLOW.get();
+        BCLibConfig.useLongLocalizedName = USE_LONG_LOCALIZED_NAME.get();
+
+        BCLibConfig.itemLifespan = ITEM_LIFESPAN.get();
+
+        pumpsConsumeWater = PUMPS_CONSUME_WATER.get();
+        markerMaxDistance = MARKER_MAX_DISTANCE.get();
+        pumpMaxDistance = PUMP_MAX_DISTANCE.get();
+        networkUpdateRate = NETWORK_UPDATE_RATE.get();
+
+        BCLibConfig.displayTimeGap = ConfigUtil.parseEnumForConfig(
+                DISPLAY_TIME_GAP.get(),
+                BCLibConfig.TimeGap.SECONDS
+        );
+
+        BCLibConfig.rotateTravelingItems = ConfigUtil.parseEnumForConfig(
+                ITEM_RENDER_ROTATION.get(),
+                BCLibConfig.RenderRotation.ENABLED
+        );
+
+        BCLibConfig.enableAnimatedSprites = ENABLE_ANIMATED_SPRITES.get();
+
+        BCLibConfig.maxGuideSearchCount = MAX_GUIDE_SEARCH_RESULTS.get();
+
+        miningMultiplier = Math.max(
+                1.0,
+                Math.min(200.0, MINING_MULTIPLIER.get())
+        );
+
+        miningMaxDepth = MINING_MAX_DEPTH.get();
 
         if (EnumRestartRequirement.WORLD.hasBeenRestarted(restarted)) {
-            BCLibConfig.chunkLoadingLevel =
-                ConfigUtil.parseEnumForConfig(propChunkLoadLevel, ChunkLoaderLevel.SELF_TILES);
-
-            if (EnumRestartRequirement.GAME.hasBeenRestarted(restarted)) {
-                worldGen = propWorldGen.getBoolean();
-                worldGenWaterSpring = propWorldGenWaterSpring.getBoolean();
-                BCLibConfig.useSwappableSprites = propUseSwappableSprites.getBoolean();
-                BCLibConfig.mjRfConversion = MjRfConversion.createParsed(propMjPerRf.getDouble(-10));
-                BCLibConfig.powerMode = ConfigUtil.parseEnumForConfig(propPowerMode, PowerMode.MJ_ONLY);
-            }
+            BCLibConfig.chunkLoadingLevel = ConfigUtil.parseEnumForConfig(
+                    CHUNK_LOAD_LEVEL.get(),
+                    BCLibConfig.ChunkLoaderLevel.SELF_TILES
+            );
         }
+
+        if (EnumRestartRequirement.GAME.hasBeenRestarted(restarted)) {
+            worldGen = WORLD_GEN.get();
+            worldGenWaterSpring = WORLD_GEN_WATER_SPRING.get();
+            BCLibConfig.useSwappableSprites = USE_SWAPPABLE_SPRITES.get();
+        }
+
         BCLibConfig.refreshConfigs();
-        saveConfigs();
     }
 }

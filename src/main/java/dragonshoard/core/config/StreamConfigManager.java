@@ -1,8 +1,6 @@
 
 package dragonshoard.core.config;
 
-
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -18,7 +16,6 @@ import java.util.TreeSet;
 
 import dragonshoard.api.core.BCLog;
 
-@Deprecated
 public abstract class StreamConfigManager {
 
     private final Properties properties = new Properties() {
@@ -33,14 +30,15 @@ public abstract class StreamConfigManager {
             read();
         }
 
-        if (properties.getProperty(key) == null) {
-            properties.setProperty(key, option.defaultValue());
-            option.cache = option.defaultValue();
+        String value = properties.getProperty(key);
+
+        if (value == null) {
+            value = option.defaultValue();
+            properties.setProperty(key, value);
+            option.cache = value;
             readAndWriteFile();
             return true;
         }
-
-        String value = properties.getProperty(key, option.defaultValue());
 
         if (value.equals(option.cache)) {
             return false;
@@ -63,11 +61,15 @@ public abstract class StreamConfigManager {
             return;
         }
 
-        try (Reader reader = new InputStreamReader(streamIn, StandardCharsets.UTF_8)) {
+        try (Reader reader = new InputStreamReader(
+                streamIn,
+                StandardCharsets.UTF_8
+        )) {
             properties.load(reader);
         } catch (IOException e) {
             BCLog.logger.warn(
-                    "Caught an IOException while reading the detailed config file: " + e.getMessage()
+                    "Could not read detailed configuration: "
+                            + e.getMessage()
             );
         }
     }
@@ -79,11 +81,15 @@ public abstract class StreamConfigManager {
             return;
         }
 
-        try (Writer writer = new OutputStreamWriter(streamOut, StandardCharsets.UTF_8)) {
+        try (Writer writer = new OutputStreamWriter(
+                streamOut,
+                StandardCharsets.UTF_8
+        )) {
             properties.store(writer, comment());
         } catch (IOException e) {
             BCLog.logger.warn(
-                    "Caught an IOException while writing the detailed config file: " + e.getMessage()
+                    "Could not write detailed configuration: "
+                            + e.getMessage()
             );
         }
     }
