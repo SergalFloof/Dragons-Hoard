@@ -1,4 +1,4 @@
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
 import javax.annotation.Nonnull;
 import org.joml.Vector3f;

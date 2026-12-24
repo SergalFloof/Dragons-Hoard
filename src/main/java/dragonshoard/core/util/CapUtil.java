@@ -1,7 +1,7 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
-import buildcraft.api.inventory.IItemTransactor;
+import dragonshoard.api.inventory.IItemTransactor;
 
 import javax.annotation.Nullable;
 

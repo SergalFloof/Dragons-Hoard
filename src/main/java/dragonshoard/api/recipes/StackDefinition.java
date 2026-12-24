@@ -1,0 +1,19 @@
+package dragonshoard.api.recipes;
+
+import dragonshoard.api.core.IStackFilter;
+
+@Deprecated
+public final class StackDefinition {
+
+    public final IStackFilter filter;
+    public final int count;
+
+    public StackDefinition(IStackFilter filter, int count) {
+        this.filter = filter;
+        this.count = count;
+    }
+
+    public StackDefinition(IStackFilter filter) {
+        this(filter, 1);
+    }
+}

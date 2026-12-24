@@ -1,8 +1,8 @@
 
-package buildcraft.lib.misc.data;
+package dragonshoard.core.util.data;
 
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
 import java.util.ArrayList;
 import java.util.List;
 

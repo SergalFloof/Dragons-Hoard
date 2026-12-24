@@ -1,11 +1,11 @@
 
-package buildcraft.lib.misc.data;
+package dragonshoard.core.util.data;
 
 import java.util.Iterator;
 
 import javax.annotation.Nonnull;
 
-import buildcraft.api.core.IBox;
+import dragonshoard.api.core.IBox;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;

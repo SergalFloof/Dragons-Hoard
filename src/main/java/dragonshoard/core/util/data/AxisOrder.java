@@ -1,5 +1,5 @@
 
-package buildcraft.lib.misc.data;
+package dragonshoard.core.util.data;
 
 import com.google.common.collect.ImmutableTable;
 import com.google.common.collect.Table;

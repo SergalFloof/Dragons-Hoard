@@ -1,13 +1,13 @@
 
-package buildcraft.lib.misc.data;
+package dragonshoard.core.util.data;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-import buildcraft.api.core.IAreaProvider;
-import buildcraft.api.core.IBox;
+import dragonshoard.api.core.IAreaProvider;
+import dragonshoard.api.core.IBox;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;

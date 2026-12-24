@@ -1,5 +1,5 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
 import buildcraft.api.core.BCLog;
 import buildcraft.api.mj.MjAPI;

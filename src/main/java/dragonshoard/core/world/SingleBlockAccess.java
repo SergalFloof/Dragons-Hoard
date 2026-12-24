@@ -1,5 +1,5 @@
 
-package buildcraft.lib.world;
+package dragonshoard.core.world;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

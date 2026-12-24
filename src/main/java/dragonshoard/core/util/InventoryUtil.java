@@ -1,8 +1,7 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
-import buildcraft.api.transport.IInjectable;
-import buildcraft.api.transport.pipe.PipeApi;
+
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,6 +9,8 @@ import java.util.List;
 
 import javax.annotation.Nonnull;
 
+import dragonshoard.api.pipes.IInjectable;
+import dragonshoard.api.pipes.core.PipeApi;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;

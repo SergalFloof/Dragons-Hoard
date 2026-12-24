@@ -1,7 +1,7 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 
 import java.util.HashSet;
 import java.util.Set;

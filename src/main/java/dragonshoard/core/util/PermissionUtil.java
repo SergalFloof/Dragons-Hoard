@@ -1,7 +1,7 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
-import buildcraft.api.core.IPlayerOwned;
+import dragonshoard.api.core.IPlayerOwned;
 
 import com.mojang.authlib.GameProfile;
 

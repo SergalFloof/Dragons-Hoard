@@ -1,14 +1,14 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.annotation.Nullable;
 
-import buildcraft.api.core.IFluidFilter;
-import buildcraft.api.core.IFluidHandlerAdv;
-import buildcraft.lib.fluid.Tank;
+import dragonshoard.api.core.IFluidFilter;
+import dragonshoard.api.core.IFluidHandlerAdv;
+import dragonshoard.core.fluid.Tank;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;

@@ -1,8 +1,8 @@
 
-package buildcraft.lib.fluid;
+package dragonshoard.core.fluid;
 
-import buildcraft.api.core.IFluidFilter;
-import buildcraft.api.core.IFluidHandlerAdv;
+import dragonshoard.api.core.IFluidFilter;
+import dragonshoard.api.core.IFluidHandlerAdv;
 
 import java.util.Objects;
 import java.util.function.Predicate;

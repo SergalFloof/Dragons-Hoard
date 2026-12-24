@@ -1,8 +1,9 @@
-package buildcraft.factory.block;
+package dragonshoard.misc.tank.block;
 
-import buildcraft.factory.tile.TileTank;
+import dragonshoard.misc.tank.tile.TileTank;
 
-/** Marker interface for {@link BlockTank} to determine if the block below should be considered a tank block when
- * visually connecting below. This should only really be implemented when the block creates an instance of
- * {@link TileTank}. */
+/**
+ * Marker interface for blocks that connect visually to another tank below.
+ * This should only be implemented by blocks that create a TileTank.
+ */
 public interface ITankBlockConnector {}

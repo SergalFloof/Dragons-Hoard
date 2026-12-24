@@ -1,5 +1,5 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
 public class MathUtil {
 
