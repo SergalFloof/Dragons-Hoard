@@ -7,14 +7,13 @@ import java.util.List;
 import java.util.function.Function;
 
 import dragonshoard.api.BCModules;
-import buildcraft.lib.client.model.MutableQuad;
-import buildcraft.lib.client.model.MutableVertex;
-import buildcraft.lib.misc.VecUtil;
+import dragonshoard.core.client.model.MutableQuad;
+import dragonshoard.core.client.model.MutableVertex;
+import dragonshoard.core.util.VecUtil;
 import buildcraft.transport.BCTransportModels;
-import buildcraft.transport.client.model.key.KeyPlugBlocker;
 import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
 import dragonshoard.misc.facades.plug.PluggableFacade;
-
+import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;

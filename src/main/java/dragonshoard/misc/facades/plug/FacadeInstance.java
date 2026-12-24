@@ -10,9 +10,11 @@ import java.util.Arrays;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
 
 public class FacadeInstance implements IFacade {
 
@@ -59,32 +61,36 @@ public class FacadeInstance implements IFacade {
         );
     }
 
-    public static FacadeInstance readFromNbt(CompoundTag nbt) {
-        ListTag list = nbt.getList(
-            "states",
-            CompoundTag.TAG_COMPOUND
-        );
+    public static FacadeInstance readFromNbt(
+    	    CompoundTag nbt,
+    	    HolderLookup<Block> blockLookup
+    	) {
+    	    ListTag list = nbt.getList(
+    	        "states",
+    	        CompoundTag.TAG_COMPOUND
+    	    );
 
-        if (list.isEmpty()) {
-            return createSingle(
-                FacadeStateManager.defaultState,
-                false
-            );
-        }
+    	    if (list.isEmpty()) {
+    	        return createSingle(
+    	            FacadeStateManager.defaultState,
+    	            false
+    	        );
+    	    }
 
-        FacadePhasedState[] states =
-            new FacadePhasedState[list.size()];
+    	    FacadePhasedState[] states =
+    	        new FacadePhasedState[list.size()];
 
-        for (int i = 0; i < list.size(); i++) {
-            states[i] = FacadePhasedState.readFromNbt(
-                list.getCompound(i)
-            );
-        }
+    	    for (int i = 0; i < list.size(); i++) {
+    	        states[i] = FacadePhasedState.readFromNbt(
+    	            list.getCompound(i),
+    	            blockLookup
+    	        );
+    	    }
 
-        boolean hollow = nbt.getBoolean("isHollow");
+    	    boolean hollow = nbt.getBoolean("isHollow");
 
-        return new FacadeInstance(states, hollow);
-    }
+    	    return new FacadeInstance(states, hollow);
+    	}
 
     public CompoundTag writeToNbt() {
         CompoundTag nbt = new CompoundTag();

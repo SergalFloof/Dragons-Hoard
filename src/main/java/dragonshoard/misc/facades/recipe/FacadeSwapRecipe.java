@@ -4,6 +4,7 @@ import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.misc.facades.plug.FacadeInstance;
 
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -14,12 +15,15 @@ import net.minecraft.world.level.Level;
 
 public class FacadeSwapRecipe extends CustomRecipe {
 
-    public static final RecipeSerializer<FacadeSwapRecipe> SERIALIZER =
-            new SimpleCraftingRecipeSerializer<>(FacadeSwapRecipe::new);
+	public static final RecipeSerializer<FacadeSwapRecipe> SERIALIZER =
+		    new SimpleCraftingRecipeSerializer<>(FacadeSwapRecipe::new);
 
-    public FacadeSwapRecipe(CraftingBookCategory category) {
-        super(category);
-    }
+	public FacadeSwapRecipe(
+		    ResourceLocation id,
+		    CraftingBookCategory category
+		) {
+		    super(id, category);
+		}
 
     @Override
     public boolean matches(CraftingContainer container, Level level) {

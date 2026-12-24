@@ -12,7 +12,9 @@ import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.HolderLookup;
 
 public class FacadePhasedState implements IFacadePhasedState {
 
@@ -29,34 +31,38 @@ public class FacadePhasedState implements IFacadePhasedState {
         this.activeColour = activeColour;
     }
 
-    public static FacadePhasedState readFromNbt(CompoundTag nbt) {
-        FacadeBlockStateInfo stateInfo = FacadeStateManager.defaultState;
+    public static FacadePhasedState readFromNbt(
+    	    CompoundTag nbt,
+    	    HolderLookup<Block> blockLookup
+    	) {
+    	    FacadeBlockStateInfo stateInfo = FacadeStateManager.defaultState;
 
-        if (nbt.contains("state", CompoundTag.TAG_COMPOUND)) {
-            try {
-                BlockState blockState = NbtUtils.readBlockState(
-                    nbt.getCompound("state")
-                );
+    	    if (nbt.contains("state", CompoundTag.TAG_COMPOUND)) {
+    	        try {
+    	            BlockState blockState = NbtUtils.readBlockState(
+    	                blockLookup,
+    	                nbt.getCompound("state")
+    	            );
 
-                stateInfo = FacadeStateManager.validFacadeStates.get(blockState);
+    	            stateInfo = FacadeStateManager.validFacadeStates.get(blockState);
 
-                if (stateInfo == null) {
-                    stateInfo = FacadeStateManager.defaultState;
-                }
-            } catch (Throwable t) {
-                throw new RuntimeException(
-                    "Failed badly when reading a facade state!", t
-                );
-            }
-        }
+    	            if (stateInfo == null) {
+    	                stateInfo = FacadeStateManager.defaultState;
+    	            }
+    	        } catch (Throwable t) {
+    	            throw new RuntimeException(
+    	                "Failed badly when reading a facade state!", t
+    	            );
+    	        }
+    	    }
 
-        DyeColor colour = NBTUtilBC.readEnum(
-            nbt.get("activeColour"),
-            DyeColor.class
-        );
+    	    DyeColor colour = NBTUtilBC.readEnum(
+    	        nbt.get("activeColour"),
+    	        DyeColor.class
+    	    );
 
-        return new FacadePhasedState(stateInfo, colour);
-    }
+    	    return new FacadePhasedState(stateInfo, colour);
+    	}
 
     public CompoundTag writeToNbt() {
         CompoundTag nbt = new CompoundTag();
