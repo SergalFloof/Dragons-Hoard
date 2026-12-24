@@ -1,7 +1,7 @@
 
-package buildcraft.api.enums;
+package dragonshoard.api.enums;
 
-import buildcraft.api.core.IEngineType;
+import dragonshoard.api.core.IEngineType;
 import net.minecraft.util.StringRepresentable;
 
 public enum EnumEngineType implements StringRepresentable, IEngineType {

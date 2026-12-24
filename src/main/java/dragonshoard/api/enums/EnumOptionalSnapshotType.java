@@ -1,5 +1,5 @@
 
-package buildcraft.api.enums;
+package dragonshoard.api.enums;
 
 import java.util.Locale;
 

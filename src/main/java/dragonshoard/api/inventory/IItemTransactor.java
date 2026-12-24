@@ -1,9 +1,9 @@
-package buildcraft.api.inventory;
+package dragonshoard.api.inventory;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import buildcraft.api.core.IStackFilter;
+import dragonshoard.api.core.IStackFilter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 

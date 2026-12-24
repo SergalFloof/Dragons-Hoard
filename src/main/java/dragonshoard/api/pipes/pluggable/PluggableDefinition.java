@@ -2,7 +2,7 @@ package dragonshoard.api.pipes.pluggable;
 
 import javax.annotation.Nullable;
 
-import buildcraft.api.core.InvalidInputDataException;
+import dragonshoard.api.core.InvalidInputDataException;
 import dragonshoard.api.pipes.core.IPipeHolder;
 
 import net.minecraft.core.Direction;

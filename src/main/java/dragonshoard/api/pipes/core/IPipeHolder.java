@@ -3,7 +3,7 @@ package dragonshoard.api.pipes.core;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import buildcraft.api.statements.containers.IRedstoneStatementContainer;
+import dragonshoard.api.statements.containers.IRedstoneStatementContainer;
 //import buildcraft.api.transport.IWireManager;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
 

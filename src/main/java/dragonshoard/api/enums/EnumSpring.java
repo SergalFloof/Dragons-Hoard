@@ -1,10 +1,10 @@
 
-package buildcraft.api.enums;
+package dragonshoard.api.enums;
 
 import java.util.Locale;
 import java.util.function.Supplier;
 
-import buildcraft.api.properties.BuildCraftProperties;
+import dragonshoard.api.properties.BuildCraftProperties;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;

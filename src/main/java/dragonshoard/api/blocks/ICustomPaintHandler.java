@@ -1,4 +1,4 @@
-package buildcraft.api.blocks;
+package dragonshoard.api.blocks;
 
 import javax.annotation.Nullable;
 

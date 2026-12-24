@@ -1,9 +1,9 @@
-package buildcraft.api.statements;
+package dragonshoard.api.statements;
 
 import java.util.Arrays;
 import java.util.Objects;
 
-import buildcraft.api.core.EnumPipePart;
+import dragonshoard.api.core.EnumPipePart;
 
 public class StatementSlot {
 

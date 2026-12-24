@@ -1,6 +1,6 @@
-package buildcraft.api.tiles;
+package dragonshoard.api.tiles;
 
-import buildcraft.api.core.CapabilitiesHelper;
+import dragonshoard.api.core.CapabilitiesHelper;
 
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;

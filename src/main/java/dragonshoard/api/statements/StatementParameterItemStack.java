@@ -1,11 +1,11 @@
-package buildcraft.api.statements;
+package dragonshoard.api.statements;
 
 import java.util.List;
 import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
-import buildcraft.api.core.render.ISprite;
+import dragonshoard.api.core.render.ISprite;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;

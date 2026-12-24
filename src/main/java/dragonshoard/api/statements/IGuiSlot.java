@@ -4,8 +4,8 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import buildcraft.api.core.IConvertable;
-import buildcraft.api.core.render.ISprite;
+import dragonshoard.api.core.IConvertable;
+import dragonshoard.api.core.render.ISprite;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 

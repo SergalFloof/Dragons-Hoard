@@ -1,4 +1,4 @@
-package buildcraft.api.core.render;
+package dragonshoard.api.core.render;
 
 public interface ISprite {
   void bindTexture();

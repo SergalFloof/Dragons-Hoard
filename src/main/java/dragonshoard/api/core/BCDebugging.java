@@ -1,4 +1,4 @@
-package buildcraft.api.core;
+package dragonshoard.api.core;
 
 import java.util.Locale;
 

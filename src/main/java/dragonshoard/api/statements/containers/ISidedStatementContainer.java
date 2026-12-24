@@ -1,6 +1,6 @@
-package buildcraft.api.statements.containers;
+package dragonshoard.api.statements.containers;
 
-import buildcraft.api.statements.IStatementContainer;
+import dragonshoard.api.statements.IStatementContainer;
 import net.minecraft.core.Direction;
 
 public interface ISidedStatementContainer extends IStatementContainer {

@@ -1,7 +1,7 @@
 
-package buildcraft.api.enums;
+package dragonshoard.api.enums;
 
-import buildcraft.api.properties.BuildCraftProperties;
+import dragonshoard.api.properties.BuildCraftProperties;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.BlockState;
 

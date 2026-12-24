@@ -1,17 +1,17 @@
 
-package buildcraft.api.properties;
+package dragonshoard.api.properties;
 
 import java.util.Map;
 
 import com.google.common.collect.Maps;
 
-import buildcraft.api.enums.EnumDecoratedBlock;
-import buildcraft.api.enums.EnumEngineType;
-import buildcraft.api.enums.EnumLaserTableType;
-import buildcraft.api.enums.EnumMachineState;
-import buildcraft.api.enums.EnumOptionalSnapshotType;
-import buildcraft.api.enums.EnumPowerStage;
-import buildcraft.api.enums.EnumSpring;
+import dragonshoard.api.enums.EnumDecoratedBlock;
+import dragonshoard.api.enums.EnumEngineType;
+import dragonshoard.api.enums.EnumLaserTableType;
+import dragonshoard.api.enums.EnumMachineState;
+import dragonshoard.api.enums.EnumOptionalSnapshotType;
+import dragonshoard.api.enums.EnumPowerStage;
+import dragonshoard.api.enums.EnumSpring;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;

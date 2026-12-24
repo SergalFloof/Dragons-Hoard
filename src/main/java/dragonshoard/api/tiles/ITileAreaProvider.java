@@ -1,6 +1,6 @@
-package buildcraft.api.tiles;
+package dragonshoard.api.tiles;
 
-import buildcraft.api.core.IAreaProvider;
+import dragonshoard.api.core.IAreaProvider;
 import net.minecraft.core.BlockPos;
 
 public interface ITileAreaProvider extends IAreaProvider {

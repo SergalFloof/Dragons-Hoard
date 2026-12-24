@@ -1,11 +1,12 @@
-package buildcraft.api.gates;
+package dragonshoard.api.gates;
 
-import buildcraft.api.statements.IStatement;
-import buildcraft.api.statements.IStatementParameter;
-import buildcraft.api.statements.StatementSlot;
-import buildcraft.api.statements.containers.ISidedStatementContainer;
-import buildcraft.api.transport.pipe.IPipeHolder;
 import java.util.List;
+
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.statements.IStatement;
+import dragonshoard.api.statements.IStatementParameter;
+import dragonshoard.api.statements.StatementSlot;
+import dragonshoard.api.statements.containers.ISidedStatementContainer;
 
 public interface IGate extends ISidedStatementContainer {
   IPipeHolder getPipeHolder();
