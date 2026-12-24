@@ -63,10 +63,10 @@ public class NodeFuncLongToBoolean
     public IExpressionNode.INodeBoolean inline() {
       if (!NodeFuncLongToBoolean.this.canInline)
       {
-        return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, a -> new FuncLongToBoolean(a), a -> new FuncLongToBoolean(a));
+        return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline(this, this.argA, a -> new FuncLongToBoolean(a), a -> new FuncLongToBoolean(a));
       }
 
-      return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, a -> new FuncLongToBoolean(a), a -> NodeConstantBoolean.of(NodeFuncLongToBoolean.this.function.apply(a.evaluate())));
+      return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline(this, this.argA, a -> new FuncLongToBoolean(a), a -> NodeConstantBoolean.of(NodeFuncLongToBoolean.this.function.apply(a.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
