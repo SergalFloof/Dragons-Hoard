@@ -1,6 +1,8 @@
 package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
+import dragonshoard.core.tile.TileMarkerPath;
+import dragonshoard.core.tile.TileMarkerVolume;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
@@ -38,12 +40,34 @@ public final class BlockEntityReg {
             ).build(null)
     );
     
+    // Tank, Pump, Quarry
+    
     public static final RegistryObject<BlockEntityType<TileTank>> TANK =
             BLOCK_ENTITIES.register(
                     "tank",
                     () -> BlockEntityType.Builder.of(
                             TileTank::new,
                             BlockReg.TANK.get()
+                    ).build(null)
+            );
+    
+    // Core marker block entities
+
+    public static final RegistryObject<BlockEntityType<TileMarkerVolume>>
+            MARKER_VOLUME = BLOCK_ENTITIES.register(
+                    "marker_volume",
+                    () -> BlockEntityType.Builder.of(
+                            TileMarkerVolume::new,
+                            BlockReg.MARKER_VOLUME.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<BlockEntityType<TileMarkerPath>>
+            MARKER_PATH = BLOCK_ENTITIES.register(
+                    "marker_path",
+                    () -> BlockEntityType.Builder.of(
+                            TileMarkerPath::new,
+                            BlockReg.MARKER_PATH.get()
                     ).build(null)
             );
 

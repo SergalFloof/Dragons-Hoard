@@ -259,6 +259,20 @@ public final class ItemReg {
     public static final RegistryObject<Item> OCTUPLE_SUPER_STICKY_PISTON_BASE =
             registerBlockItem("octuple_super_sticky_piston_base",
                     BlockReg.OCTUPLE_SUPER_STICKY_PISTON_BASE);
+    
+    // Core marker items
+
+    public static final RegistryObject<Item> MARKER_VOLUME =
+            registerBlockItem(
+                    "marker_volume",
+                    BlockReg.MARKER_VOLUME
+            );
+
+    public static final RegistryObject<Item> MARKER_PATH =
+            registerBlockItem(
+                    "marker_path",
+                    BlockReg.MARKER_PATH
+            );
 
     // =========================================================
     // Registration

@@ -1,8 +1,8 @@
+
 package dragonshoard.core.block;
 
-import dragonshoard.core.tile.TileBC_Neptune;
 import dragonshoard.core.tile.TileMarkerVolume;
-
+import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -78,9 +78,15 @@ public class BlockMarkerVolume extends BlockMarkerBase {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-	@Override
-	public TileBC_Neptune createTileEntity(Level level, BlockState state) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+    protected TileMarkerVolume createTileEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
+        return new TileMarkerVolume(
+                BlockEntityReg.MARKER_VOLUME.get(),
+                pos,
+                state
+        );
+    }
 }

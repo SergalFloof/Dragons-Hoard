@@ -3,6 +3,8 @@ package dragonshoard.registry;
 import java.util.function.Supplier;
 
 import dragonshoard.DragonsHoard;
+import dragonshoard.core.block.BlockMarkerPath;
+import dragonshoard.core.block.BlockMarkerVolume;
 import dragonshoard.misc.chunkloader.block.BlockChunkLoader;
 import dragonshoard.misc.tank.block.BlockTank;
 import dragonshoard.pistons.blocks.ExtendedPistonBlock;
@@ -180,6 +182,26 @@ public final class BlockReg {
             BLOCKS.register(
                     "tank",
                     BlockTank::new
+            );
+    
+    // Core marker blocks
+
+    public static final RegistryObject<Block> MARKER_VOLUME =
+            register(
+                    "marker_volume",
+                    () -> new BlockMarkerVolume(
+                            BlockBehaviour.Properties.of(),
+                            "block.marker.volume"
+                    )
+            );
+
+    public static final RegistryObject<Block> MARKER_PATH =
+            register(
+                    "marker_path",
+                    () -> new BlockMarkerPath(
+                            BlockBehaviour.Properties.of(),
+                            "block.marker.path"
+                    )
             );
 
     public static void register(IEventBus modEventBus) {

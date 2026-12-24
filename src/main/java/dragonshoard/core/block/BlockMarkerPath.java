@@ -1,9 +1,9 @@
+
 package dragonshoard.core.block;
 
-import dragonshoard.core.tile.TileBC_Neptune;
 import dragonshoard.core.tile.TileMarkerPath;
 import dragonshoard.core.util.PermissionUtil;
-
+import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -42,9 +42,15 @@ public class BlockMarkerPath extends BlockMarkerBase {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-	@Override
-	public TileBC_Neptune createTileEntity(Level level, BlockState state) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+    protected TileMarkerPath createTileEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
+        return new TileMarkerPath(
+                BlockEntityReg.MARKER_PATH.get(),
+                pos,
+                state
+        );
+    }
 }
