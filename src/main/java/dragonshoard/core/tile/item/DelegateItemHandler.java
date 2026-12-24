@@ -3,6 +3,8 @@ package dragonshoard.core.tile.item;
 
 import javax.annotation.Nonnull;
 
+import org.jetbrains.annotations.NotNull;
+
 import dragonshoard.api.inventory.IItemHandlerFiltered;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandlerModifiable;
@@ -53,4 +55,10 @@ public class DelegateItemHandler implements IItemHandlerModifiable, IItemHandler
         }
         return IItemHandlerFiltered.super.getFilter(slot);
     }
+
+	@Override
+	public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 }

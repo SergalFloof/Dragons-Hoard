@@ -1,4 +1,4 @@
-package buildcraft.lib.gui;
+package dragonshoard.core.gui;
 
 import buildcraft.lib.BCLibSprites;
 import dragonshoard.core.expression.api.IVariableNode;

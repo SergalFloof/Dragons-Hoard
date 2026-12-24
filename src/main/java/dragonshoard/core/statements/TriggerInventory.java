@@ -2,10 +2,11 @@ package dragonshoard.core.statements;
 
 import java.util.Locale;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 
 import dragonshoard.api.items.IList;
@@ -14,17 +15,15 @@ import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerExternal;
 import dragonshoard.api.statements.StatementParameterItemStack;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.CapUtil;
-import buildcraft.lib.misc.LocaleUtil;
-import buildcraft.lib.misc.StackUtil;
 
-import buildcraft.core.BCCoreSprites;
-import buildcraft.core.BCCoreStatements;
 
 public class TriggerInventory extends BCStatement implements ITriggerExternal {
-    public State state;
+
+    public final State state;
 
     public TriggerInventory(State state) {
         super(
@@ -46,56 +45,88 @@ public class TriggerInventory extends BCStatement implements ITriggerExternal {
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.trigger.inventory." + state.name().toLowerCase(Locale.ROOT));
+        return LocaleUtil.localize(
+            "gate.trigger.inventory." + state.name().toLowerCase(Locale.ROOT)
+        );
     }
 
     @Override
-    public boolean isTriggerActive(TileEntity tile, EnumFacing side, IStatementContainer container, IStatementParameter[] parameters) {
-        ItemStack searchedStack = StackUtil.EMPTY;
+    public boolean isTriggerActive(
+        BlockEntity tile,
+        Direction side,
+        IStatementContainer container,
+        IStatementParameter[] parameters
+    ) {
+        if (tile == null) {
+            return false;
+        }
 
-        if (parameters != null && parameters.length >= 1 && parameters[0] != null) {
+        ItemStack searchedStack = ItemStack.EMPTY;
+
+        if (parameters != null
+            && parameters.length >= 1
+            && parameters[0] != null) {
             searchedStack = parameters[0].getItemStack();
         }
 
-        IItemHandler handler = tile.getCapability(CapUtil.CAP_ITEMS, side.getOpposite());
+        Direction capabilitySide = side == null ? null : side.getOpposite();
 
-        if (handler != null) {
-            boolean hasSlots = false;
-            boolean foundItems = false;
-            boolean foundSpace = false;
+        IItemHandler handler = tile.getCapability(
+            ForgeCapabilities.ITEM_HANDLER,
+            capabilitySide
+        ).resolve().orElse(null);
 
-            for (int i = 0; i < handler.getSlots(); i++) {
-                hasSlots = true;
-                ItemStack stack = handler.getStackInSlot(i);
-
-                // TODO: Replace some of this with
-                foundItems |= !stack.isEmpty() && (searchedStack.isEmpty() || StackUtil.canStacksOrListsMerge(stack, searchedStack));
-
-                foundSpace |= (stack.isEmpty() || (StackUtil.canStacksOrListsMerge(stack, searchedStack) && stack.getCount() < stack.getMaxStackSize()))//
-                    && (searchedStack.isEmpty() || searchedStack.getItem() instanceof IList || handler.insertItem(i, searchedStack, true).isEmpty());
-                // On the test above, we deactivate item list as inventories
-                // typically don't check for lists possibility. This is a
-                // heuristic which is more desirable than expensive computation
-                // of list components or possibility of extension
-            }
-
-            if (!hasSlots) {
-                return false;
-            }
-
-            switch (state) {
-                case EMPTY:
-                    return !foundItems;
-                case CONTAINS:
-                    return foundItems;
-                case SPACE:
-                    return foundSpace;
-                default:
-                    return !foundSpace;
-            }
+        if (handler == null) {
+            return false;
         }
 
-        return false;
+        boolean hasSlots = false;
+        boolean foundItems = false;
+        boolean foundSpace = false;
+
+        for (int i = 0; i < handler.getSlots(); i++) {
+            hasSlots = true;
+
+            ItemStack stack = handler.getStackInSlot(i);
+
+            boolean stackMatches = !stack.isEmpty()
+                && (searchedStack.isEmpty() || stacksOrListsMerge(stack, searchedStack));
+
+            foundItems |= stackMatches;
+
+            boolean slotCanAccept = stack.isEmpty()
+                || (stacksOrListsMerge(stack, searchedStack)
+                    && stack.getCount() < stack.getMaxStackSize());
+
+            boolean insertionPossible = searchedStack.isEmpty()
+                || searchedStack.getItem() instanceof IList
+                || handler.insertItem(i, searchedStack, true).isEmpty();
+
+            foundSpace |= slotCanAccept && insertionPossible;
+        }
+
+        if (!hasSlots) {
+            return false;
+        }
+
+        return switch (state) {
+            case EMPTY -> !foundItems;
+            case CONTAINS -> foundItems;
+            case SPACE -> foundSpace;
+            case FULL -> !foundSpace;
+        };
+    }
+
+    private static boolean stacksOrListsMerge(ItemStack first, ItemStack second) {
+        if (first.isEmpty() || second.isEmpty()) {
+            return false;
+        }
+
+        if (first.getItem() instanceof IList || second.getItem() instanceof IList) {
+            return first.getItem() == second.getItem();
+        }
+
+        return ItemStack.isSameItemSameTags(first, second);
     }
 
     @Override

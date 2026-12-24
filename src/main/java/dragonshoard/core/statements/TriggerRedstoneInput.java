@@ -1,10 +1,4 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.core.statements;
+package dragonshoard.core.statements;
 
 import dragonshoard.api.statements.IStatement;
 import dragonshoard.api.statements.IStatementContainer;
@@ -12,40 +6,41 @@ import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerInternal;
 import dragonshoard.api.statements.containers.IRedstoneStatementContainer;
 import dragonshoard.api.statements.containers.ISidedStatementContainer;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
+import net.minecraft.core.Direction;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.LocaleUtil;
-
-import buildcraft.core.BCCoreSprites;
-import buildcraft.core.BCCoreStatements;
 
 public class TriggerRedstoneInput extends BCStatement implements ITriggerInternal {
+
     public final boolean active;
 
     public TriggerRedstoneInput(boolean active) {
-        super("buildcraft:redstone.input." + (active ? "active" : "inactive"), //
-            "buildcraft.redstone.input." + (active ? "active" : "inactive"));
+        super(
+            "buildcraft:redstone.input." + (active ? "active" : "inactive"),
+            "buildcraft.redstone.input." + (active ? "active" : "inactive")
+        );
         this.active = active;
     }
 
     @Override
     public SpriteHolder getSprite() {
-        return active ? BCCoreSprites.TRIGGER_REDSTONE_ACTIVE : BCCoreSprites.TRIGGER_REDSTONE_INACTIVE;
+        return active
+            ? BCCoreSprites.TRIGGER_REDSTONE_ACTIVE
+            : BCCoreSprites.TRIGGER_REDSTONE_INACTIVE;
     }
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.trigger.redstone.input." + (active ? "active" : "inactive"));
+        return LocaleUtil.localize(
+            "gate.trigger.redstone.input." + (active ? "active" : "inactive")
+        );
     }
 
     @Override
     public IStatementParameter createParameter(int index) {
-        switch (index) {
-            case 0:
-                return StatementParamGateSideOnly.ANY;
-            default:
-                return null;
-        }
+        return index == 0 ? StatementParamGateSideOnly.ANY : null;
     }
 
     @Override
@@ -54,20 +49,26 @@ public class TriggerRedstoneInput extends BCStatement implements ITriggerInterna
     }
 
     @Override
-    public boolean isTriggerActive(IStatementContainer container, IStatementParameter[] parameters) {
-        if (container instanceof IRedstoneStatementContainer) {
-            int level = ((IRedstoneStatementContainer) container).getRedstoneInput(null);
-            if (parameters.length > 0 && parameters[0] instanceof StatementParamGateSideOnly
-                && ((StatementParamGateSideOnly) parameters[0]).isSpecific
-                && container instanceof ISidedStatementContainer) {
-                level = ((IRedstoneStatementContainer) container)
-                    .getRedstoneInput(((ISidedStatementContainer) container).getSide());
-            }
-
-            return active ? level > 0 : level == 0;
-        } else {
+    public boolean isTriggerActive(
+        IStatementContainer container,
+        IStatementParameter[] parameters
+    ) {
+        if (!(container instanceof IRedstoneStatementContainer redstoneContainer)) {
             return false;
         }
+
+        Direction side = null;
+
+        if (parameters != null
+            && parameters.length > 0
+            && parameters[0] instanceof StatementParamGateSideOnly parameter
+            && parameter.isSpecific
+            && container instanceof ISidedStatementContainer sidedContainer) {
+            side = sidedContainer.getSide();
+        }
+
+        int level = redstoneContainer.getRedstoneInput(side);
+        return active ? level > 0 : level == 0;
     }
 
     @Override
@@ -77,15 +78,14 @@ public class TriggerRedstoneInput extends BCStatement implements ITriggerInterna
 
     @Override
     public <T> T convertTo(Class<T> clazz) {
-        T obj = super.convertTo(clazz);
-        if (obj != null) {
-            return obj;
+        T result = super.convertTo(clazz);
+
+        if (result != null) {
+            return result;
         }
 
-        if (active) {
-            if (clazz.isInstance(BCCoreStatements.ACTION_REDSTONE)) {
-                return clazz.cast(BCCoreStatements.ACTION_REDSTONE);
-            }
+        if (active && clazz.isInstance(BCCoreStatements.ACTION_REDSTONE)) {
+            return clazz.cast(BCCoreStatements.ACTION_REDSTONE);
         }
 
         return null;

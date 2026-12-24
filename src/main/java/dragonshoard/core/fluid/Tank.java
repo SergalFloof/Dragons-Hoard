@@ -184,7 +184,7 @@ public class Tank extends FluidTank implements IFluidHandlerAdv {
             return "0 / " + getCapacity() + " mB";
         }
 
-        return stack.getHoverName().getString()
+        return stack.getFluid().getFluidType().getDescription(stack).getString()
                 + " (" + getFluidAmount() + " / " + getCapacity() + " mB)";
     }
 

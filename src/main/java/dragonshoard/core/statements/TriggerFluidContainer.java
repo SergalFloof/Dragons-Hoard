@@ -1,43 +1,42 @@
 package dragonshoard.core.statements;
 
 import java.util.Locale;
+import java.util.Optional;
 
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.IFluidTankProperties;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
 import dragonshoard.api.statements.IStatement;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerExternal;
 import dragonshoard.api.statements.StatementParameterItemStack;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.CapUtil;
-import buildcraft.lib.misc.LocaleUtil;
 
-import buildcraft.core.BCCoreSprites;
-import buildcraft.core.BCCoreStatements;
+public class TriggerFluidContainer extends BCStatement
+        implements ITriggerExternal {
 
-public class TriggerFluidContainer extends BCStatement implements ITriggerExternal {
     public State state;
 
     public TriggerFluidContainer(State state) {
         super(
-            "buildcraft:fluid." + state.name().toLowerCase(Locale.ROOT),
-            "buildcraft.fluid." + state.name().toLowerCase(Locale.ROOT)
+                "buildcraft:fluid." + state.name().toLowerCase(Locale.ROOT),
+                "buildcraft.fluid." + state.name().toLowerCase(Locale.ROOT)
         );
+
         this.state = state;
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
     public SpriteHolder getSprite() {
         return BCCoreSprites.TRIGGER_FLUID.get(state);
     }
@@ -49,67 +48,118 @@ public class TriggerFluidContainer extends BCStatement implements ITriggerExtern
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.trigger.fluid." + state.name().toLowerCase(Locale.ROOT));
+        return LocaleUtil.localize(
+                "gate.trigger.fluid."
+                        + state.name().toLowerCase(Locale.ROOT)
+        );
     }
 
     @Override
-    public boolean isTriggerActive(TileEntity tile, EnumFacing side, IStatementContainer statementContainer, IStatementParameter[] parameters) {
-        IFluidHandler handler = tile.getCapability(CapUtil.CAP_FLUIDS, side.getOpposite());
+    public boolean isTriggerActive(
+            BlockEntity tile,
+            Direction side,
+            IStatementContainer statementContainer,
+            IStatementParameter[] parameters
+    ) {
+        if (tile == null) {
+            return false;
+        }
 
-        if (handler != null) {
-            FluidStack searchedFluid = null;
+        Direction capabilitySide =
+                side == null ? null : side.getOpposite();
 
-            if (parameters != null && parameters.length >= 1 && parameters[0] != null && !parameters[0].getItemStack().isEmpty()) {
-                searchedFluid = FluidUtil.getFluidContained(parameters[0].getItemStack());
+        IFluidHandler handler = tile.getCapability(
+                ForgeCapabilities.FLUID_HANDLER,
+                capabilitySide
+        ).resolve().orElse(null);
+
+        if (handler == null) {
+            return false;
+        }
+
+        FluidStack searchedFluid = FluidStack.EMPTY;
+
+        if (parameters != null
+                && parameters.length > 0
+                && parameters[0] != null
+                && !parameters[0].getItemStack().isEmpty()) {
+
+            Optional<FluidStack> contained = FluidUtil.getFluidContained(
+                    parameters[0].getItemStack()
+            );
+
+            searchedFluid = contained.orElse(FluidStack.EMPTY);
+
+            if (!searchedFluid.isEmpty()) {
+                searchedFluid = searchedFluid.copy();
+                searchedFluid.setAmount(1);
             }
+        }
 
-            if (searchedFluid != null) {
-                searchedFluid.amount = 1;
-            }
+        int tanks = handler.getTanks();
 
-            IFluidTankProperties[] liquids = handler.getTankProperties();
-            if (liquids == null || liquids.length == 0) {
+        if (tanks <= 0) {
+            return false;
+        }
+
+        switch (state) {
+            case EMPTY:
+                FluidStack drained = handler.drain(1, FluidAction.SIMULATE);
+
+                return drained.isEmpty();
+
+            case CONTAINS:
+                for (int i = 0; i < tanks; i++) {
+                    FluidStack fluid = handler.getFluidInTank(i);
+
+                    if (!fluid.isEmpty()
+                            && (searchedFluid.isEmpty()
+                                    || searchedFluid.isFluidEqual(fluid))) {
+                        return true;
+                    }
+                }
+
                 return false;
-            }
 
-            switch (state) {
-                case EMPTY:
-                    FluidStack drained = handler.drain(1, false);
-                    return drained == null || drained.amount <= 0;
-                case CONTAINS:
-                    for (IFluidTankProperties c : liquids) {
-                        if (c == null) continue;
-                        FluidStack fluid = c.getContents();
-                        if (fluid != null && fluid.amount > 0 && (searchedFluid == null || searchedFluid.isFluidEqual(fluid))) {
+            case SPACE:
+                if (searchedFluid.isEmpty()) {
+                    for (int i = 0; i < tanks; i++) {
+                        FluidStack fluid = handler.getFluidInTank(i);
+
+                        if (fluid.isEmpty()
+                                || fluid.getAmount()
+                                        < handler.getTankCapacity(i)) {
                             return true;
                         }
                     }
+
                     return false;
-                case SPACE:
-                    if (searchedFluid == null) {
-                        for (IFluidTankProperties c : liquids) {
-                            if (c == null) continue;
-                            FluidStack fluid = c.getContents();
-                            if ((fluid == null || fluid.amount < c.getCapacity())) {
-                                return true;
-                            }
+                }
+
+                return handler.fill(
+                        searchedFluid,
+                        FluidAction.SIMULATE
+                ) > 0;
+
+            case FULL:
+                if (searchedFluid.isEmpty()) {
+                    for (int i = 0; i < tanks; i++) {
+                        FluidStack fluid = handler.getFluidInTank(i);
+
+                        if (fluid.isEmpty()
+                                || fluid.getAmount()
+                                        < handler.getTankCapacity(i)) {
+                            return false;
                         }
-                        return false;
                     }
-                    return handler.fill(searchedFluid, false) > 0;
-                case FULL:
-                    if (searchedFluid == null) {
-                        for (IFluidTankProperties c : liquids) {
-                            if (c == null) continue;
-                            FluidStack fluid = c.getContents();
-                            if ((fluid == null || fluid.amount < c.getCapacity())) {
-                                return false;
-                            }
-                        }
-                        return true;
-                    }
-                    return handler.fill(searchedFluid, false) <= 0;
-            }
+
+                    return true;
+                }
+
+                return handler.fill(
+                        searchedFluid,
+                        FluidAction.SIMULATE
+                ) <= 0;
         }
 
         return false;

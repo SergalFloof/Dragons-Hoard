@@ -4,8 +4,6 @@ package dragonshoard.core.tile;
 import dragonshoard.api.core.BCDebugging;
 import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.IPlayerOwned;
-import dragonshoard.arboretum.core.utils.BlockUtil;
-import dragonshoard.arboretum.core.utils.InventoryUtil;
 import dragonshoard.core.cache.CachedChunk;
 import dragonshoard.core.cache.IChunkCache;
 import dragonshoard.core.cache.ITileCache;
@@ -152,7 +150,7 @@ public abstract class TileBC_Neptune extends BlockEntity
             return Blocks.AIR.defaultBlockState();
         }
 
-        return BlockUtil.getBlockState(level, getBlockPos());
+        return level.getBlockState(getBlockPos());
     }
 
     @Nullable
@@ -186,7 +184,7 @@ public abstract class TileBC_Neptune extends BlockEntity
             );
         }
 
-        return BlockUtil.getBlockState(level, pos, true);
+        return level.getBlockState(pos);
     }
 
     @Nullable
@@ -215,7 +213,7 @@ public abstract class TileBC_Neptune extends BlockEntity
             );
         }
 
-        return BlockUtil.getTileEntity(level, pos, true);
+        return level.getBlockEntity(pos);
     }
 
     @Nullable
@@ -247,7 +245,7 @@ public abstract class TileBC_Neptune extends BlockEntity
             );
         }
 
-        return BlockUtil.getTileEntity(level, pos, true);
+        return level.getBlockEntity(pos);
     }
 
     @Nullable
@@ -296,7 +294,12 @@ public abstract class TileBC_Neptune extends BlockEntity
 
         NonNullList<ItemStack> toDrop = NonNullList.create();
         addDrops(toDrop, 0);
-        InventoryUtil.dropAll(level, getBlockPos(), toDrop);
+
+        for (ItemStack stack : toDrop) {
+            if (!stack.isEmpty()) {
+                Block.popResource(level, getBlockPos(), stack);
+            }
+        }
     }
 
     @Override

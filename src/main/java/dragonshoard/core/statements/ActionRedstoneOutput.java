@@ -1,15 +1,4 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.core.statements;
-
-import net.minecraft.util.EnumFacing;
-
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+package dragonshoard.core.statements;
 
 import dragonshoard.api.statements.IActionInternal;
 import dragonshoard.api.statements.IStatementContainer;
@@ -17,13 +6,14 @@ import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.containers.IRedstoneStatementContainer;
 import dragonshoard.api.statements.containers.ISidedStatementContainer;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.LocaleUtil;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.core.BCCoreSprites;
-import buildcraft.core.BCCoreStatements;
+import net.minecraft.core.Direction;
 
-public class ActionRedstoneOutput extends BCStatement implements IActionInternal {
+public class ActionRedstoneOutput extends BCStatement
+        implements IActionInternal {
 
     protected ActionRedstoneOutput(String s) {
         // Used by fader output
@@ -31,7 +21,10 @@ public class ActionRedstoneOutput extends BCStatement implements IActionInternal
     }
 
     public ActionRedstoneOutput() {
-        super("buildcraft:redstone.output", "buildcraft.redstone.output");
+        super(
+                "buildcraft:redstone.output",
+                "buildcraft.redstone.output"
+        );
     }
 
     @Override
@@ -41,12 +34,11 @@ public class ActionRedstoneOutput extends BCStatement implements IActionInternal
 
     @Override
     public IStatementParameter createParameter(int index) {
-        switch (index) {
-            case 0:
-                return StatementParamGateSideOnly.ANY;
-            default:
-                return null;
+        if (index == 0) {
+            return StatementParamGateSideOnly.ANY;
         }
+
+        return null;
     }
 
     @Override
@@ -55,23 +47,33 @@ public class ActionRedstoneOutput extends BCStatement implements IActionInternal
     }
 
     protected boolean isSideOnly(IStatementParameter[] parameters) {
-        if (parameters != null && parameters.length >= (getRGSOSlot() + 1)
-            && parameters[getRGSOSlot()] instanceof StatementParamGateSideOnly) {
-            return ((StatementParamGateSideOnly) parameters[getRGSOSlot()]).isSpecific;
+        if (parameters != null
+                && parameters.length > getRGSOSlot()
+                && parameters[getRGSOSlot()]
+                        instanceof StatementParamGateSideOnly parameter) {
+            return parameter.isSpecific;
         }
 
         return false;
     }
 
     @Override
-    public void actionActivate(IStatementContainer source, IStatementParameter[] parameters) {
-        if (source instanceof IRedstoneStatementContainer) {
-            EnumFacing side = null;
-            if (source instanceof ISidedStatementContainer && isSideOnly(parameters)) {
-                side = ((ISidedStatementContainer) source).getSide();
-            }
-            ((IRedstoneStatementContainer) source).setRedstoneOutput(side, getSignalLevel(parameters));
+    public void actionActivate(
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        if (!(source instanceof IRedstoneStatementContainer redstone)) {
+            return;
         }
+
+        Direction side = null;
+
+        if (source instanceof ISidedStatementContainer sided
+                && isSideOnly(parameters)) {
+            side = sided.getSide();
+        }
+
+        redstone.setRedstoneOutput(side, getSignalLevel(parameters));
     }
 
     protected int getRGSOSlot() {
@@ -83,7 +85,6 @@ public class ActionRedstoneOutput extends BCStatement implements IActionInternal
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
     public SpriteHolder getSprite() {
         return BCCoreSprites.ACTION_REDSTONE;
     }
@@ -91,12 +92,15 @@ public class ActionRedstoneOutput extends BCStatement implements IActionInternal
     @Override
     public <T> T convertTo(Class<T> clazz) {
         T obj = super.convertTo(clazz);
+
         if (obj != null) {
             return obj;
         }
+
         if (clazz.isInstance(BCCoreStatements.TRIGGER_REDSTONE_ACTIVE)) {
             return clazz.cast(BCCoreStatements.TRIGGER_REDSTONE_ACTIVE);
         }
+
         return null;
     }
 }

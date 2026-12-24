@@ -1,213 +1,297 @@
-package buildcraft.lib.fluid;
+package dragonshoard.core.fluid;
+
+import java.util.List;
 
 import dragonshoard.api.core.SafeTimeTracker;
 import dragonshoard.api.tiles.IDebuggable;
-import buildcraft.core.BCCoreConfig;
-import buildcraft.lib.misc.MathUtil;
-import buildcraft.lib.net.IPayloadWriter;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.net.cache.BuildCraftObjectCaches;
-import buildcraft.lib.net.cache.NetworkedObjectCache;
-import java.util.List;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.world.World;
+import dragonshoard.core.config.BCCoreConfig;
+import dragonshoard.core.network.IPayloadWriter;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.network.cache.BuildCraftObjectCaches;
+import dragonshoard.core.network.cache.NetworkedObjectCache;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
 
-public class FluidSmoother
-  implements IDebuggable
-{
-  final IFluidDataSender sender;
-  final Tank tank;
-  _Side data;
+public class FluidSmoother implements IDebuggable {
 
-  public FluidSmoother(IFluidDataSender sender, Tank tank) {
-    this.sender = sender;
-    this.tank = tank;
-  }
+    final IFluidDataSender sender;
+    final Tank tank;
 
-  public void tick(World world) {
-    if (this.data == null) {
-      if (world == null) {
-        return;
-      }
-      this.data = world.field_72995_K ? new _Client() : new _Server();
-    }
-    this.data.tick(world);
-  }
+    private _Side data;
 
-  public void handleMessage(World world, PacketBufferBC buffer) {
-    if (this.data == null) {
-      this.data = new _Client();
-    }
-    if (this.data instanceof _Client) {
-      ((_Client)this.data).handleMessage(world, buffer);
-    } else {
-      throw new IllegalStateException("You can only call this on the client!");
-    }
-  }
-
-  public void writeInit(PacketBufferBC buffer) {
-    if (this.data == null) {
-      this.data = new _Server();
-    }
-    if (this.data instanceof _Server) {
-      ((_Server)this.data).writeMessage(buffer);
-    } else {
-      throw new IllegalStateException("You can only call this on the server!");
-    }
-  }
-
-  public void resetSmoothing(World world) {
-    if (this.data == null && world.field_72995_K) {
-      this.data = new _Client();
-    }
-    if (this.data instanceof _Client) {
-      _Client client = (_Client)this.data;
-      client.resetSmoothing(world);
-    } else {
-      throw new IllegalStateException("You can only call this on the client!");
-    }
-  }
-
-  public FluidStack getFluidForRender() {
-    if (this.data instanceof _Client) {
-      _Client client = (_Client)this.data;
-      if (client.link == null) {
-        return null;
-      }
-      FluidStack fluid = (FluidStack)client.link.get();
-      if (fluid == null) {
-        return null;
-      }
-      return new FluidStack(fluid, client.amount);
-    }
-    return null;
-  }
-
-  public FluidStackInterp getFluidForRender(double partialTicks) {
-    if (this.data instanceof _Client) {
-      _Client client = (_Client)this.data;
-      if (client.link == null) {
-        return null;
-      }
-      FluidStack fluid = (FluidStack)client.link.get();
-      if (fluid == null) {
-        return null;
-      }
-      double amount = client.amountLast * (1.0D - partialTicks) + client.amount * partialTicks;
-      return new FluidStackInterp(fluid, amount);
-    }
-    return null;
-  }
-
-  public int getCapacity() {
-    return this.tank.getCapacity();
-  }
-
-  public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-    if (this.data != null)
-      this.data.getDebugInfo(left, right, side);
-  }
-
-  @FunctionalInterface
-  public static interface IFluidDataSender
-  {
-    void writePacket(IPayloadWriter param1IPayloadWriter);
-  }
-
-  public static class FluidStackInterp {
-    public final FluidStack fluid;
-    public final double amount;
-
-    public FluidStackInterp(FluidStack fluid, double amount) {
-      this.fluid = fluid;
-      this.amount = amount;
-    }
-  }
-
-  abstract class _Side implements IDebuggable { abstract void tick(World param1World); }
-
-  final class _Server extends _Side { private int sentAmount;
-
-    _Server() {
-      this.sentAmount = -1;
-      this.sentHasFluid = false;
-      this.tracker = new SafeTimeTracker(BCCoreConfig.networkUpdateRate, 4L);
-    }
-    private boolean sentHasFluid; private final SafeTimeTracker tracker;
-    void tick(World world) {
-      FluidStack fluid = FluidSmoother.this.tank.getFluid();
-      boolean hasFluid = (fluid != null);
-      if ((FluidSmoother.this.tank.getFluidAmount() != this.sentAmount || hasFluid != this.sentHasFluid) &&
-        this.tracker.markTimeIfDelay(world)) {
-        FluidSmoother.this.sender.writePacket(this::writeMessage);
-      }
+    public FluidSmoother(IFluidDataSender sender, Tank tank) {
+        this.sender = sender;
+        this.tank = tank;
     }
 
-    void writeMessage(PacketBufferBC buffer) {
-      FluidStack fluid = FluidSmoother.this.tank.getFluid();
-      boolean hasFluid = (fluid != null);
+    public void tick(Level level) {
+        if (data == null) {
+            if (level == null) {
+                return;
+            }
 
-      this.sentAmount = FluidSmoother.this.tank.getFluidAmount();
-      this.sentHasFluid = hasFluid;
-
-      int amount = this.sentAmount;
-      int flId = hasFluid ? BuildCraftObjectCaches.CACHE_FLUIDS.server().store(fluid) : -1;
-
-      buffer.writeInt(amount);
-      if (hasFluid) {
-        buffer.writeBoolean(true);
-        buffer.writeInt(flId);
-      } else {
-        buffer.writeBoolean(false);
-      }
-    }
-
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-      String contents = (FluidSmoother.this.tank.getFluid() != null) ? "Something" : "Nothing";
-      left.add("current = " + FluidSmoother.this.tank.getFluidAmount() + " of " + contents);
-      left.add("lastSent = " + this.sentAmount + " of " + (this.sentHasFluid ? "Something" : "Nothing"));
-    } }
-
-  final class _Client extends _Side {
-    private int target;
-    int amount;
-    int amountLast;
-    long lastMessage;
-    long lastMessageMinus1;
-    NetworkedObjectCache<FluidStack>.Link link;
-
-    void tick(World world) {
-      this.amountLast = this.amount;
-      if (this.amount != this.target) {
-        int delta = this.target - this.amount;
-        long msgDelta = this.lastMessage - this.lastMessageMinus1;
-        msgDelta = MathUtil.clamp((int)msgDelta, 1, 10);
-        if (Math.abs(delta) < msgDelta) {
-          this.amount += delta;
-        } else {
-          this.amount += delta / (int)msgDelta;
+            data = level.isClientSide ? new _Client() : new _Server();
         }
-      }
+
+        data.tick(level);
     }
 
-    void handleMessage(World world, PacketBufferBC buffer) {
-      this.target = buffer.readInt();
-      if (buffer.readBoolean()) {
-        this.link = BuildCraftObjectCaches.CACHE_FLUIDS.client().retrieve(buffer.readInt());
-      }
-      this.lastMessageMinus1 = this.lastMessage;
-      this.lastMessage = world.func_82737_E();
+    public void handleMessage(Level level, PacketBufferBC buffer) {
+        if (data == null) {
+            data = new _Client();
+        }
+
+        if (data instanceof _Client client) {
+            client.handleMessage(level, buffer);
+        } else {
+            throw new IllegalStateException(
+                    "You can only call this on the client!"
+            );
+        }
     }
 
-    void resetSmoothing(World world) {
-      this.lastMessageMinus1 = this.lastMessage = world.func_82737_E();
-      this.lastMessageMinus1--;
+    public void writeInit(PacketBufferBC buffer) {
+        if (data == null) {
+            data = new _Server();
+        }
+
+        if (data instanceof _Server server) {
+            server.writeMessage(buffer);
+        } else {
+            throw new IllegalStateException(
+                    "You can only call this on the server!"
+            );
+        }
     }
 
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-      left.add("shown = " + this.amount + ", target = " + this.target);
-      left.add("lastMsg = " + this.lastMessage + ", lastMsg-1 = " + this.lastMessageMinus1 + ", diff = " + (this.lastMessage - this.lastMessageMinus1));
+    public void resetSmoothing(Level level) {
+        if (data == null && level != null && level.isClientSide) {
+            data = new _Client();
+        }
+
+        if (data instanceof _Client client) {
+            client.resetSmoothing(level);
+        } else {
+            throw new IllegalStateException(
+                    "You can only call this on the client!"
+            );
+        }
     }
-  }
+
+    public FluidStack getFluidForRender() {
+        if (!(data instanceof _Client client) || client.link == null) {
+            return null;
+        }
+
+        FluidStack fluid = client.link.get();
+
+        if (fluid == null || fluid.isEmpty()) {
+            return null;
+        }
+
+        FluidStack result = fluid.copy();
+        result.setAmount(client.amount);
+        return result;
+    }
+
+    public FluidStackInterp getFluidForRender(double partialTicks) {
+        if (!(data instanceof _Client client) || client.link == null) {
+            return null;
+        }
+
+        FluidStack fluid = client.link.get();
+
+        if (fluid == null || fluid.isEmpty()) {
+            return null;
+        }
+
+        double amount = client.amountLast * (1.0D - partialTicks)
+                + client.amount * partialTicks;
+
+        return new FluidStackInterp(fluid, amount);
+    }
+
+    public int getCapacity() {
+        return tank.getCapacity();
+    }
+
+    @Override
+    public void getDebugInfo(
+            List<String> left,
+            List<String> right,
+            Direction side
+    ) {
+        if (data != null) {
+            data.getDebugInfo(left, right, side);
+        }
+    }
+
+    @FunctionalInterface
+    public interface IFluidDataSender {
+        void writePacket(IPayloadWriter writer);
+    }
+
+    public static class FluidStackInterp {
+
+        public final FluidStack fluid;
+        public final double amount;
+
+        public FluidStackInterp(FluidStack fluid, double amount) {
+            this.fluid = fluid;
+            this.amount = amount;
+        }
+    }
+
+    private abstract class _Side implements IDebuggable {
+
+        abstract void tick(Level level);
+    }
+
+    private final class _Server extends _Side {
+
+        private int sentAmount = -1;
+        private boolean sentHasFluid;
+        private final SafeTimeTracker tracker;
+
+        _Server() {
+            tracker = new SafeTimeTracker(
+                    BCCoreConfig.networkUpdateRate,
+                    4L
+            );
+        }
+
+        @Override
+        void tick(Level level) {
+            FluidStack fluid = tank.getFluid();
+            boolean hasFluid = !fluid.isEmpty();
+            int currentAmount = tank.getFluidAmount();
+
+            if ((currentAmount != sentAmount
+                    || hasFluid != sentHasFluid)
+                    && tracker.markTimeIfDelay(level)) {
+                sender.writePacket(this::writeMessage);
+            }
+        }
+
+        void writeMessage(PacketBufferBC buffer) {
+            FluidStack fluid = tank.getFluid();
+            boolean hasFluid = !fluid.isEmpty();
+
+            sentAmount = tank.getFluidAmount();
+            sentHasFluid = hasFluid;
+
+            buffer.writeInt(sentAmount);
+
+            if (hasFluid) {
+                int fluidId = BuildCraftObjectCaches.CACHE_FLUIDS
+                        .server()
+                        .store(fluid);
+
+                buffer.writeBoolean(true);
+                buffer.writeInt(fluidId);
+            } else {
+                buffer.writeBoolean(false);
+            }
+        }
+
+        @Override
+        public void getDebugInfo(
+                List<String> left,
+                List<String> right,
+                Direction side
+        ) {
+            String contents = tank.getFluid().isEmpty()
+                    ? "Nothing"
+                    : "Something";
+
+            left.add(
+                    "current = " + tank.getFluidAmount()
+                            + " of " + contents
+            );
+
+            left.add(
+                    "lastSent = " + sentAmount
+                            + " of " + (sentHasFluid
+                            ? "Something"
+                            : "Nothing")
+            );
+        }
+    }
+
+    private final class _Client extends _Side {
+
+        private int target;
+        private int amount;
+        private int amountLast;
+
+        private long lastMessage;
+        private long lastMessageMinus1;
+
+        private NetworkedObjectCache<FluidStack>.Link link;
+
+        @Override
+        void tick(Level level) {
+            amountLast = amount;
+
+            if (amount != target) {
+                int delta = target - amount;
+
+                long messageDelta = lastMessage - lastMessageMinus1;
+                messageDelta = net.minecraft.util.Mth.clamp(
+                        (int) messageDelta,
+                        1,
+                        10
+                );
+
+                if (Math.abs(delta) < messageDelta) {
+                    amount += delta;
+                } else {
+                    amount += delta / (int) messageDelta;
+                }
+            }
+        }
+
+        void handleMessage(Level level, PacketBufferBC buffer) {
+            target = buffer.readInt();
+
+            if (buffer.readBoolean()) {
+                link = BuildCraftObjectCaches.CACHE_FLUIDS
+                        .client()
+                        .retrieve(buffer.readInt());
+            } else {
+                link = null;
+            }
+
+            lastMessageMinus1 = lastMessage;
+            lastMessage = level.getGameTime();
+        }
+
+        void resetSmoothing(Level level) {
+            if (level == null) {
+                return;
+            }
+
+            lastMessage = level.getGameTime();
+            lastMessageMinus1 = lastMessage - 1;
+        }
+
+        @Override
+        public void getDebugInfo(
+                List<String> left,
+                List<String> right,
+                Direction side
+        ) {
+            left.add(
+                    "shown = " + amount + ", target = " + target
+            );
+
+            left.add(
+                    "lastMsg = " + lastMessage
+                            + ", lastMsg-1 = " + lastMessageMinus1
+                            + ", diff = "
+                            + (lastMessage - lastMessageMinus1)
+            );
+        }
+    }
 }

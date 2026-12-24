@@ -1,19 +1,12 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.core.statements;
+package dragonshoard.core.statements;
 
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerInternal;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.LocaleUtil;
-
-import buildcraft.core.BCCoreSprites;
 
 public class TriggerTrue extends BCStatement implements ITriggerInternal {
 
@@ -27,7 +20,10 @@ public class TriggerTrue extends BCStatement implements ITriggerInternal {
     }
 
     @Override
-    public boolean isTriggerActive(IStatementContainer source, IStatementParameter[] parameters) {
+    public boolean isTriggerActive(
+        IStatementContainer source,
+        IStatementParameter[] parameters
+    ) {
         return true;
     }
 

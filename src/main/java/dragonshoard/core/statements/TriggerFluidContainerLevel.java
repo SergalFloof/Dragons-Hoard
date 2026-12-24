@@ -1,30 +1,30 @@
 package dragonshoard.core.statements;
 
 import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
 
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fluids.capability.IFluidTankProperties;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
 import dragonshoard.api.statements.IStatement;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerExternal;
 import dragonshoard.api.statements.StatementParameterItemStack;
-
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.CapUtil;
-import buildcraft.lib.misc.LocaleUtil;
-import buildcraft.lib.misc.StringUtilBC;
-
-import buildcraft.core.BCCoreSprites;
-import buildcraft.core.BCCoreStatements;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
+import dragonshoard.core.util.StringUtilBC;
 
 public class TriggerFluidContainerLevel extends BCStatement implements ITriggerExternal {
+
     public final TriggerType type;
 
     public TriggerFluidContainerLevel(TriggerType type) {
@@ -47,44 +47,86 @@ public class TriggerFluidContainerLevel extends BCStatement implements ITriggerE
 
     @Override
     public String getDescription() {
-        return StringUtilBC.formatSafe(LocaleUtil.localize("gate.trigger.fluidlevel.below"), (int) (type.level * 100));
+        return String.format(
+            Locale.ROOT,
+            LocaleUtil.localize("gate.trigger.fluidlevel.below"),
+            (int) (type.level * 100)
+        );
     }
 
     @Override
-    public boolean isTriggerActive(TileEntity tile, EnumFacing side, IStatementContainer statementContainer, IStatementParameter[] parameters) {
-        IFluidHandler handler = tile.getCapability(CapUtil.CAP_FLUIDS, side.getOpposite());
+    public boolean isTriggerActive(
+        BlockEntity tile,
+        Direction side,
+        IStatementContainer statementContainer,
+        IStatementParameter[] parameters
+    ) {
+        if (tile == null) {
+            return false;
+        }
+
+        Direction capabilitySide = side == null ? null : side.getOpposite();
+
+        IFluidHandler handler = tile.getCapability(
+            ForgeCapabilities.FLUID_HANDLER,
+            capabilitySide
+        ).resolve().orElse(null);
+
         if (handler == null) {
             return false;
         }
-        FluidStack searchedFluid = null;
 
-        if (parameters != null && parameters.length >= 1 && parameters[0] != null && !parameters[0].getItemStack() .isEmpty()) {
-            searchedFluid = FluidUtil.getFluidContained(parameters[0].getItemStack());
-            if (searchedFluid != null) {
-                searchedFluid.amount = 1;
+        FluidStack searchedFluid = FluidStack.EMPTY;
+
+        if (parameters != null
+            && parameters.length >= 1
+            && parameters[0] != null
+            && !parameters[0].getItemStack().isEmpty()) {
+
+            Optional<FluidStack> contained = FluidUtil.getFluidContained(
+                parameters[0].getItemStack()
+            );
+
+            searchedFluid = contained.orElse(FluidStack.EMPTY);
+
+            if (!searchedFluid.isEmpty()) {
+                searchedFluid = searchedFluid.copy();
+                searchedFluid.setAmount(1);
             }
         }
 
-        IFluidTankProperties[] tankPropertiesArray = handler.getTankProperties();
-        if (tankPropertiesArray == null || tankPropertiesArray.length == 0) {
+        int tankCount = handler.getTanks();
+
+        if (tankCount <= 0) {
             return false;
         }
 
-        for (IFluidTankProperties tankProperties : tankPropertiesArray) {
-            if (tankProperties == null) {
-                continue;
-            }
-            FluidStack fluid = tankProperties.getContents();
-            if (fluid == null) {
-                return searchedFluid == null || handler.fill(searchedFluid, false) > 0;
+        for (int i = 0; i < tankCount; i++) {
+            FluidStack fluid = handler.getFluidInTank(i);
+
+            if (fluid.isEmpty()) {
+                return searchedFluid.isEmpty()
+                    || handler.fill(searchedFluid, FluidAction.SIMULATE) > 0;
             }
 
-            if (searchedFluid == null || searchedFluid.isFluidEqual(fluid)) {
-                float percentage = fluid.amount / (float) tankProperties.getCapacity();
+            if (searchedFluid.isEmpty() || sameFluid(searchedFluid, fluid)) {
+                int capacity = handler.getTankCapacity(i);
+
+                if (capacity <= 0) {
+                    continue;
+                }
+
+                float percentage = fluid.getAmount() / (float) capacity;
                 return percentage < type.level;
             }
         }
+
         return false;
+    }
+
+    private static boolean sameFluid(FluidStack first, FluidStack second) {
+        return first.getFluid() == second.getFluid()
+            && Objects.equals(first.getTag(), second.getTag());
     }
 
     @Override
@@ -102,12 +144,12 @@ public class TriggerFluidContainerLevel extends BCStatement implements ITriggerE
         BELOW50(0.5F),
         BELOW75(0.75F);
 
-        TriggerType(float level) {
-            this.level = level;
-        }
-
         public static final TriggerType[] VALUES = values();
 
         public final float level;
+
+        TriggerType(float level) {
+            this.level = level;
+        }
     }
 }

@@ -1,32 +1,24 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.core.statements;
 
-package buildcraft.core.statements;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.energy.IEnergyStorage;
 
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-
-import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.mj.IMjReadable;
-import dragonshoard.api.mj.MjAPI;
 import dragonshoard.api.statements.IStatement;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerExternal;
 import dragonshoard.api.statements.ITriggerInternal;
+import dragonshoard.core.client.BCCoreSprites;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.LocaleUtil;
 
-import buildcraft.core.BCCoreSprites;
-import buildcraft.core.BCCoreStatements;
+public class TriggerPower extends BCStatement
+        implements ITriggerInternal, ITriggerExternal {
 
-public class TriggerPower extends BCStatement implements ITriggerInternal, ITriggerExternal {
     private final boolean high;
 
     public TriggerPower(boolean high) {
@@ -36,52 +28,82 @@ public class TriggerPower extends BCStatement implements ITriggerInternal, ITrig
 
     @Override
     public SpriteHolder getSprite() {
-        return high ? BCCoreSprites.TRIGGER_POWER_HIGH : BCCoreSprites.TRIGGER_POWER_LOW;
+        return high
+                ? BCCoreSprites.TRIGGER_POWER_HIGH
+                : BCCoreSprites.TRIGGER_POWER_LOW;
     }
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.trigger.machine.energyStored." + (high ? "high" : "low"));
+        return LocaleUtil.localize(
+                "gate.trigger.machine.energyStored."
+                        + (high ? "high" : "low")
+        );
     }
 
-    public boolean isTriggeredMjConnector(IMjReadable readable) {
-        if (readable == null) {
+    public boolean isTriggeredEnergy(IEnergyStorage energy) {
+        if (energy == null) {
             return false;
         }
-        long stored = readable.getStored();
-        long max = readable.getCapacity();
 
-        if (max > 0) {
-            double level = stored / (double) max;
-            if (high) {
-                return level > 0.95;
-            } else {
-                return level < 0.05;
-            }
+        int capacity = energy.getMaxEnergyStored();
+
+        if (capacity <= 0) {
+            return false;
         }
-        return false;
+
+        double level = energy.getEnergyStored() / (double) capacity;
+
+        return high ? level > 0.95 : level < 0.05;
     }
 
-    public static boolean isTriggeringTile(TileEntity tile) {
+    public static boolean isTriggeringTile(BlockEntity tile) {
         return isTriggeringTile(tile, null);
     }
 
-    public static boolean isTriggeringTile(TileEntity tile, EnumFacing face) {
-        return tile.getCapability(MjAPI.CAP_READABLE, face) != null;
+    public static boolean isTriggeringTile(
+            BlockEntity tile,
+            Direction side
+    ) {
+        return tile != null
+                && tile.getCapability(
+                        ForgeCapabilities.ENERGY,
+                        side
+                ).isPresent();
     }
 
-    protected boolean isActive(ICapabilityProvider tile, EnumPipePart side) {
-        return isTriggeredMjConnector(tile.getCapability(MjAPI.CAP_READABLE, side.face));
+    protected boolean isActive(BlockEntity tile, Direction side) {
+        if (tile == null) {
+            return false;
+        }
+
+        IEnergyStorage energy = tile.getCapability(
+                ForgeCapabilities.ENERGY,
+                side
+        ).resolve().orElse(null);
+
+        return isTriggeredEnergy(energy);
     }
 
     @Override
-    public boolean isTriggerActive(IStatementContainer source, IStatementParameter[] parameters) {
-        return isActive(source.getTile(), EnumPipePart.CENTER);
+    public boolean isTriggerActive(
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        return isActive(source.getTile(), null);
     }
 
     @Override
-    public boolean isTriggerActive(TileEntity target, EnumFacing side, IStatementContainer source, IStatementParameter[] parameters) {
-        return isActive(target, EnumPipePart.fromFacing(side.getOpposite()));
+    public boolean isTriggerActive(
+            BlockEntity target,
+            Direction side,
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        return isActive(
+                target,
+                side == null ? null : side.getOpposite()
+        );
     }
 
     @Override

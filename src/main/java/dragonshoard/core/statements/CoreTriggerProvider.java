@@ -112,13 +112,5 @@ public enum CoreTriggerProvider implements ITriggerProvider {
             res.add(BCCoreStatements.TRIGGER_MACHINE_ACTIVE);
             res.add(BCCoreStatements.TRIGGER_MACHINE_INACTIVE);
         }
-
-        if (TriggerEnginePowerStage.isTriggeringTile(tile)) {
-            res.add(BCCoreStatements.TRIGGER_POWER_BLUE);
-            res.add(BCCoreStatements.TRIGGER_POWER_GREEN);
-            res.add(BCCoreStatements.TRIGGER_POWER_YELLOW);
-            res.add(BCCoreStatements.TRIGGER_POWER_RED);
-            res.add(BCCoreStatements.TRIGGER_POWER_OVERHEAT);
-        }
     }
 }

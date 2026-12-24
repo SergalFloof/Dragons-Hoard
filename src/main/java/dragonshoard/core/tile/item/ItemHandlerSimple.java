@@ -4,6 +4,8 @@ package dragonshoard.core.tile.item;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import org.jetbrains.annotations.NotNull;
+
 import dragonshoard.api.core.IStackFilter;
 import dragonshoard.core.inventory.AbstractInvItemTransactor;
 import net.minecraft.CrashReport;
@@ -323,4 +325,10 @@ public class ItemHandlerSimple extends AbstractInvItemTransactor
     public String toString() {
         return "ItemHandlerSimple " + stacks;
     }
+
+	@Override
+	public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 }
