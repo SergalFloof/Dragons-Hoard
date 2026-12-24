@@ -1,27 +1,51 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pump.block;
 
-package buildcraft.factory.block;
+import dragonshoard.misc.pump.tile.TilePump;
+import dragonshoard.registry.BlockEntityReg;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.world.World;
+public class BlockPump extends BaseEntityBlock {
 
-import buildcraft.lib.block.BlockBCTile_Neptune;
-import buildcraft.lib.tile.TileBC_Neptune;
-
-import buildcraft.factory.tile.TilePump;
-
-public class BlockPump extends BlockBCTile_Neptune {
-    public BlockPump(Material material, String id) {
-        super(material, id);
+    public BlockPump() {
+        super(BlockBehaviour.Properties.of()
+                .strength(3.5F)
+                .sound(SoundType.METAL)
+                .noOcclusion());
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(World worldIn, IBlockState state) {
-        return new TilePump();
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TilePump(
+                BlockEntityReg.PUMP.get(),
+                pos,
+                state
+        );
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+        return createTickerHelper(
+                type,
+                BlockEntityReg.PUMP.get(),
+                (world, pos, blockState, tile) -> tile.tick()
+        );
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 }
