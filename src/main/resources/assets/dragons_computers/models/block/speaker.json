@@ -1,8 +1,0 @@
-{
-    "parent": "block/orientable",
-    "textures": {
-        "front": "dragons_computers:block/speaker_front",
-        "side": "dragons_computers:block/speaker_side",
-        "top": "dragons_computers:block/speaker_top"
-    }
-}

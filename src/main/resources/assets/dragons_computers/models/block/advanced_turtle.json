@@ -1,6 +1,0 @@
-{
-    "parent": "dragons_computers:block/turtle_base",
-    "textures": {
-        "texture": "dragons_computers:block/turtle_advanced"
-    }
-}

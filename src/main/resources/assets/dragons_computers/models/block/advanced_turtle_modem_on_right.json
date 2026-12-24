@@ -1,6 +1,0 @@
-{
-    "parent": "dragons_computers:block/turtle_upgrade_base_right",
-    "textures": {
-        "texture": "dragons_computers:block/adv_modem_face_on"
-    }
-}

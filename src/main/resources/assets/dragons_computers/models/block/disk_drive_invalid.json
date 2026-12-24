@@ -1,8 +1,0 @@
-{
-    "parent": "block/orientable",
-    "textures": {
-        "front": "dragons_computers:block/disk_drive_front_rejected",
-        "side": "dragons_computers:block/disk_drive_side",
-        "top": "dragons_computers:block/disk_drive_top"
-    }
-}

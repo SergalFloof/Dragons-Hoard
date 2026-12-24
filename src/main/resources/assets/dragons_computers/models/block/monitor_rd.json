@@ -1,9 +1,0 @@
-{
-    "parent": "dragons_computers:block/monitor_base",
-    "textures": {
-        "front": "dragons_computers:block/monitor29",
-        "side": "dragons_computers:block/monitor7",
-        "top": "dragons_computers:block/monitor3",
-        "back": "dragons_computers:block/monitor47"
-    }
-}

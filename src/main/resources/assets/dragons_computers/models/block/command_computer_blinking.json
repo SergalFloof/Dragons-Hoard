@@ -1,8 +1,0 @@
-{
-    "parent": "block/orientable",
-    "textures": {
-        "front": "dragons_computers:block/command_computer_front_blink",
-        "side": "dragons_computers:block/command_computer_side",
-        "top": "dragons_computers:block/command_computer_top"
-    }
-}

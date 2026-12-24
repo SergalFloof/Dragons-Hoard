@@ -1,0 +1,76 @@
+package buildcraft.lib.gui.elem;
+
+import buildcraft.lib.gui.BuildCraftGui;
+import buildcraft.lib.gui.GuiElementSimple;
+import buildcraft.lib.gui.GuiIcon;
+import buildcraft.lib.gui.IInteractionElement;
+import buildcraft.lib.gui.pos.GuiRectangle;
+import buildcraft.lib.gui.pos.IGuiPosition;
+import buildcraft.lib.misc.MathUtil;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+@SideOnly(Side.CLIENT)
+public class ScrollbarElement
+  extends GuiElementSimple
+  implements IInteractionElement
+{
+  private static final int HEIGHT = 14;
+  private final GuiIcon background;
+  private final GuiIcon scroller;
+  private int pos;
+  private int len;
+  private boolean isClicking;
+
+  public ScrollbarElement(BuildCraftGui gui, IGuiPosition parent, int height, GuiIcon background, GuiIcon scroller) {
+    super(gui, (new GuiRectangle(0.0D, 0.0D, 6.0D, height)).offset(parent));
+    this.background = background;
+    this.scroller = scroller;
+  }
+
+  public void drawBackground(float partialTicks) {
+    if (this.len > 0) {
+      this.background.drawAt((IGuiPosition)this);
+      this.scroller.drawAt((IGuiPosition)offset(0.0D, this.pos * (getHeight() - 14.0D + 2.0D) / this.len));
+    }
+  }
+
+  private void updatePositionFromMouse() {
+    double h = getHeight();
+    setPosition(((this.gui.mouse.getY() - getY()) * this.len + h / 2.0D) / h);
+  }
+
+  public void onMouseClicked(int button) {
+    if (contains((IGuiPosition)this.gui.mouse) &&
+      button == 0) {
+      this.isClicking = true;
+      updatePositionFromMouse();
+    }
+  }
+
+  public void onMouseDragged(int button, long ticksSinceClick) {
+    if (this.isClicking && button == 0) {
+      updatePositionFromMouse();
+    }
+  }
+
+  public void onMouseReleased(int button) {
+    if (this.isClicking && button == 0) {
+      updatePositionFromMouse();
+      this.isClicking = false;
+    }
+  }
+
+  public int getPosition() {
+    return this.pos;
+  }
+
+  public void setPosition(double pos) {
+    this.pos = MathUtil.clamp(pos, 0, this.len);
+  }
+
+  public void setLength(int len) {
+    this.len = len;
+    setPosition(this.pos);
+  }
+}

@@ -1,7 +1,0 @@
-{
-    "parent": "dragons_computers:block/modem",
-    "textures": {
-        "front": "dragons_computers:block/wireless_modem_face",
-        "back": "dragons_computers:block/modem_back"
-    }
-}
