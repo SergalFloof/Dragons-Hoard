@@ -1,155 +1,193 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.factory.client.render;
+package dragonshoard.misc.pump.render;
 
-import javax.annotation.Nonnull;
+import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumFacing.Axis;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.EnumSkyBlock;
+import dragonshoard.misc.pump.tile.TilePump;
 
-import net.minecraftforge.client.model.animation.FastTESR;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 
-import buildcraft.lib.client.render.laser.LaserData_BC8.LaserRow;
-import buildcraft.lib.client.render.laser.LaserData_BC8.LaserType;
-import buildcraft.lib.client.render.tile.RenderPartCube;
-import buildcraft.lib.client.sprite.SpriteHolderRegistry;
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
+public class RenderPump implements BlockEntityRenderer<TilePump> {
 
-import buildcraft.factory.tile.TilePump;
+    private static final int COLOUR_STATUS_ON = 0xFF77DD77;
+    private static final int COLOUR_STATUS_OFF = 0xFF1F101B;
 
-public class RenderPump extends FastTESR<TilePump> {
-    private static final int[] COLOUR_POWER = new int[16];
-    private static final int COLOUR_STATUS_ON = 0xFF_77_DD_77; // a light green
-    private static final int COLOUR_STATUS_OFF = 0xFF_1f_10_1b; // black-ish
+    private static final ResourceLocation LED_TEXTURE =
+            new ResourceLocation(
+                    "minecraft",
+                    "textures/block/white_concrete.png"
+            );
 
-    private static final int BLOCK_LIGHT_STATUS_ON = 0xF;
-    private static final int BLOCK_LIGHT_STATUS_OFF = 0x0;
+    private final ModelPart[] powerLeds = new ModelPart[4];
+    private final ModelPart[] statusLeds = new ModelPart[4];
 
-    private static final double POWER = 1.5 / 16.0;
-    private static final double STATUS = 3.5 / 16.0;
-    private static final double Y = 13.5 / 16.0;
-
-    private static final RenderPartCube[] LED_POWER;
-    private static final RenderPartCube[] LED_STATUS;
-
-    private static final LaserType TUBE_LASER;
-
-    static {
-        for (int i = 0; i < COLOUR_POWER.length; i++) {
-            int c = (i * 0x40) / COLOUR_POWER.length;
-            int r = (i * 0xE0) / COLOUR_POWER.length + 0x1F;
-            int colour = (0xFF << 24) + (c << 16) + (c << 8) + r;
-            COLOUR_POWER[i] = colour;
-        }
-
-        LED_POWER = new RenderPartCube[4];
-        LED_STATUS = new RenderPartCube[4];
+    public RenderPump(BlockEntityRendererProvider.Context context) {
         for (int i = 0; i < 4; i++) {
-            EnumFacing facing = EnumFacing.getHorizontal(i);
+            Direction direction = Direction.from2DDataValue(i);
 
-            final int dX, dZ;
-            final double ledX, ledZ;
+            float x = 8.0F;
+            float z = 8.0F;
 
-            if (facing.getAxis() == Axis.X) {
-                dX = 0;
-                dZ = facing.getAxisDirection().getOffset();
-                ledZ = 0.5;
-                if (facing == EnumFacing.EAST) {
-                    ledX = 15.6 / 16.0;
-                } else {
-                    ledX = 0.4 / 16.0;
+            float dx = 0.0F;
+            float dz = 0.0F;
+
+            switch (direction) {
+                case NORTH -> {
+                    z = 0.4F;
+                    dz = 1.0F;
                 }
-            } else {
-                dX = -facing.getAxisDirection().getOffset();
-                dZ = 0;
-                ledX = 0.5;
-                if (facing == EnumFacing.SOUTH) {
-                    ledZ = 15.6 / 16.0;
-                } else {
-                    ledZ = 0.4 / 16.0;
+                case SOUTH -> {
+                    z = 15.6F;
+                    dz = -1.0F;
+                }
+                case WEST -> {
+                    x = 0.4F;
+                    dx = 1.0F;
+                }
+                case EAST -> {
+                    x = 15.6F;
+                    dx = -1.0F;
+                }
+                default -> {
                 }
             }
 
-            LED_POWER[i] = new RenderPartCube();
-            LED_POWER[i].center.positiond(ledX + dX * POWER, Y, ledZ + dZ * POWER);
+            powerLeds[i] = createLed(
+                    x + dx * 1.5F,
+                    13.5F,
+                    z + dz * 1.5F
+            );
 
-            LED_STATUS[i] = new RenderPartCube();
-            LED_STATUS[i].center.positiond(ledX + dX * STATUS, Y, ledZ + dZ * STATUS);
-        }
-
-        SpriteHolder spriteTubeMiddle = SpriteHolderRegistry.getHolder("buildcraftfactory:blocks/pump/tube");
-        LaserRow cap = new LaserRow(spriteTubeMiddle, 0, 8, 8, 16);
-        LaserRow middle = new LaserRow(spriteTubeMiddle, 0, 0, 16, 8);
-
-        LaserRow[] middles = { middle };
-
-        TUBE_LASER = new LaserType(cap, middle, middles, null, cap);
-    }
-
-    public static void textureStitchPost() {
-        for (int i = 0; i < 4; i++) {
-            LED_POWER[i].setWhiteTex();
-            LED_STATUS[i].setWhiteTex();
+            statusLeds[i] = createLed(
+                    x + dx * 3.5F,
+                    13.5F,
+                    z + dz * 3.5F
+            );
         }
     }
 
-    private final RenderTube tubeRenderer = new RenderTube(TUBE_LASER);
+    private static ModelPart createLed(
+            float x,
+            float y,
+            float z
+    ) {
+        MeshDefinition mesh = new MeshDefinition();
 
-    public RenderPump() {}
+        mesh.getRoot().addOrReplaceChild(
+                "led",
+                CubeListBuilder.create()
+                        .texOffs(0, 0)
+                        .addBox(
+                                x - 0.5F,
+                                y - 0.5F,
+                                z - 0.5F,
+                                1.0F,
+                                1.0F,
+                                1.0F
+                        ),
+                PartPose.ZERO
+        );
+
+        return LayerDefinition.create(mesh, 16, 16)
+                .bakeRoot()
+                .getChild("led");
+    }
 
     @Override
-    public void renderTileEntityFast(@Nonnull TilePump tile, double x, double y, double z, float partialTicks, int destroyStage, float partial, @Nonnull BufferBuilder buffer) {
-        Minecraft.getMinecraft().mcProfiler.startSection("bc");
-        Minecraft.getMinecraft().mcProfiler.startSection("pump");
+    public void render(
+            TilePump tile,
+            float partialTick,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int packedLight,
+            int packedOverlay
+    ) {
+        float percent = Math.max(
+                0.0F,
+                Math.min(1.0F, tile.getPercentFilledForRender())
+        );
 
-        buffer.setTranslation(x, y, z);
-
-        float percentFilled = tile.getPercentFilledForRender();
-        int powerColour = COLOUR_POWER[(int) (percentFilled * (COLOUR_POWER.length - 1))];
+        int powerColour = getPowerColour(percent);
 
         boolean complete = tile.isComplete();
-        int statusColour = complete ? COLOUR_STATUS_OFF : COLOUR_STATUS_ON;
-        int statusLight = complete ? BLOCK_LIGHT_STATUS_OFF : BLOCK_LIGHT_STATUS_ON;
+
+        int statusColour = complete
+                ? COLOUR_STATUS_OFF
+                : COLOUR_STATUS_ON;
+
+        var consumer = bufferSource.getBuffer(
+                RenderType.entityCutoutNoCull(LED_TEXTURE)
+        );
 
         for (int i = 0; i < 4; i++) {
-            // Get the light level of a direction
-            EnumFacing dir = EnumFacing.getHorizontal(i);
-            BlockPos pos = tile.getPos().offset(dir);
-            int block = tile.getWorld().getLightFor(EnumSkyBlock.BLOCK, pos);
-            int sky = tile.getWorld().getLightFor(EnumSkyBlock.SKY, pos);
+            Direction direction = Direction.from2DDataValue(i);
 
-            LED_POWER[i].center.colouri(powerColour);
-            LED_STATUS[i].center.colouri(statusColour);
+            int directionalLight = packedLight;
 
-            LED_POWER[i].center.lighti(block, sky);
-            LED_STATUS[i].center.lighti(Math.max(statusLight, block), sky);
+            if (tile.getLevel() != null) {
+                directionalLight = LevelRenderer.getLightColor(
+                        tile.getLevel(),
+                        tile.getBlockPos().relative(direction)
+                );
+            }
 
-            LED_POWER[i].render(buffer);
-            LED_STATUS[i].render(buffer);
+            powerLeds[i].render(
+                    poseStack,
+                    consumer,
+                    directionalLight,
+                    packedOverlay,
+                    red(powerColour),
+                    green(powerColour),
+                    blue(powerColour),
+                    1.0F
+            );
 
-            // TODO: fluid rendering
+            int statusLight = complete
+                    ? directionalLight
+                    : Math.max(directionalLight, 0xF000F0);
+
+            statusLeds[i].render(
+                    poseStack,
+                    consumer,
+                    statusLight,
+                    packedOverlay,
+                    red(statusColour),
+                    green(statusColour),
+                    blue(statusColour),
+                    1.0F
+            );
         }
-
-        tubeRenderer.renderTileEntityFast(tile, x, y, z, partialTicks, destroyStage, partial, buffer);
-
-        Minecraft.getMinecraft().mcProfiler.endSection();
-        Minecraft.getMinecraft().mcProfiler.endSection();
     }
 
-    @Override
-    public boolean isGlobalRenderer(TilePump tile) {
-        return true;
+    private static int getPowerColour(float percent) {
+        int index = Math.round(percent * 15.0F);
+
+        int c = (index * 0x40) / 16;
+        int r = (index * 0xE0) / 16 + 0x1F;
+
+        return (r << 16) | (c << 8) | c;
     }
 
-    public static void init() {
-        //force the static block to run before texture stitching
+    private static float red(int colour) {
+        return ((colour >> 16) & 0xFF) / 255.0F;
+    }
+
+    private static float green(int colour) {
+        return ((colour >> 8) & 0xFF) / 255.0F;
+    }
+
+    private static float blue(int colour) {
+        return (colour & 0xFF) / 255.0F;
     }
 }

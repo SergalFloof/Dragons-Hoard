@@ -7,6 +7,7 @@ import dragonshoard.core.block.BlockMarkerPath;
 import dragonshoard.core.block.BlockMarkerVolume;
 import dragonshoard.misc.chunkloader.block.BlockChunkLoader;
 import dragonshoard.misc.pump.block.BlockPump;
+import dragonshoard.misc.pump.block.BlockTube;
 import dragonshoard.misc.tank.block.BlockTank;
 import dragonshoard.pistons.blocks.ExtendedPistonBlock;
 import dragonshoard.pistons.blocks.GravitationalPiston;
@@ -187,6 +188,9 @@ public final class BlockReg {
     
     public static final RegistryObject<Block> PUMP =
             register("pump", BlockPump::new);
+    
+    public static final RegistryObject<Block> TUBE =
+            register("tube", BlockTube::new);
     
     // Core marker blocks
 
