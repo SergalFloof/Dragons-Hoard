@@ -10,14 +10,14 @@ import net.minecraft.client.gui.Font;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.GuiElementSimple;
+import dragonshoard.core.gui.IInteractionElement;
+import dragonshoard.core.gui.elem.GuiElementText;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
 
-import buildcraft.lib.gui.BuildCraftGui;
-import buildcraft.lib.gui.GuiElementSimple;
-import buildcraft.lib.gui.IInteractionElement;
-import buildcraft.lib.gui.elem.GuiElementText;
-import buildcraft.lib.gui.elem.ToolTip;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class GuiAbstractButton

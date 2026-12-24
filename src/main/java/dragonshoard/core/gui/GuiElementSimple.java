@@ -1,6 +1,8 @@
 package dragonshoard.core.gui;
 
-import buildcraft.lib.gui.pos.IGuiArea;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.help.ElementHelpInfo.HelpPosition;
+import dragonshoard.core.gui.pos.IGuiArea;
 import java.util.List;
 
 public class GuiElementSimple
@@ -33,5 +35,17 @@ public class GuiElementSimple
 
   public String getDebugInfo(List<String> info) {
     return (this.name == null) ? toString() : this.name;
+  }
+
+  @Override
+  public void addToolTips(List<ToolTip> tooltips) {
+	// TODO Auto-generated method stub
+	
+  }
+
+  @Override
+  public void addHelpElements(List<HelpPosition> elements) {
+	// TODO Auto-generated method stub
+	
   }
 }

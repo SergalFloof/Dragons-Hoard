@@ -2,11 +2,12 @@
 package dragonshoard.core.util;
 
 import dragonshoard.api.core.BuildCraftAPI;
-import dragonshoard.core.config.BCCoreConfig;
+import dragonshoard.core.compat.CompatManager;
 import dragonshoard.core.config.BCLibConfig;
+import dragonshoard.core.inventory.TransactorEntityItem;
 import dragonshoard.core.inventory.filter.StackFilter;
 //import dragonshoard.api.mj.MjAPI;;
-import buildcraft.lib.compat.CompatManager;
+
 
 
 

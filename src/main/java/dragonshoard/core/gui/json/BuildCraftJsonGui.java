@@ -1,105 +1,165 @@
-package buildcraft.lib.gui.json;
+
+package dragonshoard.core.gui.json;
 
 import dragonshoard.api.core.BCLog;
-import buildcraft.lib.client.model.ResourceLoaderContext;
+import dragonshoard.core.client.model.ResourceLoaderContext;
 import dragonshoard.core.expression.DefaultContexts;
 import dragonshoard.core.expression.FunctionContext;
 import dragonshoard.core.expression.GenericExpressionCompiler;
 import dragonshoard.core.expression.api.InvalidExpressionException;
 import dragonshoard.core.expression.node.value.NodeVariableDouble;
-import buildcraft.lib.gui.BuildCraftGui;
-import buildcraft.lib.gui.IContainingElement;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
-import buildcraft.lib.misc.collect.TypedKeyMap;
-import buildcraft.lib.misc.data.ModelVariableData;
+import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.util.collect.TypedKeyMap;
+import dragonshoard.core.util.data.ModelVariableData;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.util.ResourceLocation;
 
-public class BuildCraftJsonGui
-  extends BuildCraftGui
-{
-  public final ResourceLocation jsonGuiDefinition;
-  public final TypedKeyMap<String, Object> properties = TypedKeyMap.createHierachy();
-  public final FunctionContext context = DefaultContexts.createWithAll();
-  final ModelVariableData varData = new ModelVariableData();
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.ResourceLocation;
 
-  private final NodeVariableDouble time;
+public class BuildCraftJsonGui extends BuildCraftGui {
 
-  private int timeOpen;
+    public final ResourceLocation jsonGuiDefinition;
 
-  private int sizeX;
+    public final TypedKeyMap<String, Object> properties = TypedKeyMap.createHierachy();
 
-  private int sizeY;
+    public final FunctionContext context = DefaultContexts.createWithAll();
 
-  public BuildCraftJsonGui(GuiScreen gui, ResourceLocation jsonGuiDefinition) {
-    super(gui); this.context.putConstant("gui.mouse", IGuiPosition.class, this.mouse); this.context.putConstant("gui.area", IGuiArea.class, this.rootElement); this.context.putConstant("gui.pos", IGuiPosition.class, this.rootElement); this.time = this.context.putVariableDouble("time");
-    this.jsonGuiDefinition = jsonGuiDefinition;
-  }
+    final ModelVariableData varData = new ModelVariableData();
 
-  public BuildCraftJsonGui(GuiScreen gui, IGuiArea rootElement, ResourceLocation jsonGuiDefinition) {
-    super(gui, rootElement); this.context.putConstant("gui.mouse", IGuiPosition.class, this.mouse); this.context.putConstant("gui.area", IGuiArea.class, this.rootElement); this.context.putConstant("gui.pos", IGuiPosition.class, this.rootElement); this.time = this.context.putVariableDouble("time");
-    this.jsonGuiDefinition = jsonGuiDefinition;
-  }
+    private final NodeVariableDouble time;
 
-  public final void load() {
-    ResourceLoaderContext loadHistory = new ResourceLoaderContext();
-    try (InputStreamReader reader = loadHistory.startLoading(this.jsonGuiDefinition)) {
-      JsonObject obj = (JsonObject)(new Gson()).fromJson(reader, JsonObject.class);
-      JsonGuiInfo info = new JsonGuiInfo(obj, this.context, loadHistory);
-      this.sizeX = (int)GenericExpressionCompiler.compileExpressionLong(info.sizeX, this.context).evaluate();
-      this.sizeY = (int)GenericExpressionCompiler.compileExpressionLong(info.sizeY, this.context).evaluate();
-      this.varData.setNodes(info.createTickableNodes());
+    private int timeOpen;
+    private int sizeX;
+    private int sizeY;
 
-      for (JsonGuiElement elem : info.elements) {
-        String typeName = elem.properties.get("type");
-        ElementType type = JsonGuiTypeRegistry.TYPES.get(typeName);
-        if (type == null) {
-          BCLog.logger.warn("Unknown type " + typeName); continue;
-        }
-        IGuiElement e = type.deserialize(this, (IGuiPosition)this.rootElement, info, elem);
-        String parent = elem.properties.get("parent");
-        IContainingElement p = (IContainingElement)this.properties.get("custom." + parent, IContainingElement.class);
-        this.properties.put("custom." + elem.name, e);
-        if (p == null) {
-          this.shownElements.add(e); continue;
-        }
-        p.getChildElements().add(e);
-        p.calculateSizes();
-      }
+    public BuildCraftJsonGui(Screen gui, ResourceLocation jsonGuiDefinition) {
+        super(gui);
 
+        this.context.putConstant("gui.mouse", IGuiPosition.class, this.mouse);
+        this.context.putConstant("gui.area", IGuiArea.class, this.rootElement);
+        this.context.putConstant("gui.pos", IGuiPosition.class, this.rootElement);
+
+        this.time = this.context.putVariableDouble("time");
+        this.jsonGuiDefinition = jsonGuiDefinition;
     }
-    catch (InvalidExpressionException iee) {
-      throw new JsonSyntaxException("Failed to resolve the size of " + this.jsonGuiDefinition, iee);
-    } catch (IOException e) {
-      throw new Error(e);
+
+    public BuildCraftJsonGui(Screen gui, IGuiArea rootElement, ResourceLocation jsonGuiDefinition) {
+        super(gui, rootElement);
+
+        this.context.putConstant("gui.mouse", IGuiPosition.class, this.mouse);
+        this.context.putConstant("gui.area", IGuiArea.class, this.rootElement);
+        this.context.putConstant("gui.pos", IGuiPosition.class, this.rootElement);
+
+        this.time = this.context.putVariableDouble("time");
+        this.jsonGuiDefinition = jsonGuiDefinition;
     }
-    loadHistory.finishLoading();
-  }
 
-  public int getSizeX() {
-    return this.sizeX;
-  }
+    public final void load() {
+        ResourceLoaderContext loadHistory = new ResourceLoaderContext();
 
-  public int getSizeY() {
-    return this.sizeY;
-  }
+        try (InputStreamReader reader = loadHistory.startLoading(this.jsonGuiDefinition)) {
+            JsonObject obj = new Gson().fromJson(reader, JsonObject.class);
 
-  public void tick() {
-    super.tick();
-    this.timeOpen++;
-    this.varData.tick();
-  }
+            JsonGuiInfo info = new JsonGuiInfo(obj, this.context, loadHistory);
 
-  public void drawBackgroundLayer(float partialTicks, int mouseX, int mouseY, Runnable backgroundRenderer) {
-    this.time.value = (this.timeOpen + partialTicks);
-    this.varData.refresh();
-    super.drawBackgroundLayer(partialTicks, mouseX, mouseY, backgroundRenderer);
-  }
+            this.sizeX = (int) GenericExpressionCompiler
+                    .compileExpressionLong(info.sizeX, this.context)
+                    .evaluate();
+
+            this.sizeY = (int) GenericExpressionCompiler
+                    .compileExpressionLong(info.sizeY, this.context)
+                    .evaluate();
+
+            this.varData.setNodes(info.createTickableNodes());
+
+            for (JsonGuiElement elem : info.elements) {
+                String typeName = elem.properties.get("type");
+                ElementType type = JsonGuiTypeRegistry.TYPES.get(typeName);
+
+                if (type == null) {
+                    BCLog.logger.warn("Unknown type " + typeName);
+                    continue;
+                }
+
+                IGuiElement element = type.deserialize(
+                        this,
+                        (IGuiPosition) this.rootElement,
+                        info,
+                        elem
+                );
+
+                String parent = elem.properties.get("parent");
+
+                IContainingElement parentElement = this.properties.get(
+                        "custom." + parent,
+                        IContainingElement.class
+                );
+
+                this.properties.put("custom." + elem.name, element);
+
+                if (parentElement == null) {
+                    this.shownElements.add(element);
+                    continue;
+                }
+
+                parentElement.getChildElements().add(element);
+                parentElement.calculateSizes();
+            }
+
+        } catch (InvalidExpressionException exception) {
+            throw new JsonSyntaxException(
+                    "Failed to resolve the size of " + this.jsonGuiDefinition,
+                    exception
+            );
+        } catch (IOException exception) {
+            throw new Error(exception);
+        }
+
+        loadHistory.finishLoading();
+    }
+
+    public int getSizeX() {
+        return this.sizeX;
+    }
+
+    public int getSizeY() {
+        return this.sizeY;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        this.timeOpen++;
+        this.varData.tick();
+    }
+
+    @Override
+    public void drawBackgroundLayer(
+            GuiGraphics graphics,
+            float partialTicks,
+            int mouseX,
+            int mouseY,
+            Runnable backgroundRenderer
+    ) {
+        this.time.value = this.timeOpen + partialTicks;
+        this.varData.refresh();
+
+        super.drawBackgroundLayer(
+                graphics,
+                partialTicks,
+                mouseX,
+                mouseY,
+                backgroundRenderer
+        );
+    }
 }

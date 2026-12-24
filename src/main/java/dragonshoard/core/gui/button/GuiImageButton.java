@@ -1,8 +1,7 @@
 package dragonshoard.core.gui.button;
 
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.gui.pos.IGuiArea;
 import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.pos.GuiRectangle;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 

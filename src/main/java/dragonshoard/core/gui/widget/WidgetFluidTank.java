@@ -1,98 +1,149 @@
-/*    */ package buildcraft.lib.gui.widget;
-/*    */ 
-/*    */ import buildcraft.lib.fluid.Tank;
-/*    */ import buildcraft.lib.gui.BuildCraftGui;
-/*    */ import buildcraft.lib.gui.ContainerBC_Neptune;
-/*    */ import buildcraft.lib.gui.GuiElementSimple;
-/*    */ import buildcraft.lib.gui.GuiIcon;
-/*    */ import buildcraft.lib.gui.IGuiElement;
-/*    */ import buildcraft.lib.gui.IInteractionElement;
-/*    */ import buildcraft.lib.gui.Widget_Neptune;
-/*    */ import buildcraft.lib.gui.elem.ToolTip;
-/*    */ import buildcraft.lib.gui.help.ElementHelpInfo;
-/*    */ import buildcraft.lib.gui.pos.IGuiArea;
-/*    */ import buildcraft.lib.gui.pos.IGuiPosition;
-/*    */ import buildcraft.lib.misc.GuiUtil;
-/*    */ import buildcraft.lib.net.IPayloadWriter;
-/*    */ import buildcraft.lib.net.PacketBufferBC;
-/*    */ import java.io.IOException;
-/*    */ import java.util.List;
-/*    */ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
-/*    */ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-/*    */ import net.minecraftforge.fml.relauncher.Side;
-/*    */ import net.minecraftforge.fml.relauncher.SideOnly;
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ public class WidgetFluidTank
-/*    */   extends Widget_Neptune<ContainerBC_Neptune>
-/*    */ {
-/*    */   private static final byte NET_CLICK = 0;
-/*    */   private final Tank tank;
-/*    */   
-/*    */   public WidgetFluidTank(ContainerBC_Neptune container, Tank tank) {
-/* 37 */     super(container);
-/* 38 */     this.tank = tank;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public IMessage handleWidgetDataServer(MessageContext ctx, PacketBufferBC buffer) throws IOException {
-/* 43 */     byte id = buffer.readByte();
-/* 44 */     if (id == 0) {
-/* 45 */       this.tank.onGuiClicked(this.container);
-/*    */     }
-/* 47 */     return null;
-/*    */   }
-/*    */   
-/*    */   @SideOnly(Side.CLIENT)
-/*    */   public IGuiElement createGuiElement(BuildCraftGui gui, IGuiArea area, GuiIcon overlay) {
-/* 52 */     return (IGuiElement)new GuiElementFluidTank(gui, area, overlay);
-/*    */   }
-/*    */   
-/*    */   private final class GuiElementFluidTank extends GuiElementSimple implements IInteractionElement {
-/*    */     private final GuiIcon overlay;
-/*    */     
-/*    */     public GuiElementFluidTank(BuildCraftGui gui, IGuiArea area, GuiIcon overlay) {
-/* 59 */       super(gui, area);
-/* 60 */       this.overlay = overlay;
-/*    */     }
-/*    */ 
-/*    */     
-/*    */     public void drawBackground(float partialTicks) {
-/* 65 */       GuiUtil.drawFluid((IGuiArea)this, WidgetFluidTank.this.tank);
-/* 66 */       if (this.overlay != null) {
-/* 67 */         this.overlay.drawCutInside((IGuiArea)this);
-/*    */       }
-/*    */     }
-/*    */ 
-/*    */     
-/*    */     public void onMouseClicked(int button) {
-/* 73 */       if (contains((IGuiPosition)this.gui.mouse)) {
-/* 74 */         WidgetFluidTank.this.sendWidgetData(buffer -> buffer.writeByte(0));
-/*    */       }
-/*    */     }
-/*    */ 
-/*    */     
-/*    */     public void addToolTips(List<ToolTip> tooltips) {
-/* 80 */       if (contains((IGuiPosition)this.gui.mouse)) {
-/* 81 */         ToolTip tooltip = WidgetFluidTank.this.tank.getToolTip();
-/* 82 */         tooltip.refresh();
-/* 83 */         tooltips.add(tooltip);
-/*    */       } 
-/*    */     }
-/*    */ 
-/*    */     
-/*    */     public void addHelpElements(List<ElementHelpInfo.HelpPosition> elements) {
-/* 89 */       elements.add(WidgetFluidTank.this.tank.helpInfo.target(expand(4.0D)));
-/*    */     }
-/*    */   }
-/*    */ }
 
+package dragonshoard.core.gui.widget;
 
-/* Location:              H:\jd-gui-windows-1.6.6\buildcraft-all-8.0.0.jar!\buildcraft\lib\gui\widget\WidgetFluidTank.class
- * Java compiler version: 8 (52.0)
- * JD-Core Version:       1.1.3
- */
+import java.io.IOException;
+import java.util.List;
+
+import dragonshoard.core.client.render.fluid.FluidGuiRenderer;
+import dragonshoard.core.fluid.Tank;
+import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.ContainerBC_Neptune;
+import dragonshoard.core.gui.GuiElementSimple;
+import dragonshoard.core.gui.GuiIcon;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.IInteractionElement;
+import dragonshoard.core.gui.Widget_Neptune;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.help.ElementHelpInfo;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.network.PacketBufferBC;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.fluids.FluidStack;
+
+public class WidgetFluidTank
+        extends Widget_Neptune<ContainerBC_Neptune> {
+
+    private static final byte NET_CLICK = 0;
+
+    private final Tank tank;
+
+    public WidgetFluidTank(
+            ContainerBC_Neptune container,
+            Tank tank
+    ) {
+        super(container);
+        this.tank = tank;
+    }
+
+    @Override
+    public void handleWidgetDataServer(
+            NetworkEvent.Context context,
+            PacketBufferBC buffer
+    ) throws IOException {
+        byte id = buffer.readByte();
+
+        if (id == NET_CLICK) {
+            onTankClicked(context);
+        }
+    }
+
+    /**
+     * Override this in a specialized tank widget when clicking
+     * the tank should perform a machine-specific action.
+     */
+    protected void onTankClicked(NetworkEvent.Context context) {
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public IGuiElement createGuiElement(
+            BuildCraftGui gui,
+            IGuiArea area,
+            GuiIcon overlay
+    ) {
+        return new GuiElementFluidTank(gui, area, overlay);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private final class GuiElementFluidTank
+            extends GuiElementSimple
+            implements IInteractionElement {
+
+        private final GuiIcon overlay;
+
+        private GuiElementFluidTank(
+                BuildCraftGui gui,
+                IGuiArea area,
+                GuiIcon overlay
+        ) {
+            super(gui, area);
+            this.overlay = overlay;
+        }
+
+        @Override
+        public void drawBackground(
+                GuiGraphics graphics,
+                float partialTicks
+        ) {
+            FluidStack fluid = tank.getFluidForRender();
+
+            if (fluid == null || fluid.isEmpty()) {
+                fluid = tank.getFluid();
+            }
+
+            if (!fluid.isEmpty() && tank.getCapacity() > 0) {
+                double filledHeight = getHeight()
+                        * Math.min(
+                                1.0D,
+                                (double) fluid.getAmount()
+                                        / tank.getCapacity()
+                        );
+
+                FluidGuiRenderer.drawFluid(
+                        graphics,
+                        fluid,
+                        getX(),
+                        getY() + getHeight() - filledHeight,
+                        getX() + getWidth(),
+                        getY() + getHeight()
+                );
+            }
+
+            if (overlay != null) {
+                overlay.drawCutInside(this);
+            }
+        }
+
+        @Override
+        public void onMouseClicked(int button) {
+            if (contains(gui.mouse)) {
+                sendWidgetData(buffer ->
+                        buffer.writeByte(NET_CLICK)
+                );
+            }
+        }
+
+        @Override
+        public void addToolTips(List<ToolTip> tooltips) {
+            if (contains(gui.mouse)) {
+                tooltips.add(new ToolTip(tank.getContentsString()));
+            }
+        }
+
+        @Override
+        public void addHelpElements(
+                List<ElementHelpInfo.HelpPosition> elements
+        ) {
+            ElementHelpInfo help = new ElementHelpInfo(
+                    tank.getTankName(),
+                    0xFFFFFF,
+                    Tank.DEFAULT_HELP_KEY
+            );
+
+            elements.add(help.target(expand(4.0D)));
+        }
+    }
+}

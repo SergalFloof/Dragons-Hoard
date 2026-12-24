@@ -1,13 +1,13 @@
 package dragonshoard.core.gui.help;
 
-import buildcraft.lib.gui.BuildCraftGui;
-import buildcraft.lib.gui.elem.GuiElementContainerHelp;
-import buildcraft.lib.gui.elem.GuiElementText;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
-import buildcraft.lib.misc.LocaleUtil;
-import buildcraft.lib.misc.StringUtilBC;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.util.LocaleUtil;
+import dragonshoard.core.util.StringUtilBC;
+import dragonshoard.core.gui.BuildCraftGui;
 import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.elem.GuiElementContainerHelp;
+import dragonshoard.core.gui.elem.GuiElementText;
 
 import java.util.List;
 

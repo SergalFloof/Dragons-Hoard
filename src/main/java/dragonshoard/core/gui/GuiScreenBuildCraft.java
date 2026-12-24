@@ -1,86 +1,176 @@
-package buildcraft.lib.gui;
+
+package dragonshoard.core.gui;
 
 import buildcraft.lib.gui.json.BuildCraftJsonGui;
 import buildcraft.lib.gui.ledger.LedgerHelp;
-import buildcraft.lib.gui.pos.IGuiArea;
-import java.io.IOException;
+
+import dragonshoard.core.gui.pos.IGuiArea;
+
 import java.util.function.Function;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.util.ResourceLocation;
 
-public class GuiScreenBuildCraft
-  extends GuiScreen
-{
-  public final BuildCraftGui mainGui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
-  public GuiScreenBuildCraft() {
-    this(g -> new BuildCraftGui(g));
-  }
+public class GuiScreenBuildCraft extends Screen {
 
-  public GuiScreenBuildCraft(IGuiArea area) {
-    this(g -> new BuildCraftGui(g, area));
-  }
+    public final BuildCraftGui mainGui;
 
-  public GuiScreenBuildCraft(Function<GuiScreenBuildCraft, BuildCraftGui> constructor) {
-    this.mainGui = constructor.apply(this);
-    standardLedgerInit();
-  }
-
-  public GuiScreenBuildCraft(ResourceLocation jsonGuiDef) {
-    BuildCraftJsonGui jsonGui = new BuildCraftJsonGui(this, jsonGuiDef);
-    this.mainGui = (BuildCraftGui)jsonGui;
-    standardLedgerInit();
-  }
-
-  public GuiScreenBuildCraft(ResourceLocation jsonGuiDef, IGuiArea area) {
-    BuildCraftJsonGui jsonGui = new BuildCraftJsonGui(this, area, jsonGuiDef);
-    this.mainGui = (BuildCraftGui)jsonGui;
-    standardLedgerInit();
-  }
-
-  private final void standardLedgerInit() {
-    if (shouldAddHelpLedger()) {
-      this.mainGui.shownElements.add(new LedgerHelp(this.mainGui, false));
+    public GuiScreenBuildCraft() {
+        this(g -> new BuildCraftGui(g));
     }
-  }
 
-  protected boolean shouldAddHelpLedger() {
-    return true;
-  }
-
-  public void func_73876_c() {
-    super.func_73876_c();
-    this.mainGui.tick();
-  }
-
-  public void func_73863_a(int mouseX, int mouseY, float partialTicks) {
-    this.mainGui.drawBackgroundLayer(partialTicks, mouseX, mouseY, this::drawMenuBackground);
-    this.mainGui.drawElementBackgrounds();
-    this.mainGui.drawElementForegrounds(this::drawMenuBackground);
-  }
-
-  private void drawMenuBackground() {
-    func_146278_c(0);
-  }
-
-  protected void func_73864_a(int mouseX, int mouseY, int mouseButton) throws IOException {
-    if (!this.mainGui.onMouseClicked(mouseX, mouseY, mouseButton)) {
-      super.func_73864_a(mouseX, mouseY, mouseButton);
+    public GuiScreenBuildCraft(IGuiArea area) {
+        this(g -> new BuildCraftGui(g, area));
     }
-  }
 
-  protected void func_146286_b(int mouseX, int mouseY, int state) {
-    super.func_146286_b(mouseX, mouseY, state);
-    this.mainGui.onMouseReleased(mouseX, mouseY, state);
-  }
+    public GuiScreenBuildCraft(
+            Function<GuiScreenBuildCraft, BuildCraftGui> constructor
+    ) {
+        super(Component.empty());
+        this.mainGui = constructor.apply(this);
+        standardLedgerInit();
+    }
 
-  protected void func_146273_a(int mouseX, int mouseY, int clickedMouseButton, long timeSinceLastClick) {
-    super.func_146273_a(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-    this.mainGui.onMouseDragged(mouseX, mouseY, clickedMouseButton, timeSinceLastClick);
-  }
+    public GuiScreenBuildCraft(ResourceLocation jsonGuiDef) {
+        super(Component.empty());
 
-  protected void func_73869_a(char typedChar, int keyCode) throws IOException {
-    if (!this.mainGui.onKeyTyped(typedChar, keyCode))
-      super.func_73869_a(typedChar, keyCode);
-  }
+        BuildCraftJsonGui jsonGui =
+                new BuildCraftJsonGui(this, jsonGuiDef);
+
+        this.mainGui = jsonGui;
+        standardLedgerInit();
+    }
+
+    public GuiScreenBuildCraft(
+            ResourceLocation jsonGuiDef,
+            IGuiArea area
+    ) {
+        super(Component.empty());
+
+        BuildCraftJsonGui jsonGui =
+                new BuildCraftJsonGui(this, area, jsonGuiDef);
+
+        this.mainGui = jsonGui;
+        standardLedgerInit();
+    }
+
+    private void standardLedgerInit() {
+        if (shouldAddHelpLedger()) {
+            this.mainGui.shownElements.add(
+                    new LedgerHelp(this.mainGui, false)
+            );
+        }
+    }
+
+    protected boolean shouldAddHelpLedger() {
+        return true;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        this.mainGui.tick();
+    }
+
+    @Override
+    public void render(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY,
+            float partialTicks
+    ) {
+        this.mainGui.drawBackgroundLayer(
+                partialTicks,
+                mouseX,
+                mouseY,
+                () -> renderBackground(graphics)
+        );
+
+        this.mainGui.drawElementBackgrounds();
+        this.mainGui.drawElementForegrounds(
+                () -> renderBackground(graphics)
+        );
+
+        super.render(graphics, mouseX, mouseY, partialTicks);
+    }
+
+    @Override
+    public boolean mouseClicked(
+            double mouseX,
+            double mouseY,
+            int mouseButton
+    ) {
+        if (this.mainGui.onMouseClicked(
+                (int) mouseX,
+                (int) mouseY,
+                mouseButton
+        )) {
+            return true;
+        }
+
+        return super.mouseClicked(mouseX, mouseY, mouseButton);
+    }
+
+    @Override
+    public boolean mouseReleased(
+            double mouseX,
+            double mouseY,
+            int state
+    ) {
+        this.mainGui.onMouseReleased(
+                (int) mouseX,
+                (int) mouseY,
+                state
+        );
+
+        return super.mouseReleased(mouseX, mouseY, state);
+    }
+
+    @Override
+    public boolean mouseDragged(
+            double mouseX,
+            double mouseY,
+            int clickedMouseButton,
+            double dragX,
+            double dragY
+    ) {
+        this.mainGui.onMouseDragged(
+                (int) mouseX,
+                (int) mouseY,
+                clickedMouseButton,
+                0L
+        );
+
+        return super.mouseDragged(
+                mouseX,
+                mouseY,
+                clickedMouseButton,
+                dragX,
+                dragY
+        );
+    }
+
+    @Override
+    public boolean keyPressed(
+            int keyCode,
+            int scanCode,
+            int modifiers
+    ) {
+        if (this.mainGui.onKeyTyped('\0', keyCode)) {
+            return true;
+        }
+
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        if (this.mainGui.onKeyTyped(codePoint, -1)) {
+            return true;
+        }
+
+        return super.charTyped(codePoint, modifiers);
+    }
 }
