@@ -1,12 +1,13 @@
-package buildcraft.lib.gui.elem;
+package dragonshoard.core.gui.elem;
 
-import buildcraft.lib.gui.BuildCraftGui;
-import buildcraft.lib.gui.GuiElementSimple;
-import buildcraft.lib.gui.GuiIcon;
-import buildcraft.lib.gui.IInteractionElement;
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.gui.pos.IGuiPosition;
-import buildcraft.lib.misc.MathUtil;
+
+import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.GuiElementSimple;
+import dragonshoard.core.gui.GuiIcon;
+import dragonshoard.core.gui.IInteractionElement;
+import dragonshoard.core.gui.pos.GuiRectangle;
+import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.util.MathUtil;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 

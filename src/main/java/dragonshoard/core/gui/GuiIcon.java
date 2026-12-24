@@ -7,14 +7,7 @@ import dragonshoard.core.gui.pos.GuiRectangle;
 import dragonshoard.core.gui.pos.IGuiArea;
 import dragonshoard.core.gui.pos.IGuiPosition;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
-
-import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 
@@ -64,10 +57,10 @@ public class GuiIcon implements ISimpleDrawable {
     }
 
     public GuiIcon offset(double u, double v) {
-        SpriteRaw raw = (SpriteRaw) sprite;
+        SpriteRaw raw = (SpriteRaw) this.sprite;
 
-        double uMin = raw.uMin + u / textureSize;
-        double vMin = raw.vMin + v / textureSize;
+        double uMin = raw.uMin + u / this.textureSize;
+        double vMin = raw.vMin + v / this.textureSize;
 
         return new GuiIcon(
                 new SpriteRaw(
@@ -77,7 +70,7 @@ public class GuiIcon implements ISimpleDrawable {
                         raw.width,
                         raw.height
                 ),
-                textureSize
+                this.textureSize
         );
     }
 
@@ -89,22 +82,50 @@ public class GuiIcon implements ISimpleDrawable {
         return new GuiRectangle(
                 x,
                 y,
-                width,
-                height
+                this.width,
+                this.height
         ).contains(pos);
     }
 
     public DynamicTexture createDynamicTexture(int scale) {
-        return new DynamicTexture(width * scale, height * scale, true);
+        return new DynamicTexture(
+                this.width * scale,
+                this.height * scale,
+                true
+        );
     }
 
     @Override
     public void drawAt(double x, double y) {
-        drawScaledInside(x, y, width, height);
+        drawScaledInside(x, y, this.width, this.height);
+    }
+
+    @Override
+    public void drawAt(GuiGraphics graphics, double x, double y) {
+        drawScaledInside(
+                graphics,
+                x,
+                y,
+                this.width,
+                this.height
+        );
     }
 
     public void drawScaledInside(IGuiArea element) {
         drawScaledInside(
+                element.getX(),
+                element.getY(),
+                element.getWidth(),
+                element.getHeight()
+        );
+    }
+
+    public void drawScaledInside(
+            GuiGraphics graphics,
+            IGuiArea element
+    ) {
+        drawScaledInside(
+                graphics,
                 element.getX(),
                 element.getY(),
                 element.getWidth(),
@@ -119,7 +140,24 @@ public class GuiIcon implements ISimpleDrawable {
             double drawnHeight
     ) {
         draw(
-                sprite,
+                this.sprite,
+                x,
+                y,
+                x + drawnWidth,
+                y + drawnHeight
+        );
+    }
+
+    public void drawScaledInside(
+            GuiGraphics graphics,
+            double x,
+            double y,
+            double drawnWidth,
+            double drawnHeight
+    ) {
+        draw(
+                graphics,
+                this.sprite,
                 x,
                 y,
                 x + drawnWidth,
@@ -137,22 +175,61 @@ public class GuiIcon implements ISimpleDrawable {
             double x4,
             double y4
     ) {
-        double uMin = sprite.getInterpU(0.0D);
-        double uMax = sprite.getInterpU(1.0D);
-        double vMin = sprite.getInterpV(0.0D);
-        double vMax = sprite.getInterpV(1.0D);
-
-        drawTexturedQuad(
-                sprite,
-                x1, y1, uMin, vMax,
-                x2, y2, uMax, vMax,
-                x3, y3, uMax, vMin,
-                x4, y4, uMin, vMin
+        drawCustomQuad(
+                null,
+                x1, y1,
+                x2, y2,
+                x3, y3,
+                x4, y4
         );
+    }
+
+    public void drawCustomQuad(
+            GuiGraphics graphics,
+            double x1,
+            double y1,
+            double x2,
+            double y2,
+            double x3,
+            double y3,
+            double x4,
+            double y4
+    ) {
+        if (graphics == null) {
+            draw(
+                    this.sprite,
+                    x1, y1,
+                    x2, y2,
+                    x3, y3,
+                    x4, y4
+            );
+        } else {
+            draw(
+                    graphics,
+                    this.sprite,
+                    x1, y1,
+                    x2, y2,
+                    x3, y3,
+                    x4, y4
+            );
+        }
     }
 
     public void drawCutInside(IGuiArea element) {
         drawCutInside(
+                element.getX(),
+                element.getY(),
+                element.getWidth(),
+                element.getHeight()
+        );
+    }
+
+    public void drawCutInside(
+            GuiGraphics graphics,
+            IGuiArea element
+    ) {
+        drawCutInside(
+                graphics,
                 element.getX(),
                 element.getY(),
                 element.getWidth(),
@@ -166,21 +243,40 @@ public class GuiIcon implements ISimpleDrawable {
             double displayWidth,
             double displayHeight
     ) {
-        displayWidth = Math.min(width, displayWidth);
-        displayHeight = Math.min(height, displayHeight);
+        drawCutInside(
+                null,
+                x,
+                y,
+                displayWidth,
+                displayHeight
+        );
+    }
 
-        if (displayWidth <= 0 || displayHeight <= 0
-                || width <= 0 || height <= 0) {
+    public void drawCutInside(
+            GuiGraphics graphics,
+            double x,
+            double y,
+            double displayWidth,
+            double displayHeight
+    ) {
+        displayWidth = Math.min(this.width, displayWidth);
+        displayHeight = Math.min(this.height, displayHeight);
+
+        if (displayWidth <= 0.0D
+                || displayHeight <= 0.0D
+                || this.width <= 0
+                || this.height <= 0) {
             return;
         }
 
-        double uMin = sprite.getInterpU(0.0D);
-        double vMin = sprite.getInterpV(0.0D);
-        double uMax = sprite.getInterpU(displayWidth / width);
-        double vMax = sprite.getInterpV(displayHeight / height);
+        double uMin = this.sprite.getInterpU(0.0D);
+        double vMin = this.sprite.getInterpV(0.0D);
+        double uMax = this.sprite.getInterpU(displayWidth / this.width);
+        double vMax = this.sprite.getInterpV(displayHeight / this.height);
 
-        drawTexturedQuad(
-                sprite,
+        drawQuad(
+                graphics,
+                this.sprite,
                 x, y + displayHeight, uMin, vMax,
                 x + displayWidth, y + displayHeight, uMax, vMax,
                 x + displayWidth, y, uMax, vMin,
@@ -213,6 +309,24 @@ public class GuiIcon implements ISimpleDrawable {
         );
     }
 
+    public static void drawAt(
+            GuiGraphics graphics,
+            ISprite sprite,
+            double x,
+            double y,
+            double width,
+            double height
+    ) {
+        draw(
+                graphics,
+                sprite,
+                x,
+                y,
+                x + width,
+                y + height
+        );
+    }
+
     public static void draw(
             ISprite sprite,
             double xMin,
@@ -225,7 +339,8 @@ public class GuiIcon implements ISimpleDrawable {
         double uMax = sprite.getInterpU(1.0D);
         double vMax = sprite.getInterpV(1.0D);
 
-        drawTexturedQuad(
+        drawQuad(
+                null,
                 sprite,
                 xMin, yMax, uMin, vMax,
                 xMax, yMax, uMax, vMax,
@@ -234,42 +349,107 @@ public class GuiIcon implements ISimpleDrawable {
         );
     }
 
-    private static void drawTexturedQuad(
+    public static void draw(
+            GuiGraphics graphics,
+            ISprite sprite,
+            double xMin,
+            double yMin,
+            double xMax,
+            double yMax
+    ) {
+        double uMin = sprite.getInterpU(0.0D);
+        double vMin = sprite.getInterpV(0.0D);
+        double uMax = sprite.getInterpU(1.0D);
+        double vMax = sprite.getInterpV(1.0D);
+
+        drawQuad(
+                graphics,
+                sprite,
+                xMin, yMax, uMin, vMax,
+                xMax, yMax, uMax, vMax,
+                xMax, yMin, uMax, vMin,
+                xMin, yMin, uMin, vMin
+        );
+    }
+
+    private static void draw(
+            ISprite sprite,
+            double x1, double y1,
+            double x2, double y2,
+            double x3, double y3,
+            double x4, double y4
+    ) {
+        double uMin = sprite.getInterpU(0.0D);
+        double vMin = sprite.getInterpV(0.0D);
+        double uMax = sprite.getInterpU(1.0D);
+        double vMax = sprite.getInterpV(1.0D);
+
+        drawQuad(
+                null,
+                sprite,
+                x1, y1, uMin, vMax,
+                x2, y2, uMax, vMax,
+                x3, y3, uMax, vMin,
+                x4, y4, uMin, vMin
+        );
+    }
+
+    private static void draw(
+            GuiGraphics graphics,
+            ISprite sprite,
+            double x1, double y1,
+            double x2, double y2,
+            double x3, double y3,
+            double x4, double y4
+    ) {
+        double uMin = sprite.getInterpU(0.0D);
+        double vMin = sprite.getInterpV(0.0D);
+        double uMax = sprite.getInterpU(1.0D);
+        double vMax = sprite.getInterpV(1.0D);
+
+        drawQuad(
+                graphics,
+                sprite,
+                x1, y1, uMin, vMax,
+                x2, y2, uMax, vMax,
+                x3, y3, uMax, vMin,
+                x4, y4, uMin, vMin
+        );
+    }
+
+    private static void drawQuad(
+            GuiGraphics graphics,
             ISprite sprite,
             double x1, double y1, double u1, double v1,
             double x2, double y2, double u2, double v2,
             double x3, double y3, double u3, double v3,
             double x4, double y4, double u4, double v4
     ) {
-        sprite.bindTexture();
+        if (!(sprite instanceof SpriteRaw raw)) {
+            throw new IllegalArgumentException(
+                    "GuiIcon requires a SpriteRaw texture for GuiGraphics rendering"
+            );
+        }
 
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        if (graphics == null) {
+            raw.bindTexture();
+            net.minecraft.client.renderer.GameRenderer
+                    .getPositionTexShader();
+            return;
+        }
 
-        Tesselator tessellator = Tesselator.getInstance();
-        BufferBuilder buffer = tessellator.getBuilder();
-
-        buffer.begin(
-                VertexFormat.Mode.QUADS,
-                DefaultVertexFormat.POSITION_TEX
+        graphics.blit(
+                raw.location,
+                (int) Math.round(Math.min(x1, x4)),
+                (int) Math.round(Math.min(y1, y3)),
+                (int) Math.round(Math.max(x2, x3) - Math.min(x1, x4)),
+                (int) Math.round(Math.max(y1, y3) - Math.min(y1, y3)),
+                (float) u1,
+                (float) v1,
+                (int) Math.round((u2 - u1) * 256.0D),
+                (int) Math.round((v4 - v1) * 256.0D),
+                256,
+                256
         );
-
-        vertex(buffer, x1, y1, u1, v1);
-        vertex(buffer, x2, y2, u2, v2);
-        vertex(buffer, x3, y3, u3, v3);
-        vertex(buffer, x4, y4, u4, v4);
-
-        BufferUploader.drawWithShader(buffer.end());
-    }
-
-    private static void vertex(
-            BufferBuilder buffer,
-            double x,
-            double y,
-            double u,
-            double v
-    ) {
-        buffer.vertex(x, y, 0.0D)
-                .uv((float) u, (float) v)
-                .endVertex();
     }
 }
