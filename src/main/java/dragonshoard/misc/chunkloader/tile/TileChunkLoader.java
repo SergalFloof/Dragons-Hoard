@@ -6,7 +6,7 @@ import dragonshoard.misc.chunkloader.Shape;
 import dragonshoard.misc.chunkloader.data.Loader;
 import dragonshoard.misc.chunkloader.data.WorldLoaderList;
 import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
-import dragonshoard.registry.BlockEntitieReg;
+import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.registry.BlockReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,7 +47,7 @@ public class TileChunkLoader extends BlockEntity {
     private int remainingFuelTicks = 0;
 
     public TileChunkLoader(BlockPos pos, BlockState state) {
-        super(BlockEntitieReg.CHUNK_LOADER.get(), pos, state);
+        super(BlockEntityReg.CHUNK_LOADER.get(), pos, state);
     }
 
     @Override

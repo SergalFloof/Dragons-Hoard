@@ -2,7 +2,7 @@ package dragonshoard.pistons.client;
 
 import dragonshoard.DragonsHoard;
 import dragonshoard.pistons.client.renderer.MultiPistonRenderer;
-import dragonshoard.registry.BlockEntitieReg;
+import dragonshoard.registry.BlockEntityReg;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -20,7 +20,7 @@ public class ClientEvents {
             EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerBlockEntityRenderer(
-                BlockEntitieReg.PISTONS.get(),
+                BlockEntityReg.PISTONS.get(),
                 MultiPistonRenderer::new
         );
     }

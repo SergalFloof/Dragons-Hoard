@@ -7,7 +7,7 @@ import dragonshoard.misc.chunkloader.data.WorldLoaderList;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenu;
-import dragonshoard.registry.BlockEntitieReg;
+import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -58,7 +58,7 @@ public class BlockChunkLoader extends BaseEntityBlock {
 
         return createTickerHelper(
                 type,
-                BlockEntitieReg.CHUNK_LOADER.get(),
+                BlockEntityReg.CHUNK_LOADER.get(),
                 TileChunkLoader::serverTick
         );
     }

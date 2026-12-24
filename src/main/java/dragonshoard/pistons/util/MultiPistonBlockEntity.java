@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import dragonshoard.pistons.blocks.ExtendedPistonBlock;
 import dragonshoard.pistons.blocks.PistonRod;
-import dragonshoard.registry.BlockEntitieReg;
+import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.registry.BlockReg;
 
 import java.util.HashSet;
@@ -43,7 +43,7 @@ public class MultiPistonBlockEntity extends BlockEntity {
     private boolean finished;
 
     public MultiPistonBlockEntity(BlockPos pos, BlockState state) {
-        super(BlockEntitieReg.PISTONS.get(), pos, state);
+        super(BlockEntityReg.PISTONS.get(), pos, state);
     }
 
     public void initMovement(

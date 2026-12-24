@@ -4,7 +4,7 @@ import dragonshoard.api.pipes.core.ICustomPipeConnection;
 import dragonshoard.api.properties.BuildCraftProperties;
 import dragonshoard.arboretum.registration.BlockEntityRegistration;
 import dragonshoard.misc.tank.tile.TileTank;
-
+import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -69,7 +69,7 @@ public class BlockTank extends BaseEntityBlock
             BlockState state
     ) {
         return new TileTank(
-                BlockEntityRegistration.TANK.get(),
+                BlockEntityReg.TANK.get(),
                 pos,
                 state
         );
@@ -84,7 +84,7 @@ public class BlockTank extends BaseEntityBlock
     ) {
         return createTickerHelper(
                 type,
-                BlockEntityRegistration.TANK.get(),
+                BlockEntityReg.TANK.get(),
                 TileTank::tick
         );
     }

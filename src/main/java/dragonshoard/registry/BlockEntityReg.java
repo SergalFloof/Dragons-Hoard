@@ -10,7 +10,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-public final class BlockEntitieReg {
+public final class BlockEntityReg {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(
@@ -42,16 +42,12 @@ public final class BlockEntitieReg {
             BLOCK_ENTITIES.register(
                     "tank",
                     () -> BlockEntityType.Builder.of(
-                            (pos, state) -> new TileTank(
-                                    TANK.get(),
-                                    pos,
-                                    state
-                            ),
+                            TileTank::new,
                             BlockReg.TANK.get()
                     ).build(null)
             );
 
-    private BlockEntitieReg() {
+    private BlockEntityReg() {
     }
 
     public static void register(IEventBus modEventBus) {
