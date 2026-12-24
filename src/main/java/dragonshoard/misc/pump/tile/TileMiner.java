@@ -4,7 +4,7 @@ package dragonshoard.misc.pump.tile;
 import dragonshoard.api.tiles.IDebuggable;
 import dragonshoard.core.config.BCCoreConfig;
 import dragonshoard.core.tile.TileBC_Neptune;
-import dragonshoard.temp.BCFactoryBlocks;
+import dragonshoard.registry.BlockReg;
 
 import java.util.List;
 
@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -147,7 +146,7 @@ public abstract class TileMiner extends TileBC_Neptune
             );
 
             if (level.getBlockState(tubePos)
-                    .is(BCFactoryBlocks.tube)) {
+                    .is(BlockReg.TUBE.get())) {
                 level.removeBlock(tubePos, false);
             } else {
                 break;
@@ -183,7 +182,7 @@ public abstract class TileMiner extends TileBC_Neptune
 
             level.setBlock(
                     tubePos,
-                    BCFactoryBlocks.tube.defaultBlockState(),
+                    BlockReg.TUBE.get().defaultBlockState(),
                     3
             );
         }
