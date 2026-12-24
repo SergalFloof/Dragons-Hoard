@@ -77,10 +77,10 @@ public class NodeFuncBooleanBooleanToObject<R>
     public IExpressionNode.INodeObject<R> inline() {
       if (!NodeFuncBooleanBooleanToObject.this.canInline)
       {
-        return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (a, b) -> new FuncBooleanBooleanToObject(a, b), (a, b) -> new FuncBooleanBooleanToObject(a, b));
+        return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline(this, this.argA, this.argB, (a, b) -> new FuncBooleanBooleanToObject(a, b), (a, b) -> new FuncBooleanBooleanToObject(a, b));
       }
 
-      return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (a, b) -> new FuncBooleanBooleanToObject(a, b), (a, b) -> new NodeConstantObject(NodeFuncBooleanBooleanToObject.this.returnType, NodeFuncBooleanBooleanToObject.this.function.apply(a.evaluate(), b.evaluate())));
+      return (IExpressionNode.INodeObject<R>)NodeInliningHelper.tryInline(this, this.argA, this.argB, (a, b) -> new FuncBooleanBooleanToObject(a, b), (a, b) -> new NodeConstantObject(NodeFuncBooleanBooleanToObject.this.returnType, NodeFuncBooleanBooleanToObject.this.function.apply(a.evaluate(), b.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
