@@ -267,9 +267,8 @@ public class PathConnection extends MarkerConnection<PathConnection> {
         return from.add(VecUtil.scale(direction, 0.125D));
     }
 
-	@Override
-	public void renderInWorld() {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void renderInWorld() {
+        // Rendered through RenderMarkerPath.
+    }
 }

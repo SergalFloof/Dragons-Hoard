@@ -1,3 +1,4 @@
+
 package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
@@ -6,7 +7,10 @@ import dragonshoard.core.tile.TileMarkerVolume;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -14,67 +18,87 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class BlockEntityReg {
 
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(
-                    ForgeRegistries.BLOCK_ENTITY_TYPES,
-                    DragonsHoard.MOD_ID
-            );
+	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+			DeferredRegister.create(
+					ForgeRegistries.BLOCK_ENTITY_TYPES,
+					DragonsHoard.MOD_ID
+					);
 
-    // Moving piston block entity
+	// Moving piston block entity
 
-    public static final RegistryObject<BlockEntityType<MultiPistonBlockEntity>>
-            PISTONS = BLOCK_ENTITIES.register(
-                    "pistons",
-                    () -> BlockEntityType.Builder.of(
-                    		MultiPistonBlockEntity::new,
-                            BlockReg.MOVING_BLOCK.get()
-                    ).build(null)
-            );
-    
-    public static final RegistryObject<BlockEntityType<TileChunkLoader>>
-    CHUNK_LOADER = BLOCK_ENTITIES.register(
-            "chunk_loader",
-            () -> BlockEntityType.Builder.of(
-                    TileChunkLoader::new,
-                    BlockReg.CHUNK_LOADER.get()
-            ).build(null)
-    );
-    
-    // Tank, Pump, Quarry
-    
-    public static final RegistryObject<BlockEntityType<TileTank>> TANK =
-            BLOCK_ENTITIES.register(
-                    "tank",
-                    () -> BlockEntityType.Builder.of(
-                            TileTank::new,
-                            BlockReg.TANK.get()
-                    ).build(null)
-            );
-    
-    // Core marker block entities
+	public static final RegistryObject<BlockEntityType<MultiPistonBlockEntity>>
+	PISTONS = BLOCK_ENTITIES.register(
+			"pistons",
+			() -> BlockEntityType.Builder.of(
+					MultiPistonBlockEntity::new,
+					BlockReg.MOVING_BLOCK.get()
+					).build(null)
+			);
 
-    public static final RegistryObject<BlockEntityType<TileMarkerVolume>>
-            MARKER_VOLUME = BLOCK_ENTITIES.register(
-                    "marker_volume",
-                    () -> BlockEntityType.Builder.of(
-                            TileMarkerVolume::new,
-                            BlockReg.MARKER_VOLUME.get()
-                    ).build(null)
-            );
+	public static final RegistryObject<BlockEntityType<TileChunkLoader>>
+	CHUNK_LOADER = BLOCK_ENTITIES.register(
+			"chunk_loader",
+			() -> BlockEntityType.Builder.of(
+					TileChunkLoader::new,
+					BlockReg.CHUNK_LOADER.get()
+					).build(null)
+			);
 
-    public static final RegistryObject<BlockEntityType<TileMarkerPath>>
-            MARKER_PATH = BLOCK_ENTITIES.register(
-                    "marker_path",
-                    () -> BlockEntityType.Builder.of(
-                            TileMarkerPath::new,
-                            BlockReg.MARKER_PATH.get()
-                    ).build(null)
-            );
+	// Tank, Pump, Quarry
 
-    private BlockEntityReg() {
-    }
+	public static final RegistryObject<BlockEntityType<TileTank>> TANK =
+			BLOCK_ENTITIES.register(
+					"tank",
+					() -> createType(
+							(pos, state) -> new TileTank(
+									BlockEntityReg.TANK.get(),
+									pos,
+									state
+									),
+							BlockReg.TANK.get()
+							)
+					);
 
-    public static void register(IEventBus modEventBus) {
-        BLOCK_ENTITIES.register(modEventBus);
-    }
+	// Core marker block entities
+
+	public static final RegistryObject<BlockEntityType<TileMarkerVolume>>
+	MARKER_VOLUME = BLOCK_ENTITIES.register(
+			"marker_volume",
+			() -> createType(
+					(pos, state) -> new TileMarkerVolume(
+							BlockEntityReg.MARKER_VOLUME.get(),
+							pos,
+							state
+							),
+					BlockReg.MARKER_VOLUME.get()
+					)
+			);
+
+	public static final RegistryObject<BlockEntityType<TileMarkerPath>>
+	MARKER_PATH = BLOCK_ENTITIES.register(
+			"marker_path",
+			() -> createType(
+					(pos, state) -> new TileMarkerPath(
+							BlockEntityReg.MARKER_PATH.get(),
+							pos,
+							state
+							),
+					BlockReg.MARKER_PATH.get()
+					)
+			);
+
+	private BlockEntityReg() {
+	}
+
+	public static void register(IEventBus modEventBus) {
+		BLOCK_ENTITIES.register(modEventBus);
+	}
+
+	private static <T extends BlockEntity>
+	BlockEntityType<T> createType(
+			BlockEntityType.BlockEntitySupplier<T> factory,
+			Block block
+			) {
+		return BlockEntityType.Builder.of(factory, block).build(null);
+	}
 }

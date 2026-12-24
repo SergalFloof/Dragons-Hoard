@@ -4,7 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
  */
 
-package buildcraft.builders.client.render;
+package dragonshoard.misc.quarry.render;
 
 import org.lwjgl.opengl.GL11;
 

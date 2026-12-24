@@ -2,7 +2,6 @@ package dragonshoard.misc.tank.block;
 
 import dragonshoard.api.pipes.core.ICustomPipeConnection;
 import dragonshoard.api.properties.BuildCraftProperties;
-import dragonshoard.arboretum.registration.BlockEntityRegistration;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
@@ -85,7 +84,7 @@ public class BlockTank extends BaseEntityBlock
         return createTickerHelper(
                 type,
                 BlockEntityReg.TANK.get(),
-                TileTank::tick
+                (tickerLevel, pos, tickerState, tank) -> tank.tick()
         );
     }
 

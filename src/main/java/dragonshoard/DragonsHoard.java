@@ -3,6 +3,9 @@ package dragonshoard;
 import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
 import dragonshoard.config.Configurations;
+import dragonshoard.core.marker.MarkerCache;
+import dragonshoard.core.marker.PathCache;
+import dragonshoard.core.marker.VolumeCache;
 import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
 import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
@@ -49,6 +52,11 @@ public class DragonsHoard {
     	
         IEventBus modEventBus =
                 FMLJavaModLoadingContext.get().getModEventBus();
+        
+     // Register marker connection caches.
+        MarkerCache.registerCache(VolumeCache.INSTANCE);
+        MarkerCache.registerCache(PathCache.INSTANCE);
+        MarkerCache.postInit();
         
      // Core block registrations
         BlockReg.register(modEventBus);

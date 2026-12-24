@@ -1,90 +1,113 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.factory.tile;
+package dragonshoard.misc.pump.tile;
 
-import java.io.IOException;
+import dragonshoard.api.tiles.IDebuggable;
+import dragonshoard.core.config.BCCoreConfig;
+import dragonshoard.core.tile.TileBC_Neptune;
+import dragonshoard.temp.BCFactoryBlocks;
+
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTUtil;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ITickable;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.energy.EnergyStorage;
+import net.minecraftforge.energy.IEnergyStorage;
 
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+public abstract class TileMiner extends TileBC_Neptune
+        implements IDebuggable {
 
-import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.mj.IMjReceiver;
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.mj.MjBattery;
-import dragonshoard.api.mj.MjCapabilityHelper;
-import dragonshoard.api.tiles.IDebuggable;
-import dragonshoard.api.tiles.TilesAPI;
+    protected static final int ENERGY_CAPACITY = 500_000;
 
-import buildcraft.lib.migrate.BCVersion;
-import buildcraft.lib.misc.LocaleUtil;
-import buildcraft.lib.misc.data.IdAllocator;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.tile.TileBC_Neptune;
+    protected final EnergyStorage energyStorage =
+            new EnergyStorage(ENERGY_CAPACITY, 2_000, 0) {
+                @Override
+                public boolean canExtract() {
+                    return false;
+                }
+            };
 
-import buildcraft.core.BCCoreConfig;
-import buildcraft.factory.BCFactoryBlocks;
+    private final IEnergyStorage externalEnergyStorage =
+            new IEnergyStorage() {
+                @Override
+                public int receiveEnergy(int maxReceive, boolean simulate) {
+                    return energyStorage.receiveEnergy(maxReceive, simulate);
+                }
 
-public abstract class TileMiner extends TileBC_Neptune implements ITickable, IDebuggable {
-    public static final IdAllocator IDS = TileBC_Neptune.IDS.makeChild("miner");
-    public static final int NET_LED_STATUS = IDS.allocId("LED_STATUS");
-    public static final int NET_WANTED_Y = IDS.allocId("WANTED_Y");
+                @Override
+                public int extractEnergy(int maxExtract, boolean simulate) {
+                    return 0;
+                }
 
-    protected int progress = 0;
-    protected BlockPos currentPos = null;
+                @Override
+                public int getEnergyStored() {
+                    return energyStorage.getEnergyStored();
+                }
 
-    private int wantedLength = 0;
-    private double currentLength = 0;
-    private double lastLength = 0;
-    private int offset;
+                @Override
+                public int getMaxEnergyStored() {
+                    return energyStorage.getMaxEnergyStored();
+                }
 
-    protected boolean isComplete = false;
-    protected final MjBattery battery = new MjBattery(getBatteryCapacity());
+                @Override
+                public boolean canExtract() {
+                    return false;
+                }
 
-    public TileMiner() {
-        caps.addProvider(new MjCapabilityHelper(createMjReceiver()));
-        caps.addCapabilityInstance(TilesAPI.CAP_HAS_WORK, () -> !isComplete, EnumPipePart.VALUES);
+                @Override
+                public boolean canReceive() {
+                    return true;
+                }
+            };
+
+    private LazyOptional<IEnergyStorage> energyCapability =
+            LazyOptional.of(() -> externalEnergyStorage);
+
+    protected int progress;
+    protected BlockPos currentPos;
+
+    private int wantedLength;
+    private double currentLength;
+    private double lastLength;
+
+    protected boolean isComplete;
+
+    protected TileMiner(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
     }
 
     protected abstract void mine();
 
-    protected abstract IMjReceiver createMjReceiver();
-
-    @Override
-    public IdAllocator getIdAllocator() {
-        return IDS;
-    }
-
-    @Override
-    public void update() {
-        if (world.isRemote) {
-            lastLength = currentLength;
-            if (Math.abs(wantedLength - currentLength) <= 0.01) {
-                currentLength = wantedLength;
-            } else {
-                currentLength = currentLength + (wantedLength - currentLength) / 7D;
-            }
+    /**
+     * Called by the pump's block-entity ticker.
+     */
+    public void tick() {
+        if (level == null) {
             return;
         }
 
-        battery.tick(getWorld(), getPos());
+        if (level.isClientSide) {
+            lastLength = currentLength;
 
-        if (world.getTotalWorldTime() % 10 == offset) {
-            sendNetworkUpdate(NET_LED_STATUS);
+            if (Math.abs(wantedLength - currentLength) <= 0.01D) {
+                currentLength = wantedLength;
+            } else {
+                currentLength += (wantedLength - currentLength) / 7.0D;
+            }
+
+            return;
         }
 
         mine();
@@ -93,16 +116,39 @@ public abstract class TileMiner extends TileBC_Neptune implements ITickable, IDe
     @Override
     public void onLoad() {
         super.onLoad();
-        offset = world.rand.nextInt(10);
+
+        if (level != null && !level.isClientSide) {
+            level.random.nextInt(10);
+        }
     }
 
     @Override
     public void onRemove() {
         super.onRemove();
-        for (int y = pos.getY() - 1; y > pos.getY() - BCCoreConfig.miningMaxDepth; y--) {
-            BlockPos blockPos = new BlockPos(pos.getX(), y, pos.getZ());
-            if (world.getBlockState(blockPos).getBlock() == BCFactoryBlocks.tube) {
-                world.setBlockToAir(blockPos);
+
+        if (level == null || level.isClientSide) {
+            return;
+        }
+
+        removeTubeColumn();
+    }
+
+    private void removeTubeColumn() {
+        int maxDepth = BCCoreConfig.miningMaxDepth;
+
+        for (int y = worldPosition.getY() - 1;
+                y > worldPosition.getY() - maxDepth;
+                y--) {
+
+            BlockPos tubePos = new BlockPos(
+                    worldPosition.getX(),
+                    y,
+                    worldPosition.getZ()
+            );
+
+            if (level.getBlockState(tubePos)
+                    .is(BCFactoryBlocks.tube)) {
+                level.removeBlock(tubePos, false);
             } else {
                 break;
             }
@@ -110,24 +156,44 @@ public abstract class TileMiner extends TileBC_Neptune implements ITickable, IDe
     }
 
     protected void updateLength() {
-        int newY = getTargetPos() != null ? getTargetPos().getY() : pos.getY();
-        int newLength = pos.getY() - newY;
-        if (newLength != wantedLength) {
-            for (int y = pos.getY() - 1; y > pos.getY() - BCCoreConfig.miningMaxDepth; y--) {
-                BlockPos blockPos = new BlockPos(pos.getX(), y, pos.getZ());
-                if (world.getBlockState(blockPos).getBlock() == BCFactoryBlocks.tube) {
-                    world.setBlockToAir(blockPos);
-                } else {
-                    break;
-                }
-            }
-            for (int y = pos.getY() - 1; y > newY; y--) {
-                BlockPos blockPos = new BlockPos(pos.getX(), y, pos.getZ());
-                world.setBlockState(blockPos, BCFactoryBlocks.tube.getDefaultState());
-            }
-            currentLength = wantedLength = newLength;
-            sendNetworkUpdate(NET_WANTED_Y);
+        if (level == null || level.isClientSide) {
+            return;
         }
+
+        BlockPos target = getTargetPos();
+
+        int newY = target != null
+                ? target.getY()
+                : worldPosition.getY();
+
+        int newLength = worldPosition.getY() - newY;
+
+        if (newLength == wantedLength) {
+            return;
+        }
+
+        removeTubeColumn();
+
+        for (int y = worldPosition.getY() - 1; y > newY; y--) {
+            BlockPos tubePos = new BlockPos(
+                    worldPosition.getX(),
+                    y,
+                    worldPosition.getZ()
+            );
+
+            level.setBlock(
+                    tubePos,
+                    BCFactoryBlocks.tube.defaultBlockState(),
+                    3
+            );
+        }
+
+        wantedLength = newLength;
+        currentLength = newLength;
+        lastLength = newLength;
+
+        setChanged();
+        syncMinerData();
     }
 
     protected BlockPos getTargetPos() {
@@ -135,130 +201,169 @@ public abstract class TileMiner extends TileBC_Neptune implements ITickable, IDe
     }
 
     public double getLength(float partialTicks) {
-        if (partialTicks <= 0) {
+        if (partialTicks <= 0.0F) {
             return lastLength;
-        } else if (partialTicks >= 1) {
-            return currentLength;
-        } else {
-            return lastLength * (1 - partialTicks) + currentLength * partialTicks;
         }
+
+        if (partialTicks >= 1.0F) {
+            return currentLength;
+        }
+
+        return lastLength * (1.0D - partialTicks)
+                + currentLength * partialTicks;
     }
 
     public boolean isComplete() {
-        return world.isRemote ? isComplete : currentPos == null;
+        return level != null && level.isClientSide
+                ? isComplete
+                : currentPos == null;
+    }
+
+    protected int consumeEnergy(int amount) {
+        return energyStorage.extractEnergy(amount, false);
+    }
+
+    protected boolean hasEnergy(int amount) {
+        return energyStorage.getEnergyStored() >= amount;
+    }
+
+    public float getPercentFilledForRender() {
+        return energyStorage.getEnergyStored()
+                / (float) energyStorage.getMaxEnergyStored();
+    }
+
+    public int getEnergyStored() {
+        return energyStorage.getEnergyStored();
+    }
+
+    public int getMaxEnergyStored() {
+        return energyStorage.getMaxEnergyStored();
     }
 
     @Override
-    protected void migrateOldNBT(int version, NBTTagCompound nbt) {
-        super.migrateOldNBT(version, nbt);
-        if (version == BCVersion.BEFORE_RECORDS.dataVersion || version == BCVersion.v7_2_0_pre_12.dataVersion) {
-            NBTTagCompound oldBattery = nbt.getCompoundTag("battery");
-            int energy = oldBattery.getInteger("energy");
-            battery.extractPower(0, Integer.MAX_VALUE);
-            battery.addPower(energy * 100, false);
-        }
-    }
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
 
-    @Override
-    public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-        super.writeToNBT(nbt);
+        tag.putInt("progress", progress);
+        tag.putInt("wantedLength", wantedLength);
+        tag.put("energy", energyStorage.serializeNBT());
+
         if (currentPos != null) {
-            nbt.setTag("currentPos", NBTUtil.createPosTag(currentPos));
-        }
-        nbt.setInteger("wantedLength", wantedLength);
-        nbt.setInteger("progress", progress);
-        nbt.setTag("battery", battery.serializeNBT());
-        return nbt;
-    }
-
-    @Override
-    public void readFromNBT(NBTTagCompound nbt) {
-        super.readFromNBT(nbt);
-        if (nbt.hasKey("currentPos")) {
-            currentPos = NBTUtil.getPosFromTag(nbt.getCompoundTag("currentPos"));
-        }
-        wantedLength = nbt.getInteger("wantedLength");
-        progress = nbt.getInteger("progress");
-        // TODO: remove in next version
-        if (nbt.hasKey("mj_battery")) {
-            nbt.setTag("battery", nbt.getTag("mj_battery"));
-        }
-        battery.deserializeNBT(nbt.getCompoundTag("battery"));
-    }
-
-    // Networking
-
-    @Override
-    public void writePayload(int id, PacketBufferBC buffer, Side side) {
-        super.writePayload(id, buffer, side);
-        if (side == Side.SERVER) {
-            if (id == NET_RENDER_DATA) {
-                writePayload(NET_LED_STATUS, buffer, side);
-                buffer.writeInt(wantedLength);
-            } else if (id == NET_LED_STATUS) {
-                buffer.writeBoolean(isComplete());
-                battery.writeToBuffer(buffer);
-            } else if (id == NET_WANTED_Y) {
-                buffer.writeInt(wantedLength);
-            }
+            tag.putLong("currentPos", currentPos.asLong());
         }
     }
 
     @Override
-    public void readPayload(int id, PacketBufferBC buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(id, buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            if (id == NET_RENDER_DATA) {
-                readPayload(NET_LED_STATUS, buffer, side, ctx);
-                currentLength = lastLength = wantedLength = buffer.readInt();
-            } else if (id == NET_LED_STATUS) {
-                isComplete = buffer.readBoolean();
-                battery.readFromBuffer(buffer);
-            } else if (id == NET_WANTED_Y) {
-                wantedLength = buffer.readInt();
-            }
+    public void load(CompoundTag tag) {
+        super.load(tag);
+
+        progress = tag.getInt("progress");
+        wantedLength = tag.getInt("wantedLength");
+
+        currentLength = wantedLength;
+        lastLength = wantedLength;
+
+        if (tag.contains("currentPos")) {
+            currentPos = BlockPos.of(tag.getLong("currentPos"));
+        } else {
+            currentPos = null;
+        }
+
+        if (tag.contains("energy", CompoundTag.TAG_COMPOUND)) {
+            energyStorage.deserializeNBT(tag.get("energy"));
+        }
+
+        // Retain old pump battery data as a one-time energy conversion.
+        if (!tag.contains("energy")
+                && tag.contains("battery", CompoundTag.TAG_COMPOUND)) {
+            CompoundTag oldBattery = tag.getCompound("battery");
+            int oldEnergy = oldBattery.getInt("energy");
+
+            energyStorage.receiveEnergy(
+                    Math.max(0, oldEnergy * 100),
+                    false
+            );
         }
     }
 
+    private void syncMinerData() {
+        if (level == null || level.isClientSide) {
+            return;
+        }
+
+        BlockState state = getBlockState();
+
+        level.sendBlockUpdated(
+                worldPosition,
+                state,
+                state,
+                3
+        );
+    }
+
     @Override
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-        left.add("battery = " + battery.getDebugString());
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = super.getUpdateTag();
+
+        tag.putInt("wantedLength", wantedLength);
+        tag.putBoolean("isComplete", isComplete());
+
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        super.handleUpdateTag(tag);
+
+        wantedLength = tag.getInt("wantedLength");
+        currentLength = wantedLength;
+        lastLength = wantedLength;
+        isComplete = tag.getBoolean("isComplete");
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(
+            Capability<T> capability,
+            Direction side
+    ) {
+        if (capability == ForgeCapabilities.ENERGY) {
+            return energyCapability.cast();
+        }
+
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        energyCapability.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        energyCapability =
+                LazyOptional.of(() -> externalEnergyStorage);
+    }
+
+    @Override
+    public void getDebugInfo(
+            List<String> left,
+            List<String> right,
+            Direction side
+    ) {
+        left.add("energy = " + getEnergyStored()
+                + "/" + getMaxEnergyStored());
         left.add("current = " + currentPos);
         left.add("wantedLength = " + wantedLength);
         left.add("currentLength = " + currentLength);
         left.add("lastLength = " + lastLength);
         left.add("isComplete = " + isComplete());
-        left.add("progress = " + LocaleUtil.localizeMj(progress));
-    }
-
-    @Nonnull
-    @Override
-    @SideOnly(Side.CLIENT)
-    public AxisAlignedBB getRenderBoundingBox() {
-        return INFINITE_EXTENT_AABB;
-    }
-
-    @Override
-    @SideOnly(Side.CLIENT)
-    public double getMaxRenderDistanceSquared() {
-        return Double.MAX_VALUE;
-    }
-
-    // Rendering
-
-    @Override
-    @SideOnly(Side.CLIENT)
-    public boolean hasFastRenderer() {
-        return true;
-    }
-
-    @SideOnly(Side.CLIENT)
-    public float getPercentFilledForRender() {
-        float val = battery.getStored() / (float) battery.getCapacity();
-        return val < 0 ? 0 : val > 1 ? 1 : val;
-    }
-
-    protected long getBatteryCapacity() {
-        return 500 * MjAPI.MJ;
+        left.add("progress = " + progress);
     }
 }

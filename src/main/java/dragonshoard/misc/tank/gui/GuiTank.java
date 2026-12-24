@@ -1,43 +1,138 @@
+
 package dragonshoard.misc.tank.gui;
 
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.core.gui.GuiBC8;
+import dragonshoard.core.gui.GuiIcon;
+import dragonshoard.core.gui.pos.GuiRectangle;
+import dragonshoard.misc.tank.container.ContainerTank;
 
-import buildcraft.lib.gui.GuiBC8;
-import buildcraft.lib.gui.GuiIcon;
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.misc.LocaleUtil;
-
-import buildcraft.factory.container.ContainerTank;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 public class GuiTank extends GuiBC8<ContainerTank> {
-    private static final ResourceLocation TEXTURE_BASE = new ResourceLocation("buildcraftfactory:textures/gui/tank.png");
-    private static final int SIZE_X = 176, SIZE_Y = 181;
-    private static final GuiIcon ICON_GUI = new GuiIcon(TEXTURE_BASE, 0, 0, SIZE_X, SIZE_Y);
-    private static final GuiIcon ICON_TANK_OVERLAY = new GuiIcon(TEXTURE_BASE, 176, 0, 16, 64);
+
+    private static final ResourceLocation TEXTURE_BASE =
+            new ResourceLocation(
+                    "dragons_hoard",
+                    "textures/gui/tank.png"
+            );
+
+    private static final int SIZE_X = 176;
+    private static final int SIZE_Y = 181;
+
+    private static final GuiIcon ICON_GUI =
+            new GuiIcon(
+                    TEXTURE_BASE,
+                    0,
+                    0,
+                    SIZE_X,
+                    SIZE_Y
+            );
+
+    private static final GuiIcon ICON_TANK_OVERLAY =
+            new GuiIcon(
+                    TEXTURE_BASE,
+                    176,
+                    0,
+                    16,
+                    64
+            );
 
     public GuiTank(ContainerTank container) {
         super(container);
+
         xSize = SIZE_X;
         ySize = SIZE_Y;
 
-        mainGui.shownElements.add(container.widgetTank.createGuiElement(mainGui, new GuiRectangle(80, 18, 16, 64).offset(mainGui.rootElement), ICON_TANK_OVERLAY));
+        mainGui.shownElements.add(
+                container.widgetTank.createGuiElement(
+                        mainGui,
+                        new GuiRectangle(
+                                80,
+                                18,
+                                16,
+                                64
+                        ).offset(mainGui.rootElement),
+                        ICON_TANK_OVERLAY
+                )
+        );
     }
 
     @Override
-    protected void drawBackgroundLayer(float partialTicks) {
-        ICON_GUI.drawAt(mainGui.rootElement);
+    protected void renderBg(
+            GuiGraphics graphics,
+            float partialTicks,
+            int mouseX,
+            int mouseY
+    ) {
+        mainGui.drawBackgroundLayer(
+                graphics,
+                partialTicks,
+                mouseX,
+                mouseY,
+                () -> renderBackground(graphics)
+        );
+
+        ICON_GUI.drawScaledInside(
+                graphics,
+                mainGui.rootElement
+        );
+
+        mainGui.drawElementBackgrounds(graphics);
     }
 
     @Override
-    protected void drawForegroundLayer() {
-        String str = LocaleUtil.localize("tile.tankBlock.name");
-        int strWidth = fontRenderer.getStringWidth(str);
-        double titleX = mainGui.rootElement.getCenterX() - strWidth / 2;
-        double titleY = mainGui.rootElement.getY() + 6;
-        fontRenderer.drawString(str, (int) titleX, (int) titleY, 0x404040);
+    protected void renderLabels(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY
+    ) {
+        mainGui.preDrawForeground(graphics);
 
-        double invX = mainGui.rootElement.getX() + 8;
-        double invY = mainGui.rootElement.getY() + SIZE_Y - 96;
-        fontRenderer.drawString(LocaleUtil.localize("gui.inventory"), (int) invX, (int) invY, 0x404040);
+        Component title = Component.translatable(
+                "tile.tankBlock.name"
+        );
+
+        int titleWidth = font.width(title);
+        int titleX = (int) (
+                mainGui.rootElement.getCenterX()
+                        - titleWidth / 2.0D
+        );
+
+        int titleY = (int) (
+                mainGui.rootElement.getY() + 6
+        );
+
+        graphics.drawString(
+                font,
+                title,
+                titleX,
+                titleY,
+                0x404040,
+                false
+        );
+
+        Component inventory = Component.translatable(
+                "container.inventory"
+        );
+
+        graphics.drawString(
+                font,
+                inventory,
+                (int) mainGui.rootElement.getX() + 8,
+                (int) mainGui.rootElement.getY() + SIZE_Y - 96,
+                0x404040,
+                false
+        );
+
+        mainGui.drawElementForegrounds(
+                graphics,
+                () -> renderBackground(graphics)
+        );
+
+        drawForegroundLayerAboveElements();
+
+        mainGui.postDrawForeground(graphics);
     }
 }

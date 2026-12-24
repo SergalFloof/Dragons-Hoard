@@ -1,48 +1,106 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.factory.container;
+package dragonshoard.misc.tank.container;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
+import dragonshoard.core.gui.ContainerBCTile;
+import dragonshoard.core.gui.widget.WidgetFluidTank;
+import dragonshoard.misc.tank.tile.TileTank;
 
-import buildcraft.lib.gui.ContainerBCTile;
-import buildcraft.lib.gui.widget.WidgetFluidTank;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
-import buildcraft.factory.tile.TileTank;
+import net.minecraftforge.fluids.FluidActionResult;
+import net.minecraftforge.fluids.FluidUtil;
 
 public class ContainerTank extends ContainerBCTile<TileTank> {
+
     public final WidgetFluidTank widgetTank;
 
-    public ContainerTank(EntityPlayer player, TileTank tank) {
+    public ContainerTank(Player player, TileTank tank) {
         super(player, tank);
 
-        addFullPlayerInventory(99);
+        addFullPlayerInventory(8, 99);
 
-        widgetTank = addWidget(new WidgetFluidTank(this, tank.tank));
+        widgetTank = addWidget(
+                new WidgetFluidTank(this, tank.tank)
+        );
+    }
+
+    public ContainerTank(int containerId, Player player, TileTank tank) {
+        super(player, containerId, tank);
+
+        addFullPlayerInventory(8, 99);
+
+        widgetTank = addWidget(
+                new WidgetFluidTank(this, tank.tank)
+        );
     }
 
     @Override
-    public ItemStack transferStackInSlot(EntityPlayer player, int index) {
-        // The only slots are player slots -- try to interact with the tank
-
-        if (!player.world.isRemote) {
-            Slot slot = inventorySlots.get(index);
-            ItemStack stack = slot.getStack();
-            ItemStack original = stack.copy();
-            stack = tile.tank.transferStackToTank(this, stack);
-            tile.balanceTankFluids();
-            if (!ItemStack.areItemStacksEqual(stack, original)) {
-                slot.putStack(stack);
-                detectAndSendChanges();
-                return ItemStack.EMPTY;
-            }
+    public ItemStack quickMoveStack(Player player, int index) {
+        if (index < 0 || index >= slots.size()) {
+            return ItemStack.EMPTY;
         }
 
-        return super.transferStackInSlot(player, index);
+        Slot slot = slots.get(index);
+
+        if (slot == null || !slot.hasItem()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack original = slot.getItem();
+        ItemStack result = original.copy();
+
+        if (player.level().isClientSide) {
+            return ItemStack.EMPTY;
+        }
+
+        // The tank menu contains only the player's inventory.
+        // Try to transfer one fluid container into the tank.
+        ItemStack singleContainer = original.copy();
+        singleContainer.setCount(1);
+
+        FluidActionResult transfer = FluidUtil.tryEmptyContainer(
+                singleContainer,
+                tile.tank,
+                Integer.MAX_VALUE,
+                player,
+                true
+        );
+
+        if (!transfer.isSuccess()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack remainder = original.copy();
+        remainder.shrink(1);
+
+        ItemStack returnedContainer = transfer.getResult();
+
+        if (!returnedContainer.isEmpty()) {
+            if (remainder.isEmpty()) {
+                slot.set(returnedContainer);
+            } else if (ItemStack.isSameItemSameTags(
+                    remainder,
+                    returnedContainer
+            ) && remainder.getCount() + returnedContainer.getCount()
+                    <= remainder.getMaxStackSize()) {
+                remainder.grow(returnedContainer.getCount());
+                slot.set(remainder);
+            } else if (!player.getInventory().add(returnedContainer)) {
+                player.drop(returnedContainer, false);
+                slot.set(remainder);
+            } else {
+                slot.set(remainder);
+            }
+        } else {
+            slot.set(remainder);
+        }
+
+        slot.setChanged();
+        tile.balanceTankFluids();
+        broadcastChanges();
+
+        return result;
     }
 }
