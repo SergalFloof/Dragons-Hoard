@@ -96,7 +96,7 @@ public class NodeFuncMap<K extends Enum<K>, V>
     }
 
     public IExpressionNode.INodeObject<V> inline() {
-      return (IExpressionNode.INodeObject<V>)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.input, x$0 -> new Node(x$0), i -> {
+      return (IExpressionNode.INodeObject<V>)NodeInliningHelper.tryInline(this, this.input, x$0 -> new Node(x$0), i -> {
             assert i instanceof buildcraft.lib.expression.api.IConstantNode;
             Enum enum_ = (Enum)i.evaluate();
             return NodeFuncMap.this.get(enum_).inline();
