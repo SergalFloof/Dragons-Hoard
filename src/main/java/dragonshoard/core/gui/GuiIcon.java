@@ -1,6 +1,7 @@
 
 package dragonshoard.core.gui;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import dragonshoard.api.core.render.ISprite;
 import dragonshoard.core.client.sprite.SpriteRaw;
 import dragonshoard.core.gui.pos.GuiRectangle;
@@ -8,6 +9,7 @@ import dragonshoard.core.gui.pos.IGuiArea;
 import dragonshoard.core.gui.pos.IGuiPosition;
 
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 
@@ -57,20 +59,21 @@ public class GuiIcon implements ISimpleDrawable {
     }
 
     public GuiIcon offset(double u, double v) {
-        SpriteRaw raw = (SpriteRaw) this.sprite;
-
-        double uMin = raw.uMin + u / this.textureSize;
-        double vMin = raw.vMin + v / this.textureSize;
+        if (!(sprite instanceof SpriteRaw raw)) {
+            throw new IllegalStateException(
+                    "Cannot offset a sprite that is not SpriteRaw"
+            );
+        }
 
         return new GuiIcon(
                 new SpriteRaw(
                         raw.location,
-                        uMin,
-                        vMin,
+                        raw.uMin + u / textureSize,
+                        raw.vMin + v / textureSize,
                         raw.width,
                         raw.height
                 ),
-                this.textureSize
+                textureSize
         );
     }
 
@@ -82,33 +85,27 @@ public class GuiIcon implements ISimpleDrawable {
         return new GuiRectangle(
                 x,
                 y,
-                this.width,
-                this.height
+                width,
+                height
         ).contains(pos);
     }
 
     public DynamicTexture createDynamicTexture(int scale) {
         return new DynamicTexture(
-                this.width * scale,
-                this.height * scale,
+                width * scale,
+                height * scale,
                 true
         );
     }
 
     @Override
     public void drawAt(double x, double y) {
-        drawScaledInside(x, y, this.width, this.height);
+        drawScaledInside(x, y, width, height);
     }
 
     @Override
     public void drawAt(GuiGraphics graphics, double x, double y) {
-        drawScaledInside(
-                graphics,
-                x,
-                y,
-                this.width,
-                this.height
-        );
+        drawScaledInside(graphics, x, y, width, height);
     }
 
     public void drawScaledInside(IGuiArea element) {
@@ -120,10 +117,7 @@ public class GuiIcon implements ISimpleDrawable {
         );
     }
 
-    public void drawScaledInside(
-            GuiGraphics graphics,
-            IGuiArea element
-    ) {
+    public void drawScaledInside(GuiGraphics graphics, IGuiArea element) {
         drawScaledInside(
                 graphics,
                 element.getX(),
@@ -140,7 +134,7 @@ public class GuiIcon implements ISimpleDrawable {
             double drawnHeight
     ) {
         draw(
-                this.sprite,
+                sprite,
                 x,
                 y,
                 x + drawnWidth,
@@ -157,7 +151,7 @@ public class GuiIcon implements ISimpleDrawable {
     ) {
         draw(
                 graphics,
-                this.sprite,
+                sprite,
                 x,
                 y,
                 x + drawnWidth,
@@ -166,53 +160,36 @@ public class GuiIcon implements ISimpleDrawable {
     }
 
     public void drawCustomQuad(
-            double x1,
-            double y1,
-            double x2,
-            double y2,
-            double x3,
-            double y3,
-            double x4,
-            double y4
+            double x1, double y1,
+            double x2, double y2,
+            double x3, double y3,
+            double x4, double y4
     ) {
-        drawCustomQuad(
+        drawQuad(
                 null,
-                x1, y1,
-                x2, y2,
-                x3, y3,
-                x4, y4
+                sprite,
+                x1, y1, sprite.getInterpU(0), sprite.getInterpV(1),
+                x2, y2, sprite.getInterpU(1), sprite.getInterpV(1),
+                x3, y3, sprite.getInterpU(1), sprite.getInterpV(0),
+                x4, y4, sprite.getInterpU(0), sprite.getInterpV(0)
         );
     }
 
     public void drawCustomQuad(
             GuiGraphics graphics,
-            double x1,
-            double y1,
-            double x2,
-            double y2,
-            double x3,
-            double y3,
-            double x4,
-            double y4
+            double x1, double y1,
+            double x2, double y2,
+            double x3, double y3,
+            double x4, double y4
     ) {
-        if (graphics == null) {
-            draw(
-                    this.sprite,
-                    x1, y1,
-                    x2, y2,
-                    x3, y3,
-                    x4, y4
-            );
-        } else {
-            draw(
-                    graphics,
-                    this.sprite,
-                    x1, y1,
-                    x2, y2,
-                    x3, y3,
-                    x4, y4
-            );
-        }
+        drawQuad(
+                graphics,
+                sprite,
+                x1, y1, sprite.getInterpU(0), sprite.getInterpV(1),
+                x2, y2, sprite.getInterpU(1), sprite.getInterpV(1),
+                x3, y3, sprite.getInterpU(1), sprite.getInterpV(0),
+                x4, y4, sprite.getInterpU(0), sprite.getInterpV(0)
+        );
     }
 
     public void drawCutInside(IGuiArea element) {
@@ -259,24 +236,22 @@ public class GuiIcon implements ISimpleDrawable {
             double displayWidth,
             double displayHeight
     ) {
-        displayWidth = Math.min(this.width, displayWidth);
-        displayHeight = Math.min(this.height, displayHeight);
+        displayWidth = Math.min(width, displayWidth);
+        displayHeight = Math.min(height, displayHeight);
 
-        if (displayWidth <= 0.0D
-                || displayHeight <= 0.0D
-                || this.width <= 0
-                || this.height <= 0) {
+        if (displayWidth <= 0 || displayHeight <= 0
+                || width <= 0 || height <= 0) {
             return;
         }
 
-        double uMin = this.sprite.getInterpU(0.0D);
-        double vMin = this.sprite.getInterpV(0.0D);
-        double uMax = this.sprite.getInterpU(displayWidth / this.width);
-        double vMax = this.sprite.getInterpV(displayHeight / this.height);
+        double uMin = sprite.getInterpU(0);
+        double vMin = sprite.getInterpV(0);
+        double uMax = sprite.getInterpU(displayWidth / width);
+        double vMax = sprite.getInterpV(displayHeight / height);
 
         drawQuad(
                 graphics,
-                this.sprite,
+                sprite,
                 x, y + displayHeight, uMin, vMax,
                 x + displayWidth, y + displayHeight, uMax, vMax,
                 x + displayWidth, y, uMax, vMin,
@@ -334,18 +309,13 @@ public class GuiIcon implements ISimpleDrawable {
             double xMax,
             double yMax
     ) {
-        double uMin = sprite.getInterpU(0.0D);
-        double vMin = sprite.getInterpV(0.0D);
-        double uMax = sprite.getInterpU(1.0D);
-        double vMax = sprite.getInterpV(1.0D);
-
         drawQuad(
                 null,
                 sprite,
-                xMin, yMax, uMin, vMax,
-                xMax, yMax, uMax, vMax,
-                xMax, yMin, uMax, vMin,
-                xMin, yMin, uMin, vMin
+                xMin, yMax, sprite.getInterpU(0), sprite.getInterpV(1),
+                xMax, yMax, sprite.getInterpU(1), sprite.getInterpV(1),
+                xMax, yMin, sprite.getInterpU(1), sprite.getInterpV(0),
+                xMin, yMin, sprite.getInterpU(0), sprite.getInterpV(0)
         );
     }
 
@@ -357,63 +327,13 @@ public class GuiIcon implements ISimpleDrawable {
             double xMax,
             double yMax
     ) {
-        double uMin = sprite.getInterpU(0.0D);
-        double vMin = sprite.getInterpV(0.0D);
-        double uMax = sprite.getInterpU(1.0D);
-        double vMax = sprite.getInterpV(1.0D);
-
         drawQuad(
                 graphics,
                 sprite,
-                xMin, yMax, uMin, vMax,
-                xMax, yMax, uMax, vMax,
-                xMax, yMin, uMax, vMin,
-                xMin, yMin, uMin, vMin
-        );
-    }
-
-    private static void draw(
-            ISprite sprite,
-            double x1, double y1,
-            double x2, double y2,
-            double x3, double y3,
-            double x4, double y4
-    ) {
-        double uMin = sprite.getInterpU(0.0D);
-        double vMin = sprite.getInterpV(0.0D);
-        double uMax = sprite.getInterpU(1.0D);
-        double vMax = sprite.getInterpV(1.0D);
-
-        drawQuad(
-                null,
-                sprite,
-                x1, y1, uMin, vMax,
-                x2, y2, uMax, vMax,
-                x3, y3, uMax, vMin,
-                x4, y4, uMin, vMin
-        );
-    }
-
-    private static void draw(
-            GuiGraphics graphics,
-            ISprite sprite,
-            double x1, double y1,
-            double x2, double y2,
-            double x3, double y3,
-            double x4, double y4
-    ) {
-        double uMin = sprite.getInterpU(0.0D);
-        double vMin = sprite.getInterpV(0.0D);
-        double uMax = sprite.getInterpU(1.0D);
-        double vMax = sprite.getInterpV(1.0D);
-
-        drawQuad(
-                graphics,
-                sprite,
-                x1, y1, uMin, vMax,
-                x2, y2, uMax, vMax,
-                x3, y3, uMax, vMin,
-                x4, y4, uMin, vMin
+                xMin, yMax, sprite.getInterpU(0), sprite.getInterpV(1),
+                xMax, yMax, sprite.getInterpU(1), sprite.getInterpV(1),
+                xMax, yMin, sprite.getInterpU(1), sprite.getInterpV(0),
+                xMin, yMin, sprite.getInterpU(0), sprite.getInterpV(0)
         );
     }
 
@@ -427,29 +347,40 @@ public class GuiIcon implements ISimpleDrawable {
     ) {
         if (!(sprite instanceof SpriteRaw raw)) {
             throw new IllegalArgumentException(
-                    "GuiIcon requires a SpriteRaw texture for GuiGraphics rendering"
+                    "GuiIcon rendering requires SpriteRaw"
             );
         }
 
         if (graphics == null) {
-            raw.bindTexture();
-            net.minecraft.client.renderer.GameRenderer
-                    .getPositionTexShader();
-            return;
+            throw new IllegalStateException(
+                    "GuiIcon requires GuiGraphics for rendering"
+            );
         }
 
-        graphics.blit(
-                raw.location,
-                (int) Math.round(Math.min(x1, x4)),
-                (int) Math.round(Math.min(y1, y3)),
-                (int) Math.round(Math.max(x2, x3) - Math.min(x1, x4)),
-                (int) Math.round(Math.max(y1, y3) - Math.min(y1, y3)),
-                (float) u1,
-                (float) v1,
-                (int) Math.round((u2 - u1) * 256.0D),
-                (int) Math.round((v4 - v1) * 256.0D),
-                256,
-                256
-        );
+        var pose = graphics.pose().last().pose();
+        VertexConsumer buffer = graphics.bufferSource()
+                .getBuffer(RenderType.text(raw.location));
+
+        buffer.vertex(pose, (float) x1, (float) y1, 0)
+                .color(255, 255, 255, 255)
+                .uv((float) u1, (float) v1)
+                .endVertex();
+
+        buffer.vertex(pose, (float) x2, (float) y2, 0)
+                .color(255, 255, 255, 255)
+                .uv((float) u2, (float) v2)
+                .endVertex();
+
+        buffer.vertex(pose, (float) x3, (float) y3, 0)
+                .color(255, 255, 255, 255)
+                .uv((float) u3, (float) v3)
+                .endVertex();
+
+        buffer.vertex(pose, (float) x4, (float) y4, 0)
+                .color(255, 255, 255, 255)
+                .uv((float) u4, (float) v4)
+                .endVertex();
+
+        graphics.flush();
     }
 }
