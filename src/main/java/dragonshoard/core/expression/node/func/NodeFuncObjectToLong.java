@@ -67,10 +67,10 @@ public class NodeFuncObjectToLong<A>
     public IExpressionNode.INodeLong inline() {
       if (!NodeFuncObjectToLong.this.canInline)
       {
-        return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, a -> new FuncObjectToLong(a), a -> new FuncObjectToLong(a));
+        return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline(this, this.argA, a -> new FuncObjectToLong(a), a -> new FuncObjectToLong(a));
       }
 
-      return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, a -> new FuncObjectToLong(a), a -> NodeConstantLong.of(NodeFuncObjectToLong.this.function.apply(a.evaluate())));
+      return (IExpressionNode.INodeLong)NodeInliningHelper.tryInline(this, this.argA, a -> new FuncObjectToLong(a), a -> NodeConstantLong.of(NodeFuncObjectToLong.this.function.apply(a.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
