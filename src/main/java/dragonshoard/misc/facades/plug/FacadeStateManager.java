@@ -7,6 +7,7 @@ import dragonshoard.api.facades.IFacadePhasedState;
 import dragonshoard.api.facades.IFacadeRegistry;
 import dragonshoard.api.facades.IFacadeState;
 import dragonshoard.core.util.BlockUtil;
+import dragonshoard.core.util.ItemStackKey;
 import dragonshoard.core.world.SingleBlockAccess;
 import com.google.common.collect.ImmutableSet;
 
@@ -47,7 +48,7 @@ public enum FacadeStateManager implements IFacadeRegistry {
     public static FacadeBlockStateInfo defaultState;
     public static FacadeBlockStateInfo previewState;
 
-    public static final Map<FacadeStackKey, List<FacadeBlockStateInfo>>
+    public static final Map<ItemStackKey, List<FacadeBlockStateInfo>>
         stackFacades = new HashMap<>();
 
     public static final SortedMap<BlockState, FacadeBlockStateInfo>
@@ -201,7 +202,7 @@ public enum FacadeStateManager implements IFacadeRegistry {
 
             Map<BlockState, ItemStack> usedStates = new HashMap<>();
 
-            Map<FacadeStackKey, Map<Property<?>, Comparable<?>>>
+            Map<ItemStackKey, Map<Property<?>, Comparable<?>>>
                 varyingProperties = new HashMap<>();
 
             for (BlockState state
@@ -227,7 +228,7 @@ public enum FacadeStateManager implements IFacadeRegistry {
 
                 usedStates.put(state, requiredStack);
 
-                FacadeStackKey stackKey = new FacadeStackKey(requiredStack);
+                ItemStackKey stackKey = new ItemStackKey(requiredStack);
 
                 Map<Property<?>, Comparable<?>> varying =
                     varyingProperties.get(stackKey);
@@ -256,7 +257,7 @@ public enum FacadeStateManager implements IFacadeRegistry {
                 ItemStack stack = entry.getValue();
 
                 Map<Property<?>, Comparable<?>> varying =
-                    varyingProperties.get(new FacadeStackKey(stack));
+                    varyingProperties.get(new ItemStackKey(stack));
 
                 if (varying == null) {
                     continue;
@@ -275,8 +276,8 @@ public enum FacadeStateManager implements IFacadeRegistry {
                 validFacadeStates.put(state, info);
 
                 if (!info.requiredStack.isEmpty()) {
-                	FacadeStackKey stackKey =
-                        new FacadeStackKey(info.requiredStack);
+                	ItemStackKey stackKey =
+                        new ItemStackKey(info.requiredStack);
 
                     stackFacades.computeIfAbsent(
                         stackKey,
@@ -300,33 +301,6 @@ public enum FacadeStateManager implements IFacadeRegistry {
         }
     }
     
-    public static final class FacadeStackKey {
-
-        private final ItemStack stack;
-
-        public FacadeStackKey(ItemStack stack) {
-            this.stack = stack.copy();
-            this.stack.setCount(1);
-        }
-
-        @Override
-        public boolean equals(Object object) {
-            if (this == object) {
-                return true;
-            }
-
-            if (!(object instanceof FacadeStackKey other)) {
-                return false;
-            }
-
-            return ItemStack.isSameItemSameTags(stack, other.stack);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(stack.getItem(), stack.getTag());
-        }
-    }
 
     private static <V extends Comparable<V>> boolean doesPropertyConform(
         Property<V> property

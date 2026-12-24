@@ -5,15 +5,16 @@ import dragonshoard.api.BCModules;
 import dragonshoard.api.facades.FacadeType;
 import dragonshoard.api.facades.IFacade;
 import dragonshoard.api.facades.IFacadePhasedState;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pluggable.PipePluggable;
-import dragonshoard.api.transport.pluggable.PluggableDefinition;
-import dragonshoard.api.transport.pluggable.PluggableModelKey;
-import buildcraft.lib.misc.MathUtil;
-import buildcraft.lib.net.PacketBufferBC;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.api.pipes.pluggable.PluggableDefinition;
+import dragonshoard.api.pipes.pluggable.PluggableModelKey;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.util.MathUtil;
+import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
+import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
 import buildcraft.silicon.BCSiliconItems;
-import buildcraft.silicon.client.model.key.KeyPlugFacade;
-import buildcraft.transport.client.model.key.KeyPlugBlocker;
+
 
 import io.netty.buffer.ByteBuf;
 

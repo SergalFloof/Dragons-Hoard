@@ -3,7 +3,7 @@ package dragonshoard.misc.facades.plug;
 import dragonshoard.api.facades.FacadeType;
 import dragonshoard.api.facades.IFacade;
 import dragonshoard.api.facades.IFacadePhasedState;
-import buildcraft.lib.net.PacketBufferBC;
+import dragonshoard.core.network.PacketBufferBC;
 
 import java.util.Arrays;
 

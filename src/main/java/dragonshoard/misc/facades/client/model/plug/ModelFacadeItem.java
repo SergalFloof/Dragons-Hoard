@@ -1,8 +1,8 @@
 
 package dragonshoard.misc.facades.client.model.plug;
 
-import buildcraft.lib.client.model.ModelItemSimple;
-import buildcraft.lib.client.model.MutableQuad;
+import dragonshoard.core.client.model.ModelItemSimple;
+import dragonshoard.core.client.model.MutableQuad;
 import buildcraft.transport.BCTransportModels;
 
 import com.google.common.cache.CacheBuilder;

@@ -2,10 +2,9 @@ package dragonshoard.misc.facades.plug;
 
 import dragonshoard.api.facades.IFacadePhasedState;
 import dragonshoard.api.facades.IFacadeState;
-import buildcraft.lib.misc.MessageUtil;
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.net.PacketBufferBC;
-
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.util.MessageUtil;
+import dragonshoard.core.util.NBTUtilBC;
 import io.netty.buffer.ByteBuf;
 
 import javax.annotation.Nullable;

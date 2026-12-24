@@ -1,10 +1,9 @@
 
 package dragonshoard.misc.facades.client.model.key;
 
-import dragonshoard.api.transport.pluggable.PluggableModelKey;
-
 import java.util.Objects;
 
+import dragonshoard.api.pipes.pluggable.PluggableModelKey;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;

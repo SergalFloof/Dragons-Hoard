@@ -4,15 +4,15 @@ package dragonshoard.misc.facades.item;
 import dragonshoard.api.facades.FacadeType;
 import dragonshoard.api.facades.IFacade;
 import dragonshoard.api.facades.IFacadeItem;
+import dragonshoard.api.pipes.IItemPluggable;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.core.item.ItemBC_Neptune;
 import dragonshoard.misc.facades.plug.FacadeBlockStateInfo;
 import dragonshoard.misc.facades.plug.FacadeInstance;
 import dragonshoard.misc.facades.plug.FacadeStateManager;
 import dragonshoard.misc.facades.plug.PluggableFacade;
-import dragonshoard.api.transport.IItemPluggable;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pluggable.PipePluggable;
-import buildcraft.lib.item.ItemBC_Neptune;
-import buildcraft.silicon.BCSiliconPlugs;
+
 
 import javax.annotation.Nullable;
 
