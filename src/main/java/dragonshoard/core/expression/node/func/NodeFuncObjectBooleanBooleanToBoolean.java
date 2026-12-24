@@ -73,10 +73,10 @@ public class NodeFuncObjectBooleanBooleanToBoolean<A>
     public IExpressionNode.INodeBoolean inline() {
       if (!NodeFuncObjectBooleanBooleanToBoolean.this.canInline)
       {
-        return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (IExpressionNode)this.argC, (a, b, c) -> new FuncObjectBooleanBooleanToBoolean(a, b, c), (a, b, c) -> new FuncObjectBooleanBooleanToBoolean(a, b, c));
+        return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline(this, this.argA, this.argB, this.argC, (a, b, c) -> new FuncObjectBooleanBooleanToBoolean(a, b, c), (a, b, c) -> new FuncObjectBooleanBooleanToBoolean(a, b, c));
       }
 
-      return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (IExpressionNode)this.argC, (a, b, c) -> new FuncObjectBooleanBooleanToBoolean(a, b, c), (a, b, c) -> NodeConstantBoolean.of(NodeFuncObjectBooleanBooleanToBoolean.this.function.apply(a.evaluate(), b.evaluate(), c.evaluate())));
+      return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline(this, this.argA, this.argB, this.argC, (a, b, c) -> new FuncObjectBooleanBooleanToBoolean(a, b, c), (a, b, c) -> NodeConstantBoolean.of(NodeFuncObjectBooleanBooleanToBoolean.this.function.apply(a.evaluate(), b.evaluate(), c.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
