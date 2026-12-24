@@ -1,11 +1,12 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
 
 import dragonshoard.core.expression.FunctionContext;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.help.DummyHelpElement;
-import buildcraft.lib.gui.help.ElementHelpInfo;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.help.DummyHelpElement;
+import dragonshoard.core.gui.help.ElementHelpInfo;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+
 import java.util.ArrayList;
 import java.util.List;
 

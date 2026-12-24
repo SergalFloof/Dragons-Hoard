@@ -1,11 +1,12 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
 
 import dragonshoard.core.expression.FunctionContext;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.elem.GuiElementContainerResizing;
-import buildcraft.lib.gui.elem.GuiElementContainerScissor;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.elem.GuiElementContainerResizing;
+import dragonshoard.core.gui.elem.GuiElementContainerScissor;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+
 
 public class ElementTypeContainer extends ElementType {
   public static final String NAME = "buildcraftlib:container";

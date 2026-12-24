@@ -107,30 +107,22 @@ public abstract class ContainerBC_Neptune extends AbstractContainerMenu {
     }
 
     @Override
-    public ItemStack clicked(
+    public void clicked(
             int slotId,
             int dragType,
             ClickType clickType,
             Player clickingPlayer
     ) {
         if (slotId < 0 || slotId >= slots.size()) {
-            return super.clicked(
-                    slotId,
-                    dragType,
-                    clickType,
-                    clickingPlayer
-            );
+            super.clicked(slotId, dragType, clickType, clickingPlayer);
+            return;
         }
 
         Slot slot = slots.get(slotId);
 
         if (!(slot instanceof IPhantomSlot phantom)) {
-            return super.clicked(
-                    slotId,
-                    dragType,
-                    clickType,
-                    clickingPlayer
-            );
+            super.clicked(slotId, dragType, clickType, clickingPlayer);
+            return;
         }
 
         ItemStack carried = getCarried();
@@ -153,7 +145,6 @@ public abstract class ContainerBC_Neptune extends AbstractContainerMenu {
         }
 
         slot.setChanged();
-        return carried;
     }
 
     @Override

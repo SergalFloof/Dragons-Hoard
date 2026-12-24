@@ -8,6 +8,7 @@ import dragonshoard.core.gui.IInteractionElement;
 import dragonshoard.core.gui.pos.GuiRectangle;
 import dragonshoard.core.gui.pos.IGuiPosition;
 import dragonshoard.core.util.MathUtil;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -29,11 +30,17 @@ public class ScrollbarElement
     this.scroller = scroller;
   }
 
-  public void drawBackground(float partialTicks) {
-    if (this.len > 0) {
-      this.background.drawAt((IGuiPosition)this);
-      this.scroller.drawAt((IGuiPosition)offset(0.0D, this.pos * (getHeight() - 14.0D + 2.0D) / this.len));
-    }
+  @Override
+  public void drawBackground(GuiGraphics graphics, float partialTicks) {
+      if (this.len > 0) {
+          this.background.drawAt(graphics, getX(), getY());
+
+          this.scroller.drawAt(
+                  graphics,
+                  getX(),
+                  getY() + this.pos * (getHeight() - HEIGHT + 2.0D) / this.len
+          );
+      }
   }
 
   private void updatePositionFromMouse() {

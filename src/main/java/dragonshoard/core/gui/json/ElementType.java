@@ -1,4 +1,4 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
 
 import dragonshoard.api.core.BCLog;
 import dragonshoard.core.expression.FunctionContext;
@@ -10,12 +10,13 @@ import dragonshoard.core.expression.api.NodeTypes;
 import dragonshoard.core.expression.node.value.NodeConstantBoolean;
 import dragonshoard.core.expression.node.value.NodeConstantDouble;
 import dragonshoard.core.expression.node.value.NodeConstantLong;
-import buildcraft.lib.gui.GuiElementSimple;
-import buildcraft.lib.gui.IContainingElement;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.elem.GuiElementContainerResizing;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.GuiElementSimple;
+import dragonshoard.core.gui.IContainingElement;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.elem.GuiElementContainerResizing;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+
 import com.google.gson.JsonSyntaxException;
 import java.util.ArrayList;
 import java.util.HashSet;

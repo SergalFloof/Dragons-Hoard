@@ -1,39 +1,87 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonSyntaxException;
 
 import dragonshoard.core.expression.FunctionContext;
 import dragonshoard.core.expression.api.IExpressionNode;
-import buildcraft.lib.gui.GuiStack;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.ISimpleDrawable;
-import buildcraft.lib.gui.elem.GuiElementDrawable;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.JsonUtils;
+import dragonshoard.core.gui.GuiStack;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.ISimpleDrawable;
+import dragonshoard.core.gui.elem.GuiElementDrawable;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
 
-public class ElementTypeDrawnStack
-  extends ElementType {
-  public static final String NAME = "buildcraftlib:drawable/stack";
-  public static final ElementTypeDrawnStack INSTANCE = new ElementTypeDrawnStack();
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
-  private ElementTypeDrawnStack() {
-    super("buildcraftlib:drawable/stack");
-  }
+public class ElementTypeDrawnStack extends ElementType {
 
-  protected IGuiElement deserialize0(BuildCraftJsonGui gui, IGuiPosition parent, JsonGuiInfo info, JsonGuiElement json) {
-    FunctionContext ctx = createContext(json);
-    IGuiPosition pos = resolvePosition(json, "pos", parent, ctx);
+    public static final String NAME = "buildcraftlib:drawable/stack";
+    public static final ElementTypeDrawnStack INSTANCE =
+            new ElementTypeDrawnStack();
 
-    IExpressionNode.INodeBoolean visible = getEquationBool(json, "visible", ctx, true);
-    boolean foreground = resolveEquationBool(json, "foreground", ctx, false);
+    private ElementTypeDrawnStack() {
+        super(NAME);
+    }
 
-    Item item = JsonUtils.func_188180_i(json.json, "id");
-    int meta = resolveEquationInt(json, "meta", ctx);
-    ItemStack stack = new ItemStack(item, 1, meta);
+    @Override
+    protected IGuiElement deserialize0(
+            BuildCraftJsonGui gui,
+            IGuiPosition parent,
+            JsonGuiInfo info,
+            JsonGuiElement json
+    ) {
+        FunctionContext ctx = createContext(json);
+        IGuiPosition pos = resolvePosition(json, "pos", parent, ctx);
 
-    GuiStack guiStack = new GuiStack(stack);
-    IGuiArea area = IGuiArea.create(pos, 16.0D, 16.0D);
-    return (IGuiElement)new GuiElementDrawable(gui, area, (ISimpleDrawable)guiStack, foreground, visible);
-  }
+        IExpressionNode.INodeBoolean visible =
+                getEquationBool(json, "visible", ctx, true);
+
+        boolean foreground =
+                resolveEquationBool(json, "foreground", ctx, false);
+
+        JsonElement idElement = json.json.get("id");
+
+        if (idElement == null || !idElement.isJsonPrimitive()) {
+            throw new JsonSyntaxException(
+                    "Expected an item id for " + json.fullName
+            );
+        }
+
+        ResourceLocation itemId =
+                ResourceLocation.tryParse(idElement.getAsString());
+
+        if (itemId == null) {
+            throw new JsonSyntaxException(
+                    "Invalid item id for " + json.fullName
+            );
+        }
+
+        Item item = BuiltInRegistries.ITEM.getOptional(itemId)
+                .orElseThrow(() -> new JsonSyntaxException(
+                        "Unknown item '" + itemId + "' for " + json.fullName
+                ));
+
+        int meta = resolveEquationInt(json, "meta", ctx);
+
+        ItemStack stack = new ItemStack(item, 1);
+
+        if (meta > 0 && item.canBeDepleted()) {
+            stack.setDamageValue(meta);
+        }
+
+        GuiStack guiStack = new GuiStack(stack);
+        IGuiArea area = IGuiArea.create(pos, 16.0D, 16.0D);
+
+        return new GuiElementDrawable(
+                gui,
+                area,
+                (ISimpleDrawable) guiStack,
+                foreground,
+                visible
+        );
+    }
 }

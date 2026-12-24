@@ -1,8 +1,11 @@
-package buildcraft.lib.gui.help;
+package dragonshoard.core.gui.help;
 
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.pos.IGuiArea;
+
 import java.util.List;
+
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.pos.IGuiArea;
 
 public class DummyHelpElement
   implements IGuiElement
@@ -33,5 +36,11 @@ public class DummyHelpElement
 
   public void addHelpElements(List<ElementHelpInfo.HelpPosition> elements) {
     elements.add(this.help.target(this.area));
+  }
+
+  @Override
+  public void addToolTips(List<ToolTip> tooltips) {
+	// TODO Auto-generated method stub
+	
   }
 }

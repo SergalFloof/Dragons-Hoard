@@ -1,21 +1,22 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
 
 import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.render.ISprite;
-import buildcraft.lib.client.sprite.SpriteRaw;
+import dragonshoard.arboretum.core.gui.GuiUtil;
+import dragonshoard.core.client.sprite.SpriteRaw;
 import dragonshoard.core.expression.FunctionContext;
-import buildcraft.lib.gui.GuiSpriteScaled;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.ISimpleDrawable;
-import buildcraft.lib.gui.button.GuiButtonDrawable;
-import buildcraft.lib.gui.button.IButtonBehaviour;
-import buildcraft.lib.gui.button.IButtonClickEventListener;
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
-import buildcraft.lib.misc.GuiUtil;
-import buildcraft.lib.misc.SpriteUtil;
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.core.gui.GuiSpriteScaled;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.ISimpleDrawable;
+import dragonshoard.core.gui.button.GuiButtonDrawable;
+import dragonshoard.core.gui.button.IButtonBehaviour;
+import dragonshoard.core.gui.button.IButtonClickEventListener;
+import dragonshoard.core.gui.pos.GuiRectangle;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.util.SpriteUtil;
+import net.minecraft.resources.ResourceLocation;
+
 
 public class ElementTypeButton
   extends ElementType {

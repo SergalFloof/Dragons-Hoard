@@ -9,6 +9,8 @@ import dragonshoard.core.expression.GenericExpressionCompiler;
 import dragonshoard.core.expression.api.InvalidExpressionException;
 import dragonshoard.core.expression.node.value.NodeVariableDouble;
 import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.IContainingElement;
+import dragonshoard.core.gui.IGuiElement;
 import dragonshoard.core.gui.pos.IGuiArea;
 import dragonshoard.core.gui.pos.IGuiPosition;
 import dragonshoard.core.util.collect.TypedKeyMap;

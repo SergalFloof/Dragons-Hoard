@@ -1,9 +1,9 @@
 
 package dragonshoard.core.gui;
 
-import buildcraft.lib.gui.json.BuildCraftJsonGui;
-import buildcraft.lib.gui.ledger.LedgerHelp;
 
+import dragonshoard.core.gui.json.BuildCraftJsonGui;
+import dragonshoard.core.gui.ledger.LedgerHelp;
 import dragonshoard.core.gui.pos.IGuiArea;
 
 import java.util.function.Function;
