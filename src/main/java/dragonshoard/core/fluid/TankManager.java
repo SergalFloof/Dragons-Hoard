@@ -1,5 +1,5 @@
 
-package buildcraft.lib.fluid;
+package dragonshoard.core.fluid;
 
 import dragonshoard.api.core.IFluidFilter;
 import dragonshoard.api.core.IFluidHandlerAdv;

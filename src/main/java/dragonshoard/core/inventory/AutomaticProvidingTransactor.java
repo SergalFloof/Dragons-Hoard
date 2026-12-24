@@ -1,4 +1,4 @@
-package buildcraft.lib.inventory;
+package dragonshoard.core.inventory;
 
 import dragonshoard.api.core.IStackFilter;
 import dragonshoard.api.inventory.IItemTransactor;

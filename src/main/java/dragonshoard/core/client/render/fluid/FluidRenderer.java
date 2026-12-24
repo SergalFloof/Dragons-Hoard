@@ -1,379 +1,545 @@
-package buildcraft.lib.client.render.fluid;
+package dragonshoard.core.client.render.fluid;
 
-import buildcraft.lib.client.model.MutableVertex;
-import buildcraft.lib.misc.MathUtil;
-import buildcraft.lib.misc.RenderUtil;
-import buildcraft.lib.misc.SpriteUtil;
-import buildcraft.lib.misc.VecUtil;
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.Map;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import dragonshoard.core.util.MathUtil;
+import dragonshoard.core.util.VecUtil;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.profiler.Profiler;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidRegistry;
+import net.minecraft.core.Direction;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.Vec3;
+
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
-@SideOnly(Side.CLIENT)
-public class FluidRenderer
-{
-  private static final EnumMap<FluidSpriteType, Map<String, TextureAtlasSprite>> fluidSprites = new EnumMap<>(FluidSpriteType.class);
+import java.util.Objects;
 
-  public static final MutableVertex vertex = new MutableVertex();
-  private static final boolean[] DEFAULT_FACES = new boolean[] { true, true, true, true, true, true };
-  private static BufferBuilder bb;
-  private static TextureAtlasSprite sprite;
-  private static TexMap texmap;
-  private static boolean invertU;
-  private static boolean invertV;
-  private static double xTexDiff;
-  private static double yTexDiff;
-  private static double zTexDiff;
+public final class FluidRenderer {
 
-  static {
-    vertex.lighti(15, 15);
-    for (FluidSpriteType type : FluidSpriteType.values()) {
-      fluidSprites.put(type, new HashMap<>());
+    private static final boolean[] DEFAULT_FACES = {
+            true, true, true, true, true, true
+    };
+
+    private FluidRenderer() {
     }
-  }
 
-  public static void onTextureStitchPre(TextureMap map) {
-    for (FluidSpriteType type : FluidSpriteType.values()) {
-      ((Map)fluidSprites.get(type)).clear();
-    }
-    Map<ResourceLocation, SpriteFluidFrozen> spritesStitched = new HashMap<>();
-    for (Fluid fluid : FluidRegistry.getRegisteredFluids().values()) {
-      ResourceLocation still = fluid.getStill();
-      ResourceLocation flowing = fluid.getFlowing();
-      if (still == null || flowing == null) {
-        throw new IllegalStateException("Encountered a fluid with a null still sprite! (" + fluid.getName() + " - " +
-            FluidRegistry.getDefaultFluidName(fluid) + ")");
-      }
-      if (spritesStitched.containsKey(still)) {
-        ((Map)fluidSprites.get(FluidSpriteType.FROZEN)).put(fluid.getName(), spritesStitched.get(still));
-      } else {
-        SpriteFluidFrozen spriteFrozen = new SpriteFluidFrozen(still);
-        spritesStitched.put(still, spriteFrozen);
-        if (!map.setTextureEntry(spriteFrozen)) {
-          throw new IllegalStateException("Failed to set the frozen variant of " + still + "!");
+    public static void renderFluid(
+            FluidSpriteType type,
+            IFluidTank tank,
+            Vec3 min,
+            Vec3 max,
+            VertexConsumer builder,
+            boolean[] sideRender
+    ) {
+        if (tank == null) {
+            return;
         }
-        ((Map<String, SpriteFluidFrozen>)fluidSprites.get(FluidSpriteType.FROZEN)).put(fluid.getName(), spriteFrozen);
-      }
 
-      ((Map<String, TextureAtlasSprite>)fluidSprites.get(FluidSpriteType.STILL)).put(fluid.getName(), map.func_174942_a(still));
-      ((Map<String, TextureAtlasSprite>)fluidSprites.get(FluidSpriteType.FLOWING)).put(fluid.getName(), map.func_174942_a(flowing));
-    }
-  }
-
-  public static void renderFluid(FluidSpriteType type, IFluidTank tank, Vec3d min, Vec3d max, BufferBuilder bbIn, boolean[] sideRender) {
-    renderFluid(type, tank.getFluid(), tank.getCapacity(), min, max, bbIn, sideRender);
-  }
-
-  public static void renderFluid(FluidSpriteType type, FluidStack fluid, int cap, Vec3d min, Vec3d max, BufferBuilder bbIn, boolean[] sideRender) {
-    renderFluid(type, fluid, (fluid == null) ? 0.0D : fluid.amount, cap, min, max, bbIn, sideRender);
-  }
-
-  public static void renderFluid(FluidSpriteType type, FluidStack fluid, double amount, double cap, Vec3d min, Vec3d max, BufferBuilder bbIn, boolean[] sideRender) {
-    Vec3d realMin, realMax;
-    if (fluid == null || fluid.getFluid() == null || amount <= 0.0D) {
-      return;
-    }
-    Profiler prof = (Minecraft.func_71410_x()).field_71424_I;
-    prof.func_76320_a("fluid");
-    if (sideRender == null) {
-      sideRender = DEFAULT_FACES;
+        renderFluid(
+                type,
+                tank.getFluid(),
+                tank.getCapacity(),
+                min,
+                max,
+                builder,
+                sideRender
+        );
     }
 
-    double height = MathHelper.func_151237_a(amount / cap, 0.0D, 1.0D);
-
-    if (fluid.getFluid().isGaseous(fluid)) {
-      realMin = VecUtil.replaceValue(min, EnumFacing.Axis.Y, MathUtil.interp(1.0D - height, min.field_72448_b, max.field_72448_b));
-      realMax = max;
-    } else {
-      realMin = min;
-      realMax = VecUtil.replaceValue(max, EnumFacing.Axis.Y, MathUtil.interp(height, min.field_72448_b, max.field_72448_b));
+    public static void renderFluid(
+            FluidSpriteType type,
+            FluidStack fluid,
+            int capacity,
+            Vec3 min,
+            Vec3 max,
+            VertexConsumer builder,
+            boolean[] sideRender
+    ) {
+        renderFluid(
+                type,
+                fluid,
+                fluid == null ? 0.0D : fluid.getAmount(),
+                capacity,
+                min,
+                max,
+                builder,
+                sideRender
+        );
     }
 
-    bb = bbIn;
+    public static void renderFluid(
+            FluidSpriteType type,
+            FluidStack fluid,
+            double amount,
+            double capacity,
+            Vec3 min,
+            Vec3 max,
+            VertexConsumer builder,
+            boolean[] sideRender
+    ) {
+        if (fluid == null || fluid.isEmpty()
+                || amount <= 0.0D
+                || capacity <= 0.0D
+                || builder == null
+                || min == null
+                || max == null) {
+            return;
+        }
 
-    if (type == null) {
-      type = FluidSpriteType.STILL;
-    }
-    sprite = getFluidSprite(type, fluid);
+        if (type == null) {
+            type = FluidSpriteType.STILL;
+        }
 
-    double xs = realMin.field_72450_a;
-    double ys = realMin.field_72448_b;
-    double zs = realMin.field_72449_c;
+        if (sideRender == null) {
+            sideRender = DEFAULT_FACES;
+        }
 
-    double xb = realMax.field_72450_a;
-    double yb = realMax.field_72448_b;
-    double zb = realMax.field_72449_c;
+        if (sideRender.length < Direction.values().length) {
+            throw new IllegalArgumentException(
+                    "sideRender must contain six direction entries"
+            );
+        }
 
-    if (type == FluidSpriteType.FROZEN) {
-      if (min.field_72450_a > 1.0D) {
-        xTexDiff = Math.floor(min.field_72450_a);
-      } else if (min.field_72450_a < 0.0D) {
-        xTexDiff = Math.floor(min.field_72450_a);
-      } else {
-        xTexDiff = 0.0D;
-      }
-      if (min.field_72448_b > 1.0D) {
-        yTexDiff = Math.floor(min.field_72448_b);
-      } else if (min.field_72448_b < 0.0D) {
-        yTexDiff = Math.floor(min.field_72448_b);
-      } else {
-        yTexDiff = 0.0D;
-      }
-      if (min.field_72449_c > 1.0D) {
-        zTexDiff = Math.floor(min.field_72449_c);
-      } else if (min.field_72449_c < 0.0D) {
-        zTexDiff = Math.floor(min.field_72449_c);
-      } else {
-        zTexDiff = 0.0D;
-      }
-    } else {
-      xTexDiff = 0.0D;
-      yTexDiff = 0.0D;
-      zTexDiff = 0.0D;
-    }
+        double height = MathUtil.clamp(
+                amount / capacity,
+                0.0D,
+                1.0D
+        );
 
-    vertex.colouri(RenderUtil.swapARGBforABGR(fluid.getFluid().getColor(fluid)));
+        boolean gaseous = fluid.getFluid()
+                .getFluidType()
+                .isLighterThanAir();
 
-    texmap = TexMap.XZ;
+        Vec3 realMin;
+        Vec3 realMax;
 
-    invertU = false;
-    invertV = false;
-    if (sideRender[EnumFacing.UP.ordinal()]) {
-      vertex(xs, yb, zb);
-      vertex(xb, yb, zb);
-      vertex(xb, yb, zs);
-      vertex(xs, yb, zs);
-    }
+        if (gaseous) {
+            realMin = VecUtil.replaceValue(
+                    min,
+                    Direction.Axis.Y,
+                    MathUtil.interp(
+                            1.0D - height,
+                            min.y,
+                            max.y
+                    )
+            );
 
-    if (sideRender[EnumFacing.DOWN.ordinal()]) {
-      vertex(xs, ys, zs);
-      vertex(xb, ys, zs);
-      vertex(xb, ys, zb);
-      vertex(xs, ys, zb);
-    }
+            realMax = max;
+        } else {
+            realMin = min;
 
-    texmap = TexMap.ZY;
-    if (sideRender[EnumFacing.WEST.ordinal()]) {
-      vertex(xs, ys, zs);
-      vertex(xs, ys, zb);
-      vertex(xs, yb, zb);
-      vertex(xs, yb, zs);
-    }
+            realMax = VecUtil.replaceValue(
+                    max,
+                    Direction.Axis.Y,
+                    MathUtil.interp(
+                            height,
+                            min.y,
+                            max.y
+                    )
+            );
+        }
 
-    if (sideRender[EnumFacing.EAST.ordinal()]) {
-      vertex(xb, yb, zs);
-      vertex(xb, yb, zb);
-      vertex(xb, ys, zb);
-      vertex(xb, ys, zs);
-    }
+        TextureAtlasSprite sprite = getFluidSprite(type, fluid);
 
-    texmap = TexMap.XY;
-    if (sideRender[EnumFacing.NORTH.ordinal()]) {
-      vertex(xs, yb, zs);
-      vertex(xb, yb, zs);
-      vertex(xb, ys, zs);
-      vertex(xs, ys, zs);
-    }
+        if (sprite == null) {
+            return;
+        }
 
-    if (sideRender[EnumFacing.SOUTH.ordinal()]) {
-      vertex(xs, ys, zb);
-      vertex(xb, ys, zb);
-      vertex(xb, yb, zb);
-      vertex(xs, yb, zb);
-    }
+        SpriteFluidFrozen frozenSprite = type == FluidSpriteType.FROZEN
+                ? new SpriteFluidFrozen(sprite)
+                : null;
 
-    sprite = null;
-    texmap = null;
-    bb = null;
-    prof.func_76319_b();
-  }
+        double xs = realMin.x;
+        double ys = realMin.y;
+        double zs = realMin.z;
 
-  public static TextureAtlasSprite getFluidSprite(FluidSpriteType type, FluidStack fluid) {
-    return getFluidSprite(type, fluid.getFluid());
-  }
+        double xb = realMax.x;
+        double yb = realMax.y;
+        double zb = realMax.z;
 
-  public static TextureAtlasSprite getFluidSprite(FluidSpriteType type, Fluid fluid) {
-    if (fluid == null) {
-      return SpriteUtil.missingSprite();
-    }
-    TextureAtlasSprite s = (TextureAtlasSprite)((Map)fluidSprites.get(type)).get(fluid.getName());
-    return (s != null) ? s : SpriteUtil.missingSprite();
-  }
+        double xTexDiff = 0.0D;
+        double yTexDiff = 0.0D;
+        double zTexDiff = 0.0D;
 
-  private static void vertex(double x, double y, double z) {
-    vertex.positiond(x, y, z);
-    texmap.apply(x - xTexDiff, y - yTexDiff, z - zTexDiff);
-    vertex.renderAsBlock(bb);
-  }
+        if (frozenSprite != null) {
+            xTexDiff = getTextureOffset(min.x);
+            yTexDiff = getTextureOffset(min.y);
+            zTexDiff = getTextureOffset(min.z);
+        }
 
-  public static void drawFluidForGui(FluidStack fluid, double startX, double startY, double endX, double endY) {
-    sprite = (TextureAtlasSprite)((Map)fluidSprites.get(FluidSpriteType.STILL)).get(fluid.getFluid().getName());
-    if (sprite == null) {
-      sprite = Minecraft.func_71410_x().func_147117_R().func_174944_f();
-    }
-    (Minecraft.func_71410_x()).field_71446_o.func_110577_a(TextureMap.field_110575_b);
-    RenderUtil.setGLColorFromInt(fluid.getFluid().getColor(fluid));
+        int color = IClientFluidTypeExtensions.of(fluid.getFluid())
+                .getTintColor(fluid);
 
-    Tessellator tess = Tessellator.func_178181_a();
-    bb = tess.func_178180_c();
-    bb.func_181668_a(7, DefaultVertexFormats.field_181707_g);
+        float red = ((color >> 16) & 0xFF) / 255.0F;
+        float green = ((color >> 8) & 0xFF) / 255.0F;
+        float blue = (color & 0xFF) / 255.0F;
+        float alpha = ((color >> 24) & 0xFF) / 255.0F;
 
-    double diffX = endX - startX;
-    double diffY = endY - startY;
+        if (alpha == 0.0F) {
+            alpha = 1.0F;
+        }
 
-    int stepX = (diffX > 0.0D) ? 16 : -16;
-    int stepY = (diffY > 0.0D) ? 16 : -16;
+        // Top and bottom.
+        if (sideRender[Direction.UP.ordinal()]) {
+            renderFace(
+                    builder, sprite, frozenSprite,
+                    Direction.UP,
+                    red, green, blue, alpha,
+                    xTexDiff, yTexDiff, zTexDiff,
+                    TexMap.XZ,
+                    xs, yb, zb,
+                    xb, yb, zb,
+                    xb, yb, zs,
+                    xs, yb, zs
+            );
+        }
 
-    int loopCountX = (int)Math.abs(diffX / 16.0D);
-    int loopCountY = (int)Math.abs(diffY / 16.0D);
+        if (sideRender[Direction.DOWN.ordinal()]) {
+            renderFace(
+                    builder, sprite, frozenSprite,
+                    Direction.DOWN,
+                    red, green, blue, alpha,
+                    xTexDiff, yTexDiff, zTexDiff,
+                    TexMap.XZ,
+                    xs, ys, zs,
+                    xb, ys, zs,
+                    xb, ys, zb,
+                    xs, ys, zb
+            );
+        }
 
-    double x = startX;
-    for (int xc = 0; xc < loopCountX; xc++) {
-      double y = startY;
-      for (int yc = 0; yc < loopCountY; yc++) {
-        guiVertex(x, y, 0.0D, 0.0D);
-        guiVertex(x + stepX, y, 16.0D, 0.0D);
-        guiVertex(x + stepX, y + stepY, 16.0D, 16.0D);
-        guiVertex(x, y + stepY, 0.0D, 16.0D);
-        y += stepY;
-      }
-      x += stepX;
-    }
+        // West and east.
+        if (sideRender[Direction.WEST.ordinal()]) {
+            renderFace(
+                    builder, sprite, frozenSprite,
+                    Direction.WEST,
+                    red, green, blue, alpha,
+                    xTexDiff, yTexDiff, zTexDiff,
+                    TexMap.ZY,
+                    xs, ys, zs,
+                    xs, ys, zb,
+                    xs, yb, zb,
+                    xs, yb, zs
+            );
+        }
 
-    if (diffX % 16.0D != 0.0D) {
-      double additionalWidth = diffX % 16.0D;
-      x = endX - additionalWidth;
-      double xTex = Math.abs(additionalWidth);
-      double y = startY;
-      for (int yc = 0; yc < loopCountY; y++) {
-        guiVertex(x, y, 0.0D, 0.0D);
-        guiVertex(endX, y, xTex, 0.0D);
-        guiVertex(endX, y + stepY, xTex, 16.0D);
-        guiVertex(x, y + stepY, 0.0D, 16.0D);
-        y += stepY;
-      }
-    }
+        if (sideRender[Direction.EAST.ordinal()]) {
+            renderFace(
+                    builder, sprite, frozenSprite,
+                    Direction.EAST,
+                    red, green, blue, alpha,
+                    xTexDiff, yTexDiff, zTexDiff,
+                    TexMap.ZY,
+                    xb, yb, zs,
+                    xb, yb, zb,
+                    xb, ys, zb,
+                    xb, ys, zs
+            );
+        }
 
-    if (diffY % 16.0D != 0.0D) {
-      double additionalHeight = diffY % 16.0D;
-      double y = endY - additionalHeight;
-      double yTex = Math.abs(additionalHeight);
-      x = startX;
-      for (int i = 0; i < loopCountX; i++) {
-        guiVertex(x, y, 0.0D, 0.0D);
-        guiVertex(x + stepX, y, 16.0D, 0.0D);
-        guiVertex(x + stepX, endY, 16.0D, yTex);
-        guiVertex(x, endY, 0.0D, yTex);
-        x += stepX;
-      }
-    }
+        // North and south.
+        if (sideRender[Direction.NORTH.ordinal()]) {
+            renderFace(
+                    builder, sprite, frozenSprite,
+                    Direction.NORTH,
+                    red, green, blue, alpha,
+                    xTexDiff, yTexDiff, zTexDiff,
+                    TexMap.XY,
+                    xs, yb, zs,
+                    xb, yb, zs,
+                    xb, ys, zs,
+                    xs, ys, zs
+            );
+        }
 
-    if (diffX % 16.0D != 0.0D && diffY % 16.0D != 0.0D) {
-      double w = diffX % 16.0D;
-      double h = diffY % 16.0D;
-      x = endX - w;
-      double y = endY - h;
-      double tx = (w < 0.0D) ? -w : w;
-      double ty = (h < 0.0D) ? -h : h;
-      guiVertex(x, y, 0.0D, 0.0D);
-      guiVertex(endX, y, tx, 0.0D);
-      guiVertex(endX, endY, tx, ty);
-      guiVertex(x, endY, 0.0D, ty);
-    }
-
-    tess.func_78381_a();
-    GlStateManager.func_179124_c(1.0F, 1.0F, 1.0F);
-    sprite = null;
-    bb = null;
-  }
-
-  private static void guiVertex(double x, double y, double u, double v) {
-    float ru = sprite.func_94214_a(u);
-    float rv = sprite.func_94207_b(v);
-    bb.func_181662_b(x, y, 0.0D);
-    bb.func_187315_a(ru, rv);
-    bb.func_181675_d();
-  }
-
-  private enum TexMap
-  {
-    XY(true, true),
-    XZ(true, false),
-    ZY(false, true);
-
-    private final boolean ux;
-
-    private final boolean vy;
-
-    TexMap(boolean ux, boolean vy) {
-      this.ux = ux;
-      this.vy = vy;
+        if (sideRender[Direction.SOUTH.ordinal()]) {
+            renderFace(
+                    builder, sprite, frozenSprite,
+                    Direction.SOUTH,
+                    red, green, blue, alpha,
+                    xTexDiff, yTexDiff, zTexDiff,
+                    TexMap.XY,
+                    xs, ys, zb,
+                    xb, ys, zb,
+                    xb, yb, zb,
+                    xs, yb, zb
+            );
+        }
     }
 
-    private void apply(double x, double y, double z) {
-      double realu = this.ux ? x : z;
-      double realv = this.vy ? y : z;
-      if (FluidRenderer.invertU) {
-        realu = 1.0D - realu;
-      }
-      if (FluidRenderer.invertV) {
-        realv = 1.0D - realv;
-      }
-      FluidRenderer.vertex.texf(FluidRenderer.sprite.func_94214_a(realu * 16.0D), FluidRenderer.sprite.func_94207_b(realv * 16.0D));
-    }
-  }
+    private static double getTextureOffset(double value) {
+        if (value > 1.0D || value < 0.0D) {
+            return Math.floor(value);
+        }
 
-  public static class TankSize {
-    public final Vec3d min;
-    public final Vec3d max;
-
-    public TankSize(int sx, int sy, int sz, int ex, int ey, int ez) {
-      this((new Vec3d(sx, sy, sz)).func_186678_a(0.0625D), (new Vec3d(ex, ey, ez)).func_186678_a(0.0625D));
+        return 0.0D;
     }
 
-    public TankSize(Vec3d min, Vec3d max) {
-      this.min = min;
-      this.max = max;
+    private static void renderFace(
+    		VertexConsumer builder,
+            TextureAtlasSprite sprite,
+            SpriteFluidFrozen frozenSprite,
+            Direction face,
+            float red,
+            float green,
+            float blue,
+            float alpha,
+            double xTexDiff,
+            double yTexDiff,
+            double zTexDiff,
+            TexMap texMap,
+            double x1, double y1, double z1,
+            double x2, double y2, double z2,
+            double x3, double y3, double z3,
+            double x4, double y4, double z4
+    ) {
+        renderVertex(
+                builder, sprite, frozenSprite, face,
+                red, green, blue, alpha,
+                xTexDiff, yTexDiff, zTexDiff,
+                texMap, x1, y1, z1
+        );
+
+        renderVertex(
+                builder, sprite, frozenSprite, face,
+                red, green, blue, alpha,
+                xTexDiff, yTexDiff, zTexDiff,
+                texMap, x2, y2, z2
+        );
+
+        renderVertex(
+                builder, sprite, frozenSprite, face,
+                red, green, blue, alpha,
+                xTexDiff, yTexDiff, zTexDiff,
+                texMap, x3, y3, z3
+        );
+
+        renderVertex(
+                builder, sprite, frozenSprite, face,
+                red, green, blue, alpha,
+                xTexDiff, yTexDiff, zTexDiff,
+                texMap, x4, y4, z4
+        );
     }
 
-    public TankSize shrink(double by) {
-      return shrink(by, by, by);
+    private static void renderVertex(
+    		VertexConsumer builder,
+            TextureAtlasSprite sprite,
+            SpriteFluidFrozen frozenSprite,
+            Direction face,
+            float red,
+            float green,
+            float blue,
+            float alpha,
+            double xTexDiff,
+            double yTexDiff,
+            double zTexDiff,
+            TexMap texMap,
+            double x,
+            double y,
+            double z
+    ) {
+        double adjustedX = x - xTexDiff;
+        double adjustedY = y - yTexDiff;
+        double adjustedZ = z - zTexDiff;
+
+        double u = texMap.getU(adjustedX, adjustedY, adjustedZ) * 16.0D;
+        double v = texMap.getV(adjustedX, adjustedY, adjustedZ) * 16.0D;
+
+        float textureU = frozenSprite != null
+                ? frozenSprite.getU(u)
+                : sprite.getU(u);
+
+        float textureV = frozenSprite != null
+                ? frozenSprite.getV(v)
+                : sprite.getV(v);
+
+        builder.vertex(x, y, z)
+                .color(red, green, blue, alpha)
+                .uv(textureU, textureV)
+                .uv2(240, 240)
+                .normal(
+                        face.getStepX(),
+                        face.getStepY(),
+                        face.getStepZ()
+                );
     }
 
-    public TankSize shrink(double x, double y, double z) {
-      return new TankSize(this.min.func_72441_c(x, y, z), this.max.func_178786_a(x, y, z));
+    public static TextureAtlasSprite getFluidSprite(
+            FluidSpriteType type,
+            FluidStack fluid
+    ) {
+        if (fluid == null || fluid.isEmpty()) {
+            return null;
+        }
+
+        return getFluidSprite(type, fluid.getFluid(), fluid);
     }
 
-    public TankSize shink(Vec3d by) {
-      return shrink(by.field_72450_a, by.field_72448_b, by.field_72449_c);
+    public static TextureAtlasSprite getFluidSprite(
+            FluidSpriteType type,
+            Fluid fluid
+    ) {
+        if (fluid == null) {
+            return null;
+        }
+
+        return getFluidSprite(
+                type,
+                fluid,
+                new FluidStack(fluid, 1)
+        );
     }
 
-    public TankSize rotateY() {
-      Vec3d _min = rotateY(this.min);
-      Vec3d _max = rotateY(this.max);
-      return new TankSize(VecUtil.min(_min, _max), VecUtil.max(_min, _max));
+    private static TextureAtlasSprite getFluidSprite(
+            FluidSpriteType type,
+            Fluid fluid,
+            FluidStack stack
+    ) {
+        if (type == null) {
+            type = FluidSpriteType.STILL;
+        }
+
+        IClientFluidTypeExtensions extensions =
+                IClientFluidTypeExtensions.of(fluid);
+
+        var texture = switch (type) {
+            case FLOWING -> extensions.getFlowingTexture(stack);
+            case FROZEN, STILL -> extensions.getStillTexture(stack);
+        };
+
+        if (texture == null) {
+            return null;
+        }
+
+        return Minecraft.getInstance()
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(texture);
     }
 
-    private static Vec3d rotateY(Vec3d vec) {
-      return new Vec3d(1.0D - vec.field_72449_c, vec.field_72448_b, vec.field_72450_a);
+    /**
+     * Draws a tiled fluid texture inside a GUI.
+     *
+     * GuiGraphics is passed explicitly because modern Minecraft no longer
+     * exposes the old global Tessellator/GL rendering path.
+     */
+    public static void drawFluidForGui(
+            GuiGraphics graphics,
+            FluidStack fluid,
+            double startX,
+            double startY,
+            double endX,
+            double endY
+    ) {
+        if (graphics == null || fluid == null || fluid.isEmpty()) {
+            return;
+        }
+
+        FluidGuiRenderer.drawFluid(
+                graphics,
+                fluid,
+                startX,
+                startY,
+                endX,
+                endY
+        );
     }
-  }
+
+    private enum TexMap {
+        XY,
+        XZ,
+        ZY;
+
+        private double getU(double x, double y, double z) {
+            return switch (this) {
+                case XY, XZ -> x;
+                case ZY -> z;
+            };
+        }
+
+        private double getV(double x, double y, double z) {
+            return switch (this) {
+                case XY -> y;
+                case XZ, ZY -> z;
+            };
+        }
+    }
+
+    public static class TankSize {
+
+        public final Vec3 min;
+        public final Vec3 max;
+
+        public TankSize(
+                int sx,
+                int sy,
+                int sz,
+                int ex,
+                int ey,
+                int ez
+        ) {
+            this(
+                    new Vec3(
+                            sx / 16.0D,
+                            sy / 16.0D,
+                            sz / 16.0D
+                    ),
+                    new Vec3(
+                            ex / 16.0D,
+                            ey / 16.0D,
+                            ez / 16.0D
+                    )
+            );
+        }
+
+        public TankSize(Vec3 min, Vec3 max) {
+            this.min = Objects.requireNonNull(min);
+            this.max = Objects.requireNonNull(max);
+        }
+
+        public TankSize shrink(double by) {
+            return shrink(by, by, by);
+        }
+
+        public TankSize shrink(double x, double y, double z) {
+            return new TankSize(
+                    min.add(x, y, z),
+                    max.subtract(x, y, z)
+            );
+        }
+
+        public TankSize shrink(Vec3 by) {
+            return shrink(by.x, by.y, by.z);
+        }
+
+        /**
+         * Kept as an alias for compatibility with the original method name.
+         */
+        public TankSize shink(Vec3 by) {
+            return shrink(by);
+        }
+
+        public TankSize rotateY() {
+            Vec3 rotatedMin = rotateY(min);
+            Vec3 rotatedMax = rotateY(max);
+
+            return new TankSize(
+                    VecUtil.min(rotatedMin, rotatedMax),
+                    VecUtil.max(rotatedMin, rotatedMax)
+            );
+        }
+
+        private static Vec3 rotateY(Vec3 vec) {
+            return new Vec3(
+                    1.0D - vec.z,
+                    vec.y,
+                    vec.x
+            );
+        }
+    }
 }

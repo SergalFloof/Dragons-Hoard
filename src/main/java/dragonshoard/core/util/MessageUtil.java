@@ -1,10 +1,10 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
 import dragonshoard.api.core.BCLog;
-import buildcraft.lib.misc.data.DelayedList;
-import buildcraft.lib.net.MessageManager;
-import buildcraft.lib.net.PacketBufferBC;
+import dragonshoard.core.network.MessageManager;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.util.data.DelayedList;
 
 import com.mojang.authlib.GameProfile;
 
