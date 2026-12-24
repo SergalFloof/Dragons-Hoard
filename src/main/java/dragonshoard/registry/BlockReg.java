@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import dragonshoard.DragonsHoard;
 import dragonshoard.misc.chunkloader.block.BlockChunkLoader;
+import dragonshoard.misc.tank.block.BlockTank;
 import dragonshoard.pistons.blocks.ExtendedPistonBlock;
 import dragonshoard.pistons.blocks.GravitationalPiston;
 import dragonshoard.pistons.blocks.MovingBlock;
@@ -171,6 +172,14 @@ public final class BlockReg {
             register(
                     "chunk_loader",
                     BlockChunkLoader::new
+            );
+    
+    //Tank, Pump, and Quarry
+    
+    public static final RegistryObject<BlockTank> TANK =
+            BLOCKS.register(
+                    "tank",
+                    BlockTank::new
             );
 
     public static void register(IEventBus modEventBus) {

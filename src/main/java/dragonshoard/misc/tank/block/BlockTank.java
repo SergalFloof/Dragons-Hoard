@@ -1,104 +1,237 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.tank.block;
 
-package buildcraft.factory.block;
-
-import java.util.List;
-
-import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.IProperty;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumFacing.Axis;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
+import dragonshoard.api.pipes.core.ICustomPipeConnection;
 import dragonshoard.api.properties.BuildCraftProperties;
-import dragonshoard.api.transport.pipe.ICustomPipeConnection;
+import dragonshoard.arboretum.registration.BlockEntityRegistration;
+import dragonshoard.misc.tank.tile.TileTank;
 
-import buildcraft.lib.block.BlockBCTile_Neptune;
-import buildcraft.lib.tile.TileBC_Neptune;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-import buildcraft.factory.tile.TileTank;
+import javax.annotation.Nullable;
 
-public class BlockTank extends BlockBCTile_Neptune implements ICustomPipeConnection, ITankBlockConnector {
-    private static final IProperty<Boolean> JOINED_BELOW = BuildCraftProperties.JOINED_BELOW;
-    private static final AxisAlignedBB BOUNDING_BOX = new AxisAlignedBB(2 / 16D, 0 / 16D, 2 / 16D, 14 / 16D, 16 / 16D, 14 / 16D);
+public class BlockTank extends BaseEntityBlock
+        implements ICustomPipeConnection, ITankBlockConnector {
 
-    public BlockTank(Material material, String id) {
-        super(material, id);
+    public static final BooleanProperty JOINED_BELOW =
+            BuildCraftProperties.JOINED_BELOW;
+
+    private static final VoxelShape SHAPE =
+            Shapes.box(
+                    2.0D / 16.0D,
+                    0.0D,
+                    2.0D / 16.0D,
+                    14.0D / 16.0D,
+                    1.0D,
+                    14.0D / 16.0D
+            );
+
+    public BlockTank(BlockBehaviour.Properties properties) {
+        super(properties);
+
+        registerDefaultState(
+                stateDefinition.any()
+                        .setValue(JOINED_BELOW, false)
+        );
+    }
+
+    public BlockTank() {
+        this(
+                BlockBehaviour.Properties.of()
+                        .strength(2.0F, 3.0F)
+                        .noOcclusion()
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Block entity
+    // ---------------------------------------------------------------------
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
+        return new TileTank(
+                BlockEntityRegistration.TANK.get(),
+                pos,
+                state
+        );
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+        return createTickerHelper(
+                type,
+                BlockEntityRegistration.TANK.get(),
+                TileTank::tick
+        );
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(World world, IBlockState state) {
-        return new TileTank();
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    // ---------------------------------------------------------------------
+    // Block state
+    // ---------------------------------------------------------------------
+
+    @Override
+    protected void createBlockStateDefinition(
+            StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
+    ) {
+        builder.add(JOINED_BELOW);
     }
 
     @Override
-    protected void addProperties(List<IProperty<?>> properties) {
-        super.addProperties(properties);
-        properties.add(JOINED_BELOW);
-    }
+    public BlockState getStateForPlacement(
+            net.minecraft.world.item.context.BlockPlaceContext context
+    ) {
+        Level level = context.getLevel();
+        BlockPos below = context.getClickedPos().below();
 
-    @SideOnly(Side.CLIENT)
-    @Override
-    public BlockRenderLayer getBlockLayer() {
-        return BlockRenderLayer.CUTOUT;
-    }
+        boolean joined = level.getBlockState(below)
+                .getBlock() instanceof ITankBlockConnector;
 
-    @Override
-    public boolean isFullCube(IBlockState state) {
-        return false;
+        return defaultBlockState().setValue(JOINED_BELOW, joined);
     }
 
     @Override
-    public boolean isOpaqueCube(IBlockState state) {
-        return false;
+    public BlockState updateShape(
+            BlockState state,
+            Direction direction,
+            BlockState neighborState,
+            net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos,
+            BlockPos neighborPos
+    ) {
+        if (direction == Direction.DOWN) {
+            boolean joined =
+                    neighborState.getBlock() instanceof ITankBlockConnector;
+
+            return state.setValue(JOINED_BELOW, joined);
+        }
+
+        return super.updateShape(
+                state,
+                direction,
+                neighborState,
+                level,
+                pos,
+                neighborPos
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Shape and rendering
+    // ---------------------------------------------------------------------
+
+    @Override
+    public VoxelShape getShape(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            CollisionContext context
+    ) {
+        return SHAPE;
     }
 
     @Override
-    public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world, BlockPos pos) {
-        return BOUNDING_BOX;
-    }
-
-    @SideOnly(Side.CLIENT)
-    @Override
-    public boolean shouldSideBeRendered(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing side) {
-        return side.getAxis() != Axis.Y || !(world.getBlockState(pos.offset(side)).getBlock() instanceof ITankBlockConnector);
-    }
-
-    @Override
-    public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
-        boolean isTankBelow = world.getBlockState(pos.down()).getBlock() instanceof ITankBlockConnector;
-        return state.withProperty(JOINED_BELOW, isTankBelow);
+    public VoxelShape getCollisionShape(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos,
+            CollisionContext context
+    ) {
+        return SHAPE;
     }
 
     @Override
-    public boolean hasComparatorInputOverride(IBlockState state) {
+    public VoxelShape getOcclusionShape(
+            BlockState state,
+            BlockGetter level,
+            BlockPos pos
+    ) {
+        return Shapes.empty();
+    }
+
+    @Override
+    public boolean skipRendering(
+            BlockState state,
+            BlockState adjacentState,
+            Direction direction
+    ) {
+        if (direction.getAxis().isVertical()
+                && adjacentState.getBlock() instanceof ITankBlockConnector) {
+            return true;
+        }
+
+        return super.skipRendering(
+                state,
+                adjacentState,
+                direction
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Comparator
+    // ---------------------------------------------------------------------
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    public int getComparatorInputOverride(IBlockState blockState, World world, BlockPos pos) {
-        TileEntity tile = world.getTileEntity(pos);
-        if (tile instanceof TileTank) {
-            return ((TileTank) tile).getComparatorLevel();
+    public int getAnalogOutputSignal(
+            BlockState state,
+            Level level,
+            BlockPos pos
+    ) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        if (blockEntity instanceof TileTank tank) {
+            return tank.getComparatorLevel();
         }
+
         return 0;
     }
 
+    // ---------------------------------------------------------------------
+    // Pipe connection
+    // ---------------------------------------------------------------------
+
     @Override
-    public float getExtension(World world, BlockPos pos, EnumFacing face, IBlockState state) {
-        return face.getAxis() == Axis.Y ? 0 : 2 / 16f;
+    public float getExtension(
+            BlockAndTintGetter level,
+            BlockPos pos,
+            Direction direction,
+            BlockState state
+    ) {
+        return direction.getAxis().isVertical()
+                ? 0.0F
+                : 2.0F / 16.0F;
     }
 }

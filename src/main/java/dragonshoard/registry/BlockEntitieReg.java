@@ -2,6 +2,7 @@ package dragonshoard.registry;
 
 import dragonshoard.DragonsHoard;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
+import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -36,6 +37,19 @@ public final class BlockEntitieReg {
                     BlockReg.CHUNK_LOADER.get()
             ).build(null)
     );
+    
+    public static final RegistryObject<BlockEntityType<TileTank>> TANK =
+            BLOCK_ENTITIES.register(
+                    "tank",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new TileTank(
+                                    TANK.get(),
+                                    pos,
+                                    state
+                            ),
+                            BlockReg.TANK.get()
+                    ).build(null)
+            );
 
     private BlockEntitieReg() {
     }

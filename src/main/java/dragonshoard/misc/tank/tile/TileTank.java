@@ -6,50 +6,42 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
-import java.util.Objects;
-
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.ITickable;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-
-import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.FluidTankProperties;
-import net.minecraftforge.fluids.capability.IFluidTankProperties;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import javax.annotation.Nullable;
 
 import dragonshoard.api.core.EnumPipePart;
 import dragonshoard.api.core.IFluidFilter;
 import dragonshoard.api.core.IFluidHandlerAdv;
 import dragonshoard.api.tiles.IDebuggable;
 
-import buildcraft.lib.fluid.FluidSmoother;
-import buildcraft.lib.fluid.FluidSmoother.FluidStackInterp;
-import buildcraft.lib.fluid.Tank;
-import buildcraft.lib.misc.AdvancementUtil;
-import buildcraft.lib.misc.CapUtil;
-import buildcraft.lib.misc.FluidUtilBC;
-import buildcraft.lib.misc.data.IdAllocator;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.tile.TileBC_Neptune;
+import dragonshoard.core.fluid.FluidSmoother;
+import dragonshoard.core.fluid.FluidSmoother.FluidStackInterp;
+import dragonshoard.core.fluid.Tank;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.tile.TileBC_Neptune;
+import dragonshoard.core.util.data.IdAllocator;
 
-import buildcraft.factory.BCFactoryGuis;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
-public class TileTank extends TileBC_Neptune implements ITickable, IDebuggable, IFluidHandlerAdv {
-    public static final IdAllocator IDS = TileBC_Neptune.IDS.makeChild("tank");
-    public static final int NET_FLUID_DELTA = IDS.allocId("FLUID_DELTA");
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.fml.LogicalSide;
 
-    private static final ResourceLocation ADVANCEMENT_STORE_FLUIDS = new ResourceLocation(
-        "buildcraftfactory:fluid_storage"
-    );
+public class TileTank extends TileBC_Neptune
+        implements IDebuggable, IFluidHandlerAdv {
+
+    public static final IdAllocator IDS =
+            TileBC_Neptune.IDS.makeChild("tank");
+
+    public static final int NET_FLUID_DELTA =
+            IDS.allocId("FLUID_DELTA");
 
     private static boolean isPlayerInteracting = false;
 
@@ -58,20 +50,35 @@ public class TileTank extends TileBC_Neptune implements ITickable, IDebuggable, 
 
     private int lastComparatorLevel;
 
-    public TileTank() {
-        this(16 * Fluid.BUCKET_VOLUME);
+    public TileTank(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        this(type, pos, state, 16 * 1000);
     }
 
-    protected TileTank(int capacity) {
-        this(new Tank("tank", capacity, null));
-    }
+    protected TileTank(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state,
+            int capacity
+    ) {
+        super(type, pos, state);
 
-    protected TileTank(Tank tank) {
-        tank.setTileEntity(this);
-        this.tank = tank;
+        tank = new Tank("tank", capacity, this);
         tankManager.add(tank);
-        caps.addCapabilityInstance(CapUtil.CAP_FLUIDS, this, EnumPipePart.VALUES);
-        smoothedTank = new FluidSmoother(w -> createAndSendMessage(NET_FLUID_DELTA, w), tank);
+
+        caps.addCapabilityInstance(
+                ForgeCapabilities.FLUID_HANDLER,
+                this,
+                EnumPipePart.VALUES
+        );
+
+        smoothedTank = new FluidSmoother(
+                writer -> createAndSendMessage(NET_FLUID_DELTA, writer),
+                tank
+        );
     }
 
     @Override
@@ -79,311 +86,537 @@ public class TileTank extends TileBC_Neptune implements ITickable, IDebuggable, 
         return IDS;
     }
 
+    // ---------------------------------------------------------------------
+    // Comparator
+    // ---------------------------------------------------------------------
+
     public int getComparatorLevel() {
         int amount = tank.getFluidAmount();
-        int cap = tank.getCapacity();
-        return amount * 14 / cap + (amount > 0 ? 1 : 0);
+        int capacity = tank.getCapacity();
+
+        if (capacity <= 0 || amount <= 0) {
+            return 0;
+        }
+
+        return amount * 14 / capacity + 1;
     }
 
-    // ITickable
+    // ---------------------------------------------------------------------
+    // Tick
+    // ---------------------------------------------------------------------
 
-    @Override
-    public void update() {
-        smoothedTank.tick(world);
+    /**
+     * Called by the block entity ticker.
+     *
+     * This intentionally does not use @Override because TileBC_Neptune
+     * does not implement a ticking interface.
+     */
+    public void tick() {
+        if (level == null) {
+            return;
+        }
 
-        if (!world.isRemote) {
-            int compLevel = getComparatorLevel();
-            if (compLevel != lastComparatorLevel) {
-                lastComparatorLevel = compLevel;
-                markDirty();
+        smoothedTank.tick(level);
+
+        if (!level.isClientSide) {
+            int comparatorLevel = getComparatorLevel();
+
+            if (comparatorLevel != lastComparatorLevel) {
+                lastComparatorLevel = comparatorLevel;
+                setChanged();
             }
         }
     }
 
-    // TileEntity
+    // ---------------------------------------------------------------------
+    // Placement
+    // ---------------------------------------------------------------------
 
     @Override
-    public void onPlacedBy(EntityLivingBase placer, ItemStack stack) {
+    public void onPlacedBy(LivingEntity placer, ItemStack stack) {
         super.onPlacedBy(placer, stack);
-        if (!placer.world.isRemote) {
-            isPlayerInteracting = true;
+
+        if (level == null || level.isClientSide) {
+            return;
+        }
+
+        isPlayerInteracting = true;
+
+        try {
             balanceTankFluids();
+        } finally {
             isPlayerInteracting = false;
         }
     }
 
-    /** Moves fluids around to their preferred positions. (For gaseous fluids this will move everything as high as
-     * possible, for liquid fluids this will move everything as low as possible.) */
+    // ---------------------------------------------------------------------
+    // Tank balancing
+    // ---------------------------------------------------------------------
+
+    /**
+     * Moves fluids between connected tanks.
+     *
+     * Gaseous fluids are moved toward the top of the tank column.
+     * Other fluids are moved toward the bottom.
+     */
     public void balanceTankFluids() {
-        List<TileTank> tanks = getTanks();
-        FluidStack fluid = null;
+        List<TileTank> tanks = getConnectedTanks();
+
+        FluidStack fluid = FluidStack.EMPTY;
+
         for (TileTank tile : tanks) {
             FluidStack held = tile.tank.getFluid();
-            if (held == null) {
+
+            if (held.isEmpty()) {
                 continue;
             }
-            if (fluid == null) {
-                fluid = held;
+
+            if (fluid.isEmpty()) {
+                fluid = held.copy();
             } else if (!fluid.isFluidEqual(held)) {
                 return;
             }
         }
-        if (fluid == null) {
+
+        if (fluid.isEmpty()) {
             return;
         }
-        if (fluid.getFluid().isGaseous(fluid)) {
+
+        if (fluid.getFluid().getFluidType().isLighterThanAir()) {
             Collections.reverse(tanks);
         }
-        TileTank prev = null;
+
+        TileTank previous = null;
+
         for (TileTank tile : tanks) {
-            if (prev != null) {
-                FluidUtilBC.move(tile.tank, prev.tank);
+            if (previous != null) {
+                moveFluid(tile.tank, previous.tank);
             }
-            prev = tile;
+
+            previous = tile;
         }
     }
 
-    @Override
-    public boolean onActivated(EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY,
-        float hitZ) {
-        int amountBefore = tank.getFluidAmount();
-        isPlayerInteracting = true;
-        boolean didChange = FluidUtilBC.onTankActivated(player, pos, hand, this);
-        isPlayerInteracting = false;
-        if (didChange && !player.world.isRemote && amountBefore < tank.getFluidAmount()) {
-            AdvancementUtil.unlockAdvancement(player, ADVANCEMENT_STORE_FLUIDS);
+    /**
+     * Transfers as much compatible fluid as possible from one tank
+     * into another.
+     */
+    private static void moveFluid(Tank source, Tank destination) {
+        FluidStack current = source.getFluid();
+
+        if (current.isEmpty()) {
+            return;
         }
-        if (!didChange) {
-            if (!world.isRemote) {
-                BCFactoryGuis.TANK.openGUI(player, pos);
-            }
+
+        int accepted = destination.fill(
+                current,
+                IFluidHandler.FluidAction.SIMULATE
+        );
+
+        if (accepted <= 0) {
+            return;
         }
+
+        FluidStack drained = source.drain(
+                accepted,
+                IFluidHandler.FluidAction.SIMULATE
+        );
+
+        if (drained.isEmpty()) {
+            return;
+        }
+
+        int actuallyAccepted = destination.fill(
+                drained,
+                IFluidHandler.FluidAction.EXECUTE
+        );
+
+        if (actuallyAccepted <= 0) {
+            return;
+        }
+
+        source.drain(
+                actuallyAccepted,
+                IFluidHandler.FluidAction.EXECUTE
+        );
+    }
+
+    // ---------------------------------------------------------------------
+    // Tank connections
+    // ---------------------------------------------------------------------
+
+    /**
+     * Tests whether this tank can connect to another tank.
+     */
+    public boolean canConnectTo(
+            TileTank other,
+            Direction direction
+    ) {
         return true;
     }
 
-    // Networking
-
-    @Override
-    public void writePayload(int id, PacketBufferBC buffer, Side side) {
-        super.writePayload(id, buffer, side);
-        if (side == Side.SERVER) {
-            if (id == NET_RENDER_DATA) {
-                writePayload(NET_FLUID_DELTA, buffer, side);
-            } else if (id == NET_FLUID_DELTA) {
-                smoothedTank.writeInit(buffer);
-            } else if (id == NET_GUI_DATA || id == NET_GUI_TICK) {
-                tankManager.writeData(buffer);
-            }
-        }
+    /**
+     * Checks whether two tanks can connect to each other.
+     */
+    public static boolean canTanksConnect(
+            TileTank from,
+            TileTank to,
+            Direction direction
+    ) {
+        return from.canConnectTo(to, direction)
+                && to.canConnectTo(from, direction.getOpposite());
     }
 
-    @Override
-    public void readPayload(int id, PacketBufferBC buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(id, buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            if (id == NET_RENDER_DATA) {
-                readPayload(NET_FLUID_DELTA, buffer, side, ctx);
-                smoothedTank.resetSmoothing(getWorld());
-            } else if (id == NET_FLUID_DELTA) {
-                smoothedTank.handleMessage(getWorld(), buffer);
-            } else if (id == NET_GUI_DATA || id == NET_GUI_TICK) {
-                tankManager.readData(buffer);
-            }
-        }
-    }
+    /**
+     * Gets all vertically connected tanks, ordered from bottom to top.
+     *
+     * This helper is deliberately named getConnectedTanks because
+     * getTanks() is part of Forge's IFluidHandler interface and returns
+     * an integer.
+     */
+    private List<TileTank> getConnectedTanks() {
+        Deque<TileTank> connected = new ArrayDeque<>();
 
-    // IDebuggable
+        connected.add(this);
 
-    @Override
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-        left.add("fluid = " + tank.getDebugString());
-        smoothedTank.getDebugInfo(left, right, side);
-    }
+        TileTank previous = this;
 
-    // Rendering
-
-    @SideOnly(Side.CLIENT)
-    public FluidStackInterp getFluidForRender(float partialTicks) {
-        return smoothedTank.getFluidForRender(partialTicks);
-    }
-
-    // Tank helper methods
-
-    /** Tests to see if this tank can connect to the other one, in the given direction. BuildCraft itself only calls
-     * with {@link EnumFacing#UP} or {@link EnumFacing#DOWN}, however addons are free to call with any of the other 4
-     * non-null faces. (Although an addon calling from other faces must provide some way of transferring fluids around).
-     * 
-     * @param other The other tank.
-     * @param direction The direction that the other tank is, from this tank.
-     * @return True if this can connect, false otherwise. */
-    public boolean canConnectTo(TileTank other, EnumFacing direction) {
-        return true;
-    }
-
-    /** Helper for {@link #canConnectTo(TileTank, EnumFacing)} that only returns true if both tanks can connect to each
-     * other.
-     * 
-     * @param from
-     * @param to
-     * @param direction The direction from the "from" tank, to the "to" tank, such that
-     *            {@link Objects#equals(Object, Object) Objects.equals(}{@link TileTank#getPos()
-     *            from.getPos()}.{@link BlockPos#offset(EnumFacing) offset(direction)}, {@link TileTank#getPos()
-     *            to.getPos()}) returns true.
-     * @return True if both could connect, false otherwise. */
-    public static boolean canTanksConnect(TileTank from, TileTank to, EnumFacing direction) {
-        return from.canConnectTo(to, direction) && to.canConnectTo(from, direction.getOpposite());
-    }
-
-    /** @return A list of all connected tanks around this block, ordered by position from bottom to top. */
-    private List<TileTank> getTanks() {
-        // double-ended queue rather than array list to avoid
-        // the copy operation when we search downwards
-        Deque<TileTank> tanks = new ArrayDeque<>();
-        tanks.add(this);
-        TileTank prevTank = this;
         while (true) {
-            TileEntity tileAbove = prevTank.getNeighbourTile(EnumFacing.UP);
-            if (!(tileAbove instanceof TileTank)) {
+            BlockEntity above =
+                    previous.getNeighbourTile(Direction.UP);
+
+            if (!(above instanceof TileTank tankAbove)) {
                 break;
             }
-            TileTank tankUp = (TileTank) tileAbove;
-            if (tankUp != null && canTanksConnect(prevTank, tankUp, EnumFacing.UP)) {
-                tanks.addLast(tankUp);
-            } else {
+
+            if (!canTanksConnect(
+                    previous,
+                    tankAbove,
+                    Direction.UP
+            )) {
                 break;
             }
-            prevTank = tankUp;
+
+            connected.addLast(tankAbove);
+            previous = tankAbove;
         }
-        prevTank = this;
+
+        previous = this;
+
         while (true) {
-            TileEntity tileBelow = prevTank.getNeighbourTile(EnumFacing.DOWN);
-            if (!(tileBelow instanceof TileTank)) {
+            BlockEntity below =
+                    previous.getNeighbourTile(Direction.DOWN);
+
+            if (!(below instanceof TileTank tankBelow)) {
                 break;
             }
-            TileTank tankBelow = (TileTank) tileBelow;
-            if (tankBelow != null && canTanksConnect(prevTank, tankBelow, EnumFacing.DOWN)) {
-                tanks.addFirst(tankBelow);
-            } else {
+
+            if (!canTanksConnect(
+                    previous,
+                    tankBelow,
+                    Direction.DOWN
+            )) {
                 break;
             }
-            prevTank = tankBelow;
+
+            connected.addFirst(tankBelow);
+            previous = tankBelow;
         }
-        return new ArrayList<>(tanks);
+
+        return new ArrayList<>(connected);
     }
 
-    // IFluidHandler
+    // ---------------------------------------------------------------------
+    // Fluid handler
+    // ---------------------------------------------------------------------
 
     @Override
-    public IFluidTankProperties[] getTankProperties() {
-        List<TileTank> tanks = getTanks();
-        TileTank bottom = tanks.get(0);
-        TileTank top = tanks.get(tanks.size() - 1);
-        FluidStack total = bottom.tank.getFluid();
-        if (total == null) {
-            total = top.tank.getFluid();
-        }
-        int capacity = 0;
-        if (total == null) {
-            for (TileTank t : tanks) {
-                capacity += t.tank.getCapacity();
-            }
-        } else {
-            total = total.copy();
-            total.amount = 0;
-            for (TileTank t : tanks) {
-                FluidStack other = t.tank.getFluid();
-                if (other != null) {
-                    total.amount += other.amount;
-                }
-                capacity += t.tank.getCapacity();
-            }
-        }
-        return new IFluidTankProperties[] { new FluidTankProperties(total, capacity) };
+    public int getTanks() {
+        return 1;
     }
 
     @Override
-    public int fill(FluidStack resource, boolean doFill) {
-        if (resource == null || resource.amount <= 0) {
+    public FluidStack getFluidInTank(int tankIndex) {
+        if (tankIndex != 0) {
+            return FluidStack.EMPTY;
+        }
+
+        FluidStack total = FluidStack.EMPTY;
+
+        for (TileTank tile : getConnectedTanks()) {
+            FluidStack current = tile.tank.getFluid();
+
+            if (current.isEmpty()) {
+                continue;
+            }
+
+            if (total.isEmpty()) {
+                total = current.copy();
+            } else if (total.isFluidEqual(current)) {
+                total.setAmount(
+                        total.getAmount() + current.getAmount()
+                );
+            }
+        }
+
+        return total;
+    }
+
+    @Override
+    public int getTankCapacity(int tankIndex) {
+        if (tankIndex != 0) {
             return 0;
         }
-        int filled = 0;
-        List<TileTank> tanks = getTanks();
-        for (TileTank t : tanks) {
-            FluidStack current = t.tank.getFluid();
-            if (current != null && !current.isFluidEqual(resource)) {
+
+        int capacity = 0;
+
+        for (TileTank tile : getConnectedTanks()) {
+            capacity += tile.tank.getCapacity();
+        }
+
+        return capacity;
+    }
+
+    @Override
+    public boolean isFluidValid(
+            int tankIndex,
+            FluidStack stack
+    ) {
+        if (tankIndex != 0 || stack == null || stack.isEmpty()) {
+            return false;
+        }
+
+        for (TileTank tile : getConnectedTanks()) {
+            FluidStack current = tile.tank.getFluid();
+
+            if (!current.isEmpty()
+                    && !current.isFluidEqual(stack)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    @Override
+    public int fill(
+            FluidStack resource,
+            IFluidHandler.FluidAction action
+    ) {
+        if (resource == null || resource.isEmpty()) {
+            return 0;
+        }
+
+        List<TileTank> tanks = getConnectedTanks();
+
+        for (TileTank tile : tanks) {
+            FluidStack current = tile.tank.getFluid();
+
+            if (!current.isEmpty()
+                    && !current.isFluidEqual(resource)) {
                 return 0;
             }
         }
-        boolean gas = resource.getFluid().isGaseous(resource);
-        if (gas) {
+
+        if (resource.getFluid()
+                .getFluidType()
+                .isLighterThanAir()) {
             Collections.reverse(tanks);
         }
-        resource = resource.copy();
-        for (TileTank t : tanks) {
-            int tankFilled = t.tank.fill(resource, doFill);
-            if (tankFilled > 0) {
-                if (isPlayerInteracting & doFill) {
-                    t.sendNetworkUpdate(NET_RENDER_DATA);
-                }
-                resource.amount -= tankFilled;
-                filled += tankFilled;
-                if (resource.amount == 0) {
-                    break;
-                }
+
+        int remaining = resource.getAmount();
+        int filled = 0;
+
+        for (TileTank tile : tanks) {
+            if (remaining <= 0) {
+                break;
+            }
+
+            FluidStack toFill = resource.copy();
+            toFill.setAmount(remaining);
+
+            int accepted = tile.tank.fill(toFill, action);
+
+            if (accepted <= 0) {
+                continue;
+            }
+
+            remaining -= accepted;
+            filled += accepted;
+
+            if (action == IFluidHandler.FluidAction.EXECUTE
+                    && isPlayerInteracting) {
+                tile.sendNetworkUpdate(NET_RENDER_DATA);
             }
         }
+
         return filled;
     }
 
     @Override
-    public FluidStack drain(int maxDrain, boolean doDrain) {
-        return drain((fluid) -> true, maxDrain, doDrain);
+    public FluidStack drain(
+            int maxDrain,
+            IFluidHandler.FluidAction action
+    ) {
+        return drain(
+                fluid -> true,
+                maxDrain,
+                action == IFluidHandler.FluidAction.EXECUTE
+        );
     }
 
     @Override
-    public FluidStack drain(FluidStack resource, boolean doDrain) {
-        if (resource == null) {
-            return null;
+    public FluidStack drain(
+            FluidStack resource,
+            IFluidHandler.FluidAction action
+    ) {
+        if (resource == null || resource.isEmpty()) {
+            return FluidStack.EMPTY;
         }
-        return drain(resource::isFluidEqual, resource.amount, doDrain);
+
+        return drain(
+                resource::isFluidEqual,
+                resource.getAmount(),
+                action == IFluidHandler.FluidAction.EXECUTE
+        );
     }
 
-    // IFluidHandlerAdv
-
     @Override
-    public FluidStack drain(IFluidFilter filter, int maxDrain, boolean doDrain) {
-        if (maxDrain <= 0) {
-            return null;
+    public FluidStack drain(
+            IFluidFilter filter,
+            int maxDrain,
+            boolean doDrain
+    ) {
+        if (filter == null || maxDrain <= 0) {
+            return FluidStack.EMPTY;
         }
-        List<TileTank> tanks = getTanks();
+
+        List<TileTank> tanks = getConnectedTanks();
+
         boolean gas = false;
+
         for (TileTank tile : tanks) {
-            FluidStack fluid = tile.tank.getFluid();
-            if (fluid != null) {
-                gas = fluid.getFluid().isGaseous(fluid);
+            FluidStack current = tile.tank.getFluid();
+
+            if (!current.isEmpty()) {
+                gas = current.getFluid()
+                        .getFluidType()
+                        .isLighterThanAir();
                 break;
             }
         }
+
         if (!gas) {
             Collections.reverse(tanks);
         }
-        FluidStack total = null;
-        for (TileTank t : tanks) {
-            int realMax = maxDrain - (total == null ? 0 : total.amount);
-            if (realMax <= 0) {
+
+        IFluidHandler.FluidAction action = doDrain
+                ? IFluidHandler.FluidAction.EXECUTE
+                : IFluidHandler.FluidAction.SIMULATE;
+
+        FluidStack total = FluidStack.EMPTY;
+        int remaining = maxDrain;
+
+        for (TileTank tile : tanks) {
+            if (remaining <= 0) {
                 break;
             }
-            FluidStack drained = t.tank.drain(filter, realMax, doDrain);
-            if (drained == null) continue;
-            if (isPlayerInteracting & doDrain) {
-                t.sendNetworkUpdate(NET_RENDER_DATA);
+
+            FluidStack drained = tile.tank.drain(
+                    filter,
+                    remaining,
+                    doDrain
+            );
+
+            if (drained.isEmpty()) {
+                continue;
             }
-            if (total == null) {
+
+            if (total.isEmpty()) {
                 total = drained.copy();
-                total.amount = 0;
+            } else if (total.isFluidEqual(drained)) {
+                total.setAmount(
+                        total.getAmount() + drained.getAmount()
+                );
             }
-            total.amount += drained.amount;
+
+            remaining -= drained.getAmount();
+
+            if (doDrain && isPlayerInteracting) {
+                tile.sendNetworkUpdate(NET_RENDER_DATA);
+            }
         }
+
         return total;
+    }
+
+    // ---------------------------------------------------------------------
+    // Networking
+    // ---------------------------------------------------------------------
+
+    @Override
+    public void writePayload(
+            int id,
+            PacketBufferBC buffer,
+            LogicalSide side
+    ) {
+        super.writePayload(id, buffer, side);
+
+        if (side == LogicalSide.SERVER) {
+            if (id == NET_RENDER_DATA) {
+                writePayload(NET_FLUID_DELTA, buffer, side);
+            } else if (id == NET_FLUID_DELTA) {
+                smoothedTank.writeInit(buffer);
+            }
+        }
+    }
+
+    @Override
+    public void readPayload(
+            int id,
+            PacketBufferBC buffer,
+            LogicalSide side,
+            @Nullable NetworkEvent.Context context
+    ) throws IOException {
+        super.readPayload(id, buffer, side, context);
+
+        if (side == LogicalSide.CLIENT) {
+            if (id == NET_RENDER_DATA) {
+                readPayload(
+                        NET_FLUID_DELTA,
+                        buffer,
+                        side,
+                        context
+                );
+
+                smoothedTank.resetSmoothing(getLevel());
+            } else if (id == NET_FLUID_DELTA) {
+                smoothedTank.handleMessage(getLevel(), buffer);
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Debugging
+    // ---------------------------------------------------------------------
+
+    @Override
+    public void getDebugInfo(
+            List<String> left,
+            List<String> right,
+            Direction side
+    ) {
+        left.add("fluid = " + tank.getDebugString());
+
+        smoothedTank.getDebugInfo(left, right, side);
+    }
+
+    // ---------------------------------------------------------------------
+    // Rendering
+    // ---------------------------------------------------------------------
+
+    @Nullable
+    public FluidStackInterp getFluidForRender(float partialTicks) {
+        return smoothedTank.getFluidForRender(partialTicks);
     }
 }
