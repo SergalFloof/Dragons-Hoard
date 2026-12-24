@@ -1,8 +1,8 @@
 /*    */ package buildcraft.silicon;
 /*    */ 
-/*    */ import buildcraft.api.BCModules;
-/*    */ import buildcraft.api.transport.pipe.PipeApi;
-/*    */ import buildcraft.api.transport.pluggable.PluggableDefinition;
+/*    */ import dragonshoard.api.BCModules;
+/*    */ import dragonshoard.api.transport.pipe.PipeApi;
+/*    */ import dragonshoard.api.transport.pluggable.PluggableDefinition;
 /*    */ import net.minecraft.util.ResourceLocation;
 /*    */ 
 /*    */ 

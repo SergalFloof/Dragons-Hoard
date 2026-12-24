@@ -15,7 +15,7 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-import buildcraft.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
 
 import buildcraft.lib.gui.ContainerPipe;
 import buildcraft.lib.gui.Widget_Neptune;

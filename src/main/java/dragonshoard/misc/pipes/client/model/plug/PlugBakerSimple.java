@@ -1,6 +1,6 @@
 package buildcraft.transport.client.model.plug;
 
-import buildcraft.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.transport.pluggable.PluggableModelKey;
 
 import buildcraft.lib.client.model.MutableQuad;
 

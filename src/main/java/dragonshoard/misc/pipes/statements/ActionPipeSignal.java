@@ -10,10 +10,10 @@ import java.util.Locale;
 
 import net.minecraft.item.EnumDyeColor;
 
-import buildcraft.api.statements.IActionInternal;
-import buildcraft.api.statements.IStatementContainer;
-import buildcraft.api.statements.IStatementParameter;
-import buildcraft.api.transport.IWireEmitter;
+import dragonshoard.api.statements.IActionInternal;
+import dragonshoard.api.statements.IStatementContainer;
+import dragonshoard.api.statements.IStatementParameter;
+import dragonshoard.api.transport.IWireEmitter;
 
 import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
 import buildcraft.lib.misc.ColourUtil;

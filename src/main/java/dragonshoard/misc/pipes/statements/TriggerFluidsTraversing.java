@@ -1,11 +1,11 @@
 package buildcraft.transport.statements;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.api.gates.IGate;
-import buildcraft.api.statements.IStatementContainer;
-import buildcraft.api.statements.IStatementParameter;
-import buildcraft.api.statements.ITriggerInternal;
-import buildcraft.api.transport.pipe.PipeFlow;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.api.gates.IGate;
+import dragonshoard.api.statements.IStatementContainer;
+import dragonshoard.api.statements.IStatementParameter;
+import dragonshoard.api.statements.ITriggerInternal;
+import dragonshoard.api.transport.pipe.PipeFlow;
 
 import buildcraft.lib.misc.LocaleUtil;
 

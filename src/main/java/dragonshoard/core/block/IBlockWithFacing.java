@@ -1,8 +1,7 @@
-package buildcraft.lib.block;
+package dragonshoard.core.block;
 
-import buildcraft.api.blocks.ICustomRotationHandler;
-import buildcraft.lib.misc.RotationUtil;
-
+import dragonshoard.api.blocks.ICustomRotationHandler;
+import dragonshoard.core.util.RotationUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;

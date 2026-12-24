@@ -23,8 +23,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.properties.BuildCraftProperties;
-import buildcraft.api.transport.pipe.ICustomPipeConnection;
+import dragonshoard.api.properties.BuildCraftProperties;
+import dragonshoard.api.transport.pipe.ICustomPipeConnection;
 
 import buildcraft.lib.block.BlockBCTile_Neptune;
 import buildcraft.lib.tile.TileBC_Neptune;

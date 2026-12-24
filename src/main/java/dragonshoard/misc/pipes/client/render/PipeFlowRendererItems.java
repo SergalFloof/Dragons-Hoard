@@ -22,8 +22,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.api.transport.pipe.IPipeFlowRenderer;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
 
 import buildcraft.lib.client.model.ModelUtil;
 import buildcraft.lib.client.model.ModelUtil.UvFaceData;

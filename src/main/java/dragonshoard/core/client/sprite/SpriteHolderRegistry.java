@@ -1,8 +1,8 @@
-package buildcraft.lib.client.sprite;
+package dragonshoard.core.client.sprite;
 
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
-import buildcraft.api.core.render.ISprite;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.core.render.ISprite;
 import buildcraft.lib.client.resource.DataMetadataSection;
 import buildcraft.lib.client.resource.MetadataLoader;
 import buildcraft.lib.misc.SpriteUtil;

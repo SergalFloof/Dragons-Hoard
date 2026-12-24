@@ -1,8 +1,8 @@
 /*    */ package buildcraft.silicon;
 /*    */ 
-/*    */ import buildcraft.api.facades.FacadeAPI;
-/*    */ import buildcraft.api.facades.IFacadeItem;
-/*    */ import buildcraft.api.transport.pluggable.PluggableDefinition;
+/*    */ import dragonshoard.api.facades.FacadeAPI;
+/*    */ import dragonshoard.api.facades.IFacadeItem;
+/*    */ import dragonshoard.api.transport.pluggable.PluggableDefinition;
 /*    */ import buildcraft.lib.item.ItemPluggableSimple;
 /*    */ import buildcraft.lib.registry.RegistrationHelper;
 /*    */ import buildcraft.silicon.item.ItemGateCopier;

@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.config.DetailedConfigOption;
 

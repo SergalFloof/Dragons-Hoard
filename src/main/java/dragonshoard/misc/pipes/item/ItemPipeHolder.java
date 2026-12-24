@@ -27,9 +27,9 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.transport.pipe.IItemPipe;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.pipe.IItemPipe;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.client.render.font.SpecialColourFontRenderer;
 import buildcraft.lib.item.IItemBuildCraft;

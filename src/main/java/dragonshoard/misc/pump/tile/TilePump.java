@@ -37,13 +37,13 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 
-import buildcraft.api.BCModules;
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.core.SafeTimeTracker;
-import buildcraft.api.mj.IMjReceiver;
-import buildcraft.api.mj.MjAPI;
+import dragonshoard.api.BCModules;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.core.SafeTimeTracker;
+import dragonshoard.api.mj.IMjReceiver;
+import dragonshoard.api.mj.MjAPI;
 
 import buildcraft.lib.fluid.Tank;
 import buildcraft.lib.misc.AdvancementUtil;

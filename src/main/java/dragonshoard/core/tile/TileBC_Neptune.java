@@ -1,16 +1,15 @@
 
-package buildcraft.lib.tile;
+package dragonshoard.core.tile;
 
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
-import buildcraft.api.core.IPlayerOwned;
-import buildcraft.lib.cache.CachedChunk;
-import buildcraft.lib.cache.IChunkCache;
-import buildcraft.lib.cache.ITileCache;
-import buildcraft.lib.cache.TileCacheRet;
-import buildcraft.lib.cache.TileCacheType;
-import buildcraft.lib.cap.CapabilityHelper;
-import buildcraft.lib.client.render.DetachedRenderer;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.core.IPlayerOwned;
+import dragonshoard.core.cache.CachedChunk;
+import dragonshoard.core.cache.IChunkCache;
+import dragonshoard.core.cache.ITileCache;
+import dragonshoard.core.cache.TileCacheType;
+import dragonshoard.core.cap.CapabilityHelper;
+
 import buildcraft.lib.debug.BCAdvDebugging;
 import buildcraft.lib.debug.IAdvDebugTarget;
 import buildcraft.lib.delta.DeltaManager;

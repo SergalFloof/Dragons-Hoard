@@ -26,10 +26,10 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.core.IFluidFilter;
-import buildcraft.api.core.IFluidHandlerAdv;
-import buildcraft.api.tiles.IDebuggable;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.core.IFluidFilter;
+import dragonshoard.api.core.IFluidHandlerAdv;
+import dragonshoard.api.tiles.IDebuggable;
 
 import buildcraft.lib.fluid.FluidSmoother;
 import buildcraft.lib.fluid.FluidSmoother.FluidStackInterp;

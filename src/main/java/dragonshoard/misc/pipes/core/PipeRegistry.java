@@ -19,10 +19,10 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 
-import buildcraft.api.core.InvalidInputDataException;
-import buildcraft.api.transport.pipe.IItemPipe;
-import buildcraft.api.transport.pipe.IPipeRegistry;
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.core.InvalidInputDataException;
+import dragonshoard.api.transport.pipe.IItemPipe;
+import dragonshoard.api.transport.pipe.IPipeRegistry;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.registry.RegistrationHelper;
 

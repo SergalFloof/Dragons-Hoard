@@ -5,7 +5,7 @@ import java.util.Map;
 
 import javax.annotation.Nonnull;
 
-import buildcraft.api.mj.MjAPI;
+import dragonshoard.api.mj.MjAPI;
 import dragonshoard.api.pipes.IInjectable;
 import dragonshoard.api.pipes.IStripesRegistry;
 import dragonshoard.api.pipes.pluggable.IPluggableRegistry;

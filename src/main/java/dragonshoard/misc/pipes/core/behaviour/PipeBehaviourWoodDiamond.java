@@ -23,13 +23,13 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.items.IItemHandlerModifiable;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.core.IStackFilter;
-import buildcraft.api.transport.IItemPluggable;
-import buildcraft.api.transport.pipe.IFlowFluid;
-import buildcraft.api.transport.pipe.IFlowItems;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.core.IStackFilter;
+import dragonshoard.api.transport.IItemPluggable;
+import dragonshoard.api.transport.pipe.IFlowFluid;
+import dragonshoard.api.transport.pipe.IFlowItems;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
 
 import buildcraft.lib.inventory.filter.ArrayFluidFilter;
 import buildcraft.lib.inventory.filter.DelegatingItemHandlerFilter;

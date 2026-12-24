@@ -13,9 +13,9 @@ import java.util.Objects;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.item.EnumDyeColor;
 
-import buildcraft.api.transport.pipe.EnumPipeColourType;
-import buildcraft.api.transport.pipe.PipeDefinition;
-import buildcraft.api.transport.pipe.PipeFaceTex;
+import dragonshoard.api.transport.pipe.EnumPipeColourType;
+import dragonshoard.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.pipe.PipeFaceTex;
 
 import buildcraft.lib.client.model.IModelCache;
 import buildcraft.lib.client.model.ModelCache;

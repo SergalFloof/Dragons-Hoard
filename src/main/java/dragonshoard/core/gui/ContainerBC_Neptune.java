@@ -1,7 +1,7 @@
 package buildcraft.lib.gui;
 
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
 import buildcraft.lib.gui.slot.IPhantomSlot;
 import buildcraft.lib.gui.slot.SlotPhantom;
 import buildcraft.lib.misc.StackUtil;

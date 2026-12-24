@@ -15,10 +15,10 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
 
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pluggable.IPluggableStaticBaker;
-import buildcraft.api.transport.pluggable.PipePluggable;
-import buildcraft.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pluggable.IPluggableStaticBaker;
+import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PluggableModelKey;
 
 import buildcraft.lib.client.model.IModelCache;
 import buildcraft.lib.client.model.ModelCache;

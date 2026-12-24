@@ -6,7 +6,7 @@ package buildcraft.core;
 
 import net.minecraft.block.material.Material;
 
-import buildcraft.api.enums.EnumEngineType;
+import dragonshoard.api.enums.EnumEngineType;
 
 import buildcraft.lib.BCLib;
 import buildcraft.lib.registry.RegistrationHelper;

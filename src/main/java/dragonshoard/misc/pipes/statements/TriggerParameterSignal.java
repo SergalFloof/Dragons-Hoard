@@ -23,12 +23,12 @@ import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.api.gates.IGate;
-import buildcraft.api.statements.IStatement;
-import buildcraft.api.statements.IStatementContainer;
-import buildcraft.api.statements.IStatementParameter;
-import buildcraft.api.statements.StatementMouseClick;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.api.gates.IGate;
+import dragonshoard.api.statements.IStatement;
+import dragonshoard.api.statements.IStatementContainer;
+import dragonshoard.api.statements.IStatementParameter;
+import dragonshoard.api.statements.StatementMouseClick;
 
 import buildcraft.lib.misc.ColourUtil;
 import buildcraft.lib.misc.LocaleUtil;

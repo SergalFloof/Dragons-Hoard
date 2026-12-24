@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.api.core.render.ISprite;
+import dragonshoard.api.core.render.ISprite;
 import buildcraft.lib.client.sprite.SpriteAtlas;
 import net.minecraft.client.Minecraft;
 

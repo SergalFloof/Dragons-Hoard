@@ -20,9 +20,9 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pipe.PipeFlow;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pipe.PipeFlow;
 
 import buildcraft.lib.BCLibProxy;
 import buildcraft.lib.misc.MessageUtil;

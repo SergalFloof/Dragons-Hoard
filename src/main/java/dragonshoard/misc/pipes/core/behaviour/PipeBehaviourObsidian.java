@@ -21,18 +21,18 @@ import net.minecraft.util.math.AxisAlignedBB;
 
 import net.minecraftforge.common.capabilities.Capability;
 
-import buildcraft.api.inventory.IItemTransactor;
-import buildcraft.api.mj.IMjConnector;
-import buildcraft.api.mj.IMjRedstoneReceiver;
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.mj.MjCapabilityHelper;
-import buildcraft.api.transport.pipe.IFlowFluid;
-import buildcraft.api.transport.pipe.IFlowItems;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeBehaviour;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-import buildcraft.api.transport.pipe.PipeEventItem;
-import buildcraft.api.transport.pipe.PipeFlow;
+import dragonshoard.api.inventory.IItemTransactor;
+import dragonshoard.api.mj.IMjConnector;
+import dragonshoard.api.mj.IMjRedstoneReceiver;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.mj.MjCapabilityHelper;
+import dragonshoard.api.transport.pipe.IFlowFluid;
+import dragonshoard.api.transport.pipe.IFlowItems;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.transport.pipe.PipeEventHandler;
+import dragonshoard.api.transport.pipe.PipeEventItem;
+import dragonshoard.api.transport.pipe.PipeFlow;
 
 import buildcraft.lib.inventory.ItemTransactorHelper;
 import buildcraft.lib.inventory.filter.StackFilter;

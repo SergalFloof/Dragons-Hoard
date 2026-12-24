@@ -1,7 +1,7 @@
 
 package buildcraft.lib.misc;
 
-import buildcraft.api.core.IBox;
+import dragonshoard.api.core.IBox;
 import buildcraft.lib.misc.data.Box;
 
 import java.util.Collection;

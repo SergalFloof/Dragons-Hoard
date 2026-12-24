@@ -1,12 +1,13 @@
-package buildcraft.lib.client.render.laser;
+
+package dragonshoard.core.client.render.laser;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import buildcraft.lib.misc.data.Box;
+import dragonshoard.core.util.data.Box;
+
 import com.mojang.blaze3d.vertex.BufferBuilder;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -17,15 +18,18 @@ public class LaserBoxRenderer {
 
     private static final double RENDER_SCALE = 0.06230529595015576D;
 
-    public static void renderLaserBoxStatic(Box box, LaserData_BC8.LaserType type, boolean center) {
-        if (box == null || box.min() == null || box.max() == null) {
+    public static void renderLaserBoxStatic(
+            Box box,
+            LaserData_BC8.LaserType type,
+            BufferBuilder buffer,
+            boolean center
+    ) {
+        if (box == null || !box.isInitialized()) {
             return;
         }
 
-        makeLaserBox(box, type, center);
-
-        for (LaserData_BC8 data : box.laserData) {
-            LaserRenderer_BC8.renderLaserStatic(data);
+        for (LaserData_BC8 data : makeLaserBox(box, type, center)) {
+            LaserRenderer_BC8.renderLaserStatic(data, buffer);
         }
     }
 
@@ -35,25 +39,20 @@ public class LaserBoxRenderer {
             BufferBuilder buffer,
             boolean center
     ) {
-        if (box == null || box.min() == null || box.max() == null) {
+        if (box == null || !box.isInitialized()) {
             return;
         }
 
-        makeLaserBox(box, type, center);
-
-        for (LaserData_BC8 data : box.laserData) {
+        for (LaserData_BC8 data : makeLaserBox(box, type, center)) {
             LaserRenderer_BC8.renderLaserDynamic(data, buffer);
         }
     }
 
-    private static void makeLaserBox(Box box, LaserData_BC8.LaserType type, boolean center) {
-        if (box.min().equals(box.lastMin)
-                && box.max().equals(box.lastMax)
-                && box.lastType == type
-                && box.laserData != null) {
-            return;
-        }
-
+    private static List<LaserData_BC8> makeLaserBox(
+            Box box,
+            LaserData_BC8.LaserType type,
+            boolean center
+    ) {
         boolean renderX = !center || box.size().getX() > 1;
         boolean renderY = !center || box.size().getY() > 1;
         boolean renderZ = !center || box.size().getZ() > 1;
@@ -74,14 +73,14 @@ public class LaserBoxRenderer {
 
         Vec3[][][] vecs = new Vec3[2][2][2];
 
-        vecs[0][0][0] = new Vec3(min.x, min.y, min.z);
+        vecs[0][0][0] = min;
         vecs[1][0][0] = new Vec3(max.x, min.y, min.z);
         vecs[0][1][0] = new Vec3(min.x, max.y, min.z);
         vecs[1][1][0] = new Vec3(max.x, max.y, min.z);
         vecs[0][0][1] = new Vec3(min.x, min.y, max.z);
         vecs[1][0][1] = new Vec3(max.x, min.y, max.z);
         vecs[0][1][1] = new Vec3(min.x, max.y, max.z);
-        vecs[1][1][1] = new Vec3(max.x, max.y, max.z);
+        vecs[1][1][1] = max;
 
         if (renderX) {
             datas.add(makeLaser(type, vecs[0][0][0], vecs[1][0][0], Direction.Axis.X));
@@ -131,10 +130,7 @@ public class LaserBoxRenderer {
             }
         }
 
-        box.laserData = datas.toArray(new LaserData_BC8[0]);
-        box.lastMin = box.min();
-        box.lastMax = box.max();
-        box.lastType = type;
+        return datas;
     }
 
     private static LaserData_BC8 makeLaser(
@@ -143,8 +139,13 @@ public class LaserBoxRenderer {
             Vec3 max,
             Direction.Axis axis
     ) {
-        Direction faceForMin = Direction.getFacingFromAxis(Direction.AxisDirection.POSITIVE, axis);
-        Direction faceForMax = Direction.getFacingFromAxis(Direction.AxisDirection.NEGATIVE, axis);
+    	Direction faceForMin = switch (axis) {
+        case X -> Direction.EAST;
+        case Y -> Direction.UP;
+        case Z -> Direction.SOUTH;
+    };
+
+    Direction faceForMax = faceForMin.getOpposite();
 
         Vec3 one = min.add(
                 faceForMin.getStepX() * 0.0625D,

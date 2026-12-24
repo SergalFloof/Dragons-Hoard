@@ -1,7 +1,7 @@
 /*     */ package buildcraft.lib.misc;
 /*     */ 
-/*     */ import buildcraft.api.core.BCLog;
-/*     */ import buildcraft.api.core.render.ISprite;
+/*     */ import dragonshoard.api.core.BCLog;
+/*     */ import dragonshoard.api.core.render.ISprite;
 /*     */ import buildcraft.lib.client.guide.font.IFontRenderer;
 /*     */ import buildcraft.lib.client.render.fluid.FluidRenderer;
 /*     */ import buildcraft.lib.client.sprite.SpriteNineSliced;

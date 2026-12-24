@@ -29,10 +29,10 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumFacing.Axis;
 import net.minecraft.world.World;
 
-import buildcraft.api.transport.pipe.EnumPipeColourType;
-import buildcraft.api.transport.pipe.IItemPipe;
-import buildcraft.api.transport.pipe.PipeDefinition;
-import buildcraft.api.transport.pipe.PipeFaceTex;
+import dragonshoard.api.transport.pipe.EnumPipeColourType;
+import dragonshoard.api.transport.pipe.IItemPipe;
+import dragonshoard.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.pipe.PipeFaceTex;
 
 import buildcraft.lib.client.model.ModelItemSimple;
 import buildcraft.lib.client.model.ModelUtil;

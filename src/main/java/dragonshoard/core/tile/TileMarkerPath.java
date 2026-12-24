@@ -1,35 +1,48 @@
-/* Copyright (c) 2016 SpaceToad and the BuildCraft team
- * 
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-package buildcraft.core.tile;
+package dragonshoard.core.tile;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
 
-import net.minecraft.util.math.BlockPos;
+import dragonshoard.api.core.IPathProvider;
+import dragonshoard.core.marker.PathCache;
+import dragonshoard.core.marker.PathConnection;
 
-import buildcraft.api.core.IPathProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 
-import buildcraft.lib.tile.TileMarker;
+public class TileMarkerPath extends TileMarker<PathConnection>
+        implements IPathProvider {
 
-import buildcraft.core.marker.PathCache;
-import buildcraft.core.marker.PathConnection;
-
-public class TileMarkerPath extends TileMarker<PathConnection> implements IPathProvider {
+    public TileMarkerPath(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
+    }
 
     @Override
-    public ImmutableList<BlockPos> getPath() {
+    public List<BlockPos> getPath() {
         PathConnection connection = getCurrentConnection();
+
         if (connection == null) {
-            return ImmutableList.of();
+            return List.of();
         }
+
         return connection.getMarkerPositions();
     }
 
     @Override
     public void removeFromWorld() {
+        Level level = getLevel();
+
+        if (level == null || level.isClientSide) {
+            return;
+        }
+
         for (BlockPos pos : getPath()) {
-            world.destroyBlock(pos, true);
+            level.destroyBlock(pos, true);
         }
     }
 
@@ -40,18 +53,18 @@ public class TileMarkerPath extends TileMarker<PathConnection> implements IPathP
 
     @Override
     public boolean isActiveForRender() {
-        PathConnection connection = getCurrentConnection();
-        return connection != null;
+        return getCurrentConnection() != null;
     }
 
     public void reverseDirection() {
-        if (world.isRemote) {
+        if (getLevel() == null || getLevel().isClientSide) {
             return;
         }
+
         PathConnection connection = getCurrentConnection();
-        if (connection == null) {
-            return;
+
+        if (connection != null) {
+            connection.reverseDirection();
         }
-        connection.reverseDirection();
     }
 }

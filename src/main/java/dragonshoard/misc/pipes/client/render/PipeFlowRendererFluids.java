@@ -27,9 +27,9 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.transport.pipe.IPipeFlowRenderer;
-import buildcraft.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
+import dragonshoard.api.transport.pipe.IPipeHolder;
 
 import buildcraft.lib.client.render.fluid.FluidRenderer;
 import buildcraft.lib.client.render.fluid.FluidSpriteType;

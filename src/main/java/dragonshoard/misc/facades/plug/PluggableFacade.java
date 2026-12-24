@@ -1,14 +1,14 @@
 
 package dragonshoard.misc.facades.plug;
 
-import buildcraft.api.BCModules;
+import dragonshoard.api.BCModules;
 import dragonshoard.api.facades.FacadeType;
 import dragonshoard.api.facades.IFacade;
 import dragonshoard.api.facades.IFacadePhasedState;
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pluggable.PipePluggable;
-import buildcraft.api.transport.pluggable.PluggableDefinition;
-import buildcraft.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PluggableDefinition;
+import dragonshoard.api.transport.pluggable.PluggableModelKey;
 import buildcraft.lib.misc.MathUtil;
 import buildcraft.lib.net.PacketBufferBC;
 import buildcraft.silicon.BCSiliconItems;

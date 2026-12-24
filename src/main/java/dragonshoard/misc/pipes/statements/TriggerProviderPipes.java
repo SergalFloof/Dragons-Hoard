@@ -14,14 +14,14 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 
-import buildcraft.api.gates.IGate;
-import buildcraft.api.statements.IStatementContainer;
-import buildcraft.api.statements.ITriggerExternal;
-import buildcraft.api.statements.ITriggerInternal;
-import buildcraft.api.statements.ITriggerInternalSided;
-import buildcraft.api.statements.ITriggerProvider;
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pipe.PipeEventStatement;
+import dragonshoard.api.gates.IGate;
+import dragonshoard.api.statements.IStatementContainer;
+import dragonshoard.api.statements.ITriggerExternal;
+import dragonshoard.api.statements.ITriggerInternal;
+import dragonshoard.api.statements.ITriggerInternalSided;
+import dragonshoard.api.statements.ITriggerProvider;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pipe.PipeEventStatement;
 
 import buildcraft.lib.misc.ColourUtil;
 

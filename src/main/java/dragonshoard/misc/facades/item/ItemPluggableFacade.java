@@ -8,9 +8,9 @@ import dragonshoard.misc.facades.plug.FacadeBlockStateInfo;
 import dragonshoard.misc.facades.plug.FacadeInstance;
 import dragonshoard.misc.facades.plug.FacadeStateManager;
 import dragonshoard.misc.facades.plug.PluggableFacade;
-import buildcraft.api.transport.IItemPluggable;
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.IItemPluggable;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pluggable.PipePluggable;
 import buildcraft.lib.item.ItemBC_Neptune;
 import buildcraft.silicon.BCSiliconPlugs;
 

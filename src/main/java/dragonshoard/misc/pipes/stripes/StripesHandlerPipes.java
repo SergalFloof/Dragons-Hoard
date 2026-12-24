@@ -12,11 +12,11 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import buildcraft.api.transport.IStripesActivator;
-import buildcraft.api.transport.IStripesHandlerItem;
-import buildcraft.api.transport.pipe.IItemPipe;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.IStripesActivator;
+import dragonshoard.api.transport.IStripesHandlerItem;
+import dragonshoard.api.transport.pipe.IItemPipe;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 public class StripesHandlerPipes implements IStripesHandlerItem {
 

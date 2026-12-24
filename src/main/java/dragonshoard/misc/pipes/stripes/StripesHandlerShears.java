@@ -21,8 +21,8 @@ import net.minecraft.world.World;
 
 import net.minecraftforge.common.IShearable;
 
-import buildcraft.api.transport.IStripesActivator;
-import buildcraft.api.transport.IStripesHandlerItem;
+import dragonshoard.api.transport.IStripesActivator;
+import dragonshoard.api.transport.IStripesHandlerItem;
 
 public enum StripesHandlerShears implements IStripesHandlerItem {
     INSTANCE;

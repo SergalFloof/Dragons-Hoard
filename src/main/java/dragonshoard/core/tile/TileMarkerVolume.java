@@ -1,53 +1,51 @@
-/* Copyright (c) 2016 SpaceToad and the BuildCraft team
- * 
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-package buildcraft.core.tile;
+package dragonshoard.core.tile;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.Nonnull;
+import dragonshoard.api.tiles.ITileAreaProvider;
+import dragonshoard.core.marker.VolumeCache;
+import dragonshoard.core.marker.VolumeConnection;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.util.PositionUtil;
+import dragonshoard.core.util.data.Box;
+import dragonshoard.core.util.data.IdAllocator;
 
-import com.google.common.collect.ImmutableList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.network.NetworkEvent;
 
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+public class TileMarkerVolume extends TileMarker<VolumeConnection>
+        implements ITileAreaProvider {
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.tiles.ITileAreaProvider;
-import buildcraft.api.tiles.TilesAPI;
+    public static final IdAllocator IDS =
+            TileBC_Neptune.IDS.makeChild("marker_volume");
 
-import buildcraft.lib.marker.MarkerSubCache;
-import buildcraft.lib.misc.PositionUtil;
-import buildcraft.lib.misc.data.Box;
-import buildcraft.lib.misc.data.IdAllocator;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.tile.TileBC_Neptune;
-import buildcraft.lib.tile.TileMarker;
+    public static final int NET_SIGNALS_ON =
+            IDS.allocId("SIGNALS_ON");
 
-import buildcraft.core.BCCoreConfig;
-import buildcraft.core.marker.VolumeCache;
-import buildcraft.core.marker.VolumeConnection;
-
-public class TileMarkerVolume extends TileMarker<VolumeConnection> implements ITileAreaProvider {
-    public static final IdAllocator IDS = TileBC_Neptune.IDS.makeChild("marker_volume");
-    public static final int NET_SIGNALS_ON = IDS.allocId("SIGNALS_ON");
-    public static final int NET_SIGNALS_OFF = IDS.allocId("SIGNALS_OFF");
+    public static final int NET_SIGNALS_OFF =
+            IDS.allocId("SIGNALS_OFF");
 
     private boolean showSignals = false;
 
-    public TileMarkerVolume() {
-        caps.addCapabilityInstance(TilesAPI.CAP_TILE_AREA_PROVIDER, this, EnumPipePart.VALUES);
+    public TileMarkerVolume(
+            BlockEntityType<?> type,
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(type, pos, state);
     }
 
     @Override
@@ -70,96 +68,122 @@ public class TileMarkerVolume extends TileMarker<VolumeConnection> implements IT
     }
 
     @Override
-    public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-        super.writeToNBT(nbt);
-        nbt.setBoolean("showSignals", showSignals);
-        return nbt;
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        showSignals = tag.getBoolean("showSignals");
     }
 
     @Override
-    public void readFromNBT(NBTTagCompound nbt) {
-        super.readFromNBT(nbt);
-        showSignals = nbt.getBoolean("showSignals");
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.putBoolean("showSignals", showSignals);
     }
 
     public void switchSignals() {
-        if (!world.isRemote) {
-            showSignals = !showSignals;
-            markDirty();
-            sendNetworkUpdate(showSignals ? NET_SIGNALS_ON : NET_SIGNALS_OFF);
+        if (level == null || level.isClientSide) {
+            return;
         }
+
+        showSignals = !showSignals;
+        setChanged();
+
+        sendNetworkUpdate(
+                showSignals ? NET_SIGNALS_ON : NET_SIGNALS_OFF
+        );
     }
 
     private void readNewSignalState(boolean shouldShow) {
         boolean before = isActiveForRender();
         showSignals = shouldShow;
+
         if (before != isActiveForRender()) {
             redrawBlock();
         }
     }
 
     @Override
-    public void writePayload(int id, PacketBufferBC buffer, Side side) {
+    public void writePayload(
+            int id,
+            PacketBufferBC buffer,
+            LogicalSide side
+    ) {
         super.writePayload(id, buffer, side);
-        if (side == Side.SERVER) {
-            if (id == NET_RENDER_DATA) {
-                buffer.writeBoolean(showSignals);
-            }
+
+        if (side == LogicalSide.SERVER && id == NET_RENDER_DATA) {
+            buffer.writeBoolean(showSignals);
         }
     }
 
     @Override
-    public void readPayload(int id, PacketBufferBC buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(id, buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            if (id == NET_SIGNALS_ON) {
-                readNewSignalState(true);
-            } else if (id == NET_SIGNALS_OFF) {
-                readNewSignalState(false);
-            } else if (id == NET_RENDER_DATA) {
-                readNewSignalState(buffer.readBoolean());
-            }
+    public void readPayload(
+            int id,
+            PacketBufferBC buffer,
+            LogicalSide side,
+            NetworkEvent.Context context
+    ) throws IOException {
+        super.readPayload(id, buffer, side, context);
+
+        if (side != LogicalSide.CLIENT) {
+            return;
+        }
+
+        if (id == NET_SIGNALS_ON) {
+            readNewSignalState(true);
+        } else if (id == NET_SIGNALS_OFF) {
+            readNewSignalState(false);
+        } else if (id == NET_RENDER_DATA) {
+            readNewSignalState(buffer.readBoolean());
         }
     }
 
-    @Nonnull
     @Override
-    @SideOnly(Side.CLIENT)
-    public AxisAlignedBB getRenderBoundingBox() {
-        return INFINITE_EXTENT_AABB;
+    public AABB getRenderBoundingBox() {
+        BlockPos pos = getBlockPos();
+
+        return new AABB(
+                pos.getX() - 256,
+                pos.getY() - 256,
+                pos.getZ() - 256,
+                pos.getX() + 257,
+                pos.getY() + 257,
+                pos.getZ() + 257
+        );
     }
 
-    @Override
-    @SideOnly(Side.CLIENT)
-    public double getMaxRenderDistanceSquared() {
-        return BCCoreConfig.markerMaxDistance * 4 * BCCoreConfig.markerMaxDistance;
-    }
+    public void onManualConnectionAttempt(Player player) {
+        MarkerSubCache<VolumeConnection> cache = getLocalCache();
 
-    public void onManualConnectionAttempt(EntityPlayer player) {
-        MarkerSubCache<VolumeConnection> cache = this.getLocalCache();
-        for (BlockPos other : cache.getValidConnections(getPos())) {
-            cache.tryConnect(getPos(), other);
+        for (BlockPos other : cache.getValidConnections(getBlockPos())) {
+            cache.tryConnect(getBlockPos(), other);
         }
-        VolumeConnection c = getCurrentConnection();
-        if (c != null) {
-            for (BlockPos corner : PositionUtil.getCorners(c.getBox().min(), c.getBox().max())) {
-                if (!c.getMarkerPositions().contains(corner) && cache.hasLoadedOrUnloadedMarker(corner)) {
-                    c.addMarker(corner);
+
+        VolumeConnection connection = getCurrentConnection();
+
+        if (connection != null) {
+            for (BlockPos corner : PositionUtil.getCorners(
+                    connection.getBox().min(),
+                    connection.getBox().max()
+            )) {
+                if (!connection.getMarkerPositions().contains(corner)
+                        && cache.hasLoadedOrUnloadedMarker(corner)) {
+                    connection.addMarker(corner);
                 }
             }
         }
     }
 
     @Override
-    public void onPlacedBy(EntityLivingBase placer, ItemStack stack) {
+    public void onPlacedBy(LivingEntity placer, ItemStack stack) {
         super.onPlacedBy(placer, stack);
-        // Check if we are the corner of an existing box
-        MarkerSubCache<VolumeConnection> cache = this.getLocalCache();
-        for (BlockPos other : cache.getValidConnections(getPos())) {
-            VolumeConnection c = cache.getConnection(other);
-            if (c != null && c.getBox().isCorner(pos)) {
-                if (c.addMarker(pos)) {
-                    // In theory we can't be the corner for multiple boxes
+
+        MarkerSubCache<VolumeConnection> cache = getLocalCache();
+
+        for (BlockPos other : cache.getValidConnections(getBlockPos())) {
+            VolumeConnection connection = cache.getConnection(other);
+
+            if (connection != null
+                    && connection.getBox().isCorner(getBlockPos())) {
+                if (connection.addMarker(getBlockPos())) {
                     break;
                 }
             }
@@ -167,57 +191,79 @@ public class TileMarkerVolume extends TileMarker<VolumeConnection> implements IT
     }
 
     @Override
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
+    public void getDebugInfo(
+            List<String> left,
+            List<String> right,
+            Direction side
+    ) {
         super.getDebugInfo(left, right, side);
+
         left.add("Min = " + min());
         left.add("Max = " + max());
         left.add("Signals = " + showSignals);
     }
 
-    // ITileAreaProvider
-
     @Override
     public BlockPos min() {
         VolumeConnection connection = getCurrentConnection();
-        return connection == null ? getPos() : connection.getBox().min();
+
+        return connection == null
+                ? getBlockPos()
+                : connection.getBox().min();
     }
 
     @Override
     public BlockPos max() {
         VolumeConnection connection = getCurrentConnection();
-        return connection == null ? getPos() : connection.getBox().max();
+
+        return connection == null
+                ? getBlockPos()
+                : connection.getBox().max();
     }
 
     @Override
     public void removeFromWorld() {
-        if (world.isRemote) {
+        if (level == null || level.isClientSide) {
             return;
         }
+
         VolumeConnection connection = getCurrentConnection();
-        if (connection != null) {
-            // Copy the list over because the iterator doesn't like it if you change the connection while using it
-            List<BlockPos> allPositions = ImmutableList.copyOf(connection.getMarkerPositions());
-            for (BlockPos p : allPositions) {
-                world.destroyBlock(p, true);
-            }
+
+        if (connection == null) {
+            return;
+        }
+
+        List<BlockPos> positions =
+                new ArrayList<>(connection.getMarkerPositions());
+
+        for (BlockPos markerPos : positions) {
+            level.destroyBlock(markerPos, true);
         }
     }
 
     @Override
     public boolean isValidFromLocation(BlockPos pos) {
         VolumeConnection connection = getCurrentConnection();
+
         if (connection == null) {
             return false;
         }
+
         Box box = connection.getBox();
+
         if (box.contains(pos)) {
             return false;
         }
-        for (BlockPos p : PositionUtil.getCorners(box.min(), box.max())) {
-            if (PositionUtil.isNextTo(p, pos)) {
+
+        for (BlockPos corner : PositionUtil.getCorners(
+                box.min(),
+                box.max()
+        )) {
+            if (PositionUtil.isNextTo(corner, pos)) {
                 return true;
             }
         }
+
         return false;
     }
 }

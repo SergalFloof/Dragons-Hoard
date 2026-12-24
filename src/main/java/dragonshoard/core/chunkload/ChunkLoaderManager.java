@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 import buildcraft.lib.BCLibConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

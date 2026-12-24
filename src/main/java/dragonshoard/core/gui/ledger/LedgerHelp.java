@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.ledger;
 
-import buildcraft.api.core.render.ISprite;
+import dragonshoard.api.core.render.ISprite;
 import buildcraft.lib.BCLibSprites;
 import buildcraft.lib.client.sprite.SpriteNineSliced;
 import buildcraft.lib.gui.BuildCraftGui;

@@ -13,12 +13,12 @@ import net.minecraft.util.EnumFacing;
 
 import net.minecraftforge.client.model.animation.FastTESR;
 
-import buildcraft.api.transport.pipe.IPipeBehaviourRenderer;
-import buildcraft.api.transport.pipe.IPipeFlowRenderer;
-import buildcraft.api.transport.pipe.PipeBehaviour;
-import buildcraft.api.transport.pipe.PipeFlow;
-import buildcraft.api.transport.pluggable.IPlugDynamicRenderer;
-import buildcraft.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pipe.IPipeBehaviourRenderer;
+import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.transport.pipe.PipeFlow;
+import dragonshoard.api.transport.pluggable.IPlugDynamicRenderer;
+import dragonshoard.api.transport.pluggable.PipePluggable;
 
 import buildcraft.transport.client.PipeRegistryClient;
 import buildcraft.transport.pipe.Pipe;

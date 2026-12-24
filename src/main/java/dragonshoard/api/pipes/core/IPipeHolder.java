@@ -4,7 +4,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import dragonshoard.api.statements.containers.IRedstoneStatementContainer;
-//import buildcraft.api.transport.IWireManager;
+//import dragonshoard.api.transport.IWireManager;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
 
 import com.mojang.authlib.GameProfile;

@@ -22,13 +22,13 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.mj.IMjReceiver;
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.mj.MjBattery;
-import buildcraft.api.mj.MjCapabilityHelper;
-import buildcraft.api.tiles.IDebuggable;
-import buildcraft.api.tiles.TilesAPI;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.mj.IMjReceiver;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.mj.MjBattery;
+import dragonshoard.api.mj.MjCapabilityHelper;
+import dragonshoard.api.tiles.IDebuggable;
+import dragonshoard.api.tiles.TilesAPI;
 
 import buildcraft.lib.migrate.BCVersion;
 import buildcraft.lib.misc.LocaleUtil;

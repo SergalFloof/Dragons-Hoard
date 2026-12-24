@@ -1,7 +1,7 @@
 package buildcraft.lib.inventory;
 
-import buildcraft.api.core.IStackFilter;
-import buildcraft.api.inventory.IItemTransactor;
+import dragonshoard.api.core.IStackFilter;
+import dragonshoard.api.inventory.IItemTransactor;
 
 import javax.annotation.Nonnull;
 

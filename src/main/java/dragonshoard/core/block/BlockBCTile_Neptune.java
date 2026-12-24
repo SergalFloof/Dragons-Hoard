@@ -1,9 +1,8 @@
-package buildcraft.lib.block;
+package dragonshoard.core.block;
 
 import javax.annotation.Nullable;
 
-import buildcraft.lib.tile.TileBC_Neptune;
-
+import dragonshoard.core.tile.TileBC_Neptune;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;

@@ -1,4 +1,4 @@
-package buildcraft.lib.net.cache;
+package dragonshoard.core.network.cache;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -6,10 +6,10 @@ import java.util.LinkedList;
 import java.util.Queue;
 import java.util.function.Supplier;
 
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
-import buildcraft.lib.net.MessageManager;
-import buildcraft.lib.net.PacketBufferBC;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.core.network.MessageManager;
+import dragonshoard.core.network.PacketBufferBC;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;

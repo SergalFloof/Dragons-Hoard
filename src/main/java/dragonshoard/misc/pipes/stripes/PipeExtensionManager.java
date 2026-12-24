@@ -36,17 +36,17 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent.Phase;
 import net.minecraftforge.fml.relauncher.Side;
 
-import buildcraft.api.core.BCLog;
-import buildcraft.api.core.BuildCraftAPI;
-import buildcraft.api.transport.IStripesActivator;
-import buildcraft.api.transport.IWireManager;
-import buildcraft.api.transport.pipe.IItemPipe;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.IPipeExtensionManager;
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeBehaviour;
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.core.BuildCraftAPI;
+import dragonshoard.api.transport.IStripesActivator;
+import dragonshoard.api.transport.IWireManager;
+import dragonshoard.api.transport.pipe.IItemPipe;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.IPipeExtensionManager;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.misc.BlockUtil;
 import buildcraft.lib.misc.CapUtil;

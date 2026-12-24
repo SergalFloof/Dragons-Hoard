@@ -16,12 +16,12 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 
-import buildcraft.api.core.BCLog;
-import buildcraft.api.core.InvalidInputDataException;
-import buildcraft.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pluggable.PipePluggable;
-import buildcraft.api.transport.pluggable.PluggableDefinition;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.core.InvalidInputDataException;
+import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PluggableDefinition;
 
 import buildcraft.lib.misc.data.IdAllocator;
 import buildcraft.lib.net.PacketBufferBC;

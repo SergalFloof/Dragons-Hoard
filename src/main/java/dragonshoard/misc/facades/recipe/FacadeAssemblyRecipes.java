@@ -1,9 +1,9 @@
 /*     */ package dragonshoard.misc.facades.recipe;
 /*     */ 
-/*     */ import buildcraft.api.BCItems;
-/*     */ import buildcraft.api.mj.MjAPI;
-/*     */ import buildcraft.api.recipes.AssemblyRecipe;
-/*     */ import buildcraft.api.recipes.IngredientStack;
+/*     */ import dragonshoard.api.BCItems;
+/*     */ import dragonshoard.api.mj.MjAPI;
+/*     */ import dragonshoard.api.recipes.AssemblyRecipe;
+/*     */ import dragonshoard.api.recipes.IngredientStack;
 /*     */ import buildcraft.lib.misc.ItemStackKey;
 /*     */ import buildcraft.lib.misc.StackUtil;
 /*     */ import buildcraft.lib.recipe.ChangingItemStack;

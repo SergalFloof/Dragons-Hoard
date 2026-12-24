@@ -1,10 +1,10 @@
 
-package buildcraft.lib.client.render.laser;
+package dragonshoard.core.client.render.laser;
 
 import java.util.Objects;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.lib.client.sprite.SpriteHolderRegistry;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry;
 import net.minecraft.world.phys.Vec3;
 
 public class LaserData_BC8 {

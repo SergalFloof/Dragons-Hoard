@@ -1,11 +1,11 @@
-package buildcraft.lib.tile;
+package dragonshoard.core.tile;
 
 import java.util.List;
 
-import buildcraft.api.tiles.IDebuggable;
-import buildcraft.lib.marker.MarkerCache;
-import buildcraft.lib.marker.MarkerConnection;
-import buildcraft.lib.marker.MarkerSubCache;
+import dragonshoard.api.tiles.IDebuggable;
+import dragonshoard.core.marker.MarkerCache;
+import dragonshoard.core.marker.MarkerConnection;
+import dragonshoard.core.marker.MarkerSubCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;

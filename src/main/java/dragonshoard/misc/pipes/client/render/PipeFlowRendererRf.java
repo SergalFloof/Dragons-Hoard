@@ -17,8 +17,8 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.transport.pipe.IPipeFlowRenderer;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
 
 import buildcraft.lib.client.model.ModelUtil;
 import buildcraft.lib.client.model.ModelUtil.UvFaceData;

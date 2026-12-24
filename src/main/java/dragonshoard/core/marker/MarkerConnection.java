@@ -1,4 +1,4 @@
-package buildcraft.lib.marker;
+package dragonshoard.core.marker;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -8,7 +8,7 @@ import java.util.Set;
 
 import javax.annotation.Nullable;
 
-import buildcraft.lib.tile.TileMarker;
+import dragonshoard.core.tile.TileMarker;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 

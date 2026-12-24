@@ -9,17 +9,17 @@ package buildcraft.transport.client;
 import java.util.HashMap;
 import java.util.Map;
 
-import buildcraft.api.transport.pipe.IPipeBehaviourBaker;
-import buildcraft.api.transport.pipe.IPipeBehaviourRenderer;
-import buildcraft.api.transport.pipe.IPipeFlowBaker;
-import buildcraft.api.transport.pipe.IPipeFlowRenderer;
-import buildcraft.api.transport.pipe.PipeApiClient.IClientRegistry;
-import buildcraft.api.transport.pipe.PipeBehaviour;
-import buildcraft.api.transport.pipe.PipeFlow;
-import buildcraft.api.transport.pluggable.IPlugDynamicRenderer;
-import buildcraft.api.transport.pluggable.IPluggableStaticBaker;
-import buildcraft.api.transport.pluggable.PipePluggable;
-import buildcraft.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.transport.pipe.IPipeBehaviourBaker;
+import dragonshoard.api.transport.pipe.IPipeBehaviourRenderer;
+import dragonshoard.api.transport.pipe.IPipeFlowBaker;
+import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
+import dragonshoard.api.transport.pipe.PipeApiClient.IClientRegistry;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.transport.pipe.PipeFlow;
+import dragonshoard.api.transport.pluggable.IPlugDynamicRenderer;
+import dragonshoard.api.transport.pluggable.IPluggableStaticBaker;
+import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PluggableModelKey;
 
 public enum PipeRegistryClient implements IClientRegistry {
     INSTANCE;

@@ -1,7 +1,7 @@
 package buildcraft.lib.gui.ledger;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.api.enums.EnumPowerStage;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.api.enums.EnumPowerStage;
 import buildcraft.lib.BCLibSprites;
 import buildcraft.lib.engine.IEngineLikeForLedger;
 import buildcraft.lib.gui.BuildCraftGui;

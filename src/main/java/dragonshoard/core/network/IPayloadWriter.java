@@ -1,4 +1,4 @@
-package buildcraft.lib.net;
+package dragonshoard.core.network;
 
 @FunctionalInterface
 public interface IPayloadWriter {

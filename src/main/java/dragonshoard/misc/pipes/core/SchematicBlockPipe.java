@@ -21,11 +21,11 @@ import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import buildcraft.api.core.InvalidInputDataException;
-import buildcraft.api.schematics.ISchematicBlock;
-import buildcraft.api.schematics.SchematicBlockContext;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.core.InvalidInputDataException;
+import dragonshoard.api.schematics.ISchematicBlock;
+import dragonshoard.api.schematics.SchematicBlockContext;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.misc.NBTUtilBC;
 

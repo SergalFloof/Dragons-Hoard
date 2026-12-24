@@ -1,8 +1,8 @@
 
 package dragonshoard.core.util;
 
-import buildcraft.api.core.BCLog;
-import buildcraft.api.mj.MjAPI;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.mj.MjAPI;
 import buildcraft.lib.BCLibConfig;
 
 import java.text.NumberFormat;

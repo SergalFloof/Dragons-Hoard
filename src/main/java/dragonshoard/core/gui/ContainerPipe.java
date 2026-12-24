@@ -1,6 +1,6 @@
 package buildcraft.lib.gui;
 
-import buildcraft.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pipe.IPipeHolder;
 import net.minecraft.entity.player.EntityPlayer;
 
 public abstract class ContainerPipe

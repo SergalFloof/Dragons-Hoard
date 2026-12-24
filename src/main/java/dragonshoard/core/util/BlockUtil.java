@@ -1,8 +1,8 @@
 
 package dragonshoard.core.util;
 
-import buildcraft.api.core.BuildCraftAPI;
-import buildcraft.api.mj.MjAPI;
+import dragonshoard.api.core.BuildCraftAPI;
+import dragonshoard.api.mj.MjAPI;
 import buildcraft.core.BCCoreConfig;
 import buildcraft.lib.BCLibConfig;
 import buildcraft.lib.compat.CompatManager;

@@ -15,10 +15,10 @@ import net.minecraft.util.math.RayTraceResult;
 
 import net.minecraftforge.items.IItemHandlerModifiable;
 
-import buildcraft.api.BCModules;
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.BCModules;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
 
 import buildcraft.lib.misc.AdvancementUtil;
 import buildcraft.lib.tile.item.ItemHandlerSimple;

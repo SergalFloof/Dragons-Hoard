@@ -29,16 +29,16 @@ import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fml.relauncher.Side;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.tiles.IDebuggable;
-import buildcraft.api.transport.pipe.IFlowRedstoneFlux;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.IPipe.ConnectedType;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeApi.RedstoneFluxTransferInfo;
-import buildcraft.api.transport.pipe.PipeEventRedstoneFlux;
-import buildcraft.api.transport.pipe.PipeFlow;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.tiles.IDebuggable;
+import dragonshoard.api.transport.pipe.IFlowRedstoneFlux;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.IPipe.ConnectedType;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeApi.RedstoneFluxTransferInfo;
+import dragonshoard.api.transport.pipe.PipeEventRedstoneFlux;
+import dragonshoard.api.transport.pipe.PipeFlow;
 
 import buildcraft.lib.misc.VecUtil;
 import buildcraft.lib.misc.data.AverageInt;

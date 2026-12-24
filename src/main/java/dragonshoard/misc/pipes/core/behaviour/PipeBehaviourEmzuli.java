@@ -24,13 +24,13 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.core.IStackFilter;
-import buildcraft.api.transport.pipe.IFlowItems;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import buildcraft.api.transport.pipe.PipeEventActionActivate;
-import buildcraft.api.transport.pipe.PipeEventStatement;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.core.IStackFilter;
+import dragonshoard.api.transport.pipe.IFlowItems;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.transport.pipe.PipeEventActionActivate;
+import dragonshoard.api.transport.pipe.PipeEventStatement;
 
 import buildcraft.lib.misc.EntityUtil;
 import buildcraft.lib.misc.MessageUtil;

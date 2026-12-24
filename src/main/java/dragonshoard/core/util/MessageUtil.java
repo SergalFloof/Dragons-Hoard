@@ -1,7 +1,7 @@
 
 package buildcraft.lib.misc;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 import buildcraft.lib.misc.data.DelayedList;
 import buildcraft.lib.net.MessageManager;
 import buildcraft.lib.net.PacketBufferBC;

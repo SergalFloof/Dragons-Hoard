@@ -60,16 +60,16 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.blocks.ICustomPaintHandler;
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.transport.EnumWirePart;
-import buildcraft.api.transport.IItemPluggable;
-import buildcraft.api.transport.WireNode;
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeDefinition;
-import buildcraft.api.transport.pluggable.PipePluggable;
-import buildcraft.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.blocks.ICustomPaintHandler;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.transport.EnumWirePart;
+import dragonshoard.api.transport.IItemPluggable;
+import dragonshoard.api.transport.WireNode;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PluggableModelKey;
 
 import buildcraft.lib.block.BlockBCTile_Neptune;
 import buildcraft.lib.misc.AdvancementUtil;

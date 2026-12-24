@@ -1,7 +1,7 @@
-package buildcraft.lib;
+package dragonshoard.core.client.sprite;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.lib.client.sprite.SpriteHolderRegistry;
+import dragonshoard.api.core.render.ISprite;
+
 
 public class BCLibSprites
 {

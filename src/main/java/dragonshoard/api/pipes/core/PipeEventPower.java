@@ -1,6 +1,6 @@
 package dragonshoard.api.pipes.core;
 
-import buildcraft.api.mj.MjAPI;
+import dragonshoard.api.mj.MjAPI;
 
 import net.minecraft.core.Direction;
 

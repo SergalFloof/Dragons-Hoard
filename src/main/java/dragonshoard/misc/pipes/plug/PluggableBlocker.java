@@ -13,10 +13,10 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 
-import buildcraft.api.transport.pipe.IPipeHolder;
-import buildcraft.api.transport.pluggable.PipePluggable;
-import buildcraft.api.transport.pluggable.PluggableDefinition;
-import buildcraft.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.transport.pipe.IPipeHolder;
+import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PluggableDefinition;
+import dragonshoard.api.transport.pluggable.PluggableModelKey;
 
 import buildcraft.lib.misc.AdvancementUtil;
 

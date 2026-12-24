@@ -1,11 +1,11 @@
-package buildcraft.lib.net.cache;
+package dragonshoard.core.network.cache;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Supplier;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 import net.minecraft.world.item.ItemStack;
 
 public final class BuildCraftObjectCaches {

@@ -9,7 +9,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 
-import buildcraft.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.transport.pluggable.PipePluggable;
 
 import buildcraft.transport.tile.TilePipeHolder;
 

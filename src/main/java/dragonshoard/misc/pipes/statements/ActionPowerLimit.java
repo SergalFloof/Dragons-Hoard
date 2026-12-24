@@ -3,16 +3,16 @@ package buildcraft.transport.statements;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.core.render.ISprite;
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.statements.IActionInternal;
-import buildcraft.api.statements.IStatement;
-import buildcraft.api.statements.IStatementContainer;
-import buildcraft.api.statements.IStatementParameter;
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeApi.PowerTransferInfo;
-import buildcraft.api.transport.pipe.PipeApi.RedstoneFluxTransferInfo;
-import buildcraft.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.statements.IActionInternal;
+import dragonshoard.api.statements.IStatement;
+import dragonshoard.api.statements.IStatementContainer;
+import dragonshoard.api.statements.IStatementParameter;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeApi.PowerTransferInfo;
+import dragonshoard.api.transport.pipe.PipeApi.RedstoneFluxTransferInfo;
+import dragonshoard.api.transport.pipe.PipeDefinition;
 
 import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
 import buildcraft.lib.misc.LocaleUtil;

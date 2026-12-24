@@ -19,8 +19,8 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import buildcraft.api.transport.IStripesActivator;
-import buildcraft.api.transport.IStripesHandlerItem;
+import dragonshoard.api.transport.IStripesActivator;
+import dragonshoard.api.transport.IStripesHandlerItem;
 
 public enum StripesHandlerEntityInteract implements IStripesHandlerItem {
     INSTANCE;

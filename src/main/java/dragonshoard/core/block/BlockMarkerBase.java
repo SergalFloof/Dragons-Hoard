@@ -1,12 +1,13 @@
 
-package buildcraft.lib.block;
+package dragonshoard.core.block;
 
 import java.util.EnumMap;
 import java.util.Map;
 
-import buildcraft.api.blocks.ICustomRotationHandler;
-import buildcraft.api.properties.BuildCraftProperties;
-import buildcraft.lib.tile.TileMarker;
+import dragonshoard.api.blocks.ICustomRotationHandler;
+import dragonshoard.api.properties.BuildCraftProperties;
+import dragonshoard.core.tile.TileMarker;
+
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

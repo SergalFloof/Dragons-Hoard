@@ -13,10 +13,10 @@ import net.minecraft.util.EnumFacing;
 import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.energy.IEnergyStorage;
 
-import buildcraft.api.mj.IMjReceiver;
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.mj.IMjReceiver;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
 
 import buildcraft.transport.pipe.flow.PipeFlowRedstoneFlux;
 

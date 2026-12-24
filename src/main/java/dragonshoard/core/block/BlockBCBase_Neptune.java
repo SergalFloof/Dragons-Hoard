@@ -1,12 +1,11 @@
 
-package buildcraft.lib.block;
+package dragonshoard.core.block;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import buildcraft.api.properties.BuildCraftProperties;
-import buildcraft.lib.registry.TagManager;
-
+import dragonshoard.api.properties.BuildCraftProperties;
+import dragonshoard.core.registry.TagManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;

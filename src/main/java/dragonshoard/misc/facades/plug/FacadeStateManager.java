@@ -1,6 +1,6 @@
 package dragonshoard.misc.facades.plug;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 import dragonshoard.api.facades.FacadeAPI;
 import dragonshoard.api.facades.IFacade;
 import dragonshoard.api.facades.IFacadePhasedState;

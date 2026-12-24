@@ -4,7 +4,7 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 package buildcraft.core;
 
-import buildcraft.api.items.FluidItemDrops;
+import dragonshoard.api.items.FluidItemDrops;
 
 import buildcraft.lib.BCLib;
 import buildcraft.lib.item.ItemBC_Neptune;

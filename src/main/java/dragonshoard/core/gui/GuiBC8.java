@@ -1,6 +1,6 @@
 package buildcraft.lib.gui;
 
-import buildcraft.api.core.render.ISprite;
+import dragonshoard.api.core.render.ISprite;
 import buildcraft.lib.gui.json.BuildCraftJsonGui;
 import buildcraft.lib.gui.json.InventorySlotHolder;
 import buildcraft.lib.gui.ledger.LedgerHelp;

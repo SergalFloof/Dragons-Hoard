@@ -1,4 +1,4 @@
-package buildcraft.lib.net;
+package dragonshoard.core.network;
 
 import java.nio.charset.StandardCharsets;
 

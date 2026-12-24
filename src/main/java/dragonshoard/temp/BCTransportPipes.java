@@ -12,12 +12,12 @@ import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pipe.PipeDefinition;
-import buildcraft.api.transport.pipe.PipeDefinition.IPipeCreator;
-import buildcraft.api.transport.pipe.PipeDefinition.IPipeLoader;
-import buildcraft.api.transport.pipe.PipeDefinition.PipeDefinitionBuilder;
-import buildcraft.api.transport.pipe.PipeFlowType;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pipe.PipeDefinition;
+import dragonshoard.api.transport.pipe.PipeDefinition.IPipeCreator;
+import dragonshoard.api.transport.pipe.PipeDefinition.IPipeLoader;
+import dragonshoard.api.transport.pipe.PipeDefinition.PipeDefinitionBuilder;
+import dragonshoard.api.transport.pipe.PipeFlowType;
 
 import buildcraft.transport.pipe.PipeRegistry;
 import buildcraft.transport.pipe.behaviour.PipeBehaviourClay;

@@ -1,7 +1,7 @@
 package buildcraft.lib.fluid;
 
-import buildcraft.api.fuels.IFuel;
-import buildcraft.api.fuels.IFuelManager;
+import dragonshoard.api.fuels.IFuel;
+import dragonshoard.api.fuels.IFuelManager;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;

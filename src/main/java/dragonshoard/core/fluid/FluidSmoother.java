@@ -1,7 +1,7 @@
 package buildcraft.lib.fluid;
 
-import buildcraft.api.core.SafeTimeTracker;
-import buildcraft.api.tiles.IDebuggable;
+import dragonshoard.api.core.SafeTimeTracker;
+import dragonshoard.api.tiles.IDebuggable;
 import buildcraft.core.BCCoreConfig;
 import buildcraft.lib.misc.MathUtil;
 import buildcraft.lib.net.IPayloadWriter;

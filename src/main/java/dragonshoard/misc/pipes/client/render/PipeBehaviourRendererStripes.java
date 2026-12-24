@@ -12,7 +12,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import buildcraft.api.transport.pipe.IPipeBehaviourRenderer;
+import dragonshoard.api.transport.pipe.IPipeBehaviourRenderer;
 
 import buildcraft.lib.client.model.MutableQuad;
 

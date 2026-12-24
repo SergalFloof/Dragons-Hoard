@@ -8,11 +8,11 @@ package buildcraft.transport;
 
 import net.minecraft.util.ResourceLocation;
 
-import buildcraft.api.transport.pipe.PipeApi;
-import buildcraft.api.transport.pluggable.PluggableDefinition;
-import buildcraft.api.transport.pluggable.PluggableDefinition.IPluggableCreator;
-import buildcraft.api.transport.pluggable.PluggableDefinition.IPluggableNbtReader;
-import buildcraft.api.transport.pluggable.PluggableDefinition.IPluggableNetLoader;
+import dragonshoard.api.transport.pipe.PipeApi;
+import dragonshoard.api.transport.pluggable.PluggableDefinition;
+import dragonshoard.api.transport.pluggable.PluggableDefinition.IPluggableCreator;
+import dragonshoard.api.transport.pluggable.PluggableDefinition.IPluggableNbtReader;
+import dragonshoard.api.transport.pluggable.PluggableDefinition.IPluggableNetLoader;
 
 import buildcraft.transport.plug.PluggableBlocker;
 import buildcraft.transport.plug.PluggablePowerAdaptor;

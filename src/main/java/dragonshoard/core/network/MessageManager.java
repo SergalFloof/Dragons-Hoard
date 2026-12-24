@@ -1,4 +1,4 @@
-package buildcraft.lib.net;
+package dragonshoard.core.network;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -9,9 +9,9 @@ import java.util.TreeMap;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-import buildcraft.api.IBuildCraftMod;
-import buildcraft.api.core.BCDebugging;
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.IBuildCraftMod;
+import dragonshoard.api.core.BCDebugging;
+import dragonshoard.api.core.BCLog;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;

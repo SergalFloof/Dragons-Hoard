@@ -17,19 +17,19 @@ import net.minecraft.util.EnumFacing;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.fluids.FluidStack;
 
-import buildcraft.api.mj.IMjConnector;
-import buildcraft.api.mj.IMjRedstoneReceiver;
-import buildcraft.api.mj.MjAPI;
-import buildcraft.api.mj.MjCapabilityHelper;
-import buildcraft.api.tiles.IDebuggable;
-import buildcraft.api.transport.pipe.IFlowFluid;
-import buildcraft.api.transport.pipe.IFlowItems;
-import buildcraft.api.transport.pipe.IPipe;
-import buildcraft.api.transport.pipe.IPipe.ConnectedType;
-import buildcraft.api.transport.pipe.PipeBehaviour;
-import buildcraft.api.transport.pipe.PipeEventFluid;
-import buildcraft.api.transport.pipe.PipeEventHandler;
-import buildcraft.api.transport.pipe.PipeFaceTex;
+import dragonshoard.api.mj.IMjConnector;
+import dragonshoard.api.mj.IMjRedstoneReceiver;
+import dragonshoard.api.mj.MjAPI;
+import dragonshoard.api.mj.MjCapabilityHelper;
+import dragonshoard.api.tiles.IDebuggable;
+import dragonshoard.api.transport.pipe.IFlowFluid;
+import dragonshoard.api.transport.pipe.IFlowItems;
+import dragonshoard.api.transport.pipe.IPipe;
+import dragonshoard.api.transport.pipe.IPipe.ConnectedType;
+import dragonshoard.api.transport.pipe.PipeBehaviour;
+import dragonshoard.api.transport.pipe.PipeEventFluid;
+import dragonshoard.api.transport.pipe.PipeEventHandler;
+import dragonshoard.api.transport.pipe.PipeFaceTex;
 
 import buildcraft.lib.inventory.filter.StackFilter;
 

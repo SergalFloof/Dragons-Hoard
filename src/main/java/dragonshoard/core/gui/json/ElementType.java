@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.api.core.BCLog;
+import dragonshoard.api.core.BCLog;
 import buildcraft.lib.expression.FunctionContext;
 import buildcraft.lib.expression.GenericExpressionCompiler;
 import buildcraft.lib.expression.InternalCompiler;

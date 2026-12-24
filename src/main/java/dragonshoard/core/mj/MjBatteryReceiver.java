@@ -1,10 +1,10 @@
 
 package buildcraft.lib.mj;
 
-import buildcraft.api.mj.IMjConnector;
-import buildcraft.api.mj.IMjReadable;
-import buildcraft.api.mj.IMjReceiver;
-import buildcraft.api.mj.MjBattery;
+import dragonshoard.api.mj.IMjConnector;
+import dragonshoard.api.mj.IMjReadable;
+import dragonshoard.api.mj.IMjReceiver;
+import dragonshoard.api.mj.MjBattery;
 
 public class MjBatteryReceiver implements IMjReceiver, IMjReadable {
     private final MjBattery battery;

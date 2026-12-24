@@ -1,5 +1,5 @@
 
-package buildcraft.lib.client.render.fluid;
+package dragonshoard.core.client.render.fluid;
 
 public enum FluidSpriteType {
     FROZEN,

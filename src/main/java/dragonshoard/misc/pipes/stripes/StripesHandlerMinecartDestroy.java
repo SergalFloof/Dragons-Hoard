@@ -18,8 +18,8 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import buildcraft.api.transport.IStripesActivator;
-import buildcraft.api.transport.IStripesHandlerBlock;
+import dragonshoard.api.transport.IStripesActivator;
+import dragonshoard.api.transport.IStripesHandlerBlock;
 
 import buildcraft.lib.misc.StackUtil;
 

@@ -1,8 +1,8 @@
 package buildcraft.lib.fluid;
 
-import buildcraft.api.fuels.ICoolant;
-import buildcraft.api.fuels.ICoolantManager;
-import buildcraft.api.fuels.ISolidCoolant;
+import dragonshoard.api.fuels.ICoolant;
+import dragonshoard.api.fuels.ICoolantManager;
+import dragonshoard.api.fuels.ISolidCoolant;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
