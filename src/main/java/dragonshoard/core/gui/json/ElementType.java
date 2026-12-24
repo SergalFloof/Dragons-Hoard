@@ -1,15 +1,15 @@
 package buildcraft.lib.gui.json;
 
 import dragonshoard.api.core.BCLog;
-import buildcraft.lib.expression.FunctionContext;
-import buildcraft.lib.expression.GenericExpressionCompiler;
-import buildcraft.lib.expression.InternalCompiler;
-import buildcraft.lib.expression.api.IExpressionNode;
-import buildcraft.lib.expression.api.InvalidExpressionException;
-import buildcraft.lib.expression.api.NodeTypes;
-import buildcraft.lib.expression.node.value.NodeConstantBoolean;
-import buildcraft.lib.expression.node.value.NodeConstantDouble;
-import buildcraft.lib.expression.node.value.NodeConstantLong;
+import dragonshoard.core.expression.FunctionContext;
+import dragonshoard.core.expression.GenericExpressionCompiler;
+import dragonshoard.core.expression.InternalCompiler;
+import dragonshoard.core.expression.api.IExpressionNode;
+import dragonshoard.core.expression.api.InvalidExpressionException;
+import dragonshoard.core.expression.api.NodeTypes;
+import dragonshoard.core.expression.node.value.NodeConstantBoolean;
+import dragonshoard.core.expression.node.value.NodeConstantDouble;
+import dragonshoard.core.expression.node.value.NodeConstantLong;
 import buildcraft.lib.gui.GuiElementSimple;
 import buildcraft.lib.gui.IContainingElement;
 import buildcraft.lib.gui.IGuiElement;

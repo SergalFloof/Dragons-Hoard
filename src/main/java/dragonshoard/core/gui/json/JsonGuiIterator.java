@@ -1,10 +1,10 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.lib.expression.FunctionContext;
-import buildcraft.lib.expression.GenericExpressionCompiler;
-import buildcraft.lib.expression.api.IExpressionNode;
-import buildcraft.lib.expression.api.InvalidExpressionException;
-import buildcraft.lib.expression.node.value.NodeVariableLong;
+import dragonshoard.core.expression.FunctionContext;
+import dragonshoard.core.expression.GenericExpressionCompiler;
+import dragonshoard.core.expression.api.IExpressionNode;
+import dragonshoard.core.expression.api.InvalidExpressionException;
+import dragonshoard.core.expression.node.value.NodeVariableLong;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;

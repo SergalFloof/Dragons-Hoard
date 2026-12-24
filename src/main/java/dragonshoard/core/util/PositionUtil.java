@@ -1,9 +1,12 @@
 
-package buildcraft.lib.misc;
+package dragonshoard.core.util;
 
-import buildcraft.lib.misc.data.FaceDistance;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
+
+import dragonshoard.core.util.data.FaceDistance;
+
 import java.util.Random;
 import java.util.Set;
 import java.util.function.Consumer;

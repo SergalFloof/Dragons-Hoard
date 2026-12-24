@@ -3,7 +3,7 @@ package buildcraft.lib.gui.ledger;
 import dragonshoard.api.core.render.ISprite;
 import buildcraft.lib.BCLibSprites;
 import buildcraft.lib.client.sprite.SpriteNineSliced;
-import buildcraft.lib.expression.api.IVariableNode;
+import dragonshoard.core.expression.api.IVariableNode;
 import buildcraft.lib.gui.BuildCraftGui;
 import buildcraft.lib.gui.IContainingElement;
 import buildcraft.lib.gui.IGuiElement;

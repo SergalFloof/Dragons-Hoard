@@ -2,12 +2,13 @@
 package dragonshoard.core.util;
 
 import dragonshoard.api.core.BuildCraftAPI;
-import dragonshoard.api.mj.MjAPI;
-import buildcraft.core.BCCoreConfig;
-import buildcraft.lib.BCLibConfig;
+import dragonshoard.core.config.BCCoreConfig;
+import dragonshoard.core.config.BCLibConfig;
+import dragonshoard.core.inventory.filter.StackFilter;
+//import dragonshoard.api.mj.MjAPI;;
 import buildcraft.lib.compat.CompatManager;
-import buildcraft.lib.inventory.TransactorEntityItem;
-import buildcraft.lib.inventory.filter.StackFilter;
+
+
 
 import com.mojang.authlib.GameProfile;
 
@@ -479,7 +480,7 @@ public final class BlockUtil {
                 Level.ExplosionInteraction.BLOCK
         );
     }
-
+/*
     public static long computeBlockBreakPower(Level world, BlockPos pos) {
         BlockState state = world.getBlockState(pos);
         float hardness = state.getDestroySpeed(world, pos);
@@ -490,7 +491,7 @@ public final class BlockUtil {
                         * 2.0F
                         * BCCoreConfig.miningMultiplier
         );
-    }
+    }*/
 
     @Nullable
     public static BlockEntity getTileEntity(Level world, BlockPos pos) {

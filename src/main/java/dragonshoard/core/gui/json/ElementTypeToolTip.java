@@ -1,9 +1,9 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.lib.expression.FunctionContext;
-import buildcraft.lib.expression.GenericExpressionCompiler;
-import buildcraft.lib.expression.api.IExpressionNode;
-import buildcraft.lib.expression.api.InvalidExpressionException;
+import dragonshoard.core.expression.FunctionContext;
+import dragonshoard.core.expression.GenericExpressionCompiler;
+import dragonshoard.core.expression.api.IExpressionNode;
+import dragonshoard.core.expression.api.InvalidExpressionException;
 import buildcraft.lib.gui.GuiElementToolTip;
 import buildcraft.lib.gui.IGuiElement;
 import buildcraft.lib.gui.ITooltipElement;

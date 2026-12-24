@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.lib.expression.FunctionContext;
+import dragonshoard.core.expression.FunctionContext;
 import buildcraft.lib.gui.IGuiElement;
 import buildcraft.lib.gui.pos.IGuiArea;
 import buildcraft.lib.gui.pos.IGuiPosition;

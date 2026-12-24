@@ -1,0 +1,50 @@
+package dragonshoard.core.expression.node.value;
+
+import dragonshoard.core.expression.api.IExpressionNode;
+import dragonshoard.core.expression.api.NodeTypes;
+import javax.annotation.Nullable;
+
+public class NodeUpdatable
+  implements ITickableNode, ITickableNode.Source
+{
+  public final String name;
+  public final NodeVariable variable;
+  private IExpressionNode source;
+  private boolean finalised;
+
+  public NodeUpdatable(String name, IExpressionNode source) {
+    this.name = name;
+    this.variable = NodeTypes.makeVariableNode(NodeTypes.getType(source), name);
+    setSource(source);
+  }
+
+  public void refresh() {
+    this.variable.set(this.source);
+  }
+
+  public void tick() {
+    refresh();
+  }
+
+  public ITickableNode createTickable() {
+    return this;
+  }
+
+  public void setSource(IExpressionNode source) {
+    this.source = source;
+    refresh();
+  }
+
+  public void makeSourceConstant() {
+    if (this.source == null) {
+      throw new IllegalStateException("Source not set yet!");
+    }
+    this.finalised = true;
+    this.variable.setConstantSource(this.source);
+  }
+
+  @Nullable
+  public IExpressionNode getConstantSource() {
+    return this.finalised ? this.source : null;
+  }
+}

@@ -1,7 +1,7 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.lib.expression.FunctionContext;
-import buildcraft.lib.expression.api.IExpressionNode;
+import dragonshoard.core.expression.FunctionContext;
+import dragonshoard.core.expression.api.IExpressionNode;
 import buildcraft.lib.gui.IGuiElement;
 import buildcraft.lib.gui.elem.GuiElementSlotMover;
 import buildcraft.lib.gui.pos.IGuiPosition;

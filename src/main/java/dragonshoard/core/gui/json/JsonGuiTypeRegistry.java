@@ -1,7 +1,7 @@
 package buildcraft.lib.gui.json;
 
 import buildcraft.lib.client.model.ResourceLoaderContext;
-import buildcraft.lib.expression.DefaultContexts;
+import dragonshoard.core.expression.DefaultContexts;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;

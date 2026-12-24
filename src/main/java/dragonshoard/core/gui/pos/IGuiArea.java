@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.pos;
 
-import buildcraft.lib.expression.node.value.NodeConstantDouble;
+import dragonshoard.core.expression.node.value.NodeConstantDouble;
 import java.util.function.DoubleSupplier;
 
 public interface IGuiArea

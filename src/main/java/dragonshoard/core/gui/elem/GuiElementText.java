@@ -1,8 +1,8 @@
 package buildcraft.lib.gui.elem;
 
 import buildcraft.lib.client.guide.font.MinecraftFont;
-import buildcraft.lib.expression.node.value.NodeConstantDouble;
-import buildcraft.lib.expression.node.value.NodeConstantObject;
+import dragonshoard.core.expression.node.value.NodeConstantDouble;
+import dragonshoard.core.expression.node.value.NodeConstantObject;
 import buildcraft.lib.gui.BuildCraftGui;
 import buildcraft.lib.gui.GuiElementSimple;
 import buildcraft.lib.gui.pos.GuiRectangle;

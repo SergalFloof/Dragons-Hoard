@@ -1,4 +1,4 @@
-package buildcraft.lib.item;
+package dragonshoard.core.item;
 
 import net.minecraft.world.item.Item;
 

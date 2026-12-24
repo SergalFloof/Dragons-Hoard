@@ -2,8 +2,8 @@
 package dragonshoard.core.util;
 
 import dragonshoard.api.core.BCLog;
-import dragonshoard.api.mj.MjAPI;
-import buildcraft.lib.BCLibConfig;
+//import dragonshoard.api.mj.MjAPI;
+import dragonshoard.core.config.BCLibConfig;
 
 import java.text.NumberFormat;
 import java.util.Arrays;
@@ -159,7 +159,7 @@ public class LocaleUtil {
 
         return localize(localeKeyFluidFlow, amount);
     }
-
+/*
     public static String localizeMj(long mj) {
         if (BCLibConfig.powerMode == BCLibConfig.PowerMode.DISPLAY_RF) {
             return localizeRf((int) (mj / MjAPI.getRfConversion().mjPerRf));
@@ -175,7 +175,7 @@ public class LocaleUtil {
 
         mj = BCLibConfig.displayTimeGap.convertTicksToGap(mj);
         return localize(localeKeyMjFlow, MjAPI.formatMj(mj));
-    }
+    }*/
 
     public static String localizeRf(int rf) {
         return localize(localeKeyRfStatic, formatRf(rf));

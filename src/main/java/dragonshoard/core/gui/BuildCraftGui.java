@@ -1,7 +1,7 @@
 package buildcraft.lib.gui;
 
 import buildcraft.lib.BCLibSprites;
-import buildcraft.lib.expression.api.IVariableNode;
+import dragonshoard.core.expression.api.IVariableNode;
 import buildcraft.lib.gui.config.GuiConfigManager;
 import buildcraft.lib.gui.elem.ToolTip;
 import buildcraft.lib.gui.pos.GuiRectangle;

@@ -2,11 +2,11 @@ package buildcraft.lib.gui.json;
 
 import dragonshoard.api.core.BCLog;
 import buildcraft.lib.client.model.ResourceLoaderContext;
-import buildcraft.lib.expression.DefaultContexts;
-import buildcraft.lib.expression.FunctionContext;
-import buildcraft.lib.expression.GenericExpressionCompiler;
-import buildcraft.lib.expression.api.InvalidExpressionException;
-import buildcraft.lib.expression.node.value.NodeVariableDouble;
+import dragonshoard.core.expression.DefaultContexts;
+import dragonshoard.core.expression.FunctionContext;
+import dragonshoard.core.expression.GenericExpressionCompiler;
+import dragonshoard.core.expression.api.InvalidExpressionException;
+import dragonshoard.core.expression.node.value.NodeVariableDouble;
 import buildcraft.lib.gui.BuildCraftGui;
 import buildcraft.lib.gui.IContainingElement;
 import buildcraft.lib.gui.IGuiElement;

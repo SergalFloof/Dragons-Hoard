@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.json;
 
-import buildcraft.lib.expression.FunctionContext;
+import dragonshoard.core.expression.FunctionContext;
 import buildcraft.lib.json.JsonVariableObject;
 import com.google.common.collect.ImmutableList;
 import com.google.gson.JsonArray;

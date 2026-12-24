@@ -1,6 +1,6 @@
 package buildcraft.lib.gui.elem;
 
-import buildcraft.lib.expression.api.IExpressionNode;
+import dragonshoard.core.expression.api.IExpressionNode;
 import buildcraft.lib.gui.BuildCraftGui;
 import buildcraft.lib.gui.GuiElementSimple;
 import buildcraft.lib.gui.pos.IGuiArea;

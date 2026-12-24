@@ -1,4 +1,4 @@
-package buildcraft.lib.chunkload;
+package dragonshoard.core.chunkload;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 import dragonshoard.api.core.BCLog;
-import buildcraft.lib.BCLibConfig;
+import dragonshoard.core.config.BCLibConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;

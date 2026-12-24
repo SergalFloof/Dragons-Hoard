@@ -1,7 +1,7 @@
 package buildcraft.lib.gui.elem;
 
-import buildcraft.lib.expression.api.IExpressionNode;
-import buildcraft.lib.expression.node.value.NodeConstantBoolean;
+import dragonshoard.core.expression.api.IExpressionNode;
+import dragonshoard.core.expression.node.value.NodeConstantBoolean;
 import buildcraft.lib.gui.BuildCraftGui;
 import buildcraft.lib.gui.GuiElementSimple;
 import buildcraft.lib.gui.ISimpleDrawable;

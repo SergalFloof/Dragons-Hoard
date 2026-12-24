@@ -3,7 +3,7 @@ package buildcraft.lib.gui.json;
 import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.render.ISprite;
 import buildcraft.lib.client.sprite.SpriteRaw;
-import buildcraft.lib.expression.FunctionContext;
+import dragonshoard.core.expression.FunctionContext;
 import buildcraft.lib.gui.GuiSpriteScaled;
 import buildcraft.lib.gui.IGuiElement;
 import buildcraft.lib.gui.ISimpleDrawable;
