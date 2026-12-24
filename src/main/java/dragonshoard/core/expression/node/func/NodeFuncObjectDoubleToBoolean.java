@@ -69,10 +69,10 @@ public class NodeFuncObjectDoubleToBoolean<A>
     public IExpressionNode.INodeBoolean inline() {
       if (!NodeFuncObjectDoubleToBoolean.this.canInline)
       {
-        return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (a, b) -> new FuncObjectDoubleToBoolean(a, b), (a, b) -> new FuncObjectDoubleToBoolean(a, b));
+        return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline(this, this.argA, this.argB, (a, b) -> new FuncObjectDoubleToBoolean(a, b), (a, b) -> new FuncObjectDoubleToBoolean(a, b));
       }
 
-      return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline((IExpressionNode)this, (IExpressionNode)this.argA, (IExpressionNode)this.argB, (a, b) -> new FuncObjectDoubleToBoolean(a, b), (a, b) -> NodeConstantBoolean.of(NodeFuncObjectDoubleToBoolean.this.function.apply(a.evaluate(), b.evaluate())));
+      return (IExpressionNode.INodeBoolean)NodeInliningHelper.tryInline(this, this.argA, this.argB, (a, b) -> new FuncObjectDoubleToBoolean(a, b), (a, b) -> NodeConstantBoolean.of(NodeFuncObjectDoubleToBoolean.this.function.apply(a.evaluate(), b.evaluate())));
     }
 
     public void visitDependants(IDependancyVisitor visitor) {
