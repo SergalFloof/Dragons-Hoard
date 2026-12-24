@@ -300,11 +300,11 @@ public enum FacadeStateManager implements IFacadeRegistry {
         }
     }
     
-    private static final class FacadeStackKey {
+    public static final class FacadeStackKey {
 
         private final ItemStack stack;
 
-        private FacadeStackKey(ItemStack stack) {
+        public FacadeStackKey(ItemStack stack) {
             this.stack = stack.copy();
             this.stack.setCount(1);
         }
