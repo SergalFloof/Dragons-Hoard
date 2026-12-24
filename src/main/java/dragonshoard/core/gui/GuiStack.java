@@ -1,10 +1,7 @@
+package dragonshoard.core.gui;
 
-package buildcraft.lib.gui;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
 public class GuiStack implements ISimpleDrawable {
@@ -17,13 +14,14 @@ public class GuiStack implements ISimpleDrawable {
 
     @Override
     public void drawAt(double x, double y) {
-        Minecraft minecraft = Minecraft.getInstance();
-
-        GuiGraphics graphics = new GuiGraphics(
-                minecraft,
-                new PoseStack(),
-                minecraft.renderBuffers().bufferSource()
+        throw new UnsupportedOperationException(
+                "GuiStack requires the active GuiGraphics context"
         );
+    }
+
+    @Override
+    public void drawAt(GuiGraphics graphics, double x, double y) {
+        Minecraft minecraft = Minecraft.getInstance();
 
         int drawX = (int) x;
         int drawY = (int) y;

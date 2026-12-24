@@ -3,8 +3,9 @@ package dragonshoard.core.network;
 import java.io.IOException;
 import java.util.function.Supplier;
 
-import buildcraft.lib.gui.ContainerBC_Neptune;
+
 import dragonshoard.api.core.BCLog;
+import dragonshoard.core.gui.ContainerBC_Neptune;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -137,5 +138,25 @@ public class MessageContainer {
         } catch (IOException exception) {
             throw new RuntimeException(exception);
         }
+    }
+    
+    private enum NetworkModule implements dragonshoard.api.IBuildCraftMod {
+        INSTANCE;
+
+        @Override
+        public String getModId() {
+            return dragonshoard.DragonsHoard.MOD_ID;
+        }
+    }
+
+    public static void register() {
+        MessageManager.registerMessageClass(
+                NetworkModule.INSTANCE,
+                MessageContainer.class,
+                MessageContainer::encode,
+                MessageContainer::decode,
+                MessageContainer::handle,
+                null
+        );
     }
 }

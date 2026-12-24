@@ -1,10 +1,12 @@
-package buildcraft.lib.gui.elem;
+package dragonshoard.core.gui.elem;
 
-import buildcraft.lib.misc.LocaleUtil;
-import buildcraft.lib.misc.StringUtilBC;
+
 import com.google.common.collect.ForwardingList;
+
+import dragonshoard.core.util.LocaleUtil;
+import dragonshoard.core.util.StringUtilBC;
+
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.RandomAccess;

@@ -1,8 +1,8 @@
-package buildcraft.lib.gui;
+package dragonshoard.core.gui;
 
 import dragonshoard.api.core.render.ISprite;
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.GuiRectangle;
+import dragonshoard.core.gui.pos.IGuiArea;
 
 public class GuiSpriteScaled
   implements ISimpleDrawable

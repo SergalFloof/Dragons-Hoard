@@ -1,4 +1,4 @@
-package buildcraft.lib.gui.pos;
+package dragonshoard.core.gui.pos;
 
 public final class GuiRectangle
   implements IGuiArea
@@ -49,7 +49,7 @@ public final class GuiRectangle
     if (by instanceof PositionAbsolute) {
       return offset(by.getX(), by.getY());
     }
-    return super.offset(by);
+    return IGuiArea.super.offset(by);
   }
 
   public GuiRectangle offset(double dx, double dy) {

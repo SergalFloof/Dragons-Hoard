@@ -1,11 +1,11 @@
 
-package buildcraft.lib.gui;
+package dragonshoard.core.gui;
 
 import dragonshoard.api.core.render.ISprite;
-import buildcraft.lib.client.sprite.SpriteRaw;
-import buildcraft.lib.gui.pos.GuiRectangle;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
+import dragonshoard.core.client.sprite.SpriteRaw;
+import dragonshoard.core.gui.pos.GuiRectangle;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;

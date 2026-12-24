@@ -1,4 +1,4 @@
-package buildcraft.lib.gui;
+package dragonshoard.core.gui;
 
 import buildcraft.lib.gui.pos.IGuiArea;
 import java.util.List;

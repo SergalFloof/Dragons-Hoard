@@ -1,9 +1,12 @@
-package buildcraft.lib.gui;
 
-import buildcraft.lib.gui.elem.ToolTip;
+package dragonshoard.core.gui;
+
+
 import java.util.List;
+
+import dragonshoard.core.gui.elem.ToolTip;
 
 @FunctionalInterface
 public interface ITooltipElement {
-  void addToolTips(List<ToolTip> paramList);
+    void addToolTips(List<ToolTip> tooltips);
 }

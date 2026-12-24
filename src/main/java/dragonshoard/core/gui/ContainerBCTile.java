@@ -1,32 +1,53 @@
-package buildcraft.lib.gui;
 
-import buildcraft.lib.tile.TileBC_Neptune;
-import net.minecraft.entity.player.EntityPlayer;
+package dragonshoard.core.gui;
+
+import dragonshoard.core.tile.TileBC_Neptune;
+import net.minecraft.world.entity.player.Player;
 
 public abstract class ContainerBCTile<T extends TileBC_Neptune>
-  extends ContainerBC_Neptune
-{
-  public final T tile;
+        extends ContainerBC_Neptune {
 
-  public ContainerBCTile(EntityPlayer player, T tile) {
-    super(player);
-    this.tile = tile;
-    if (!(tile.func_145831_w()).field_72995_K) {
-      tile.onPlayerOpen(player);
+    public final T tile;
+
+    protected ContainerBCTile(Player player, T tile) {
+        super(player);
+        this.tile = tile;
+
+        if (tile.getLevel() != null && !tile.getLevel().isClientSide) {
+            tile.onPlayerOpen(player);
+        }
     }
-  }
 
-  public void func_75134_a(EntityPlayer player) {
-    super.func_75134_a(player);
-    this.tile.onPlayerClose(player);
-  }
+    protected ContainerBCTile(
+            Player player,
+            int containerId,
+            T tile
+    ) {
+        super(player, containerId);
+        this.tile = tile;
 
-  public final boolean func_75145_c(EntityPlayer player) {
-    return this.tile.canInteractWith(player);
-  }
+        if (tile.getLevel() != null && !tile.getLevel().isClientSide) {
+            tile.onPlayerOpen(player);
+        }
+    }
 
-  public void func_75142_b() {
-    super.func_75142_b();
-    this.tile.sendNetworkGuiTick(this.player);
-  }
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+
+        if (tile.getLevel() != null && !tile.getLevel().isClientSide) {
+            tile.onPlayerClose(player);
+        }
+    }
+
+    @Override
+    public final boolean stillValid(Player player) {
+        return tile.canInteractWith(player);
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        tile.sendNetworkGuiTick(player);
+    }
 }

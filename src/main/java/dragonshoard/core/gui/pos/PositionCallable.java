@@ -1,4 +1,4 @@
-package buildcraft.lib.gui.pos;
+package dragonshoard.core.gui.pos;
 
 import java.util.function.DoubleSupplier;
 

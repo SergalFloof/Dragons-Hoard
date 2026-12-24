@@ -1,5 +1,6 @@
-package buildcraft.lib.gui.pos;
+package dragonshoard.core.gui.pos;
 
+import dragonshoard.core.expression.api.IConstantNode;
 import dragonshoard.core.expression.node.value.NodeConstantDouble;
 import java.util.function.DoubleSupplier;
 
@@ -78,14 +79,14 @@ public interface IGuiArea
   }
 
   default IGuiArea offset(double x, DoubleSupplier y) {
-    if (y instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (y instanceof IConstantNode) {
       return offset(x, y.getAsDouble());
     }
     return offset((DoubleSupplier)NodeConstantDouble.of(x), y);
   }
 
   default IGuiArea offset(DoubleSupplier x, double y) {
-    if (x instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (x instanceof IConstantNode) {
       return offset(x.getAsDouble(), y);
     }
     return offset(x, (DoubleSupplier)NodeConstantDouble.of(y));
@@ -117,14 +118,14 @@ public interface IGuiArea
   }
 
   default IGuiArea expand(DoubleSupplier by) {
-    if (by instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (by instanceof IConstantNode) {
       return expand(by.getAsDouble());
     }
     return expand(by, by);
   }
 
   default IGuiArea expand(DoubleSupplier dX, DoubleSupplier dY) {
-    if (dX instanceof buildcraft.lib.expression.api.IConstantNode && dY instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (dX instanceof IConstantNode && dY instanceof IConstantNode) {
       return expand(dX.getAsDouble(), dY.getAsDouble());
     }
     return create(() -> getX() - dX.getAsDouble(), () -> getY() - dY.getAsDouble(), () -> getWidth() + dX.getAsDouble() * 2.0D, () -> getHeight() + dY.getAsDouble() * 2.0D);
@@ -135,14 +136,14 @@ public interface IGuiArea
   }
 
   static IGuiArea create(DoubleSupplier width, DoubleSupplier height) {
-    if (width instanceof buildcraft.lib.expression.api.IConstantNode && height instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (width instanceof IConstantNode && height instanceof IConstantNode) {
       return new GuiRectangle(width.getAsDouble(), height.getAsDouble());
     }
     return new AreaCallable(width, height);
   }
 
   static IGuiArea create(DoubleSupplier x, DoubleSupplier y, DoubleSupplier width, DoubleSupplier height) {
-    if (x instanceof buildcraft.lib.expression.api.IConstantNode && y instanceof buildcraft.lib.expression.api.IConstantNode && width instanceof buildcraft.lib.expression.api.IConstantNode && height instanceof buildcraft.lib.expression.api.IConstantNode)
+    if (x instanceof IConstantNode && y instanceof IConstantNode && width instanceof IConstantNode && height instanceof IConstantNode)
     {
       return new GuiRectangle(x.getAsDouble(), y.getAsDouble(), width.getAsDouble(), height.getAsDouble());
     }

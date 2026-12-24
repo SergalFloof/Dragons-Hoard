@@ -1,19 +1,30 @@
-package buildcraft.lib.gui;
 
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import net.minecraft.entity.player.EntityPlayer;
+package dragonshoard.core.gui;
 
-public abstract class ContainerPipe
-  extends ContainerBC_Neptune
-{
-  public final IPipeHolder pipeHolder;
+import dragonshoard.api.pipes.core.IPipeHolder;
 
-  public ContainerPipe(EntityPlayer player, IPipeHolder pipeHolder) {
-    super(player);
-    this.pipeHolder = pipeHolder;
-  }
+import net.minecraft.world.entity.player.Player;
 
-  public final boolean func_75145_c(EntityPlayer player) {
-    return this.pipeHolder.canPlayerInteract(player);
-  }
+public abstract class ContainerPipe extends ContainerBC_Neptune {
+
+    public final IPipeHolder pipeHolder;
+
+    protected ContainerPipe(Player player, IPipeHolder pipeHolder) {
+        super(player);
+        this.pipeHolder = pipeHolder;
+    }
+
+    protected ContainerPipe(
+            Player player,
+            int containerId,
+            IPipeHolder pipeHolder
+    ) {
+        super(player, containerId);
+        this.pipeHolder = pipeHolder;
+    }
+
+    @Override
+    public final boolean stillValid(Player player) {
+        return pipeHolder.canPlayerInteract(player);
+    }
 }

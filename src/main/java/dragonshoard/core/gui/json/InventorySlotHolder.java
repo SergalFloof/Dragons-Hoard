@@ -1,34 +1,48 @@
-package buildcraft.lib.gui.json;
+
+package dragonshoard.core.gui.json;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.Slot;
+
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.entity.player.Inventory;
+
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
-public class InventorySlotHolder
-{
-  public final Slot[] slots;
+public class InventorySlotHolder {
 
-  public InventorySlotHolder(Container container, IInventory inventory) {
-    List<Slot> list = new ArrayList<>();
-    for (Slot s : container.field_75151_b) {
-      if (s.field_75224_c == inventory) {
-        list.add(s);
-      }
-    }
-    this.slots = list.<Slot>toArray(new Slot[0]);
-  }
+    public final Slot[] slots;
 
-  public InventorySlotHolder(Container container, IItemHandler inventory) {
-    List<Slot> list = new ArrayList<>();
-    for (Slot s : container.field_75151_b) {
-      if (s instanceof SlotItemHandler && ((SlotItemHandler)s).getItemHandler() == inventory) {
-        list.add(s);
-      }
+    public InventorySlotHolder(
+            AbstractContainerMenu container,
+            Inventory inventory
+    ) {
+        List<Slot> matchingSlots = new ArrayList<>();
+
+        for (Slot slot : container.slots) {
+            if (slot.container == inventory) {
+                matchingSlots.add(slot);
+            }
+        }
+
+        this.slots = matchingSlots.toArray(new Slot[0]);
     }
-    this.slots = list.<Slot>toArray(new Slot[0]);
-  }
+
+    public InventorySlotHolder(
+            AbstractContainerMenu container,
+            IItemHandler inventory
+    ) {
+        List<Slot> matchingSlots = new ArrayList<>();
+
+        for (Slot slot : container.slots) {
+            if (slot instanceof SlotItemHandler itemSlot
+                    && itemSlot.getItemHandler() == inventory) {
+                matchingSlots.add(slot);
+            }
+        }
+
+        this.slots = matchingSlots.toArray(new Slot[0]);
+    }
 }

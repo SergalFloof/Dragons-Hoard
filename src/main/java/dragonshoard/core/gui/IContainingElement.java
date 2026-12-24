@@ -1,8 +1,9 @@
-package buildcraft.lib.gui;
+package dragonshoard.core.gui;
 
-import buildcraft.lib.gui.elem.ToolTip;
-import buildcraft.lib.gui.help.ElementHelpInfo;
-import buildcraft.lib.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.help.ElementHelpInfo;
+
 import java.util.ArrayList;
 import java.util.List;
 

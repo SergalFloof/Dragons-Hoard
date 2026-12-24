@@ -1,6 +1,8 @@
-package buildcraft.lib.gui.pos;
+package dragonshoard.core.gui.pos;
 
 import java.util.function.DoubleSupplier;
+
+import dragonshoard.core.expression.api.IConstantNode;
 
 public interface IGuiPosition
 {
@@ -9,21 +11,21 @@ public interface IGuiPosition
   double getY();
 
   default IGuiPosition offset(DoubleSupplier x, DoubleSupplier y) {
-    if (x instanceof buildcraft.lib.expression.api.IConstantNode && y instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (x instanceof IConstantNode && y instanceof IConstantNode) {
       return offset(x.getAsDouble(), y.getAsDouble());
     }
     return offset(new PositionCallable(x, y));
   }
 
   default IGuiPosition offset(double x, DoubleSupplier y) {
-    if (y instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (y instanceof IConstantNode) {
       return offset(x, y.getAsDouble());
     }
     return offset(new PositionCallable(x, y));
   }
 
   default IGuiPosition offset(DoubleSupplier x, double y) {
-    if (x instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (x instanceof IConstantNode) {
       return offset(x.getAsDouble(), y);
     }
     return offset(new PositionCallable(x, y));
@@ -38,7 +40,7 @@ public interface IGuiPosition
   }
 
   static IGuiPosition create(DoubleSupplier x, DoubleSupplier y) {
-    if (x instanceof buildcraft.lib.expression.api.IConstantNode && y instanceof buildcraft.lib.expression.api.IConstantNode) {
+    if (x instanceof IConstantNode && y instanceof IConstantNode) {
       return new PositionAbsolute(x.getAsDouble(), y.getAsDouble());
     }
     return new PositionCallable(x, y);

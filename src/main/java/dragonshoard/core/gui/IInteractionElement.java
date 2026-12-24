@@ -1,4 +1,4 @@
-package buildcraft.lib.gui;
+package dragonshoard.core.gui;
 
 public interface IInteractionElement
   extends IGuiElement
