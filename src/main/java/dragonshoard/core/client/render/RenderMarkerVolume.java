@@ -6,7 +6,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import dragonshoard.core.client.BuildCraftLaserManager;
 import dragonshoard.core.client.render.DetachedRenderer.IDetachedRenderer;
-import dragonshoard.core.client.render.DetachedRenderer.RenderMatrixType;
 import dragonshoard.core.client.render.laser.LaserData_BC8;
 import dragonshoard.core.client.render.laser.LaserData_BC8.LaserType;
 import dragonshoard.core.client.render.laser.LaserRenderer_BC8;
@@ -56,16 +55,34 @@ public final class RenderMarkerVolume implements IDetachedRenderer {
 
         var consumer = bufferSource.getBuffer(RenderType.translucent());
 
-        for (BlockEntity blockEntity : level.getBlockEntities()) {
-            if (!(blockEntity instanceof TileMarkerVolume marker)) {
-                continue;
-            }
+        BlockPos playerPos = player.blockPosition();
+        int chunkRadius = 8;
 
-            if (!marker.isShowingSignals()) {
-                continue;
-            }
+        for (int x = -chunkRadius; x <= chunkRadius; x++) {
+            for (int z = -chunkRadius; z <= chunkRadius; z++) {
+                var chunk = level.getChunkSource().getChunk(
+                    (playerPos.getX() >> 4) + x,
+                    (playerPos.getZ() >> 4) + z,
+                    net.minecraft.world.level.chunk.ChunkStatus.FULL,
+                    false
+                );
 
-            renderMarker(marker, consumer);
+                if (chunk == null) {
+                    continue;
+                }
+
+                for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
+                    if (!(blockEntity instanceof TileMarkerVolume marker)) {
+                        continue;
+                    }
+
+                    if (!marker.isShowingSignals()) {
+                        continue;
+                    }
+
+                    renderMarker(marker, consumer);
+                }
+            }
         }
     }
 

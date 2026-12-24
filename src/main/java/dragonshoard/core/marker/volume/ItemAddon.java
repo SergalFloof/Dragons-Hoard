@@ -1,56 +1,66 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.core.marker.volume;
+package dragonshoard.core.marker.volume;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
-import net.minecraft.world.World;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
 
-import buildcraft.lib.item.ItemBC_Neptune;
+import dragonshoard.core.item.ItemBC_Neptune;
 
 public abstract class ItemAddon extends ItemBC_Neptune {
+
     public ItemAddon(String id) {
         super(id);
     }
 
     public abstract Addon createAddon();
 
-    @SuppressWarnings("NullableProblems")
     @Override
-    public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-        if (world.isRemote) {
-            return new ActionResult<>(EnumActionResult.PASS, player.getHeldItem(hand));
+    public InteractionResult useOn(UseOnContext context) {
+        Level world = context.getLevel();
+        Player player = context.getPlayer();
+
+        if (player == null) {
+            return InteractionResult.PASS;
         }
 
-        WorldSavedDataVolumeBoxes volumeBoxes = WorldSavedDataVolumeBoxes.get(world);
-        Pair<VolumeBox, EnumAddonSlot> selectingVolumeBoxAndSlot = EnumAddonSlot.getSelectingVolumeBoxAndSlot(
-            player,
-            volumeBoxes.volumeBoxes
-        );
+        if (world.isClientSide) {
+            return InteractionResult.PASS;
+        }
+
+        WorldSavedDataVolumeBoxes volumeBoxes =
+                WorldSavedDataVolumeBoxes.get(world);
+
+        Pair<VolumeBox, EnumAddonSlot> selectingVolumeBoxAndSlot =
+                EnumAddonSlot.getSelectingVolumeBoxAndSlot(
+                        player,
+                        volumeBoxes.volumeBoxes
+                );
+
         VolumeBox volumeBox = selectingVolumeBoxAndSlot.getLeft();
         EnumAddonSlot slot = selectingVolumeBoxAndSlot.getRight();
-        if (volumeBox != null && slot != null) {
-            if (!volumeBox.addons.containsKey(slot)) {
-                Addon addon = createAddon();
-                if (addon.canBePlaceInto(volumeBox)) {
-                    addon.volumeBox = volumeBox;
-                    volumeBox.addons.put(slot, addon);
-                    volumeBox.addons.get(slot).onAdded();
-                    volumeBoxes.markDirty();
-                    return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
-                }
+
+        if (volumeBox != null
+                && slot != null
+                && !volumeBox.addons.containsKey(slot)) {
+
+            Addon addon = createAddon();
+
+            if (addon.canBePlaceInto(volumeBox)) {
+                addon.volumeBox = volumeBox;
+                volumeBox.addons.put(slot, addon);
+                addon.onAdded();
+
+                volumeBoxes.setDirty();
+
+                return InteractionResult.SUCCESS;
             }
         }
 
-        return new ActionResult<>(EnumActionResult.PASS, player.getHeldItem(hand));
+        return InteractionResult.PASS;
     }
 }

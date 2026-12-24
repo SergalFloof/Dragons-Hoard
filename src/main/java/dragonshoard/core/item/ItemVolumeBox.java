@@ -1,45 +1,43 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.core.item;
 
-package buildcraft.core.item;
+import dragonshoard.core.marker.volume.VolumeBox;
+import dragonshoard.core.marker.volume.WorldSavedDataVolumeBoxes;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-
-import buildcraft.lib.item.ItemBC_Neptune;
-
-import buildcraft.core.marker.volume.VolumeBox;
-import buildcraft.core.marker.volume.WorldSavedDataVolumeBoxes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 
 public class ItemVolumeBox extends ItemBC_Neptune {
+
     public ItemVolumeBox(String id) {
         super(id);
     }
 
     @Override
-    public EnumActionResult onItemUse(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-        if (world.isRemote) {
-            return EnumActionResult.PASS;
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+
+        if (level.isClientSide) {
+            return InteractionResult.PASS;
         }
 
-        BlockPos offset = pos.offset(facing);
+        BlockPos pos = context.getClickedPos();
+        Direction facing = context.getClickedFace();
+        BlockPos offset = pos.relative(facing);
 
-        WorldSavedDataVolumeBoxes volumeBoxes = WorldSavedDataVolumeBoxes.get(world);
+        WorldSavedDataVolumeBoxes volumeBoxes =
+            WorldSavedDataVolumeBoxes.get(level);
+
         VolumeBox current = volumeBoxes.getVolumeBoxAt(offset);
 
         if (current == null) {
             volumeBoxes.addVolumeBox(offset);
-            volumeBoxes.markDirty();
-            return EnumActionResult.SUCCESS;
+            volumeBoxes.setDirty();
+            return InteractionResult.SUCCESS;
         }
 
-        return EnumActionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 }

@@ -1,22 +1,22 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.core.marker.volume;
+package dragonshoard.core.marker.volume;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 
 public enum AddonsRegistry {
+
     INSTANCE;
 
-    private final Map<ResourceLocation, Class<? extends Addon>> addonClasses = new HashMap<>();
+    private final Map<ResourceLocation, Class<? extends Addon>> addonClasses =
+            new HashMap<>();
 
-    public void register(ResourceLocation name, Class<? extends Addon> clazz) {
+    public void register(
+            ResourceLocation name,
+            Class<? extends Addon> clazz
+    ) {
         if (!addonClasses.containsKey(name)) {
             addonClasses.put(name, clazz);
         }
@@ -26,7 +26,14 @@ public enum AddonsRegistry {
         return addonClasses.get(name);
     }
 
-    public ResourceLocation getNameByClass(Class<? extends Addon> clazz) {
-        return addonClasses.entrySet().stream().filter(nameClass -> nameClass.getValue().equals(clazz)).findFirst().orElse(null).getKey();
+    public ResourceLocation getNameByClass(
+            Class<? extends Addon> clazz
+    ) {
+        return addonClasses.entrySet()
+                .stream()
+                .filter(entry -> entry.getValue().equals(clazz))
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(null);
     }
 }

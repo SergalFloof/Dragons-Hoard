@@ -1,106 +1,175 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team This Source Code Form is subject to the terms of the Mozilla
- * Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at
- * https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.core.marker.volume;
+package dragonshoard.core.marker.volume;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
-import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 
-import org.apache.commons.lang3.tuple.Pair;
+import dragonshoard.api.IBuildCraftMod;
+import dragonshoard.core.network.MessageManager;
+import dragonshoard.core.network.PacketBufferBC;
 
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.Level;
 
-import buildcraft.lib.BCLibProxy;
-import buildcraft.lib.net.PacketBufferBC;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.fml.DistExecutor;
 
-public class MessageVolumeBoxes implements IMessage {
-    private final List<PacketBufferBC> buffers;
+public class MessageVolumeBoxes {
 
-    @SuppressWarnings("unused")
+    private final List<byte[]> buffers = new ArrayList<>();
+
     public MessageVolumeBoxes() {
-        buffers = new ArrayList<>();
     }
 
     public MessageVolumeBoxes(List<VolumeBox> volumeBoxes) {
-        this.buffers = volumeBoxes.stream()
-            .map(volumeBox -> {
-                PacketBufferBC buffer = new PacketBufferBC(Unpooled.buffer());
-                volumeBox.toBytes(buffer);
-                return buffer;
-            })
-            .collect(Collectors.toList());
-    }
+        for (VolumeBox volumeBox : volumeBoxes) {
+            PacketBufferBC buffer =
+                    new PacketBufferBC(Unpooled.buffer());
 
-    @Override
-    public void toBytes(ByteBuf buffer) {
-        PacketBufferBC buf = PacketBufferBC.asPacketBufferBc(buffer);
-        buf.writeInt(buffers.size());
-        for (PacketBufferBC localBuffer : buffers) {
-            buf.writeVarInt(localBuffer.readableBytes());
-            buf.writeBytes(localBuffer, 0, localBuffer.readableBytes());
+            volumeBox.toBytes(buffer);
+
+            byte[] data = new byte[buffer.readableBytes()];
+            buffer.getBytes(buffer.readerIndex(), data);
+
+            buffers.add(data);
+            buffer.release();
         }
     }
 
-    @Override
-    public void fromBytes(ByteBuf buffer) {
-        PacketBufferBC buf = PacketBufferBC.asPacketBufferBc(buffer);
-        buffers.clear();
-        int count = buf.readInt();
+    public void toBytes(PacketBufferBC buffer) {
+        buffer.writeInt(buffers.size());
+
+        for (byte[] data : buffers) {
+            buffer.writeVarInt(data.length);
+            buffer.writeBytes(data);
+        }
+    }
+
+    public static MessageVolumeBoxes fromBytes(PacketBufferBC buffer) {
+        MessageVolumeBoxes message = new MessageVolumeBoxes();
+
+        int count = buffer.readInt();
+
+        if (count < 0 || count > 4096) {
+            throw new IllegalArgumentException(
+                    "Invalid volume box count: " + count
+            );
+        }
+
         for (int i = 0; i < count; i++) {
-            int bytes = buf.readVarInt();
-            PacketBufferBC packet = new PacketBufferBC(buf.readBytes(bytes));
-            buffers.add(packet);
+            int length = buffer.readVarInt();
+
+            if (length < 0 || length > buffer.readableBytes()) {
+                throw new IllegalArgumentException(
+                        "Invalid volume box packet length: " + length
+                );
+            }
+
+            byte[] data = new byte[length];
+            buffer.readBytes(data);
+
+            message.buffers.add(data);
         }
+
+        return message;
     }
 
-    public static final IMessageHandler<MessageVolumeBoxes, IMessage> HANDLER = (message, ctx) -> {
-        Map<PacketBufferBC, VolumeBox> volumeBoxes = message.buffers.stream()
-            .map(buffer -> {
-                VolumeBox volumeBox;
-                try {
-                    volumeBox = new VolumeBox(BCLibProxy.getProxy().getClientWorld(), buffer);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-                PacketBufferBC buf = new PacketBufferBC(Unpooled.buffer());
-                volumeBox.toBytes(buf);
-                return Pair.of(buf, volumeBox);
-            })
-            .collect(Collectors.toMap(Pair::getLeft, Pair::getRight));
+    public static void register(IBuildCraftMod module) {
+        MessageManager.registerMessageClass(
+                module,
+                MessageVolumeBoxes.class,
+                MessageVolumeBoxes::toBytes,
+                MessageVolumeBoxes::fromBytes,
+                MessageVolumeBoxes::handle,
+                NetworkDirection.PLAY_TO_CLIENT
+        );
+    }
 
-        ClientVolumeBoxes.INSTANCE.volumeBoxes.removeIf(volumeBox -> !volumeBoxes.values().contains(volumeBox));
-        for (Map.Entry<PacketBufferBC, VolumeBox> entry : volumeBoxes.entrySet()) {
-            boolean wasContained = false;
-            for (VolumeBox clientVolumeBox : ClientVolumeBoxes.INSTANCE.volumeBoxes) {
-                if (clientVolumeBox.equals(entry.getValue())) {
-                    try {
-                        clientVolumeBox.fromBytes(entry.getKey());
-                    } catch (IOException io) {
-                        throw new RuntimeException(io);
-                    }
-                    wasContained = true;
-                    break;
-                }
+    public void handle(
+            java.util.function.Supplier<NetworkEvent.Context> contextSupplier
+    ) {
+        NetworkEvent.Context context = contextSupplier.get();
+
+        context.enqueueWork(() ->
+                DistExecutor.unsafeRunWhenOn(
+                        Dist.CLIENT,
+                        () -> this::handleClient
+                )
+        );
+
+        context.setPacketHandled(true);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private void handleClient() {
+        Level level = Minecraft.getInstance().level;
+
+        if (level == null) {
+            return;
+        }
+
+        List<VolumeBox> receivedBoxes = new ArrayList<>();
+
+        for (byte[] data : buffers) {
+            PacketBufferBC buffer =
+                    new PacketBufferBC(Unpooled.wrappedBuffer(data));
+
+            try {
+                receivedBoxes.add(new VolumeBox(level, buffer));
+            } catch (IOException exception) {
+                throw new RuntimeException(
+                        "Failed to deserialize volume box",
+                        exception
+                );
+            } finally {
+                buffer.release();
             }
-            if (!wasContained) {
-                ClientVolumeBoxes.INSTANCE.volumeBoxes.add(entry.getValue());
-                for (Addon addon : entry.getValue().addons.values()) {
+        }
+
+        ClientVolumeBoxes.INSTANCE.volumeBoxes.removeIf(
+                existing -> !receivedBoxes.contains(existing)
+        );
+
+        for (int i = 0; i < receivedBoxes.size(); i++) {
+            VolumeBox received = receivedBoxes.get(i);
+
+            VolumeBox existing = ClientVolumeBoxes.INSTANCE.volumeBoxes
+                    .stream()
+                    .filter(box -> box.equals(received))
+                    .findFirst()
+                    .orElse(null);
+
+            if (existing != null) {
+                PacketBufferBC buffer =
+                        new PacketBufferBC(
+                                Unpooled.wrappedBuffer(buffers.get(i))
+                        );
+
+                try {
+                    existing.fromBytes(buffer);
+                } catch (IOException exception) {
+                    throw new RuntimeException(
+                            "Failed to update volume box",
+                            exception
+                    );
+                } finally {
+                    buffer.release();
+                }
+            } else {
+                ClientVolumeBoxes.INSTANCE.volumeBoxes.add(received);
+
+                for (Addon addon : received.addons.values()) {
                     if (addon != null) {
                         addon.onAdded();
                     }
                 }
             }
         }
-        return null;
-    };
+    }
 }

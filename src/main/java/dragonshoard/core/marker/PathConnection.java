@@ -7,7 +7,6 @@ import java.util.List;
 
 import com.google.common.collect.ImmutableList;
 
-import dragonshoard.core.client.BuildCraftLaserManager;
 import dragonshoard.core.util.VecUtil;
 
 import net.minecraft.core.BlockPos;
@@ -267,4 +266,10 @@ public class PathConnection extends MarkerConnection<PathConnection> {
         Vec3 direction = to.subtract(from).normalize();
         return from.add(VecUtil.scale(direction, 0.125D));
     }
+
+	@Override
+	public void renderInWorld() {
+		// TODO Auto-generated method stub
+		
+	}
 }

@@ -1,124 +1,195 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team This Source Code Form is subject to the terms of the Mozilla
- * Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at
- * https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.core.marker.volume;
+package dragonshoard.core.marker.volume;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import io.netty.buffer.Unpooled;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTUtil;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.util.data.Box;
 
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.misc.data.Box;
-import buildcraft.lib.net.PacketBufferBC;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public class VolumeBox {
-    public final World world;
+
+    public final Level world;
+
     public UUID id;
     public Box box;
+
     private UUID player = null;
     private UUID oldPlayer = null;
+
     private BlockPos held = null;
     private double dist = 0;
-    private BlockPos oldMin = null, oldMax = null;
-    public final Map<EnumAddonSlot, Addon> addons = new EnumMap<>(EnumAddonSlot.class);
+
+    private BlockPos oldMin = null;
+    private BlockPos oldMax = null;
+
+    public final Map<EnumAddonSlot, Addon> addons =
+            new EnumMap<>(EnumAddonSlot.class);
+
     public final List<Lock> locks = new ArrayList<>();
 
-    public VolumeBox(World world, BlockPos at) {
-        if (world == null) throw new NullPointerException("world");
+    public VolumeBox(Level world, BlockPos at) {
+        if (world == null) {
+            throw new NullPointerException("world");
+        }
+
         this.world = world;
         id = UUID.randomUUID();
         box = new Box(at, at);
     }
 
-    public VolumeBox(World world, NBTTagCompound nbt) {
-        if (world == null) throw new NullPointerException("world");
+    public VolumeBox(Level world, CompoundTag nbt) {
+        if (world == null) {
+            throw new NullPointerException("world");
+        }
+
         this.world = world;
-        id = nbt.getUniqueId("id");
+
+        id = nbt.getUUID("id");
+
         box = new Box();
-        box.initialize(nbt.getCompoundTag("box"));
-        player = nbt.hasKey("player") ? NBTUtil.getUUIDFromTag(nbt.getCompoundTag("player")) : null;
-        oldPlayer = nbt.hasKey("oldPlayer") ? NBTUtil.getUUIDFromTag(nbt.getCompoundTag("oldPlayer")) : null;
-        if (nbt.hasKey("held")) {
-            held = NBTUtil.getPosFromTag(nbt.getCompoundTag("held"));
+        box.initialize(nbt.getCompound("box"));
+
+        player = nbt.hasUUID("player")
+                ? nbt.getUUID("player")
+                : null;
+
+        oldPlayer = nbt.hasUUID("oldPlayer")
+                ? nbt.getUUID("oldPlayer")
+                : null;
+
+        if (nbt.contains("held", Tag.TAG_COMPOUND)) {
+            held = net.minecraft.nbt.NbtUtils.readBlockPos(
+                    nbt.getCompound("held")
+            );
         }
+
         dist = nbt.getDouble("dist");
-        if (nbt.hasKey("oldMin")) {
-            oldMin = NBTUtil.getPosFromTag(nbt.getCompoundTag("oldMin"));
+
+        if (nbt.contains("oldMin", Tag.TAG_COMPOUND)) {
+            oldMin = net.minecraft.nbt.NbtUtils.readBlockPos(
+                    nbt.getCompound("oldMin")
+            );
         }
-        if (nbt.hasKey("oldMax")) {
-            oldMax = NBTUtil.getPosFromTag(nbt.getCompoundTag("oldMax"));
+
+        if (nbt.contains("oldMax", Tag.TAG_COMPOUND)) {
+            oldMax = net.minecraft.nbt.NbtUtils.readBlockPos(
+                    nbt.getCompound("oldMax")
+            );
         }
-        NBTUtilBC.readCompoundList(nbt.getTag("addons")).forEach(addonsEntryTag -> {
+
+        ListTag addonList = nbt.getList(
+                "addons",
+                Tag.TAG_COMPOUND
+        );
+
+        for (int i = 0; i < addonList.size(); i++) {
+            CompoundTag entry = addonList.getCompound(i);
+
+            ResourceLocation addonName =
+                    ResourceLocation.tryParse(
+                            entry.getString("addonClass")
+                    );
+
+            if (addonName == null) {
+                continue;
+            }
+
             Class<? extends Addon> addonClass =
-                AddonsRegistry.INSTANCE.getClassByName(new ResourceLocation(addonsEntryTag.getString("addonClass")));
+                    AddonsRegistry.INSTANCE.getClassByName(addonName);
+
+            if (addonClass == null) {
+                continue;
+            }
+
             try {
-                Addon addon = addonClass.newInstance();
+                Addon addon = addonClass
+                        .getDeclaredConstructor()
+                        .newInstance();
+
                 addon.volumeBox = this;
-                addon.readFromNBT(addonsEntryTag.getCompoundTag("addonData"));
-                EnumAddonSlot slot = NBTUtilBC.readEnum(addonsEntryTag.getTag("slot"), EnumAddonSlot.class);
+                addon.readFromNBT(entry.getCompound("addonData"));
+
+                EnumAddonSlot slot = EnumAddonSlot.valueOf(
+                        entry.getString("slot")
+                );
+
                 addons.put(slot, addon);
                 addon.postReadFromNbt();
-            } catch (Exception e) {
-                e.printStackTrace();
+
+            } catch (ReflectiveOperationException
+                    | IllegalArgumentException exception) {
+                exception.printStackTrace();
             }
-        });
-        NBTUtilBC.readCompoundList(nbt.getTag("locks")).map(lockTag -> {
+        }
+
+        ListTag lockList = nbt.getList(
+                "locks",
+                Tag.TAG_COMPOUND
+        );
+
+        for (int i = 0; i < lockList.size(); i++) {
             Lock lock = new Lock();
-            lock.readFromNBT(lockTag);
-            return lock;
-        }).forEach(locks::add);
+            lock.readFromNBT(lockList.getCompound(i));
+            locks.add(lock);
+        }
     }
 
-    public VolumeBox(World world, PacketBufferBC buf) throws IOException {
-        if (world == null) throw new NullPointerException("world");
+    public VolumeBox(Level world, PacketBufferBC buf)
+            throws IOException {
+        if (world == null) {
+            throw new NullPointerException("world");
+        }
+
         this.world = world;
         fromBytes(buf);
     }
 
-    @SuppressWarnings("WeakerAccess")
     public boolean isEditing() {
         return player != null;
     }
 
     private void resetEditing() {
-        oldMin = oldMax = null;
+        oldMin = null;
+        oldMax = null;
         held = null;
         dist = 0;
     }
 
     public void cancelEditing() {
         player = null;
+
         box.reset();
         box.extendToEncompass(oldMin);
         box.extendToEncompass(oldMax);
+
         resetEditing();
     }
 
     public void confirmEditing() {
         player = null;
         resetEditing();
+
         addons.values().forEach(Addon::onVolumeBoxSizeChange);
     }
 
-    @SuppressWarnings("WeakerAccess")
     public void pauseEditing() {
         oldPlayer = player;
         player = null;
@@ -129,143 +200,298 @@ public class VolumeBox {
         oldPlayer = null;
     }
 
-    public void setPlayer(EntityPlayer player) {
+    public void setPlayer(Player player) {
         this.player = player.getGameProfile().getId();
     }
 
-    public boolean isEditingBy(EntityPlayer player) {
-        return player != null && Objects.equals(this.player, player.getGameProfile().getId());
+    public boolean isEditingBy(Player player) {
+        return player != null
+                && Objects.equals(
+                        this.player,
+                        player.getGameProfile().getId()
+                );
     }
 
-    public boolean isPausedEditingBy(EntityPlayer player) {
-        return oldPlayer != null && Objects.equals(oldPlayer, player.getGameProfile().getId());
+    public boolean isPausedEditingBy(Player player) {
+        return player != null
+                && oldPlayer != null
+                && Objects.equals(
+                        oldPlayer,
+                        player.getGameProfile().getId()
+                );
     }
 
-    @SuppressWarnings("WeakerAccess")
-    public EntityPlayer getPlayer(World world) {
-        return world.getPlayerEntityByUUID(player);
+    public Player getPlayer(Level level) {
+        return player == null ? null : level.getPlayerByUUID(player);
     }
 
-    public void setHeldDistOldMinOldMax(BlockPos held, double dist, BlockPos oldMin, BlockPos oldMax) {
+    public void setHeldDistOldMinOldMax(
+            BlockPos held,
+            double dist,
+            BlockPos oldMin,
+            BlockPos oldMax
+    ) {
         this.held = held;
         this.dist = dist;
         this.oldMin = oldMin;
         this.oldMax = oldMax;
     }
 
-    @SuppressWarnings("WeakerAccess")
     public BlockPos getHeld() {
         return held;
     }
 
-    @SuppressWarnings("WeakerAccess")
     public double getDist() {
         return dist;
     }
 
     public Stream<Lock.Target> getLockTargetsStream() {
-        return locks.stream().flatMap(lock -> lock.targets.stream());
+        return locks.stream()
+                .flatMap(lock -> lock.targets.stream());
     }
 
-    public NBTTagCompound writeToNBT() {
-        NBTTagCompound nbt = new NBTTagCompound();
-        nbt.setUniqueId("id", id);
-        nbt.setTag("box", this.box.writeToNBT());
+    public CompoundTag writeToNBT() {
+        CompoundTag nbt = new CompoundTag();
+
+        nbt.putUUID("id", id);
+        nbt.put("box", box.writeToNBT());
+
         if (player != null) {
-            nbt.setTag("player", NBTUtil.createUUIDTag(player));
+            nbt.putUUID("player", player);
         }
+
         if (oldPlayer != null) {
-            nbt.setTag("oldPlayer", NBTUtil.createUUIDTag(oldPlayer));
+            nbt.putUUID("oldPlayer", oldPlayer);
         }
+
         if (held != null) {
-            nbt.setTag("held", NBTUtil.createPosTag(held));
+            nbt.put("held", net.minecraft.nbt.NbtUtils.writeBlockPos(held));
         }
-        nbt.setDouble("dist", dist);
+
+        nbt.putDouble("dist", dist);
+
         if (oldMin != null) {
-            nbt.setTag("oldMin", NBTUtil.createPosTag(oldMin));
+            nbt.put(
+                    "oldMin",
+                    net.minecraft.nbt.NbtUtils.writeBlockPos(oldMin)
+            );
         }
+
         if (oldMax != null) {
-            nbt.setTag("oldMax", NBTUtil.createPosTag(oldMax));
+            nbt.put(
+                    "oldMax",
+                    net.minecraft.nbt.NbtUtils.writeBlockPos(oldMax)
+            );
         }
-        nbt.setTag(
-            "addons",
-            NBTUtilBC.writeCompoundList(
-                addons.entrySet().stream().map(entry -> {
-                    NBTTagCompound addonsEntryTag = new NBTTagCompound();
-                    addonsEntryTag.setTag("slot", NBTUtilBC.writeEnum(entry.getKey()));
-                    addonsEntryTag.setString(
-                        "addonClass",
-                        AddonsRegistry.INSTANCE.getNameByClass(entry.getValue().getClass()).toString()
+
+        ListTag addonList = new ListTag();
+
+        for (Map.Entry<EnumAddonSlot, Addon> entry : addons.entrySet()) {
+            Addon addon = entry.getValue();
+
+            CompoundTag addonTag = new CompoundTag();
+
+            addonTag.putString("slot", entry.getKey().name());
+
+            ResourceLocation addonName =
+                    AddonsRegistry.INSTANCE.getNameByClass(
+                            addon.getClass()
                     );
-                    addonsEntryTag.setTag("addonData", entry.getValue().writeToNBT(new NBTTagCompound()));
-                    return addonsEntryTag;
-                })
-            ));
-        nbt.setTag("locks", NBTUtilBC.writeCompoundList(locks.stream().map(Lock::writeToNBT)));
+
+            if (addonName == null) {
+                throw new IllegalStateException(
+                        "Unregistered addon class: "
+                                + addon.getClass().getName()
+                );
+            }
+
+            addonTag.putString("addonClass", addonName.toString());
+
+            addonTag.put(
+                    "addonData",
+                    addon.writeToNBT(new CompoundTag())
+            );
+
+            addonList.add(addonTag);
+        }
+
+        nbt.put("addons", addonList);
+
+        ListTag lockList = new ListTag();
+
+        for (Lock lock : locks) {
+            lockList.add(lock.writeToNBT());
+        }
+
+        nbt.put("locks", lockList);
+
         return nbt;
     }
 
     public void toBytes(PacketBufferBC buf) {
-        buf.writeUniqueId(id);
+        buf.writeUUID(id);
+
         box.writeData(buf);
+
         buf.writeBoolean(player != null);
+
         if (player != null) {
-            buf.writeUniqueId(player);
+            buf.writeUUID(player);
         }
+
         buf.writeInt(addons.size());
+
         addons.forEach((slot, addon) -> {
             buf.writeEnumValue(slot);
-            buf.writeString(AddonsRegistry.INSTANCE.getNameByClass(addon.getClass()).toString());
+
+            ResourceLocation addonName =
+                    AddonsRegistry.INSTANCE.getNameByClass(
+                            addon.getClass()
+                    );
+
+            if (addonName == null) {
+                throw new IllegalStateException(
+                        "Unregistered addon class: "
+                                + addon.getClass().getName()
+                );
+            }
+
+            buf.writeUtf(addonName.toString());
             addon.toBytes(buf);
         });
+
         buf.writeInt(locks.size());
+
         locks.forEach(lock -> lock.toBytes(buf));
     }
 
     public void fromBytes(PacketBufferBC buf) throws IOException {
-        id = buf.readUniqueId();
+        id = buf.readUUID();
+
         box = new Box();
         box.readData(buf);
-        player = buf.readBoolean() ? buf.readUniqueId() : null;
-        Map<EnumAddonSlot, Addon> newAddons = new EnumMap<>(EnumAddonSlot.class);
+
+        player = buf.readBoolean()
+                ? buf.readUUID()
+                : null;
+
+        Map<EnumAddonSlot, Addon> newAddons =
+                new EnumMap<>(EnumAddonSlot.class);
+
         int count = buf.readInt();
+
+        if (count < 0 || count > EnumAddonSlot.VALUES.length) {
+            throw new IOException(
+                    "Invalid addon count: " + count
+            );
+        }
+
         for (int i = 0; i < count; i++) {
-            EnumAddonSlot slot = buf.readEnumValue(EnumAddonSlot.class);
-            ResourceLocation rl = new ResourceLocation(buf.readString(1024));
-            Class<? extends Addon> addonClass = AddonsRegistry.INSTANCE.getClassByName(rl);
+            EnumAddonSlot slot =
+                    buf.readEnumValue(EnumAddonSlot.class);
+
+            ResourceLocation addonName =
+                    ResourceLocation.tryParse(buf.readUtf(1024));
+
+            if (addonName == null) {
+                throw new IOException("Invalid addon registry name");
+            }
+
+            Class<? extends Addon> addonClass =
+                    AddonsRegistry.INSTANCE.getClassByName(addonName);
+
+            if (addonClass == null) {
+                throw new IOException(
+                        "Unknown addon class: " + addonName
+                );
+            }
+
             try {
-                if (addonClass == null) {
-                    throw new IOException("Unknown addon class " + rl);
-                }
-                Addon addon = addonClass.newInstance();
+                Addon addon = addonClass
+                        .getDeclaredConstructor()
+                        .newInstance();
+
                 addon.volumeBox = this;
-                addon.onAdded();
                 addon.fromBytes(buf);
+
                 newAddons.put(slot, addon);
-            } catch (InstantiationException | IllegalAccessException e) {
-                throw new IOException("Failed to deserialize addon!", e);
+
+            } catch (InstantiationException
+                    | IllegalAccessException
+                    | InvocationTargetException
+                    | NoSuchMethodException exception) {
+                throw new IOException(
+                        "Failed to deserialize addon: " + addonName,
+                        exception
+                );
             }
         }
-        addons.keySet().removeIf(slot -> !newAddons.containsKey(slot));
-        newAddons.entrySet().stream().filter(slotAddon -> !addons.containsKey(slotAddon.getKey()))
-            .forEach(slotAddon -> addons.put(slotAddon.getKey(), slotAddon.getValue()));
-        for (Map.Entry<EnumAddonSlot, Addon> slotAddon : newAddons.entrySet()) {
-            PacketBufferBC buffer = new PacketBufferBC(Unpooled.buffer());
-            slotAddon.getValue().toBytes(buffer);
-            addons.get(slotAddon.getKey()).fromBytes(buffer);
+
+        // Remove addons that are no longer present.
+        addons.entrySet().removeIf(entry -> {
+            if (!newAddons.containsKey(entry.getKey())) {
+                entry.getValue().onRemoved();
+                return true;
+            }
+
+            return false;
+        });
+
+        // Update existing addon instances, preserving their identity.
+        for (Map.Entry<EnumAddonSlot, Addon> entry
+                : newAddons.entrySet()) {
+
+            EnumAddonSlot slot = entry.getKey();
+            Addon receivedAddon = entry.getValue();
+
+            Addon existingAddon = addons.get(slot);
+
+            if (existingAddon == null
+                    || existingAddon.getClass() != receivedAddon.getClass()) {
+
+                if (existingAddon != null) {
+                    existingAddon.onRemoved();
+                }
+
+                addons.put(slot, receivedAddon);
+                receivedAddon.onAdded();
+
+            } else {
+                PacketBufferBC updateBuffer =
+                        new PacketBufferBC(Unpooled.buffer());
+
+                try {
+                    receivedAddon.toBytes(updateBuffer);
+                    existingAddon.fromBytes(updateBuffer);
+                } finally {
+                    updateBuffer.release();
+                }
+            }
         }
+
         locks.clear();
-        IntStream.range(0, buf.readInt()).mapToObj(i -> {
+
+        int lockCount = buf.readInt();
+
+        if (lockCount < 0 || lockCount > 4096) {
+            throw new IOException(
+                    "Invalid lock count: " + lockCount
+            );
+        }
+
+        for (int i = 0; i < lockCount; i++) {
             Lock lock = new Lock();
             lock.fromBytes(buf);
-            return lock;
-        }).forEach(locks::add);
+            locks.add(lock);
+        }
     }
 
     @Override
-    public boolean equals(Object o) {
-        return this == o || !(o == null || getClass() != o.getClass()) && id.equals(((VolumeBox) o).id);
-
+    public boolean equals(Object obj) {
+        return this == obj
+                || (obj != null
+                && getClass() == obj.getClass()
+                && id.equals(((VolumeBox) obj).id));
     }
 
     @Override

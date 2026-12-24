@@ -6,7 +6,7 @@ import java.util.List;
 
 import dragonshoard.core.util.data.Box;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
@@ -21,7 +21,7 @@ public class LaserBoxRenderer {
     public static void renderLaserBoxStatic(
             Box box,
             LaserData_BC8.LaserType type,
-            BufferBuilder buffer,
+            VertexConsumer buffer,
             boolean center
     ) {
         if (box == null || !box.isInitialized()) {
@@ -36,7 +36,7 @@ public class LaserBoxRenderer {
     public static void renderLaserBoxDynamic(
             Box box,
             LaserData_BC8.LaserType type,
-            BufferBuilder buffer,
+            VertexConsumer buffer,
             boolean center
     ) {
         if (box == null || !box.isInitialized()) {

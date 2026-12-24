@@ -1,10 +1,5 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.core.marker.volume;
+package dragonshoard.core.marker.volume;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -12,25 +7,26 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 
-import net.minecraft.block.Block;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTUtil;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.core.client.BuildCraftLaserManager;
+import dragonshoard.core.client.render.laser.LaserData_BC8;
+import dragonshoard.core.network.PacketBufferBC;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
-import buildcraft.lib.client.render.laser.LaserData_BC8;
-import buildcraft.lib.misc.MessageUtil;
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.net.PacketBufferBC;
-
-import buildcraft.core.client.BuildCraftLaserManager;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class Lock {
+
     public Cause cause;
     public List<Target> targets = new ArrayList<>();
 
@@ -42,67 +38,132 @@ public class Lock {
         this.targets.addAll(Arrays.asList(targets));
     }
 
-    public NBTTagCompound writeToNBT() {
-        NBTTagCompound nbt = new NBTTagCompound();
-        NBTTagCompound causeTag = new NBTTagCompound();
-        causeTag.setTag("type", NBTUtilBC.writeEnum(Cause.EnumCause.getForClass(cause.getClass())));
-        causeTag.setTag("data", cause.writeToNBT(new NBTTagCompound()));
-        nbt.setTag("cause", causeTag);
-        nbt.setTag("targets", NBTUtilBC.writeCompoundList(targets.stream().map(target -> {
-            NBTTagCompound targetTag = new NBTTagCompound();
-            targetTag.setTag("type", NBTUtilBC.writeEnum(Target.EnumTarget.getForClass(target.getClass())));
-            targetTag.setTag("data", target.writeToNBT(new NBTTagCompound()));
-            return targetTag;
-        })));
+    public CompoundTag writeToNBT() {
+        CompoundTag nbt = new CompoundTag();
+
+        CompoundTag causeTag = new CompoundTag();
+        Cause.EnumCause causeType =
+                Cause.EnumCause.getForClass(cause.getClass());
+
+        causeTag.putString("type", causeType.name());
+        causeTag.put("data", cause.writeToNBT(new CompoundTag()));
+
+        nbt.put("cause", causeTag);
+
+        ListTag targetList = new ListTag();
+
+        for (Target target : targets) {
+            CompoundTag targetTag = new CompoundTag();
+
+            Target.EnumTarget targetType =
+                    Target.EnumTarget.getForClass(target.getClass());
+
+            targetTag.putString("type", targetType.name());
+            targetTag.put("data", target.writeToNBT(new CompoundTag()));
+
+            targetList.add(targetTag);
+        }
+
+        nbt.put("targets", targetList);
+
         return nbt;
     }
 
-    public void readFromNBT(NBTTagCompound nbt) {
-        NBTTagCompound causeTag = nbt.getCompoundTag("cause");
-        cause = NBTUtilBC.readEnum(causeTag.getTag("type"), Cause.EnumCause.class).supplier.get();
-        cause.readFromNBT(causeTag.getCompoundTag("data"));
-        NBTUtilBC.readCompoundList(nbt.getTag("targets")).map(targetTag -> {
-            Target target;
-            target = NBTUtilBC.readEnum(targetTag.getTag("type"), Target.EnumTarget.class).supplier.get();
-            target.readFromNBT(targetTag.getCompoundTag("data"));
-            return target;
-        }).forEach(targets::add);
+    public void readFromNBT(CompoundTag nbt) {
+        CompoundTag causeTag = nbt.getCompound("cause");
+
+        Cause.EnumCause causeType =
+                Cause.EnumCause.valueOf(causeTag.getString("type"));
+
+        cause = causeType.supplier.get();
+        cause.readFromNBT(causeTag.getCompound("data"));
+
+        targets.clear();
+
+        ListTag targetList = nbt.getList(
+                "targets",
+                CompoundTag.TAG_COMPOUND
+        );
+
+        for (int i = 0; i < targetList.size(); i++) {
+            CompoundTag targetTag = targetList.getCompound(i);
+
+            Target.EnumTarget targetType =
+                    Target.EnumTarget.valueOf(
+                            targetTag.getString("type")
+                    );
+
+            Target target = targetType.supplier.get();
+            target.readFromNBT(targetTag.getCompound("data"));
+
+            targets.add(target);
+        }
     }
 
-    public void toBytes(PacketBuffer buf) {
-        new PacketBufferBC(buf).writeEnumValue(Cause.EnumCause.getForClass(cause.getClass()));
+    public void toBytes(FriendlyByteBuf buf) {
+        PacketBufferBC packet = new PacketBufferBC(buf);
+
+        packet.writeEnumValue(
+                Cause.EnumCause.getForClass(cause.getClass())
+        );
+
         cause.toBytes(buf);
+
         buf.writeInt(targets.size());
-        targets.forEach(target -> {
-            new PacketBuffer(buf).writeEnumValue(Target.EnumTarget.getForClass(target.getClass()));
+
+        for (Target target : targets) {
+            packet.writeEnumValue(
+                    Target.EnumTarget.getForClass(target.getClass())
+            );
+
             target.toBytes(buf);
+        }
+    }
+
+    public void fromBytes(FriendlyByteBuf buf) {
+        PacketBufferBC packet = new PacketBufferBC(buf);
+
+        Cause.EnumCause causeType =
+                packet.readEnumValue(Cause.EnumCause.class);
+
+        cause = causeType.supplier.get();
+        cause.fromBytes(buf);
+
+        targets.clear();
+
+        int targetCount = buf.readInt();
+
+        if (targetCount < 0 || targetCount > 1024) {
+            throw new IllegalArgumentException(
+                    "Invalid lock target count: " + targetCount
+            );
+        }
+
+        IntStream.range(0, targetCount).forEach(i -> {
+            Target.EnumTarget targetType =
+                    packet.readEnumValue(Target.EnumTarget.class);
+
+            Target target = targetType.supplier.get();
+            target.fromBytes(buf);
+
+            targets.add(target);
         });
     }
 
-    public void fromBytes(PacketBuffer buf) {
-        cause = new PacketBufferBC(buf).readEnumValue(Cause.EnumCause.class).supplier.get();
-        cause.fromBytes(buf);
-        targets.clear();
-        IntStream.range(0, buf.readInt()).mapToObj(i -> {
-            Target target;
-            target = new PacketBufferBC(buf).readEnumValue(Target.EnumTarget.class).supplier.get();
-            target.fromBytes(buf);
-            return target;
-        }).forEach(targets::add);
-    }
-
     public static abstract class Cause {
-        public abstract NBTTagCompound writeToNBT(NBTTagCompound nbt);
 
-        public abstract void readFromNBT(NBTTagCompound nbt);
+        public abstract CompoundTag writeToNBT(CompoundTag nbt);
 
-        public abstract void toBytes(PacketBuffer buf);
+        public abstract void readFromNBT(CompoundTag nbt);
 
-        public abstract void fromBytes(PacketBuffer buf);
+        public abstract void toBytes(FriendlyByteBuf buf);
 
-        public abstract boolean stillWorks(World world);
+        public abstract void fromBytes(FriendlyByteBuf buf);
+
+        public abstract boolean stillWorks(Level level);
 
         public static class CauseBlock extends Cause {
+
             public BlockPos pos;
             public Block block;
 
@@ -115,37 +176,60 @@ public class Lock {
             }
 
             @Override
-            public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-                nbt.setTag("pos", NBTUtil.createPosTag(pos));
-                nbt.setString("block", Block.REGISTRY.getNameForObject(block).toString());
+            public CompoundTag writeToNBT(CompoundTag nbt) {
+                nbt.put("pos", NbtUtils.writeBlockPos(pos));
+
+                ResourceLocation blockId =
+                        BuiltInRegistries.BLOCK.getKey(block);
+
+                nbt.putString("block", blockId.toString());
+
                 return nbt;
             }
 
             @Override
-            public void readFromNBT(NBTTagCompound nbt) {
-                pos = NBTUtil.getPosFromTag(nbt.getCompoundTag("pos"));
-                block = Block.REGISTRY.getObject(new ResourceLocation(nbt.getString("block")));
+            public void readFromNBT(CompoundTag nbt) {
+                pos = NbtUtils.readBlockPos(nbt.getCompound("pos"));
+
+                ResourceLocation blockId =
+                        ResourceLocation.tryParse(nbt.getString("block"));
+
+                block = blockId == null
+                        ? Blocks.AIR
+                        : BuiltInRegistries.BLOCK.getOptional(blockId)
+                                .orElse(Blocks.AIR);
             }
 
             @Override
-            public void toBytes(PacketBuffer buf) {
-                MessageUtil.writeBlockPos(buf, pos);
-                buf.writeString(Block.REGISTRY.getNameForObject(block).toString());
+            public void toBytes(FriendlyByteBuf buf) {
+                buf.writeBlockPos(pos);
+
+                buf.writeUtf(
+                        BuiltInRegistries.BLOCK.getKey(block).toString()
+                );
             }
 
             @Override
-            public void fromBytes(PacketBuffer buf) {
-                pos = MessageUtil.readBlockPos(buf);
-                block = Block.REGISTRY.getObject(new ResourceLocation(buf.readString(1024)));
+            public void fromBytes(FriendlyByteBuf buf) {
+                pos = buf.readBlockPos();
+
+                ResourceLocation blockId =
+                        ResourceLocation.tryParse(buf.readUtf(1024));
+
+                block = blockId == null
+                        ? Blocks.AIR
+                        : BuiltInRegistries.BLOCK.getOptional(blockId)
+                                .orElse(Blocks.AIR);
             }
 
             @Override
-            public boolean stillWorks(World world) {
-                return world.getBlockState(pos).getBlock() == block;
+            public boolean stillWorks(Level level) {
+                return level.getBlockState(pos).getBlock() == block;
             }
         }
 
         enum EnumCause {
+
             BLOCK(CauseBlock::new);
 
             public final Supplier<? extends Cause> supplier;
@@ -154,63 +238,71 @@ public class Lock {
                 this.supplier = supplier;
             }
 
-            public static EnumCause getForClass(Class<? extends Cause> clazz) {
+            public static EnumCause getForClass(
+                    Class<? extends Cause> clazz
+            ) {
                 return Arrays.stream(values())
-                    .filter(enumCause -> enumCause.supplier.get().getClass() == clazz)
-                    .findFirst()
-                    .orElse(null);
+                        .filter(entry ->
+                                entry.supplier.get().getClass() == clazz
+                        )
+                        .findFirst()
+                        .orElse(null);
             }
         }
     }
 
     public static abstract class Target {
-        public abstract NBTTagCompound writeToNBT(NBTTagCompound nbt);
 
-        public abstract void readFromNBT(NBTTagCompound nbt);
+        public abstract CompoundTag writeToNBT(CompoundTag nbt);
 
-        public abstract void toBytes(PacketBuffer buf);
+        public abstract void readFromNBT(CompoundTag nbt);
 
-        public abstract void fromBytes(PacketBuffer buf);
+        public abstract void toBytes(FriendlyByteBuf buf);
+
+        public abstract void fromBytes(FriendlyByteBuf buf);
 
         public static class TargetRemove extends Target {
+
             @Override
-            public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
+            public CompoundTag writeToNBT(CompoundTag nbt) {
                 return nbt;
             }
 
             @Override
-            public void readFromNBT(NBTTagCompound nbt) {
+            public void readFromNBT(CompoundTag nbt) {
             }
 
             @Override
-            public void toBytes(PacketBuffer buf) {
+            public void toBytes(FriendlyByteBuf buf) {
             }
 
             @Override
-            public void fromBytes(PacketBuffer buf) {
+            public void fromBytes(FriendlyByteBuf buf) {
             }
         }
 
         public static class TargetResize extends Target {
+
             @Override
-            public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
+            public CompoundTag writeToNBT(CompoundTag nbt) {
                 return nbt;
             }
 
             @Override
-            public void readFromNBT(NBTTagCompound nbt) {
+            public void readFromNBT(CompoundTag nbt) {
             }
 
             @Override
-            public void toBytes(PacketBuffer buf) {
+            public void toBytes(FriendlyByteBuf buf) {
             }
 
             @Override
-            public void fromBytes(PacketBuffer buf) {
+            public void fromBytes(FriendlyByteBuf buf) {
             }
         }
 
         public static class TargetAddon extends Target {
+
             public EnumAddonSlot slot;
 
             public TargetAddon() {
@@ -221,28 +313,30 @@ public class Lock {
             }
 
             @Override
-            public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-                nbt.setTag("slot", NBTUtilBC.writeEnum(slot));
+            public CompoundTag writeToNBT(CompoundTag nbt) {
+                nbt.putString("slot", slot.name());
                 return nbt;
             }
 
             @Override
-            public void readFromNBT(NBTTagCompound nbt) {
-                slot = NBTUtilBC.readEnum(nbt.getTag("slot"), EnumAddonSlot.class);
+            public void readFromNBT(CompoundTag nbt) {
+                slot = EnumAddonSlot.valueOf(nbt.getString("slot"));
             }
 
             @Override
-            public void toBytes(PacketBuffer buf) {
+            public void toBytes(FriendlyByteBuf buf) {
                 new PacketBufferBC(buf).writeEnumValue(slot);
             }
 
             @Override
-            public void fromBytes(PacketBuffer buf) {
-                slot = new PacketBufferBC(buf).readEnumValue(EnumAddonSlot.class);
+            public void fromBytes(FriendlyByteBuf buf) {
+                slot = new PacketBufferBC(buf)
+                        .readEnumValue(EnumAddonSlot.class);
             }
         }
 
         public static class TargetUsedByMachine extends Target {
+
             public EnumType type;
 
             public TargetUsedByMachine() {
@@ -253,48 +347,52 @@ public class Lock {
             }
 
             @Override
-            public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-                nbt.setTag("type", NBTUtilBC.writeEnum(type));
+            public CompoundTag writeToNBT(CompoundTag nbt) {
+                nbt.putString("type", type.name());
                 return nbt;
             }
 
             @Override
-            public void readFromNBT(NBTTagCompound nbt) {
-                type = NBTUtilBC.readEnum(nbt.getTag("type"), EnumType.class);
+            public void readFromNBT(CompoundTag nbt) {
+                type = EnumType.valueOf(nbt.getString("type"));
             }
 
             @Override
-            public void toBytes(PacketBuffer buf) {
+            public void toBytes(FriendlyByteBuf buf) {
                 new PacketBufferBC(buf).writeEnumValue(type);
             }
 
             @Override
-            public void fromBytes(PacketBuffer buf) {
-                type = new PacketBufferBC(buf).readEnumValue(EnumType.class);
+            public void fromBytes(FriendlyByteBuf buf) {
+                type = new PacketBufferBC(buf)
+                        .readEnumValue(EnumType.class);
             }
 
             public enum EnumType {
+
                 STRIPES_WRITE {
-                    @SideOnly(Side.CLIENT)
+                    @OnlyIn(Dist.CLIENT)
                     @Override
                     public LaserData_BC8.LaserType getLaserType() {
                         return BuildCraftLaserManager.STRIPES_WRITE;
                     }
                 },
+
                 STRIPES_READ {
-                    @SideOnly(Side.CLIENT)
+                    @OnlyIn(Dist.CLIENT)
                     @Override
                     public LaserData_BC8.LaserType getLaserType() {
                         return BuildCraftLaserManager.STRIPES_READ;
                     }
                 };
 
-                @SideOnly(Side.CLIENT)
+                @OnlyIn(Dist.CLIENT)
                 public abstract LaserData_BC8.LaserType getLaserType();
             }
         }
 
         enum EnumTarget {
+
             REMOVE(TargetRemove::new),
             RESIZE(TargetResize::new),
             ADDON(TargetAddon::new),
@@ -306,11 +404,15 @@ public class Lock {
                 this.supplier = supplier;
             }
 
-            public static EnumTarget getForClass(Class<? extends Target> clazz) {
+            public static EnumTarget getForClass(
+                    Class<? extends Target> clazz
+            ) {
                 return Arrays.stream(values())
-                    .filter(enumTarget -> enumTarget.supplier.get().getClass() == clazz)
-                    .findFirst()
-                    .orElse(null);
+                        .filter(entry ->
+                                entry.supplier.get().getClass() == clazz
+                        )
+                        .findFirst()
+                        .orElse(null);
             }
         }
     }

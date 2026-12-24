@@ -1,64 +1,94 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.core.marker.volume;
+package dragonshoard.core.marker.volume;
 
-import net.minecraft.client.renderer.BufferBuilder;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 
-import net.minecraftforge.client.model.ModelLoader;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-@SideOnly(Side.CLIENT)
-public class AddonDefaultRenderer<T extends Addon> implements IFastAddonRenderer<T> {
-    private final TextureAtlasSprite s;
+@OnlyIn(Dist.CLIENT)
+public class AddonDefaultRenderer<T extends Addon>
+        implements IFastAddonRenderer<T> {
 
-    public AddonDefaultRenderer() {
-        s = ModelLoader.White.INSTANCE;
-    }
+    private static final int LIGHT = LightTexture.pack(15, 0);
 
-    public AddonDefaultRenderer(TextureAtlasSprite s) {
-        this.s = s;
+    private final TextureAtlasSprite sprite;
+
+    public AddonDefaultRenderer(TextureAtlasSprite sprite) {
+        this.sprite = sprite;
     }
 
     @Override
-    public void renderAddonFast(T addon, EntityPlayer player, float partialTicks, BufferBuilder builder) {
-        AxisAlignedBB bb = addon.getBoundingBox();
+    public void renderAddonFast(
+            T addon,
+            Player player,
+            float partialTicks,
+            VertexConsumer buffer
+    ) {
+        AABB bb = addon.getBoundingBox();
 
-        builder.pos(bb.minX, bb.maxY, bb.minZ).color(204, 204, 204, 255).tex(s.getMinU(), s.getMinV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.maxY, bb.minZ).color(204, 204, 204, 255).tex(s.getMinU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.minY, bb.minZ).color(204, 204, 204, 255).tex(s.getMaxU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.minY, bb.minZ).color(204, 204, 204, 255).tex(s.getMaxU(), s.getMinV()).lightmap(240, 0).endVertex();
+        float u0 = sprite.getU0();
+        float u1 = sprite.getU1();
+        float v0 = sprite.getV0();
+        float v1 = sprite.getV1();
 
-        builder.pos(bb.minX, bb.minY, bb.maxZ).color(204, 204, 204, 255).tex(s.getMinU(), s.getMinV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.minY, bb.maxZ).color(204, 204, 204, 255).tex(s.getMinU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.maxY, bb.maxZ).color(204, 204, 204, 255).tex(s.getMaxU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.maxY, bb.maxZ).color(204, 204, 204, 255).tex(s.getMaxU(), s.getMinV()).lightmap(240, 0).endVertex();
+        // Top-facing side
+        vertex(buffer, bb.minX, bb.maxY, bb.minZ, 204, 204, 204, u0, v0);
+        vertex(buffer, bb.maxX, bb.maxY, bb.minZ, 204, 204, 204, u0, v1);
+        vertex(buffer, bb.maxX, bb.minY, bb.minZ, 204, 204, 204, u1, v1);
+        vertex(buffer, bb.minX, bb.minY, bb.minZ, 204, 204, 204, u1, v0);
 
-        builder.pos(bb.minX, bb.minY, bb.minZ).color(127, 127, 127, 255).tex(s.getMinU(), s.getMinV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.minY, bb.minZ).color(127, 127, 127, 255).tex(s.getMinU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.minY, bb.maxZ).color(127, 127, 127, 255).tex(s.getMaxU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.minY, bb.maxZ).color(127, 127, 127, 255).tex(s.getMaxU(), s.getMinV()).lightmap(240, 0).endVertex();
+        // Bottom-facing side
+        vertex(buffer, bb.minX, bb.minY, bb.maxZ, 204, 204, 204, u0, v0);
+        vertex(buffer, bb.maxX, bb.minY, bb.maxZ, 204, 204, 204, u0, v1);
+        vertex(buffer, bb.maxX, bb.maxY, bb.maxZ, 204, 204, 204, u1, v1);
+        vertex(buffer, bb.minX, bb.maxY, bb.maxZ, 204, 204, 204, u1, v0);
 
-        builder.pos(bb.minX, bb.maxY, bb.maxZ).color(255, 255, 255, 255).tex(s.getMinU(), s.getMinV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.maxY, bb.maxZ).color(255, 255, 255, 255).tex(s.getMinU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.maxY, bb.minZ).color(255, 255, 255, 255).tex(s.getMaxU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.maxY, bb.minZ).color(255, 255, 255, 255).tex(s.getMaxU(), s.getMinV()).lightmap(240, 0).endVertex();
+        // Lower-facing side
+        vertex(buffer, bb.minX, bb.minY, bb.minZ, 127, 127, 127, u0, v0);
+        vertex(buffer, bb.maxX, bb.minY, bb.minZ, 127, 127, 127, u0, v1);
+        vertex(buffer, bb.maxX, bb.minY, bb.maxZ, 127, 127, 127, u1, v1);
+        vertex(buffer, bb.minX, bb.minY, bb.maxZ, 127, 127, 127, u1, v0);
 
-        builder.pos(bb.minX, bb.minY, bb.maxZ).color(153, 153, 153, 255).tex(s.getMinU(), s.getMinV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.maxY, bb.maxZ).color(153, 153, 153, 255).tex(s.getMinU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.maxY, bb.minZ).color(153, 153, 153, 255).tex(s.getMaxU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.minX, bb.minY, bb.minZ).color(153, 153, 153, 255).tex(s.getMaxU(), s.getMinV()).lightmap(240, 0).endVertex();
+        // Upper-facing side
+        vertex(buffer, bb.minX, bb.maxY, bb.maxZ, 255, 255, 255, u0, v0);
+        vertex(buffer, bb.maxX, bb.maxY, bb.maxZ, 255, 255, 255, u0, v1);
+        vertex(buffer, bb.maxX, bb.maxY, bb.minZ, 255, 255, 255, u1, v1);
+        vertex(buffer, bb.minX, bb.maxY, bb.minZ, 255, 255, 255, u1, v0);
 
-        builder.pos(bb.maxX, bb.minY, bb.minZ).color(153, 153, 153, 255).tex(s.getMinU(), s.getMinV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.maxY, bb.minZ).color(153, 153, 153, 255).tex(s.getMinU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.maxY, bb.maxZ).color(153, 153, 153, 255).tex(s.getMaxU(), s.getMaxV()).lightmap(240, 0).endVertex();
-        builder.pos(bb.maxX, bb.minY, bb.maxZ).color(153, 153, 153, 255).tex(s.getMaxU(), s.getMinV()).lightmap(240, 0).endVertex();
+        // Left-facing side
+        vertex(buffer, bb.minX, bb.minY, bb.maxZ, 153, 153, 153, u0, v0);
+        vertex(buffer, bb.minX, bb.maxY, bb.maxZ, 153, 153, 153, u0, v1);
+        vertex(buffer, bb.minX, bb.maxY, bb.minZ, 153, 153, 153, u1, v1);
+        vertex(buffer, bb.minX, bb.minY, bb.minZ, 153, 153, 153, u1, v0);
+
+        // Right-facing side
+        vertex(buffer, bb.maxX, bb.minY, bb.minZ, 153, 153, 153, u0, v0);
+        vertex(buffer, bb.maxX, bb.maxY, bb.minZ, 153, 153, 153, u0, v1);
+        vertex(buffer, bb.maxX, bb.maxY, bb.maxZ, 153, 153, 153, u1, v1);
+        vertex(buffer, bb.maxX, bb.minY, bb.maxZ, 153, 153, 153, u1, v0);
+    }
+
+    private static void vertex(
+            VertexConsumer buffer,
+            double x,
+            double y,
+            double z,
+            int red,
+            int green,
+            int blue,
+            float u,
+            float v
+    ) {
+        buffer.vertex(x, y, z)
+                .color(red, green, blue, 255)
+                .uv(u, v)
+                .uv2(LIGHT)
+                .endVertex();
     }
 }
