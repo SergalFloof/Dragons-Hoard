@@ -1,3 +1,4 @@
+
 package dragonshoard.api.pipes.core;
 
 import javax.annotation.Nonnull;
@@ -238,8 +239,8 @@ public final class PipeDefinition {
             return flow(PipeApi.flowFluids);
         }
 
-        public PipeDefinitionBuilder flowPower() {
-            return flow(PipeApi.flowPower);
+        public PipeDefinitionBuilder flowRf() {
+            return flow(PipeApi.flowRf);
         }
 
         public PipeDefinitionBuilder flow(PipeFlowType flow) {

@@ -11,14 +11,14 @@ import dragonshoard.api.core.IFluidHandlerAdv;
 import dragonshoard.core.fluid.Tank;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
@@ -51,22 +51,20 @@ public final class FluidUtilBC {
                 continue;
             }
 
-            target.getCapability(ForgeCapabilities.FLUID_HANDLER, side.getOpposite())
-                    .ifPresent(handler -> {
-                        // The actual transfer is performed below.
-                    });
-
             var optional = target.getCapability(
                     ForgeCapabilities.FLUID_HANDLER, side.getOpposite()
             );
 
             if (optional.isPresent()) {
                 IFluidHandler handler = optional.resolve().orElse(null);
-                int used = handler.fill(potential.copy(), FluidAction.EXECUTE);
 
-                if (used > 0) {
-                    drained += used;
-                    potential.shrink(used);
+                if (handler != null) {
+                    int used = handler.fill(potential.copy(), FluidAction.EXECUTE);
+
+                    if (used > 0) {
+                        drained += used;
+                        potential.shrink(used);
+                    }
                 }
             }
         }
@@ -117,7 +115,7 @@ public final class FluidUtilBC {
 
         return b != null
                 && !b.isEmpty()
-                && FluidStack.isSameFluidSameComponents(a, b)
+                && a.isFluidEqual(b)
                 && a.getAmount() == b.getAmount();
     }
 
@@ -154,7 +152,8 @@ public final class FluidUtilBC {
             return null;
         }
 
-        FluidStack toDrain = potential.copyWithAmount(accepted);
+        FluidStack toDrain = potential.copy();
+        toDrain.setAmount(accepted);
 
         if (accepted < potential.getAmount()) {
             potential = from.drain(toDrain, FluidAction.SIMULATE);
@@ -168,7 +167,7 @@ public final class FluidUtilBC {
 
         if (drained.isEmpty()
                 || drained.getAmount() != accepted
-                || !FluidStack.isSameFluidSameComponents(toDrain, drained)) {
+                || !toDrain.isFluidEqual(drained)) {
             throw new IllegalStateException(
                     "Drained fluid did not equal expected fluid!\n"
                     + "(To Drain = " + StringUtilBC.fluidToString(toDrain)

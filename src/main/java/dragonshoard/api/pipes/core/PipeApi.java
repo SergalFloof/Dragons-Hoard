@@ -1,3 +1,4 @@
+
 package dragonshoard.api.pipes.core;
 
 import java.util.IdentityHashMap;
@@ -5,7 +6,6 @@ import java.util.Map;
 
 import javax.annotation.Nonnull;
 
-import dragonshoard.api.mj.MjAPI;
 import dragonshoard.api.pipes.IInjectable;
 import dragonshoard.api.pipes.IStripesRegistry;
 import dragonshoard.api.pipes.pluggable.IPluggableRegistry;
@@ -25,26 +25,15 @@ public final class PipeApi {
     public static PipeFlowType flowStructure;
     public static PipeFlowType flowItems;
     public static PipeFlowType flowFluids;
-    public static PipeFlowType flowPower;
     public static PipeFlowType flowRf;
 
     public static FluidTransferInfo fluidInfoDefault =
             new FluidTransferInfo(20, 10);
 
-    public static PowerTransferInfo powerInfoDefault =
-            PowerTransferInfo.createFromResistance(
-                    8L * MjAPI.MJ,
-                    MjAPI.MJ / 32L,
-                    false
-            );
-
     public static RedstoneFluxTransferInfo rfInfoDefault =
             new RedstoneFluxTransferInfo(80, false);
 
     public static final Map<PipeDefinition, FluidTransferInfo> fluidTransferData =
-            new IdentityHashMap<>();
-
-    public static final Map<PipeDefinition, PowerTransferInfo> powerTransferData =
             new IdentityHashMap<>();
 
     public static final Map<PipeDefinition, RedstoneFluxTransferInfo> rfTransferData =
@@ -74,11 +63,6 @@ public final class PipeApi {
         return info == null ? fluidInfoDefault : info;
     }
 
-    public static PowerTransferInfo getPowerTransferInfo(PipeDefinition definition) {
-        PowerTransferInfo info = powerTransferData.get(definition);
-        return info == null ? powerInfoDefault : info;
-    }
-
     public static RedstoneFluxTransferInfo getRfTransferInfo(PipeDefinition definition) {
         RedstoneFluxTransferInfo info = rfTransferData.get(definition);
         return info == null ? rfInfoDefault : info;
@@ -92,52 +76,6 @@ public final class PipeApi {
         public FluidTransferInfo(int transferPerTick, int transferDelay) {
             this.transferPerTick = transferPerTick;
             this.transferDelayMultiplier = Math.max(1, transferDelay);
-        }
-    }
-
-    public static class PowerTransferInfo {
-
-        public final long transferPerTick;
-        public final long lossPerTick;
-        public final long resistancePerTick;
-        public final boolean isReceiver;
-
-        public static PowerTransferInfo createFromLoss(
-                long transferPerTick,
-                long lossPerTick,
-                boolean isReceiver
-        ) {
-            return new PowerTransferInfo(
-                    transferPerTick,
-                    lossPerTick,
-                    lossPerTick * MjAPI.MJ / transferPerTick,
-                    isReceiver
-            );
-        }
-
-        public static PowerTransferInfo createFromResistance(
-                long transferPerTick,
-                long resistancePerTick,
-                boolean isReceiver
-        ) {
-            return new PowerTransferInfo(
-                    transferPerTick,
-                    resistancePerTick,
-                    resistancePerTick * transferPerTick / MjAPI.MJ,
-                    isReceiver
-            );
-        }
-
-        public PowerTransferInfo(
-                long transferPerTick,
-                long lossPerTick,
-                long resistancePerTick,
-                boolean isReceiver
-        ) {
-            this.transferPerTick = Math.max(10L, transferPerTick);
-            this.lossPerTick = lossPerTick;
-            this.resistancePerTick = resistancePerTick;
-            this.isReceiver = isReceiver;
         }
     }
 

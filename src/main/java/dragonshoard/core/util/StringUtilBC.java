@@ -25,11 +25,11 @@ public final class StringUtilBC {
     }
 
     public static String formatStringForWhite(String string) {
-        return formatStringImpl(string, ColourUtil.getTextFormatForWhite);
+        return formatStringImpl(string, Function.identity());
     }
 
     public static String formatStringForBlack(String string) {
-        return formatStringImpl(string, ColourUtil.getTextFormatForBlack);
+        return formatStringImpl(string, Function.identity());
     }
 
     private static String formatStringImpl(
@@ -116,8 +116,8 @@ public final class StringUtilBC {
 
         @Override
         public int compare(String o1, String o2) {
-            String first = ColourUtil.stripAllFormatCodes(o1);
-            String second = ColourUtil.stripAllFormatCodes(o2);
+        	String first = ChatFormatting.stripFormatting(o1);
+        	String second = ChatFormatting.stripFormatting(o2);
 
             return first.compareToIgnoreCase(second);
         }
