@@ -37,11 +37,16 @@ public class PositionOffset
     return new PositionOffset(this.parent, x + this.xOffset, y + this.yOffset);
   }
 
+  @Override
   public IGuiPosition offset(IGuiPosition by) {
-    if (by instanceof PositionOffset) {
-      PositionOffset other = (PositionOffset)by;
-      return new PositionOffset(this.parent.offset(other.parent), this.xOffset + other.xOffset, this.yOffset + other.yOffset);
-    }
-    return super.offset(by);
+      if (by instanceof PositionOffset other) {
+          return new PositionOffset(
+                  this.parent.offset(other.parent),
+                  this.xOffset + other.xOffset,
+                  this.yOffset + other.yOffset
+          );
+      }
+
+      return IGuiPosition.super.offset(by);
   }
 }

@@ -1,12 +1,13 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
 
 import dragonshoard.core.expression.FunctionContext;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.gui.pos.IGuiPosition;
-import buildcraft.lib.gui.statement.GuiElementStatement;
-import buildcraft.lib.statement.FullStatement;
-import buildcraft.lib.statement.StatementContext;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.statement.GuiElementStatement;
+import dragonshoard.core.statements.FullStatement;
+import dragonshoard.core.statements.StatementContext;
+
 import com.google.gson.JsonSyntaxException;
 
 public class ElementTypeStatementSlot

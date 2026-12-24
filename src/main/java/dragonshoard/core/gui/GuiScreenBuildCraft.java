@@ -82,14 +82,17 @@ public class GuiScreenBuildCraft extends Screen {
             float partialTicks
     ) {
         this.mainGui.drawBackgroundLayer(
+                graphics,
                 partialTicks,
                 mouseX,
                 mouseY,
                 () -> renderBackground(graphics)
         );
 
-        this.mainGui.drawElementBackgrounds();
+        this.mainGui.drawElementBackgrounds(graphics);
+
         this.mainGui.drawElementForegrounds(
+                graphics,
                 () -> renderBackground(graphics)
         );
 

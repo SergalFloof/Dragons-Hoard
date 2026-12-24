@@ -1,22 +1,22 @@
-package buildcraft.lib.gui.statement;
+
+package dragonshoard.core.gui.statement;
+
+import java.util.List;
 
 import javax.annotation.Nullable;
 
-import org.lwjgl.opengl.GL11;
+import dragonshoard.api.core.render.ISprite;
+import dragonshoard.api.statements.IGuiSlot;
+import dragonshoard.api.statements.IStatementParameter;
+import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.GuiIcon;
+import dragonshoard.core.gui.IGuiElement;
+import dragonshoard.core.gui.IMenuElement;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.help.ElementHelpInfo.HelpPosition;
+import dragonshoard.core.util.data.IReference;
 
-import net.minecraft.client.renderer.GlStateManager;
-
-import buildcraft.api.core.EnumPipePart;
-import buildcraft.api.core.render.ISprite;
-import buildcraft.api.statements.IGuiSlot;
-import buildcraft.api.statements.IStatementParameter;
-
-import buildcraft.lib.gui.BuildCraftGui;
-import buildcraft.lib.gui.GuiIcon;
-import buildcraft.lib.gui.IGuiElement;
-import buildcraft.lib.gui.IMenuElement;
-import buildcraft.lib.misc.data.IReference;
-import buildcraft.lib.statement.StatementWrapper;
+import net.minecraft.client.gui.GuiGraphics;
 
 public class GuiElementStatementDrag implements IMenuElement {
 
@@ -31,15 +31,11 @@ public class GuiElementStatementDrag implements IMenuElement {
         this.gui = gui;
     }
 
-    // Dragging
-
-    public void startDragging(IGuiSlot slot) {
+    public void startDragging(@Nullable IGuiSlot slot) {
         isDragging = true;
         dragging = slot;
         gui.currentMenu = this;
     }
-
-    // IGuiElement
 
     @Override
     public double getX() {
@@ -62,66 +58,98 @@ public class GuiElementStatementDrag implements IMenuElement {
     }
 
     @Override
-    public void drawForeground(float partialTicks) {
-        if (isDragging) {
-            boolean canPlace = false;
-            for (IGuiElement element : gui.getElementsAt(gui.mouse.getX(), gui.mouse.getY())) {
-                if (element instanceof IReference<?>) {
-                    if (checkCanSet((IReference<?>) element, dragging)) {
-                        canPlace = true;
-                        break;
-                    }
-                }
-            }
-            GlStateManager.clear(GL11.GL_DEPTH_BUFFER_BIT);
-            if (!canPlace) {
-                GlStateManager.color(1.0f, 0.7f, 0.7f);
-            }
-            double x = gui.mouse.getX() - 9;
-            double y = gui.mouse.getY() - 9;
-            if (dragging instanceof IStatementParameter) {
-                ParameterRenderer.draw((IStatementParameter) dragging, x, y);
-            } else {
-                GuiIcon background = GuiElementStatement.SLOT_COLOUR;
-                if (dragging instanceof StatementWrapper) {
-                    EnumPipePart part = ((StatementWrapper) dragging).sourcePart;
-                    if (part != EnumPipePart.CENTER) {
-                        background = background.offset(0, (1 + part.getIndex()) * 18);
-                    }
-                }
-                background.drawAt(x, y);
-                if (dragging != null) {
-                    ISprite sprite = dragging.getSprite();
-                    if (sprite != null) {
-                        GuiIcon.drawAt(sprite, x + 1, y + 1, 16);
-                    }
-                }
-            }
-            GlStateManager.color(1, 1, 1);
+    public void drawForeground(
+            GuiGraphics graphics,
+            float partialTicks
+    ) {
+        if (!isDragging) {
+            return;
         }
+
+        boolean canPlace = false;
+
+        List<IGuiElement> elements = gui.getElementsAt(
+                gui.mouse.getX(),
+                gui.mouse.getY()
+        );
+
+        for (IGuiElement element : elements) {
+            if (element instanceof IReference<?> reference
+                    && checkCanSet(reference, dragging)) {
+                canPlace = true;
+                break;
+            }
+        }
+
+        double x = gui.mouse.getX() - 9;
+        double y = gui.mouse.getY() - 9;
+
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, 1000);
+
+        if (dragging instanceof IStatementParameter parameter) {
+        	ParameterRenderer.draw(graphics, parameter, x, y);
+        } else {
+            GuiIcon background = GuiElementStatement.SLOT_COLOUR;
+            background.drawAt(graphics, x, y);
+
+            if (dragging != null) {
+                ISprite sprite = dragging.getSprite();
+
+                if (sprite != null) {
+                    GuiIcon.drawAt(
+                            graphics,
+                            sprite,
+                            x + 1,
+                            y + 1,
+                            16,
+                            16
+                    );
+                }
+            }
+        }
+
+        if (!canPlace) {
+            graphics.fill(
+                    (int) x,
+                    (int) y,
+                    (int) x + 18,
+                    (int) y + 18,
+                    0x66FF7777
+            );
+        }
+
+        graphics.pose().popPose();
     }
 
-    private static <T> boolean checkCanSet(IReference<T> ref, Object value) {
+    private static <T> boolean checkCanSet(
+            IReference<T> reference,
+            Object value
+    ) {
         if (value == null) {
-            return ref.canSet(null);
+            return reference.canSet(null);
         }
-        T obj = ref.convertToType(value);
-        return obj != null && ref.canSet(obj);
-    }
 
-    // IInteractableElement
+        T converted = reference.convertToType(value);
+
+        return converted != null && reference.canSet(converted);
+    }
 
     @Override
     public void onMouseClicked(int button) {
         if (button != 1) {
             return;
         }
-        for (IGuiElement element : gui.getElementsAt(gui.mouse.getX(), gui.mouse.getY())) {
-            if (element instanceof IReference<?>) {
-                IReference<?> ref = (IReference<?>) element;
-                Object obj = ref.get();
-                if (obj == null || obj instanceof IGuiSlot) {
-                    startDragging((IGuiSlot) obj);
+
+        for (IGuiElement element : gui.getElementsAt(
+                gui.mouse.getX(),
+                gui.mouse.getY()
+        )) {
+            if (element instanceof IReference<?> reference) {
+                Object value = reference.get();
+
+                if (value == null || value instanceof IGuiSlot) {
+                    startDragging((IGuiSlot) value);
                     break;
                 }
             }
@@ -133,23 +161,38 @@ public class GuiElementStatementDrag implements IMenuElement {
         if (!isDragging) {
             return;
         }
-        for (IGuiElement element : gui.getElementsAt(gui.mouse.getX(), gui.mouse.getY())) {
-            if (element instanceof IReference<?>) {
-                IReference<?> ref = (IReference<?>) element;
-                ref.setIfCan(dragging);
+
+        for (IGuiElement element : gui.getElementsAt(
+                gui.mouse.getX(),
+                gui.mouse.getY()
+        )) {
+            if (element instanceof IReference<?> reference) {
+                reference.setIfCan(dragging);
             }
         }
+
         isDragging = false;
         dragging = null;
+
         if (gui.currentMenu == this) {
             gui.currentMenu = null;
         }
     }
 
-    // IMenuElement
-
     @Override
     public boolean shouldFullyOverride() {
         return false;
     }
+
+	@Override
+	public void addToolTips(List<ToolTip> tooltips) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void addHelpElements(List<HelpPosition> elements) {
+		// TODO Auto-generated method stub
+		
+	}
 }

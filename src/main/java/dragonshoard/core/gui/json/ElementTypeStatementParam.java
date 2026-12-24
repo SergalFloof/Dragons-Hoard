@@ -5,6 +5,7 @@ import dragonshoard.core.expression.FunctionContext;
 import dragonshoard.core.gui.IGuiElement;
 import dragonshoard.core.gui.pos.IGuiArea;
 import dragonshoard.core.gui.pos.IGuiPosition;
+import dragonshoard.core.gui.statement.GuiElementStatementParam;
 import dragonshoard.core.statements.FullStatement;
 
 import com.google.gson.JsonSyntaxException;

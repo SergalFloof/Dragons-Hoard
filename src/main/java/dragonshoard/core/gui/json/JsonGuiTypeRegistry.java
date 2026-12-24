@@ -1,6 +1,7 @@
-package buildcraft.lib.gui.json;
+package dragonshoard.core.gui.json;
 
-import buildcraft.lib.client.model.ResourceLoaderContext;
+
+import dragonshoard.core.client.model.ResourceLoaderContext;
 import dragonshoard.core.expression.DefaultContexts;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;

@@ -17,14 +17,14 @@ import dragonshoard.core.gui.elem.ToolTip;
 import dragonshoard.core.gui.pos.IGuiArea;
 import dragonshoard.core.gui.pos.IGuiPosition;
 import dragonshoard.core.statements.FullStatement;
-import dragonshoard.core.util.StackUtil;
+import dragonshoard.core.util.data.IReference;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
 public class GuiElementStatementParam
         extends GuiElementSimple
-        implements IInteractionElement {
+        implements IInteractionElement, IReference<IStatementParameter> {
 
     private final IStatementContainer container;
     private final FullStatement<?> ref;

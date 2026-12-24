@@ -2,7 +2,6 @@ package dragonshoard.core.gui.json;
 
 import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.render.ISprite;
-import dragonshoard.arboretum.core.gui.GuiUtil;
 import dragonshoard.core.client.sprite.SpriteRaw;
 import dragonshoard.core.expression.FunctionContext;
 import dragonshoard.core.gui.GuiSpriteScaled;
@@ -99,20 +98,77 @@ public class ElementTypeButton
     return (IGuiElement)button;
   }
 
-  private static ISimpleDrawable resolveDrawable(FunctionContext ctx, JsonGuiInfo guiInfo, JsonGuiElement json, BuildCraftJsonGui gui, int sizeX, int sizeY, String key) {
-    SpriteRaw spriteRaw;
-    double[] uvs = new double[4];
-    for (int i = 0; i < 4; i++) {
-      uvs[i] = resolveEquationDouble(json, key + "[" + i + "]", ctx);
-    }
-    ElementType.SrcTexture texture = resolveTexture(guiInfo, json, key);
-    ISprite sprite = (ISprite)gui.properties.get(texture.origin, ISprite.class);
-    if (sprite != null) {
-      sprite = GuiUtil.subRelative(sprite, uvs[0], uvs[1], uvs[2], uvs[3], texture.texSize);
-    } else {
-      ResourceLocation loc = SpriteUtil.transformLocation(new ResourceLocation(texture.origin));
-      spriteRaw = new SpriteRaw(loc, uvs[0], uvs[1], uvs[2], uvs[3], texture.texSize);
-    }
-    return (ISimpleDrawable)new GuiSpriteScaled((ISprite)spriteRaw, sizeX, sizeY);
-  }
+  private static ISimpleDrawable resolveDrawable(
+	        FunctionContext ctx,
+	        JsonGuiInfo guiInfo,
+	        JsonGuiElement json,
+	        BuildCraftJsonGui gui,
+	        int sizeX,
+	        int sizeY,
+	        String key
+	) {
+	    double[] uvs = new double[4];
+
+	    for (int i = 0; i < 4; i++) {
+	        uvs[i] = resolveEquationDouble(
+	                json,
+	                key + "[" + i + "]",
+	                ctx
+	        );
+	    }
+
+	    ElementType.SrcTexture texture =
+	            resolveTexture(guiInfo, json, key);
+
+	    ISprite sprite = gui.properties.get(
+	            texture.origin,
+	            ISprite.class
+	    );
+
+	    if (sprite == null) {
+	        ResourceLocation location =
+	                SpriteUtil.transformLocation(
+	                        new ResourceLocation(texture.origin)
+	                );
+
+	        sprite = new SpriteRaw(
+	                location,
+	                0.0D,
+	                0.0D,
+	                1.0D,
+	                1.0D
+	        );
+	    }
+
+	    double scale = texture.texSize;
+
+	    final ISprite baseSprite = sprite;
+
+	    ISprite croppedSprite = new ISprite() {
+	        @Override
+	        public void bindTexture() {
+	            baseSprite.bindTexture();
+	        }
+
+	        @Override
+	        public double getInterpU(double u) {
+	            return baseSprite.getInterpU(
+	                    (uvs[0] + u * uvs[2]) / scale
+	            );
+	        }
+
+	        @Override
+	        public double getInterpV(double v) {
+	            return baseSprite.getInterpV(
+	                    (uvs[1] + v * uvs[3]) / scale
+	            );
+	        }
+	    };
+
+	    return new GuiSpriteScaled(
+	            croppedSprite,
+	            sizeX,
+	            sizeY
+	    );
+	}
 }

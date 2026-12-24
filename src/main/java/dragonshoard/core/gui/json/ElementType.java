@@ -35,43 +35,86 @@ public abstract class ElementType
 
   protected abstract IGuiElement deserialize0(BuildCraftJsonGui paramBuildCraftJsonGui, IGuiPosition paramIGuiPosition, JsonGuiInfo paramJsonGuiInfo, JsonGuiElement paramJsonGuiElement);
 
-  public final IGuiElement deserialize(BuildCraftJsonGui gui, IGuiPosition parent, JsonGuiInfo info, JsonGuiElement json) {
-    GuiElementContainerResizing guiElementContainerResizing1, guiElementContainerResizing2;
-    IGuiElement element = deserialize0(gui, parent, info, json);
-    if (element instanceof GuiElementSimple) {
-      ((GuiElementSimple)element).name = json.fullName;
-    }
-    gui.context.putConstant(json.fullName + ".pos", IGuiPosition.class, element);
-    gui.context.putConstant(json.fullName + ".area", IGuiArea.class, element);
-    gui.varData.addNodes(json.createTickableNodes());
+  public final IGuiElement deserialize(
+	        BuildCraftJsonGui gui,
+	        IGuiPosition parent,
+	        JsonGuiInfo info,
+	        JsonGuiElement json
+	) {
+	    IGuiElement element = deserialize0(gui, parent, info, json);
 
-    List<IGuiElement> children = new ArrayList<>();
+	    if (element instanceof GuiElementSimple simple) {
+	        simple.name = json.fullName;
+	    }
 
-    if (element instanceof IContainingElement) {
-      IContainingElement container = (IContainingElement)element;
-    } else {
-      guiElementContainerResizing2 = new GuiElementContainerResizing(gui, (IGuiPosition)element);
-      guiElementContainerResizing2.getChildElements().add(element);
-    }
+	    gui.context.putConstant(
+	            json.fullName + ".pos",
+	            IGuiPosition.class,
+	            element
+	    );
 
-    addChildren(gui, guiElementContainerResizing2.getChildElementPosition(), info, json, "children", children::add);
+	    gui.context.putConstant(
+	            json.fullName + ".area",
+	            IGuiArea.class,
+	            element
+	    );
 
-    if (json.json.has("help") && !(this instanceof ElementTypeHelp)) {
-      addType(gui, parent, info, json, "help", children::add, ElementTypeHelp.INSTANCE);
-    }
+	    gui.varData.addNodes(json.createTickableNodes());
 
-    if (json.json.has("tooltip") && !(this instanceof ElementTypeToolTip)) {
-      addType(gui, parent, info, json, "tooltip", children::add, ElementTypeToolTip.INSTANCE);
-    }
+	    IContainingElement container;
 
-    if (!children.isEmpty()) {
-      guiElementContainerResizing1 = guiElementContainerResizing2;
-      guiElementContainerResizing2.getChildElements().addAll(children);
-      guiElementContainerResizing2.calculateSizes();
-    }
+	    if (element instanceof IContainingElement containingElement) {
+	        container = containingElement;
+	    } else {
+	        GuiElementContainerResizing resizingContainer =
+	                new GuiElementContainerResizing(gui, element);
 
-    return (IGuiElement)guiElementContainerResizing1;
-  }
+	        resizingContainer.getChildElements().add(element);
+	        container = resizingContainer;
+	    }
+
+	    List<IGuiElement> children = new ArrayList<>();
+
+	    addChildren(
+	            gui,
+	            container.getChildElementPosition(),
+	            info,
+	            json,
+	            "children",
+	            children::add
+	    );
+
+	    if (json.json.has("help") && !(this instanceof ElementTypeHelp)) {
+	        addType(
+	                gui,
+	                parent,
+	                info,
+	                json,
+	                "help",
+	                children::add,
+	                ElementTypeHelp.INSTANCE
+	        );
+	    }
+
+	    if (json.json.has("tooltip") && !(this instanceof ElementTypeToolTip)) {
+	        addType(
+	                gui,
+	                parent,
+	                info,
+	                json,
+	                "tooltip",
+	                children::add,
+	                ElementTypeToolTip.INSTANCE
+	        );
+	    }
+
+	    if (!children.isEmpty()) {
+	        container.getChildElements().addAll(children);
+	        container.calculateSizes();
+	    }
+
+	    return (IGuiElement) container;
+	}
 
   protected static void addChildren(BuildCraftJsonGui gui, IGuiPosition parent, JsonGuiInfo info, JsonGuiElement json, String subName, Consumer<IGuiElement> to) {
     List<JsonGuiElement> children = json.getChildren(subName);

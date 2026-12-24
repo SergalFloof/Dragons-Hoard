@@ -4,14 +4,15 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import buildcraft.lib.statement.StatementWrapper;
-import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.core.render.ISprite;
 import dragonshoard.api.statements.IGuiSlot;
 import dragonshoard.api.statements.IStatementParameter;
-import dragonshoard.arboretum.api.gui.IGuiElement;
+import dragonshoard.core.gui.IGuiElement;
 import dragonshoard.core.gui.BuildCraftGui;
 import dragonshoard.core.gui.GuiIcon;
 import dragonshoard.core.gui.IInteractionElement;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.help.ElementHelpInfo.HelpPosition;
 import dragonshoard.core.gui.pos.GuiRectangle;
 import dragonshoard.core.gui.pos.IGuiPosition;
 import dragonshoard.core.statements.StatementContext;
@@ -114,34 +115,34 @@ public class GuiElementStatementSource<S extends IGuiSlot> implements IInteracti
     }
 
     @Override
-    public void drawBackground(float partialTicks) {
+    public void drawBackground(
+            net.minecraft.client.gui.GuiGraphics graphics,
+            float partialTicks
+    ) {
         iterateSlots((s, area) -> {
-            // ...oh. We need a way of drawing arbitrary slots from the API. Great :/
-            drawAt(s, area.x, area.y);
+            drawGuiSlot(graphics, s, area.x, area.y);
         });
     }
 
-    private void drawAt(@Nullable S slot, double x, double y) {
-        drawGuiSlot(slot, x, y);
-    }
-
-    public static void drawGuiSlot(@Nullable IGuiSlot guiSlot, double x, double y) {
-        if (guiSlot instanceof IStatementParameter) {
-            ParameterRenderer.draw((IStatementParameter) guiSlot, x, y);
+    public static void drawGuiSlot(
+            net.minecraft.client.gui.GuiGraphics graphics,
+            @Nullable IGuiSlot guiSlot,
+            double x,
+            double y
+    ) {
+        if (guiSlot instanceof IStatementParameter parameter) {
+            ParameterRenderer.draw(graphics, parameter, x, y);
             return;
         }
+
         GuiIcon background = GuiElementStatement.SLOT_COLOUR;
-        if (guiSlot instanceof StatementWrapper) {
-            EnumPipePart part = ((StatementWrapper) guiSlot).sourcePart;
-            if (part != EnumPipePart.CENTER) {
-                background = background.offset(0, (1 + part.getIndex()) * 18);
-            }
-        }
-        background.drawAt(x, y);
+        background.drawAt(graphics, x, y);
+
         if (guiSlot != null) {
             ISprite sprite = guiSlot.getSprite();
+
             if (sprite != null) {
-                GuiIcon.drawAt(sprite, x + 1, y + 1, 16);
+                GuiIcon.drawAt(graphics, sprite, x + 1, y + 1, 16, 16);
             }
         }
     }
@@ -166,4 +167,10 @@ public class GuiElementStatementSource<S extends IGuiSlot> implements IInteracti
             });
         }
     }
+
+	@Override
+	public void addHelpElements(List<HelpPosition> elements) {
+		// TODO Auto-generated method stub
+		
+	}
 }

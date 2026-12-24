@@ -1,62 +1,84 @@
+
 package dragonshoard.core.gui.statement;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.api.statements.IStatement;
+import dragonshoard.core.client.sprite.BCLibSprites;
+import dragonshoard.core.client.sprite.SpriteNineSliced;
+import dragonshoard.core.client.sprite.SpriteRaw;
+import dragonshoard.core.gui.BuildCraftGui;
+import dragonshoard.core.gui.GuiElementSimple;
+import dragonshoard.core.gui.GuiIcon;
+import dragonshoard.core.gui.IInteractionElement;
+import dragonshoard.core.gui.elem.ToolTip;
+import dragonshoard.core.gui.pos.IGuiArea;
+import dragonshoard.core.statements.FullStatement;
+import dragonshoard.core.statements.StatementContext;
+import dragonshoard.core.statements.StatementContext.StatementGroup;
+import dragonshoard.core.util.data.IReference;
 
-import buildcraft.api.statements.IStatement;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.ResourceLocation;
 
-import buildcraft.lib.BCLibSprites;
-import buildcraft.lib.client.sprite.SpriteNineSliced;
-import buildcraft.lib.client.sprite.SpriteRaw;
-import buildcraft.lib.gui.BuildCraftGui;
-import buildcraft.lib.gui.GuiElementSimple;
-import buildcraft.lib.gui.GuiIcon;
-import buildcraft.lib.gui.IInteractionElement;
-import buildcraft.lib.gui.elem.ToolTip;
-import buildcraft.lib.gui.pos.IGuiArea;
-import buildcraft.lib.misc.data.IReference;
-import buildcraft.lib.statement.FullStatement;
-import buildcraft.lib.statement.StatementContext;
-import buildcraft.lib.statement.StatementContext.StatementGroup;
+public class GuiElementStatement<S extends IStatement>
+        extends GuiElementSimple
+        implements IInteractionElement, IReference<S> {
 
-public class GuiElementStatement<S extends IStatement> extends GuiElementSimple
-    implements IInteractionElement, IReference<S> {
+    public static final ResourceLocation TEXTURE_SELECTOR =
+    		new ResourceLocation(
+    		        "dragons_hoard",
+    		        "textures/gui/misc_slots.png"
+    		);
 
-    public static final ResourceLocation TEXTURE_SELECTOR;
+    public static final GuiIcon SLOT_COLOUR =
+            new GuiIcon(TEXTURE_SELECTOR, 0, 0, 18, 18);
 
-    public static final GuiIcon SLOT_COLOUR;
-    public static final GuiIcon ICON_SLOT_BLOCKED;
-    public static final GuiIcon ICON_SLOT_NOT_SET;
+    public static final GuiIcon ICON_SLOT_BLOCKED =
+            SLOT_COLOUR.offset(18, 0);
 
-    public static final SpriteRaw ICON_SELECT_HOVER;
-    public static final SpriteNineSliced SELECTION_HOVER;
+    public static final GuiIcon ICON_SLOT_NOT_SET =
+            ICON_SLOT_BLOCKED.offset(18, 0);
 
-    static {
-        TEXTURE_SELECTOR = new ResourceLocation("buildcraftlib:textures/gui/misc_slots.png");
-        SLOT_COLOUR = new GuiIcon(TEXTURE_SELECTOR, 0, 0, 18, 18);
-        ICON_SLOT_BLOCKED = SLOT_COLOUR.offset(18, 0);
-        ICON_SLOT_NOT_SET = ICON_SLOT_BLOCKED.offset(18, 0);
-        ICON_SELECT_HOVER = new SpriteRaw(TEXTURE_SELECTOR, 18, 18, 36, 36, 256);
-        SELECTION_HOVER = new SpriteNineSliced(ICON_SELECT_HOVER, 8, 8, 28, 28, 36);
-    }
+    public static final SpriteRaw ICON_SELECT_HOVER =
+            new SpriteRaw(
+                    TEXTURE_SELECTOR,
+                    18,
+                    18,
+                    36,
+                    36,
+                    256
+            );
+
+    public static final SpriteNineSliced SELECTION_HOVER =
+            new SpriteNineSliced(
+                    ICON_SELECT_HOVER,
+                    8,
+                    8,
+                    28,
+                    28,
+                    36
+            );
 
     private final FullStatement<S> ref;
     private final StatementContext<?> ctx;
     private final boolean draw;
 
-    public GuiElementStatement(BuildCraftGui gui, IGuiArea element, FullStatement<S> ref, StatementContext<?> ctx,
-        boolean draw) {
+    public GuiElementStatement(
+            BuildCraftGui gui,
+            IGuiArea element,
+            FullStatement<S> ref,
+            StatementContext<?> ctx,
+            boolean draw
+    ) {
         super(gui, element);
         this.ref = ref;
         this.ctx = ctx;
         this.draw = draw;
     }
-
-    // IReference
 
     @Override
     public S get() {
@@ -84,72 +106,103 @@ public class GuiElementStatement<S extends IStatement> extends GuiElementSimple
         return ref.getHeldType();
     }
 
-    // ITooltipElement
-
     @Override
     public void addToolTips(List<ToolTip> tooltips) {
         if (contains(gui.mouse)) {
-            S s = get();
-            if (s != null) {
-                tooltips.add(new ToolTip(s.getTooltip()));
+            S statement = get();
+
+            if (statement != null) {
+                tooltips.add(new ToolTip(statement.getTooltip()));
             }
         }
     }
-
-    // IGuiElement
 
     @Override
-    public void drawBackground(float partialTicks) {
-        if (draw) {
-            S statement = ref.get();
-            double x = getX();
-            double y = getY();
-            GuiElementStatementSource.drawGuiSlot(statement, x, y);
-            if (!ref.canInteract) {
-                GuiIcon.drawAt(BCLibSprites.LOCK, x + 1, y + 1, 16);
-            }
+    public void drawBackground(
+            GuiGraphics graphics,
+            float partialTicks
+    ) {
+        if (!draw) {
+            return;
+        }
+
+        S statement = ref.get();
+        double x = getX();
+        double y = getY();
+
+        GuiElementStatementSource.drawGuiSlot(
+        		graphics,
+                statement,
+                x,
+                y
+        );
+
+        if (!ref.canInteract) {
+        	GuiIcon.drawAt(
+        	        graphics,
+        	        BCLibSprites.LOCK,
+        	        x + 1,
+        	        y + 1,
+        	        16,
+        	        16
+        	);
         }
     }
-
-    // IInteractionElement
 
     @Override
     public void onMouseClicked(int button) {
         if (!contains(gui.mouse)) {
             return;
         }
-        if (ref.canInteract && button == 0) {
-            if (GuiScreen.isShiftKeyDown()) {
-                set(null);
-                return;
+
+        if (!ref.canInteract || button != 0) {
+            return;
+        }
+
+        if (Screen.hasShiftDown()) {
+            set(null);
+            return;
+        }
+
+        S statement = get();
+
+        if (statement == null) {
+            return;
+        }
+
+        List<IStatement> possible = new ArrayList<>();
+        Collections.addAll(possible, statement.getPossible());
+
+        if (!statement.isPossibleOrdered()) {
+            List<IStatement> unordered = new ArrayList<>();
+            unordered.add(null);
+
+            for (IStatement candidate : possible) {
+                if (candidate != null) {
+                    unordered.add(candidate);
+                }
             }
-            S s = get();
-            if (s == null) {
-                return;
-            }
-            List<IStatement> possible = new ArrayList<>();
-            Collections.addAll(possible, s.getPossible());
-            if (!s.isPossibleOrdered()) {
-                List<IStatement> list = new ArrayList<>();
-                list.add(null);
-                for (IStatement p2 : possible) {
-                    if (p2 != null) {
-                        list.add(p2);
+
+            possible = unordered;
+        }
+
+        if (ctx != null) {
+            possible.removeIf(candidate -> {
+                for (StatementGroup<?> group : ctx.getAllPossible()) {
+                    if (group.getValues().contains(candidate)) {
+                        return false;
                     }
                 }
-                possible = list;
-            }
-            if (ctx != null) {
-                possible.removeIf(f -> {
-                    for (StatementGroup<?> group : ctx.getAllPossible()) {
-                        if (group.getValues().contains(f)) {
-                            return false;
-                        }
-                    }
-                    return true;
-                });
-            }
-            gui.currentMenu = GuiElementStatementVariant.create(gui, this, this, possible.toArray(new IStatement[0]));
+
+                return true;
+            });
         }
+
+        gui.currentMenu = GuiElementStatementVariant.create(
+                gui,
+                this,
+                this,
+                possible.toArray(new IStatement[0])
+        );
     }
 }
