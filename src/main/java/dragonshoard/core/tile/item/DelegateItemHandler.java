@@ -56,9 +56,10 @@ public class DelegateItemHandler implements IItemHandlerModifiable, IItemHandler
         return IItemHandlerFiltered.super.getFilter(slot);
     }
 
-	@Override
-	public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+    @Override
+    public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+        return slot >= 0
+                && slot < delegate.getSlots()
+                && delegate.isItemValid(slot, stack);
+    }
 }

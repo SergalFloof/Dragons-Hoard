@@ -326,9 +326,8 @@ public class ItemHandlerSimple extends AbstractInvItemTransactor
         return "ItemHandlerSimple " + stacks;
     }
 
-	@Override
-	public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+    @Override
+    public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+        return !badSlotIndex(slot) && canSet(slot, stack);
+    }
 }
