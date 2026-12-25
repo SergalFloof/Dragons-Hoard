@@ -6118,6 +6118,82 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:triggers/trigger_dir_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/clean"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/lightblue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/yellow"
     }
   ]
 }
