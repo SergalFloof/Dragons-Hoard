@@ -1,130 +1,127 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.pipe.flow;
+package dragonshoard.misc.pipes.core.flow;
 
 import java.util.EnumSet;
 import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
 
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.misc.StackUtil;
-import buildcraft.lib.misc.VecUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.phys.Vec3;
 
 public class TravellingItem {
-    // Client fields - public for rendering
     @Nonnull
     public final Supplier<ItemStack> clientItemLink;
-    public int stackSize;
-    public EnumDyeColor colour;
 
-    // Server fields
-    /** The server itemstack */
+    public int stackSize;
+    public DyeColor colour;
+
     @Nonnull
     ItemStack stack;
+
     int id = 0;
     boolean toCenter;
     double speed = 0.05;
-    /** Absolute times (relative to world.getTotalWorldTime()) with when an item started to when it finishes. */
-    long tickStarted, tickFinished;
-    /** Relative times (from tickStarted) until an event needs to be fired or this item needs changing. */
-    int timeToDest;
-    /** If {@link #toCenter} is true then this represents the side that the item is coming from, otherwise this
-     * represents the side that the item is going to. */
-    EnumFacing side;
-    /** A set of all the faces that this item has tried to go and failed. */
-    EnumSet<EnumFacing> tried = EnumSet.noneOf(EnumFacing.class);
-    /** If true then events won't be fired for this, and this item won't be dropped by the pipe. However it will affect
-     * pipe.isEmpty and related gate triggers. */
-    boolean isPhantom = false;
 
-    // @formatter:off
-    /* States (server side):
-      
-      - TO_CENTER:
-        - tickStarted is the tick that the item entered the pipe (or bounced back)
-        - tickFinished is the tick that the item will reach the center 
-        - side is the side that the item came from
-        - timeToDest is equal to timeFinished - timeStarted
-      
-      - TO_EXIT:
-       - tickStarted is the tick that the item reached the center
-       - tickFinished is the tick that the item will reach the end of a pipe 
-       - side is the side that the item is going to 
-       - timeToDest is equal to timeFinished - timeStarted. 
-     */
-    // @formatter:on
+    long tickStarted;
+    long tickFinished;
+    int timeToDest;
+
+    Direction side;
+
+    EnumSet<Direction> tried = EnumSet.noneOf(Direction.class);
+
+    boolean isPhantom = false;
 
     public TravellingItem(@Nonnull ItemStack stack) {
         this.stack = stack;
-        clientItemLink = () -> ItemStack.EMPTY;
+        this.clientItemLink = () -> ItemStack.EMPTY;
     }
 
     public TravellingItem(Supplier<ItemStack> clientStackLink, int count) {
-        this.clientItemLink = StackUtil.asNonNull(clientStackLink);
+        this.clientItemLink = () -> {
+            ItemStack result = clientStackLink.get();
+            return result == null ? ItemStack.EMPTY : result;
+        };
         this.stackSize = count;
-        this.stack = StackUtil.EMPTY;
+        this.stack = ItemStack.EMPTY;
     }
 
-    public TravellingItem(NBTTagCompound nbt, long tickNow) {
+    public TravellingItem(CompoundTag nbt, long tickNow) {
         clientItemLink = () -> ItemStack.EMPTY;
-        stack = new ItemStack(nbt.getCompoundTag("stack"));
-        int c = nbt.getByte("colour");
-        this.colour = c == 0 ? null : EnumDyeColor.byMetadata(c - 1);
-        this.toCenter = nbt.getBoolean("toCenter");
-        this.speed = nbt.getDouble("speed");
+        stack = ItemStack.of(nbt.getCompound("stack"));
+
+        int colourId = nbt.getInt("colour");
+        colour = colourId < 0 ? null : DyeColor.byId(colourId);
+
+        toCenter = nbt.getBoolean("toCenter");
+        speed = nbt.getDouble("speed");
+
         if (speed < 0.001) {
-            // Just to make sure that we don't have an invalid speed
             speed = 0.001;
         }
-        tickStarted = nbt.getInteger("tickStarted") + tickNow;
-        tickFinished = nbt.getInteger("tickFinished") + tickNow;
-        timeToDest = nbt.getInteger("timeToDest");
 
-        side = NBTUtilBC.readEnum(nbt.getTag("side"), EnumFacing.class);
+        tickStarted = nbt.getLong("tickStarted") + tickNow;
+        tickFinished = nbt.getLong("tickFinished") + tickNow;
+        timeToDest = nbt.getInt("timeToDest");
+
+        side = nbt.contains("side")
+                ? Direction.byName(nbt.getString("side"))
+                : null;
+
         if (side == null || timeToDest == 0) {
-            // Older 8.0.x. version
             toCenter = true;
         }
-        tried = NBTUtilBC.readEnumSet(nbt.getTag("tried"), EnumFacing.class);
+
+        tried = EnumSet.noneOf(Direction.class);
+        ListTag triedTags = nbt.getList("tried", CompoundTag.TAG_STRING);
+
+        for (int i = 0; i < triedTags.size(); i++) {
+            Direction direction = Direction.byName(triedTags.getString(i));
+            if (direction != null) {
+                tried.add(direction);
+            }
+        }
+
         isPhantom = nbt.getBoolean("isPhantom");
     }
 
-    public NBTTagCompound writeToNbt(long tickNow) {
-        NBTTagCompound nbt = new NBTTagCompound();
-        nbt.setTag("stack", stack.serializeNBT());
-        nbt.setByte("colour", (byte) (colour == null ? 0 : colour.getMetadata() + 1));
-        nbt.setBoolean("toCenter", toCenter);
-        nbt.setDouble("speed", speed);
-        nbt.setInteger("tickStarted", (int) (tickStarted - tickNow));
-        nbt.setInteger("tickFinished", (int) (tickFinished - tickNow));
-        nbt.setInteger("timeToDest", timeToDest);
-        nbt.setTag("side", NBTUtilBC.writeEnum(side));
-        nbt.setTag("tried", NBTUtilBC.writeEnumSet(tried, EnumFacing.class));
-        if (isPhantom) {
-            nbt.setBoolean("isPhantom", true);
+    public CompoundTag writeToNbt(long tickNow) {
+        CompoundTag nbt = new CompoundTag();
+
+        nbt.put("stack", stack.save(new CompoundTag()));
+        nbt.putInt("colour", colour == null ? -1 : colour.getId());
+        nbt.putBoolean("toCenter", toCenter);
+        nbt.putDouble("speed", speed);
+        nbt.putLong("tickStarted", tickStarted - tickNow);
+        nbt.putLong("tickFinished", tickFinished - tickNow);
+        nbt.putInt("timeToDest", timeToDest);
+
+        if (side != null) {
+            nbt.putString("side", side.getName());
         }
+
+        ListTag triedTags = new ListTag();
+        for (Direction direction : tried) {
+            triedTags.add(net.minecraft.nbt.StringTag.valueOf(direction.getName()));
+        }
+        nbt.put("tried", triedTags);
+
+        if (isPhantom) {
+            nbt.putBoolean("isPhantom", true);
+        }
+
         return nbt;
     }
 
     public int getCurrentDelay(long tickNow) {
         long diff = tickFinished - tickNow;
-        if (diff < 0) {
-            return 0;
-        } else {
-            return (int) diff;
-        }
+        return diff < 0 ? 0 : (int) diff;
     }
 
     public double getWayThrough(long now) {
@@ -143,75 +140,78 @@ public class TravellingItem {
         if (isPhantom || with.isPhantom) {
             return false;
         }
-        return toCenter == with.toCenter//
-            && colour == with.colour//
-            && side == with.side//
-            && Math.abs(tickFinished - with.tickFinished) < 4//
-            && stack.getMaxStackSize() >= stack.getCount() + with.stack.getCount()//
-            && StackUtil.canMerge(stack, with.stack);
+
+        return toCenter == with.toCenter
+                && colour == with.colour
+                && side == with.side
+                && Math.abs(tickFinished - with.tickFinished) < 4
+                && stack.getMaxStackSize() >= stack.getCount() + with.stack.getCount()
+                && ItemStack.isSameItemSameTags(stack, with.stack);
     }
 
-    /** Attempts to merge the two travelling item's together, if they are close enough.
-     * 
-     * @param with
-     * @return */
     public boolean mergeWith(TravellingItem with) {
         if (canMerge(with)) {
-            this.stack.grow(with.stack.getCount());
+            stack.grow(with.stack.getCount());
             return true;
         }
+
         return false;
     }
 
-    public Vec3d interpolatePosition(Vec3d start, Vec3d end, long tick, float partialTicks) {
+    public Vec3 interpolatePosition(
+            Vec3 start,
+            Vec3 end,
+            long tick,
+            float partialTicks
+    ) {
         long diff = tickFinished - tickStarted;
         long nowDiff = tick - tickStarted;
-        double sinceStart = nowDiff + partialTicks;
-        double interpMul = sinceStart / diff;
-        double oneMinus = 1 - interpMul;
-        if (interpMul <= 0) return start;
-        if (interpMul >= 1) return end;
 
-        double x = oneMinus * start.x + interpMul * end.x;
-        double y = oneMinus * start.y + interpMul * end.y;
-        double z = oneMinus * start.z + interpMul * end.z;
-        return new Vec3d(x, y, z);
-    }
+        double interpMul = (nowDiff + partialTicks) / diff;
 
-    public Vec3d getRenderPosition(BlockPos pos, long tick, float partialTicks, PipeFlowItems flow) {
-        long diff = tickFinished - tickStarted;
-        long afterTick = tick - tickStarted;
-
-        float interp = (afterTick + partialTicks) / diff;
-        interp = Math.max(0, Math.min(1, interp));
-
-        Vec3d center = new Vec3d(pos).addVector(0.5, 0.5, 0.5);
-        Vec3d vecSide = side == null ? center : VecUtil.offset(center, side, flow.getPipeLength(side));
-
-        Vec3d vecFrom;
-        Vec3d vecTo;
-        if (toCenter) {
-            vecFrom = vecSide;
-            vecTo = center;
-        } else {
-            vecFrom = center;
-            vecTo = vecSide;
+        if (interpMul <= 0) {
+            return start;
+        }
+        if (interpMul >= 1) {
+            return end;
         }
 
-        return VecUtil.scale(vecFrom, 1 - interp).add(VecUtil.scale(vecTo, interp));
+        return start.lerp(end, interpMul);
     }
 
-    public EnumFacing getRenderDirection(long tick, float partialTicks) {
+    public Vec3 getRenderPosition(
+            BlockPos pos,
+            long tick,
+            float partialTicks,
+            PipeFlowItems flow
+    ) {
         long diff = tickFinished - tickStarted;
         long afterTick = tick - tickStarted;
 
-        float interp = (afterTick + partialTicks) / diff;
+        double interp = (afterTick + partialTicks) / diff;
         interp = Math.max(0, Math.min(1, interp));
+
+        Vec3 center = Vec3.atCenterOf(pos);
+        Vec3 vecSide = side == null
+                ? center
+                : center.add(
+                        side.getStepX() * flow.getPipeLength(side),
+                        side.getStepY() * flow.getPipeLength(side),
+                        side.getStepZ() * flow.getPipeLength(side)
+                );
+
+        Vec3 vecFrom = toCenter ? vecSide : center;
+        Vec3 vecTo = toCenter ? center : vecSide;
+
+        return vecFrom.lerp(vecTo, interp);
+    }
+
+    public Direction getRenderDirection(long tick, float partialTicks) {
         if (toCenter) {
             return side == null ? null : side.getOpposite();
-        } else {
-            return side;
         }
+
+        return side;
     }
 
     public boolean isVisible() {

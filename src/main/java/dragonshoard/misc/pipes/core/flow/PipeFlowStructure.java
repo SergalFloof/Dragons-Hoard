@@ -1,34 +1,30 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe.flow;
+package dragonshoard.misc.pipes.core.flow;
 
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeFlow;
 
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.PipeFlow;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class PipeFlowStructure extends PipeFlow {
+
     public PipeFlowStructure(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeFlowStructure(IPipe pipe, NBTTagCompound nbt) {
+    public PipeFlowStructure(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
     }
 
     @Override
-    public boolean canConnect(EnumFacing face, PipeFlow other) {
+    public boolean canConnect(Direction direction, PipeFlow other) {
         return other instanceof PipeFlowStructure;
     }
 
     @Override
-    public boolean canConnect(EnumFacing face, TileEntity oTile) {
+    public boolean canConnect(Direction direction, BlockEntity otherTile) {
         return false;
     }
 }
