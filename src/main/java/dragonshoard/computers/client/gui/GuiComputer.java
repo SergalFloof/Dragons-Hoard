@@ -7,7 +7,6 @@ import dragonshoard.computers.shared.computer.core.ComputerFamily;
 import dragonshoard.computers.shared.computer.core.IComputer;
 import dragonshoard.computers.shared.computer.core.IContainerComputer;
 import dragonshoard.computers.shared.computer.inventory.ContainerComputer;
-import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -74,8 +73,6 @@ extends AbstractContainerScreen<T>
         );
 
         terminal.setAllowFocusLoss(false);
-        InputDebugLog.log("GUI initialized; computer=" + (computer != null)
-            + ", terminal=" + (terminal != null));
 
         imageWidth = terminal.getWidth() + 24;
         imageHeight = terminal.getHeight() + 24;
@@ -107,8 +104,6 @@ extends AbstractContainerScreen<T>
             return super.keyPressed(keyCode, scanCode, modifiers);
         }
 
-        InputDebugLog.log("GUI keyPressed keyCode=" + keyCode
-            + ", terminal=" + (terminal != null));
 
         if (terminal != null)
         {
@@ -135,8 +130,6 @@ extends AbstractContainerScreen<T>
     @Override
     public boolean charTyped(char codePoint, int modifiers)
     {
-        InputDebugLog.log("GUI charTyped codePoint=" + (int) codePoint
-            + ", terminal=" + (terminal != null));
 
         if (terminal != null)
         {
