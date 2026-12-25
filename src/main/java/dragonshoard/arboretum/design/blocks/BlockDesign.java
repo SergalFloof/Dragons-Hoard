@@ -13,7 +13,6 @@ import dragonshoard.arboretum.api.design.IDesignSystem;
 import dragonshoard.arboretum.api.design.IToolHammer;
 import dragonshoard.arboretum.core.blocks.BlockMetadata;
 import dragonshoard.arboretum.core.blocks.TileEntityMetadata;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.models.ModelManager;
 import dragonshoard.arboretum.core.models.baker.ModelMutlipass;
 import dragonshoard.arboretum.design.Design;
@@ -257,12 +256,6 @@ public TextureAtlasSprite getSprite(
         @Nullable final Direction facing,
         final int pass
 ) {
-	ModelPathDiagnostics.logMessage(
-	        "BLOCK DESIGN GET SPRITE ENTERED"
-	        + " | BLOCK: " + BuiltInRegistries.BLOCK.getKey(this)
-	        + " | FACE: " + facing
-	        + " | PASS: " + pass
-	);
     final int metadata = key == null ? 0 : key.metadata;
     final boolean inventory = key != null && key.item;
 
@@ -295,18 +288,6 @@ public TextureAtlasSprite getSprite(
             ? "NULL"
             : sprite.contents().name().toString();
 
-    ModelPathDiagnostics.logMessage(
-            "DESIGN SPRITE SELECTION"
-            + " | BLOCK: " + BuiltInRegistries.BLOCK.getKey(this)
-            + " | METADATA: " + metadata
-            + " | MODEL: " + (inventory ? "ITEM" : "WORLD")
-            + " | DESIGN: " + block.getDesign().getName()
-            + " | PASS: " + pass
-            + " | LAYER: " + (pass > 0 ? "SECONDARY" : "PRIMARY")
-            + " | FACE: " + (facing == null ? "PARTICLE" : facing)
-            + " | RENDER FACE: " + renderFacing
-            + " | SPRITE: " + spriteName
-    );
 
     return sprite;
 }
@@ -326,13 +307,7 @@ public TextureAtlasSprite getSprite(
         final ModelResourceLocation itemLocation =
                 new ModelResourceLocation(registryName, "inventory");
         
-        ModelPathDiagnostics.logMessage(
-                "CUSTOM MODEL REGISTRATION REQUESTED: " + registryName
-        );
 
-        ModelPathDiagnostics.logMessage(
-                "CUSTOM MODEL ITEM LOCATION: " + itemLocation
-        );
 
         ModelManager.registerCustomBlockModel(
                 new BlockModelEntry(
