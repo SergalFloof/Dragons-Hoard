@@ -278,7 +278,7 @@ public final class ItemReg {
 					);
 	
 	public static final RegistryObject<Item> QUARRY_FRAME =
-	        registerBlockItem("quarry_frame", BlockReg.QUARRY_FRAME);
+	        registerBlockItem("frame", BlockReg.QUARRY_FRAME);
 
 	public static final RegistryObject<Item> QUARRY =
 	        registerBlockItem("quarry", BlockReg.QUARRY);
