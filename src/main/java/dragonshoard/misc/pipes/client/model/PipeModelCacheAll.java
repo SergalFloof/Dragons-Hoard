@@ -85,6 +85,8 @@ public final class PipeModelCacheAll {
     public static void clearModels() {
         cacheCutout.clear();
         cacheTranslucent.clear();
+        PipeModelCachePluggable.cacheCutoutAll.clear();
+        PipeModelCachePluggable.cacheTranslucentAll.clear();
         PipeModelCacheBase.cacheCutout.clear();
         PipeModelCacheBase.cacheTranslucent.clear();
         PipeModelCachePluggable.cacheCutoutSingle.clear();

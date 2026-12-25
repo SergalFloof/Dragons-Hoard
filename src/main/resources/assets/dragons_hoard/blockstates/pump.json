@@ -1,10 +1,7 @@
 {
-    "forge_marker": 1,
-    "defaults": {
-        "model": "dragons_hoard:pump"
-    },
-    "variants": {
-        "inventory": [{}],
-        "normal": [{}]
+  "variants": {
+    "": {
+      "model": "dragons_hoard:block/pump"
     }
+  }
 }
