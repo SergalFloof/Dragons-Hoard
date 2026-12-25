@@ -27,7 +27,7 @@ public enum PipeFlowRendererRf
     private static final ResourceLocation POWER_TEXTURE =
             new ResourceLocation(
                     "dragons_hoard",
-                    "block/power_flow_overload"
+                    "pipes/power_flow_overload"
             );
 
     @Override
