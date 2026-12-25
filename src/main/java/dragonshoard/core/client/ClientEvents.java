@@ -16,7 +16,6 @@ import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourStripes;
 import dragonshoard.misc.pipes.core.flow.PipeFlowFluids;
 import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
 import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
-import dragonshoard.misc.pipes.tile.TilePipeHolder;
 import dragonshoard.misc.pump.render.RenderPump;
 import dragonshoard.misc.tank.render.RenderTank;
 import dragonshoard.misc.quarry.render.RenderQuarry;
@@ -25,6 +24,7 @@ import dragonshoard.core.client.model.MutableQuad;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.RandomSource;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -97,9 +97,12 @@ public final class ClientEvents {
                         () -> {
                             var model = Minecraft.getInstance()
                                     .getModelManager()
-                                    .getModel(new ResourceLocation(
-                                            DragonsHoard.MOD_ID,
-                                            "plugs/blocker"
+                                    .getModel(new ModelResourceLocation(
+                                            new ResourceLocation(
+                                                    DragonsHoard.MOD_ID,
+                                                    "plugs/blocker"
+                                            ),
+                                            "standalone"
                                     ));
 
                             return model.getQuads(

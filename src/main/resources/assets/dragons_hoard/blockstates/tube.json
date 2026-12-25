@@ -1,10 +1,7 @@
 {
-    "forge_marker": 1,
-    "defaults": {
-        "model": "dragons_hoard:tube"
-    },
-    "variants": {
-        "inventory": [{}],
-        "normal": [{}]
+  "variants": {
+    "": {
+      "model": "minecraft:block/air"
     }
+  }
 }
