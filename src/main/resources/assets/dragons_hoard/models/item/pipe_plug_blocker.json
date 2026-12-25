@@ -2,5 +2,24 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "dragons_hoard:pipes/plug"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    }
   }
 }
