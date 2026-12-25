@@ -1,11 +1,11 @@
 {
   "textures": {
-    "particle": "computercraft:block/lan_nic_cable_off",
-    "cable_on": "computercraft:block/lan_nic_cable_on",
-    "cable_off": "computercraft:block/lan_nic_cable_off",
-    "computer": "computercraft:block/lan_nic_computer_side",
-    "edge": "computercraft:block/lan_nic_edge",
-    "wire": "computercraft:block/lan_wire_blue"
+    "particle": "dragons_computers:block/lan_nic_cable_off",
+    "cable_on": "dragons_computers:block/lan_nic_cable_on",
+    "cable_off": "dragons_computers:block/lan_nic_cable_off",
+    "computer": "dragons_computers:block/lan_nic_computer_side",
+    "edge": "dragons_computers:block/lan_nic_edge",
+    "wire": "dragons_computers:block/lan_wire_blue"
   },
   "elements": [
     {
