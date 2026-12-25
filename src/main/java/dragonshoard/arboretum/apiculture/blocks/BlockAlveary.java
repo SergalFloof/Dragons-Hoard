@@ -305,7 +305,6 @@ public abstract class BlockAlveary extends BlockStructure
         }
 
         BlockState changedState = level.getBlockState(fromPos);
-        logNeighborUpdate(level, pos, fromPos, block, changedState);
 
         CoreBlockEntityUtil.actOnTile(
                 level,
@@ -316,16 +315,8 @@ public abstract class BlockAlveary extends BlockStructure
                             tileAlveary.getMultiblockLogic().getController();
 
                     if (alveary == null) {
-                        logControllerCheck(level, pos, "tile_found=true controller=null");
                     } else {
                         BlockPos referenceCoord = alveary.getReferenceCoord();
-                        logControllerCheck(
-                                level,
-                                pos,
-                                "tile_found=true controller=" + alveary.getClass().getName()
-                                        + " reference=" + referenceCoord
-                                        + " action=reassemble"
-                        );
 
                         alveary.reassemble();
 
@@ -339,18 +330,7 @@ public abstract class BlockAlveary extends BlockStructure
         );
     }
 
-    private static void logControllerCheck(
-            Level level,
-            BlockPos alvearyPos,
-            String result) {
-        String message = String.format(
-                "%s | event=controller_check | thread=%s | dimension=%s | alveary_pos=%s | %s%n",
-                Instant.now(),
-                Thread.currentThread().getName(),
-                level.dimension().location(),
-                alvearyPos,
-                result
-        );
+    private static void
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
@@ -371,24 +351,7 @@ public abstract class BlockAlveary extends BlockStructure
         }
     }
 
-    private static void logNeighborUpdate(
-            Level level,
-            BlockPos alvearyPos,
-            BlockPos changedPos,
-            Block changedBlock,
-            BlockState changedState) {
-
-        String message = String.format(
-                "%s | event=neighbor_changed | thread=%s | dimension=%s | alveary_pos=%s | changed_pos=%s | changed_block_argument=%s | actual_changed_state=%s | actual_changed_block=%s%n",
-                Instant.now(),
-                Thread.currentThread().getName(),
-                level.dimension().location(),
-                alvearyPos,
-                changedPos,
-                net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(changedBlock),
-                changedState,
-                net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(changedState.getBlock())
-        );
+    private static void
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
