@@ -159,25 +159,61 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
     @Override
     public TextureAtlasSprite[] getItemSprites(PipeDefinition definition) {
-        return SPRITES.computeIfAbsent(definition, def -> {
+        boolean cacheHit = SPRITES.containsKey(definition);
+        PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_START",
+                "cacheHit=" + cacheHit + "; " + PipeModelPipelineLog.describe(definition)
+                        + "; atlas=" + InventoryMenu.BLOCK_ATLAS);
+
+        TextureAtlasSprite[] result = SPRITES.computeIfAbsent(definition, def -> {
             TextureAtlasSprite[] sprites =
                     new TextureAtlasSprite[def.textures.length];
 
             for (int i = 0; i < sprites.length; i++) {
+                String texturePath = def.textures[i];
                 ResourceLocation location =
-                        ResourceLocation.tryParse(def.textures[i]);
+                        ResourceLocation.tryParse(texturePath);
 
                 if (location == null) {
                     sprites[i] = SpriteUtil.missingSprite();
+                    PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_INVALID",
+                            "index=" + i + "; rawPath=" + texturePath
+                                    + "; fallback=" + describeSprite(sprites[i]));
                 } else {
                     sprites[i] = Minecraft.getInstance()
                             .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
                             .apply(location);
+
+                    PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_RESULT",
+                            "index=" + i
+                                    + "; rawPath=" + texturePath
+                                    + "; resource=" + location
+                                    + "; sprite=" + describeSprite(sprites[i])
+                                    + "; isMissingSprite=" + (sprites[i] == SpriteUtil.missingSprite()));
                 }
             }
 
             return sprites;
         });
+
+        PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_COMPLETE",
+                "cacheHit=" + cacheHit
+                        + "; resolvedCount=" + (result == null ? "null" : result.length)
+                        + "; sprites=" + describeSpriteArray(result));
+        return result;
+    }
+
+    private static String describeSpriteArray(TextureAtlasSprite[] sprites) {
+        if (sprites == null) return "null";
+        StringBuilder result = new StringBuilder("[");
+        for (int i = 0; i < sprites.length; i++) {
+            if (i > 0) result.append(", ");
+            result.append(i).append('=').append(describeSprite(sprites[i]));
+        }
+        return result.append(']').toString();
+    }
+
+    private static String describeSprite(TextureAtlasSprite sprite) {
+        return sprite == null ? "<null>" : sprite.contents().name().toString();
     }
 
     private static MutableQuad createFace(
