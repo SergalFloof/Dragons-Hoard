@@ -172,29 +172,7 @@ public class AlvearyController extends RectangularMultiblockControllerBase
         }
     }
 
-    private static void logRoofValidationFailure(
-            Level level,
-            BlockPos minimumCoord,
-            BlockPos maximumCoord,
-            BlockPos pos,
-            BlockState state,
-            boolean isTopSlab) {
-
-        String message = String.format(
-                "%s | thread=%s | dimension=%s | client_side=%s | chunk_loaded=%s | bounds=(%s, %s) | position=%s | block=%s | state=%s | wooden_slab_tag=%s | rejected_top_slab=%s%n",
-                Instant.now(),
-                Thread.currentThread().getName(),
-                level.dimension().location(),
-                level.isClientSide,
-                level.hasChunkAt(pos),
-                minimumCoord,
-                maximumCoord,
-                pos,
-                BuiltInRegistries.BLOCK.getKey(state.getBlock()),
-                state,
-                state.is(BlockTags.WOODEN_SLABS),
-                isTopSlab
-        );
+    private static void
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
@@ -241,8 +219,6 @@ public class AlvearyController extends RectangularMultiblockControllerBase
                         && state.getValue(SlabBlock.TYPE) == SlabType.TOP;
 
                 if (!isWoodSlab || isTopSlab) {
-                    logRoofValidationFailure(
-                            level, minimumCoord, maximumCoord, pos, state, isTopSlab);
 
                     throw new MultiblockValidationException(
                             Translator.translateToLocal("for.multiblock.alveary.error.needSlabs"));
