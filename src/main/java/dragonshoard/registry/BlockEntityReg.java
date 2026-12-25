@@ -5,6 +5,7 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.core.tile.TileMarkerPath;
 import dragonshoard.core.tile.TileMarkerVolume;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
+import dragonshoard.misc.pipes.tile.TilePipeHolder;
 import dragonshoard.misc.pump.tile.TilePump;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
@@ -72,6 +73,17 @@ public final class BlockEntityReg {
 	                        BlockReg.PUMP.get()
 	                )
 	        );
+	
+	// Pipe holder
+
+	public static final RegistryObject<BlockEntityType<TilePipeHolder>>
+	PIPE_HOLDER = BLOCK_ENTITIES.register(
+	        "pipe_holder",
+	        () -> createType(
+	                TilePipeHolder::new,
+	                BlockReg.PIPE_HOLDER.get()
+	        )
+	);
 
 	// Core marker block entities
 

@@ -6,6 +6,7 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.core.block.BlockMarkerPath;
 import dragonshoard.core.block.BlockMarkerVolume;
 import dragonshoard.misc.chunkloader.block.BlockChunkLoader;
+import dragonshoard.misc.pipes.block.BlockPipeHolder;
 import dragonshoard.misc.pump.block.BlockPump;
 import dragonshoard.misc.pump.block.BlockTube;
 import dragonshoard.misc.tank.block.BlockTank;
@@ -191,6 +192,13 @@ public final class BlockReg {
     
     public static final RegistryObject<Block> TUBE =
             register("tube", BlockTube::new);
+    
+ // Pipes
+
+    public static final RegistryObject<Block> PIPE_HOLDER =
+            register("pipe_holder", () ->
+                    new BlockPipeHolder(BlockBehaviour.Properties.of())
+            );
     
     // Core marker blocks
 
