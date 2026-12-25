@@ -7,8 +7,10 @@ import dragonshoard.misc.pipes.core.flow.PipeFlowFluids;
 import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
 import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
 import dragonshoard.misc.pipes.core.flow.PipeFlowStructure;
+import dragonshoard.misc.pipes.statements.PipeStatements;
 import dragonshoard.misc.pipes.stripes.PipeExtensionManager;
 import dragonshoard.misc.pipes.stripes.StripesHandlerPipes;
+import dragonshoard.registry.FacadePlugs;
 import dragonshoard.registry.PipePluggableRegistry;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -56,13 +58,19 @@ public final class PipeSystem {
                 new StripesHandlerPipes()
         );
 
-        // Process queued pipe extensions at the end of server ticks.
+        // Pipe extension processing
         MinecraftForge.EVENT_BUS.register(
                 PipeExtensionManager.INSTANCE
         );
 
-        // Register the BuildCraft pipe definitions.
+        // Transport pipe definitions
         BCTransportPipes.preInit();
+
+        // Facade plug registration
+        FacadePlugs.register();
+
+        // Pipe triggers and actions
+        PipeStatements.preInit();
 
         initialized = true;
     }
