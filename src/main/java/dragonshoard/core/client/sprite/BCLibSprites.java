@@ -22,6 +22,6 @@ public class BCLibSprites
   public static void fmlPreInitClient() {}
 
   private static ISprite getHolder(String suffix) {
-    return (ISprite)SpriteHolderRegistry.getHolder("buildcraftlib:" + suffix);
+    return (ISprite)SpriteHolderRegistry.getHolder("dragons_hoard:" + suffix);
   }
 }

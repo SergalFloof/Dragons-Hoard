@@ -5958,6 +5958,54 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:triggers/trigger_engineheat_overheat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/warning_minor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/warning_major"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/loading"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/ledger_left"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/ledger_right"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/help"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/help_split"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_warm"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_overheat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:items/debugger"
     }
   ]
 }
