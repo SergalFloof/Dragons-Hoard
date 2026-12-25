@@ -35,6 +35,10 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
     private static final Map<PipeDefinition, TextureAtlasSprite[]> SPRITES =
             new IdentityHashMap<>();
 
+    public static void clearSpriteCache() {
+        SPRITES.clear();
+    }
+
     private static final MutableQuad[][][] QUADS;
     private static final MutableQuad[][][] QUADS_COLOURED;
 
