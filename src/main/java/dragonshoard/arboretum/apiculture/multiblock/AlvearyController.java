@@ -172,26 +172,6 @@ public class AlvearyController extends RectangularMultiblockControllerBase
         }
     }
 
-    private static void
-
-        Path logFile = FMLPaths.GAMEDIR.get()
-                .resolve("logs")
-                .resolve("forestry-alveary-debug.log");
-
-        try {
-            Files.createDirectories(logFile.getParent());
-            Files.writeString(
-                    logFile,
-                    message,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException exception) {
-            LOGGER.error("Could not write Alveary diagnostics to {}", logFile, exception);
-        }
-    }
-
     @Override
     protected void isMachineWhole() throws MultiblockValidationException {
         super.isMachineWhole();
