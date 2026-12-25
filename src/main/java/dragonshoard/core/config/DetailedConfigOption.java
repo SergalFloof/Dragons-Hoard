@@ -61,7 +61,25 @@ public class DetailedConfigOption {
     }
 
     protected boolean refresh() {
-        return BCCoreConfig.detailedConfigManager.refresh(this, this.id);
+        FileConfigManager manager = BCCoreConfig.detailedConfigManager;
+
+        /*
+         * Client models can be requested while Minecraft is rendering the
+         * first screen, before the mod has finished registering its configs.
+         * Use the declared default until the detailed config manager exists.
+         * Once it is available, normal refreshes will pick up the configured
+         * value.
+         */
+        if (manager == null) {
+            if (this.cache == null) {
+                this.cache = this.defaultVal;
+                return true;
+            }
+
+            return false;
+        }
+
+        return manager.refresh(this, this.id);
     }
 
     public String getAsString() {
