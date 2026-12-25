@@ -463,10 +463,20 @@ public enum ModelPipeItem implements BakedModel {
                         + "; colourType=" + colourType);
 
         if (center == top && center == bottom) {
+            PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_SECTION",
+                    "section=uniform; face=" + PipeModelPipelineLog.describe(center));
             addQuads(QUADS_SAME, sprites, quads, center);
         } else {
+            PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_SECTION",
+                    "section=bottom; face=" + PipeModelPipelineLog.describe(bottom));
             addQuads(QUADS_DIFFERENT[INDEX_BOTTOM], sprites, quads, bottom);
+
+            PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_SECTION",
+                    "section=center; face=" + PipeModelPipelineLog.describe(center));
             addQuads(QUADS_DIFFERENT[INDEX_CENTER], sprites, quads, center);
+
+            PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_SECTION",
+                    "section=top; face=" + PipeModelPipelineLog.describe(top));
             addQuads(QUADS_DIFFERENT[INDEX_TOP], sprites, quads, top);
         }
 
