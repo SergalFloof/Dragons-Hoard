@@ -3,12 +3,12 @@ package dragonshoard.misc.facades.client.model.plug;
 
 import dragonshoard.core.client.model.ModelItemSimple;
 import dragonshoard.core.client.model.MutableQuad;
-import buildcraft.transport.BCTransportModels;
 
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 
+import dragonshoard.misc.facades.client.model.FacadeBlockerModel;
 import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
 import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.misc.facades.plug.FacadeInstance;
@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.resources.model.BakedModel;
@@ -28,7 +29,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
 
 public enum ModelFacadeItem implements BakedModel {
     INSTANCE;
@@ -58,8 +58,12 @@ public enum ModelFacadeItem implements BakedModel {
         }
 
         if (key.state.canOcclude() && !key.isHollow) {
-            for (MutableQuad quad : BCTransportModels.BLOCKER.getCutoutQuads()) {
-                quads.add(quad.toBakedItem());
+            for (BakedQuad quad : FacadeBlockerModel.getQuads()) {
+                quads.add(
+                    new MutableQuad()
+                        .fromBakedBlock(quad)
+                        .toBakedItem()
+                );
             }
         }
 
@@ -112,14 +116,14 @@ public enum ModelFacadeItem implements BakedModel {
 
     private static class FacadeOverride extends ItemOverrides {
 
-        @Override
-        public BakedModel resolve(
-                BakedModel originalModel,
-                ItemStack stack,
-                Level level,
-                LivingEntity entity,
-                int seed
-        ) {
+    	@Override
+    	public BakedModel resolve(
+    	        BakedModel originalModel,
+    	        ItemStack stack,
+    	        ClientLevel level,
+    	        LivingEntity entity,
+    	        int seed
+    	) {
             if (!(stack.getItem() instanceof ItemPluggableFacade)) {
                 return originalModel;
             }

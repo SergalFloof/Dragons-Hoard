@@ -6,16 +6,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
-import dragonshoard.api.BCModules;
 import dragonshoard.core.client.model.MutableQuad;
 import dragonshoard.core.client.model.MutableVertex;
 import dragonshoard.core.util.VecUtil;
-import buildcraft.transport.BCTransportModels;
+import dragonshoard.misc.facades.client.model.FacadeBlockerModel;
 import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
 import dragonshoard.misc.facades.plug.PluggableFacade;
-import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -403,22 +400,10 @@ public enum PlugBakerFacade {
             baked.add(quad.toBakedBlock());
         }
 
-        if (
-            BCModules.TRANSPORT.isLoaded()
-            && key.state.isSolid()
-            && !key.isHollow
-        ) {
-            baked.addAll(TransportCompat.bakeBlocker(key.side));
+        if (key.state.canOcclude() && !key.isHollow) {
+            baked.addAll(FacadeBlockerModel.getQuads(key.side));
         }
 
         return baked;
-    }
-
-    static final class TransportCompat {
-        static List<BakedQuad> bakeBlocker(Direction side) {
-            return BCTransportModels.BAKER_PLUG_BLOCKER.bake(
-                new KeyPlugBlocker(side)
-            );
-        }
     }
 }
