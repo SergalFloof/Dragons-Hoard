@@ -41,7 +41,7 @@ public class PipeBehaviourDiamondItem extends PipeBehaviourDiamond {
 
                     foundItem = true;
 
-                    if (ItemStack.isSameItemSameComponents(compareTo, toCompare)) {
+                    if (ItemStack.isSameItemSameTags(compareTo, toCompare)) {
                         sideAllowed = true;
                         break;
                     }
@@ -84,7 +84,7 @@ public class PipeBehaviourDiamondItem extends PipeBehaviourDiamond {
                         continue;
                     }
 
-                    if (ItemStack.isSameItemSameComponents(compareTo, item.stack)) {
+                    if (ItemStack.isSameItemSameTags(compareTo, item.stack)) {
                         int count = compareTo.getCount();
                         totalCount += count;
                         countPerSide[s] += count;

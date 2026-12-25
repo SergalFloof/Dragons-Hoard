@@ -51,7 +51,7 @@ public class PipeBehaviourDiamondFluid extends PipeBehaviourDiamond {
                 FluidStack target = contained.get();
                 foundItem = true;
 
-                if (FluidStack.isSameFluidSameComponents(target, toCompare)) {
+                if (target.isFluidEqual(toCompare)) {
                     sideAllowed = true;
                     break;
                 }
