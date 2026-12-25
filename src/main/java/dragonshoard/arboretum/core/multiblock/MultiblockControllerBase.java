@@ -285,12 +285,6 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
 
     @Override
     public void detachBlock(IMultiblockComponent part, boolean chunkUnloading) {
-        logAlvearyDetach(
-                "event=detach_block part=" + part.getCoordinates()
-                        + " chunk_unloading=" + chunkUnloading
-                        + " parts_before=" + connectedParts.size()
-                        + " assembled_before=" + isAssembled()
-        );
         if (chunkUnloading && this.assemblyState == AssemblyState.Assembled) {
             this.assemblyState = AssemblyState.Paused;
             this.onMachinePaused();
@@ -865,21 +859,18 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
             BlockPos partCoord = part.getCoordinates();
 
             if (!world.hasChunkAt(partCoord)) {
-                logAlvearyDetach("event=disconnect_check reason=chunk_not_loaded part=" + partCoord);
                 deadParts.add(part);
                 onDetachBlock(part);
                 continue;
             }
 
             if (isInvalid(part)) {
-                logAlvearyDetach("event=disconnect_check reason=block_entity_removed part=" + partCoord);
                 deadParts.add(part);
                 onDetachBlock(part);
                 continue;
             }
 
             if (CoreBlockEntityUtil.getTile(world, partCoord) != part) {
-                logAlvearyDetach("event=disconnect_check reason=world_tile_mismatch part=" + partCoord);
                 deadParts.add(part);
                 onDetachBlock(part);
                 continue;
@@ -950,10 +941,6 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
                     (MultiblockLogic) orphanCandidate.getMultiblockLogic();
 
             if (!logic.isVisited()) {
-                logAlvearyDetach(
-                        "event=disconnect_check reason=not_connected_to_reference part="
-                                + orphanCandidate.getCoordinates()
-                );
                 deadParts.add(orphanCandidate);
                 onDetachBlock(orphanCandidate);
                 removedParts.add(orphanCandidate);
@@ -1026,20 +1013,7 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
     }
 
 
-    private void logAlvearyDetach(String event) {
-        if (!getClass().getName().equals(
-                "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
-            return;
-        }
-
-        String message = String.format(
-                "%s | event=controller_detach | thread=%s | dimension=%s | controller=%d | %s%n",
-                Instant.now(),
-                Thread.currentThread().getName(),
-                world.dimension().location(),
-                hashCode(),
-                event
-        );
+    private void
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
