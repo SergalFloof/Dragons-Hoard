@@ -569,6 +569,11 @@ public enum ModelPipeItem implements BakedModel {
             TextureAtlasSprite sprite,
             int colour
     ) {
+        PipeModelPipelineLog.logCurrent("ITEM_COLOUR_OVERLAY",
+                "sprite=" + spriteName(sprite)
+                        + "; sourceQuadCount=" + from.length
+                        + "; colour=" + colour);
+
         for (MutableQuad quad : from) {
             if (quad == null) {
                 continue;
