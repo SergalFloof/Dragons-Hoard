@@ -4,18 +4,16 @@ import java.util.List;
 
 import com.google.common.collect.ImmutableList;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.client.model.data.ModelData;
 
+import dragonshoard.misc.pipes.client.PipeSprites;
 import dragonshoard.misc.pipes.client.model.key.PipeModelKey;
 import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
@@ -94,9 +92,7 @@ public enum ModelPipe implements BakedModel {
 
     @Override
     public net.minecraft.client.renderer.texture.TextureAtlasSprite getParticleIcon() {
-        return Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(MissingTextureAtlasSprite.getLocation());
+        return PipeSprites.PIPE_PARTICLE.getSprite();
     }
 
     @Override
