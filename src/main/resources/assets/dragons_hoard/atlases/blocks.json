@@ -9,6 +9,21 @@
       "type": "directory",
       "source": "block/leaves",
       "prefix": "block/leaves/"
+    },
+    {
+      "type": "directory",
+      "source": "pipes",
+      "prefix": "pipes/"
+    },
+    {
+      "type": "directory",
+      "source": "triggers",
+      "prefix": "triggers/"
+    },
+    {
+      "type": "directory",
+      "source": "item/paintbrush",
+      "prefix": "item/paintbrush/"
     }
   ]
 }
