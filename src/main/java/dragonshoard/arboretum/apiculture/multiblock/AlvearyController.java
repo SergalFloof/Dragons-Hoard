@@ -1,18 +1,10 @@
 package dragonshoard.arboretum.apiculture.multiblock;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.logging.LogUtils;
 
-import org.slf4j.Logger;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import dragonshoard.arboretum.api.apiculture.BeeManager;
@@ -58,7 +49,6 @@ import dragonshoard.core.util.Translator;
 public class AlvearyController extends RectangularMultiblockControllerBase
         implements IAlvearyControllerInternal, IClimateControlled {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     private final InventoryBeeHousing inventory;
     private final IBeekeepingLogic beekeepingLogic;
