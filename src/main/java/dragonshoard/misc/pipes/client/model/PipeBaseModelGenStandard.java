@@ -168,16 +168,8 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
         boolean cacheHit = cached != null
                 && !containsMissingSprite(cached);
 
-        PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_START",
-                "cacheHit=" + cacheHit
-                        + "; discardedIncompleteCache=" + (cached != null && !cacheHit)
-                        + "; " + PipeModelPipelineLog.describe(definition)
-                        + "; atlas=" + InventoryMenu.BLOCK_ATLAS);
 
         if (cacheHit) {
-            PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_COMPLETE",
-                    "cacheHit=true; resolvedCount=" + cached.length
-                            + "; sprites=" + describeSpriteArray(cached));
             return cached;
         }
 
@@ -192,20 +184,11 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
             if (location == null) {
                 sprites[i] = SpriteUtil.missingSprite();
-                PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_INVALID",
-                        "index=" + i + "; rawPath=" + texturePath
-                                + "; fallback=" + describeSprite(sprites[i]));
             } else {
                 sprites[i] = Minecraft.getInstance()
                         .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
                         .apply(location);
 
-                PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_RESULT",
-                        "index=" + i
-                                + "; rawPath=" + texturePath
-                                + "; resource=" + location
-                                + "; sprite=" + describeSprite(sprites[i])
-                                + "; isMissingSprite=" + (sprites[i] == SpriteUtil.missingSprite()));
             }
         }
 
@@ -216,10 +199,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
             SPRITES.remove(definition);
         }
 
-        PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_COMPLETE",
-                "cacheHit=false; cached=" + complete
-                        + "; resolvedCount=" + sprites.length
-                        + "; sprites=" + describeSpriteArray(sprites));
         return sprites;
     }
 
@@ -499,15 +478,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
     @Override
     public List<BakedQuad> generateCutout(PipeBaseCutoutKey key) {
-        PipeModelPipelineLog.logOnce(
-                "block-cutout-generate:" + key.hashCode(),
-                "BLOCK_CUTOUT_GENERATE_INPUT",
-                "definition=" + (key.definition == null ? "null" : key.definition.identifier)
-                        + "; center=" + PipeModelPipelineLog.describe(key.centerSprite)
-                        + "; sides=" + java.util.Arrays.toString(key.sideSprites)
-                        + "; connections=" + java.util.Arrays.toString(key.connections)
-                        + "; colour=" + key.colour
-                        + "; colourType=" + key.colourType);
 
         List<MutableQuad> quads = new ArrayList<>();
 
@@ -539,17 +509,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
                 int textureIndex = tex.getTexture(i);
                 TextureAtlasSprite selectedSprite =
                         getSprite(spriteArray, tex, i);
-                PipeModelPipelineLog.logOnce(
-                        "block-face-texture:" + key.hashCode() + ":" + face + ":" + i,
-                        "BLOCK_FACE_TEXTURE",
-                        "face=" + face
-                                + "; connectionSize=" + size
-                                + "; faceTextureIndex=" + textureIndex
-                                + "; texturePath=" + (key.definition != null
-                                        && textureIndex >= 0
-                                        && textureIndex < key.definition.textures.length
-                                        ? key.definition.textures[textureIndex] : "<out-of-range>")
-                                + "; sprite=" + describeSprite(selectedSprite));
 
                 addQuads(
                         quadArray,
@@ -589,12 +548,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
             baked.add(quad.toBakedBlock());
         }
 
-        PipeModelPipelineLog.logOnce(
-                "block-cutout-generated:" + key.hashCode(),
-                "BLOCK_CUTOUT_GENERATE_OUTPUT",
-                "definition=" + (key.definition == null ? "null" : key.definition.identifier)
-                        + "; mutableQuadCount=" + quads.size()
-                        + "; bakedQuadCount=" + baked.size());
         return baked;
     }
 
@@ -636,12 +589,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
     @Override
     public List<BakedQuad> generateTranslucent(PipeBaseTranslucentKey key) {
-        PipeModelPipelineLog.logOnce(
-                "block-translucent-generate:" + key.hashCode(),
-                "BLOCK_TRANSLUCENT_GENERATE_INPUT",
-                "colour=" + key.colour
-                        + "; connections=" + java.util.Arrays.toString(key.connections)
-                        + "; shouldRender=" + key.shouldRender());
 
         if (!key.shouldRender()) {
             return List.of();
@@ -677,13 +624,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
             baked.add(quad.toBakedBlock());
         }
 
-        PipeModelPipelineLog.logOnce(
-                "block-translucent-generated:" + key.hashCode(),
-                "BLOCK_TRANSLUCENT_GENERATE_OUTPUT",
-                "mutableQuadCount=" + quads.size()
-                        + "; bakedQuadCount=" + baked.size()
-                        + "; overlaySprite=" + describeSprite(sprite)
-                        + "; colour=" + key.colour);
         return baked;
     }
 
