@@ -1,20 +1,20 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "computercraft:item/page"
+        "layer0": "dragons_computers:item/page"
     },
     "overrides": [
         {
             "predicate": {
-                "computercraft:type": 1
+                "dragons_computers:type": 1
             },
-            "model": "computercraft:item/pages"
+            "model": "dragons_computers:item/pages"
         },
         {
             "predicate": {
-                "computercraft:type": 2
+                "dragons_computers:type": 2
             },
-            "model": "computercraft:item/book"
+            "model": "dragons_computers:item/book"
         }
     ]
 }
