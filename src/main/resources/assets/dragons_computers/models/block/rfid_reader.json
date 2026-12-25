@@ -1,9 +1,9 @@
 {
   "textures": {
-    "particle": "computercraft:block/rfid_reader_side",
-    "front": "computercraft:block/rfid_reader_front",
-    "side": "computercraft:block/rfid_reader_side",
-    "top": "computercraft:block/rfid_reader_top"
+    "particle": "dragons_computers:block/rfid_reader_side",
+    "front": "dragons_computers:block/rfid_reader_front",
+    "side": "dragons_computers:block/rfid_reader_side",
+    "top": "dragons_computers:block/rfid_reader_top"
   },
   "elements": [
     {
