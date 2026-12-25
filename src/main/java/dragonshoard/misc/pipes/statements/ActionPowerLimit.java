@@ -84,7 +84,7 @@ public abstract class ActionPowerLimit extends BCStatement
 
         @Override
         public IStatement[] getPossible() {
-            return BCTransportStatements.ACTION_IRON_RF_LIMIT;
+            return PipeStatements.ACTION_IRON_RF_LIMIT;
         }
     }
 
@@ -96,7 +96,7 @@ public abstract class ActionPowerLimit extends BCStatement
 
         @Override
         public IStatement[] getPossible() {
-            return BCTransportStatements.ACTION_DIAMOND_RF_LIMIT;
+            return PipeStatements.ACTION_DIAMOND_RF_LIMIT;
         }
     }
 }

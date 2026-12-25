@@ -75,7 +75,7 @@ public class PipeBehaviourStripes extends PipeBehaviour {
                 : null;
     }
 
-    private void setDirection(Direction newDirection) {
+    public void setDirection(Direction newDirection) {
         if (direction == newDirection) {
             return;
         }

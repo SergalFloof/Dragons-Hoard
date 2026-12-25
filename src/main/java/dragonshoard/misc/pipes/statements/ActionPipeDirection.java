@@ -46,7 +46,7 @@ public class ActionPipeDirection extends BCStatement
                 ? direction
                 : direction.getClockWise();
 
-        return BCTransportStatements.ACTION_PIPE_DIRECTION[face.ordinal()];
+        return PipeStatements.ACTION_PIPE_DIRECTION[face.ordinal()];
     }
 
     @Override
@@ -70,6 +70,6 @@ public class ActionPipeDirection extends BCStatement
 
     @Override
     public IStatement[] getPossible() {
-        return BCTransportStatements.ACTION_PIPE_DIRECTION;
+        return PipeStatements.ACTION_PIPE_DIRECTION;
     }
 }

@@ -48,7 +48,7 @@ public class ActionPipeColor extends BCStatement
 
     @Override
     public IStatement[] getPossible() {
-        return BCTransportStatements.ACTION_PIPE_COLOUR;
+        return PipeStatements.ACTION_PIPE_COLOUR;
     }
 
     @Override

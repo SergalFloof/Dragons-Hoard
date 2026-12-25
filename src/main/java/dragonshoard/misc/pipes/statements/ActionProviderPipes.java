@@ -52,14 +52,14 @@ public enum ActionProviderPipes implements IActionProvider {
         if (definition == BCTransportPipes.ironRf) {
             Collections.addAll(
                     actions,
-                    BCTransportStatements.ACTION_IRON_RF_LIMIT
+                    PipeStatements.ACTION_IRON_RF_LIMIT
             );
         }
 
         if (definition == BCTransportPipes.diamondRf) {
             Collections.addAll(
                     actions,
-                    BCTransportStatements.ACTION_DIAMOND_RF_LIMIT
+                    PipeStatements.ACTION_DIAMOND_RF_LIMIT
             );
         }
     }

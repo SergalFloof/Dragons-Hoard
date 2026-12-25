@@ -27,6 +27,7 @@ public final class PipeSprites {
 
     private static final EnumMap<Direction, SpriteHolder> ACTION_PIPE_DIRECTION;
 
+    public static final SpriteHolder TRIGGER_POWER_REQUESTED;
     public static final SpriteHolder TRIGGER_ITEMS_TRAVERSING;
     public static final SpriteHolder TRIGGER_FLUIDS_TRAVERSING;
 
@@ -65,6 +66,9 @@ public final class PipeSprites {
                     )
             );
         }
+
+        TRIGGER_POWER_REQUESTED =
+                getTransportHolder("triggers/trigger_pipecontents_requestsenergy");
 
         TRIGGER_ITEMS_TRAVERSING =
                 getTransportHolder("triggers/trigger_pipecontents_containsitems");

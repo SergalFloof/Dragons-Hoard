@@ -1,123 +1,189 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.gui;
 
-package buildcraft.transport.gui;
 
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.ResourceLocation;
+import dragonshoard.api.pipes.core.IFlowItems;
+import dragonshoard.misc.pipes.container.ContainerDiamondWoodPipe;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourWoodDiamond;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourWoodDiamond.FilterMode;
 
-import dragonshoard.api.transport.pipe.IFlowItems;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 
-import buildcraft.lib.gui.GuiBC8;
-import buildcraft.lib.gui.GuiIcon;
-import buildcraft.lib.gui.button.GuiImageButton;
-import buildcraft.lib.gui.button.IButtonBehaviour;
-import buildcraft.lib.gui.button.IButtonClickEventListener;
-import buildcraft.lib.gui.button.IButtonClickEventTrigger;
-import buildcraft.lib.gui.elem.ToolTip;
-import buildcraft.lib.misc.LocaleUtil;
+public class GuiDiamondWoodPipe
+        extends AbstractContainerScreen<ContainerDiamondWoodPipe> {
 
-import buildcraft.transport.container.ContainerDiamondWoodPipe;
-import buildcraft.transport.pipe.behaviour.PipeBehaviourWoodDiamond;
-import buildcraft.transport.pipe.behaviour.PipeBehaviourWoodDiamond.FilterMode;
+    private final PipeBehaviourWoodDiamond pipe;
 
-public class GuiDiamondWoodPipe extends GuiBC8<ContainerDiamondWoodPipe> implements IButtonClickEventListener {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("buildcrafttransport:textures/gui/pipe_emerald.png");
-    private static final ResourceLocation TEXTURE_BUTTON = new ResourceLocation("buildcrafttransport:textures/gui/pipe_emerald_button.png");
-    private static final int WHITE_LIST_BUTTON_ID = FilterMode.WHITE_LIST.ordinal();
-    private static final int BLACK_LIST_BUTTON_ID = FilterMode.BLACK_LIST.ordinal();
-    private static final int ROUND_ROBIN_BUTTON_ID = FilterMode.ROUND_ROBIN.ordinal();
-    private static final int SIZE_X = 175, SIZE_Y = 161;
-    private static final GuiIcon ICON_GUI = new GuiIcon(TEXTURE, 0, 0, SIZE_X, SIZE_Y);
-    private static final GuiIcon ICON_ROUND_ROBIN_INDEX = new GuiIcon(TEXTURE, 176, 0, 20, 20);
-    private static final GuiIcon ICON_ROUND_ROBIN_NONE = new GuiIcon(TEXTURE, 176, 20, 20, 20);
+    private Button whiteListButton;
+    private Button blackListButton;
+    private Button roundRobinButton;
 
-    private GuiImageButton whiteListButton;
-    private GuiImageButton blackListButton;
-    private GuiImageButton roundRobinButton;
+    private final boolean supportsRoundRobin;
 
-    private PipeBehaviourWoodDiamond pipe;
+    public GuiDiamondWoodPipe(
+            ContainerDiamondWoodPipe menu,
+            Inventory playerInventory,
+            Component title
+    ) {
+        super(menu, playerInventory, title);
 
-    public GuiDiamondWoodPipe(EntityPlayer player, PipeBehaviourWoodDiamond pipe) {
-        super(new ContainerDiamondWoodPipe(player, pipe));
+        this.pipe = menu.behaviour;
+        this.supportsRoundRobin =
+                pipe.pipe.getFlow() instanceof IFlowItems;
 
-        this.pipe = pipe;
-
-        xSize = SIZE_X;
-        ySize = SIZE_Y;
+        this.imageWidth = 175;
+        this.imageHeight = 161;
+        this.inventoryLabelY = 68;
     }
 
     @Override
-    public void initGui() {
-        super.initGui();
+    protected void init() {
+        super.init();
 
-        this.whiteListButton = new GuiImageButton(mainGui, WHITE_LIST_BUTTON_ID, this.guiLeft + 7, this.guiTop + 41, 18, TEXTURE_BUTTON, 19, 19);
-        this.whiteListButton.setToolTip(ToolTip.createLocalized("tip.PipeItemsEmerald.whitelist"));
-        this.whiteListButton.registerListener(this);
-        this.mainGui.shownElements.add(this.whiteListButton);
+        whiteListButton = addRenderableWidget(Button.builder(
+                Component.literal("W"),
+                button -> setFilterMode(FilterMode.WHITE_LIST)
+        ).bounds(leftPos + 7, topPos + 41, 18, 18).build());
 
-        this.blackListButton = new GuiImageButton(mainGui, BLACK_LIST_BUTTON_ID, this.guiLeft + 7 + 18, this.guiTop + 41, 18, TEXTURE_BUTTON, 37, 19);
-        this.blackListButton.setToolTip(ToolTip.createLocalized("tip.PipeItemsEmerald.blacklist"));
-        this.blackListButton.registerListener(this);
-        this.mainGui.shownElements.add(this.blackListButton);
+        blackListButton = addRenderableWidget(Button.builder(
+                Component.literal("B"),
+                button -> setFilterMode(FilterMode.BLACK_LIST)
+        ).bounds(leftPos + 25, topPos + 41, 18, 18).build());
 
-        if (pipe.pipe.getFlow() instanceof IFlowItems) {
-            // Don't show round robin for the fluid pipe - its not yet implemented
-            this.roundRobinButton = new GuiImageButton(mainGui, ROUND_ROBIN_BUTTON_ID, this.guiLeft + 7 + 36, this.guiTop + 41, 18, TEXTURE_BUTTON, 55, 19);
-            this.roundRobinButton.setToolTip(ToolTip.createLocalized("tip.PipeItemsEmerald.roundrobin"));
-            this.roundRobinButton.registerListener(this);
-            this.mainGui.shownElements.add(this.roundRobinButton);
-            IButtonBehaviour.createAndSetRadioButtons(whiteListButton, blackListButton, roundRobinButton);
-        } else {
-            IButtonBehaviour.createAndSetRadioButtons(whiteListButton, blackListButton);
-        }
-
-        switch (pipe.filterMode) {
-            case WHITE_LIST:
-                this.whiteListButton.activate();
-                break;
-            case BLACK_LIST:
-                this.blackListButton.activate();
-                break;
-            case ROUND_ROBIN:
-                if (roundRobinButton != null) {
-                    this.roundRobinButton.activate();
-                }
-                break;
+        if (supportsRoundRobin) {
+            roundRobinButton = addRenderableWidget(Button.builder(
+                    Component.literal("R"),
+                    button -> setFilterMode(FilterMode.ROUND_ROBIN)
+            ).bounds(leftPos + 43, topPos + 41, 18, 18).build());
         }
     }
 
+    private void setFilterMode(FilterMode mode) {
+        menu.sendNewFilterMode(mode);
+    }
+
     @Override
-    public void handleButtonClick(IButtonClickEventTrigger sender, int buttonKey) {
-        if (!(sender instanceof GuiImageButton)) {
-            return;
+    public void render(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY,
+            float partialTick
+    ) {
+        renderBackground(graphics);
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderBg(
+            GuiGraphics graphics,
+            float partialTick,
+            int mouseX,
+            int mouseY
+    ) {
+        int x = leftPos;
+        int y = topPos;
+
+        graphics.fill(
+                x, y,
+                x + imageWidth,
+                y + imageHeight,
+                0xFFC6C6C6
+        );
+
+        graphics.fill(x, y, x + imageWidth, y + 1, 0xFF404040);
+        graphics.fill(x, y, x + 1, y + imageHeight, 0xFF404040);
+        graphics.fill(
+                x + imageWidth - 1, y,
+                x + imageWidth, y + imageHeight,
+                0xFFFFFFFF
+        );
+        graphics.fill(
+                x, y + imageHeight - 1,
+                x + imageWidth, y + imageHeight,
+                0xFFFFFFFF
+        );
+
+        // Filter slots
+        for (int i = 0; i < 9; i++) {
+            int slotX = x + 8 + i * 18;
+            int slotY = y + 18;
+
+            graphics.fill(
+                    slotX - 1,
+                    slotY - 1,
+                    slotX + 17,
+                    slotY + 17,
+                    0xFF373737
+            );
+
+            graphics.fill(
+                    slotX,
+                    slotY,
+                    slotX + 16,
+                    slotY + 16,
+                    0xFF8B8B8B
+            );
         }
-        int id = Integer.parseInt(((GuiImageButton) sender).id);
-        FilterMode newFilterMode = FilterMode.get(id);
-        this.pipe.filterMode = newFilterMode;
-        container.sendNewFilterMode(newFilterMode);
-    }
 
-    @Override
-    protected void drawBackgroundLayer(float partialTicks) {
-        ICON_GUI.drawAt(mainGui.rootElement);
-    }
-
-    @Override
-    protected void drawForegroundLayer() {
-        String title = LocaleUtil.localize("gui.pipes.emerald.title");
-        double titleX = mainGui.rootElement.getX() + (xSize - fontRenderer.getStringWidth(title)) / 2;
-        fontRenderer.drawString(title, (int) titleX, (int) mainGui.rootElement.getY() + 6, 0x404040);
-        fontRenderer.drawString(LocaleUtil.localize("gui.inventory"), (int) mainGui.rootElement.getX() + 8, (int) mainGui.rootElement.getY() + ySize - 93, 0x404040);
+        // Round-robin indicator
         if (pipe.filterMode == FilterMode.ROUND_ROBIN) {
-            GlStateManager.color(1, 1, 1, 1);
-            GuiIcon icon = pipe.filterValid ? ICON_ROUND_ROBIN_INDEX : ICON_ROUND_ROBIN_NONE;
-            int x = pipe.filterValid ? 18 * pipe.currentFilter : 0;
-            icon.drawAt(mainGui.rootElement.getX() + 6 + x, mainGui.rootElement.getY() + 16);
+            int indicatorX = pipe.filterValid
+                    ? x + 6 + 18 * pipe.currentFilter
+                    : x + 6;
+
+            graphics.fill(
+                    indicatorX,
+                    y + 16,
+                    indicatorX + 18,
+                    y + 17,
+                    0xFFFFFF00
+            );
         }
+    }
+
+    @Override
+    protected void renderLabels(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY
+    ) {
+        graphics.drawString(
+                font,
+                Component.translatable("gui.pipes.emerald.title"),
+                (imageWidth - font.width(
+                        Component.translatable("gui.pipes.emerald.title")
+                )) / 2,
+                6,
+                0x404040,
+                false
+        );
+
+        graphics.drawString(
+                font,
+                Component.translatable("container.inventory"),
+                8,
+                inventoryLabelY,
+                0x404040,
+                false
+        );
+
+        String mode = switch (pipe.filterMode) {
+            case WHITE_LIST -> "Whitelist";
+            case BLACK_LIST -> "Blacklist";
+            case ROUND_ROBIN -> "Round Robin";
+        };
+
+        graphics.drawString(
+                font,
+                mode,
+                68,
+                45,
+                0x404040,
+                false
+        );
     }
 }

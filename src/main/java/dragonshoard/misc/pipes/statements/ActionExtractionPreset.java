@@ -14,7 +14,6 @@ import dragonshoard.core.util.LocaleUtil;
 
 import dragonshoard.misc.pipes.client.PipeSprites;
 import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourEmzuli.SlotIndex;
-import dragonshoard.misc.pipes.statements.BCTransportStatements;
 
 public class ActionExtractionPreset extends BCStatement
         implements IActionInternal {
@@ -48,7 +47,7 @@ public class ActionExtractionPreset extends BCStatement
 
     @Override
     public IStatement[] getPossible() {
-        return BCTransportStatements.ACTION_EXTRACTION_PRESET;
+        return PipeStatements.ACTION_EXTRACTION_PRESET;
     }
 
     @Override

@@ -1,47 +1,54 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.stripes;
+package dragonshoard.misc.pipes.stripes;
 
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.api.pipes.IStripesActivator;
+import dragonshoard.api.pipes.IStripesHandlerItem;
 
-import dragonshoard.api.transport.IStripesActivator;
-import dragonshoard.api.transport.IStripesHandlerItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 
 public enum StripesHandlerEntityInteract implements IStripesHandlerItem {
     INSTANCE;
 
     @Override
-    public boolean handle(World world,
-                          BlockPos pos,
-                          EnumFacing direction,
-                          ItemStack stack,
-                          EntityPlayer player,
-                          IStripesActivator activator) {
-        List<EntityLivingBase> entities = world.getEntitiesWithinAABB(
-            EntityLivingBase.class,
-            new AxisAlignedBB(pos.offset(direction))
+    public boolean handle(
+            Level level,
+            BlockPos pos,
+            Direction direction,
+            ItemStack stack,
+            Player player,
+            IStripesActivator activator
+    ) {
+        if (level.isClientSide) {
+            return false;
+        }
+
+        AABB bounds = new AABB(pos.relative(direction));
+
+        List<LivingEntity> entities = level.getEntitiesOfClass(
+                LivingEntity.class,
+                bounds
         );
+
         Collections.shuffle(entities);
-        for (EntityLivingBase entity : entities) {
-            if (player.interactOn(entity, EnumHand.MAIN_HAND) == EnumActionResult.SUCCESS) {
+
+        for (LivingEntity entity : entities) {
+            if (player.interactOn(entity, InteractionHand.MAIN_HAND)
+                    == InteractionResult.SUCCESS) {
                 return true;
             }
         }
+
         return false;
     }
 }

@@ -1,60 +1,85 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.gui;
 
-package buildcraft.transport.gui;
+import dragonshoard.misc.pipes.container.ContainerDiamondPipe;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
 
-import net.minecraftforge.items.IItemHandler;
+public class GuiDiamondPipe extends AbstractContainerScreen<ContainerDiamondPipe> {
 
-import buildcraft.lib.BCLibConfig;
-import buildcraft.lib.gui.GuiBC8;
-import buildcraft.lib.gui.GuiIcon;
-import buildcraft.lib.misc.LocaleUtil;
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation("arboretum", "textures/gui/filter.png");
 
-import buildcraft.transport.container.ContainerDiamondPipe;
-import buildcraft.transport.pipe.behaviour.PipeBehaviourDiamond;
+    public GuiDiamondPipe(
+            ContainerDiamondPipe menu,
+            Inventory playerInventory,
+            Component title
+    ) {
+        super(menu, playerInventory, title);
 
-public class GuiDiamondPipe extends GuiBC8<ContainerDiamondPipe> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("buildcrafttransport:textures/gui/filter.png");
-    private static final ResourceLocation TEXTURE_CB = new ResourceLocation("buildcrafttransport:textures/gui/filter_cb.png");
-    private static final int SIZE_X = 175, SIZE_Y = 225;
-    private static final GuiIcon ICON_GUI = new GuiIcon(TEXTURE, 0, 0, SIZE_X, SIZE_Y);
-    private static final GuiIcon ICON_GUI_CB = new GuiIcon(TEXTURE_CB, 0, 0, SIZE_X, SIZE_Y);
-
-    IInventory playerInventory;
-    IItemHandler filterInventory;
-
-    public GuiDiamondPipe(EntityPlayer player, PipeBehaviourDiamond pipe) {
-        super(new ContainerDiamondPipe(player, pipe));
-        this.playerInventory = player.inventory;
-        this.filterInventory = pipe.filters;
-        xSize = SIZE_X;
-        ySize = SIZE_Y;
+        this.imageWidth = 175;
+        this.imageHeight = 225;
+        this.inventoryLabelY = 128;
     }
 
     @Override
-    protected void drawForegroundLayer() {
-        String string = LocaleUtil.localize("gui.pipes.emerald.title");
-        double titleX = mainGui.rootElement.getX() + 8;
-        double titleY = mainGui.rootElement.getY() + 6;
-        fontRenderer.drawString(string, (int) titleX, (int) titleY, 0x404040);
+    protected void renderBg(
+            GuiGraphics graphics,
+            float partialTick,
+            int mouseX,
+            int mouseY
+    ) {
+        int x = leftPos;
+        int y = topPos;
 
-        double invY = mainGui.rootElement.getY() + ySize - 97;
-        fontRenderer.drawString(LocaleUtil.localize("gui.inventory"), (int) titleX, (int) invY, 0x404040);
+        graphics.blit(
+                TEXTURE,
+                x,
+                y,
+                0,
+                0,
+                imageWidth,
+                imageHeight
+        );
     }
 
     @Override
-    protected void drawBackgroundLayer(float partialTicks) {
-        if (BCLibConfig.colourBlindMode) {
-            ICON_GUI_CB.drawAt(mainGui.rootElement);
-        } else {
-            ICON_GUI.drawAt(mainGui.rootElement);
-        }
+    protected void renderLabels(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY
+    ) {
+        graphics.drawString(
+                font,
+                Component.translatable("gui.pipes.emerald.title"),
+                8,
+                6,
+                0x404040,
+                false
+        );
+
+        graphics.drawString(
+                font,
+                Component.translatable("container.inventory"),
+                8,
+                inventoryLabelY,
+                0x404040,
+                false
+        );
+    }
+
+    @Override
+    public void render(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY,
+            float partialTick
+    ) {
+        renderBackground(graphics);
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
     }
 }

@@ -1,76 +1,90 @@
-/* Copyright (c) 2016 SpaceToad and the BuildCraft team
- * 
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-package buildcraft.transport.gui;
+package dragonshoard.misc.pipes.gui;
 
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
+import com.mojang.blaze3d.systems.RenderSystem;
 
-import buildcraft.lib.gui.GuiBC8;
-import buildcraft.lib.gui.GuiIcon;
+import dragonshoard.misc.pipes.container.ContainerFilteredBuffer_BC8;
 
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.container.ContainerFilteredBuffer_BC8;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
 
-public class GuiFilteredBuffer extends GuiBC8<ContainerFilteredBuffer_BC8> {
-    private static final ResourceLocation TEXTURE_BASE = new ResourceLocation("buildcrafttransport:textures/gui/filtered_buffer.png");
-    private static final int SIZE_X = 176, SIZE_Y = 169;
-    private static final GuiIcon ICON_GUI = new GuiIcon(TEXTURE_BASE, 0, 0, SIZE_X, SIZE_Y);
+public class GuiFilteredBuffer
+        extends AbstractContainerScreen<ContainerFilteredBuffer_BC8> {
 
-    public GuiFilteredBuffer(ContainerFilteredBuffer_BC8 container) {
-        super(container);
-        xSize = SIZE_X;
-        ySize = SIZE_Y;
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(
+                    "buildcrafttransport",
+                    "textures/gui/filtered_buffer.png"
+            );
+
+    private static final int SIZE_X = 176;
+    private static final int SIZE_Y = 169;
+
+    public GuiFilteredBuffer(
+            ContainerFilteredBuffer_BC8 menu,
+            Inventory inventory,
+            Component title
+    ) {
+        super(menu, inventory, title);
+
+        imageWidth = SIZE_X;
+        imageHeight = SIZE_Y;
+        inventoryLabelY = imageHeight - 93;
     }
 
     @Override
-    protected void drawBackgroundLayer(float partialTicks) {
-        ICON_GUI.drawAt(mainGui.rootElement);
-        RenderHelper.enableGUIStandardItemLighting();
-        for (int i = 0; i < 9; i++) {
-            ItemStack stack = container.tile.invFilter.getStackInSlot(i);
-            double currentX = mainGui.rootElement.getX() + 8 + i * 18;
-            double currentY = mainGui.rootElement.getY() + 61;
-            // GL11.glEnable(GL11.GL_BLEND);
-            // GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-            // GL11.glColor4f(1, 1, 1, 0.5F);
-            if (!stack.isEmpty()) {
-                this.itemRender.renderItemAndEffectIntoGUI(this.mc.player, stack, (int) currentX, (int) currentY);
-            } else {
-                this.mc.getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-                this.drawTexturedModalRect((int) currentX, (int) currentY, PipeSprites.NOTHING_FILTERED_BUFFER_SLOT.getSprite(), 16, 16);
-            }
-            // GL11.glColor4f(1, 1, 1, 1);
-            // GL11.glDisable(GL11.GL_BLEND);
-        }
-        RenderHelper.disableStandardItemLighting();
-        // GL11.glPushMatrix();
-        // GL11.glTranslatef(0, 0, 100);
-        GlStateManager.disableDepth();
-        GlStateManager.enableBlend();
-        GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
-        GlStateManager.color(1, 1, 1, 0.7f);
-        ICON_GUI.drawAt(mainGui.rootElement);
+    protected void renderBg(
+            GuiGraphics graphics,
+            float partialTick,
+            int mouseX,
+            int mouseY
+    ) {
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.setShaderTexture(0, TEXTURE);
 
-        GlStateManager.color(1, 1, 1, 1);
-        GlStateManager.disableBlend();
-        GlStateManager.enableDepth();
-        // GL11.glPopMatrix();
+        graphics.blit(
+                TEXTURE,
+                leftPos,
+                topPos,
+                0,
+                0,
+                imageWidth,
+                imageHeight
+        );
     }
 
     @Override
-    protected void drawForegroundLayer() {
-        int x = guiLeft;
-        int y = guiTop;
-        String title = I18n.format("tile.filteredBufferBlock.name");
-        int xPos = (xSize - fontRenderer.getStringWidth(title)) / 2;
-        fontRenderer.drawString(title, x + xPos, y + 10, 0x404040);
+    protected void renderLabels(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY
+    ) {
+        Component title = Component.translatable(
+                "tile.filteredBufferBlock.name"
+        );
+
+        graphics.drawString(
+                font,
+                title,
+                (imageWidth - font.width(title)) / 2,
+                10,
+                0x404040,
+                false
+        );
+
+        Component inventoryLabel = Component.translatable(
+                "container.inventory"
+        );
+
+        graphics.drawString(
+                font,
+                inventoryLabel,
+                8,
+                inventoryLabelY,
+                0x404040,
+                false
+        );
     }
 }

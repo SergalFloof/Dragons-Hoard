@@ -1,118 +1,90 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.stripes;
+package dragonshoard.misc.pipes.stripes;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.block.BlockDispenser;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.dispenser.IBehaviorDispenseItem;
-import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import dragonshoard.api.pipes.IStripesActivator;
+import dragonshoard.api.pipes.IStripesHandlerItem;
 
-import dragonshoard.api.transport.IStripesActivator;
-import dragonshoard.api.transport.IStripesHandlerItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockSourceImpl;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
 
 public enum StripesHandlerDispenser implements IStripesHandlerItem {
     INSTANCE;
 
     public static final List<Item> ITEMS = new ArrayList<>();
-    public static final List<Class<? extends Item>> ITEM_CLASSES = new ArrayList<>();
-
-    public static class Source implements IBlockSource {
-        private final World world;
-        private final BlockPos pos;
-        private final EnumFacing side;
-
-        public Source(World world, BlockPos pos, EnumFacing side) {
-            this.world = world;
-            this.pos = pos;
-            this.side = side;
+    public static final List<Class<? extends Item>> ITEM_CLASSES =
+            new ArrayList<>();
+    
+    private static class DispenserAccess extends DispenserBlock {
+        private DispenserAccess() {
+            super(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
         }
 
-        @Override
-        public double getX() {
-            return pos.getX() + 0.5D;
-        }
-
-        @Override
-        public double getY() {
-            return pos.getY() + 0.5D;
-        }
-
-        @Override
-        public double getZ() {
-            return pos.getZ() + 0.5D;
-        }
-
-        @Override
-        public BlockPos getBlockPos() {
-            return pos;
-        }
-
-        @Override
-        public IBlockState getBlockState() {
-            return Blocks.DISPENSER.getDefaultState().withProperty(BlockDispenser.FACING, side);
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public <T extends TileEntity> T getBlockTileEntity() {
-            return (T) world.getTileEntity(pos);
-        }
-
-        @Override
-        public World getWorld() {
-            return world;
+        public DispenseItemBehavior getBehavior(ItemStack stack) {
+            return getDispenseMethod(stack);
         }
     }
+
+    private static final DispenserAccess DISPENSER_ACCESS =
+            new DispenserAccess();
 
     private static boolean shouldHandle(ItemStack stack) {
         if (ITEMS.contains(stack.getItem())) {
             return true;
         }
 
-        Class<?> c = stack.getItem().getClass();
-        while (c != Item.class) {
-            if (ITEMS.contains(c)) {
+        Class<?> itemClass = stack.getItem().getClass();
+
+        while (itemClass != Item.class && itemClass != null) {
+            if (ITEM_CLASSES.contains(itemClass)) {
                 return true;
             }
-            c = c.getSuperclass();
+
+            itemClass = itemClass.getSuperclass();
         }
+
         return false;
     }
 
     @Override
-    public boolean handle(World world,
-                          BlockPos pos,
-                          EnumFacing direction,
-                          ItemStack stack,
-                          EntityPlayer player,
-                          IStripesActivator activator) {
-        if (!BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.containsKey(stack.getItem())) {
+    public boolean handle(
+            Level level,
+            BlockPos pos,
+            Direction direction,
+            ItemStack stack,
+            Player player,
+            IStripesActivator activator
+    ) {
+        if (stack.isEmpty()) {
             return false;
         }
-        IBehaviorDispenseItem behaviour = BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.getObject(stack.getItem());
-        // Temp: for testing
-        // if (!shouldHandle(stack)) {
-        // return false;
-        // }
 
-        IBlockSource source = new Source(world, pos, direction);
-        ItemStack output = behaviour.dispense(source, stack.copy());
-        player.inventory.setInventorySlotContents(player.inventory.currentItem, output);
+        DispenseItemBehavior behavior =
+                DISPENSER_ACCESS.getBehavior(stack);
+
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+
+        BlockSourceImpl source = new BlockSourceImpl(serverLevel, pos);
+
+        ItemStack output = behavior.dispense(source, stack.copy());
+
+        player.getInventory().setItem(
+                player.getInventory().selected,
+                output
+        );
+
         return true;
     }
 }

@@ -16,7 +16,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 public class ContainerDiamondWoodPipe extends ContainerPipe {
 
-    private final PipeBehaviourWoodDiamond behaviour;
+	public final PipeBehaviourWoodDiamond behaviour;
 
     public ContainerDiamondWoodPipe(
             Player player,

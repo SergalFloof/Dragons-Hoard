@@ -1,81 +1,93 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.stripes;
+package dragonshoard.misc.pipes.stripes;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.mojang.authlib.GameProfile;
 
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
+import dragonshoard.api.core.BCLog;
+import dragonshoard.api.core.BuildCraftAPI;
+import dragonshoard.api.pipes.IStripesActivator;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeExtensionManager;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.IItemPipe;
+import dragonshoard.api.pipes.core.PipeApi;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeDefinition;
+
+import dragonshoard.core.util.BlockUtil;
+import dragonshoard.core.util.CapUtil;
+import dragonshoard.core.util.InventoryUtil;
+
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourStripes;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent.Phase;
-import net.minecraftforge.fml.relauncher.Side;
-
-import dragonshoard.api.core.BCLog;
-import dragonshoard.api.core.BuildCraftAPI;
-import dragonshoard.api.transport.IStripesActivator;
-import dragonshoard.api.transport.IWireManager;
-import dragonshoard.api.transport.pipe.IItemPipe;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeExtensionManager;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pipe.PipeApi;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeDefinition;
-
-import buildcraft.lib.misc.BlockUtil;
-import buildcraft.lib.misc.CapUtil;
-import buildcraft.lib.misc.InventoryUtil;
-import buildcraft.lib.misc.SoundUtil;
-
-import buildcraft.transport.pipe.behaviour.PipeBehaviourStripes;
-import buildcraft.transport.wire.WireManager;
-
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public enum PipeExtensionManager implements IPipeExtensionManager {
     INSTANCE;
 
-    private final Int2ObjectOpenHashMap<List<PipeExtensionRequest>> requests = new Int2ObjectOpenHashMap<>();
-    private final Set<PipeDefinition> retractionPipeDefs = new HashSet<>();
+    private final Map<ResourceKey<Level>, List<PipeExtensionRequest>> requests =
+            new HashMap<>();
+
+    private final Set<PipeDefinition> retractionPipeDefs =
+            new HashSet<>();
 
     @Override
-    public boolean requestPipeExtension(World world, BlockPos pos, EnumFacing dir, IStripesActivator stripes, ItemStack stack) {
-        if (world.isRemote || stack.isEmpty() || !(stack.getItem() instanceof IItemPipe)) {
+    public boolean requestPipeExtension(
+            Level level,
+            BlockPos pos,
+            Direction direction,
+            IStripesActivator stripes,
+            ItemStack stack
+    ) {
+        if (level.isClientSide
+                || stack.isEmpty()
+                || !(stack.getItem() instanceof IItemPipe pipeItem)) {
             return false;
         }
 
-        int id = world.provider.getDimension();
-        List<PipeExtensionRequest> rList = requests.get(id);
-        if (rList == null) {
-            requests.put(id, rList = new ArrayList<>());
-        }
-        return rList.add(new PipeExtensionRequest(pos, dir, stripes, ((IItemPipe) stack.getItem()).getDefinition(), stack.copy()));
+        List<PipeExtensionRequest> list = requests.computeIfAbsent(
+                level.dimension(),
+                key -> new ArrayList<>()
+        );
+
+        return list.add(
+                new PipeExtensionRequest(
+                        pos,
+                        direction,
+                        stripes,
+                        pipeItem.getDefinition(),
+                        stack.copy()
+                )
+        );
     }
 
     @Override
@@ -86,303 +98,492 @@ public enum PipeExtensionManager implements IPipeExtensionManager {
     }
 
     @SubscribeEvent
-    public void tick(TickEvent.WorldTickEvent event) {
-        if (event.phase != Phase.END || event.side != Side.SERVER) {
+    public void tick(TickEvent.LevelTickEvent event) {
+        if (event.phase != Phase.END
+                || event.side.isClient()) {
             return;
         }
-        List<PipeExtensionRequest> rList = requests.get(event.world.provider.getDimension());
-        if (rList == null) {
+
+        Level level = event.level;
+        List<PipeExtensionRequest> list =
+                requests.get(level.dimension());
+
+        if (list == null || list.isEmpty()) {
             return;
         }
-        for (PipeExtensionRequest r : rList) {
-            if (retractionPipeDefs.contains(r.pipeDef)) {
-                retract(event.world, r);
+
+        for (PipeExtensionRequest request : List.copyOf(list)) {
+            if (!(level instanceof ServerLevel serverLevel)) {
+                continue;
+            }
+
+            if (retractionPipeDefs.contains(request.pipeDef)) {
+                retract(serverLevel, request);
             } else {
-                extend(event.world, r);
+                extend(serverLevel, request);
             }
         }
-        rList.clear();
+
+        list.clear();
     }
 
-    private void retract(World w, PipeExtensionRequest r) {
-        EnumFacing retractDir = r.dir.getOpposite();
-        if (!isValidRetractionPath(w, r, retractDir)) {
+    private void retract(
+            ServerLevel level,
+            PipeExtensionRequest request
+    ) {
+        Direction retractDirection = request.direction.getOpposite();
 
-            // check other directions
-            List<EnumFacing> possible = new ArrayList<>();
-            for (EnumFacing facing : EnumFacing.VALUES) {
-                if (facing.getAxis() != r.dir.getAxis()) {
-                    if (isValidRetractionPath(w, r, facing)) {
-                        possible.add(facing);
-                    }
+        if (!isValidRetractionPath(level, request, retractDirection)) {
+            List<Direction> possible = new ArrayList<>();
+
+            for (Direction direction : Direction.values()) {
+                if (direction.getAxis() != request.direction.getAxis()
+                        && isValidRetractionPath(level, request, direction)) {
+                    possible.add(direction);
                 }
             }
 
             if (possible.isEmpty()) {
-                r.stripes.sendItem(r.stack.copy(), r.dir);
+                request.stripes.sendItem(
+                        request.stack.copy(),
+                        request.direction
+                );
                 return;
             }
-            retractDir = possible.get(MathHelper.getInt(w.rand, 0, possible.size() - 1));
-        }
-        BlockPos p = r.pos.offset(retractDir);
 
-        NonNullList<ItemStack> stacksToSendBack = NonNullList.create();
-        // Always send back catalyst pipe
-        stacksToSendBack.add(r.stack);
-
-        // Step 1: Copy over existing stripes pipe
-        BlockSnapshot blockSnapshot1 = BlockSnapshot.getBlockSnapshot(w, r.pos);
-        IBlockState stripesStateOld = w.getBlockState(r.pos);
-        TileEntity stripesTileOld = w.getTileEntity(r.pos);
-        final GameProfile owner;
-        // Fetch owner
-        {
-            IPipeHolder holder = CapUtil.getCapability(stripesTileOld, PipeApi.CAP_PIPE_HOLDER, null);
-            if (stripesTileOld == null || holder == null) {
-                BCLog.logger
-                    .warn("Found an invalid request at " + r.pos + " as " + stripesTileOld + " was not a pipe tile!");
-                return;
-            }
-            owner = holder.getOwner();
-            PipeBehaviour behaviour = holder.getPipe().getBehaviour();
-            if (behaviour instanceof PipeBehaviourStripes) {
-                ((PipeBehaviourStripes) behaviour).direction = retractDir.getOpposite();
-            }
+            retractDirection = possible.get(
+                    level.random.nextInt(possible.size())
+            );
         }
 
-        NBTTagCompound stripesNBTOld = new NBTTagCompound();
-        stripesTileOld.writeToNBT(stripesNBTOld);
+        BlockPos targetPos = request.pos.relative(retractDirection);
 
-        // Step 2: Remove previous pipe
-        BlockSnapshot blockSnapshot2 = BlockSnapshot.getBlockSnapshot(w, p);
-        NonNullList<ItemStack> list = NonNullList.create();
-        boolean canceled = !BlockUtil.breakBlock((WorldServer) w, p, list, r.pos, owner);
+        NonNullList<ItemStack> stacksToSendBack =
+                NonNullList.create();
+
+        stacksToSendBack.add(request.stack.copy());
+
+        BlockSnapshot stripesSnapshot = BlockSnapshot.create(
+                level.dimension(),
+                level,
+                request.pos
+        );
+
+        BlockSnapshot targetSnapshot = BlockSnapshot.create(
+                level.dimension(),
+                level,
+                targetPos
+        );
+
+        BlockEntity stripesTile = level.getBlockEntity(request.pos);
+
+        IPipeHolder holder = CapUtil.getCapability(
+                stripesTile,
+                PipeApi.CAP_PIPE_HOLDER,
+                null
+        );
+
+        if (holder == null || holder.getPipe() == null) {
+            BCLog.logger.warn(
+                    "Invalid stripes retraction request at {}. Tile: {}",
+                    request.pos,
+                    stripesTile
+            );
+            return;
+        }
+
+        GameProfile owner = holder.getOwner();
+
+        PipeBehaviour behaviour = holder.getPipe().getBehaviour();
+
+        if (behaviour instanceof PipeBehaviourStripes stripesBehaviour) {
+            stripesBehaviour.setDirection(retractDirection.getOpposite());
+        }
+
+        NonNullList<ItemStack> targetDrops =
+                NonNullList.create();
+
+        boolean canceled = !BlockUtil.breakBlock(
+                level,
+                targetPos,
+                targetDrops,
+                request.pos,
+                owner
+        );
+
         if (canceled) {
-            blockSnapshot2.restore(true);
-            TileEntity tile = w.getTileEntity(p);
-            if (tile != null) {
-                tile.onLoad();
-            }
+            targetSnapshot.restore(true, true);
+            onBlockEntityRestored(level, targetPos);
         }
 
-        // Step 3: Place stripes pipe back and remove old one
         if (!canceled) {
-            // - Correct NBT coordinates
-            stripesNBTOld.setInteger("x", p.getX());
-            stripesNBTOld.setInteger("y", p.getY());
-            stripesNBTOld.setInteger("z", p.getZ());
+            FakePlayer player = BuildCraftAPI.fakePlayerProvider
+                    .getFakePlayer(level, owner, targetPos);
 
-            // - Create block and tile
-            FakePlayer player = BuildCraftAPI.fakePlayerProvider.getFakePlayer((WorldServer) w, owner, p);
-            player.inventory.clear();
-            w.setBlockState(p, stripesStateOld, 3);
-            BlockEvent.PlaceEvent placeEvent = ForgeEventFactory.onPlayerBlockPlace(player, blockSnapshot2, r.dir, EnumHand.MAIN_HAND);
-            if (canceled = placeEvent.isCanceled()) {
-                blockSnapshot2.restore(true);
-                TileEntity tile = w.getTileEntity(r.pos);
-                if (tile != null) {
-                    tile.onLoad();
-                }
+            player.getInventory().clearContent();
+
+            if (!stripesSnapshot.restoreToLocation(
+                    level,
+                    targetPos,
+                    true,
+                    true
+            )) {
+                canceled = true;
+                targetSnapshot.restore(true, true);
+                stripesSnapshot.restore(true, true);
             } else {
-                SoundUtil.playBlockBreak(w, p, blockSnapshot2.getReplacedBlock());
+                BlockSnapshot placementSnapshot = targetSnapshot;
 
-                canceled = !BlockUtil.breakBlock((WorldServer) w, r.pos, NonNullList.create(), r.pos, owner);
+                canceled = ForgeEventFactory.onBlockPlace(
+                        player,
+                        placementSnapshot,
+                        request.direction
+                );
+
                 if (canceled) {
-                    blockSnapshot1.restore(true);
-                    TileEntity tile1 = w.getTileEntity(r.pos);
-                    if (tile1 != null) {
-                        tile1.onLoad();
-                    }
-
-                    blockSnapshot2.restore(true);
-                    TileEntity tile2 = w.getTileEntity(p);
-                    if (tile2 != null) {
-                        tile2.onLoad();
-                    }
+                    targetSnapshot.restore(true, true);
+                    stripesSnapshot.restore(true, true);
                 } else {
-                    stacksToSendBack.addAll(list);
-                    for (int i = 0; i < player.inventory.getSizeInventory(); i++) {
-                        ItemStack stack = player.inventory.removeStackFromSlot(i);
-                        if (!stack.isEmpty()) {
-                            stacksToSendBack.add(stack);
-                        }
+                    playBreakSound(level, targetPos, targetSnapshot);
+
+                    canceled = !BlockUtil.breakBlock(
+                            level,
+                            request.pos,
+                            NonNullList.create(),
+                            request.pos,
+                            owner
+                    );
+
+                    if (canceled) {
+                        stripesSnapshot.restore(true, true);
+                        targetSnapshot.restore(true, true);
+                    } else {
+                        stacksToSendBack.addAll(targetDrops);
+                        collectPlayerItems(player, stacksToSendBack);
                     }
                 }
             }
         }
 
-        // Step 4: Hope for the best, clean up.
-        cleanup(w, r, p, stacksToSendBack, canceled, stripesNBTOld);
+        cleanup(
+                level,
+                request,
+                targetPos,
+                stacksToSendBack,
+                canceled
+        );
     }
 
-    private void extend(World w, PipeExtensionRequest r) {
-        BlockPos p = r.pos.offset(r.dir);
-        if (!w.isAirBlock(p) && !w.getBlockState(p).getBlock().isReplaceable(w, p)) {
-            r.stripes.sendItem(r.stack.copy(), r.dir);
+    private void extend(
+            ServerLevel level,
+            PipeExtensionRequest request
+    ) {
+        BlockPos targetPos = request.pos.relative(request.direction);
+
+        if (!level.getBlockState(targetPos).isAir()
+                && !level.getBlockState(targetPos).canBeReplaced()) {
+            request.stripes.sendItem(
+                    request.stack.copy(),
+                    request.direction
+            );
             return;
         }
 
-        NonNullList<ItemStack> stacksToSendBack = NonNullList.create();
+        NonNullList<ItemStack> stacksToSendBack =
+                NonNullList.create();
 
-        // Step 1: Copy over and remove existing stripes pipe
-        IBlockState stripesStateOld = w.getBlockState(r.pos);
-        NBTTagCompound stripesNBTOld = new NBTTagCompound();
-        TileEntity stripesTileOld = w.getTileEntity(r.pos);
-        final GameProfile owner;
-        // Fetch owner
-        {
-            IPipeHolder holder = CapUtil.getCapability(stripesTileOld, PipeApi.CAP_PIPE_HOLDER, null);
-            if (stripesTileOld == null || holder == null) {
-                BCLog.logger.warn("Found an invalid request at " + r.pos + " as " + stripesTileOld + " was not a pipe tile!");
-                return;
-            }
-            owner = holder.getOwner();
+        BlockSnapshot stripesSnapshot = BlockSnapshot.create(
+                level.dimension(),
+                level,
+                request.pos
+        );
+
+        BlockEntity stripesTile = level.getBlockEntity(request.pos);
+
+        IPipeHolder holder = CapUtil.getCapability(
+                stripesTile,
+                PipeApi.CAP_PIPE_HOLDER,
+                null
+        );
+
+        if (holder == null || holder.getPipe() == null) {
+            BCLog.logger.warn(
+                    "Invalid stripes extension request at {}. Tile: {}",
+                    request.pos,
+                    stripesTile
+            );
+            return;
         }
 
-        stripesTileOld.writeToNBT(stripesNBTOld);
-        BlockSnapshot blockSnapshot1 = BlockSnapshot.getBlockSnapshot(w, r.pos);
-        boolean canceled = !BlockUtil.breakBlock((WorldServer) w, r.pos, NonNullList.create(), r.pos, owner);
+        GameProfile owner = holder.getOwner();
+
+        boolean canceled = !BlockUtil.breakBlock(
+                level,
+                request.pos,
+                NonNullList.create(),
+                request.pos,
+                owner
+        );
+
         if (canceled) {
-            stacksToSendBack.add(r.stack);
+            stacksToSendBack.add(request.stack.copy());
+            stripesSnapshot.restore(true, true);
+            onBlockEntityRestored(level, request.pos);
+        }
 
-            blockSnapshot1.restore(true);
-            TileEntity tile = w.getTileEntity(r.pos);
-            if (tile != null) {
-                tile.onLoad();
+        NonNullList<ItemStack> placedPipeRemainders =
+                NonNullList.create();
+
+        if (!canceled) {
+            FakePlayer player = BuildCraftAPI.fakePlayerProvider
+                    .getFakePlayer(level, owner, request.pos);
+
+            Inventory inventory = player.getInventory();
+            inventory.clearContent();
+            inventory.setItem(inventory.selected, request.stack.copy());
+
+            BlockHitResult hit = new BlockHitResult(
+                    Vec3.atCenterOf(request.pos),
+                    request.direction.getOpposite(),
+                    request.pos,
+                    false
+            );
+
+            InteractionResult result = ForgeHooks.onPlaceItemIntoWorld(
+                    new UseOnContext(
+                            player,
+                            InteractionHand.MAIN_HAND,
+                            hit
+                    )
+            );
+
+            collectPlayerItems(player, placedPipeRemainders);
+
+            if (!result.consumesAction()) {
+                canceled = true;
+                stripesSnapshot.restore(true, true);
+                onBlockEntityRestored(level, request.pos);
             }
         }
 
-        NonNullList<ItemStack> list = NonNullList.create();
-
-        // Step 2: Add new pipe
         if (!canceled) {
-            FakePlayer player = BuildCraftAPI.fakePlayerProvider.getFakePlayer((WorldServer) w, owner, r.pos);
-            player.inventory.clear();
-            player.inventory.setInventorySlotContents(player.inventory.currentItem, r.stack);
-            EnumActionResult result = ForgeHooks.onPlaceItemIntoWorld(r.stack, player, w, r.pos, r.dir.getOpposite(), 0.5F, 0.5F, 0.5F, EnumHand.MAIN_HAND);
-            for (int i = 0; i < player.inventory.getSizeInventory(); i++) {
-                ItemStack stack = player.inventory.removeStackFromSlot(i);
-                if (!stack.isEmpty()) {
-                    list.add(stack);
-                }
-            }
-            if (canceled = result != EnumActionResult.SUCCESS) {
-                blockSnapshot1.restore(true);
-                TileEntity tile = w.getTileEntity(r.pos);
-                if (tile != null) {
-                    tile.onLoad();
-                }
-            }
-        }
+            BlockSnapshot targetSnapshot = BlockSnapshot.create(
+                    level.dimension(),
+                    level,
+                    targetPos
+            );
 
-        // Step 3: Place stripes pipe back
-        if (!canceled) {
-            // - Correct NBT coordinates
-            stripesNBTOld.setInteger("x", p.getX());
-            stripesNBTOld.setInteger("y", p.getY());
-            stripesNBTOld.setInteger("z", p.getZ());
+            FakePlayer player = BuildCraftAPI.fakePlayerProvider
+                    .getFakePlayer(level, owner, targetPos);
 
-            // - Create block and tile
-            FakePlayer player = BuildCraftAPI.fakePlayerProvider.getFakePlayer((WorldServer) w, owner, p);
-            player.inventory.clear();
-            BlockSnapshot blockSnapshot2 = BlockSnapshot.getBlockSnapshot(w, p);
-            w.setBlockState(p, stripesStateOld, 3);
-            BlockEvent.PlaceEvent placeEvent = ForgeEventFactory.onPlayerBlockPlace(player, blockSnapshot2, r.dir.getOpposite(), EnumHand.MAIN_HAND);
-            if (canceled = placeEvent.isCanceled()) {
-                stacksToSendBack.add(r.stack);
+            player.getInventory().clearContent();
 
-                blockSnapshot1.restore(true);
-                TileEntity tile = w.getTileEntity(r.pos);
-                if (tile != null) {
-                    tile.onLoad();
-                }
-
-                blockSnapshot2.restore(true);
+            if (!stripesSnapshot.restoreToLocation(
+                    level,
+                    targetPos,
+                    true,
+                    true
+            )) {
+                canceled = true;
+                stripesSnapshot.restore(true, true);
             } else {
-                stacksToSendBack.addAll(list);
+                canceled = ForgeEventFactory.onBlockPlace(
+                        player,
+                        targetSnapshot,
+                        request.direction.getOpposite()
+                );
+
+                if (canceled) {
+                    targetSnapshot.restore(true, true);
+                    stripesSnapshot.restore(true, true);
+                } else {
+                    stacksToSendBack.addAll(placedPipeRemainders);
+                }
             }
         } else {
-            stacksToSendBack.addAll(list);
+            stacksToSendBack.addAll(placedPipeRemainders);
         }
 
-        // Step 4: Hope for the best, clean up.
-        cleanup(w, r, p, stacksToSendBack, canceled, stripesNBTOld);
+        cleanup(
+                level,
+                request,
+                targetPos,
+                stacksToSendBack,
+                canceled
+        );
     }
 
-    private void cleanup(World w, PipeExtensionRequest r, BlockPos p, NonNullList<ItemStack> stacksToSendBack, boolean canceled, NBTTagCompound stripesNBTOld) {
-        TileEntity stripesTileNew = w.getTileEntity(canceled ? r.pos : p);
-        if (stripesTileNew == null) {
-            // Odd.
-            // Maybe it would be better to crash?
-            InventoryUtil.dropAll(w, p, stacksToSendBack);
+    private void cleanup(
+            ServerLevel level,
+            PipeExtensionRequest request,
+            BlockPos targetPos,
+            NonNullList<ItemStack> stacksToSendBack,
+            boolean canceled
+    ) {
+        BlockPos stripesPos = canceled ? request.pos : targetPos;
+
+        BlockEntity stripesTile = level.getBlockEntity(stripesPos);
+
+        if (stripesTile == null) {
+            InventoryUtil.dropAll(
+                    level,
+                    targetPos,
+                    stacksToSendBack
+            );
             return;
         }
+
         if (!canceled) {
-            stripesTileNew.readFromNBT(stripesNBTOld);
-            stripesTileNew.onLoad();
+            stripesTile.setChanged();
         }
 
-        IPipeHolder stripesPipeHolderNew = CapUtil.getCapability(stripesTileNew, PipeApi.CAP_PIPE_HOLDER, null);
-        if (stripesPipeHolderNew != null) {
-            if (!canceled) {
-                IWireManager wireManager = stripesPipeHolderNew.getWireManager();
-                if (wireManager instanceof WireManager) {
-                    ((WireManager) wireManager).getWireSystems().rebuildWireSystemsAround(stripesPipeHolderNew);
-                }
-            }
+        IPipeHolder holder = CapUtil.getCapability(
+                stripesTile,
+                PipeApi.CAP_PIPE_HOLDER,
+                null
+        );
 
-            PipeBehaviour behaviour = stripesPipeHolderNew.getPipe().getBehaviour();
-            if (behaviour instanceof IStripesActivator) {
-                IStripesActivator stripesNew = (IStripesActivator) behaviour;
-                for (ItemStack s : stacksToSendBack) {
-                    s = s.copy();
-                    if (!stripesNew.sendItem(s, r.dir)) {
-                        stripesNew.dropItem(s, r.dir);
-                    }
+        if (holder == null || holder.getPipe() == null) {
+            InventoryUtil.dropAll(
+                    level,
+                    targetPos,
+                    stacksToSendBack
+            );
+            return;
+        }
+
+        PipeBehaviour behaviour = holder.getPipe().getBehaviour();
+
+        if (behaviour instanceof IStripesActivator stripes) {
+            for (ItemStack stack : stacksToSendBack) {
+                if (stack.isEmpty()) {
+                    continue;
                 }
-            } else {
-                InventoryUtil.dropAll(w, p, stacksToSendBack);
+
+                ItemStack copy = stack.copy();
+
+                if (!stripes.sendItem(copy, request.direction)) {
+                    stripes.dropItem(copy, request.direction);
+                }
             }
         } else {
-            InventoryUtil.dropAll(w, p, stacksToSendBack);
+            InventoryUtil.dropAll(
+                    level,
+                    targetPos,
+                    stacksToSendBack
+            );
         }
     }
 
-    private boolean isValidRetractionPath(World w, PipeExtensionRequest r, EnumFacing retractDir) {
-        TileEntity tile = w.getTileEntity(r.pos.offset(retractDir));
-        IPipe pipe = CapUtil.getCapability(tile, PipeApi.CAP_PIPE, null);
-        if (pipe != null) {
-            boolean connected = false;
-            for (EnumFacing facing : EnumFacing.VALUES) {
-                if (pipe.getConnectedType(facing) == IPipe.ConnectedType.TILE) {
-                    return false;
-                }
-                if (facing == retractDir.getOpposite() && pipe.getConnectedType(facing) != IPipe.ConnectedType.PIPE) {
-                    return false;
-                }
-                if (facing != retractDir.getOpposite() && connected && pipe.getConnectedType(facing) != null) {
-                    return false;
-                }
-                if (facing != retractDir.getOpposite() && !connected && pipe.getConnectedType(facing) != null) {
-                    connected = true;
-                }
+    private boolean isValidRetractionPath(
+            ServerLevel level,
+            PipeExtensionRequest request,
+            Direction retractDirection
+    ) {
+        BlockEntity tile = level.getBlockEntity(
+                request.pos.relative(retractDirection)
+        );
 
+        IPipe pipe = CapUtil.getCapability(
+                tile,
+                PipeApi.CAP_PIPE,
+                null
+        );
+
+        if (pipe == null) {
+            return false;
+        }
+
+        boolean connected = false;
+
+        for (Direction direction : Direction.values()) {
+            IPipe.ConnectedType type = pipe.getConnectedType(direction);
+
+            if (type == IPipe.ConnectedType.TILE) {
+                return false;
             }
-            return true;
+
+            if (direction == retractDirection.getOpposite()
+                    && type != IPipe.ConnectedType.PIPE) {
+                return false;
+            }
+
+            if (direction != retractDirection.getOpposite()
+                    && connected
+                    && type != null) {
+                return false;
+            }
+
+            if (direction != retractDirection.getOpposite()
+                    && !connected
+                    && type != null) {
+                connected = true;
+            }
         }
-        return false;
+
+        return true;
     }
 
-    private class PipeExtensionRequest {
-        public final BlockPos pos;
-        public final EnumFacing dir;
-        public final IStripesActivator stripes;
-        public final PipeDefinition pipeDef;
-        public final ItemStack stack;
+    private void collectPlayerItems(
+            FakePlayer player,
+            NonNullList<ItemStack> destination
+    ) {
+        Inventory inventory = player.getInventory();
 
-        private PipeExtensionRequest(BlockPos pos, EnumFacing dir, IStripesActivator stripes, PipeDefinition pipeDef, ItemStack stack) {
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.removeItemNoUpdate(i);
+
+            if (!stack.isEmpty()) {
+                destination.add(stack);
+            }
+        }
+    }
+
+    private void onBlockEntityRestored(
+            ServerLevel level,
+            BlockPos pos
+    ) {
+        BlockEntity tile = level.getBlockEntity(pos);
+
+        if (tile != null) {
+            tile.setChanged();
+            tile.onLoad();
+        }
+    }
+
+    private void playBreakSound(
+            ServerLevel level,
+            BlockPos pos,
+            BlockSnapshot snapshot
+    ) {
+        level.playSound(
+                null,
+                pos,
+                snapshot.getReplacedBlock()
+                        .getSoundType()
+                        .getBreakSound(),
+                SoundSource.BLOCKS,
+                1.0F,
+                1.0F
+        );
+    }
+
+    private static class PipeExtensionRequest {
+        private final BlockPos pos;
+        private final Direction direction;
+        private final IStripesActivator stripes;
+        private final PipeDefinition pipeDef;
+        private final ItemStack stack;
+
+        private PipeExtensionRequest(
+                BlockPos pos,
+                Direction direction,
+                IStripesActivator stripes,
+                PipeDefinition pipeDef,
+                ItemStack stack
+        ) {
             this.pos = pos;
-            this.dir = dir;
+            this.direction = direction;
             this.stripes = stripes;
             this.pipeDef = pipeDef;
             this.stack = stack;

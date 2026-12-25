@@ -41,7 +41,7 @@ public enum TriggerProviderPipes implements ITriggerProvider {
 
         if (holder.getPipe() != null
                 && holder.getPipe().getFlow() instanceof PipeFlowRedstoneFlux) {
-            triggers.add(BCTransportStatements.TRIGGER_POWER_REQUESTED);
+            triggers.add(PipeStatements.TRIGGER_POWER_REQUESTED);
         }
     }
 

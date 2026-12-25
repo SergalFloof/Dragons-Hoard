@@ -379,6 +379,12 @@ public final class ItemReg {
 			registerPipeItem("pipe_stripes_item", () -> BCTransportPipes.stripesItem);
 	public static final RegistryObject<Item> PIPE_STRUCTURE =
 			registerPipeItem("pipe_structure", () -> BCTransportPipes.structure);
+	
+	public static final RegistryObject<Item> PIPE_PLUG_BLOCKER =
+	        ITEMS.register(
+	                "pipe_plug_blocker",
+	                () -> new Item(new Item.Properties())
+	        );
 
 	// =========================================================
 	// Registration

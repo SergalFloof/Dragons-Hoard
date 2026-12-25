@@ -1,66 +1,84 @@
-/**
- * Copyright (c) 2011-2015, SpaceToad and the BuildCraft Team http://www.mod-buildcraft.com
- * <p/>
- * The BuildCraft API is distributed under the terms of the MIT License. Please check the contents of the license, which
- * should be located as "LICENSE.API" in the BuildCraft source code distribution.
- */
-package buildcraft.transport.stripes;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemHoe;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+package dragonshoard.misc.pipes.stripes;
 
-import dragonshoard.api.transport.IStripesActivator;
-import dragonshoard.api.transport.IStripesHandlerItem;
+import dragonshoard.api.pipes.IStripesActivator;
+import dragonshoard.api.pipes.IStripesHandlerItem;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 public enum StripesHandlerHoe implements IStripesHandlerItem {
     INSTANCE;
 
     @Override
-    public boolean handle(World world,
-                          BlockPos pos,
-                          EnumFacing direction,
-                          ItemStack stack,
-                          EntityPlayer player,
-                          IStripesActivator activator) {
-
-        if (!(stack.getItem() instanceof ItemHoe)) {
+    public boolean handle(
+            Level level,
+            BlockPos pos,
+            Direction direction,
+            ItemStack stack,
+            Player player,
+            IStripesActivator activator
+    ) {
+        if (!(stack.getItem() instanceof HoeItem)) {
             return false;
         }
 
-        pos = pos.offset(direction);
-        if (stack.onItemUse(
+        if (level.isClientSide) {
+            return false;
+        }
+
+        BlockPos targetPos = pos.relative(direction);
+
+        InteractionResult result = useHoe(
+                level,
                 player,
-                world,
-                pos,
-                EnumHand.MAIN_HAND,
-                EnumFacing.UP,
-                0.0f,
-                0.0f,
-                0.0f
-        ) != EnumActionResult.PASS) {
+                stack,
+                targetPos
+        );
+
+        if (result != InteractionResult.PASS) {
             return true;
         }
 
-        if (direction != EnumFacing.UP && stack.onItemUse(
-                player,
-                world,
-                pos.down(),
-                EnumHand.MAIN_HAND,
-                EnumFacing.UP,
-                0.0f,
-                0.0f,
-                0.0f
-        ) != EnumActionResult.PASS) {
-            return true;
+        if (direction != Direction.UP) {
+            result = useHoe(
+                    level,
+                    player,
+                    stack,
+                    targetPos.below()
+            );
+
+            if (result != InteractionResult.PASS) {
+                return true;
+            }
         }
 
         return false;
     }
 
+    private InteractionResult useHoe(
+            Level level,
+            Player player,
+            ItemStack stack,
+            BlockPos pos
+    ) {
+        BlockHitResult hit = new BlockHitResult(
+                Vec3.atCenterOf(pos),
+                Direction.UP,
+                pos,
+                false
+        );
+
+        return stack.useOn(
+                new UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit)
+        );
+    }
 }
