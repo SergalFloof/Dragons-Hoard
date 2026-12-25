@@ -4,7 +4,6 @@ import dragonshoard.computers.client.gui.FixedWidthFontRenderer;
 import dragonshoard.computers.core.terminal.Terminal;
 import dragonshoard.computers.core.terminal.TextBuffer;
 import dragonshoard.computers.shared.computer.core.IComputer;
-import dragonshoard.computers.shared.util.InputDebugLog;
 import dragonshoard.computers.shared.computer.core.IComputerContainer;
 import dragonshoard.computers.shared.util.Palette;
 import dragonshoard.computers.util.Utilities;
@@ -102,12 +101,9 @@ public class WidgetTerminal extends Widget
     @Override
     public void keyTyped(char ch, int key)
     {
-        InputDebugLog.log("Terminal keyTyped key=" + key + ", char="
-            + (int) ch + ", focused=" + m_focus + ", locked=" + m_locked);
 
         if (!m_focus || m_locked)
         {
-            InputDebugLog.log("Terminal rejected input: focus/lock state");
             return;
         }
 
@@ -145,8 +141,6 @@ public class WidgetTerminal extends Widget
 
             if (computerCraftKey > 0)
             {
-                InputDebugLog.log("Terminal mapped key=" + key
-                    + " to ComputerCraft key=" + computerCraftKey);
                 boolean repeat = !m_keysDown.add(key);
 
                 queueEvent("key", new Object[]
@@ -159,7 +153,6 @@ public class WidgetTerminal extends Widget
 
         if (SharedConstants.isAllowedChatCharacter(ch))
         {
-            InputDebugLog.log("Terminal forwarding character=" + (int) ch);
             queueEvent("char", new Object[]
             {
                 Character.toString(ch)
@@ -184,15 +177,12 @@ public class WidgetTerminal extends Widget
             m_chordKeysDown.contains(GLFW.GLFW_KEY_LEFT_CONTROL) ||
             m_chordKeysDown.contains(GLFW.GLFW_KEY_RIGHT_CONTROL);
 
-        InputDebugLog.log("Terminal shortcut key=" + key
-            + ", modifiers=" + modifiers + ", control=" + controlDown);
 
         if (controlDown && key == GLFW.GLFW_KEY_T)
         {
             // Mark the timer as complete so update() cannot send a duplicate.
             m_terminateTimer = TERMINATE_TIME;
             queueEvent("terminate");
-            InputDebugLog.log("Terminal sent terminate event from Ctrl+T callback");
         }
     }
 
