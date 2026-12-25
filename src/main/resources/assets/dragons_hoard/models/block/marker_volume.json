@@ -2,67 +2,20 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "dragons_hoard:block/marker/volume",
-    "torch": "dragons_hoard:block/marker/volume"
+    "all": "dragons_hoard:block/marker/volume"
   },
   "elements": [
     {
-      "from": [6, 0, 6],
-      "to": [10, 10, 10],
+      "from": [7, 0, 7],
+      "to": [9, 9, 9],
+      "shade": false,
       "faces": {
-        "north": { "texture": "#torch", "uv": [7, 10, 9, 16] },
-        "south": { "texture": "#torch", "uv": [7, 10, 9, 16] },
-        "east": { "texture": "#torch", "uv": [7, 10, 9, 16] },
-        "west": { "texture": "#torch", "uv": [7, 10, 9, 16] },
-        "up": { "texture": "#torch", "uv": [7, 10, 9, 16] },
-        "down": { "texture": "#torch", "uv": [7, 10, 9, 16] }
-      }
-    },
-    {
-      "from": [6, 10, 5],
-      "to": [10, 11, 11],
-      "faces": {
-        "north": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "south": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "east": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "west": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "up": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "down": { "texture": "#torch", "uv": [7, 6, 9, 10] }
-      }
-    },
-    {
-      "from": [5, 11, 6],
-      "to": [11, 13, 10],
-      "faces": {
-        "north": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "south": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "east": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "west": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "up": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "down": { "texture": "#torch", "uv": [7, 6, 9, 10] }
-      }
-    },
-    {
-      "from": [6, 13, 5],
-      "to": [10, 15, 11],
-      "faces": {
-        "north": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "south": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "east": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "west": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "up": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "down": { "texture": "#torch", "uv": [7, 6, 9, 10] }
-      }
-    },
-    {
-      "from": [7, 15, 7],
-      "to": [9, 16, 9],
-      "faces": {
-        "north": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "south": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "east": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "west": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "up": { "texture": "#torch", "uv": [7, 6, 9, 10] },
-        "down": { "texture": "#torch", "uv": [7, 6, 9, 10] }
+        "east": { "uv": [2, 5, 4, 14], "texture": "#all" },
+        "north": { "uv": [4, 5, 6, 14], "texture": "#all" },
+        "west": { "uv": [6, 5, 8, 14], "texture": "#all" },
+        "south": { "uv": [0, 5, 2, 14], "texture": "#all" },
+        "down": { "uv": [0, 14, 2, 16], "texture": "#all" },
+        "up": { "uv": [0, 3, 2, 5], "texture": "#all" }
       }
     }
   ]
