@@ -58,10 +58,10 @@ public class TilePump extends TileMiner {
     };
 
     private static final ResourceLocation ADVANCEMENT_DRAIN_ANY =
-            new ResourceLocation("buildcraftfactory", "draining_the_world");
+            new ResourceLocation("dragons_hoard", "draining_the_world");
 
     private static final ResourceLocation ADVANCEMENT_DRAIN_OIL =
-            new ResourceLocation("buildcraftfactory", "oil_platform");
+            new ResourceLocation("dragons_hoard", "oil_platform");
 
     public static final class FluidPath {
 

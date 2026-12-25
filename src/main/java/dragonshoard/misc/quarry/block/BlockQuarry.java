@@ -38,7 +38,7 @@ public class BlockQuarry extends BlockBCTile_Neptune
 
     private static final ResourceLocation ADVANCEMENT =
             new ResourceLocation(
-                    "buildcraftbuilders",
+                    "dragons_hoard",
                     "shaping_the_world"
             );
 

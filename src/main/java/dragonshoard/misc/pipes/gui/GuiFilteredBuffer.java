@@ -15,7 +15,7 @@ public class GuiFilteredBuffer
 
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(
-                    "buildcrafttransport",
+                    "dragons_hoard",
                     "textures/gui/filtered_buffer.png"
             );
 

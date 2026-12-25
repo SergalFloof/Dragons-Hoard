@@ -16,7 +16,7 @@ public class GuiEmzuliPipe_BC8
 
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(
-                    "buildcrafttransport",
+                    "dragons_hoard",
                     "textures/gui/pipe_emzuli.png"
             );
 

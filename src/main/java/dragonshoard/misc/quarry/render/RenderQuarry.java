@@ -35,7 +35,7 @@ public class RenderQuarry implements BlockEntityRenderer<TileQuarry> {
     static {
         SpriteHolderRegistry.SpriteHolder frameSprite =
                 SpriteHolderRegistry.getHolder(
-                        "buildcraftbuilders:blocks/frame/default"
+                        "dragons_hoard:block/frame/default"
                 );
 
         LaserRow frameCapStart =
@@ -69,7 +69,7 @@ public class RenderQuarry implements BlockEntityRenderer<TileQuarry> {
 
         SpriteHolderRegistry.SpriteHolder drillSprite =
                 SpriteHolderRegistry.getHolder(
-                        "buildcraftbuilders:blocks/quarry/drill"
+                        "dragons_hoard:block/quarry/drill"
                 );
 
         DRILL = new LaserType(

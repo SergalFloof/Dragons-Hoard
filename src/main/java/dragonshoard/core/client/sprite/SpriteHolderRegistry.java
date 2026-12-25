@@ -230,24 +230,45 @@ public final class SpriteHolderRegistry {
         }
 
         private TextureAtlasSprite getSpriteChecking() {
-            if (sprite == null && !hasCalled) {
-                hasCalled = true;
+            Function<ResourceLocation, TextureAtlasSprite> sprites =
+                    Minecraft.getInstance().getTextureAtlas(
+                            InventoryMenu.BLOCK_ATLAS
+                    );
 
-                String warning =
-                        "[lib.sprite.holder] Tried to use the sprite "
-                                + spriteLocation
-                                + " before it was stitched!";
+            TextureAtlasSprite missing =
+                    sprites.apply(MissingTextureAtlasSprite.getLocation());
 
-                if (DEBUG) {
-                    BCLog.logger.warn(warning, new Throwable());
-                } else {
-                    BCLog.logger.warn(warning);
+            if (sprite == null || sprite == missing) {
+                TextureAtlasSprite resolved = sprites.apply(spriteLocation);
+
+                if (resolved != missing) {
+                    sprite = resolved;
+                    extraData = null;
+                    hasCalled = false;
                 }
+            }
+
+            if (sprite == null || sprite == missing) {
+                if (!hasCalled) {
+                    hasCalled = true;
+
+                    String warning =
+                            "[lib.sprite.holder] Could not resolve sprite "
+                                    + spriteLocation;
+
+                    if (DEBUG) {
+                        BCLog.logger.warn(warning, new Throwable());
+                    } else {
+                        BCLog.logger.warn(warning);
+                    }
+                }
+
+                return missing;
             }
 
             return sprite;
         }
-
+        
         public TextureAtlasSprite getSprite() {
             return getSpriteChecking();
         }

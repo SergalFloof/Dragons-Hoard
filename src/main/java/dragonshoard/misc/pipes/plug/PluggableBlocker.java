@@ -21,7 +21,7 @@ public class PluggableBlocker extends PipePluggable {
     private static final AABB[] BOXES = new AABB[6];
 
     private static final ResourceLocation ADVANCEMENT_PLACE_PLUG =
-            new ResourceLocation("buildcrafttransport", "plugging_the_gap");
+            new ResourceLocation("dragons_hoard", "plugging_the_gap");
 
     static {
         double ll = 2 / 16.0;
