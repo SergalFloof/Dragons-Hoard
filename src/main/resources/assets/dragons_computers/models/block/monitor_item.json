@@ -1,8 +1,8 @@
 {
     "parent": "block/orientable",
     "textures": {
-        "front": "computercraft:block/monitor15",
-        "side": "computercraft:block/monitor4",
-        "top": "computercraft:block/monitor0"
+        "front": "dragons_computers:block/monitor15",
+        "side": "dragons_computers:block/monitor4",
+        "top": "dragons_computers:block/monitor0"
     }
 }
