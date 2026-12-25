@@ -282,6 +282,12 @@ public final class ItemReg {
 
 	public static final RegistryObject<Item> QUARRY =
 	        registerBlockItem("quarry", BlockReg.QUARRY);
+	
+	public static final RegistryObject<Item> PUMP =
+	        registerBlockItem("pump", BlockReg.PUMP);
+
+	public static final RegistryObject<Item> TANK =
+	        registerBlockItem("tank", BlockReg.TANK);
 
 	private static RegistryObject<Item> registerPipeItem(
 			String name,

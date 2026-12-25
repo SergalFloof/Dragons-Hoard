@@ -16,13 +16,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.Property;
 
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -71,25 +72,6 @@ public class BlockQuarry extends BlockBCTile_Neptune
                 ).isPresent();
     }
 
-    @Override
-    public BlockState getStateForPlacement(
-            net.minecraft.world.item.context.BlockPlaceContext context
-    ) {
-        return super.getStateForPlacement(context);
-    }
-
-    @Override
-    public void createBlockStateDefinition(
-            StateDefinition.Builder<Block, BlockState> builder
-    ) {
-        super.createBlockStateDefinition(builder);
-
-        for (Property<Boolean> property :
-                BuildCraftProperties.CONNECTED_MAP.values()) {
-            builder.add(property);
-        }
-    }
-
     @Nullable
     @Override
     protected TileQuarry createTileEntity(BlockPos pos, BlockState state) {
@@ -132,5 +114,19 @@ public class BlockQuarry extends BlockBCTile_Neptune
         if (!level.isClientSide && placer instanceof ServerPlayer player) {
             AdvancementUtil.unlockAdvancement(player, ADVANCEMENT);
         }
+    }
+    
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level,
+            BlockState state,
+            BlockEntityType<T> type
+    ) {
+        if (type != BlockEntityReg.QUARRY.get()) {
+            return null;
+        }
+
+        return (tickLevel, pos, tickState, blockEntity) ->
+                ((TileQuarry) blockEntity).tick();
     }
 }
