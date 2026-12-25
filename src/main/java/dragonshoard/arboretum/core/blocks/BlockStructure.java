@@ -71,12 +71,6 @@ public abstract class BlockStructure extends BlockForestry {
                 if (validationError != null && level.isClientSide) {
                     if (controller.getClass().getName().equals(
                             "dragonshoard.arboretum.apiculture.multiblock.AlvearyController")) {
-                        logAlvearyValidationClick(
-                                level,
-                                pos,
-                                controller,
-                                validationError
-                        );
                     }
 
                     long tick = level.getGameTime();
@@ -110,12 +104,7 @@ public abstract class BlockStructure extends BlockForestry {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private static void logAlvearyValidationClick(
-            Level level,
-            BlockPos clickedPos,
-            IMultiblockController controller,
-            String validationError) {
-        BlockPos errorPos = controller.getLastValidationErrorPosition();
+    private static void
         String message = String.format(
                 "%s | event=validation_message_shown | thread=%s | dimension=%s | clicked_pos=%s | controller=%d | controller_class=%s | assembled=%s | parts=%d | error=%s | error_pos=%s%n",
                 Instant.now(),
