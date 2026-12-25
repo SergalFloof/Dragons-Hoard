@@ -25,7 +25,6 @@ import dragonshoard.arboretum.botany.blocks.BlockPlant;
 import dragonshoard.arboretum.botany.blocks.BlockSoil;
 import dragonshoard.arboretum.botany.items.ItemFlowerGE;
 import dragonshoard.arboretum.core.config.Constants;
-import dragonshoard.arboretum.core.debug.BotanyModelDebug;
 import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.items.IColoredItem;
 import dragonshoard.arboretum.registration.BlockRegistration;
@@ -103,8 +102,6 @@ public class ModelManager implements IModelManager {
     }
 
     private ModelManager() {
-        BotanyModelDebug.initialize();
-        BotanyModelDebug.log("Botany model manager initialized.");
     }
 
     public static ModelManager getInstance() {
@@ -354,17 +351,8 @@ public class ModelManager implements IModelManager {
     public void onBakeModels(ModelEvent.ModifyBakingResult event) {
         var models = event.getModels();
 
-        BotanyModelDebug.log("========== MODEL BAKE EVENT STARTED ==========");
-        BotanyModelDebug.log("Registered item model entries: "
-                + itemModelRegisters.size());
 
         for (Object register : itemModelRegisters) {
-            BotanyModelDebug.log(
-                    "Registered entry: "
-                    + register.getClass().getName()
-                    + " | Is BlockSoil: " + (register instanceof BlockSoil)
-                    + " | Is BlockPlant: " + (register instanceof BlockPlant)
-            );
         }
 
         for (BlockModelEntry entry : customBlockModels) {
@@ -435,17 +423,8 @@ public class ModelManager implements IModelManager {
 
 BakedModel baseModel = models.get(rootLocation);
 
-BotanyModelDebug.log(
-        "Root lookup: item=" + itemKey
-        + " | requested=" + rootLocation
-        + " | found=" + (baseModel != null)
-);
 
 if (baseModel == null) {
-    BotanyModelDebug.log(
-            "ERROR: Cannot install variant selector for "
-            + itemKey + " because its root model is missing."
-    );
     continue;
 }
 
