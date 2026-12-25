@@ -10,7 +10,6 @@ import java.util.Set;
 
 import com.mojang.authlib.GameProfile;
 
-import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.BuildCraftAPI;
 import dragonshoard.api.pipes.IStripesActivator;
 import dragonshoard.api.pipes.core.IPipe;
@@ -184,11 +183,6 @@ public enum PipeExtensionManager implements IPipeExtensionManager {
         );
 
         if (holder == null || holder.getPipe() == null) {
-            BCLog.logger.warn(
-                    "Invalid stripes retraction request at {}. Tile: {}",
-                    request.pos,
-                    stripesTile
-            );
             return;
         }
 
@@ -307,11 +301,6 @@ public enum PipeExtensionManager implements IPipeExtensionManager {
         );
 
         if (holder == null || holder.getPipe() == null) {
-            BCLog.logger.warn(
-                    "Invalid stripes extension request at {}. Tile: {}",
-                    request.pos,
-                    stripesTile
-            );
             return;
         }
 
