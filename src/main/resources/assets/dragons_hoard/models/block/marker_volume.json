@@ -1,6 +1,33 @@
 {
-  "parent": "minecraft:block/torch",
+  "parent": "minecraft:block/block",
   "textures": {
+    "particle": "dragons_hoard:block/marker/volume",
     "torch": "dragons_hoard:block/marker/volume"
-  }
+  },
+  "elements": [
+    {
+      "from": [6, 0, 6],
+      "to": [10, 10, 10],
+      "faces": {
+        "north": { "texture": "#torch", "uv": [7, 10, 9, 16] },
+        "south": { "texture": "#torch", "uv": [7, 10, 9, 16] },
+        "east": { "texture": "#torch", "uv": [7, 10, 9, 16] },
+        "west": { "texture": "#torch", "uv": [7, 10, 9, 16] },
+        "up": { "texture": "#torch", "uv": [7, 10, 9, 16] },
+        "down": { "texture": "#torch", "uv": [7, 10, 9, 16] }
+      }
+    },
+    {
+      "from": [5, 10, 5],
+      "to": [11, 14, 11],
+      "faces": {
+        "north": { "texture": "#torch", "uv": [7, 6, 9, 10] },
+        "south": { "texture": "#torch", "uv": [7, 6, 9, 10] },
+        "east": { "texture": "#torch", "uv": [7, 6, 9, 10] },
+        "west": { "texture": "#torch", "uv": [7, 6, 9, 10] },
+        "up": { "texture": "#torch", "uv": [7, 6, 9, 10] },
+        "down": { "texture": "#torch", "uv": [7, 6, 9, 10] }
+      }
+    }
+  ]
 }
