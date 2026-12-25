@@ -220,10 +220,6 @@ public class MultiblockWorldRegistry {
                         controller.getClass().getName().equals(
                                 "dragonshoard.forestry.apiculture.multiblock.AlvearyController");
                 if (alvearyController) {
-                    logAlvearyRegistryEvent(
-                            "processing_dirty controller=" + controller.hashCode()
-                                    + " parts=" + controller.getComponents().size()
-                                    + " assembled_before=" + controller.isAssembled());
                 }
 
                 Set<IMultiblockComponent> newlyDetachedParts =
@@ -233,15 +229,9 @@ public class MultiblockWorldRegistry {
                     controller.recalculateMinMaxCoords();
                     controller.checkIfMachineIsWhole();
                     if (alvearyController) {
-                        logAlvearyRegistryEvent(
-                                "validation_finished controller=" + controller.hashCode()
-                                        + " parts=" + controller.getComponents().size()
-                                        + " assembled_after=" + controller.isAssembled());
                     }
                 } else {
                     if (alvearyController) {
-                        logAlvearyRegistryEvent(
-                                "controller_empty controller=" + controller.hashCode());
                     }
                     addDeadController(controller);
                 }
@@ -430,22 +420,10 @@ public class MultiblockWorldRegistry {
         if (dirtyController != null
                 && dirtyController.getClass().getName().equals(
                         "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
-            logAlvearyRegistryEvent(
-                    "queued_dirty controller=" + dirtyController.hashCode()
-                            + " parts=" + dirtyController.getComponents().size()
-                            + " assembled=" + dirtyController.isAssembled()
-                            + " queue_size=" + dirtyControllers.size());
         }
     }
 
-    private void logAlvearyRegistryEvent(String event) {
-        String message = String.format(
-                "%s | event=registry | thread=%s | dimension=%s | %s%n",
-                Instant.now(),
-                Thread.currentThread().getName(),
-                level.dimension().location(),
-                event
-        );
+    private void
 
         Path logFile = FMLPaths.GAMEDIR.get()
                 .resolve("logs")
