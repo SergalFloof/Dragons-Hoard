@@ -23,6 +23,6 @@
         }
     ],
     "textures": {
-        "all": "buildcraftbuilders:blocks/frame/default"
+        "all": "dragons_hoard:block/frame/default"
     }
 }

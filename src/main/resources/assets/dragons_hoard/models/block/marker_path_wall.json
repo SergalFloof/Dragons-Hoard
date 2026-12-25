@@ -1,6 +1,6 @@
 {
     "parent": "block/torch_wall",
     "textures": {
-        "torch": "buildcraftcore:blocks/marker/path_off"
+        "torch": "dragons_hoard:block/marker/path_off"
     }
 }

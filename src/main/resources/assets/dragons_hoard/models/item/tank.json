@@ -1,5 +1,5 @@
 {
-    "parent": "buildcraftfactory:block/tank",
+    "parent": "dragons_hoard:block/tank",
     "display": {
         "gui": {
             "rotation": [30, 225, 0],

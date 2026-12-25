@@ -147,6 +147,6 @@
         }
     ],
     "textures": {
-        "main": "buildcraftcore:lasers/marker_volume_connected"
+        "main": "dragons_hoard:lasers/marker_volume_connected"
     }
 }

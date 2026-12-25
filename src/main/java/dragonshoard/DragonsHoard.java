@@ -9,6 +9,7 @@ import dragonshoard.core.marker.VolumeCache;
 import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
 import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
+import dragonshoard.misc.pipes.core.PipeSystem;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.registry.BlockReg;
@@ -58,6 +59,9 @@ public class DragonsHoard {
         MarkerCache.registerCache(VolumeCache.INSTANCE);
         MarkerCache.registerCache(PathCache.INSTANCE);
         MarkerCache.postInit();
+        
+     // Initialize BuildCraft pipe APIs and definitions.
+        PipeSystem.initialize();
         
      // Core block registrations
         BlockReg.register(modEventBus);

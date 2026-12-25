@@ -11,18 +11,23 @@ import dragonshoard.core.block.IBlockWithFacing;
 import dragonshoard.core.util.AdvancementUtil;
 import dragonshoard.misc.quarry.tile.TileQuarry;
 import dragonshoard.registry.BlockEntityReg;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
@@ -31,8 +36,11 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 public class BlockQuarry extends BlockBCTile_Neptune
         implements IBlockWithFacing {
 
-	private static final ResourceLocation ADVANCEMENT =
-	        new ResourceLocation("buildcraftbuilders", "shaping_the_world");
+    private static final ResourceLocation ADVANCEMENT =
+            new ResourceLocation(
+                    "buildcraftbuilders",
+                    "shaping_the_world"
+            );
 
     public BlockQuarry(Properties properties, String id) {
         super(properties, id);
@@ -63,7 +71,8 @@ public class BlockQuarry extends BlockBCTile_Neptune
             direction = Direction.from2DDataValue(horizontalIndex);
         }
 
-        var neighbour = level.getBlockEntity(pos.relative(direction));
+        BlockEntity neighbour =
+                level.getBlockEntity(pos.relative(direction));
 
         return neighbour != null
                 && neighbour.getCapability(
@@ -72,9 +81,100 @@ public class BlockQuarry extends BlockBCTile_Neptune
                 ).isPresent();
     }
 
+    private BlockState updateConnections(
+            LevelReader level,
+            BlockPos pos,
+            BlockState state
+    ) {
+        for (Direction side : Direction.values()) {
+            Property<Boolean> property =
+                    BuildCraftProperties.CONNECTED_MAP.get(side);
+
+            boolean connected = isConnected(
+                    level,
+                    pos,
+                    state,
+                    side
+            );
+
+            if (state.getValue(property) != connected) {
+                state = state.setValue(property, connected);
+            }
+        }
+
+        return state;
+    }
+
     @Nullable
     @Override
-    protected TileQuarry createTileEntity(BlockPos pos, BlockState state) {
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+
+        if (state == null) {
+            return null;
+        }
+
+        return updateConnections(
+                context.getLevel(),
+                context.getClickedPos(),
+                state
+        );
+    }
+
+    @Override
+    public BlockState updateShape(
+            BlockState state,
+            Direction direction,
+            BlockState neighbourState,
+            LevelAccessor level,
+            BlockPos pos,
+            BlockPos neighbourPos
+    ) {
+        state = super.updateShape(
+                state,
+                direction,
+                neighbourState,
+                level,
+                pos,
+                neighbourPos
+        );
+
+        return updateConnections(level, pos, state);
+    }
+
+    @Override
+    public void neighborChanged(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Block neighborBlock,
+            BlockPos neighbourPos,
+            boolean isMoving
+    ) {
+        super.neighborChanged(
+                state,
+                level,
+                pos,
+                neighborBlock,
+                neighbourPos,
+                isMoving
+        );
+
+        if (!level.isClientSide) {
+            BlockState updated = updateConnections(level, pos, state);
+
+            if (updated != state) {
+                level.setBlock(pos, updated, 3);
+            }
+        }
+    }
+
+    @Nullable
+    @Override
+    protected TileQuarry createTileEntity(
+            BlockPos pos,
+            BlockState state
+    ) {
         return new TileQuarry(
                 BlockEntityReg.QUARRY.get(),
                 pos,
@@ -107,15 +207,23 @@ public class BlockQuarry extends BlockBCTile_Neptune
             BlockPos pos,
             BlockState state,
             @Nullable LivingEntity placer,
-            net.minecraft.world.item.ItemStack stack
+            ItemStack stack
     ) {
         super.setPlacedBy(level, pos, state, placer, stack);
+
+        if (!level.isClientSide) {
+            BlockState updated = updateConnections(level, pos, state);
+
+            if (updated != state) {
+                level.setBlock(pos, updated, 3);
+            }
+        }
 
         if (!level.isClientSide && placer instanceof ServerPlayer player) {
             AdvancementUtil.unlockAdvancement(player, ADVANCEMENT);
         }
     }
-    
+
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
             Level level,

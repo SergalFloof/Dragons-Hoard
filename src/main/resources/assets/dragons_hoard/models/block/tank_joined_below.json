@@ -1,7 +1,7 @@
 {
-    "parent": "buildcraftfactory:block/tank",
+    "parent": "dragons_hoard:block/tank",
     "textures": {
-        "particle": "buildcraftfactory:blocks/tank/side_joined_below",
-        "side": "buildcraftfactory:blocks/tank/side_joined_below"
+        "particle": "dragons_hoard:block/tank/side_joined_below",
+        "side": "dragons_hoard:block/tank/side_joined_below"
     }
 }

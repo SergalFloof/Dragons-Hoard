@@ -1,6 +1,6 @@
 {
     "textures": {
-        "#all":"buildcrafttransport:pipes/plug",
+        "#all":"dragons_hoard:pipes/plug",
         "particle":"#all"
     },
     "elements": [

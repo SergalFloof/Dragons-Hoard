@@ -14,9 +14,9 @@
         }
     ],
     "textures": {
-        "particle": "buildcraftfactory:blocks/tank/side",
-        "up": "buildcraftfactory:blocks/tank/end",
-        "down": "buildcraftfactory:blocks/tank/end",
-        "side": "buildcraftfactory:blocks/tank/side"
+        "particle": "dragons_hoard:block/tank/side",
+        "up": "dragons_hoard:block/tank/end",
+        "down": "dragons_hoard:block/tank/end",
+        "side": "dragons_hoard:block/tank/side"
     }
 }

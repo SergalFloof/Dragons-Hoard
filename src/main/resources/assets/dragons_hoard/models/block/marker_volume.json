@@ -1,6 +1,6 @@
 {
-    "parent":"buildcraftcore:block/torch_center_lit",
+    "parent":"dragons_hoard:block/torch_center_lit",
     "textures": {
-        "all":"buildcraftcore:blocks/marker_volume"
+        "all":"dragons_hoard:block/marker_volume"
     }
 }

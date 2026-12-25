@@ -1,6 +1,6 @@
 {
   "result": {
-    "item": "buildcraftcore:marker_connector"
+    "item": "dragons_hoard:marker_connector"
   },
   "pattern": [
     "r",
@@ -17,21 +17,21 @@
       "ore": "gearWood"
     },
     "w": {
-      "item": "buildcraftcore:wrench"
+      "item": "dragons_hoard:wrench"
     }
   },
   "conditions": [
     {
       "type": "minecraft:item_exists",
-      "item": "buildcraftcore:marker_connector"
+      "item": "dragons_hoard:marker_connector"
     },
     {
       "type": "minecraft:item_exists",
-      "item": "buildcraftcore:gear_wood"
+      "item": "dragons_hoard:gear_wood"
     },
     {
       "type": "minecraft:item_exists",
-      "item": "buildcraftcore:wrench"
+      "item": "dragons_hoard:wrench"
     }
   ]
 }

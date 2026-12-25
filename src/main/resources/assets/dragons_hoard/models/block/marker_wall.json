@@ -1,6 +1,6 @@
 {
     "parent": "block/torch_wall",
     "textures": {
-        "torch": "buildcraftcore:blocks/marker/volume"
+        "torch": "dragons_hoard:block/marker/volume"
     }
 }

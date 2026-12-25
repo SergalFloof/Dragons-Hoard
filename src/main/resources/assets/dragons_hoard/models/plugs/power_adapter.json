@@ -1,6 +1,6 @@
 {
     "textures": {
-        "#all":"buildcrafttransport:pipes/power_adapter"
+        "#all":"dragons_hoard:pipes/power_adapter"
     },
     "shade": true,
     "elements": [
