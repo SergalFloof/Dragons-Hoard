@@ -1,11 +1,6 @@
 {
   "multipart": [
     {
-      "apply": {
-        "model": "dragons_hoard:block/marker_volume"
-      }
-    },
-    {
       "when": {
         "facing": "up"
       },
