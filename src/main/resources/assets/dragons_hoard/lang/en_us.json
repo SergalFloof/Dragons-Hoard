@@ -183,11 +183,9 @@
   "dragons_hoard.gui.slots.catalyst": "Catalyst Slot",
   "dragons_hoard.gui.slots.acclimatiser": "Acclimatiser Slot",
   "dragons_hoard.gui.slot.validated": "%s Slot",
-  
   "block.dragons_hoard.piston_extension": "Piston Extension",
   "block.dragons_hoard.piston_rod": "Piston Rod",
   "block.dragons_hoard.moving_block": "Moving Piston Block",
-
   "block.dragons_hoard.double_piston_base": "Double Piston",
   "block.dragons_hoard.double_sticky_piston_base": "Double Sticky Piston",
   "block.dragons_hoard.triple_piston_base": "Triple Piston",
@@ -202,10 +200,8 @@
   "block.dragons_hoard.septuple_sticky_piston_base": "Septuple Sticky Piston",
   "block.dragons_hoard.octuple_piston_base": "Octuple Piston",
   "block.dragons_hoard.octuple_sticky_piston_base": "Octuple Sticky Piston",
-
   "block.dragons_hoard.gravitational_piston_base": "Gravitational Piston",
   "block.dragons_hoard.gravitational_sticky_piston_base": "Gravitational Sticky Piston",
-
   "block.dragons_hoard.super_piston_base": "Super Piston",
   "block.dragons_hoard.super_sticky_piston_base": "Super Sticky Piston",
   "block.dragons_hoard.double_super_piston_base": "Double Super Piston",
@@ -222,7 +218,6 @@
   "block.dragons_hoard.septuple_super_sticky_piston_base": "Septuple Super Sticky Piston",
   "block.dragons_hoard.octuple_super_piston_base": "Octuple Super Piston",
   "block.dragons_hoard.octuple_super_sticky_piston_base": "Octuple Super Sticky Piston",
-
   "item.dragons_hoard.piston_extension": "Piston Extension",
   "item.dragons_hoard.piston_rod": "Piston Rod",
   "item.dragons_hoard.double_piston_base": "Double Piston",
@@ -257,11 +252,9 @@
   "item.dragons_hoard.septuple_super_sticky_piston_base": "Septuple Super Sticky Piston",
   "item.dragons_hoard.octuple_super_piston_base": "Octuple Super Piston",
   "item.dragons_hoard.octuple_super_sticky_piston_base": "Octuple Super Sticky Piston",
-
   "itemGroup.dragons_hoard.pistons": "Pistons",
-  
   "container.dragons_hoard.chunk_loader.fuel": "Fuel",
-"container.dragons_hoard.chunk_loader.radius": "Radius",
+  "container.dragons_hoard.chunk_loader.radius": "Radius",
   "block.dragons_hoard.chunk_loader": "Dimensional Anchor",
   "gui.dragons_hoard.setOwnerToYou": "Set owner to you",
   "gui.dragons_hoard.setOwnerToServer": "Set owner to server",
@@ -280,7 +273,6 @@
   "gui.dragons_hoard.active": "Chunk loader is active.",
   "gui.dragons_hoard.inactive": "Chunk loader is not active.",
   "gui.dragons_hoard.fuelleft": "Fuel left for: %1$s",
-  
   "gui.inventory": "Inventory",
   "gui.pipes.emerald.title": "Filters",
   "gui.pipes.emerald.blocking": "Blocking",
@@ -293,7 +285,11 @@
   "tip.PipeItemsEmerald": "Round-robin extraction pipe",
   "tip.PipeItemsEmerald.whitelist": "Whitelist",
   "tip.PipeItemsEmerald.blacklist": "Blacklist",
-  "tip.PipeItemsEmerald.roundrobin": "Round Robin (In Order)"
+  "tip.PipeItemsEmerald.roundrobin": "Round Robin (In Order)",
+  "buildcraft.fluid.heat_0": "%s (§bCool§r)",
+  "buildcraft.fluid.heat_1": "%s (§6Hot§r)",
+  "buildcraft.fluid.heat_2": "%s (§cSearing§r)",
+  "chat.pipe.rf.iron.mode": "Switched to %d RF/t limit",
+  "tile.tankBlock.name": "Tank",
+  "tile.filteredBufferBlock.name": "Filtered Buffer"
 }
-
-
