@@ -1,95 +1,95 @@
 {
-  "parent": "computercraft:item/lan_wire_blue_inventory",
+  "parent": "dragons_computers:item/lan_wire_blue_inventory",
   "overrides": [
     {
       "predicate": {
         "custom_model_data": 1
       },
-      "model": "computercraft:item/lan_wire_red_inventory"
+      "model": "dragons_computers:item/lan_wire_red_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 2
       },
-      "model": "computercraft:item/lan_wire_green_inventory"
+      "model": "dragons_computers:item/lan_wire_green_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 3
       },
-      "model": "computercraft:item/lan_wire_yellow_inventory"
+      "model": "dragons_computers:item/lan_wire_yellow_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 4
       },
-      "model": "computercraft:item/lan_wire_orange_inventory"
+      "model": "dragons_computers:item/lan_wire_orange_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 5
       },
-      "model": "computercraft:item/lan_wire_purple_inventory"
+      "model": "dragons_computers:item/lan_wire_purple_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 6
       },
-      "model": "computercraft:item/lan_wire_cyan_inventory"
+      "model": "dragons_computers:item/lan_wire_cyan_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 7
       },
-      "model": "computercraft:item/lan_wire_white_inventory"
+      "model": "dragons_computers:item/lan_wire_white_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 8
       },
-      "model": "computercraft:item/lan_wire_black_inventory"
+      "model": "dragons_computers:item/lan_wire_black_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 9
       },
-      "model": "computercraft:item/lan_wire_gray_inventory"
+      "model": "dragons_computers:item/lan_wire_gray_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 10
       },
-      "model": "computercraft:item/lan_wire_lime_inventory"
+      "model": "dragons_computers:item/lan_wire_lime_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 11
       },
-      "model": "computercraft:item/lan_wire_pink_inventory"
+      "model": "dragons_computers:item/lan_wire_pink_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 12
       },
-      "model": "computercraft:item/lan_wire_brown_inventory"
+      "model": "dragons_computers:item/lan_wire_brown_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 13
       },
-      "model": "computercraft:item/lan_wire_light_blue_inventory"
+      "model": "dragons_computers:item/lan_wire_light_blue_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 14
       },
-      "model": "computercraft:item/lan_wire_magenta_inventory"
+      "model": "dragons_computers:item/lan_wire_magenta_inventory"
     },
     {
       "predicate": {
         "custom_model_data": 15
       },
-      "model": "computercraft:item/lan_wire_light_gray_inventory"
+      "model": "dragons_computers:item/lan_wire_light_gray_inventory"
     }
   ],
   "display": {
