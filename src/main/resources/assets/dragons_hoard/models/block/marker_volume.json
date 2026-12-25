@@ -1,6 +1,6 @@
 {
-    "parent":"dragons_hoard:block/torch_center_lit",
-    "textures": {
-        "all":"dragons_hoard:block/marker_volume"
-    }
+  "parent": "minecraft:block/torch",
+  "textures": {
+    "torch": "dragons_hoard:block/marker_volume"
+  }
 }

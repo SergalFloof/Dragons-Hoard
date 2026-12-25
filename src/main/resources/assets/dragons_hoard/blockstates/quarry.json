@@ -1,21 +1,19 @@
 {
-    "forge_marker": 1,
-    "defaults": {
-        "model": "dragons_hoard:quarry"
+  "variants": {
+    "facing=north": {
+      "model": "dragons_hoard:block/quarry"
     },
-    "variants": {
-        "facing": {
-            "east": {"y": 90},
-            "south": {"y": 180},
-            "west": {"y": 270},
-            "north": {"y": 0}
-        },
-        "connected_up": {"false": {"textures": {"up": "dragons_hoard:block/quarry/normal/top"}}, "true": {"textures": {"up": "dragons_hoard:block/quarry/connected/top"}}},
-        "connected_down": {"false": {"textures": {"down": "dragons_hoard:block/quarry/normal/bottom"}}, "true": {"textures": {"down": "dragons_hoard:block/quarry/connected/bottom"}}},
-        "connected_east": {"false": {"textures": {"east": "dragons_hoard:block/quarry/normal/side"}}, "true": {"textures": {"east": "dragons_hoard:block/quarry/connected/side"}}},
-        "connected_west": {"false": {"textures": {"west": "dragons_hoard:block/quarry/normal/side"}}, "true": {"textures": {"west": "dragons_hoard:block/quarry/connected/side"}}},
-        "connected_north": {"false": {"textures": {"north": "dragons_hoard:block/quarry/normal/front"}}, "true": {"textures": {"north": "dragons_hoard:block/quarry/connected/front"}}},
-        "connected_south": {"false": {"textures": {"south": "dragons_hoard:block/quarry/normal/back"}}, "true": {"textures": {"south": "dragons_hoard:block/quarry/connected/back"}}},
-        "inventory": [{}]
+    "facing=east": {
+      "model": "dragons_hoard:block/quarry",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dragons_hoard:block/quarry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dragons_hoard:block/quarry",
+      "y": 270
     }
+  }
 }

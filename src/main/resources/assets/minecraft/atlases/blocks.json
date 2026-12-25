@@ -5738,6 +5738,14 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:pipes/wood_rf_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/frame/default"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/drill"
     }
   ]
 }

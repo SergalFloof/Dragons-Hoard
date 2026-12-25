@@ -1,20 +1,65 @@
 {
-    "forge_marker": 1,
-    "defaults": {
-        "model":"dragons_hoard:marker_volume"
+  "multipart": [
+    {
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume"
+      }
     },
-    "variants": {
-        "facing": {
-            "up": {},
-            "down" : {          "x":180 },
-            "east" : { "y":90,  "x":90  },
-            "south": { "y":180, "x":90  },
-            "west" : { "y":270, "x":90  },
-            "north": {          "x":90  }
-        },
-        "active": {
-               "false": {},
-               "true": {}
-        }
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume"
+      }
+    },
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_volume",
+        "x": 90
+      }
     }
+  ]
 }

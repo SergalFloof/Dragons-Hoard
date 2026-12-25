@@ -1,9 +1,28 @@
-
 package dragonshoard.core.client;
 
 import dragonshoard.DragonsHoard;
+import dragonshoard.api.pipes.core.PipeApiClient;
+import dragonshoard.misc.pipes.client.PipeRegistryClient;
+import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
+import dragonshoard.misc.pipes.client.model.plug.PlugBakerSimple;
+import dragonshoard.misc.pipes.client.render.PipeBehaviourRendererStripes;
+import dragonshoard.misc.pipes.client.render.PipeFlowRendererFluids;
+import dragonshoard.misc.pipes.client.render.PipeFlowRendererItems;
+import dragonshoard.misc.pipes.client.render.PipeFlowRendererRf;
+import dragonshoard.misc.pipes.client.render.RenderPipeHolder;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourStripes;
+import dragonshoard.misc.pipes.core.flow.PipeFlowFluids;
+import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
+import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
+import dragonshoard.misc.pipes.tile.TilePipeHolder;
 import dragonshoard.misc.pump.render.RenderPump;
+import dragonshoard.misc.quarry.render.RenderQuarry;
 import dragonshoard.registry.BlockEntityReg;
+import dragonshoard.core.client.model.MutableQuad;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -27,6 +46,61 @@ public final class ClientEvents {
         event.registerBlockEntityRenderer(
                 BlockEntityReg.PUMP.get(),
                 RenderPump::new
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityReg.QUARRY.get(),
+                RenderQuarry::new
+        );
+        event.registerBlockEntityRenderer(
+                BlockEntityReg.PIPE_HOLDER.get(),
+                RenderPipeHolder::new
+        );
+
+        registerPipeClientRenderers();
+    }
+
+    private static void registerPipeClientRenderers() {
+        PipeApiClient.registry = PipeRegistryClient.INSTANCE;
+
+        PipeRegistryClient.INSTANCE.registerRenderer(
+                PipeFlowFluids.class,
+                PipeFlowRendererFluids.INSTANCE
+        );
+        PipeRegistryClient.INSTANCE.registerRenderer(
+                PipeFlowItems.class,
+                PipeFlowRendererItems.INSTANCE
+        );
+        PipeRegistryClient.INSTANCE.registerRenderer(
+                PipeFlowRedstoneFlux.class,
+                PipeFlowRendererRf.INSTANCE
+        );
+        PipeRegistryClient.INSTANCE.registerRenderer(
+                PipeBehaviourStripes.class,
+                PipeBehaviourRendererStripes.INSTANCE
+        );
+
+        PipeRegistryClient.INSTANCE.registerBaker(
+                KeyPlugBlocker.class,
+                new PlugBakerSimple<>(
+                        () -> {
+                            var model = Minecraft.getInstance()
+                                    .getModelManager()
+                                    .getModel(new ResourceLocation(
+                                            DragonsHoard.MOD_ID,
+                                            "plugs/blocker"
+                                    ));
+
+                            return model.getQuads(
+                                            null,
+                                            null,
+                                            RandomSource.create()
+                                    )
+                                    .stream()
+                                    .map(quad -> new MutableQuad()
+                                            .fromBakedBlock(quad))
+                                    .toArray(MutableQuad[]::new);
+                        }
+                )
         );
     }
 }

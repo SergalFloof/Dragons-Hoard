@@ -2,9 +2,12 @@ package dragonshoard.misc.pipes.client;
 
 import dragonshoard.api.pipes.core.IItemPipe;
 import dragonshoard.api.pipes.core.PipeDefinition;
+import dragonshoard.misc.pipes.client.model.ModelPipe;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
 import dragonshoard.misc.pipes.client.model.PipeModelPipelineLog;
+import dragonshoard.registry.BlockReg;
 import dragonshoard.registry.ItemReg;
+
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.ModelEvent;
@@ -19,16 +22,43 @@ import net.minecraftforge.registries.ForgeRegistries;
 )
 public final class PipeClientEvents {
 
+    private static final ResourceLocation BLOCKER_MODEL =
+            new ResourceLocation("dragons_hoard", "plugs/blocker");
+
     private PipeClientEvents() {
     }
 
     @SubscribeEvent
-    public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
+    public static void registerAdditionalModels(
+            ModelEvent.RegisterAdditional event
+    ) {
+        event.register(BLOCKER_MODEL);
+    }
+
+    @SubscribeEvent
+    public static void onModifyBakingResult(
+            ModelEvent.ModifyBakingResult event
+    ) {
         var models = event.getModels();
         long eventTrace = PipeModelPipelineLog.begin(
                 "MODEL_BAKE_EVENT",
                 "ModifyBakingResult received; model map size=" + models.size()
         );
+
+        ResourceLocation blockId =
+                ForgeRegistries.BLOCKS.getKey(BlockReg.PIPE_HOLDER.get());
+
+        if (blockId != null) {
+            ModelResourceLocation blockModel =
+                    new ModelResourceLocation(blockId, "");
+            models.put(blockModel, ModelPipe.INSTANCE);
+            PipeModelPipelineLog.log(
+                    eventTrace,
+                    "PIPE_BLOCK_MODEL_REGISTERED",
+                    "model=" + blockModel
+                            + "; modelClass=" + ModelPipe.INSTANCE.getClass().getName()
+            );
+        }
 
         int found = 0;
         int registered = 0;
