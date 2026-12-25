@@ -464,6 +464,16 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
     @Override
     public List<BakedQuad> generateCutout(PipeBaseCutoutKey key) {
+        PipeModelPipelineLog.logOnce(
+                "block-cutout-generate:" + key.hashCode(),
+                "BLOCK_CUTOUT_GENERATE_INPUT",
+                "definition=" + (key.definition == null ? "null" : key.definition.identifier)
+                        + "; center=" + PipeModelPipelineLog.describe(key.centerSprite)
+                        + "; sides=" + java.util.Arrays.toString(key.sideSprites)
+                        + "; connections=" + java.util.Arrays.toString(key.connections)
+                        + "; colour=" + key.colour
+                        + "; colourType=" + key.colourType);
+
         List<MutableQuad> quads = new ArrayList<>();
 
         TextureAtlasSprite[] spriteArray = getItemSprites(key.definition);
@@ -529,6 +539,12 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
             baked.add(quad.toBakedBlock());
         }
 
+        PipeModelPipelineLog.logOnce(
+                "block-cutout-generated:" + key.hashCode(),
+                "BLOCK_CUTOUT_GENERATE_OUTPUT",
+                "definition=" + (key.definition == null ? "null" : key.definition.identifier)
+                        + "; mutableQuadCount=" + quads.size()
+                        + "; bakedQuadCount=" + baked.size());
         return baked;
     }
 
@@ -570,6 +586,13 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
     @Override
     public List<BakedQuad> generateTranslucent(PipeBaseTranslucentKey key) {
+        PipeModelPipelineLog.logOnce(
+                "block-translucent-generate:" + key.hashCode(),
+                "BLOCK_TRANSLUCENT_GENERATE_INPUT",
+                "colour=" + key.colour
+                        + "; connections=" + java.util.Arrays.toString(key.connections)
+                        + "; shouldRender=" + key.shouldRender());
+
         if (!key.shouldRender()) {
             return List.of();
         }
