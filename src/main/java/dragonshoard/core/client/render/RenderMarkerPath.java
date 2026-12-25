@@ -46,8 +46,15 @@ public final class RenderMarkerPath implements IDetachedRenderer {
                 DetachedRenderer.INSTANCE.addRenderer(
                         DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
                         INSTANCE
-                )
-        );
+                );
+                DetachedRenderer.INSTANCE.addRenderer(
+                        DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
+                        RenderMarkerVolume.INSTANCE
+                );
+                DetachedRenderer.INSTANCE.addRenderer(
+                        DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
+                        RenderVolumeBoxes.INSTANCE
+                );
     }
 
     @Override
