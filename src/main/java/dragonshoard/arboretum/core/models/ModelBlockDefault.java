@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 
 import dragonshoard.arboretum.api.core.IModelBaker;
 import dragonshoard.arboretum.api.core.IModelBakerModel;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.models.baker.ModelBaker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -86,10 +85,6 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
             RandomSource rand,
             ModelData extraData,
             @Nullable RenderType renderType) {
-        ModelPathDiagnostics.logMessage(
-                "MODEL BLOCK DEFAULT GETQUADS ENTERED"
-                + " | STATE: " + state
-        );
         Preconditions.checkNotNull(state);
 
         BakedModel model = getModel(state, extraData);
@@ -191,10 +186,6 @@ public abstract class ModelBlockDefault<B extends Block, K> implements BakedMode
                 @Nullable ClientLevel world,
                 @Nullable LivingEntity entity,
                 int seed) {
-            ModelPathDiagnostics.logMessage(
-                    "MODEL ITEM OVERRIDE RESOLVE ENTERED"
-                    + " | STACK: " + stack
-            );
             if (world == null) {
                 world = Minecraft.getInstance().level;
             }
