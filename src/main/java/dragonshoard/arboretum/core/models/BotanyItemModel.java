@@ -22,7 +22,6 @@ import dragonshoard.arboretum.botany.items.ItemFlowerGE;
 import dragonshoard.arboretum.botany.items.ItemSoil;
 import dragonshoard.arboretum.botany.items.ItemWeed;
 import dragonshoard.arboretum.core.config.Constants;
-import dragonshoard.arboretum.core.debug.BotanyModelDebug;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -73,17 +72,7 @@ String itemName =
 
 String logKey = itemName + " -> " + location;
 
-if (LOGGED_LOOKUPS.add(logKey)) {
-    BotanyModelDebug.log(
-            "Item: " + itemName
-            + " | Requested model: " + location
-            + " | Found: " + (foundModel != null)
-            + " | Result: "
-            + (foundModel != null
-                    ? "USING VARIANT"
-                    : "USING BASE MODEL")
-    );
-}
+
 
 
     	    return foundModel != null ? foundModel : baseModel;
