@@ -37,7 +37,6 @@ import dragonshoard.arboretum.core.machines.TileEntityMachine;
 import dragonshoard.arboretum.core.machines.storage.ContainerCompartment;
 import dragonshoard.arboretum.core.tiles.TileEscritoire;
 import dragonshoard.arboretum.core.tiles.TileNaturalistChest;
-import dragonshoard.arboretum.core.utils.FactoryDiagnostics;
 import dragonshoard.arboretum.database.gui.ContainerDatabase;
 import dragonshoard.arboretum.database.tiles.TileDatabase;
 import dragonshoard.arboretum.energy.gui.ContainerEngineBiogas;
@@ -423,29 +422,11 @@ public final class MenuRegistry {
         BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(pos);
 
         if (!(blockEntity instanceof TileNaturalistChest chest)) {
-            FactoryDiagnostics.log(
-                    "Naturalist chest menu factory failed: side="
-                            + (playerInventory.player.level().isClientSide ? "client" : "server")
-                            + ", pos=" + pos
-                            + ", blockEntity=" + (blockEntity == null
-                                    ? "null"
-                                    : blockEntity.getClass().getName())
-            );
             throw new IllegalStateException(
                     "Expected a Forestry naturalist chest at " + pos
             );
         }
 
-        FactoryDiagnostics.log(
-                "Naturalist chest menu factory: side="
-                        + (playerInventory.player.level().isClientSide ? "client" : "server")
-                        + ", pos=" + pos
-                        + ", tile=" + chest.getClass().getName()
-                        + ", speciesRoot=" + (chest.getSpeciesRoot() == null
-                                ? "null"
-                                : chest.getSpeciesRoot().getClass().getName())
-                        + ", page=" + page
-        );
 
         ContainerNaturalistInventory menu = new ContainerNaturalistInventory(
                 NATURALIST_CHEST.get(),
@@ -454,12 +435,6 @@ public final class MenuRegistry {
                 playerInventory.player,
                 chest,
                 page
-        );
-        FactoryDiagnostics.log(
-                "Naturalist chest menu created: side="
-                        + (playerInventory.player.level().isClientSide ? "client" : "server")
-                        + ", containerId=" + containerId
-                        + ", slots=" + menu.slots.size()
         );
         return menu;
     }
