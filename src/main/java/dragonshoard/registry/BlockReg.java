@@ -193,7 +193,7 @@ public final class BlockReg {
             register("pump", BlockPump::new);
     
     public static final RegistryObject<Block> QUARRY_FRAME =
-            register("quarry_frame", BlockQuarryFrame::new);
+            register("frame", BlockQuarryFrame::new);
 
     public static final RegistryObject<Block> QUARRY =
             register(
