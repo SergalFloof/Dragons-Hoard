@@ -31,10 +31,75 @@ public final class CreativeTabs {
                             .title(Component.literal("Miscellaneous"))
                             .icon(() -> new ItemStack(ItemReg.CHUNK_LOADER.get()))
                             .displayItems((parameters, output) -> {
-                            	output.accept(ItemReg.CHUNK_LOADER.get());
 
-                                for (RegistryObject<Item> disc
-                                        : ItemReg.getDiscs()) {
+                                // Dimensional Anchor
+                                output.accept(ItemReg.CHUNK_LOADER.get());
+
+                                // BuildCraft Markers
+                                output.accept(ItemReg.MARKER_VOLUME.get());
+                                output.accept(ItemReg.MARKER_PATH.get());
+
+                                // Quarry, Pump and Tank
+                                output.accept(ItemReg.QUARRY.get());
+                                output.accept(ItemReg.QUARRY_FRAME.get());
+                                output.accept(ItemReg.PUMP.get());
+                                output.accept(ItemReg.TANK.get());
+
+                                // Transport Pipes
+                                output.accept(ItemReg.PIPE_WOOD_ITEM.get());
+                                output.accept(ItemReg.PIPE_WOOD_FLUID.get());
+                                output.accept(ItemReg.PIPE_WOOD_RF.get());
+
+                                output.accept(ItemReg.PIPE_STONE_ITEM.get());
+                                output.accept(ItemReg.PIPE_STONE_FLUID.get());
+                                output.accept(ItemReg.PIPE_STONE_RF.get());
+
+                                output.accept(ItemReg.PIPE_COBBLESTONE_ITEM.get());
+                                output.accept(ItemReg.PIPE_COBBLESTONE_FLUID.get());
+                                output.accept(ItemReg.PIPE_COBBLESTONE_RF.get());
+
+                                output.accept(ItemReg.PIPE_QUARTZ_ITEM.get());
+                                output.accept(ItemReg.PIPE_QUARTZ_FLUID.get());
+                                output.accept(ItemReg.PIPE_QUARTZ_RF.get());
+
+                                output.accept(ItemReg.PIPE_GOLD_ITEM.get());
+                                output.accept(ItemReg.PIPE_GOLD_FLUID.get());
+                                output.accept(ItemReg.PIPE_GOLD_RF.get());
+
+                                output.accept(ItemReg.PIPE_SANDSTONE_ITEM.get());
+                                output.accept(ItemReg.PIPE_SANDSTONE_FLUID.get());
+                                output.accept(ItemReg.PIPE_SANDSTONE_RF.get());
+
+                                output.accept(ItemReg.PIPE_IRON_ITEM.get());
+                                output.accept(ItemReg.PIPE_IRON_FLUID.get());
+                                output.accept(ItemReg.PIPE_IRON_RF.get());
+
+                                output.accept(ItemReg.PIPE_DIAMOND_ITEM.get());
+                                output.accept(ItemReg.PIPE_DIAMOND_FLUID.get());
+                                output.accept(ItemReg.PIPE_DIAMOND_RF.get());
+
+                                output.accept(ItemReg.PIPE_DIAMOND_WOOD_ITEM.get());
+                                output.accept(ItemReg.PIPE_DIAMOND_WOOD_FLUID.get());
+                                output.accept(ItemReg.PIPE_DIAMOND_WOOD_RF.get());
+
+                                output.accept(ItemReg.PIPE_CLAY_ITEM.get());
+                                output.accept(ItemReg.PIPE_CLAY_FLUID.get());
+
+                                output.accept(ItemReg.PIPE_VOID_ITEM.get());
+                                output.accept(ItemReg.PIPE_VOID_FLUID.get());
+
+                                output.accept(ItemReg.PIPE_OBSIDIAN_ITEM.get());
+                                output.accept(ItemReg.PIPE_LAPIS_ITEM.get());
+                                output.accept(ItemReg.PIPE_DAIZULI_ITEM.get());
+                                output.accept(ItemReg.PIPE_EMZULI_ITEM.get());
+                                output.accept(ItemReg.PIPE_STRIPES_ITEM.get());
+                                output.accept(ItemReg.PIPE_STRUCTURE.get());
+
+                                // Pipe Plug
+                                output.accept(ItemReg.PIPE_PLUG_BLOCKER.get());
+
+                                // Music Discs
+                                for (RegistryObject<Item> disc : ItemReg.getDiscs()) {
                                     output.accept(disc.get());
                                 }
                             })

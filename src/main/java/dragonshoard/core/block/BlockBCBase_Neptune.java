@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dragonshoard.api.properties.BuildCraftProperties;
-import dragonshoard.core.registry.TagManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -32,21 +31,6 @@ public class BlockBCBase_Neptune extends Block {
         super(properties.strength(5.0F, 10.0F).sound(SoundType.METAL));
 
         this.id = id == null ? "" : id;
-
-        if (!this.id.isEmpty()) {
-            TagManager.getTag(
-                    this.id,
-                    TagManager.EnumTagType.UNLOCALIZED_NAME
-            );
-            TagManager.getTag(
-                    this.id,
-                    TagManager.EnumTagType.REGISTRY_NAME
-            );
-            TagManager.getTag(
-                    this.id,
-                    TagManager.EnumTagType.CREATIVE_TAB
-            );
-        }
 
         if (this instanceof IBlockWithFacing facingBlock) {
             registerDefaultState(
