@@ -34,6 +34,12 @@ public final class PipeModelPipelineLog {
         return begin(stage, details);
     }
 
+    public static void logOnce(String key, String stage, String details) {
+        if (LOGGED_ONCE.add(key)) {
+            log(0L, stage, details);
+        }
+    }
+
     public static void logCurrent(String stage, String details) {
         Long trace = CURRENT_TRACE.get();
         log(trace == null ? 0L : trace, stage, details);
