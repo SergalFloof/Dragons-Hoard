@@ -40,7 +40,7 @@ public final class PipeClientEvents {
             ModelResourceLocation inventoryModel =
                     new ModelResourceLocation(itemId, "inventory");
 
-            models.put(inventoryModel, ModelPipeItem.INSTANCE);
+            models.put(inventoryModel, ModelPipeItem.create(((IItemPipe) item).getDefinition()));
         }
     }
 }
