@@ -291,5 +291,9 @@
   "buildcraft.fluid.heat_2": "%s (§cSearing§r)",
   "chat.pipe.rf.iron.mode": "Switched to %d RF/t limit",
   "tile.tankBlock.name": "Tank",
-  "tile.filteredBufferBlock.name": "Filtered Buffer"
+  "tile.filteredBufferBlock.name": "Filtered Buffer",
+  "block.dragons_hoard.quarry": "Quarry",
+  "block.dragons_hoard.pump": "Pump",
+  "block.dragons_hoard.tank": "Tank",
+  "block.dragons_hoard.marker_volume": "Land Mark"
 }
