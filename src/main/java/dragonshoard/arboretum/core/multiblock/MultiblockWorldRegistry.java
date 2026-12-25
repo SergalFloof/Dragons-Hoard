@@ -417,7 +417,7 @@ public class MultiblockWorldRegistry {
     public void addDirtyController(
             IMultiblockControllerInternal dirtyController) {
         dirtyControllers.add(dirtyController);
-}
+    }
 
     /**
      * Returns an unmodifiable set of active controllers.
