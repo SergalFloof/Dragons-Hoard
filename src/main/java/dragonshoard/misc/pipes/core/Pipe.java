@@ -1,67 +1,53 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe;
+package dragonshoard.misc.pipes.core;
 
-import java.io.IOException;
 import java.util.EnumMap;
 import java.util.List;
 
 import javax.annotation.Nonnull;
-
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.BlockPos;
-
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import javax.annotation.Nullable;
 
 import dragonshoard.api.core.InvalidInputDataException;
-import dragonshoard.api.tiles.IDebuggable;
-import dragonshoard.api.transport.pipe.ICustomPipeConnection;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import dragonshoard.api.transport.pipe.PipeApi;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeConnectionAPI;
-import dragonshoard.api.transport.pipe.PipeDefinition;
-import dragonshoard.api.transport.pipe.PipeEventConnectionChange;
-import dragonshoard.api.transport.pipe.PipeFaceTex;
-import dragonshoard.api.transport.pipe.PipeFlow;
-import dragonshoard.api.transport.pluggable.PipePluggable;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.PipeApi;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeConnectionAPI;
+import dragonshoard.api.pipes.core.PipeDefinition;
+import dragonshoard.api.pipes.core.PipeEventConnectionChange;
+import dragonshoard.api.pipes.core.PipeFlow;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
 
-import buildcraft.lib.misc.MessageUtil;
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.net.PacketBufferBC;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 
-import buildcraft.transport.client.model.key.PipeModelKey;
+public final class Pipe implements IPipe {
 
-public final class Pipe implements IPipe, IDebuggable {
-    private static final float DEFAULT_CONNECTION_DISTANCE = 0.25f;
+    private static final float DEFAULT_CONNECTION_DISTANCE = 0.25F;
 
     public final IPipeHolder holder;
     public final PipeDefinition definition;
     public final PipeBehaviour behaviour;
     public final PipeFlow flow;
-    private EnumDyeColor colour = null;
-    private boolean updateMarked = true;
-    private final EnumMap<EnumFacing, Float> connected = new EnumMap<>(EnumFacing.class);
-    private final EnumMap<EnumFacing, ConnectedType> types = new EnumMap<>(EnumFacing.class);
 
-    @SideOnly(Side.CLIENT)
-    private PipeModelKey lastModel;
+    private DyeColor colour;
+    private boolean updateMarked = true;
+
+    private final EnumMap<Direction, Float> connected =
+            new EnumMap<>(Direction.class);
+
+    private final EnumMap<Direction, ConnectedType> types =
+            new EnumMap<>(Direction.class);
 
     public Pipe(IPipeHolder holder, PipeDefinition definition) {
         this.holder = holder;
@@ -70,123 +56,95 @@ public final class Pipe implements IPipe, IDebuggable {
         this.flow = definition.flowType.creator.createFlow(this);
     }
 
-    // read + write
+    public Pipe(IPipeHolder holder, CompoundTag tag)
+            throws InvalidInputDataException {
 
-    public Pipe(IPipeHolder holder, NBTTagCompound nbt) throws InvalidInputDataException {
         this.holder = holder;
-        this.colour = NBTUtilBC.readEnum(nbt.getTag("col"), EnumDyeColor.class);
-        this.definition = PipeRegistry.INSTANCE.loadDefinition(nbt.getString("def"));
+
+        String identifier = tag.getString("def");
+        PipeDefinition loadedDefinition =
+                PipeRegistry.INSTANCE.loadDefinition(identifier);
+
+        this.definition = loadedDefinition;
+
+        if (tag.contains("col", Tag.TAG_INT)) {
+            this.colour = DyeColor.byId(tag.getInt("col"));
+        }
+
         if (!definition.canBeColoured) {
             colour = null;
         }
-        this.behaviour = definition.logicLoader.loadBehaviour(this, nbt.getCompoundTag("beh"));
-        this.flow = definition.flowType.loader.loadFlow(this, nbt.getCompoundTag("flow"));
 
-        int connectionData = nbt.getInteger("con");
-        for (EnumFacing face : EnumFacing.VALUES) {
-            int data = (connectionData >>> (face.ordinal() * 2)) & 0b11;
-            // The only important aspect of this is the pipe type
-            // as the texture index is just used at the client (which is updated in the first tick)
-            // and the distance is only used on the server for item pipe travel times.
-            // (which is minor enough that it doesn't really matter)
-            if (data == 0b01) {
-                connected.put(face, DEFAULT_CONNECTION_DISTANCE);
-                types.put(face, ConnectedType.PIPE);
-            } else if (data == 0b10) {
-                connected.put(face, DEFAULT_CONNECTION_DISTANCE);
-                types.put(face, ConnectedType.TILE);
+        this.behaviour = definition.logicLoader.loadBehaviour(
+                this,
+                tag.getCompound("beh")
+        );
+
+        this.flow = definition.flowType.loader.loadFlow(
+                this,
+                tag.getCompound("flow")
+        );
+
+        ListTag connections = tag.getList("connections", Tag.TAG_COMPOUND);
+
+        for (int i = 0; i < connections.size(); i++) {
+            CompoundTag entry = connections.getCompound(i);
+
+            Direction direction = Direction.byName(
+                    entry.getString("direction")
+            );
+
+            if (direction == null) {
+                continue;
+            }
+
+            int type = entry.getInt("type");
+
+            if (type == 1) {
+                connected.put(direction, DEFAULT_CONNECTION_DISTANCE);
+                types.put(direction, ConnectedType.PIPE);
+            } else if (type == 2) {
+                connected.put(direction, DEFAULT_CONNECTION_DISTANCE);
+                types.put(direction, ConnectedType.TILE);
             }
         }
     }
 
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = new NBTTagCompound();
-        nbt.setTag("col", NBTUtilBC.writeEnum(colour));
-        nbt.setString("def", definition.identifier.toString());
-        nbt.setTag("beh", behaviour.writeToNbt());
-        nbt.setTag("flow", flow.writeToNbt());
+    public CompoundTag writeToNbt() {
+        CompoundTag tag = new CompoundTag();
 
-        int connectionData = 0;
-        for (EnumFacing face : EnumFacing.VALUES) {
-            ConnectedType type = types.get(face);
-            if (type != null) {
-                int data = type == ConnectedType.PIPE ? 0b01 : 0b10;
-                connectionData |= data << (face.ordinal() * 2);
-            }
+        tag.putString("def", definition.identifier.toString());
+
+        if (colour != null) {
+            tag.putInt("col", colour.getId());
         }
-        nbt.setInteger("con", connectionData);
-        return nbt;
-    }
 
-    // network
+        tag.put("beh", behaviour.writeToNbt());
+        tag.put("flow", flow.writeToNbt());
 
-    public Pipe(IPipeHolder holder, PacketBufferBC buffer, MessageContext ctx) throws IOException {
-        this.holder = holder;
-        try {
-            this.definition = PipeRegistry.INSTANCE.loadDefinition(buffer.readString(256));
-        } catch (InvalidInputDataException e) {
-            throw new IOException(e);
-        }
-        this.behaviour = definition.logicConstructor.createBehaviour(this);
-        readPayload(buffer, Side.CLIENT, ctx);
-        this.flow = definition.flowType.creator.createFlow(this);
-        this.flow.readPayload(PipeFlow.NET_ID_FULL_STATE, buffer, Side.CLIENT);
-    }
+        ListTag connections = new ListTag();
 
-    public void writeCreationPayload(PacketBufferBC buffer) {
-        buffer.writeString(definition.identifier.toString());
-        writePayload(buffer, Side.SERVER);
-        flow.writePayload(PipeFlow.NET_ID_FULL_STATE, buffer, Side.SERVER);
-    }
+        for (Direction direction : Direction.values()) {
+            ConnectedType type = types.get(direction);
 
-    public void writePayload(PacketBufferBC buffer, Side side) {
-        if (side == Side.SERVER) {
-            buffer.writeByte(colour == null ? 0 : colour.getMetadata() + 1);
-            for (EnumFacing face : EnumFacing.VALUES) {
-                Float con = connected.get(face);
-                if (con != null) {
-                    buffer.writeBoolean(true);
-                    buffer.writeFloat(con);
-                    MessageUtil.writeEnumOrNull(buffer, types.get(face));
-                } else {
-                    buffer.writeBoolean(false);
-                }
-            }
-            behaviour.writePayload(buffer, side);
-        }
-    }
-
-    @SideOnly(Side.CLIENT)
-    public void readPayload(PacketBufferBC buffer, Side side, MessageContext ctx) throws IOException {
-        if (side == Side.CLIENT) {
-            connected.clear();
-            types.clear();
-
-            int nColour = buffer.readUnsignedByte();
-            colour = nColour == 0 ? null : EnumDyeColor.byMetadata(nColour - 1);
-
-            for (EnumFacing face : EnumFacing.VALUES) {
-                if (buffer.readBoolean()) {
-                    float dist = buffer.readFloat();
-
-                    connected.put(face, dist);
-
-                    ConnectedType type = MessageUtil.readEnumOrNull(buffer, ConnectedType.class);
-                    types.put(face, type);
-                }
+            if (type == null) {
+                continue;
             }
 
-            behaviour.readPayload(buffer, side, ctx);
+            CompoundTag entry = new CompoundTag();
+            entry.putString("direction", direction.getName());
+            entry.putInt(
+                    "type",
+                    type == ConnectedType.PIPE ? 1 : 2
+            );
 
-            PipeModelKey model = getModel();
-            if (!model.equals(lastModel)) {
-                lastModel = model;
-                getHolder().scheduleRenderUpdate();
-            }
+            connections.add(entry);
         }
-    }
 
-    // IPipe
+        tag.put("connections", connections);
+
+        return tag;
+    }
 
     @Override
     public IPipeHolder getHolder() {
@@ -209,33 +167,37 @@ public final class Pipe implements IPipe, IDebuggable {
     }
 
     @Override
-    public EnumDyeColor getColour() {
-        return this.colour;
+    public DyeColor getColour() {
+        return colour;
     }
 
     @Override
-    public void setColour(EnumDyeColor colour) {
+    public void setColour(DyeColor colour) {
         if (definition.canBeColoured) {
             this.colour = colour;
             markForUpdate();
+            holder.scheduleRenderUpdate();
+            holder.scheduleNetworkUpdate(
+                    IPipeHolder.PipeMessageReceiver.BEHAVIOUR
+            );
         }
     }
 
-    // Caps
-
     @Override
-    public boolean hasCapability(@Nonnull Capability<?> capability, EnumFacing facing) {
-        return getCapability(capability, facing) != null;
-    }
+    @Nonnull
+    public <T> LazyOptional<T> getCapability(
+            @Nonnull Capability<T> capability,
+            @Nullable Direction direction
+    ) {
+        LazyOptional<T> value =
+                behaviour.getCapability(capability, direction);
 
-    @Override
-    public <T> T getCapability(@Nonnull Capability<T> capability, EnumFacing facing) {
-        T val = behaviour.getCapability(capability, facing);
-        if (val != null) return val;
-        return flow.getCapability(capability, facing);
-    }
+        if (value.isPresent()) {
+            return value;
+        }
 
-    // misc
+        return flow.getCapability(capability, direction);
+    }
 
     public void onLoad() {
         markForUpdate();
@@ -243,12 +205,12 @@ public final class Pipe implements IPipe, IDebuggable {
 
     public void onTick() {
         if (updateMarked) {
-            // Ensure that the behaviour and flow *always* get valid connection data
-            // (for example if we just read from disk)
             updateConnections();
         }
+
         behaviour.onTick();
         flow.onTick();
+
         if (updateMarked) {
             updateConnections();
         }
@@ -259,98 +221,191 @@ public final class Pipe implements IPipe, IDebuggable {
     }
 
     private void updateConnections() {
-        if (holder.getPipeWorld().isRemote) {
+        if (holder.getPipeWorld().isClientSide) {
             return;
         }
+
         updateMarked = false;
 
-        EnumMap<EnumFacing, Float> old = connected.clone();
+        EnumMap<Direction, Float> oldConnections =
+                new EnumMap<>(connected);
 
         connected.clear();
         types.clear();
 
-        for (EnumFacing facing : EnumFacing.VALUES) {
-            PipePluggable plug = getHolder().getPluggable(facing);
+        for (Direction direction : Direction.values()) {
+            PipePluggable plug = holder.getPluggable(direction);
+
             if (plug != null && plug.isBlocking()) {
                 continue;
             }
-            TileEntity oTile = getHolder().getNeighbourTile(facing);
-            if (oTile == null) {
+
+            BlockEntity neighbourTile =
+                    holder.getNeighbourTile(direction);
+
+            if (neighbourTile == null) {
                 continue;
             }
-            IPipe oPipe = getHolder().getNeighbourPipe(facing);
-            if (oPipe != null) {
-                PipeBehaviour oBehaviour = oPipe.getBehaviour();
-                if (oBehaviour == null) {
+
+            IPipe neighbourPipe =
+                    holder.getNeighbourPipe(direction);
+
+            if (neighbourPipe != null) {
+                PipePluggable neighbourPlug =
+                        neighbourTile.getCapability(
+                                PipeApi.CAP_PLUG,
+                                direction.getOpposite()
+                        ).orElse(null);
+
+                if (neighbourPlug == null || !neighbourPlug.isBlocking()) {
+                    if (canPipesConnect(
+                            direction,
+                            this,
+                            neighbourPipe
+                    )) {
+                        connected.put(
+                                direction,
+                                DEFAULT_CONNECTION_DISTANCE
+                        );
+                        types.put(direction, ConnectedType.PIPE);
+                    }
+
                     continue;
                 }
-                PipePluggable oPlug = oTile.getCapability(PipeApi.CAP_PLUG, facing.getOpposite());
-                if (oPlug == null || !oPlug.isBlocking()) {
-                    if (canPipesConnect(facing, this, oPipe)) {
-                        connected.put(facing, DEFAULT_CONNECTION_DISTANCE);
-                        types.put(facing, ConnectedType.PIPE);
+            }
+
+            BlockPos neighbourPos =
+                    holder.getPipePos().relative(direction);
+
+            var level = holder.getPipeWorld();
+            var state = level.getBlockState(neighbourPos);
+
+            var customConnection =
+                    PipeConnectionAPI.getCustomConnection(state.getBlock());
+
+            float extension = DEFAULT_CONNECTION_DISTANCE;
+
+            if (customConnection != null) {
+                extension += customConnection.getExtension(
+                        level,
+                        neighbourPos,
+                        direction.getOpposite(),
+                        state
+                );
+            }
+
+            boolean forced =
+                    behaviour.shouldForceConnection(
+                            direction,
+                            neighbourTile
+                    )
+                    || flow.shouldForceConnection(
+                            direction,
+                            neighbourTile
+                    );
+
+            boolean allowed =
+                    behaviour.canConnect(direction, neighbourTile)
+                    && flow.canConnect(direction, neighbourTile);
+
+            if (forced || allowed) {
+                connected.put(direction, extension);
+                types.put(direction, ConnectedType.TILE);
+            }
+        }
+
+        if (!oldConnections.equals(connected)) {
+            for (Direction direction : Direction.values()) {
+                boolean wasConnected =
+                        oldConnections.containsKey(direction);
+
+                boolean isConnected =
+                        connected.containsKey(direction);
+
+                if (wasConnected != isConnected) {
+                    IPipe neighbour =
+                            holder.getNeighbourPipe(direction);
+
+                    if (neighbour != null) {
+                        neighbour.markForUpdate();
                     }
-                    continue;
+
+                    holder.fireEvent(
+                            new PipeEventConnectionChange(
+                                    holder,
+                                    direction
+                            )
+                    );
                 }
             }
-
-            BlockPos nPos = holder.getPipePos().offset(facing);
-            IBlockState neighbour = holder.getPipeWorld().getBlockState(nPos);
-
-            ICustomPipeConnection cust = PipeConnectionAPI.getCustomConnection(neighbour.getBlock());
-            if (cust == null) {
-                cust = DefaultPipeConnection.INSTANCE;
-            }
-            float ext = DEFAULT_CONNECTION_DISTANCE
-                + cust.getExtension(holder.getPipeWorld(), nPos, facing.getOpposite(), neighbour);
-
-            if (behaviour.shouldForceConnection(facing, oTile) || flow.shouldForceConnection(facing, oTile)
-                || (behaviour.canConnect(facing, oTile) && flow.canConnect(facing, oTile))) {
-                connected.put(facing, ext);
-                types.put(facing, ConnectedType.TILE);
-            }
         }
-        if (!old.equals(connected)) {
-            for (EnumFacing face : EnumFacing.VALUES) {
-                boolean o = old.containsKey(face);
-                boolean n = connected.containsKey(face);
-                if (o != n) {
-                    IPipe oPipe = getHolder().getNeighbourPipe(face);
-                    if (oPipe != null) {
-                        oPipe.markForUpdate();
-                    }
-                    holder.fireEvent(new PipeEventConnectionChange(holder, face));
-                }
+
+        holder.scheduleNetworkUpdate(
+                IPipeHolder.PipeMessageReceiver.BEHAVIOUR
+        );
+    }
+
+    public void addDrops(NonNullList<ItemStack> drops, int fortune) {
+        var pipeItem = PipeApi.pipeRegistry.getItemForPipe(definition);
+
+        if (pipeItem instanceof Item item) {
+            ItemStack stack = new ItemStack(item);
+
+            if (colour != null) {
+                stack.getOrCreateTag().putInt("colour", colour.getId());
             }
+
+            drops.add(stack);
         }
-        getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
+
+        flow.addDrops(drops, fortune);
+        behaviour.addDrops(drops, fortune);
     }
 
-    public void addDrops(NonNullList<ItemStack> toDrop, int fortune) {
-        Item item = (Item) PipeApi.pipeRegistry.getItemForPipe(definition);
-        if (item != null) {
-            toDrop.add(new ItemStack(item, 1, colour == null ? 0 : 1 + colour.ordinal()));
-        }
-        flow.addDrops(toDrop, fortune);
-        behaviour.addDrops(toDrop, fortune);
+    public static boolean canPipesConnect(
+            Direction direction,
+            IPipe first,
+            IPipe second
+    ) {
+        return canColoursConnect(
+                first.getColour(),
+                second.getColour()
+        )
+        && canBehavioursConnect(
+                direction,
+                first.getBehaviour(),
+                second.getBehaviour()
+        )
+        && canFlowsConnect(
+                direction,
+                first.getFlow(),
+                second.getFlow()
+        );
     }
 
-    public static boolean canPipesConnect(EnumFacing to, IPipe one, IPipe two) {
-        return canColoursConnect(one.getColour(), two.getColour())//
-        && canBehavioursConnect(to, one.getBehaviour(), two.getBehaviour())//
-        && canFlowsConnect(to, one.getFlow(), two.getFlow());
+    public static boolean canColoursConnect(
+            DyeColor first,
+            DyeColor second
+    ) {
+        return first == null || second == null || first == second;
     }
 
-    public static boolean canColoursConnect(EnumDyeColor one, EnumDyeColor two) {
-        return one == null || two == null || one == two;
+    public static boolean canBehavioursConnect(
+            Direction direction,
+            PipeBehaviour first,
+            PipeBehaviour second
+    ) {
+        return first.canConnect(direction, second)
+                && second.canConnect(direction.getOpposite(), first);
     }
 
-    public static boolean canBehavioursConnect(EnumFacing to, PipeBehaviour one, PipeBehaviour two) {
-        return one.canConnect(to, two) && two.canConnect(to.getOpposite(), one);
-    }
-
-    public static boolean canFlowsConnect(EnumFacing to, PipeFlow one, PipeFlow two) {
-        return one.canConnect(to, two) && two.canConnect(to.getOpposite(), one);
+    public static boolean canFlowsConnect(
+            Direction direction,
+            PipeFlow first,
+            PipeFlow second
+    ) {
+        return first.canConnect(direction, second)
+                && second.canConnect(direction.getOpposite(), first);
     }
 
     @Override
@@ -358,80 +413,82 @@ public final class Pipe implements IPipe, IDebuggable {
         updateMarked = true;
     }
 
-    @SideOnly(Side.CLIENT)
-    public PipeModelKey getModel() {
-        PipeFaceTex[] sides = new PipeFaceTex[6];
-        float[] mc = new float[6];
-        for (EnumFacing face : EnumFacing.VALUES) {
-            int i = face.ordinal();
-            sides[i] = behaviour.getTextureData(face);
-            mc[i] = getConnectedDist(face);
+    @Override
+    public BlockEntity getConnectedTile(Direction direction) {
+        if (!connected.containsKey(direction)) {
+            return null;
         }
-        return new PipeModelKey(definition, behaviour.getTextureData(null), sides, mc, colour);
-    }
 
-    @Override
-    public TileEntity getConnectedTile(EnumFacing side) {
-        if (connected.containsKey(side)) {
-            TileEntity offset = getHolder().getNeighbourTile(side);
-            if (offset == null && !getHolder().getPipeWorld().isRemote) {
-                markForUpdate();
-            } else {
-                return offset;
-            }
+        BlockEntity neighbour = holder.getNeighbourTile(direction);
+
+        if (neighbour == null && !holder.getPipeWorld().isClientSide) {
+            markForUpdate();
         }
-        return null;
+
+        return neighbour;
     }
 
     @Override
-    public IPipe getConnectedPipe(EnumFacing side) {
-        if (connected.containsKey(side) && getConnectedType(side) == ConnectedType.PIPE) {
-            IPipe offset = getHolder().getNeighbourPipe(side);
-            if (offset == null && !getHolder().getPipeWorld().isRemote) {
-                markForUpdate();
-            } else {
-                return offset;
-            }
+    public IPipe getConnectedPipe(Direction direction) {
+        if (!connected.containsKey(direction)
+                || getConnectedType(direction) != ConnectedType.PIPE) {
+            return null;
         }
-        return null;
+
+        IPipe neighbour = holder.getNeighbourPipe(direction);
+
+        if (neighbour == null && !holder.getPipeWorld().isClientSide) {
+            markForUpdate();
+        }
+
+        return neighbour;
     }
 
     @Override
-    public ConnectedType getConnectedType(EnumFacing side) {
-        return types.get(side);
+    public boolean isConnected(Direction direction) {
+        return connected.containsKey(direction);
     }
 
     @Override
-    public boolean isConnected(EnumFacing side) {
-        return connected.containsKey(side);
+    public ConnectedType getConnectedType(Direction direction) {
+        return types.get(direction);
     }
 
-    public float getConnectedDist(EnumFacing face) {
-        Float custom = connected.get(face);
-        return custom == null ? 0 : custom;
+    public float getConnectedDist(Direction direction) {
+        return connected.getOrDefault(direction, 0.0F);
     }
 
-    @Override
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
+    public void getDebugInfo(
+            List<String> left,
+            List<String> right,
+            Direction side
+    ) {
         left.add("Colour = " + colour);
         left.add("Definition = " + definition.identifier);
-        if (behaviour instanceof IDebuggable) {
+
+        if (behaviour instanceof dragonshoard.api.tiles.IDebuggable debug) {
             left.add("Behaviour:");
-            ((IDebuggable) behaviour).getDebugInfo(left, right, side);
+            debug.getDebugInfo(left, right, side);
             left.add("");
         } else {
             left.add("Behaviour = " + behaviour.getClass());
         }
 
-        if (flow instanceof IDebuggable) {
+        if (flow instanceof dragonshoard.api.tiles.IDebuggable debug) {
             left.add("Flow:");
-            ((IDebuggable) flow).getDebugInfo(left, right, side);
+            debug.getDebugInfo(left, right, side);
             left.add("");
         } else {
             left.add("Flow = " + flow.getClass());
         }
-        for (EnumFacing face : EnumFacing.VALUES) {
-            right.add(face + " = " + types.get(face) + ", " + getConnectedDist(face));
+
+        for (Direction direction : Direction.values()) {
+            right.add(
+                    direction + " = "
+                    + types.get(direction)
+                    + ", "
+                    + getConnectedDist(direction)
+            );
         }
     }
 }
