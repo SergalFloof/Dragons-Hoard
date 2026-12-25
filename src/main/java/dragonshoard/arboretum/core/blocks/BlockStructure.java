@@ -104,40 +104,6 @@ public abstract class BlockStructure extends BlockForestry {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private static void
-        String message = String.format(
-                "%s | event=validation_message_shown | thread=%s | dimension=%s | clicked_pos=%s | controller=%d | controller_class=%s | assembled=%s | parts=%d | error=%s | error_pos=%s%n",
-                Instant.now(),
-                Thread.currentThread().getName(),
-                level.dimension().location(),
-                clickedPos,
-                controller.hashCode(),
-                controller.getClass().getName(),
-                controller.isAssembled(),
-                controller.getComponents().size(),
-                validationError,
-                errorPos
-        );
-
-        Path logFile = FMLPaths.GAMEDIR.get()
-                .resolve("logs")
-                .resolve("arboretum-alveary-debug.log");
-
-        try {
-            Files.createDirectories(logFile.getParent());
-            Files.writeString(
-                    logFile,
-                    message,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException exception) {
-        	dragonshoard.core.util.Log.error(
-                    "Could not write Alveary click diagnostics to " + logFile);
-        }
-    }
-
     @Override
     public void setPlacedBy(
             Level level,
