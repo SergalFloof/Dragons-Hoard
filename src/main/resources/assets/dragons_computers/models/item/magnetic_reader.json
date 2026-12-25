@@ -1,5 +1,5 @@
 {
-  "parent": "computercraft:block/magnetic_reader",
+  "parent": "dragons_computers:block/magnetic_reader",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
