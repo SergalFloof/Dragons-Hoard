@@ -17,6 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import dragonshoard.api.pipes.core.EnumPipeColourType;
 import dragonshoard.api.pipes.core.IItemPipe;
@@ -52,10 +53,20 @@ public enum ModelPipeItem implements BakedModel {
 
     private static ModelItemSimple createItemModel(
             PipeDefinition definition,
-            int colour
+            int colour,
+            long trace
     ) {
+        PipeModelPipelineLog.log(trace, "ITEM_MODEL_BUILD_INPUT",
+                PipeModelPipelineLog.describe(definition)
+                        + "; stackDamageColour=" + colour
+                        + "; generator=" + PipeModelCacheBase.generator.getClass().getName());
+
         TextureAtlasSprite[] sprites =
                 PipeModelCacheBase.generator.getItemSprites(definition);
+
+        PipeModelPipelineLog.log(trace, "ITEM_MODEL_SPRITES_RECEIVED",
+                "spriteArray=" + (sprites == null ? "null" : sprites.length)
+                        + "; " + describeSprites(sprites));
 
         List<BakedQuad> quads = getQuads(
                 definition.itemModelCenter,
@@ -66,17 +77,26 @@ public enum ModelPipeItem implements BakedModel {
                 definition.getColourType()
         );
 
-        return new ModelItemSimple(
+        ModelItemSimple model = new ModelItemSimple(
                 quads,
                 ModelItemSimple.TRANSFORM_BLOCK,
                 true
         );
+
+        PipeModelPipelineLog.log(trace, "ITEM_MODEL_BUILD_OUTPUT",
+                "quadCount=" + quads.size()
+                        + "; particleSprite=" + spriteName(model.getParticleIcon())
+                        + "; gui3d=" + model.isGui3d()
+                        + "; blockLight=" + model.usesBlockLight());
+        return model;
     }
 
     private static final class DefinitionModel implements BakedModel {
         private final ItemOverrides overrides;
 
         private DefinitionModel(PipeDefinition definition) {
+            PipeModelPipelineLog.logCurrent("DEFINITION_MODEL_CREATED",
+                    PipeModelPipelineLog.describe(definition));
             this.overrides = new ItemOverrides() {
                 @Override
                 public BakedModel resolve(
@@ -86,7 +106,35 @@ public enum ModelPipeItem implements BakedModel {
                         LivingEntity entity,
                         int seed
                 ) {
-                    return createItemModel(definition, stack.getDamageValue());
+                    ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+                    long trace = PipeModelPipelineLog.beginOnce(
+                            "item:" + itemId + ":" + stack.getDamageValue(),
+                            "ITEM_OVERRIDE_RESOLVE",
+                            "item=" + itemId
+                                    + "; damage=" + stack.getDamageValue()
+                                    + "; count=" + stack.getCount()
+                                    + "; levelPresent=" + (level != null)
+                                    + "; entity=" + (entity == null ? "null" : entity.getClass().getName())
+                                    + "; " + PipeModelPipelineLog.describe(definition)
+                    );
+
+                    if (trace == 0L) {
+                        return createItemModel(definition, stack.getDamageValue(), 0L);
+                    }
+
+                    try {
+                        ModelItemSimple resolved = createItemModel(
+                                definition, stack.getDamageValue(), trace);
+                        PipeModelPipelineLog.end(trace, "ITEM_OVERRIDE_RESOLVE_END",
+                                "resolvedModel=" + resolved.getClass().getName());
+                        return resolved;
+                    } catch (RuntimeException exception) {
+                        PipeModelPipelineLog.log(trace, "ITEM_OVERRIDE_FAILURE",
+                                exception.getClass().getName() + ": " + exception.getMessage());
+                        PipeModelPipelineLog.end(trace, "ITEM_OVERRIDE_ABORT",
+                                "model resolution failed");
+                        throw exception;
+                    }
                 }
             };
         }
@@ -134,6 +182,20 @@ public enum ModelPipeItem implements BakedModel {
         public ItemOverrides getOverrides() {
             return overrides;
         }
+    }
+
+    private static String describeSprites(TextureAtlasSprite[] sprites) {
+        if (sprites == null) return "null";
+        StringBuilder result = new StringBuilder("[");
+        for (int i = 0; i < sprites.length; i++) {
+            if (i > 0) result.append(", ");
+            result.append(i).append('=').append(spriteName(sprites[i]));
+        }
+        return result.append(']').toString();
+    }
+
+    private static String spriteName(TextureAtlasSprite sprite) {
+        return sprite == null ? "<null>" : sprite.contents().name().toString();
     }
 
     static {
@@ -329,6 +391,14 @@ public enum ModelPipeItem implements BakedModel {
     ) {
         List<BakedQuad> quads = new ArrayList<>();
 
+        PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_INPUT",
+                "center=" + PipeModelPipelineLog.describe(center)
+                        + "; top=" + PipeModelPipelineLog.describe(top)
+                        + "; bottom=" + PipeModelPipelineLog.describe(bottom)
+                        + "; spriteArray=" + (sprites == null ? "null" : sprites.length)
+                        + "; colourDamage=" + colour
+                        + "; colourType=" + colourType);
+
         if (center == top && center == bottom) {
             addQuads(QUADS_SAME, sprites, quads, center);
         } else {
@@ -365,6 +435,8 @@ public enum ModelPipeItem implements BakedModel {
             }
         }
 
+        PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_OUTPUT",
+                "quadCount=" + quads.size());
         return quads;
     }
 
@@ -386,6 +458,11 @@ public enum ModelPipeItem implements BakedModel {
             int colour = face.getColour(i);
             int spriteIndex = face.getTexture(i);
             TextureAtlasSprite sprite = getSprite(sprites, spriteIndex);
+            PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_SPRITE_USE",
+                    "faceTextureIndex=" + spriteIndex
+                            + "; resolvedSprite=" + spriteName(sprite)
+                            + "; sourceQuadCount=" + from.length
+                            + "; vertexColour=" + colour);
 
             for (MutableQuad quad : from) {
                 if (quad == null) {
