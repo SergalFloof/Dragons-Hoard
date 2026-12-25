@@ -51,7 +51,6 @@ import dragonshoard.arboretum.core.climate.ClimateStateHelper;
 import dragonshoard.arboretum.core.config.Config;
 import dragonshoard.arboretum.core.config.Constants;
 import dragonshoard.arboretum.core.config.GameMode;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.errors.EnumErrorCode;
 import dragonshoard.arboretum.core.errors.ErrorStateRegistry;
 import dragonshoard.arboretum.core.genetics.ManagerGenetics;
@@ -386,7 +385,6 @@ public class Arboretum {
 	private void clientSetup(FMLClientSetupEvent event) {
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			
-			ModelPathDiagnostics.start();
 			
 			event.enqueueWork(() -> {
 				MenuScreens.<ContainerWorktable, GuiWorktable>register(
