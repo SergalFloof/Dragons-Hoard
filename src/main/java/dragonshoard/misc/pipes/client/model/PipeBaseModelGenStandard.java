@@ -501,10 +501,25 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
             int startIndex = quads.size();
 
             for (int i = 0; i < tex.getCount(); i++) {
+                int textureIndex = tex.getTexture(i);
+                TextureAtlasSprite selectedSprite =
+                        getSprite(spriteArray, tex, i);
+                PipeModelPipelineLog.logOnce(
+                        "block-face-texture:" + key.hashCode() + ":" + face + ":" + i,
+                        "BLOCK_FACE_TEXTURE",
+                        "face=" + face
+                                + "; connectionSize=" + size
+                                + "; faceTextureIndex=" + textureIndex
+                                + "; texturePath=" + (key.definition != null
+                                        && textureIndex >= 0
+                                        && textureIndex < key.definition.textures.length
+                                        ? key.definition.textures[textureIndex] : "<out-of-range>")
+                                + "; sprite=" + describeSprite(selectedSprite));
+
                 addQuads(
                         quadArray,
                         quads,
-                        getSprite(spriteArray, tex, i)
+                        selectedSprite
                 );
 
                 int c = tex.getColour(i);
@@ -627,6 +642,13 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
             baked.add(quad.toBakedBlock());
         }
 
+        PipeModelPipelineLog.logOnce(
+                "block-translucent-generated:" + key.hashCode(),
+                "BLOCK_TRANSLUCENT_GENERATE_OUTPUT",
+                "mutableQuadCount=" + quads.size()
+                        + "; bakedQuadCount=" + baked.size()
+                        + "; overlaySprite=" + describeSprite(sprite)
+                        + "; colour=" + key.colour);
         return baked;
     }
 
