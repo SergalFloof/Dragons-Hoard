@@ -410,7 +410,7 @@ public enum ModelPipeItem implements BakedModel {
 
     @Override
     public TextureAtlasSprite getParticleIcon() {
-        return SpriteUtil.missingSprite();
+        return PipeSprites.PIPE_PARTICLE.getSprite();
     }
 
     @Override
