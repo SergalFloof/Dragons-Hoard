@@ -314,8 +314,7 @@ public abstract class BlockAlveary extends BlockStructure
                     IAlvearyControllerInternal alveary =
                             tileAlveary.getMultiblockLogic().getController();
 
-                    if (alveary == null) {
-                    } else {
+                    if (alveary != null) {
                         BlockPos referenceCoord = alveary.getReferenceCoord();
 
                         alveary.reassemble();
@@ -328,48 +327,6 @@ public abstract class BlockAlveary extends BlockStructure
                     }
                 }
         );
-    }
-
-    private static void
-
-        Path logFile = FMLPaths.GAMEDIR.get()
-                .resolve("logs")
-                .resolve("arboretum-alveary-debug.log");
-
-        try {
-            Files.createDirectories(logFile.getParent());
-            Files.writeString(
-                    logFile,
-                    message,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException exception) {
-            dragonshoard.core.util.Log.error(
-                    "Could not write Alveary controller diagnostics to " + logFile);
-        }
-    }
-
-    private static void
-
-        Path logFile = FMLPaths.GAMEDIR.get()
-                .resolve("logs")
-                .resolve("arboretum-alveary-debug.log");
-
-        try {
-            Files.createDirectories(logFile.getParent());
-            Files.writeString(
-                    logFile,
-                    message,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException exception) {
-            dragonshoard.core.util.Log.error(
-                    "Could not write Alveary neighbor diagnostics to " + logFile);
-        }
     }
 
     @Override
