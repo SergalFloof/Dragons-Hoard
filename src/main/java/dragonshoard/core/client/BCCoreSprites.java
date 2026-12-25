@@ -121,7 +121,7 @@ public class BCCoreSprites {
         TRIGGER_POWER_STAGE = new EnumMap<>(EnumPowerStage.class);
         for (EnumPowerStage stage : EnumPowerStage.values()) {
             if (stage == EnumPowerStage.BLACK) continue;
-            String tex = "triggers/trigger_engineheat_" + stage.name();
+            String tex = "triggers/trigger_engineheat_" + stage.name().toLowerCase(Locale.ROOT);
             TRIGGER_POWER_STAGE.put(stage, getHolder(tex));
         }
     }
