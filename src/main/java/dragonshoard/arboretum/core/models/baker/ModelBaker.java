@@ -11,7 +11,6 @@ import org.joml.Vector3f;
 import dragonshoard.arboretum.api.core.IModelBaker;
 import dragonshoard.arboretum.api.core.IModelBakerModel;
 import dragonshoard.arboretum.core.config.Constants;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
@@ -178,13 +177,6 @@ public final class ModelBaker implements IModelBaker {
             .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
             .apply(MissingTextureAtlasSprite.getLocation());
 
-        ModelPathDiagnostics.logMessage(
-                "MODEL BAKER ADD FACE"
-                + " | FACE: " + facing
-                + " | TINT: " + colorIndex
-                + " | SPRITE: " + (sprite == null ? "NULL" : sprite.contents().name())
-                + " | MISSING SPRITE: " + (sprite == missingSprite)
-        );
 
         if (sprite != missingSprite) {
             faces.add(new ModelBakerFace(facing, colorIndex, sprite));
@@ -242,13 +234,6 @@ public final class ModelBaker implements IModelBaker {
             currentModel.addModelQuadsPost(bakedModel);
         }
 
-        ModelPathDiagnostics.logMessage(
-                "MODEL BAKER FINISHED"
-                + " | ITEM: " + flip
-                + " | GENERATED FACES: " + faces.size()
-                + " | PRE MODELS: " + bakedModels.size()
-                + " | POST MODELS: " + bakedModelsPost.size()
-        );
 
         return currentModel;
     }
