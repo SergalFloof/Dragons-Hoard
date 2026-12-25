@@ -2,7 +2,7 @@
   "multipart": [
     {
       "apply": {
-        "model": "computercraft:block/cable_core"
+        "model": "dragons_computers:block/cable_core"
       },
       "when": {
         "cable": "true"
@@ -10,7 +10,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/cable_arm",
+        "model": "dragons_computers:block/cable_arm",
         "x": 90
       },
       "when": {
@@ -19,7 +19,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/cable_arm",
+        "model": "dragons_computers:block/cable_arm",
         "x": 270
       },
       "when": {
@@ -28,7 +28,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/cable_arm",
+        "model": "dragons_computers:block/cable_arm",
         "y": 180
       },
       "when": {
@@ -37,7 +37,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/cable_arm"
+        "model": "dragons_computers:block/cable_arm"
       },
       "when": {
         "south": "true"
@@ -45,7 +45,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/cable_arm",
+        "model": "dragons_computers:block/cable_arm",
         "y": 90
       },
       "when": {
@@ -54,7 +54,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/cable_arm",
+        "model": "dragons_computers:block/cable_arm",
         "y": 270
       },
       "when": {
@@ -63,7 +63,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off",
+        "model": "dragons_computers:block/wired_modem_off",
         "x": 270
       },
       "when": {
@@ -72,7 +72,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off",
+        "model": "dragons_computers:block/wired_modem_off",
         "x": 90
       },
       "when": {
@@ -81,7 +81,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off"
+        "model": "dragons_computers:block/wired_modem_off"
       },
       "when": {
         "modem": "north_off"
@@ -89,7 +89,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off",
+        "model": "dragons_computers:block/wired_modem_off",
         "y": 180
       },
       "when": {
@@ -98,7 +98,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off",
+        "model": "dragons_computers:block/wired_modem_off",
         "y": 270
       },
       "when": {
@@ -107,7 +107,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off",
+        "model": "dragons_computers:block/wired_modem_off",
         "y": 90
       },
       "when": {
@@ -116,7 +116,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on",
+        "model": "dragons_computers:block/wired_modem_on",
         "x": 270
       },
       "when": {
@@ -125,7 +125,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on",
+        "model": "dragons_computers:block/wired_modem_on",
         "x": 90
       },
       "when": {
@@ -134,7 +134,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on"
+        "model": "dragons_computers:block/wired_modem_on"
       },
       "when": {
         "modem": "north_on"
@@ -142,7 +142,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on",
+        "model": "dragons_computers:block/wired_modem_on",
         "y": 180
       },
       "when": {
@@ -151,7 +151,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on",
+        "model": "dragons_computers:block/wired_modem_on",
         "y": 270
       },
       "when": {
@@ -160,7 +160,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on",
+        "model": "dragons_computers:block/wired_modem_on",
         "y": 90
       },
       "when": {
@@ -169,7 +169,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off_peripheral",
+        "model": "dragons_computers:block/wired_modem_off_peripheral",
         "x": 270
       },
       "when": {
@@ -178,7 +178,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off_peripheral",
+        "model": "dragons_computers:block/wired_modem_off_peripheral",
         "x": 90
       },
       "when": {
@@ -187,7 +187,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off_peripheral"
+        "model": "dragons_computers:block/wired_modem_off_peripheral"
       },
       "when": {
         "modem": "north_off_peripheral"
@@ -195,7 +195,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off_peripheral",
+        "model": "dragons_computers:block/wired_modem_off_peripheral",
         "y": 180
       },
       "when": {
@@ -204,7 +204,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off_peripheral",
+        "model": "dragons_computers:block/wired_modem_off_peripheral",
         "y": 270
       },
       "when": {
@@ -213,7 +213,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_off_peripheral",
+        "model": "dragons_computers:block/wired_modem_off_peripheral",
         "y": 90
       },
       "when": {
@@ -222,7 +222,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on_peripheral",
+        "model": "dragons_computers:block/wired_modem_on_peripheral",
         "x": 270
       },
       "when": {
@@ -231,7 +231,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on_peripheral",
+        "model": "dragons_computers:block/wired_modem_on_peripheral",
         "x": 90
       },
       "when": {
@@ -240,7 +240,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on_peripheral"
+        "model": "dragons_computers:block/wired_modem_on_peripheral"
       },
       "when": {
         "modem": "north_on_peripheral"
@@ -248,7 +248,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on_peripheral",
+        "model": "dragons_computers:block/wired_modem_on_peripheral",
         "y": 180
       },
       "when": {
@@ -257,7 +257,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on_peripheral",
+        "model": "dragons_computers:block/wired_modem_on_peripheral",
         "y": 270
       },
       "when": {
@@ -266,7 +266,7 @@
     },
     {
       "apply": {
-        "model": "computercraft:block/wired_modem_on_peripheral",
+        "model": "dragons_computers:block/wired_modem_on_peripheral",
         "y": 90
       },
       "when": {
