@@ -417,31 +417,7 @@ public class MultiblockWorldRegistry {
     public void addDirtyController(
             IMultiblockControllerInternal dirtyController) {
         dirtyControllers.add(dirtyController);
-        if (dirtyController != null
-                && dirtyController.getClass().getName().equals(
-                        "dragonshoard.forestry.apiculture.multiblock.AlvearyController")) {
-        }
-    }
-
-    private void
-
-        Path logFile = FMLPaths.GAMEDIR.get()
-                .resolve("logs")
-                .resolve("forestry-alveary-debug.log");
-
-        try {
-            Files.createDirectories(logFile.getParent());
-            Files.writeString(
-                    logFile,
-                    message,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException exception) {
-            Log.error("Could not write Alveary registry diagnostics to " + logFile);
-        }
-    }
+}
 
     /**
      * Returns an unmodifiable set of active controllers.
