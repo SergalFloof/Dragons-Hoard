@@ -1,11 +1,11 @@
 
 package dragonshoard.misc.pipes.client.render;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.api.pipes.core.IPipeFlowRenderer;
 import dragonshoard.core.client.model.MutableQuad;
-import dragonshoard.core.client.model.MutableVertex;
 import dragonshoard.core.util.VecUtil;
 import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
 import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux.Section;
@@ -37,7 +37,8 @@ public enum PipeFlowRendererRf
             double y,
             double z,
             float partialTicks,
-            BufferBuilder buffer
+            PoseStack poseStack,
+            VertexConsumer buffer
     ) {
         double centrePower = 0;
         double[] power = new double[6];
@@ -82,7 +83,8 @@ public enum PipeFlowRendererRf
                     y,
                     z,
                     sprite,
-                    buffer
+                    buffer,
+                    poseStack
             );
         }
 
@@ -98,7 +100,8 @@ public enum PipeFlowRendererRf
                 y,
                 z,
                 sprite,
-                buffer
+                buffer,
+                poseStack
         );
     }
 
@@ -131,7 +134,8 @@ public enum PipeFlowRendererRf
             double y,
             double z,
             TextureAtlasSprite sprite,
-            BufferBuilder buffer
+            VertexConsumer buffer,
+            PoseStack poseStack
     ) {
         if (power <= 0) {
             return;
@@ -166,11 +170,10 @@ public enum PipeFlowRendererRf
                 centre.x + radiusVec.x,
                 centre.y + radiusVec.y,
                 centre.z + radiusVec.z,
-                x,
-                y,
-                z,
+                x, y, z,
                 sprite,
                 buffer,
+                poseStack,
                 side.getOpposite()
         );
     }
@@ -184,7 +187,8 @@ public enum PipeFlowRendererRf
             double y,
             double z,
             TextureAtlasSprite sprite,
-            BufferBuilder buffer
+            VertexConsumer buffer,
+            PoseStack poseStack
     ) {
         double radius = Math.min(MAX_RADIUS, MAX_RADIUS * power);
 
@@ -202,6 +206,7 @@ public enum PipeFlowRendererRf
                 x, y, z,
                 sprite,
                 buffer,
+                poseStack,
                 null
         );
     }
@@ -217,7 +222,8 @@ public enum PipeFlowRendererRf
             double y,
             double z,
             TextureAtlasSprite sprite,
-            BufferBuilder buffer,
+            VertexConsumer buffer,
+            PoseStack poseStack,
             Direction excludedFace
     ) {
         for (Direction face : Direction.values()) {
@@ -280,6 +286,7 @@ public enum PipeFlowRendererRf
             quad.texFromSprite(sprite);
             quad.lighti(15, 15);
             quad.translatef((float) x, (float) y, (float) z);
+            quad.transform(poseStack.last().pose());
             quad.render(buffer);
         }
     }
@@ -291,21 +298,9 @@ public enum PipeFlowRendererRf
             double x2, double y2, double z2,
             double x3, double y3, double z3
     ) {
-        setVertex(quad.vertex_0, x0, y0, z0, 0, 0);
-        setVertex(quad.vertex_1, x1, y1, z1, 16, 0);
-        setVertex(quad.vertex_2, x2, y2, z2, 16, 16);
-        setVertex(quad.vertex_3, x3, y3, z3, 0, 16);
-    }
-
-    private static void setVertex(
-            MutableVertex vertex,
-            double x,
-            double y,
-            double z,
-            float u,
-            float v
-    ) {
-        vertex.positiond(x, y, z);
-        vertex.texf(u, v);
+        quad.vertex_0.positiond(x0, y0, z0).texf(0, 0);
+        quad.vertex_1.positiond(x1, y1, z1).texf(16, 0);
+        quad.vertex_2.positiond(x2, y2, z2).texf(16, 16);
+        quad.vertex_3.positiond(x3, y3, z3).texf(0, 16);
     }
 }

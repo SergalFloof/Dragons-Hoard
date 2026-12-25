@@ -1,49 +1,36 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.client.model;
+package dragonshoard.misc.pipes.client.model;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.vecmath.Point3f;
-import javax.vecmath.Tuple3f;
-import javax.vecmath.Vector3f;
+import org.joml.Vector3f;
 
-import com.google.common.collect.ImmutableList;
-
-import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.IBakedModel;
-import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.block.model.ItemOverrideList;
+import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumFacing.Axis;
-import net.minecraft.world.World;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-import dragonshoard.api.transport.pipe.EnumPipeColourType;
-import dragonshoard.api.transport.pipe.IItemPipe;
-import dragonshoard.api.transport.pipe.PipeDefinition;
-import dragonshoard.api.transport.pipe.PipeFaceTex;
+import net.minecraftforge.client.model.data.ModelData;
+import dragonshoard.api.pipes.core.EnumPipeColourType;
+import dragonshoard.api.pipes.core.IItemPipe;
+import dragonshoard.api.pipes.core.PipeDefinition;
+import dragonshoard.api.pipes.core.PipeFaceTex;
+import dragonshoard.core.client.model.ModelItemSimple;
+import dragonshoard.core.client.model.MutableQuad;
+import dragonshoard.core.util.SpriteUtil;
 
-import buildcraft.lib.client.model.ModelItemSimple;
-import buildcraft.lib.client.model.ModelUtil;
-import buildcraft.lib.client.model.ModelUtil.UvFaceData;
-import buildcraft.lib.client.model.MutableQuad;
-import buildcraft.lib.misc.ColourUtil;
-import buildcraft.lib.misc.SpriteUtil;
+import dragonshoard.misc.pipes.BCTransportSprites;
 
-import buildcraft.transport.BCTransportSprites;
-
-public enum ModelPipeItem implements IBakedModel {
+public enum ModelPipeItem implements BakedModel {
     INSTANCE;
 
     private static final int INDEX_TOP = 0;
@@ -54,101 +41,231 @@ public enum ModelPipeItem implements IBakedModel {
     private static final MutableQuad[][] QUADS_DIFFERENT;
     private static final MutableQuad[] QUADS_COLOUR;
 
+    private static final ItemOverrides PIPE_OVERRIDE = new ItemOverrides() {
+        @Override
+        public BakedModel resolve(
+                BakedModel originalModel,
+                ItemStack stack,
+                Level level,
+                LivingEntity entity,
+                int seed
+        ) {
+            PipeFaceTex center = PipeFaceTex.NO_SPRITE;
+            PipeFaceTex top = center;
+            PipeFaceTex bottom = center;
+
+            TextureAtlasSprite[] sprites = { SpriteUtil.missingSprite() };
+
+            EnumPipeColourType type;
+
+            if (stack.getItem() instanceof IItemPipe pipeItem) {
+                PipeDefinition definition = pipeItem.getDefinition();
+
+                top = definition.itemModelTop;
+                center = definition.itemModelCenter;
+                bottom = definition.itemModelBottom;
+
+                type = definition.getColourType();
+                sprites = PipeModelCacheBase.generator.getItemSprites(definition);
+            } else {
+                type = EnumPipeColourType.TRANSLUCENT;
+            }
+
+            List<BakedQuad> quads = getQuads(
+                    center,
+                    top,
+                    bottom,
+                    sprites,
+                    stack.getDamageValue(),
+                    type
+            );
+
+            return new ModelItemSimple(
+                    quads,
+                    ModelItemSimple.TRANSFORM_BLOCK,
+                    true
+            );
+        }
+    };
+
     static {
-        // Same sprite for all 3 sections
-        {
-            QUADS_SAME = new MutableQuad[6];
-            Tuple3f center = new Point3f(0.5f, 0.5f, 0.5f);
-            Tuple3f radius = new Vector3f(0.25f, 0.5f, 0.25f);
-            UvFaceData uvsY = UvFaceData.from16(4, 4, 12, 12);
-            UvFaceData uvsXZ = UvFaceData.from16(4, 0, 12, 16);
-            for (EnumFacing face : EnumFacing.VALUES) {
-                UvFaceData uvs = face.getAxis() == Axis.Y ? uvsY : uvsXZ;
-                QUADS_SAME[face.ordinal()] = ModelUtil.createFace(face, center, radius, uvs);
-            }
+        QUADS_SAME = new MutableQuad[6];
+
+        Vector3f center = new Vector3f(0.5F, 0.5F, 0.5F);
+        Vector3f radius = new Vector3f(0.25F, 0.5F, 0.25F);
+
+        UvFace uvsY = UvFace.from16(4, 4, 12, 12);
+        UvFace uvsXZ = UvFace.from16(4, 0, 12, 16);
+
+        for (Direction face : Direction.values()) {
+            UvFace uvs = face.getAxis() == Direction.Axis.Y ? uvsY : uvsXZ;
+            QUADS_SAME[face.ordinal()] = createFace(face, center, radius, uvs);
         }
 
-        // Different sprite for any of the 3 sections
+        QUADS_DIFFERENT = new MutableQuad[3][];
+
         {
-             QUADS_DIFFERENT = new MutableQuad[3][];
+            MutableQuad[] cube = new MutableQuad[6];
 
-             {
-                 MutableQuad[] cube = new MutableQuad[6];
+            center = new Vector3f(0.5F, 0.875F, 0.5F);
+            radius = new Vector3f(0.25F, 0.125F, 0.25F);
 
-                 Tuple3f center = new Point3f(0.5f, 0.875f, 0.5f);
-                 Tuple3f radius = new Vector3f(0.25f, 0.125f, 0.25f);
-                 UvFaceData uvsY = UvFaceData.from16(4, 4, 12, 12);
-                 UvFaceData uvsXZ = UvFaceData.from16(4, 0, 12, 4);
-                 for (EnumFacing face : EnumFacing.VALUES) {
-                     if (face == EnumFacing.DOWN) {
-                         continue;
-                     }
-                     UvFaceData uvs = face.getAxis() == Axis.Y ? uvsY : uvsXZ;
-                     cube[face.ordinal()] = ModelUtil.createFace(face, center, radius, uvs);
-                 }
+            uvsY = UvFace.from16(4, 4, 12, 12);
+            uvsXZ = UvFace.from16(4, 0, 12, 4);
 
-                 QUADS_DIFFERENT[INDEX_TOP] = cube;
-             }
+            for (Direction face : Direction.values()) {
+                if (face == Direction.DOWN) {
+                    continue;
+                }
 
-             {
-                 MutableQuad[] cube = new MutableQuad[6];
+                UvFace uvs = face.getAxis() == Direction.Axis.Y ? uvsY : uvsXZ;
+                cube[face.ordinal()] = createFace(face, center, radius, uvs);
+            }
 
-                 Tuple3f center = new Point3f(0.5f, 0.5f, 0.5f);
-                 Tuple3f radius = new Vector3f(0.25f, 0.25f, 0.25f);
-                 UvFaceData uvsY = UvFaceData.from16(4, 4, 12, 12);
-                 UvFaceData uvsXZ = UvFaceData.from16(4, 4, 12, 12);
-                 for (EnumFacing face : EnumFacing.VALUES) {
-                     if (face.getAxis() == Axis.Y) {
-                         continue;
-                     }
-                     UvFaceData uvs = face.getAxis() == Axis.Y ? uvsY : uvsXZ;
-                     cube[face.ordinal()] = ModelUtil.createFace(face, center, radius, uvs);
-                 }
-
-                 QUADS_DIFFERENT[INDEX_CENTER] = cube;
-             }
-
-             {
-                 MutableQuad[] cube = new MutableQuad[6];
-
-                 Tuple3f center = new Point3f(0.5f, 0.125f, 0.5f);
-                 Tuple3f radius = new Vector3f(0.25f, 0.125f, 0.25f);
-                 UvFaceData uvsY = UvFaceData.from16(4, 4, 12, 12);
-                 UvFaceData uvsXZ = UvFaceData.from16(4, 12, 12, 16);
-                 for (EnumFacing face : EnumFacing.VALUES) {
-                     if (face == EnumFacing.UP) {
-                         continue;
-                     }
-                     UvFaceData uvs = face.getAxis() == Axis.Y ? uvsY : uvsXZ;
-                     cube[face.ordinal()] = ModelUtil.createFace(face, center, radius, uvs);
-                 }
-
-                 QUADS_DIFFERENT[INDEX_BOTTOM] = cube;
-             }
+            QUADS_DIFFERENT[INDEX_TOP] = cube;
         }
 
-        // Translucent Coloured pipes
         {
-            QUADS_COLOUR = new MutableQuad[6];
-            Tuple3f center = new Point3f(0.5f, 0.5f, 0.5f);
-            Tuple3f radius = new Vector3f(0.24f, 0.49f, 0.24f);
-            UvFaceData uvsY = UvFaceData.from16(4, 4, 12, 12);
-            UvFaceData uvsXZ = UvFaceData.from16(4, 0, 12, 16);
-            for (EnumFacing face : EnumFacing.VALUES) {
-                UvFaceData uvs = face.getAxis() == Axis.Y ? uvsY : uvsXZ;
-                QUADS_COLOUR[face.ordinal()] = ModelUtil.createFace(face, center, radius, uvs);
+            MutableQuad[] cube = new MutableQuad[6];
+
+            center = new Vector3f(0.5F, 0.5F, 0.5F);
+            radius = new Vector3f(0.25F, 0.25F, 0.25F);
+
+            UvFace uvs = UvFace.from16(4, 4, 12, 12);
+
+            for (Direction face : Direction.values()) {
+                if (face.getAxis() == Direction.Axis.Y) {
+                    continue;
+                }
+
+                cube[face.ordinal()] = createFace(face, center, radius, uvs);
             }
+
+            QUADS_DIFFERENT[INDEX_CENTER] = cube;
+        }
+
+        {
+            MutableQuad[] cube = new MutableQuad[6];
+
+            center = new Vector3f(0.5F, 0.125F, 0.5F);
+            radius = new Vector3f(0.25F, 0.125F, 0.25F);
+
+            uvsY = UvFace.from16(4, 4, 12, 12);
+            uvsXZ = UvFace.from16(4, 12, 12, 16);
+
+            for (Direction face : Direction.values()) {
+                if (face == Direction.UP) {
+                    continue;
+                }
+
+                UvFace uvs = face.getAxis() == Direction.Axis.Y ? uvsY : uvsXZ;
+                cube[face.ordinal()] = createFace(face, center, radius, uvs);
+            }
+
+            QUADS_DIFFERENT[INDEX_BOTTOM] = cube;
+        }
+
+        QUADS_COLOUR = new MutableQuad[6];
+
+        center = new Vector3f(0.5F, 0.5F, 0.5F);
+        radius = new Vector3f(0.24F, 0.49F, 0.24F);
+
+        uvsY = UvFace.from16(4, 4, 12, 12);
+        uvsXZ = UvFace.from16(4, 0, 12, 16);
+
+        for (Direction face : Direction.values()) {
+            UvFace uvs = face.getAxis() == Direction.Axis.Y ? uvsY : uvsXZ;
+            QUADS_COLOUR[face.ordinal()] = createFace(face, center, radius, uvs);
         }
     }
 
-    @Override
-    public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) {
-        return ImmutableList.of();
+    private static MutableQuad createFace(
+            Direction face,
+            Vector3f center,
+            Vector3f radius,
+            UvFace uv
+    ) {
+        MutableQuad quad = new MutableQuad();
+        quad.setFace(face);
+
+        float x0 = center.x - radius.x;
+        float x1 = center.x + radius.x;
+        float y0 = center.y - radius.y;
+        float y1 = center.y + radius.y;
+        float z0 = center.z - radius.z;
+        float z1 = center.z + radius.z;
+
+        float[][] positions;
+
+        switch (face) {
+            case DOWN:
+                positions = new float[][] {
+                    { x0, y0, z1 }, { x0, y0, z0 },
+                    { x1, y0, z0 }, { x1, y0, z1 }
+                };
+                break;
+            case UP:
+                positions = new float[][] {
+                    { x0, y1, z0 }, { x0, y1, z1 },
+                    { x1, y1, z1 }, { x1, y1, z0 }
+                };
+                break;
+            case NORTH:
+                positions = new float[][] {
+                    { x1, y0, z0 }, { x1, y1, z0 },
+                    { x0, y1, z0 }, { x0, y0, z0 }
+                };
+                break;
+            case SOUTH:
+                positions = new float[][] {
+                    { x0, y0, z1 }, { x0, y1, z1 },
+                    { x1, y1, z1 }, { x1, y0, z1 }
+                };
+                break;
+            case WEST:
+                positions = new float[][] {
+                    { x0, y0, z0 }, { x0, y1, z0 },
+                    { x0, y1, z1 }, { x0, y0, z1 }
+                };
+                break;
+            case EAST:
+                positions = new float[][] {
+                    { x1, y0, z1 }, { x1, y1, z1 },
+                    { x1, y1, z0 }, { x1, y0, z0 }
+                };
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported face: " + face);
+        }
+
+        float[][] tex = {
+            { uv.minU, uv.maxV },
+            { uv.minU, uv.minV },
+            { uv.maxU, uv.minV },
+            { uv.maxU, uv.maxV }
+        };
+
+        MutableQuad.MutableVertexSetter.set(
+                quad, positions, tex
+        );
+
+        quad.normalf(
+                face.getStepX(),
+                face.getStepY(),
+                face.getStepZ()
+        );
+
+        return quad;
     }
 
-    private static List<BakedQuad> getQuads(PipeFaceTex center, PipeFaceTex top, PipeFaceTex bottom,
-        TextureAtlasSprite[] sprites, int colour, EnumPipeColourType colourType) {
-
+    private static List<BakedQuad> getQuads(
+            PipeFaceTex center,
+            PipeFaceTex top,
+            PipeFaceTex bottom,
+            TextureAtlasSprite[] sprites,
+            int colour,
+            EnumPipeColourType colourType
+    ) {
         List<BakedQuad> quads = new ArrayList<>();
 
         if (center == top && center == bottom) {
@@ -160,35 +277,61 @@ public enum ModelPipeItem implements IBakedModel {
         }
 
         if (colour > 0 && colour <= 16) {
-            EnumDyeColor rColour = EnumDyeColor.byMetadata(colour - 1);
-            int rgb = 0xFF_00_00_00 | ColourUtil.swapArgbToAbgr(ColourUtil.getLightHex(rColour));
+            DyeColor dyeColor = DyeColor.byId(colour - 1);
+            int rgb = 0xFF000000 | swapRedBlue(dyeColor.getTextureDiffuseColor());
+
             if (colourType == EnumPipeColourType.TRANSLUCENT) {
-                TextureAtlasSprite sprite = BCTransportSprites.PIPE_COLOUR.getSprite();
-                addQuadsColoured(QUADS_COLOUR, quads, sprite, rgb);
+                addQuadsColoured(
+                        QUADS_COLOUR,
+                        quads,
+                        BCTransportSprites.PIPE_COLOUR.getSprite(),
+                        rgb
+                );
             } else if (colourType == EnumPipeColourType.BORDER_OUTER) {
-                TextureAtlasSprite sprite = BCTransportSprites.PIPE_COLOUR_BORDER_OUTER.getSprite();
-                addQuadsColoured(QUADS_SAME, quads, sprite, rgb);
+                addQuadsColoured(
+                        QUADS_SAME,
+                        quads,
+                        BCTransportSprites.PIPE_COLOUR_BORDER_OUTER.getSprite(),
+                        rgb
+                );
             } else if (colourType == EnumPipeColourType.BORDER_INNER) {
-                TextureAtlasSprite sprite = BCTransportSprites.PIPE_COLOUR_BORDER_INNER.getSprite();
-                addQuadsColoured(QUADS_SAME, quads, sprite, rgb);
+                addQuadsColoured(
+                        QUADS_SAME,
+                        quads,
+                        BCTransportSprites.PIPE_COLOUR_BORDER_INNER.getSprite(),
+                        rgb
+                );
             }
         }
 
         return quads;
     }
 
-    private static void addQuads(MutableQuad[] from, TextureAtlasSprite[] sprites, List<BakedQuad> to,
-        PipeFaceTex face) {
+    private static int swapRedBlue(int colour) {
+        return (colour & 0xFF00FF00)
+                | ((colour & 0x000000FF) << 16)
+                | ((colour & 0x00FF0000) >>> 16);
+    }
+
+    private static void addQuads(
+            MutableQuad[] from,
+            TextureAtlasSprite[] sprites,
+            List<BakedQuad> to,
+            PipeFaceTex face
+    ) {
         MutableQuad copy = new MutableQuad();
+
         for (int i = 0; i < face.getCount(); i++) {
             int colour = face.getColour(i);
             int spriteIndex = face.getTexture(i);
             TextureAtlasSprite sprite = getSprite(sprites, spriteIndex);
-            for (MutableQuad f : from) {
-                if (f == null) {
+
+            for (MutableQuad quad : from) {
+                if (quad == null) {
                     continue;
                 }
-                copy.copyFrom(f);
+
+                copy.copyFrom(quad);
                 copy.texFromSprite(sprite);
                 copy.colouri(colour);
                 to.add(copy.toBakedItem());
@@ -196,23 +339,29 @@ public enum ModelPipeItem implements IBakedModel {
         }
     }
 
-    private static TextureAtlasSprite getSprite(TextureAtlasSprite[] sprites, int spriteIndex) {
-        TextureAtlasSprite sprite;
-        if (spriteIndex < 0 || spriteIndex >= sprites.length) {
-            sprite = SpriteUtil.missingSprite();
-        } else {
-            sprite = sprites[spriteIndex];
+    private static TextureAtlasSprite getSprite(
+            TextureAtlasSprite[] sprites,
+            int spriteIndex
+    ) {
+        if (sprites == null || spriteIndex < 0 || spriteIndex >= sprites.length) {
+            return SpriteUtil.missingSprite();
         }
-        return sprite;
+
+        return sprites[spriteIndex];
     }
 
-    private static void addQuadsColoured(MutableQuad[] from, List<BakedQuad> to, TextureAtlasSprite sprite,
-        int colour) {
-        for (MutableQuad f : from) {
-            if (f == null) {
+    private static void addQuadsColoured(
+            MutableQuad[] from,
+            List<BakedQuad> to,
+            TextureAtlasSprite sprite,
+            int colour
+    ) {
+        for (MutableQuad quad : from) {
+            if (quad == null) {
                 continue;
             }
-            MutableQuad copy = new MutableQuad(f);
+
+            MutableQuad copy = new MutableQuad(quad);
             copy.texFromSprite(sprite);
             copy.colouri(colour);
             to.add(copy.toBakedItem());
@@ -220,7 +369,18 @@ public enum ModelPipeItem implements IBakedModel {
     }
 
     @Override
-    public boolean isAmbientOcclusion() {
+    public List<BakedQuad> getQuads(
+            net.minecraft.world.level.block.state.BlockState state,
+            Direction side,
+            RandomSource random,
+            ModelData modelData,
+            RenderType renderType
+    ) {
+        return List.of();
+    }
+
+    @Override
+    public boolean useAmbientOcclusion() {
         return false;
     }
 
@@ -230,54 +390,50 @@ public enum ModelPipeItem implements IBakedModel {
     }
 
     @Override
-    public boolean isBuiltInRenderer() {
+    public boolean usesBlockLight() {
         return false;
     }
 
     @Override
-    public TextureAtlasSprite getParticleTexture() {
-        return null;
+    public boolean isCustomRenderer() {
+        return false;
     }
 
     @Override
-    public ItemCameraTransforms getItemCameraTransforms() {
-        return ItemCameraTransforms.DEFAULT;
+    public TextureAtlasSprite getParticleIcon() {
+        return SpriteUtil.missingSprite();
     }
 
     @Override
-    public ItemOverrideList getOverrides() {
-        return PipeItemOverride.PIPE_OVERRIDE;
+    public ItemTransforms getTransforms() {
+        return ItemTransforms.NO_TRANSFORMS;
     }
 
-    private static class PipeItemOverride extends ItemOverrideList {
-        public static final PipeItemOverride PIPE_OVERRIDE = new PipeItemOverride();
+    @Override
+    public ItemOverrides getOverrides() {
+        return PIPE_OVERRIDE;
+    }
 
-        public PipeItemOverride() {
-            super(ImmutableList.of());
+    private static final class UvFace {
+        final float minU;
+        final float minV;
+        final float maxU;
+        final float maxV;
+
+        UvFace(float minU, float minV, float maxU, float maxV) {
+            this.minU = minU;
+            this.minV = minV;
+            this.maxU = maxU;
+            this.maxV = maxV;
         }
 
-        @Override
-        public IBakedModel handleItemState(IBakedModel originalModel, ItemStack stack, World world,
-            EntityLivingBase entity) {
-            Item item = stack.getItem();
-            PipeFaceTex center = PipeFaceTex.NO_SPRITE;
-            PipeFaceTex top = center;
-            PipeFaceTex bottom = center;
-            TextureAtlasSprite[] sprites = { SpriteUtil.missingSprite() };
-
-            EnumPipeColourType type;
-            if (item instanceof IItemPipe) {
-                PipeDefinition def = ((IItemPipe) item).getDefinition();
-                top = def.itemModelTop;
-                center = def.itemModelCenter;
-                bottom = def.itemModelBottom;
-                type = def.getColourType();
-                sprites = PipeModelCacheBase.generator.getItemSprites(def);
-            } else {
-                type = EnumPipeColourType.TRANSLUCENT;
-            }
-            List<BakedQuad> quads = getQuads(center, top, bottom, sprites, stack.getMetadata(), type);
-            return new ModelItemSimple(quads, ModelItemSimple.TRANSFORM_BLOCK, true);
+        static UvFace from16(int minU, int minV, int maxU, int maxV) {
+            return new UvFace(
+                    minU / 16.0F,
+                    minV / 16.0F,
+                    maxU / 16.0F,
+                    maxV / 16.0F
+            );
         }
     }
 }

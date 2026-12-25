@@ -4,71 +4,66 @@
  * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
  */
 
-package buildcraft.transport.client.model;
+package dragonshoard.misc.pipes.client.model;
 
-import java.lang.ref.WeakReference;
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
 
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.IBakedModel;
-import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.block.model.ItemOverrideList;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.block.state.BlockState;
 
-import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.common.property.IExtendedBlockState;
+import net.minecraftforge.client.model.data.ModelData;
 
-import buildcraft.transport.block.BlockPipeHolder;
-import buildcraft.transport.client.model.PipeModelCacheAll.PipeAllCutoutKey;
-import buildcraft.transport.client.model.PipeModelCacheAll.PipeAllTranslucentKey;
-import buildcraft.transport.client.model.PipeModelCacheBase.PipeBaseCutoutKey;
-import buildcraft.transport.client.model.key.PipeModelKey;
-import buildcraft.transport.tile.TilePipeHolder;
+import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
-public enum ModelPipe implements IBakedModel {
+public enum ModelPipe implements BakedModel {
     INSTANCE;
 
     @Override
-    public List<BakedQuad> getQuads(IBlockState state, EnumFacing side, long rand) {
+    public List<BakedQuad> getQuads(
+            BlockState state,
+            Direction side,
+            RandomSource random,
+            ModelData modelData,
+            RenderType renderType
+    ) {
         if (side != null) {
             return ImmutableList.of();
         }
 
-        TilePipeHolder tile = null;
-        if (state instanceof IExtendedBlockState) {
-            IExtendedBlockState ext = (IExtendedBlockState) state;
-            WeakReference<TilePipeHolder> ref = ext.getValue(BlockPipeHolder.PROP_TILE);
-            if (ref != null) {
-                tile = ref.get();
-            }
-        }
+        TilePipeHolder tile = modelData.get(TilePipeHolder.MODEL_DATA);
 
-        BlockRenderLayer layer = MinecraftForgeClient.getRenderLayer();
+        boolean translucent = renderType == RenderType.translucent();
 
         if (tile == null || tile.getPipe() == null) {
-            if (layer == BlockRenderLayer.TRANSLUCENT) {
+            if (translucent) {
                 return ImmutableList.of();
             }
-            return PipeModelCacheBase.cacheCutout.bake(new PipeBaseCutoutKey(PipeModelKey.DEFAULT_KEY));
+
+            return PipeModelCacheBase.cacheCutout.bake(
+                    new PipeModelCacheBase.PipeBaseCutoutKey(
+                            PipeModelKey.DEFAULT_KEY
+                    )
+            );
         }
 
-        if (layer == BlockRenderLayer.TRANSLUCENT) {
-            PipeAllTranslucentKey realKey = new PipeAllTranslucentKey(tile);
-            return PipeModelCacheAll.cacheTranslucent.bake(realKey);
-        } else {
-            PipeAllCutoutKey realKey = new PipeAllCutoutKey(tile);
-            return PipeModelCacheAll.cacheCutout.bake(realKey);
+        if (translucent) {
+            return PipeModelCacheAll.getTranslucentModel(tile);
         }
+
+        return PipeModelCacheAll.getCutoutModel(tile);
     }
 
     @Override
-    public boolean isAmbientOcclusion() {
+    public boolean useAmbientOcclusion() {
         return false;
     }
 
@@ -78,22 +73,29 @@ public enum ModelPipe implements IBakedModel {
     }
 
     @Override
-    public boolean isBuiltInRenderer() {
+    public boolean usesBlockLight() {
         return false;
     }
 
     @Override
-    public TextureAtlasSprite getParticleTexture() {
-        return Minecraft.getMinecraft().getTextureMapBlocks().getMissingSprite();
+    public boolean isCustomRenderer() {
+        return false;
     }
 
     @Override
-    public ItemCameraTransforms getItemCameraTransforms() {
-        return ItemCameraTransforms.DEFAULT;
+    public net.minecraft.client.renderer.texture.TextureAtlasSprite getParticleIcon() {
+        return Minecraft.getInstance()
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(MissingTextureAtlasSprite.getLocation());
     }
 
     @Override
-    public ItemOverrideList getOverrides() {
-        return ItemOverrideList.NONE;
+    public net.minecraft.client.renderer.block.model.ItemOverrides getOverrides() {
+        return net.minecraft.client.renderer.block.model.ItemOverrides.EMPTY;
+    }
+
+    @Override
+    public net.minecraft.client.renderer.block.model.ItemTransforms getTransforms() {
+        return net.minecraft.client.renderer.block.model.ItemTransforms.NO_TRANSFORMS;
     }
 }

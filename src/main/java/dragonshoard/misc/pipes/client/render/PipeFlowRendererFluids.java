@@ -1,8 +1,10 @@
+
 package dragonshoard.misc.pipes.client.render;
 
 import java.util.Arrays;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.api.core.EnumPipePart;
 import dragonshoard.api.pipes.core.IPipeFlowRenderer;
@@ -32,7 +34,8 @@ public enum PipeFlowRendererFluids
             double y,
             double z,
             float partialTicks,
-            BufferBuilder buffer
+            PoseStack poseStack,
+            VertexConsumer vertexConsumer
     ) {
         FluidStack fluid = flow.getFluidStackForRender();
 
@@ -122,7 +125,7 @@ public enum PipeFlowRendererFluids
                         1.0D,
                         min,
                         max,
-                        buffer,
+                        vertexConsumer,
                         sides
                 );
             } else {
@@ -133,7 +136,7 @@ public enum PipeFlowRendererFluids
                         flow.capacity,
                         min,
                         max,
-                        buffer,
+                        vertexConsumer,
                         sides
                 );
             }
@@ -175,7 +178,7 @@ public enum PipeFlowRendererFluids
                     flow.capacity,
                     min,
                     max,
-                    buffer,
+                    vertexConsumer,
                     sides
             );
 
@@ -208,7 +211,7 @@ public enum PipeFlowRendererFluids
                     1.0D,
                     min,
                     max,
-                    buffer,
+                    vertexConsumer,
                     sides
             );
         }

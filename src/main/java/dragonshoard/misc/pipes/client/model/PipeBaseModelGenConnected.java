@@ -1,45 +1,21 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.client.model;
+package dragonshoard.misc.pipes.client.model;
 
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
-
-import com.google.common.collect.ImmutableList;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureMap;
-
-import dragonshoard.api.transport.pipe.PipeDefinition;
-
-import buildcraft.transport.client.model.PipeModelCacheBase.PipeBaseCutoutKey;
-import buildcraft.transport.client.model.PipeModelCacheBase.PipeBaseTranslucentKey;
+import dragonshoard.api.pipes.core.PipeDefinition;
+import dragonshoard.misc.pipes.client.model.PipeModelCacheBase.PipeBaseCutoutKey;
+import dragonshoard.misc.pipes.client.model.PipeModelCacheBase.PipeBaseTranslucentKey;
 
 public enum PipeBaseModelGenConnected implements IPipeBaseModelGen {
     INSTANCE;
 
-    // Textures
-    private static final Map<PipeDefinition, TextureAtlasSprite[]> sprites = new IdentityHashMap<>();
-
     @Override
-    public void onTextureStitchPre(TextureMap map) {
-        PipeBaseModelGenStandard.INSTANCE.onTextureStitchPre(map);
-
-        // TODO: Custom sprite creation + stitching
+    public TextureAtlasSprite[] getItemSprites(PipeDefinition definition) {
+        return PipeBaseModelGenStandard.INSTANCE.getItemSprites(definition);
     }
-
-    @Override
-    public TextureAtlasSprite[] getItemSprites(PipeDefinition def) {
-        return PipeBaseModelGenStandard.INSTANCE.getItemSprites(def);
-    }
-
-    // Models
 
     @Override
     public List<BakedQuad> generateTranslucent(PipeBaseTranslucentKey key) {
@@ -48,7 +24,6 @@ public enum PipeBaseModelGenConnected implements IPipeBaseModelGen {
 
     @Override
     public List<BakedQuad> generateCutout(PipeBaseCutoutKey key) {
-        return ImmutableList.of();
+        return List.of();
     }
-
 }
