@@ -82,13 +82,13 @@ public final class PipeSprites {
 
     private static SpriteHolder getTransportHolder(String path) {
         return SpriteHolderRegistry.getHolder(
-                new ResourceLocation("buildcrafttransport", path)
+                new ResourceLocation("dragons_hoard", path)
         );
     }
 
     private static SpriteHolder getCoreHolder(String path) {
         return SpriteHolderRegistry.getHolder(
-                new ResourceLocation("buildcraftcore", path)
+                new ResourceLocation("dragons_hoard", path)
         );
     }
 
