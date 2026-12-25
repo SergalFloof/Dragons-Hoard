@@ -79,7 +79,6 @@ import dragonshoard.arboretum.core.network.PacketHandler;
 import dragonshoard.arboretum.core.proxy.Proxies;
 import dragonshoard.arboretum.core.render.ColourProperties;
 import dragonshoard.arboretum.core.render.TextureManagerForestry;
-import dragonshoard.arboretum.core.utils.FactoryDiagnostics;
 import dragonshoard.arboretum.core.worldgen.WorldgenTestHandler;
 import dragonshoard.arboretum.cultivation.ModuleCultivation;
 import dragonshoard.arboretum.database.gui.ContainerDatabase;
@@ -576,15 +575,6 @@ public class Arboretum {
 				MenuScreens.<ContainerNaturalistInventory, GuiNaturalistInventory<ContainerNaturalistInventory>>register(
 						MenuRegistry.NATURALIST_CHEST.get(),
 						(menu, inventory, title) -> {
-							FactoryDiagnostics.log(
-									"Naturalist chest screen factory: tile="
-											+ menu.getTile().getClass().getName()
-											+ ", speciesRoot="
-											+ (menu.getTile().getSpeciesRoot() == null
-											? "null"
-													: menu.getTile().getSpeciesRoot().getClass().getName())
-											+ ", page=" + menu.getSelectedPage()
-									);
 							try {
 								GuiNaturalistInventory<ContainerNaturalistInventory> screen =
 										new GuiNaturalistInventory<>(
@@ -594,17 +584,8 @@ public class Arboretum {
 												menu.getSelectedPage(),
 												5
 												);
-								FactoryDiagnostics.log(
-										"Naturalist chest screen created: "
-												+ screen.getClass().getName()
-										);
 								return screen;
 							} catch (RuntimeException | Error exception) {
-								FactoryDiagnostics.log(
-										"Naturalist chest screen creation failed: "
-												+ exception.getClass().getName()
-												+ ": " + exception.getMessage()
-										);
 								throw exception;
 							}
 						}
