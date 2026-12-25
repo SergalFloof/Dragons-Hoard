@@ -70,7 +70,9 @@ public final class PipeClientEvents {
                     atlasDefinition, pipeTextureExists);
         }
 
-        for (var resource : atlasResources) {
+        for (int resourceIndex = 0; resourceIndex < atlasResources.size(); resourceIndex++) {
+            var resource = atlasResources.get(resourceIndex);
+            boolean effectiveResource = resourceIndex == atlasResources.size() - 1;
             boolean pipeSpriteDeclared = false;
             int sourceCount = 0;
 
@@ -98,9 +100,9 @@ public final class PipeClientEvents {
                 continue;
             }
 
-            LOGGER.info("Pipe atlas inspection: atlasDefinition={}, pack={}, sourceCount={}, pipeSpriteDeclared={}, pipeTextureExists={}",
-                    atlasDefinition, resource.sourcePackId(), sourceCount,
-                    pipeSpriteDeclared, pipeTextureExists);
+            LOGGER.info("Pipe atlas inspection: atlasDefinition={}, pack={}, effectiveResource={}, sourceCount={}, pipeSpriteDeclared={}, pipeTextureExists={}",
+                    atlasDefinition, resource.sourcePackId(), effectiveResource,
+                    sourceCount, pipeSpriteDeclared, pipeTextureExists);
         }
 
         PipeBaseModelGenStandard.clearSpriteCache();
@@ -152,9 +154,6 @@ public final class PipeClientEvents {
 
             ModelResourceLocation inventoryModel =
                     new ModelResourceLocation(itemId, "inventory");
-            boolean hadExistingModel = models.containsKey(inventoryModel);
-
-
             models.put(inventoryModel, ModelPipeItem.create(definition));
 
         }
