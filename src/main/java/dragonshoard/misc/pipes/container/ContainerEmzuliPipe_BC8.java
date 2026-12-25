@@ -1,49 +1,45 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.container;
+package dragonshoard.misc.pipes.container;
 
 import java.io.IOException;
 import java.util.EnumMap;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumDyeColor;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.core.gui.ContainerPipe;
+import dragonshoard.core.gui.Widget_Neptune;
+import dragonshoard.core.gui.slot.SlotPhantom;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourEmzuli;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourEmzuli.SlotIndex;
 
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-
-import buildcraft.lib.gui.ContainerPipe;
-import buildcraft.lib.gui.Widget_Neptune;
-import buildcraft.lib.gui.slot.SlotPhantom;
-import buildcraft.lib.misc.MessageUtil;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.tile.item.ItemHandlerSimple;
-
-import buildcraft.transport.pipe.behaviour.PipeBehaviourEmzuli;
-import buildcraft.transport.pipe.behaviour.PipeBehaviourEmzuli.SlotIndex;
+import net.minecraftforge.network.NetworkEvent;
 
 public class ContainerEmzuliPipe_BC8 extends ContainerPipe {
-    public final PipeBehaviourEmzuli behaviour;
-    public final EnumMap<SlotIndex, PaintWidget> paintWidgets = new EnumMap<>(SlotIndex.class);
-    private final ItemHandlerSimple filterInv;
 
-    public ContainerEmzuliPipe_BC8(EntityPlayer player, PipeBehaviourEmzuli behaviour) {
+    public final PipeBehaviourEmzuli behaviour;
+
+    public final EnumMap<SlotIndex, PaintWidget> paintWidgets =
+            new EnumMap<>(SlotIndex.class);
+
+    public ContainerEmzuliPipe_BC8(
+            Player player,
+            PipeBehaviourEmzuli behaviour
+    ) {
         super(player, behaviour.pipe.getHolder());
+
         this.behaviour = behaviour;
-        this.filterInv = behaviour.invFilters;
+
         behaviour.pipe.getHolder().onPlayerOpen(player);
 
         addFullPlayerInventory(84);
 
-        addSlotToContainer(new SlotPhantom(filterInv, 0, 25, 21));
-        addSlotToContainer(new SlotPhantom(filterInv, 1, 25, 49));
-        addSlotToContainer(new SlotPhantom(filterInv, 2, 134, 21));
-        addSlotToContainer(new SlotPhantom(filterInv, 3, 134, 49));
+        addSlot(new SlotPhantom(behaviour.invFilters, 0, 25, 21));
+        addSlot(new SlotPhantom(behaviour.invFilters, 1, 25, 49));
+        addSlot(new SlotPhantom(behaviour.invFilters, 2, 134, 21));
+        addSlot(new SlotPhantom(behaviour.invFilters, 3, 134, 49));
 
         for (SlotIndex index : SlotIndex.VALUES) {
             createPaintWidget(index);
@@ -57,33 +53,47 @@ public class ContainerEmzuliPipe_BC8 extends ContainerPipe {
     }
 
     @Override
-    public void onContainerClosed(EntityPlayer player) {
-        super.onContainerClosed(player);
+    public void removed(Player player) {
+        super.removed(player);
         behaviour.pipe.getHolder().onPlayerClose(player);
     }
 
-    public static class PaintWidget extends Widget_Neptune<ContainerEmzuliPipe_BC8> {
+    public static class PaintWidget
+            extends Widget_Neptune<ContainerEmzuliPipe_BC8> {
+
         public final SlotIndex index;
 
-        public PaintWidget(ContainerEmzuliPipe_BC8 container, SlotIndex index) {
+        public PaintWidget(
+                ContainerEmzuliPipe_BC8 container,
+                SlotIndex index
+        ) {
             super(container);
             this.index = index;
         }
 
-        public void setColour(EnumDyeColor colour) {
-            sendWidgetData((buffer) -> MessageUtil.writeEnumOrNull(buffer, colour));
+        public void setColour(DyeColor colour) {
+            sendWidgetData(buffer -> {
+                buffer.writeBoolean(colour != null);
+
+                if (colour != null) {
+                    buffer.writeEnum(colour);
+                }
+            });
         }
 
         @Override
-        public IMessage handleWidgetDataServer(MessageContext ctx, PacketBufferBC buffer) throws IOException {
-            EnumDyeColor colour = MessageUtil.readEnumOrNull(buffer, EnumDyeColor.class);
-            if (colour == null) {
-                container.behaviour.slotColours.remove(index);
-            } else {
-                container.behaviour.slotColours.put(index, colour);
-            }
-            container.behaviour.pipe.getHolder().scheduleNetworkGuiUpdate(PipeMessageReceiver.BEHAVIOUR);
-            return null;
+        public void handleWidgetDataServer(
+                NetworkEvent.Context context,
+                PacketBufferBC buffer
+        ) throws IOException {
+            DyeColor colour = buffer.readBoolean()
+                    ? buffer.readEnum(DyeColor.class)
+                    : null;
+
+            container.behaviour.setSlotColour(index, colour);
+
+            container.behaviour.pipe.getHolder()
+                    .scheduleNetworkGuiUpdate(PipeMessageReceiver.BEHAVIOUR);
         }
     }
 }

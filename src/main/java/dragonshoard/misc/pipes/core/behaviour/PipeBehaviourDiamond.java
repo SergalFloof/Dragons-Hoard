@@ -3,27 +3,28 @@ package dragonshoard.misc.pipes.core.behaviour;
 import dragonshoard.api.pipes.core.IPipe;
 import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
 import dragonshoard.api.pipes.core.PipeBehaviour;
-
+import dragonshoard.core.tile.item.ItemHandlerSimple;
+import dragonshoard.core.tile.item.StackInsertionFunction;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-
-import net.minecraftforge.items.ItemStackHandler;
 
 public abstract class PipeBehaviourDiamond extends PipeBehaviour {
 
     public static final int FILTERS_PER_SIDE = 9;
 
-    public final ItemStackHandler filters = new ItemStackHandler(FILTERS_PER_SIDE * 6) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            if (pipe.getHolder().getPipeWorld().isClientSide) {
-                return;
+    public final ItemHandlerSimple filters = new ItemHandlerSimple(
+            FILTERS_PER_SIDE * 6,
+            (slot, stack) -> true,
+            StackInsertionFunction.getDefaultInserter(),
+            (handler, slot, before, after) -> {
+                if (!pipe.getHolder().getPipeWorld().isClientSide) {
+                    pipe.getHolder().scheduleNetworkUpdate(
+                            PipeMessageReceiver.BEHAVIOUR
+                    );
+                    pipe.markForUpdate();
+                }
             }
-
-            pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
-            pipe.markForUpdate();
-        }
-    };
+    );
 
     public PipeBehaviourDiamond(IPipe pipe) {
         super(pipe);

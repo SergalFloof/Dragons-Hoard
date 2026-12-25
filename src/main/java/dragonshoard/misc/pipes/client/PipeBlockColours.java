@@ -1,34 +1,44 @@
-package buildcraft.transport.client;
+package dragonshoard.misc.pipes.client;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.client.renderer.color.IBlockColor;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
-import dragonshoard.api.transport.pluggable.PipePluggable;
+import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
-import buildcraft.transport.tile.TilePipeHolder;
-
-public enum PipeBlockColours implements IBlockColor {
+public enum PipeBlockColours implements BlockColor {
     INSTANCE;
 
     @Override
-    public int colorMultiplier(IBlockState state, @Nullable IBlockAccess world, @Nullable BlockPos pos, int tintIndex) {
+    public int getColor(
+            BlockState state,
+            @Nullable BlockAndTintGetter world,
+            @Nullable BlockPos pos,
+            int tintIndex
+    ) {
         if (world != null && pos != null) {
-            TileEntity tile = world.getTileEntity(pos);
-            if (tile instanceof TilePipeHolder) {
-                TilePipeHolder tilePipeHolder = (TilePipeHolder) tile;
-                EnumFacing side = EnumFacing.getFront(tintIndex % EnumFacing.VALUES.length);
-                PipePluggable pluggable = tilePipeHolder.getPluggable(side);
+            BlockEntity tile = world.getBlockEntity(pos);
+
+            if (tile instanceof TilePipeHolder tilePipeHolder) {
+                Direction side = Direction.from3DDataValue(
+                        tintIndex % Direction.values().length
+                );
+
+                PipePluggable pluggable =
+                        tilePipeHolder.getPluggable(side);
+
                 if (pluggable != null) {
                     return pluggable.getBlockColor(tintIndex / 6);
                 }
             }
         }
+
         return -1;
     }
 }

@@ -1,90 +1,99 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.statements;
+package dragonshoard.misc.pipes.statements;
 
 import java.util.Collection;
 import java.util.Collections;
 
 import javax.annotation.Nonnull;
 
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-
 import dragonshoard.api.gates.IGate;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.PipeDefinition;
+import dragonshoard.api.pipes.core.PipeEventStatement;
 import dragonshoard.api.statements.IActionExternal;
 import dragonshoard.api.statements.IActionInternal;
 import dragonshoard.api.statements.IActionInternalSided;
 import dragonshoard.api.statements.IActionProvider;
 import dragonshoard.api.statements.IStatementContainer;
-import dragonshoard.api.transport.IWireEmitter;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pipe.PipeDefinition;
-import dragonshoard.api.transport.pipe.PipeEventStatement;
 
-import buildcraft.lib.misc.ColourUtil;
+import dragonshoard.misc.pipes.core.BCTransportPipes;
 
-import buildcraft.transport.BCTransportConfig;
-import buildcraft.transport.BCTransportPipes;
-import buildcraft.transport.BCTransportStatements;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public enum ActionProviderPipes implements IActionProvider {
     INSTANCE;
 
     @Override
-    public void addInternalActions(Collection<IActionInternal> actions, IStatementContainer container) {
-        if (container instanceof IGate) {
-            IGate gate = (IGate) container;
-            IPipeHolder holder = gate.getPipeHolder();
-            holder.fireEvent(new PipeEventStatement.AddActionInternal(holder, actions));
+    public void addInternalActions(
+            Collection<IActionInternal> actions,
+            IStatementContainer container
+    ) {
+        if (!(container instanceof IGate gate)) {
+            return;
+        }
 
-            if (container instanceof IWireEmitter) {
-                for (EnumDyeColor colour : ColourUtil.COLOURS) {
-                    if (TriggerPipeSignal.doesGateHaveColour(gate, colour)) {
-                        actions.add(BCTransportStatements.ACTION_PIPE_SIGNAL[colour.ordinal()]);
-                    }
-                }
-            }
+        IPipeHolder holder = gate.getPipeHolder();
+        if (holder == null) {
+            return;
+        }
 
-            PipeDefinition def = holder.getPipe().getDefinition();
+        holder.fireEvent(
+                new PipeEventStatement.AddActionInternal(holder, actions)
+        );
 
-            if (def == BCTransportPipes.ironPower) {
-                Collections.addAll(actions, BCTransportStatements.ACTION_IRON_POWER_LIMIT);
-            }
+        IPipe pipe = holder.getPipe();
+        if (pipe == null) {
+            return;
+        }
 
-            if (def == BCTransportPipes.diamondPower) {
-                Collections.addAll(actions, BCTransportStatements.ACTION_DIAMOND_POWER_LIMIT);
-            }
+        PipeDefinition definition = pipe.getDefinition();
 
-            if (!BCTransportConfig.disableRfPipe) {
-                if (def == BCTransportPipes.ironRf) {
-                    Collections.addAll(actions, BCTransportStatements.ACTION_IRON_RF_LIMIT);
-                }
+        if (definition == BCTransportPipes.ironRf) {
+            Collections.addAll(
+                    actions,
+                    BCTransportStatements.ACTION_IRON_RF_LIMIT
+            );
+        }
 
-                if (def == BCTransportPipes.diamondRf) {
-                    Collections.addAll(actions, BCTransportStatements.ACTION_DIAMOND_RF_LIMIT);
-                }
-            }
+        if (definition == BCTransportPipes.diamondRf) {
+            Collections.addAll(
+                    actions,
+                    BCTransportStatements.ACTION_DIAMOND_RF_LIMIT
+            );
         }
     }
 
     @Override
     public void addInternalSidedActions(
-        Collection<IActionInternalSided> actions, IStatementContainer container, @Nonnull EnumFacing side
+            Collection<IActionInternalSided> actions,
+            IStatementContainer container,
+            @Nonnull Direction side
     ) {
-        if (container instanceof IGate) {
-            IGate gate = (IGate) container;
-            IPipeHolder holder = gate.getPipeHolder();
-            holder.fireEvent(new PipeEventStatement.AddActionInternalSided(holder, actions, side));
+        if (!(container instanceof IGate gate)) {
+            return;
         }
+
+        IPipeHolder holder = gate.getPipeHolder();
+        if (holder == null) {
+            return;
+        }
+
+        holder.fireEvent(
+                new PipeEventStatement.AddActionInternalSided(
+                        holder,
+                        actions,
+                        side
+                )
+        );
     }
 
     @Override
-    public void addExternalActions(Collection<IActionExternal> actions, @Nonnull EnumFacing side, TileEntity tile) {
-
+    public void addExternalActions(
+            Collection<IActionExternal> actions,
+            @Nonnull Direction side,
+            BlockEntity tile
+    ) {
+        // Pipe action provider does not add external actions.
     }
 }

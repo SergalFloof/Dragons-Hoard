@@ -6,14 +6,13 @@ import java.io.IOException;
 import dragonshoard.api.core.EnumPipePart;
 import dragonshoard.api.pipes.core.IPipe;
 import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
-
+import dragonshoard.core.tile.item.ItemHandlerSimple;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.HitResult;
 
 import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.items.ItemStackHandler;
 
 public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
 
@@ -30,12 +29,10 @@ public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
         }
     }
 
-    public final ItemStackHandler filters = new ItemStackHandler(9) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            PipeBehaviourWoodDiamond.this.onSlotChanged(slot);
-        }
-    };
+    public final ItemHandlerSimple filters = new ItemHandlerSimple(
+            9,
+            (handler, slot, before, after) -> onSlotChanged(slot)
+    );
 
     public FilterMode filterMode = FilterMode.WHITE_LIST;
     public int currentFilter = 0;

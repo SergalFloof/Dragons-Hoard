@@ -1,47 +1,49 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.statements;
 
-package buildcraft.transport.statements;
+import net.minecraft.world.item.DyeColor;
 
-import net.minecraft.item.EnumDyeColor;
-
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.api.statements.IActionInternal;
 import dragonshoard.api.statements.IStatement;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.ColourUtil;
-import buildcraft.lib.misc.LocaleUtil;
-import buildcraft.lib.misc.StringUtilBC;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.statements.BCStatement;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.core.statements.BCStatement;
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.BCTransportStatements;
+import dragonshoard.misc.pipes.client.PipeSprites;
 
-public class ActionPipeColor extends BCStatement implements IActionInternal {
+public class ActionPipeColor extends BCStatement
+        implements IActionInternal {
 
-    public final EnumDyeColor color;
+    public final DyeColor color;
 
-    public ActionPipeColor(EnumDyeColor color) {
-        super("buildcraft:pipe.color." + color.getName(), "buildcraft.pipe." + color.getName());
+    public ActionPipeColor(DyeColor color) {
+        super(
+                "buildcraft:pipe.color." + color.getName(),
+                "buildcraft.pipe." + color.getName()
+        );
+
         this.color = color;
     }
 
     @Override
     public String getDescription() {
-        return StringUtilBC.formatSafe(LocaleUtil.localize("gate.action.pipe.item.color"), ColourUtil.getTextFullTooltip(color));
+        return LocaleUtil.localize(
+                "gate.action.pipe.item.color",
+                LocaleUtil.localizeColour(color)
+        );
     }
 
     @Override
-    public void actionActivate(IStatementContainer source, IStatementParameter[] parameters) {
-        // Pipes listen for this -- we don't need to do anything here
+    public void actionActivate(
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        // Pipes listen for this. No direct action is needed here.
     }
 
     @Override
@@ -50,8 +52,8 @@ public class ActionPipeColor extends BCStatement implements IActionInternal {
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public SpriteHolder getSprite() {
-        return PipeSprites.ACTION_PIPE_COLOUR[color.ordinal()];
+        return PipeSprites.ACTION_PIPE_COLOUR[color.getId()];
     }
 }

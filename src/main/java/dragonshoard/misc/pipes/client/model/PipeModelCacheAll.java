@@ -1,41 +1,63 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.client.model;
+package dragonshoard.misc.pipes.client.model;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.util.BlockRenderLayer;
+import net.minecraft.core.Direction;
 
-import buildcraft.lib.client.model.IModelCache;
-import buildcraft.lib.client.model.ModelCacheJoiner;
-import buildcraft.lib.client.model.ModelCacheJoiner.ModelKeyWrapper;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeFaceTex;
+import dragonshoard.api.pipes.pluggable.PluggableModelKey;
+import dragonshoard.core.client.model.IModelCache;
+import dragonshoard.core.client.model.ModelCache;
+import dragonshoard.misc.pipes.client.model.PipeModelCacheBase.PipeBaseCutoutKey;
+import dragonshoard.misc.pipes.client.model.PipeModelCacheBase.PipeBaseTranslucentKey;
+import dragonshoard.misc.pipes.client.model.key.PipeModelKey;
+import dragonshoard.misc.pipes.core.Pipe;
+import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
-import buildcraft.transport.client.model.PipeModelCacheBase.PipeBaseCutoutKey;
-import buildcraft.transport.client.model.PipeModelCacheBase.PipeBaseTranslucentKey;
-import buildcraft.transport.client.model.PipeModelCachePluggable.PluggableKey;
-import buildcraft.transport.tile.TilePipeHolder;
+public final class PipeModelCacheAll {
 
-public class PipeModelCacheAll {
     static final IModelCache<PipeAllCutoutKey> cacheCutout;
     static final IModelCache<PipeAllTranslucentKey> cacheTranslucent;
 
     static {
-        List<ModelKeyWrapper<PipeAllCutoutKey, ?>> cutout = new ArrayList<>();
-        cutout.add(new ModelKeyWrapper<>(PipeAllCutoutKey::getBaseCutout, PipeModelCacheBase.cacheCutout));
-        cutout.add(new ModelKeyWrapper<>(PipeAllCutoutKey::getPluggable, PipeModelCachePluggable.cacheCutoutAll));
-        cacheCutout = new ModelCacheJoiner<>(cutout);
+        cacheCutout = new ModelCache<>(PipeModelCacheAll::generateCutout);
+        cacheTranslucent = new ModelCache<>(PipeModelCacheAll::generateTranslucent);
+    }
 
-        List<ModelKeyWrapper<PipeAllTranslucentKey, ?>> translucent = new ArrayList<>();
-        translucent.add(new ModelKeyWrapper<>(PipeAllTranslucentKey::getBaseTranslucent, PipeModelCacheBase.cacheTranslucent));
-        translucent.add(new ModelKeyWrapper<>(PipeAllTranslucentKey::getPluggable, PipeModelCachePluggable.cacheTranslucentAll));
-        cacheTranslucent = new ModelCacheJoiner<>(translucent);
+    private PipeModelCacheAll() {
+    }
+
+    private static List<BakedQuad> generateCutout(PipeAllCutoutKey key) {
+        List<BakedQuad> quads = new ArrayList<>();
+
+        quads.addAll(PipeModelCacheBase.cacheCutout.bake(key.cutout));
+        quads.addAll(PipeModelCachePluggable.cacheCutoutAll.bake(key.pluggable));
+
+        return quads;
+    }
+
+    private static List<BakedQuad> generateTranslucent(
+            PipeAllTranslucentKey key
+    ) {
+        List<BakedQuad> quads = new ArrayList<>();
+
+        if (key.translucent.shouldRender()) {
+            quads.addAll(
+                    PipeModelCacheBase.cacheTranslucent.bake(key.translucent)
+            );
+        }
+
+        quads.addAll(
+                PipeModelCachePluggable.cacheTranslucentAll.bake(key.pluggable)
+        );
+
+        return quads;
     }
 
     public static List<BakedQuad> getCutoutModel(TilePipeHolder tile) {
@@ -49,16 +71,51 @@ public class PipeModelCacheAll {
     public static void clearModels() {
         cacheCutout.clear();
         cacheTranslucent.clear();
+        PipeModelCacheBase.cacheCutout.clear();
+        PipeModelCacheBase.cacheTranslucent.clear();
+        PipeModelCachePluggable.cacheCutoutSingle.clear();
+        PipeModelCachePluggable.cacheTranslucentSingle.clear();
     }
 
-    public static class PipeAllCutoutKey {
+    private static PipeModelKey getPipeModelKey(TilePipeHolder tile) {
+        IPipe pipe = tile.getPipe();
+
+        if (!(pipe instanceof Pipe actualPipe)) {
+            return PipeModelKey.DEFAULT_KEY;
+        }
+
+        PipeFaceTex[] sides = new PipeFaceTex[Direction.values().length];
+        float[] connections = new float[Direction.values().length];
+
+        for (Direction direction : Direction.values()) {
+            int index = direction.ordinal();
+
+            sides[index] = actualPipe.getBehaviour().getTextureData(direction);
+            connections[index] = actualPipe.getConnectedDist(direction);
+        }
+
+        PipeFaceTex center = actualPipe.getBehaviour().getTextureData(null);
+
+        return new PipeModelKey(
+                actualPipe.getDefinition(),
+                center,
+                sides,
+                connections,
+                actualPipe.getColour()
+        );
+    }
+
+    public static final class PipeAllCutoutKey {
         private final PipeBaseCutoutKey cutout;
-        private final PluggableKey pluggable;
+        private final PipeModelCachePluggable.PluggableKey pluggable;
         private final int hash;
 
         public PipeAllCutoutKey(TilePipeHolder tile) {
-            cutout = new PipeBaseCutoutKey(tile.getPipe().getModel());
-            this.pluggable = new PluggableKey(BlockRenderLayer.CUTOUT, tile);
+            cutout = new PipeBaseCutoutKey(getPipeModelKey(tile));
+            pluggable = new PipeModelCachePluggable.PluggableKey(
+                    RenderType.cutout(),
+                    tile
+            );
             hash = Objects.hash(cutout, pluggable);
         }
 
@@ -66,7 +123,7 @@ public class PipeModelCacheAll {
             return cutout;
         }
 
-        public PluggableKey getPluggable() {
+        public PipeModelCachePluggable.PluggableKey getPluggable() {
             return pluggable;
         }
 
@@ -78,28 +135,30 @@ public class PipeModelCacheAll {
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (obj == null) return false;
-            if (getClass() != obj.getClass()) return false;
-            PipeAllCutoutKey other = (PipeAllCutoutKey) obj;
-            if (!cutout.equals(other.cutout)) return false;
-            if (!pluggable.equals(other.pluggable)) return false;
-            return true;
+            if (!(obj instanceof PipeAllCutoutKey other)) return false;
+
+            return cutout.equals(other.cutout)
+                    && pluggable.equals(other.pluggable);
         }
 
         @Override
         public String toString() {
-            return "PipeAllCutoutKey [base=" + cutout + ", pluggable = " + pluggable + "]";
+            return "PipeAllCutoutKey [base=" + cutout
+                    + ", pluggable=" + pluggable + "]";
         }
     }
 
-    public static class PipeAllTranslucentKey {
+    public static final class PipeAllTranslucentKey {
         private final PipeBaseTranslucentKey translucent;
-        private final PluggableKey pluggable;
+        private final PipeModelCachePluggable.PluggableKey pluggable;
         private final int hash;
 
         public PipeAllTranslucentKey(TilePipeHolder tile) {
-            translucent = new PipeBaseTranslucentKey(tile.getPipe().getModel());
-            this.pluggable = new PluggableKey(BlockRenderLayer.TRANSLUCENT, tile);
+            translucent = new PipeBaseTranslucentKey(getPipeModelKey(tile));
+            pluggable = new PipeModelCachePluggable.PluggableKey(
+                    RenderType.translucent(),
+                    tile
+            );
             hash = Objects.hash(translucent, pluggable);
         }
 
@@ -107,7 +166,7 @@ public class PipeModelCacheAll {
             return translucent;
         }
 
-        public PluggableKey getPluggable() {
+        public PipeModelCachePluggable.PluggableKey getPluggable() {
             return pluggable;
         }
 
@@ -119,17 +178,16 @@ public class PipeModelCacheAll {
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
-            if (obj == null) return false;
-            if (getClass() != obj.getClass()) return false;
-            PipeAllTranslucentKey other = (PipeAllTranslucentKey) obj;
-            if (!translucent.equals(other.translucent)) return false;
-            if (!pluggable.equals(other.pluggable)) return false;
-            return true;
+            if (!(obj instanceof PipeAllTranslucentKey other)) return false;
+
+            return translucent.equals(other.translucent)
+                    && pluggable.equals(other.pluggable);
         }
 
         @Override
         public String toString() {
-            return "PipeAllTranslucentKey [base=" + translucent + ", pluggable = " + pluggable + "]";
+            return "PipeAllTranslucentKey [base=" + translucent
+                    + ", pluggable=" + pluggable + "]";
         }
     }
 }

@@ -1,46 +1,49 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.statements;
 
-package buildcraft.transport.statements;
-
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 import dragonshoard.api.statements.IActionInternal;
 import dragonshoard.api.statements.IStatement;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 
-import buildcraft.lib.client.sprite.SpriteHolderRegistry.SpriteHolder;
-import buildcraft.lib.misc.ColourUtil;
-import buildcraft.lib.misc.LocaleUtil;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.statements.BCStatement;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.core.statements.BCStatement;
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.BCTransportStatements;
-import buildcraft.transport.pipe.behaviour.PipeBehaviourEmzuli.SlotIndex;
+import dragonshoard.misc.pipes.client.PipeSprites;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourEmzuli.SlotIndex;
+import dragonshoard.misc.pipes.statements.BCTransportStatements;
 
-public class ActionExtractionPreset extends BCStatement implements IActionInternal {
+public class ActionExtractionPreset extends BCStatement
+        implements IActionInternal {
 
     public final SlotIndex index;
 
     public ActionExtractionPreset(SlotIndex index) {
-        super("buildcraft:extraction.preset." + index.colour.getName(), "buildcraft.extraction.preset." + index.colour.getName());
+        super(
+                "buildcraft:extraction.preset." + index.colour.getName(),
+                "buildcraft.extraction.preset." + index.colour.getName()
+        );
 
         this.index = index;
     }
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.action.extraction", ColourUtil.getTextFullTooltip(index.colour));
+        return LocaleUtil.localize(
+                "gate.action.extraction",
+                LocaleUtil.localizeColour(index.colour)
+        );
     }
 
     @Override
-    public void actionActivate(IStatementContainer source, IStatementParameter[] parameters) {
-        // The pipe handles this
+    public void actionActivate(
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        // The pipe handles this.
     }
 
     @Override
@@ -49,7 +52,7 @@ public class ActionExtractionPreset extends BCStatement implements IActionIntern
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public SpriteHolder getSprite() {
         return PipeSprites.ACTION_EXTRACTION_PRESET.get(index);
     }

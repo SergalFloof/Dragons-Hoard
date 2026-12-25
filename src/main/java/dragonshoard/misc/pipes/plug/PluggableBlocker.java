@@ -1,34 +1,27 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.plug;
 
-package buildcraft.transport.plug;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.api.pipes.pluggable.PluggableDefinition;
+import dragonshoard.api.pipes.pluggable.PluggableModelKey;
+import dragonshoard.core.util.AdvancementUtil;
+import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
+import dragonshoard.registry.ItemReg;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.AxisAlignedBB;
-
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pluggable.PipePluggable;
-import dragonshoard.api.transport.pluggable.PluggableDefinition;
-import dragonshoard.api.transport.pluggable.PluggableModelKey;
-
-import buildcraft.lib.misc.AdvancementUtil;
-
-import buildcraft.transport.BCTransportItems;
-import buildcraft.transport.client.model.key.KeyPlugBlocker;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
 
 public class PluggableBlocker extends PipePluggable {
-    private static final AxisAlignedBB[] BOXES = new AxisAlignedBB[6];
 
-    private static final ResourceLocation ADVANCEMENT_PLACE_PLUG = new ResourceLocation(
-        "buildcrafttransport:plugging_the_gap"
-    );
+    private static final AABB[] BOXES = new AABB[6];
+
+    private static final ResourceLocation ADVANCEMENT_PLACE_PLUG =
+            new ResourceLocation("buildcrafttransport", "plugging_the_gap");
 
     static {
         double ll = 2 / 16.0;
@@ -39,21 +32,31 @@ public class PluggableBlocker extends PipePluggable {
         double min = 4 / 16.0;
         double max = 12 / 16.0;
 
-        BOXES[EnumFacing.DOWN.getIndex()] = new AxisAlignedBB(min, ll, min, max, lu, max);
-        BOXES[EnumFacing.UP.getIndex()] = new AxisAlignedBB(min, ul, min, max, uu, max);
-        BOXES[EnumFacing.NORTH.getIndex()] = new AxisAlignedBB(min, min, ll, max, max, lu);
-        BOXES[EnumFacing.SOUTH.getIndex()] = new AxisAlignedBB(min, min, ul, max, max, uu);
-        BOXES[EnumFacing.WEST.getIndex()] = new AxisAlignedBB(ll, min, min, lu, max, max);
-        BOXES[EnumFacing.EAST.getIndex()] = new AxisAlignedBB(ul, min, min, uu, max, max);
+        BOXES[Direction.DOWN.ordinal()] =
+                new AABB(min, ll, min, max, lu, max);
+        BOXES[Direction.UP.ordinal()] =
+                new AABB(min, ul, min, max, uu, max);
+        BOXES[Direction.NORTH.ordinal()] =
+                new AABB(min, min, ll, max, max, lu);
+        BOXES[Direction.SOUTH.ordinal()] =
+                new AABB(min, min, ul, max, max, uu);
+        BOXES[Direction.WEST.ordinal()] =
+                new AABB(ll, min, min, lu, max, max);
+        BOXES[Direction.EAST.ordinal()] =
+                new AABB(ul, min, min, uu, max, max);
     }
 
-    public PluggableBlocker(PluggableDefinition definition, IPipeHolder holder, EnumFacing side) {
+    public PluggableBlocker(
+            PluggableDefinition definition,
+            IPipeHolder holder,
+            Direction side
+    ) {
         super(definition, holder, side);
     }
 
     @Override
-    public AxisAlignedBB getBoundingBox() {
-        return BOXES[side.getIndex()];
+    public AABB getBoundingBox() {
+        return BOXES[side.ordinal()];
     }
 
     @Override
@@ -63,20 +66,29 @@ public class PluggableBlocker extends PipePluggable {
 
     @Override
     public ItemStack getPickStack() {
-        return new ItemStack(BCTransportItems.plugBlocker);
+        return new ItemStack(ItemReg.PIPE_PLUG_BLOCKER.get());
     }
 
     @Override
-    public void onPlacedBy(EntityPlayer player) {
+    public void onPlacedBy(Player player) {
         super.onPlacedBy(player);
-        if (!holder.getPipeWorld().isRemote && holder.getPipe().isConnected(side)) {
-            AdvancementUtil.unlockAdvancement(player, ADVANCEMENT_PLACE_PLUG);
+
+        if (player instanceof ServerPlayer serverPlayer
+                && holder.getPipe() != null
+                && holder.getPipe().isConnected(side)) {
+            AdvancementUtil.unlockAdvancement(
+                    serverPlayer,
+                    ADVANCEMENT_PLACE_PLUG
+            );
         }
     }
 
     @Override
-    public PluggableModelKey getModelRenderKey(BlockRenderLayer layer) {
-        if (layer == BlockRenderLayer.CUTOUT) return new KeyPlugBlocker(side);
+    public PluggableModelKey getModelRenderKey(RenderType layer) {
+        if (layer == RenderType.cutout()) {
+            return new KeyPlugBlocker(side);
+        }
+
         return null;
     }
 }

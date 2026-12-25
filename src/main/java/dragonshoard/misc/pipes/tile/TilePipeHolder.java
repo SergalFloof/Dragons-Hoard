@@ -2,8 +2,6 @@
 package dragonshoard.misc.pipes.tile;
 
 import java.util.EnumMap;
-import java.util.Map;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -14,7 +12,6 @@ import dragonshoard.api.pipes.core.IPipeHolder;
 import dragonshoard.api.pipes.core.PipeApi;
 import dragonshoard.api.pipes.core.PipeEvent;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
-import dragonshoard.api.pipes.pluggable.PluggableDefinition;
 import dragonshoard.misc.pipes.core.Pipe;
 import dragonshoard.misc.pipes.core.PipeEventBus;
 import dragonshoard.misc.pipes.core.PluggableHolder;
@@ -23,12 +20,12 @@ import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 
@@ -36,6 +33,9 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
 
     private final EnumMap<Direction, PluggableHolder> pluggables =
             new EnumMap<>(Direction.class);
+    
+    public static final ModelProperty<TilePipeHolder> MODEL_DATA =
+            new ModelProperty<>();
 
     private final PipeEventBus eventBus = new PipeEventBus();
 
@@ -44,6 +44,13 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
 
     @Nullable
     private GameProfile owner;
+    
+    @Override
+    public ModelData getModelData() {
+        return ModelData.builder()
+                .with(MODEL_DATA, this)
+                .build();
+    }
 
     private final int[] redstoneValues = new int[6];
 
@@ -178,6 +185,7 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
 
         this.pipe = actualPipe;
         registerPipeHandlers();
+        requestModelDataUpdate();
 
         connectionsDirty = true;
         setChanged();

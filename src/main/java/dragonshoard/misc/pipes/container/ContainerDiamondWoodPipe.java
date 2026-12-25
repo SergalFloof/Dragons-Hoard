@@ -1,62 +1,72 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.container;
+package dragonshoard.misc.pipes.container;
 
 import java.io.IOException;
 
-import net.minecraft.entity.player.EntityPlayer;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.core.gui.ContainerPipe;
+import dragonshoard.core.gui.slot.SlotPhantom;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourWoodDiamond;
+import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourWoodDiamond.FilterMode;
 
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
+import net.minecraft.world.entity.player.Player;
 
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-
-import buildcraft.lib.gui.ContainerBC_Neptune;
-import buildcraft.lib.gui.ContainerPipe;
-import buildcraft.lib.gui.slot.SlotPhantom;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.tile.item.ItemHandlerSimple;
-
-import buildcraft.transport.pipe.behaviour.PipeBehaviourWoodDiamond;
-import buildcraft.transport.pipe.behaviour.PipeBehaviourWoodDiamond.FilterMode;
+import net.minecraftforge.network.NetworkEvent;
 
 public class ContainerDiamondWoodPipe extends ContainerPipe {
-    private final PipeBehaviourWoodDiamond behaviour;
-    private final ItemHandlerSimple filterInv;
 
-    public ContainerDiamondWoodPipe(EntityPlayer player, PipeBehaviourWoodDiamond behaviour) {
+    private final PipeBehaviourWoodDiamond behaviour;
+
+    public ContainerDiamondWoodPipe(
+            Player player,
+            PipeBehaviourWoodDiamond behaviour
+    ) {
         super(player, behaviour.pipe.getHolder());
+
         this.behaviour = behaviour;
-        this.filterInv = behaviour.filters;
+
         behaviour.pipe.getHolder().onPlayerOpen(player);
 
         addFullPlayerInventory(79);
 
         for (int i = 0; i < 9; i++) {
-            addSlotToContainer(new SlotPhantom(filterInv, i, 8 + i * 18, 18));
+            addSlot(new SlotPhantom(
+                    behaviour.filters,
+                    i,
+                    8 + i * 18,
+                    18
+            ));
         }
     }
 
     @Override
-    public void onContainerClosed(EntityPlayer player) {
-        super.onContainerClosed(player);
+    public void removed(Player player) {
+        super.removed(player);
         behaviour.pipe.getHolder().onPlayerClose(player);
     }
 
     public void sendNewFilterMode(FilterMode newFilterMode) {
-        this.sendMessage(NET_DATA, (buffer) -> buffer.writeEnumValue(newFilterMode));
+        sendMessage(NET_DATA, buffer ->
+                buffer.writeEnumValue(newFilterMode)
+        );
     }
 
     @Override
-    public void readMessage(int id, PacketBufferBC buffer, Side side, MessageContext ctx) throws IOException {
-        super.readMessage(id, buffer, side, ctx);
-        if (side == Side.SERVER) {
+    public void readMessage(
+            int id,
+            PacketBufferBC buffer,
+            NetworkEvent.Context context
+    ) throws IOException {
+        super.readMessage(id, buffer, context);
+
+        if (id == NET_DATA
+                && context.getDirection().getReceptionSide().isServer()) {
             behaviour.filterMode = buffer.readEnumValue(FilterMode.class);
-            behaviour.pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
+
+            behaviour.pipe.getHolder().scheduleNetworkUpdate(
+                    PipeMessageReceiver.BEHAVIOUR
+            );
         }
     }
 }

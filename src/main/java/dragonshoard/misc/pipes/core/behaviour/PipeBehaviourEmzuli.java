@@ -7,12 +7,11 @@ import java.util.EnumSet;
 
 import dragonshoard.api.pipes.core.IPipe;
 import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
-
+import dragonshoard.core.tile.item.ItemHandlerSimple;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.DyeColor;
 import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.items.ItemStackHandler;
 
 public class PipeBehaviourEmzuli extends PipeBehaviourWood {
 
@@ -38,12 +37,10 @@ public class PipeBehaviourEmzuli extends PipeBehaviourWood {
     public final EnumMap<SlotIndex, DyeColor> slotColours =
             new EnumMap<>(SlotIndex.class);
 
-    public final ItemStackHandler invFilters = new ItemStackHandler(4) {
-        @Override
-        protected void onContentsChanged(int slot) {
-            PipeBehaviourEmzuli.this.onFilterChanged(slot);
-        }
-    };
+    public final ItemHandlerSimple invFilters = new ItemHandlerSimple(
+            4,
+            (handler, slot, before, after) -> onFilterChanged(slot)
+    );
 
     private final EnumSet<SlotIndex> activeSlots =
             EnumSet.noneOf(SlotIndex.class);

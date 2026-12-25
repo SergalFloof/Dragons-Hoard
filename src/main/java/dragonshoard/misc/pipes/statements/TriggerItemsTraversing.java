@@ -1,22 +1,23 @@
-package buildcraft.transport.statements;
+package dragonshoard.misc.pipes.statements;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 
-import dragonshoard.api.core.render.ISprite;
 import dragonshoard.api.gates.IGate;
+import dragonshoard.api.pipes.core.PipeFlow;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerInternal;
 import dragonshoard.api.statements.StatementParameterItemStack;
-import dragonshoard.api.transport.pipe.PipeFlow;
 
-import buildcraft.lib.misc.LocaleUtil;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.statements.BCStatement;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.core.statements.BCStatement;
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.pipe.flow.PipeFlowItems;
+import dragonshoard.misc.pipes.client.PipeSprites;
+import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
 
-public class TriggerItemsTraversing extends BCStatement implements ITriggerInternal {
+public class TriggerItemsTraversing extends BCStatement
+        implements ITriggerInternal {
 
     public TriggerItemsTraversing() {
         super("buildcraft:pipe_contains_items");
@@ -24,11 +25,13 @@ public class TriggerItemsTraversing extends BCStatement implements ITriggerInter
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.trigger.pipe.containsItems");
+        return LocaleUtil.localize(
+                "gate.trigger.pipe.containsItems"
+        );
     }
 
     @Override
-    public ISprite getSprite() {
+    public SpriteHolder getSprite() {
         return PipeSprites.TRIGGER_ITEMS_TRAVERSING;
     }
 
@@ -39,20 +42,37 @@ public class TriggerItemsTraversing extends BCStatement implements ITriggerInter
 
     @Override
     public IStatementParameter createParameter(int index) {
-        return StatementParameterItemStack.EMPTY;
+        return index == 0 ? StatementParameterItemStack.EMPTY : null;
     }
 
     @Override
-    public boolean isTriggerActive(IStatementContainer source, IStatementParameter[] parameters) {
-        if (source instanceof IGate) {
-            PipeFlow flow = ((IGate) source).getPipeHolder().getPipe().getFlow();
-            if (flow instanceof PipeFlowItems) {
-                PipeFlowItems itemFlow = (PipeFlowItems) flow;
-
-                ItemStack filter = getParam(0, parameters, StatementParameterItemStack.EMPTY).getItemStack();
-                return itemFlow.containsItemMatching(filter);
-            }
+    public boolean isTriggerActive(
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        if (!(source instanceof IGate gate)) {
+            return false;
         }
-        return false;
+
+        if (gate.getPipeHolder() == null
+                || gate.getPipeHolder().getPipe() == null) {
+            return false;
+        }
+
+        PipeFlow flow = gate.getPipeHolder()
+                .getPipe()
+                .getFlow();
+
+        if (!(flow instanceof PipeFlowItems itemFlow)) {
+            return false;
+        }
+
+        ItemStack filter = getParam(
+                0,
+                parameters,
+                StatementParameterItemStack.EMPTY
+        ).getItemStack();
+
+        return itemFlow.containsItemMatching(filter);
     }
 }

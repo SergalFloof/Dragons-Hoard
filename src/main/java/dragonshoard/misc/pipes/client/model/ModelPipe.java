@@ -1,9 +1,3 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
 package dragonshoard.misc.pipes.client.model;
 
 import java.util.List;
@@ -21,11 +15,27 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.client.model.data.ModelData;
+
 import dragonshoard.misc.pipes.client.model.key.PipeModelKey;
 import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
 public enum ModelPipe implements BakedModel {
     INSTANCE;
+
+    @Override
+    public List<BakedQuad> getQuads(
+            BlockState state,
+            Direction side,
+            RandomSource random
+    ) {
+        return getQuads(
+                state,
+                side,
+                random,
+                ModelData.EMPTY,
+                null
+        );
+    }
 
     @Override
     public List<BakedQuad> getQuads(

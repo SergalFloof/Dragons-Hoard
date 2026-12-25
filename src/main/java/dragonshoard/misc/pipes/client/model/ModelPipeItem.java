@@ -6,7 +6,6 @@ import java.util.List;
 
 import org.joml.Vector3f;
 
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -17,18 +16,17 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.client.multiplayer.ClientLevel;
 
-import net.minecraftforge.client.model.data.ModelData;
 import dragonshoard.api.pipes.core.EnumPipeColourType;
 import dragonshoard.api.pipes.core.IItemPipe;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.api.pipes.core.PipeFaceTex;
 import dragonshoard.core.client.model.ModelItemSimple;
 import dragonshoard.core.client.model.MutableQuad;
+import dragonshoard.core.client.model.MutableVertex;
 import dragonshoard.core.util.SpriteUtil;
-
-import dragonshoard.misc.pipes.BCTransportSprites;
+import dragonshoard.misc.pipes.client.PipeSprites;
 
 public enum ModelPipeItem implements BakedModel {
     INSTANCE;
@@ -46,7 +44,7 @@ public enum ModelPipeItem implements BakedModel {
         public BakedModel resolve(
                 BakedModel originalModel,
                 ItemStack stack,
-                Level level,
+                ClientLevel level,
                 LivingEntity entity,
                 int seed
         ) {
@@ -245,9 +243,22 @@ public enum ModelPipeItem implements BakedModel {
             { uv.maxU, uv.maxV }
         };
 
-        MutableQuad.MutableVertexSetter.set(
-                quad, positions, tex
-        );
+        MutableVertex[] vertices = {
+        	    quad.vertex_0,
+        	    quad.vertex_1,
+        	    quad.vertex_2,
+        	    quad.vertex_3
+        	};
+
+        	for (int i = 0; i < vertices.length; i++) {
+        	    vertices[i].positionf(
+        	            positions[i][0],
+        	            positions[i][1],
+        	            positions[i][2]
+        	    );
+
+        	    vertices[i].texf(tex[i][0], tex[i][1]);
+        	}
 
         quad.normalf(
                 face.getStepX(),
@@ -278,7 +289,7 @@ public enum ModelPipeItem implements BakedModel {
 
         if (colour > 0 && colour <= 16) {
             DyeColor dyeColor = DyeColor.byId(colour - 1);
-            int rgb = 0xFF000000 | swapRedBlue(dyeColor.getTextureDiffuseColor());
+            int rgb = 0xFF000000 | swapRedBlue(dyeColor.getFireworkColor());
 
             if (colourType == EnumPipeColourType.TRANSLUCENT) {
                 addQuadsColoured(
@@ -372,9 +383,7 @@ public enum ModelPipeItem implements BakedModel {
     public List<BakedQuad> getQuads(
             net.minecraft.world.level.block.state.BlockState state,
             Direction side,
-            RandomSource random,
-            ModelData modelData,
-            RenderType renderType
+            RandomSource random
     ) {
         return List.of();
     }

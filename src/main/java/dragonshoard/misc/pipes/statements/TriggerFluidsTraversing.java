@@ -1,19 +1,20 @@
-package buildcraft.transport.statements;
+package dragonshoard.misc.pipes.statements;
 
-import dragonshoard.api.core.render.ISprite;
-import dragonshoard.api.gates.IGate;
+import dragonshoard.api.pipes.core.PipeFlow;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.api.statements.ITriggerInternal;
-import dragonshoard.api.transport.pipe.PipeFlow;
+import dragonshoard.api.gates.IGate;
 
-import buildcraft.lib.misc.LocaleUtil;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry.SpriteHolder;
+import dragonshoard.core.statements.BCStatement;
+import dragonshoard.core.util.LocaleUtil;
 
-import buildcraft.core.statements.BCStatement;
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.pipe.flow.PipeFlowFluids;
+import dragonshoard.misc.pipes.client.PipeSprites;
+import dragonshoard.misc.pipes.core.flow.PipeFlowFluids;
 
-public class TriggerFluidsTraversing extends BCStatement implements ITriggerInternal {
+public class TriggerFluidsTraversing extends BCStatement
+        implements ITriggerInternal {
 
     public TriggerFluidsTraversing() {
         super("buildcraft:pipe_contains_fluids");
@@ -21,22 +22,35 @@ public class TriggerFluidsTraversing extends BCStatement implements ITriggerInte
 
     @Override
     public String getDescription() {
-        return LocaleUtil.localize("gate.trigger.pipe.containsFluids");
+        return LocaleUtil.localize(
+                "gate.trigger.pipe.containsFluids"
+        );
     }
 
     @Override
-    public ISprite getSprite() {
+    public SpriteHolder getSprite() {
         return PipeSprites.TRIGGER_FLUIDS_TRAVERSING;
     }
 
     @Override
-    public boolean isTriggerActive(IStatementContainer source, IStatementParameter[] parameters) {
-        if (source instanceof IGate) {
-            PipeFlow flow = ((IGate) source).getPipeHolder().getPipe().getFlow();
-            if (flow instanceof PipeFlowFluids) {
-                return ((PipeFlowFluids) flow).doesContainFluid();
-            }
+    public boolean isTriggerActive(
+            IStatementContainer source,
+            IStatementParameter[] parameters
+    ) {
+        if (!(source instanceof IGate gate)) {
+            return false;
         }
-        return false;
+
+        if (gate.getPipeHolder() == null
+                || gate.getPipeHolder().getPipe() == null) {
+            return false;
+        }
+
+        PipeFlow flow = gate.getPipeHolder()
+                .getPipe()
+                .getFlow();
+
+        return flow instanceof PipeFlowFluids fluids
+                && fluids.doesContainFluid();
     }
 }

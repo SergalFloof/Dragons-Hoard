@@ -1,72 +1,80 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.statements;
+package dragonshoard.misc.pipes.statements;
 
 import java.util.Collection;
 
 import javax.annotation.Nonnull;
 
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-
 import dragonshoard.api.gates.IGate;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.PipeEventStatement;
 import dragonshoard.api.statements.IStatementContainer;
 import dragonshoard.api.statements.ITriggerExternal;
 import dragonshoard.api.statements.ITriggerInternal;
 import dragonshoard.api.statements.ITriggerInternalSided;
 import dragonshoard.api.statements.ITriggerProvider;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pipe.PipeEventStatement;
 
-import buildcraft.lib.misc.ColourUtil;
+import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
 
-import buildcraft.transport.BCTransportStatements;
-import buildcraft.transport.pipe.flow.PipeFlowPower;
-import buildcraft.transport.pipe.flow.PipeFlowRedstoneFlux;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public enum TriggerProviderPipes implements ITriggerProvider {
     INSTANCE;
 
     @Override
-    public void addInternalTriggers(Collection<ITriggerInternal> triggers, IStatementContainer container) {
-        if (container instanceof IGate) {
-            IGate gate = (IGate) container;
-            IPipeHolder holder = gate.getPipeHolder();
-            holder.fireEvent(new PipeEventStatement.AddTriggerInternal(holder, triggers));
+    public void addInternalTriggers(
+            Collection<ITriggerInternal> triggers,
+            IStatementContainer container
+    ) {
+        if (!(container instanceof IGate gate)) {
+            return;
+        }
 
-            for (EnumDyeColor colour : ColourUtil.COLOURS) {
-                if (TriggerPipeSignal.doesGateHaveColour(gate, colour)) {
-                    triggers.add(BCTransportStatements.TRIGGER_PIPE_SIGNAL[colour.ordinal() * 2 + 0]);
-                    triggers.add(BCTransportStatements.TRIGGER_PIPE_SIGNAL[colour.ordinal() * 2 + 1]);
-                }
-            }
+        IPipeHolder holder = gate.getPipeHolder();
+        if (holder == null) {
+            return;
+        }
 
-            if (holder.getPipe().getFlow() instanceof PipeFlowPower) {
-                triggers.add(BCTransportStatements.TRIGGER_POWER_REQUESTED);
-            }
+        holder.fireEvent(
+                new PipeEventStatement.AddTriggerInternal(holder, triggers)
+        );
 
-            if (holder.getPipe().getFlow() instanceof PipeFlowRedstoneFlux) {
-                triggers.add(BCTransportStatements.TRIGGER_POWER_REQUESTED);
-            }
+        if (holder.getPipe() != null
+                && holder.getPipe().getFlow() instanceof PipeFlowRedstoneFlux) {
+            triggers.add(BCTransportStatements.TRIGGER_POWER_REQUESTED);
         }
     }
 
     @Override
-    public void addInternalSidedTriggers(Collection<ITriggerInternalSided> triggers, IStatementContainer container, @Nonnull EnumFacing side) {
-        if (container instanceof IGate) {
-            IGate gate = (IGate) container;
-            IPipeHolder holder = gate.getPipeHolder();
-            holder.fireEvent(new PipeEventStatement.AddTriggerInternalSided(holder, triggers, side));
+    public void addInternalSidedTriggers(
+            Collection<ITriggerInternalSided> triggers,
+            IStatementContainer container,
+            @Nonnull Direction side
+    ) {
+        if (!(container instanceof IGate gate)) {
+            return;
         }
+
+        IPipeHolder holder = gate.getPipeHolder();
+        if (holder == null) {
+            return;
+        }
+
+        holder.fireEvent(
+                new PipeEventStatement.AddTriggerInternalSided(
+                        holder,
+                        triggers,
+                        side
+                )
+        );
     }
 
     @Override
-    public void addExternalTriggers(Collection<ITriggerExternal> triggers, @Nonnull EnumFacing side, TileEntity tile) {
-
+    public void addExternalTriggers(
+            Collection<ITriggerExternal> triggers,
+            @Nonnull Direction side,
+            BlockEntity tile
+    ) {
+        // No external pipe triggers.
     }
 }

@@ -1,67 +1,101 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.client.model;
+package dragonshoard.misc.pipes.client.model;
 
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
+import net.minecraft.core.Direction;
 
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pluggable.IPluggableStaticBaker;
-import dragonshoard.api.transport.pluggable.PipePluggable;
-import dragonshoard.api.transport.pluggable.PluggableModelKey;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.pluggable.IPluggableStaticBaker;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.api.pipes.pluggable.PluggableModelKey;
+import dragonshoard.core.client.model.IModelCache;
+import dragonshoard.core.client.model.ModelCache;
+import dragonshoard.misc.pipes.client.PipeRegistryClient;
 
-import buildcraft.lib.client.model.IModelCache;
-import buildcraft.lib.client.model.ModelCache;
-import buildcraft.lib.client.model.ModelCacheMultipleSame;
+public final class PipeModelCachePluggable {
 
-import buildcraft.transport.client.PipeRegistryClient;
+    public static final IModelCache<PluggableKey> cacheCutoutAll;
+    public static final IModelCache<PluggableKey> cacheTranslucentAll;
 
-public class PipeModelCachePluggable {
-    public static final IModelCache<PluggableKey> cacheCutoutAll, cacheTranslucentAll;
-    public static final ModelCache<PluggableModelKey> cacheCutoutSingle, cacheTranslucentSingle;
+    public static final ModelCache<PluggableModelKey> cacheCutoutSingle;
+    public static final ModelCache<PluggableModelKey> cacheTranslucentSingle;
 
     static {
         cacheCutoutSingle = new ModelCache<>(PipeModelCachePluggable::generate);
-        cacheCutoutAll = new ModelCacheMultipleSame<>(PluggableKey::getKeys, cacheCutoutSingle);
+        cacheCutoutAll = new ModelCache<>(
+                key -> generateAll(key, cacheCutoutSingle)
+        );
 
         cacheTranslucentSingle = new ModelCache<>(PipeModelCachePluggable::generate);
-        cacheTranslucentAll = new ModelCacheMultipleSame<>(PluggableKey::getKeys, cacheTranslucentSingle);
+        cacheTranslucentAll = new ModelCache<>(
+                key -> generateAll(key, cacheTranslucentSingle)
+        );
+    }
+
+    private PipeModelCachePluggable() {
     }
 
     private static <K extends PluggableModelKey> List<BakedQuad> generate(K key) {
         if (key == null) {
             return ImmutableList.of();
         }
+
         IPluggableStaticBaker<K> baker = PipeRegistryClient.getPlugBaker(key);
         if (baker == null) {
             return ImmutableList.of();
         }
+
         return baker.bake(key);
     }
 
+    private static List<BakedQuad> generateAll(
+            PluggableKey key,
+            IModelCache<PluggableModelKey> singleCache
+    ) {
+        if (key == null || key.getKeys().isEmpty()) {
+            return ImmutableList.of();
+        }
+
+        ImmutableList.Builder<BakedQuad> builder = ImmutableList.builder();
+
+        for (PluggableModelKey pluggableKey : key.getKeys()) {
+            builder.addAll(singleCache.bake(pluggableKey));
+        }
+
+        return builder.build();
+    }
+
     public static class PluggableKey {
+
         private final ImmutableSet<PluggableModelKey> pluggables;
         private final int hash;
 
-        public PluggableKey(BlockRenderLayer layer, IPipeHolder holder) {
-            ImmutableSet.Builder<PluggableModelKey> builder = ImmutableSet.builder();
-            for (EnumFacing side : EnumFacing.VALUES) {
+        public PluggableKey(RenderType renderType, IPipeHolder holder) {
+            ImmutableSet.Builder<PluggableModelKey> builder =
+                    ImmutableSet.builder();
+
+            for (Direction side : Direction.values()) {
                 PipePluggable pluggable = holder.getPluggable(side);
-                if (pluggable == null) continue;
-                PluggableModelKey key = pluggable.getModelRenderKey(layer);
-                if (key == null) continue;
+
+                if (pluggable == null) {
+                    continue;
+                }
+
+                PluggableModelKey key =
+                        pluggable.getModelRenderKey(renderType);
+
+                if (key == null) {
+                    continue;
+                }
+
                 builder.add(key);
             }
+
             this.pluggables = builder.build();
             this.hash = pluggables.hashCode();
         }
@@ -77,12 +111,16 @@ public class PipeModelCachePluggable {
 
         @Override
         public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null) return false;
-            if (getClass() != obj.getClass()) return false;
+            if (this == obj) {
+                return true;
+            }
+
+            if (obj == null || getClass() != obj.getClass()) {
+                return false;
+            }
+
             PluggableKey other = (PluggableKey) obj;
-            if (!pluggables.equals(other.pluggables)) return false;
-            return true;
+            return pluggables.equals(other.pluggables);
         }
     }
 }
