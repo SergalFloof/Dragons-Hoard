@@ -9,7 +9,6 @@ import dragonshoard.computers.shared.computer.blocks.TileComputerBase;
 import dragonshoard.computers.shared.computer.core.ServerComputer;
 import dragonshoard.computers.shared.media.common.DefaultMediaProvider;
 import dragonshoard.computers.shared.network.ComputerCraftPacket;
-import dragonshoard.computers.shared.util.InputDebugLog;
 import dragonshoard.computers.shared.peripheral.commandblock.CommandBlockPeripheralProvider;
 import dragonshoard.computers.shared.peripheral.common.DefaultPeripheralProvider;
 
@@ -171,16 +170,6 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
 
                 if (blockEntity instanceof TileGeneric tile)
                 {
-                    InputDebugLog.log(
-                        "SERVER tile-update request; pos=" + pos
-                            + ", tile=" + tile.getClass().getSimpleName()
-                            + ", instanceID="
-                            + (tile instanceof TileComputerBase computerTile
-                                ? computerTile.getServerComputer() == null
-                                    ? "unavailable"
-                                    : computerTile.getServerComputer().getInstanceID()
-                                : "not-computer")
-                    );
 
                     Packet<ClientGamePacketListener> updatePacket =
                         blockEntity.getUpdatePacket();
@@ -189,24 +178,13 @@ public abstract class ComputerCraftProxyCommon implements IComputerCraftProxy
                         && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
                     {
                         serverPlayer.connection.send(updatePacket);
-                        InputDebugLog.log(
-                            "SERVER sent tile-update packet; pos=" + pos
-                        );
                     }
                     else
                     {
-                        InputDebugLog.log(
-                            "SERVER could not send tile-update packet; pos=" + pos
-                        );
                     }
                 }
                 else
                 {
-                    InputDebugLog.log(
-                        "SERVER tile-update request target missing/wrong type; pos="
-                            + pos + ", found="
-                            + (blockEntity == null ? "null" : blockEntity.getClass().getName())
-                    );
                 }
 
                 break;
