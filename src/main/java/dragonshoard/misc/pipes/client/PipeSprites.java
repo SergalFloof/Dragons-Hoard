@@ -40,7 +40,7 @@ public final class PipeSprites {
 
         for (DyeColor colour : DyeColor.values()) {
             ACTION_PIPE_COLOUR[colour.getId()] =
-                    getCoreHolder("items/paintbrush/" + colour.getName());
+                    getCoreHolder("item/paintbrush/" + colour.getName());
         }
 
         ACTION_EXTRACTION_PRESET = new EnumMap<>(SlotIndex.class);

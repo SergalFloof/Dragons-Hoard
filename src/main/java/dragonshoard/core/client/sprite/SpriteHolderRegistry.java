@@ -23,6 +23,7 @@ import javax.imageio.ImageIO;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -34,7 +35,16 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
+
+@Mod.EventBusSubscriber(
+        modid = "dragons_hoard",
+        bus = Mod.EventBusSubscriber.Bus.MOD,
+        value = Dist.CLIENT
+)
 @OnlyIn(Dist.CLIENT)
 public final class SpriteHolderRegistry {
 
@@ -76,16 +86,20 @@ public final class SpriteHolderRegistry {
      * Refreshes all holders after the block texture atlas has been stitched.
      * Call this from the existing post-stitch handling.
      */
-    public static void onTextureStitchPost() {
-        Function<ResourceLocation, TextureAtlasSprite> sprites =
-                Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+    @SubscribeEvent
+    public static void onTextureStitchPost(TextureStitchEvent.Post event) {
+        TextureAtlas atlas = event.getAtlas();
+
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(atlas.location())) {
+            return;
+        }
 
         for (SpriteHolder holder : HOLDER_MAP.values()) {
-            holder.refresh(sprites);
+            holder.refresh(atlas::getSprite);
         }
 
         if (DEBUG) {
-            logRegisteredSprites(sprites);
+            logRegisteredSprites(atlas::getSprite);
         }
     }
 
