@@ -1013,26 +1013,6 @@ public abstract class MultiblockControllerBase implements IMultiblockControllerI
     }
 
 
-    private void
-
-        Path logFile = FMLPaths.GAMEDIR.get()
-                .resolve("logs")
-                .resolve("forestry-alveary-debug.log");
-
-        try {
-            Files.createDirectories(logFile.getParent());
-            Files.writeString(
-                    logFile,
-                    message,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        } catch (IOException exception) {
-            Log.error("Could not write Alveary detach diagnostics to " + logFile);
-        }
-    }
-
     private static boolean isInvalid(IMultiblockComponent part) {
         return part instanceof BlockEntity blockEntity
                 && blockEntity.isRemoved();
