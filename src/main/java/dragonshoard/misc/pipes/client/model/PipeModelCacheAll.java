@@ -110,16 +110,6 @@ public final class PipeModelCacheAll {
         );
     }
 
-    private static String describeFaces(PipeFaceTex[] faces) {
-        StringBuilder result = new StringBuilder("[");
-        for (int i = 0; i < faces.length; i++) {
-            if (i > 0) result.append(", ");
-            result.append(Direction.values()[i]).append('=')
-                    .append(PipeModelPipelineLog.describe(faces[i]));
-        }
-        return result.append(']').toString();
-    }
-
     public static final class PipeAllCutoutKey {
         private final PipeBaseCutoutKey cutout;
         private final PipeModelCachePluggable.PluggableKey pluggable;
