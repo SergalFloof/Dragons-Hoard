@@ -13,7 +13,6 @@ import dragonshoard.arboretum.core.blocks.BlockBase;
 import dragonshoard.arboretum.core.fluids.Fluids;
 import dragonshoard.arboretum.core.tiles.IRenderableTile;
 import dragonshoard.arboretum.core.tiles.TileBase;
-import dragonshoard.arboretum.core.utils.FactoryDiagnostics;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -133,10 +132,6 @@ public class RenderMachine implements BlockEntityRenderer<TileBase> {
 
         String renderPosition = tile.getBlockPos().toString();
         if (LOGGED_RENDER_POSITIONS.add(renderPosition)) {
-            FactoryDiagnostics.log(
-                    "Renderer invoked: renderer=RenderMachine, block="
-                            + tile.getBlockState().getBlock()
-                            + ", pos=" + renderPosition);
         }
 
         TankRenderInfo resourceInfo = TankRenderInfo.EMPTY;
