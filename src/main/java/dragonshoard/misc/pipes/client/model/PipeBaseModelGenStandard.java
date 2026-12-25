@@ -159,47 +159,77 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
 
     @Override
     public TextureAtlasSprite[] getItemSprites(PipeDefinition definition) {
-        boolean cacheHit = SPRITES.containsKey(definition);
+        TextureAtlasSprite[] cached = SPRITES.get(definition);
+        boolean cacheHit = cached != null
+                && !containsMissingSprite(cached);
+
         PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_START",
-                "cacheHit=" + cacheHit + "; " + PipeModelPipelineLog.describe(definition)
+                "cacheHit=" + cacheHit
+                        + "; discardedIncompleteCache=" + (cached != null && !cacheHit)
+                        + "; " + PipeModelPipelineLog.describe(definition)
                         + "; atlas=" + InventoryMenu.BLOCK_ATLAS);
 
-        TextureAtlasSprite[] result = SPRITES.computeIfAbsent(definition, def -> {
-            TextureAtlasSprite[] sprites =
-                    new TextureAtlasSprite[def.textures.length];
+        if (cacheHit) {
+            PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_COMPLETE",
+                    "cacheHit=true; resolvedCount=" + cached.length
+                            + "; sprites=" + describeSpriteArray(cached));
+            return cached;
+        }
 
-            for (int i = 0; i < sprites.length; i++) {
-                String texturePath = def.textures[i];
-                ResourceLocation location =
-                        ResourceLocation.tryParse(texturePath);
+        // A lookup made before the block atlas finishes stitching can return
+        // missingno. Never retain that result: a later item render must retry.
+        TextureAtlasSprite[] sprites =
+                new TextureAtlasSprite[definition.textures.length];
 
-                if (location == null) {
-                    sprites[i] = SpriteUtil.missingSprite();
-                    PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_INVALID",
-                            "index=" + i + "; rawPath=" + texturePath
-                                    + "; fallback=" + describeSprite(sprites[i]));
-                } else {
-                    sprites[i] = Minecraft.getInstance()
-                            .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                            .apply(location);
+        for (int i = 0; i < sprites.length; i++) {
+            String texturePath = definition.textures[i];
+            ResourceLocation location = ResourceLocation.tryParse(texturePath);
 
-                    PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_RESULT",
-                            "index=" + i
-                                    + "; rawPath=" + texturePath
-                                    + "; resource=" + location
-                                    + "; sprite=" + describeSprite(sprites[i])
-                                    + "; isMissingSprite=" + (sprites[i] == SpriteUtil.missingSprite()));
-                }
+            if (location == null) {
+                sprites[i] = SpriteUtil.missingSprite();
+                PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_INVALID",
+                        "index=" + i + "; rawPath=" + texturePath
+                                + "; fallback=" + describeSprite(sprites[i]));
+            } else {
+                sprites[i] = Minecraft.getInstance()
+                        .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                        .apply(location);
+
+                PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_RESULT",
+                        "index=" + i
+                                + "; rawPath=" + texturePath
+                                + "; resource=" + location
+                                + "; sprite=" + describeSprite(sprites[i])
+                                + "; isMissingSprite=" + (sprites[i] == SpriteUtil.missingSprite()));
             }
+        }
 
-            return sprites;
-        });
+        boolean complete = !containsMissingSprite(sprites);
+        if (complete) {
+            SPRITES.put(definition, sprites);
+        } else {
+            SPRITES.remove(definition);
+        }
 
         PipeModelPipelineLog.logCurrent("TEXTURE_LOOKUP_COMPLETE",
-                "cacheHit=" + cacheHit
-                        + "; resolvedCount=" + (result == null ? "null" : result.length)
-                        + "; sprites=" + describeSpriteArray(result));
-        return result;
+                "cacheHit=false; cached=" + complete
+                        + "; resolvedCount=" + sprites.length
+                        + "; sprites=" + describeSpriteArray(sprites));
+        return sprites;
+    }
+
+    private static boolean containsMissingSprite(TextureAtlasSprite[] sprites) {
+        if (sprites == null) {
+            return true;
+        }
+
+        for (TextureAtlasSprite sprite : sprites) {
+            if (sprite == null || sprite == SpriteUtil.missingSprite()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static String describeSpriteArray(TextureAtlasSprite[] sprites) {
