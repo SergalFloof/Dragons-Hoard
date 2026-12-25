@@ -1,6 +1,8 @@
+
 package dragonshoard.api.pipes.core;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 public interface IPipeFlowRenderer<F extends PipeFlow> {
 
@@ -10,6 +12,7 @@ public interface IPipeFlowRenderer<F extends PipeFlow> {
             double y,
             double z,
             float partialTicks,
-            BufferBuilder bufferBuilder
+            PoseStack poseStack,
+            VertexConsumer vertexConsumer
     );
 }

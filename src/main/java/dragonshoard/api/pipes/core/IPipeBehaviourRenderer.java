@@ -1,6 +1,8 @@
+
 package dragonshoard.api.pipes.core;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -14,6 +16,7 @@ public interface IPipeBehaviourRenderer<B extends PipeBehaviour> {
             double y,
             double z,
             float partialTicks,
-            BufferBuilder bufferBuilder
+            PoseStack poseStack,
+            VertexConsumer vertexConsumer
     );
 }

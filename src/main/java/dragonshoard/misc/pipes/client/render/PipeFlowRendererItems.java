@@ -1,96 +1,248 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.client.render;
+package dragonshoard.misc.pipes.client.render;
 
 import java.util.List;
 
-import javax.vecmath.Point3f;
-import javax.vecmath.Tuple3f;
-import javax.vecmath.Vector3f;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
+import dragonshoard.api.pipes.core.IPipeFlowRenderer;
+import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
+import dragonshoard.misc.pipes.core.flow.TravellingItem;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
-import dragonshoard.api.core.render.ISprite;
-import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
-
-import buildcraft.lib.client.model.ModelUtil;
-import buildcraft.lib.client.model.ModelUtil.UvFaceData;
-import buildcraft.lib.client.model.MutableQuad;
-import buildcraft.lib.client.render.ItemRenderUtil;
-import buildcraft.lib.misc.ColourUtil;
-
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.pipe.flow.PipeFlowItems;
-import buildcraft.transport.pipe.flow.TravellingItem;
-
-@SideOnly(Side.CLIENT)
 public enum PipeFlowRendererItems implements IPipeFlowRenderer<PipeFlowItems> {
     INSTANCE;
 
-    private static final MutableQuad[] COLOURED_QUADS = new MutableQuad[6];
+    private static final float COLOUR_BOX_SIZE = 0.2F;
 
-    public static void onModelBake() {
-        Tuple3f center = new Point3f();
-        Tuple3f radius = new Vector3f(0.2f, 0.2f, 0.2f);
+    @Override
+    public void render(
+            PipeFlowItems flow,
+            double x,
+            double y,
+            double z,
+            float partialTicks,
+            PoseStack poseStack,
+            VertexConsumer vertexConsumer
+    ) {
+        if (flow == null || flow.pipe == null) {
+            return;
+        }
 
-        ISprite sprite = BCTransportSprites.COLOUR_ITEM_BOX;
-        UvFaceData uvs = new UvFaceData();
-        uvs.minU = (float) sprite.getInterpU(0);
-        uvs.maxU = (float) sprite.getInterpU(1);
-        uvs.minV = (float) sprite.getInterpV(0);
-        uvs.maxV = (float) sprite.getInterpV(1);
+        Level level = flow.pipe.getHolder().getPipeWorld();
 
-        for (EnumFacing face : EnumFacing.VALUES) {
-            MutableQuad q = ModelUtil.createFace(face, center, radius, uvs);
-            q.setCalculatedDiffuse();
-            COLOURED_QUADS[face.ordinal()] = q;
+        if (level == null) {
+            return;
+        }
+
+        long gameTime = level.getGameTime();
+        BlockPos pipePos = flow.pipe.getHolder().getPipePos();
+        int packedLight = LevelRenderer.getLightColor(level, pipePos);
+
+        List<TravellingItem> items = flow.getAllItemsForRender();
+
+        Minecraft minecraft = Minecraft.getInstance();
+
+        for (TravellingItem item : items) {
+            Vec3 position = item.getRenderPosition(
+                    BlockPos.ZERO,
+                    gameTime,
+                    partialTicks,
+                    flow
+            );
+
+            poseStack.pushPose();
+
+            try {
+                poseStack.translate(
+                        x + position.x,
+                        y + position.y,
+                        z + position.z
+                );
+
+                Direction direction = item.getRenderDirection(
+                        gameTime,
+                        partialTicks
+                );
+
+                if (direction != null) {
+                    switch (direction.getAxis()) {
+                        case X -> poseStack.mulPose(
+                                Axis.YP.rotationDegrees(90.0F)
+                        );
+                        case Y -> poseStack.mulPose(
+                                Axis.XP.rotationDegrees(90.0F)
+                        );
+                        case Z -> {
+                        }
+                    }
+                }
+
+                ItemStack stack = item.clientItemLink.get();
+
+                if (stack != null && !stack.isEmpty()) {
+                    stack = stack.copy();
+
+                    if (item.stackSize > 0) {
+                        stack.setCount(Math.min(
+                                item.stackSize,
+                                stack.getMaxStackSize()
+                        ));
+                    }
+
+                    minecraft.getItemRenderer().renderStatic(
+                            stack,
+                            ItemDisplayContext.GROUND,
+                            packedLight,
+                            OverlayTexture.NO_OVERLAY,
+                            poseStack,
+                            minecraft.renderBuffers().bufferSource(),
+                            level,
+                            0
+                    );
+                }
+
+                if (item.colour != null) {
+                    renderColourBox(
+                            poseStack,
+                            vertexConsumer,
+                            item.colour,
+                            packedLight
+                    );
+                }
+            } finally {
+                poseStack.popPose();
+            }
         }
     }
 
-    @Override
-    public void render(PipeFlowItems flow, double x, double y, double z, float partialTicks, BufferBuilder bb) {
-        World world = flow.pipe.getHolder().getPipeWorld();
-        long now = world.getTotalWorldTime();
-        int lightc = world.getCombinedLight(flow.pipe.getHolder().getPipePos(), 0);
+    private static void renderColourBox(
+            PoseStack poseStack,
+            VertexConsumer vertexConsumer,
+            DyeColor colour,
+            int packedLight
+    ) {
+        float red = colour.getTextureDiffuseColors()[0];
+        float green = colour.getTextureDiffuseColors()[1];
+        float blue = colour.getTextureDiffuseColors()[2];
 
-        List<TravellingItem> toRender = flow.getAllItemsForRender();
+        float min = -COLOUR_BOX_SIZE;
+        float max = COLOUR_BOX_SIZE;
 
-        for (TravellingItem item : toRender) {
-            Vec3d pos = item.getRenderPosition(BlockPos.ORIGIN, now, partialTicks, flow);
+        PoseStack.Pose pose = poseStack.last();
 
-            ItemStack stack = item.clientItemLink.get();
-            if (stack != null && !stack.isEmpty()) {
-                ItemRenderUtil.renderItemStack(x + pos.x, y + pos.y, z + pos.z, //
-                    stack, item.stackSize, lightc, item.getRenderDirection(now, partialTicks), bb);
-            }
-            if (item.colour != null) {
-                bb.setTranslation(x + pos.x, y + pos.y, z + pos.z);
-                int col = ColourUtil.getLightHex(item.colour);
-                int r = (col >> 16) & 0xFF;
-                int g = (col >> 8) & 0xFF;
-                int b = col & 0xFF;
-                for (MutableQuad q : COLOURED_QUADS) {
-                    MutableQuad q2 = new MutableQuad(q);
-                    q2.lighti(lightc);
-                    q2.multColouri(r, g, b, 255);
-                    q2.render(bb);
-                }
-                bb.setTranslation(0, 0, 0);
-            }
-        }
+        // North
+        face(vertexConsumer, pose, packedLight,
+                red, green, blue,
+                0, 0, -1,
+                min, min, min,
+                max, min, min,
+                max, max, min,
+                min, max, min);
 
-        ItemRenderUtil.endItemBatch();
+        // South
+        face(vertexConsumer, pose, packedLight,
+                red, green, blue,
+                0, 0, 1,
+                max, min, max,
+                min, min, max,
+                min, max, max,
+                max, max, max);
+
+        // West
+        face(vertexConsumer, pose, packedLight,
+                red, green, blue,
+                -1, 0, 0,
+                min, min, max,
+                min, min, min,
+                min, max, min,
+                min, max, max);
+
+        // East
+        face(vertexConsumer, pose, packedLight,
+                red, green, blue,
+                1, 0, 0,
+                max, min, min,
+                max, min, max,
+                max, max, max,
+                max, max, min);
+
+        // Down
+        face(vertexConsumer, pose, packedLight,
+                red, green, blue,
+                0, -1, 0,
+                min, min, max,
+                max, min, max,
+                max, min, min,
+                min, min, min);
+
+        // Up
+        face(vertexConsumer, pose, packedLight,
+                red, green, blue,
+                0, 1, 0,
+                min, max, min,
+                max, max, min,
+                max, max, max,
+                min, max, max);
+    }
+
+    private static void face(
+            VertexConsumer consumer,
+            PoseStack.Pose pose,
+            int packedLight,
+            float red,
+            float green,
+            float blue,
+            float normalX,
+            float normalY,
+            float normalZ,
+            float x1, float y1, float z1,
+            float x2, float y2, float z2,
+            float x3, float y3, float z3,
+            float x4, float y4, float z4
+    ) {
+        vertex(consumer, pose, packedLight, red, green, blue,
+                normalX, normalY, normalZ, x1, y1, z1);
+        vertex(consumer, pose, packedLight, red, green, blue,
+                normalX, normalY, normalZ, x2, y2, z2);
+        vertex(consumer, pose, packedLight, red, green, blue,
+                normalX, normalY, normalZ, x3, y3, z3);
+        vertex(consumer, pose, packedLight, red, green, blue,
+                normalX, normalY, normalZ, x4, y4, z4);
+    }
+
+    private static void vertex(
+            VertexConsumer consumer,
+            PoseStack.Pose pose,
+            int packedLight,
+            float red,
+            float green,
+            float blue,
+            float normalX,
+            float normalY,
+            float normalZ,
+            float x,
+            float y,
+            float z
+    ) {
+        consumer.vertex(pose.pose(), x, y, z)
+                .color(red, green, blue, 1.0F)
+                .uv(0.0F, 0.0F)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(packedLight)
+                .normal(pose.normal(), normalX, normalY, normalZ)
+                .endVertex();
     }
 }

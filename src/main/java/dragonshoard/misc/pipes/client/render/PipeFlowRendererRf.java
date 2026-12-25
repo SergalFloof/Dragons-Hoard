@@ -1,150 +1,311 @@
+
 package dragonshoard.misc.pipes.client.render;
 
-import javax.vecmath.Point3f;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 
-import net.minecraft.client.renderer.BufferBuilder;
+import dragonshoard.api.pipes.core.IPipeFlowRenderer;
+import dragonshoard.core.client.model.MutableQuad;
+import dragonshoard.core.client.model.MutableVertex;
+import dragonshoard.core.util.VecUtil;
+import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
+import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux.Section;
+
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+public enum PipeFlowRendererRf
+        implements IPipeFlowRenderer<PipeFlowRedstoneFlux> {
 
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
-
-import buildcraft.lib.client.model.ModelUtil;
-import buildcraft.lib.client.model.ModelUtil.UvFaceData;
-import buildcraft.lib.client.model.MutableQuad;
-import buildcraft.lib.misc.MathUtil;
-import buildcraft.lib.misc.VecUtil;
-
-import buildcraft.transport.BCTransportSprites;
-import buildcraft.transport.pipe.flow.PipeFlowRedstoneFlux;
-import buildcraft.transport.pipe.flow.PipeFlowRedstoneFlux.Section;
-
-@SideOnly(Side.CLIENT)
-public enum PipeFlowRendererRf implements IPipeFlowRenderer<PipeFlowRedstoneFlux> {
     INSTANCE;
 
+    private static final float MAX_RADIUS = 0.248F;
+
+    private static final ResourceLocation POWER_TEXTURE =
+            new ResourceLocation(
+                    "buildcrafttransport",
+                    "blocks/power_flow_overload"
+            );
+
     @Override
-    public void render(PipeFlowRedstoneFlux flow, double x, double y, double z, float partialTicks, BufferBuilder bb) {
+    public void render(
+            PipeFlowRedstoneFlux flow,
+            double x,
+            double y,
+            double z,
+            float partialTicks,
+            BufferBuilder buffer
+    ) {
         double centrePower = 0;
         double[] power = new double[6];
-        for (EnumFacing side : EnumFacing.values()) {
-            Section s = flow.getSection(side);
-            int i = side.ordinal();
-            power[i] = s.displayPower / (double) MjAPI.MJ;
-            centrePower = Math.max(centrePower, power[i]);
+
+        for (Direction side : Direction.values()) {
+            Section section = flow.getSection(side);
+            int index = side.ordinal();
+
+            power[index] = section.displayPower
+                    / (double) PipeFlowRedstoneFlux.DISPLAY_POWER_SCALE;
+
+            centrePower = Math.max(centrePower, power[index]);
         }
 
-        bb.setTranslation(x, y, z);
-
-        if (centrePower > 0) {
-            for (EnumFacing side : EnumFacing.values()) {
-                if (!flow.pipe.isConnected(side)) {
-                    continue;
-                }
-                int i = side.ordinal();
-                Section s = flow.getSection(side);
-                double offset = computeOffset(s.clientDisplayFlowLast, s.clientDisplayFlow, partialTicks);
-                renderSidePower(side, power[i], centrePower, offset, bb);
-            }
-
-            Vec3d offsetLast = flow.clientDisplayFlowCentreLast;
-            Vec3d offsetThis = flow.clientDisplayFlowCentre;
-            double offsetX = computeOffset(offsetLast.x, offsetThis.x, partialTicks);
-            double offsetY = computeOffset(offsetLast.y, offsetThis.y, partialTicks);
-            double offsetZ = computeOffset(offsetLast.z, offsetThis.z, partialTicks);
-
-            renderCentrePower(centrePower, offsetX, offsetY, offsetZ, bb);
-        }
-
-        bb.setTranslation(0, 0, 0);
-    }
-
-    private static double computeOffset(double tick0, double tick1, float partialTicks) {
-        if (tick0 + 8 < tick1) {
-            // overflow upwards
-            tick0 += 16;
-        } else if (tick1 + 8 < tick0) {
-            // overflow downwards
-            tick1 += 16;
-        }
-        double offset = MathUtil.interp(partialTicks, tick0, tick1);
-        if (offset >= 16) {
-            offset -= 16;
-        }
-        return offset;
-    }
-
-    private static void renderSidePower(EnumFacing side, double power, double centrePower, double offset,
-        BufferBuilder bb) {
-        if (power < 0) {
+        if (centrePower <= 0) {
             return;
         }
-        double radius = 0.248 * power;
-        if (radius >= 0.248) {
-            // overload = true;
-            radius = 0.248;
-        }
 
-        TextureAtlasSprite sprite = BCTransportSprites.POWER_FLOW_OVERLOAD.getSprite();
+        TextureAtlasSprite sprite = Minecraft.getInstance()
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(POWER_TEXTURE);
 
-        double centreRadius = 0.252 - (0.248 * centrePower);
-
-        Vec3d centre = VecUtil.offset(VecUtil.VEC_HALF, side, 0.25 + 0.125 - centreRadius / 2);
-        Vec3d radiusV = new Vec3d(radius, radius, radius);
-        radiusV = VecUtil.replaceValue(radiusV, side.getAxis(), 0.125 + centreRadius / 2);
-
-        Point3f centreF = new Point3f((float) centre.x, (float) centre.y, (float) centre.z);
-        Point3f radiusF = new Point3f((float) radiusV.x, (float) radiusV.y, (float) radiusV.z);
-
-        UvFaceData uvs = new UvFaceData();
-        for (EnumFacing face : EnumFacing.values()) {
-            if (face == side.getOpposite()) {
+        for (Direction side : Direction.values()) {
+            if (!flow.pipe.isConnected(side)) {
                 continue;
             }
 
-            AxisAlignedBB box = new AxisAlignedBB(centre.subtract(radiusV).scale(0.5), centre.add(radiusV).scale(0.5));
-            box = box.offset(VecUtil.offset(Vec3d.ZERO, side, offset * side.getAxisDirection().getOffset() / 32));
-            ModelUtil.mapBoxToUvs(box, face, uvs);
+            Section section = flow.getSection(side);
 
-            MutableQuad quad = ModelUtil.createFace(face, centreF, radiusF, uvs);
+            double offset = interpolateOffset(
+                    section.clientDisplayFlowLast,
+                    section.clientDisplayFlow,
+                    partialTicks
+            );
+
+            renderSidePower(
+                    side,
+                    power[side.ordinal()],
+                    centrePower,
+                    offset,
+                    x,
+                    y,
+                    z,
+                    sprite,
+                    buffer
+            );
+        }
+
+        Vec3 previous = flow.clientDisplayFlowCentreLast;
+        Vec3 current = flow.clientDisplayFlowCentre;
+
+        renderCentrePower(
+                centrePower,
+                interpolateOffset(previous.x, current.x, partialTicks),
+                interpolateOffset(previous.y, current.y, partialTicks),
+                interpolateOffset(previous.z, current.z, partialTicks),
+                x,
+                y,
+                z,
+                sprite,
+                buffer
+        );
+    }
+
+    private static double interpolateOffset(
+            double previous,
+            double current,
+            float partialTicks
+    ) {
+        if (previous + 8 < current) {
+            previous += 16;
+        } else if (current + 8 < previous) {
+            current += 16;
+        }
+
+        double result = previous + (current - previous) * partialTicks;
+
+        if (result >= 16) {
+            result -= 16;
+        }
+
+        return result;
+    }
+
+    private static void renderSidePower(
+            Direction side,
+            double power,
+            double centrePower,
+            double offset,
+            double x,
+            double y,
+            double z,
+            TextureAtlasSprite sprite,
+            BufferBuilder buffer
+    ) {
+        if (power <= 0) {
+            return;
+        }
+
+        double radius = Math.min(MAX_RADIUS, MAX_RADIUS * power);
+        double centreRadius = 0.252 - (MAX_RADIUS * centrePower);
+
+        Vec3 centre = VecUtil.offset(
+                VecUtil.VEC_HALF,
+                side,
+                0.375 - centreRadius / 2
+        );
+
+        Vec3 radiusVec = new Vec3(radius, radius, radius);
+
+        radiusVec = VecUtil.replaceValue(
+                radiusVec,
+                side.getAxis(),
+                0.125 + centreRadius / 2
+        );
+
+        Vec3 movement = Vec3.atLowerCornerOf(side.getNormal())
+                .scale(offset * side.getAxisDirection().getStep() / 32.0);
+
+        centre = centre.add(movement);
+
+        renderBox(
+                centre.x - radiusVec.x,
+                centre.y - radiusVec.y,
+                centre.z - radiusVec.z,
+                centre.x + radiusVec.x,
+                centre.y + radiusVec.y,
+                centre.z + radiusVec.z,
+                x,
+                y,
+                z,
+                sprite,
+                buffer,
+                side.getOpposite()
+        );
+    }
+
+    private static void renderCentrePower(
+            double power,
+            double offsetX,
+            double offsetY,
+            double offsetZ,
+            double x,
+            double y,
+            double z,
+            TextureAtlasSprite sprite,
+            BufferBuilder buffer
+    ) {
+        double radius = Math.min(MAX_RADIUS, MAX_RADIUS * power);
+
+        double minX = 0.5 - radius + offsetX / 32.0;
+        double minY = 0.5 - radius + offsetY / 32.0;
+        double minZ = 0.5 - radius + offsetZ / 32.0;
+
+        double maxX = 0.5 + radius + offsetX / 32.0;
+        double maxY = 0.5 + radius + offsetY / 32.0;
+        double maxZ = 0.5 + radius + offsetZ / 32.0;
+
+        renderBox(
+                minX, minY, minZ,
+                maxX, maxY, maxZ,
+                x, y, z,
+                sprite,
+                buffer,
+                null
+        );
+    }
+
+    private static void renderBox(
+            double minX,
+            double minY,
+            double minZ,
+            double maxX,
+            double maxY,
+            double maxZ,
+            double x,
+            double y,
+            double z,
+            TextureAtlasSprite sprite,
+            BufferBuilder buffer,
+            Direction excludedFace
+    ) {
+        for (Direction face : Direction.values()) {
+            if (face == excludedFace) {
+                continue;
+            }
+
+            MutableQuad quad = new MutableQuad(-1, face);
+
+            switch (face) {
+                case DOWN:
+                    setVertices(quad,
+                            minX, minY, maxZ,
+                            maxX, minY, maxZ,
+                            maxX, minY, minZ,
+                            minX, minY, minZ);
+                    break;
+
+                case UP:
+                    setVertices(quad,
+                            minX, maxY, minZ,
+                            maxX, maxY, minZ,
+                            maxX, maxY, maxZ,
+                            minX, maxY, maxZ);
+                    break;
+
+                case NORTH:
+                    setVertices(quad,
+                            maxX, minY, minZ,
+                            minX, minY, minZ,
+                            minX, maxY, minZ,
+                            maxX, maxY, minZ);
+                    break;
+
+                case SOUTH:
+                    setVertices(quad,
+                            minX, minY, maxZ,
+                            maxX, minY, maxZ,
+                            maxX, maxY, maxZ,
+                            minX, maxY, maxZ);
+                    break;
+
+                case WEST:
+                    setVertices(quad,
+                            minX, minY, minZ,
+                            minX, minY, maxZ,
+                            minX, maxY, maxZ,
+                            minX, maxY, minZ);
+                    break;
+
+                case EAST:
+                    setVertices(quad,
+                            maxX, minY, maxZ,
+                            maxX, minY, minZ,
+                            maxX, maxY, minZ,
+                            maxX, maxY, maxZ);
+                    break;
+            }
+
             quad.texFromSprite(sprite);
             quad.lighti(15, 15);
-            quad.render(bb);
+            quad.translatef((float) x, (float) y, (float) z);
+            quad.render(buffer);
         }
     }
 
-    private static void renderCentrePower(double power, double offsetX, double offsetY, double offsetZ, BufferBuilder bb) {
-        boolean overload = false;
-        float radius = 0.248f * (float) power;
-        if (radius > 0.248f) {
-            // overload = true;
-            radius = 0.248f;
-        }
-        TextureAtlasSprite sprite = BCTransportSprites.POWER_FLOW_OVERLOAD.getSprite();
+    private static void setVertices(
+            MutableQuad quad,
+            double x0, double y0, double z0,
+            double x1, double y1, double z1,
+            double x2, double y2, double z2,
+            double x3, double y3, double z3
+    ) {
+        setVertex(quad.vertex_0, x0, y0, z0, 0, 0);
+        setVertex(quad.vertex_1, x1, y1, z1, 16, 0);
+        setVertex(quad.vertex_2, x2, y2, z2, 16, 16);
+        setVertex(quad.vertex_3, x3, y3, z3, 0, 16);
+    }
 
-        Point3f centre = new Point3f(0.5f, 0.5f, 0.5f);
-        Point3f radiusP = new Point3f(radius, radius, radius);
-
-        UvFaceData uvs = new UvFaceData();
-
-        for (EnumFacing face : EnumFacing.values()) {
-
-            AxisAlignedBB box = new AxisAlignedBB(
-                new Vec3d(0.5 - radius, 0.5 - radius, 0.5 - radius).scale(0.5), //
-                new Vec3d(0.5 + radius, 0.5 + radius, 0.5 + radius).scale(0.5)//
-            );
-            box = box.offset(offsetX / 32.0, offsetY / 32.0, offsetZ / 32.0);
-            ModelUtil.mapBoxToUvs(box, face, uvs);
-
-            MutableQuad quad = ModelUtil.createFace(face, centre, radiusP, uvs);
-            quad.texFromSprite(sprite);
-            quad.lighti(15, 15);
-            quad.render(bb);
-        }
+    private static void setVertex(
+            MutableVertex vertex,
+            double x,
+            double y,
+            double z,
+            float u,
+            float v
+    ) {
+        vertex.positiond(x, y, z);
+        vertex.texf(u, v);
     }
 }

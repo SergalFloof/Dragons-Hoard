@@ -1,104 +1,185 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.client.render;
+package dragonshoard.misc.pipes.client.render;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.util.EnumFacing;
+import dragonshoard.api.pipes.core.IPipeBehaviourRenderer;
+import dragonshoard.api.pipes.core.IPipeFlowRenderer;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeFlow;
+import dragonshoard.api.pipes.pluggable.IPlugDynamicRenderer;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.misc.pipes.client.PipeRegistryClient;
+import dragonshoard.misc.pipes.core.Pipe;
+import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
-import net.minecraftforge.client.model.animation.FastTESR;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import dragonshoard.api.transport.pipe.IPipeBehaviourRenderer;
-import dragonshoard.api.transport.pipe.IPipeFlowRenderer;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeFlow;
-import dragonshoard.api.transport.pluggable.IPlugDynamicRenderer;
-import dragonshoard.api.transport.pluggable.PipePluggable;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Direction;
 
-import buildcraft.transport.client.PipeRegistryClient;
-import buildcraft.transport.pipe.Pipe;
-import buildcraft.transport.tile.TilePipeHolder;
+public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
 
-public class RenderPipeHolder extends FastTESR<TilePipeHolder> {
-    @Override
-    public void renderTileEntityFast(TilePipeHolder pipe, double x, double y, double z, float partialTicks,
-        int destroyStage, float partial, BufferBuilder buffer) {
-        bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-
-        Minecraft.getMinecraft().mcProfiler.startSection("bc");
-        Minecraft.getMinecraft().mcProfiler.startSection("pipe");
-
-        Minecraft.getMinecraft().mcProfiler.startSection("wire");
-        PipeWireRenderer.renderWires(pipe, x, y, z, buffer);
-
-        Minecraft.getMinecraft().mcProfiler.endStartSection("pluggable");
-        renderPluggables(pipe, x, y, z, partialTicks, buffer);
-
-        Minecraft.getMinecraft().mcProfiler.endStartSection("contents");
-        renderContents(pipe, x, y, z, partialTicks, buffer);
-
-        Minecraft.getMinecraft().mcProfiler.endSection();
-        Minecraft.getMinecraft().mcProfiler.endSection();
-        Minecraft.getMinecraft().mcProfiler.endSection();
+    public RenderPipeHolder(BlockEntityRendererProvider.Context context) {
     }
 
-    private static void renderPluggables(TilePipeHolder pipe, double x, double y, double z, float partialTicks,
-        BufferBuilder bb) {
-        for (EnumFacing face : EnumFacing.VALUES) {
-            PipePluggable plug = pipe.getPluggable(face);
+    @Override
+    public void render(
+            TilePipeHolder holder,
+            float partialTicks,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int packedLight,
+            int packedOverlay
+    ) {
+        if (holder == null || holder.getLevel() == null) {
+            return;
+        }
+
+        Pipe pipe = (Pipe) holder.getPipe();
+
+        if (pipe == null) {
+            return;
+        }
+
+        VertexConsumer buffer = bufferSource.getBuffer(RenderType.cutout());
+
+        poseStack.pushPose();
+        try {
+            renderPluggables(
+                    holder,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
+
+            renderContents(
+                    pipe,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
+        } finally {
+            poseStack.popPose();
+        }
+    }
+
+    private static void renderPluggables(
+            TilePipeHolder holder,
+            float partialTicks,
+            PoseStack poseStack,
+            VertexConsumer buffer
+    ) {
+        for (Direction direction : Direction.values()) {
+            PipePluggable plug = holder.getPluggable(direction);
+
             if (plug == null) {
                 continue;
             }
-            renderPlug(plug, x, y, z, partialTicks, bb);
+
+            renderPlug(
+                    plug,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
         }
     }
 
-    private static <P extends PipePluggable> void renderPlug(P plug, double x, double y, double z, float partialTicks,
-        BufferBuilder bb) {
-        IPlugDynamicRenderer<P> renderer = PipeRegistryClient.getPlugRenderer(plug);
+    private static <P extends PipePluggable> void renderPlug(
+            P plug,
+            float partialTicks,
+            PoseStack poseStack,
+            VertexConsumer buffer
+    ) {
+        IPlugDynamicRenderer<P> renderer =
+                PipeRegistryClient.getPlugRenderer(plug);
+
         if (renderer != null) {
-            Minecraft.getMinecraft().mcProfiler.startSection(plug.getClass());
-            renderer.render(plug, x, y, z, partialTicks, bb);
-            Minecraft.getMinecraft().mcProfiler.endSection();
+            renderer.render(
+                    plug,
+                    0,
+                    0,
+                    0,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
         }
     }
 
-    private static void renderContents(TilePipeHolder pipe, double x, double y, double z, float partialTicks,
-        BufferBuilder bb) {
-        Pipe p = pipe.getPipe();
-        if (p == null) {
-            return;
+    private static void renderContents(
+            Pipe pipe,
+            float partialTicks,
+            PoseStack poseStack,
+            VertexConsumer buffer
+    ) {
+        PipeFlow flow = pipe.getFlow();
+
+        if (flow != null) {
+            renderFlow(
+                    flow,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
         }
-        if (p.flow != null) {
-            renderFlow(p.flow, x, y, z, partialTicks, bb);
-        }
-        if (p.behaviour != null) {
-            renderBehaviour(p.behaviour, x, y, z, partialTicks, bb);
+
+        PipeBehaviour behaviour = pipe.getBehaviour();
+
+        if (behaviour != null) {
+            renderBehaviour(
+                    behaviour,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
         }
     }
 
-    private static <F extends PipeFlow> void renderFlow(F flow, double x, double y, double z, float partialTicks,
-        BufferBuilder bb) {
-        IPipeFlowRenderer<F> renderer = PipeRegistryClient.getFlowRenderer(flow);
+    private static <F extends PipeFlow> void renderFlow(
+            F flow,
+            float partialTicks,
+            PoseStack poseStack,
+            VertexConsumer buffer
+    ) {
+        IPipeFlowRenderer<F> renderer =
+                PipeRegistryClient.getFlowRenderer(flow);
+
         if (renderer != null) {
-            Minecraft.getMinecraft().mcProfiler.startSection(flow.getClass());
-            renderer.render(flow, x, y, z, partialTicks, bb);
-            Minecraft.getMinecraft().mcProfiler.endSection();
+            renderer.render(
+                    flow,
+                    0,
+                    0,
+                    0,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
         }
     }
 
-    private static <B extends PipeBehaviour> void renderBehaviour(B behaviour, double x, double y, double z,
-        float partialTicks, BufferBuilder bb) {
-        IPipeBehaviourRenderer<B> renderer = PipeRegistryClient.getBehaviourRenderer(behaviour);
+    private static <B extends PipeBehaviour> void renderBehaviour(
+            B behaviour,
+            float partialTicks,
+            PoseStack poseStack,
+            VertexConsumer buffer
+    ) {
+        IPipeBehaviourRenderer<B> renderer =
+                PipeRegistryClient.getBehaviourRenderer(behaviour);
+
         if (renderer != null) {
-            Minecraft.getMinecraft().mcProfiler.startSection(behaviour.getClass());
-            renderer.render(behaviour, x, y, z, partialTicks, bb);
-            Minecraft.getMinecraft().mcProfiler.endSection();
+            renderer.render(
+                    behaviour,
+                    0,
+                    0,
+                    0,
+                    partialTicks,
+                    poseStack,
+                    buffer
+            );
         }
     }
 }
