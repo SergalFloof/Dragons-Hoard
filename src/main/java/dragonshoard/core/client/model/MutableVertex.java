@@ -97,6 +97,7 @@ public class MutableVertex {
         data[offset + 4] = Float.floatToRawIntBits(tex_u);
         data[offset + 5] = Float.floatToRawIntBits(tex_v);
         data[offset + 6] = lightc();
+        data[offset + 7] = normalToPackedInt();
     }
 
     public void toBakedItem(int[] data, int offset) {
@@ -106,7 +107,8 @@ public class MutableVertex {
         data[offset + 3] = colourRGBA();
         data[offset + 4] = Float.floatToRawIntBits(tex_u);
         data[offset + 5] = Float.floatToRawIntBits(tex_v);
-        data[offset + 6] = normalToPackedInt();
+        data[offset + 6] = lightc();
+        data[offset + 7] = normalToPackedInt();
     }
 
     public void fromBakedBlock(int[] data, int offset) {
@@ -120,7 +122,7 @@ public class MutableVertex {
         tex_v = Float.intBitsToFloat(data[offset + 5]);
 
         lighti(data[offset + 6]);
-        normalf(0.0F, 1.0F, 0.0F);
+        normali(data[offset + 7]);
     }
 
     public void fromBakedItem(int[] data, int offset) {
@@ -133,8 +135,8 @@ public class MutableVertex {
         tex_u = Float.intBitsToFloat(data[offset + 4]);
         tex_v = Float.intBitsToFloat(data[offset + 5]);
 
-        normali(data[offset + 6]);
-        lightf(1.0F, 1.0F);
+        lighti(data[offset + 6]);
+        normali(data[offset + 7]);
     }
 
     public void render(VertexConsumer consumer) {

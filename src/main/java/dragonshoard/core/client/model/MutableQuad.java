@@ -97,23 +97,23 @@ public class MutableQuad {
     }
 
     public BakedQuad toBakedBlock() {
-        int[] data = new int[28];
+        int[] data = new int[32];
 
         vertex_0.toBakedBlock(data, 0);
-        vertex_1.toBakedBlock(data, 7);
-        vertex_2.toBakedBlock(data, 14);
-        vertex_3.toBakedBlock(data, 21);
+        vertex_1.toBakedBlock(data, 8);
+        vertex_2.toBakedBlock(data, 16);
+        vertex_3.toBakedBlock(data, 24);
 
         return new BakedQuad(data, tintIndex, face, sprite, shade);
     }
 
     public BakedQuad toBakedItem() {
-        int[] data = new int[28];
+        int[] data = new int[32];
 
         vertex_0.toBakedItem(data, 0);
-        vertex_1.toBakedItem(data, 7);
-        vertex_2.toBakedItem(data, 14);
-        vertex_3.toBakedItem(data, 21);
+        vertex_1.toBakedItem(data, 8);
+        vertex_2.toBakedItem(data, 16);
+        vertex_3.toBakedItem(data, 24);
 
         return new BakedQuad(data, tintIndex, face, sprite, shade);
     }
