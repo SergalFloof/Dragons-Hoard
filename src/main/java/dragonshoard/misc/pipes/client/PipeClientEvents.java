@@ -9,8 +9,9 @@ import dragonshoard.misc.pipes.client.model.ModelPipe;
 import dragonshoard.misc.pipes.client.model.PipeBaseModelGenStandard;
 import dragonshoard.misc.pipes.client.model.PipeModelCacheAll;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
-import com.mojang.logging.LogUtils;
-import org.slf4j.Logger;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import dragonshoard.registry.BlockReg;
 import dragonshoard.registry.FacadeItems;
 import dragonshoard.registry.ItemReg;
@@ -30,8 +31,6 @@ import net.minecraftforge.registries.ForgeRegistries;
         value = net.minecraftforge.api.distmarker.Dist.CLIENT
 )
 public final class PipeClientEvents {
-
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     private static final ResourceLocation BLOCKER_MODEL =
             new ResourceLocation("dragons_hoard", "plugs/blocker");
@@ -65,10 +64,12 @@ public final class PipeClientEvents {
         var atlasResources = resourceManager.getResourceStack(atlasDefinition);
         boolean pipeTextureExists = resourceManager.getResource(pipeTexture).isPresent();
 
-        if (atlasResources.isEmpty()) {
-            LOGGER.warn("Pipe atlas inspection: {} is not present in the runtime resource manager; pipe texture exists={}",
-                    atlasDefinition, pipeTextureExists);
-        }
+        StringBuilder inspection = new StringBuilder();
+        inspection.append("atlasDefinition=").append(atlasDefinition)
+                .append(", resourceCount=").append(atlasResources.size())
+                .append(", pipeTextureExists=").append(pipeTextureExists)
+                .append(System.lineSeparator());
+
 
         for (int resourceIndex = 0; resourceIndex < atlasResources.size(); resourceIndex++) {
             var resource = atlasResources.get(resourceIndex);
@@ -95,14 +96,32 @@ public final class PipeClientEvents {
                     }
                 }
             } catch (java.io.IOException | RuntimeException exception) {
-                LOGGER.error("Could not inspect runtime atlas definition {} from pack {}",
-                        atlasDefinition, resource.sourcePackId(), exception);
+                inspection.append("ERROR: could not inspect pack=")
+                        .append(resource.sourcePackId()).append(": ")
+                        .append(exception).append(System.lineSeparator());
                 continue;
             }
 
-            LOGGER.info("Pipe atlas inspection: atlasDefinition={}, pack={}, effectiveResource={}, sourceCount={}, pipeSpriteDeclared={}, pipeTextureExists={}",
-                    atlasDefinition, resource.sourcePackId(), effectiveResource,
-                    sourceCount, pipeSpriteDeclared, pipeTextureExists);
+            inspection.append("pack=").append(resource.sourcePackId())
+                    .append(", effectiveResource=").append(effectiveResource)
+                    .append(", sourceCount=").append(sourceCount)
+                    .append(", pipeSpriteDeclared=").append(pipeSpriteDeclared)
+                    .append(System.lineSeparator());
+        }
+
+        try {
+            Path logFile = net.minecraft.client.Minecraft.getInstance().gameDirectory.toPath()
+                    .resolve("logs").resolve("pipe-atlas-inspection.log");
+            Files.createDirectories(logFile.getParent());
+            Files.writeString(logFile, inspection.toString(),
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE);
+        } catch (java.io.IOException exception) {
+            net.minecraft.client.Minecraft.getInstance().execute(() ->
+                    net.minecraft.client.Minecraft.getInstance().player.displayClientMessage(
+                            net.minecraft.network.chat.Component.literal(
+                                    "Could not write pipe-atlas-inspection.log: " + exception.getMessage()),
+                            false));
         }
 
         PipeBaseModelGenStandard.clearSpriteCache();
