@@ -9,7 +9,8 @@ import dragonshoard.misc.pipes.client.model.ModelPipe;
 import dragonshoard.misc.pipes.client.model.PipeBaseModelGenStandard;
 import dragonshoard.misc.pipes.client.model.PipeModelCacheAll;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
-import dragonshoard.misc.pipes.client.model.PipeModelPipelineLog;
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
 import dragonshoard.registry.BlockReg;
 import dragonshoard.registry.FacadeItems;
 import dragonshoard.registry.ItemReg;
@@ -30,6 +31,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 )
 public final class PipeClientEvents {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private static final ResourceLocation BLOCKER_MODEL =
             new ResourceLocation("dragons_hoard", "plugs/blocker");
 
@@ -46,43 +49,60 @@ public final class PipeClientEvents {
 
     @SubscribeEvent
     public static void onBlockAtlasStitched(TextureStitchEvent.Post event) {
-        TextureAtlas atlas = event.getAtlas();
-        ResourceLocation atlasLocation = atlas.location();
-
-        if (!TextureAtlas.LOCATION_BLOCKS.equals(atlasLocation)) {
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
             return;
         }
 
-        // Record the atlas state at the exact point Forge reports stitching complete.
-        // Compare a vanilla sprite with a known pipe sprite, and independently check
-        // whether the pipe PNG is present in the active resource manager.
-        ResourceLocation vanillaId = new ResourceLocation("minecraft", "block/stone");
-        ResourceLocation pipeId = new ResourceLocation(
-                "dragons_hoard", "pipes/iron_rf_m0");
-        ResourceLocation pipeFile = new ResourceLocation(
-                "dragons_hoard", "textures/pipes/iron_rf_m0.png");
+        ResourceLocation atlasDefinition =
+                new ResourceLocation("minecraft", "atlases/blocks.json");
+        ResourceLocation pipeSprite =
+                new ResourceLocation("dragons_hoard", "pipes/iron_rf_m0");
+        ResourceLocation pipeTexture =
+                new ResourceLocation("dragons_hoard", "textures/pipes/iron_rf_m0.png");
 
-        var vanillaSprite = atlas.getSprite(vanillaId);
-        var pipeSprite = atlas.getSprite(pipeId);
-        boolean pipeResourceExists = net.minecraft.client.Minecraft.getInstance()
-                .getResourceManager().getResource(pipeFile).isPresent();
+        var resourceManager = net.minecraft.client.Minecraft.getInstance()
+                .getResourceManager();
+        var atlasResources = resourceManager.getResourceStack(atlasDefinition);
+        boolean pipeTextureExists = resourceManager.getResource(pipeTexture).isPresent();
 
-        PipeModelPipelineLog.log(0L, "BLOCK_ATLAS_STITCH_POST",
-                "atlas=" + atlasLocation
-                        + "; atlasObject=" + atlas.getClass().getName()
-                        + "; vanillaId=" + vanillaId
-                        + "; vanillaSprite=" + vanillaSprite.contents().name()
-                        + "; vanillaMissing=" + vanillaSprite.contents().name()
-                                .equals(new ResourceLocation("minecraft", "missingno"))
-                        + "; pipeId=" + pipeId
-                        + "; pipeSprite=" + pipeSprite.contents().name()
-                        + "; pipeMissing=" + pipeSprite.contents().name()
-                                .equals(new ResourceLocation("minecraft", "missingno"))
-                        + "; pipePng=" + pipeFile
-                        + "; pipeResourceExists=" + pipeResourceExists);
+        if (atlasResources.isEmpty()) {
+            LOGGER.warn("Pipe atlas inspection: {} is not present in the runtime resource manager; pipe texture exists={}",
+                    atlasDefinition, pipeTextureExists);
+        }
 
-        // Pipe quads hold TextureAtlasSprite instances. Those instances become
-        // stale when the atlas is rebuilt, even though they are not missing sprites.
+        for (var resource : atlasResources) {
+            boolean pipeSpriteDeclared = false;
+            int sourceCount = 0;
+
+            try (var reader = resource.openAsReader()) {
+                var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+                var sources = json.getAsJsonArray("sources");
+                if (sources != null) {
+                    sourceCount = sources.size();
+                    for (var sourceElement : sources) {
+                        if (!sourceElement.isJsonObject()) {
+                            continue;
+                        }
+                        var source = sourceElement.getAsJsonObject();
+                        if (source.has("resource")
+                                && pipeSprite.toString().equals(
+                                        source.get("resource").getAsString())) {
+                            pipeSpriteDeclared = true;
+                            break;
+                        }
+                    }
+                }
+            } catch (java.io.IOException | RuntimeException exception) {
+                LOGGER.error("Could not inspect runtime atlas definition {} from pack {}",
+                        atlasDefinition, resource.sourcePackId(), exception);
+                continue;
+            }
+
+            LOGGER.info("Pipe atlas inspection: atlasDefinition={}, pack={}, sourceCount={}, pipeSpriteDeclared={}, pipeTextureExists={}",
+                    atlasDefinition, resource.sourcePackId(), sourceCount,
+                    pipeSpriteDeclared, pipeTextureExists);
+        }
+
         PipeBaseModelGenStandard.clearSpriteCache();
         PipeModelCacheAll.clearModels();
     }
@@ -98,10 +118,6 @@ public final class PipeClientEvents {
             ModelEvent.ModifyBakingResult event
     ) {
         var models = event.getModels();
-        long eventTrace = PipeModelPipelineLog.begin(
-                "MODEL_BAKE_EVENT",
-                "ModifyBakingResult received; model map size=" + models.size()
-        );
 
         ResourceLocation blockId =
                 ForgeRegistries.BLOCKS.getKey(BlockReg.PIPE_HOLDER.get());
@@ -110,12 +126,6 @@ public final class PipeClientEvents {
             ModelResourceLocation blockModel =
                     new ModelResourceLocation(blockId, "");
             models.put(blockModel, ModelPipe.INSTANCE);
-            PipeModelPipelineLog.log(
-                    eventTrace,
-                    "PIPE_BLOCK_MODEL_REGISTERED",
-                    "model=" + blockModel
-                            + "; modelClass=" + ModelPipe.INSTANCE.getClass().getName()
-            );
         }
 
         int found = 0;
@@ -141,9 +151,6 @@ public final class PipeClientEvents {
             PipeDefinition definition = pipeItem.getDefinition();
 
             if (itemId == null) {
-                PipeModelPipelineLog.log(eventTrace, "MODEL_REGISTER_SKIP",
-                        "Pipe item has no registry ID; itemClass=" + item.getClass().getName()
-                                + "; " + PipeModelPipelineLog.describe(definition));
                 continue;
             }
 
@@ -151,20 +158,10 @@ public final class PipeClientEvents {
                     new ModelResourceLocation(itemId, "inventory");
             boolean hadExistingModel = models.containsKey(inventoryModel);
 
-            PipeModelPipelineLog.log(eventTrace, "MODEL_REGISTER_INPUT",
-                    "item=" + itemId
-                            + "; modelKey=" + inventoryModel
-                            + "; existingModel=" + hadExistingModel
-                            + "; " + PipeModelPipelineLog.describe(definition));
 
             models.put(inventoryModel, ModelPipeItem.create(definition));
             registered++;
 
-            PipeModelPipelineLog.log(eventTrace, "MODEL_REGISTER_OUTPUT",
-                    "item=" + itemId
-                            + "; modelKey=" + inventoryModel
-                            + "; replacementPresent=" + models.containsKey(inventoryModel)
-                            + "; modelClass=" + models.get(inventoryModel).getClass().getName());
         }
 
 
@@ -183,9 +180,5 @@ public final class PipeClientEvents {
             }
         }
 
-        PipeModelPipelineLog.end(eventTrace, "MODEL_BAKE_EVENT_END",
-                "pipeItemsFound=" + found
-                        + "; modelsReplaced=" + registered
-                        + "; finalModelMapSize=" + models.size());
     }
 }
