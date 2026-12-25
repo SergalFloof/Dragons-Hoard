@@ -6194,6 +6194,66 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:item/paintbrush/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/display"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/item_hatch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/laser"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_true"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m256"
     }
   ]
 }
