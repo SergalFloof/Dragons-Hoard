@@ -5746,6 +5746,34 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:block/quarry/drill"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_high"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_low"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_med"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/stripes_read"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/stripes_write"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/stripes_write_direction"
     }
   ]
 }

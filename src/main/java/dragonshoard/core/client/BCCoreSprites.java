@@ -127,7 +127,7 @@ public class BCCoreSprites {
     }
 
     private static SpriteHolder getHolder(String suffix) {
-        return SpriteHolderRegistry.getHolder("buildcraftcore:" + suffix);
+        return SpriteHolderRegistry.getHolder("dragons_hoard:" + suffix);
     }
 
     public static void fmlPreInit() {
