@@ -157,6 +157,11 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
         }
     }
 
+    /** Clears atlas sprite references before a resource reload rebuilds the block atlas. */
+    public static void clearSpriteCache() {
+        SPRITES.clear();
+    }
+
     @Override
     public TextureAtlasSprite[] getItemSprites(PipeDefinition definition) {
         TextureAtlasSprite[] cached = SPRITES.get(definition);

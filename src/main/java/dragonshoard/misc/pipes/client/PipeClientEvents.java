@@ -6,6 +6,7 @@ import dragonshoard.misc.facades.client.model.plug.ModelFacadeItem;
 import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.misc.pipes.client.model.ModelPipe;
+import dragonshoard.misc.pipes.client.model.PipeBaseModelGenStandard;
 import dragonshoard.misc.pipes.client.model.PipeModelCacheAll;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
 import dragonshoard.misc.pipes.client.model.PipeModelPipelineLog;
@@ -13,9 +14,11 @@ import dragonshoard.registry.BlockReg;
 import dragonshoard.registry.FacadeItems;
 import dragonshoard.registry.ItemReg;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -39,6 +42,18 @@ public final class PipeClientEvents {
     ) {
         event.register(BLOCKER_MODEL);
         FacadeBlockerModel.registerAdditionalModel(event);
+    }
+
+    @SubscribeEvent
+    public static void onBlockAtlasStitched(TextureStitchEvent.Post event) {
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+            return;
+        }
+
+        // Pipe quads hold TextureAtlasSprite instances. Those instances become
+        // stale when the atlas is rebuilt, even though they are not missing sprites.
+        PipeBaseModelGenStandard.clearSpriteCache();
+        PipeModelCacheAll.clearModels();
     }
 
     @SubscribeEvent
