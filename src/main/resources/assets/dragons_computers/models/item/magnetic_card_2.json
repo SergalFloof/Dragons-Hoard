@@ -1,6 +1,6 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "computercraft:item/mc2"
+        "layer0": "dragons_computers:item/mc2"
     }
 }
