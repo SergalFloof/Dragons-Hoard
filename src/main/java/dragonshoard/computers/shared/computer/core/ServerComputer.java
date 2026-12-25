@@ -12,7 +12,6 @@ import dragonshoard.computers.shared.common.ServerTerminal;
 import dragonshoard.computers.shared.network.ComputerCraftPacket;
 import dragonshoard.computers.shared.network.INetworkedThing;
 import dragonshoard.computers.shared.util.NBTUtil;
-import dragonshoard.computers.shared.util.InputDebugLog;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
@@ -368,16 +367,12 @@ public class ServerComputer extends ServerTerminal
     @Override
     public void handlePacket(ComputerCraftPacket packet, Player sender)
     {
-        InputDebugLog.log("SERVER received packet type=" + packet.m_packetType
-            + ", computer=" + getInstanceID()
-            + ", sender=" + (sender == null ? "null" : sender.getGameProfile().getName()));
 
         // Allow computer/tile updates as they may happen at any time.
         if (packet.requiresContainer())
         {
             if (sender == null)
             {
-                InputDebugLog.log("SERVER rejected packet: sender is null");
                 return;
             }
 
@@ -385,8 +380,6 @@ public class ServerComputer extends ServerTerminal
 
             if (!(container instanceof IContainerComputer))
             {
-                InputDebugLog.log("SERVER rejected packet: open container is "
-                    + container.getClass().getName());
                 return;
             }
 
@@ -395,11 +388,9 @@ public class ServerComputer extends ServerTerminal
 
             if (computer != this)
             {
-                InputDebugLog.log("SERVER rejected packet: open container computer mismatch");
                 return;
             }
 
-            InputDebugLog.log("SERVER container validation passed");
         }
 
         // Receive packets sent from the client to the server.
@@ -432,7 +423,6 @@ public class ServerComputer extends ServerTerminal
                 }
 
                 String event = packet.m_dataString[0];
-                InputDebugLog.log("SERVER queueing event='" + event + "'");
 
                 Object[] arguments = null;
                 if (packet.m_dataNBT != null)
