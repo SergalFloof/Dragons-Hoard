@@ -1,0 +1,6758 @@
+atlasDefinition=minecraft:atlases/blocks.json, resourceCount=4, pipeTextureExists=true
+
+===== RESOURCE 0 =====
+pack=vanilla, effectiveResource=false, sourceCount=7, pipeSpriteDeclared=false
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "block",
+      "prefix": "block/"
+    },
+    {
+      "type": "directory",
+      "source": "item",
+      "prefix": "item/"
+    },
+    {
+      "type": "directory",
+      "source": "entity/conduit",
+      "prefix": "entity/conduit/"
+    },
+    {
+      "type": "single",
+      "resource": "entity/bell/bell_body"
+    },
+    {
+      "type": "single",
+      "resource": "entity/decorated_pot/decorated_pot_side"
+    },
+    {
+      "type": "single",
+      "resource": "entity/enchanting_table_book"
+    },
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "trims/items/leggings_trim",
+        "trims/items/chestplate_trim",
+        "trims/items/helmet_trim",
+        "trims/items/boots_trim"
+      ],
+      "palette_key": "trims/color_palettes/trim_palette",
+      "permutations": {
+        "quartz": "trims/color_palettes/quartz",
+        "iron": "trims/color_palettes/iron",
+        "gold": "trims/color_palettes/gold",
+        "diamond": "trims/color_palettes/diamond",
+        "netherite": "trims/color_palettes/netherite",
+        "redstone": "trims/color_palettes/redstone",
+        "copper": "trims/color_palettes/copper",
+        "emerald": "trims/color_palettes/emerald",
+        "lapis": "trims/color_palettes/lapis",
+        "amethyst": "trims/color_palettes/amethyst",
+        "iron_darker": "trims/color_palettes/iron_darker",
+        "gold_darker": "trims/color_palettes/gold_darker",
+        "diamond_darker": "trims/color_palettes/diamond_darker",
+        "netherite_darker": "trims/color_palettes/netherite_darker"
+      }
+    }
+  ]
+}
+
+===== RESOURCE 1 =====
+pack=main, effectiveResource=false, sourceCount=1666, pipeSpriteDeclared=true
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "gui",
+      "prefix": "gui/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "block/farm",
+      "prefix": "block/farm/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "tile/alveary",
+      "prefix": "tile/alveary/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/blank.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/blank.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/octagon.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/octagon.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diamond.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diamond.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ringed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ringed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/squared.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/squared.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/multiply.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/multiply.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/circle.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/circle.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/plus.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/plus.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/creeper4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/halved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/halved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/halved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/halved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/striped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/striped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/striped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/striped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/chequered.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/chequered.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tiled.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tiled.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/verythincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/corner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinedged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatebarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatebarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatebarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatebarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatethinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatethinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatethinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatethinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/splitbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonaltsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalcurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thindiagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thindiagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thindiagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thindiagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinsaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinsaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/saltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/saltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicksaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicksaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/crossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/crossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thintsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/tsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thicktsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/curvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thincurvedbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/barredcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinstripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/stripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/ornatestripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem1.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem1.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem5.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/emblem5.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettera4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterb4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letterf4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/letters4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/lettert4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalhalved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalhalved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalhalved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonalhalved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal2edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal2edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal2edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/diagonal2edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickdiagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thinbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/thickbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedsplitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedsplitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedsplitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedsplitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/patterns/overlappedbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/blank.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/blank.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/octagon.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/octagon.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diamond.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diamond.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ringed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ringed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/squared.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/squared.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/multiply.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/multiply.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/circle.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/circle.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/plus.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/plus.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/creeper4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/halved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/halved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/halved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/halved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/striped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/striped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/striped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/striped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/chequered.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/chequered.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tiled.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tiled.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/verythincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/corner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinedged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatebarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatebarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatebarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatebarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatethinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatethinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatethinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatethinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/splitbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonaltsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalcurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thindiagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thindiagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thindiagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thindiagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinsaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinsaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/saltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/saltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicksaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicksaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/crossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/crossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thintsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/tsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thicktsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/curvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thincurvedbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/barredcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinstripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/stripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/ornatestripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem1.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem1.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem5.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/emblem5.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettera4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterb4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letterf4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/letters4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/lettert4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalhalved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalhalved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalhalved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonalhalved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal2edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal2edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal2edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/diagonal2edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickdiagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thinbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/thickbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedsplitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedsplitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedsplitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedsplitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/glass/overlappedbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/blank.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/blank.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/octagon.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/octagon.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diamond.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diamond.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ringed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ringed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/squared.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/squared.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/multiply.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/multiply.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/circle.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/circle.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/plus.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/plus.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/creeper4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/halved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/halved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/halved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/halved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/striped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/striped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/striped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/striped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/chequered.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/chequered.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tiled.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tiled.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/verythincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/corner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinedged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatebarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatebarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatebarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatebarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatethinbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatethinbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatethinbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatethinbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/splitbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonaltsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalcurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thindiagonalstriped.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thindiagonalstriped.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thindiagonalstriped2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thindiagonalstriped2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinsaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinsaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/saltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/saltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicksaltire.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicksaltire.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/crossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/crossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcrossed.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedcrossed.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thintsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/tsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thicktsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/curvedtsection4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thincurvedbarredcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/barredcurvedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinstripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/stripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/ornatestripedcorner4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem1.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem1.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem5.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/emblem5.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettera4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterb4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letterf4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/letters4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/lettert4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalhalved.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalhalved.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalhalved2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonalhalved2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal2edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal2edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal2edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/diagonal2edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickdiagonal1edged4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thinbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend3.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend3.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend4.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/thickbarredend4.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedsplitbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedsplitbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedsplitbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedsplitbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedbarred.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedbarred.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedbarred2.0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "arboretum:block/ceramic/overlappedbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/andesite_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/andesite_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/clay_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/clay_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/colour_border_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/colour_border_outer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/colour_item_box"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamnd_rf_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_itemstack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_west_cb"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_itemstack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_west_cb"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m32"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_fluid_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_fluid_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_power_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_power_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_rf_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_rf_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/emzuli_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/emzuli_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/granite_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/granite_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_fluid_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_fluid_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_power_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_power_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m32"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/obsidian_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/overlay_stained"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/pipe_power_adapter_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/pipe_power_adapter_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/pipe_power_adapter_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/plug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_adapter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_flow_overload"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/rf_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/rf_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station_linked"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station_reserved"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stripes_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/structure"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/transparent_facade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/void_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/void_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_fluid_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_fluid_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_power_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_power_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_rf_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_rf_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/frame/default"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/drill"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_high"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_low"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/power_med"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/stripes_read"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/stripes_write"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/stripes_write_direction"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_machinecontrol_loop"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_machinecontrol_off"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_machinecontrol_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_redstoneoutput"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/redstone_gate_side_only"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_machine_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_machine_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_redstoneinput_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_redstoneinput_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_energy_storage_high"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_energy_storage_low"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_empty"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_contains"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_space"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_below25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_below50"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_below75"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_empty"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_contains"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_space"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_below25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_below50"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_below75"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_overheat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/warning_minor"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/warning_major"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/loading"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/ledger_left"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/ledger_right"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/help"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/help_split"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_warm"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/engine_overheat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:items/debugger"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_default_possible"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_path_connected"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_path_possible"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_volume_connected"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_volume_possible"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_volume_signal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/lock"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_pipecontents_requestsenergy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_pipecontents_containsitems"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_pipecontents_containsfluids"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m32"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/clean"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/light_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/lightblue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/paintbrush/yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/connected/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/display"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/item_hatch"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/laser"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/back"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quarry/normal/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_true"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m256"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/marker_path"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/marker_volume"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/led_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/led_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/top_alt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/top_alt2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/tube"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/marker_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/marker_path"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/marker_volume"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber_inside_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/chunk_loader"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber_plug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber_plug_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber_plug_inside_idle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/double_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/double_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/double_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/gravi_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/gravi_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/gravi_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/hybrid_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/hybrid_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/hybrid_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/oct_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/oct_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/oct_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quad_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quad_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quad_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_side_alt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quint_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quint_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quint_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/rod_h"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/rod_v"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sept_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sept_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sept_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sext_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sext_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sext_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_double_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_double_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_double_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_gravi_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_gravi_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_gravi_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_oct_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_oct_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_oct_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quad_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quad_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quad_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quint_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quint_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quint_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sept_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sept_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sept_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sext_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sext_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sext_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_triple_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_triple_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_triple_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tank/end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tank/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tank/side_joined_below"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/top_sticky"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/triple_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/triple_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/triple_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tube/default"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tube/end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tube/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/ultimate_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/ultimate_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/ultimate_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/pipePowerAdapter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstoneCrystal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/diamond"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/gold"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/iron"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/quartz"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/red"
+    }
+  ]
+}
+
+===== RESOURCE 2 =====
+pack=appliedenergistics2-forge-15.4.11.jar, effectiveResource=false, sourceCount=1, pipeSpriteDeclared=false
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "part",
+      "prefix": "part/"
+    }
+  ]
+}
+
+===== RESOURCE 3 =====
+pack=, effectiveResource=true, sourceCount=1, pipeSpriteDeclared=false
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "forge:white"
+    }
+  ]
+}
