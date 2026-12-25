@@ -6254,6 +6254,58 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:triggers/trigger_rf_limiter_m256"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/marker_path"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/marker_volume"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/led_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/led_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/top_alt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/top_alt2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/pump/tube"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/marker_connector"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/marker_path"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/marker_volume"
     }
   ]
 }
