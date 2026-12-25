@@ -86,9 +86,6 @@ public static void registerMachine(
         String registryName,
         BlockMachine block
 ) {
-	MachineRegistrationDebug.log(
-	        "Queueing machine block: " + modId + ":" + registryName
-	);
     DeferredRegister<Block> blockRegister = BLOCKS.get(modId);
     DeferredRegister<Item> itemRegister = ITEMS.get(modId);
     DeferredRegister<BlockEntityType<?>> blockEntityRegister =
@@ -104,10 +101,6 @@ public static void registerMachine(
 
     RegistryObject<Block> blockRegistryObject =
             blockRegister.register(registryName, () -> {
-                MachineRegistrationDebug.log(
-                        "Forge processing block supplier: "
-                                + modId + ":" + registryName
-                );
                 return block;
             });
 
@@ -125,11 +118,6 @@ public static void registerMachine(
     .computeIfAbsent(modId, ignored -> new HashMap<>())
     .put(registryName, block);
 
-MachineRegistrationDebug.log(
-    "Tracking machine block: " + modId + ":" + registryName
-            + " | Total tracked for mod: "
-            + MACHINE_BLOCKS.get(modId).size()
-);
 
     AtomicReference<RegistryObject<BlockEntityType<TileEntityMachine>>> typeReference =
             new AtomicReference<>();
@@ -179,9 +167,6 @@ MachineRegistrationDebug.log(
 	        return;
 	    }
 
-	    MachineRegistrationDebug.log(
-	            "===== BLOCK REGISTRY EVENT: CHECKING MACHINE BLOCKS ====="
-	    );
 
 	    MACHINE_BLOCKS.forEach((modId, blocks) -> {
 	        blocks.forEach((registryName, block) -> {
@@ -198,16 +183,8 @@ MachineRegistrationDebug.log(
 	                    .map(key -> key.location().toString())
 	                    .orElse("<UNBOUND>");
 
-	            MachineRegistrationDebug.log(
-	                    "Machine block " + modId + ":" + registryName
-	                            + " | RegistryObject present: " + registered
-	                            + " | Holder key: " + holderKey
-	            );
 	        });
 	    });
 
-	    MachineRegistrationDebug.log(
-	            "===== END MACHINE BLOCK REGISTRY CHECK ====="
-	    );
 	}
 }
