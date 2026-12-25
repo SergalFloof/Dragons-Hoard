@@ -6,6 +6,7 @@ import dragonshoard.misc.facades.client.model.plug.ModelFacadeItem;
 import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.misc.pipes.client.model.ModelPipe;
+import dragonshoard.misc.pipes.client.model.PipeModelCacheAll;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
 import dragonshoard.misc.pipes.client.model.PipeModelPipelineLog;
 import dragonshoard.registry.BlockReg;
@@ -43,6 +44,7 @@ public final class PipeClientEvents {
     @SubscribeEvent
     public static void onModelsBaked(ModelEvent.BakingCompleted event) {
         FacadeBlockerModel.onModelsBaked(event);
+        PipeModelCacheAll.clearModels();
     }
 
     @SubscribeEvent
