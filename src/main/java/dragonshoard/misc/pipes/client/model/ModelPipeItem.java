@@ -40,11 +40,11 @@ public enum ModelPipeItem implements BakedModel {
     private static final MutableQuad[] QUADS_COLOUR;
 
     /**
-     * Creates a model tied to one pipe definition. The base quads are present
-     * even before item overrides are resolved, which keeps inventory rendering
-     * from depending on ItemOverrides being invoked for BlockItems.
+     * Creates a lightweight item model for this pipe definition.
      *
-     * Overrides are still used for the stack's dye value.
+     * Sprite lookup is deliberately delayed until the item override resolves.
+     * ModelEvent.ModifyBakingResult runs before the block atlas is ready, so
+     * resolving sprites while registering the model can return null.
      */
     public static BakedModel create(PipeDefinition definition) {
         return new DefinitionModel(definition);
@@ -73,18 +73,10 @@ public enum ModelPipeItem implements BakedModel {
         );
     }
 
-    private static final class DefinitionModel extends ModelItemSimple {
+    private static final class DefinitionModel implements BakedModel {
         private final ItemOverrides overrides;
 
         private DefinitionModel(PipeDefinition definition) {
-            super(
-                    createItemModel(definition, 0).getQuads(
-                            null, null, RandomSource.create()
-                    ),
-                    ModelItemSimple.TRANSFORM_BLOCK,
-                    true
-            );
-
             this.overrides = new ItemOverrides() {
                 @Override
                 public BakedModel resolve(
@@ -100,11 +92,49 @@ public enum ModelPipeItem implements BakedModel {
         }
 
         @Override
+        public List<BakedQuad> getQuads(
+                net.minecraft.world.level.block.state.BlockState state,
+                Direction side,
+                RandomSource random
+        ) {
+            return List.of();
+        }
+
+        @Override
+        public boolean useAmbientOcclusion() {
+            return true;
+        }
+
+        @Override
+        public boolean isGui3d() {
+            return true;
+        }
+
+        @Override
+        public boolean usesBlockLight() {
+            return true;
+        }
+
+        @Override
+        public boolean isCustomRenderer() {
+            return false;
+        }
+
+        @Override
+        public TextureAtlasSprite getParticleIcon() {
+            return PipeSprites.PIPE_PARTICLE.getSprite();
+        }
+
+        @Override
+        public ItemTransforms getTransforms() {
+            return ModelItemSimple.TRANSFORM_BLOCK;
+        }
+
+        @Override
         public ItemOverrides getOverrides() {
             return overrides;
         }
     }
-
 
     static {
         QUADS_SAME = new MutableQuad[6];
