@@ -47,27 +47,27 @@ public abstract class BlockMarkerBase
 
         BOUNDING_BOXES.put(
                 Direction.DOWN,
-                box(near, inset, near, far, 1.0D, far)
+                createMarkerShape(near, inset, near, far, 1.0D, far)
         );
         BOUNDING_BOXES.put(
                 Direction.UP,
-                box(near, 0.0D, near, far, height, far)
+                createMarkerShape(near, 0.0D, near, far, height, far)
         );
         BOUNDING_BOXES.put(
                 Direction.SOUTH,
-                box(near, near, 0.0D, far, far, height)
+                createMarkerShape(near, near, 0.0D, far, far, height)
         );
         BOUNDING_BOXES.put(
                 Direction.NORTH,
-                box(near, near, inset, far, far, 1.0D)
+                createMarkerShape(near, near, inset, far, far, 1.0D)
         );
         BOUNDING_BOXES.put(
                 Direction.EAST,
-                box(0.0D, near, near, height, far, far)
+                createMarkerShape(0.0D, near, near, height, far, far)
         );
         BOUNDING_BOXES.put(
                 Direction.WEST,
-                box(inset, near, near, 1.0D, far, far)
+                createMarkerShape(inset, near, near, 1.0D, far, far)
         );
     }
 
@@ -136,7 +136,7 @@ public abstract class BlockMarkerBase
             BlockPos pos,
             CollisionContext context
     ) {
-        return Shapes.empty();
+        return BOUNDING_BOXES.get(state.getValue(FACING));
     }
 
     @Override
