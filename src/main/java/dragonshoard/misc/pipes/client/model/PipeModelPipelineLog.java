@@ -1,5 +1,11 @@
 package dragonshoard.misc.pipes.client.model;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.Instant;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -9,6 +15,7 @@ import org.slf4j.Logger;
 
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.api.pipes.core.PipeFaceTex;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 
 public final class PipeModelPipelineLog {
@@ -16,6 +23,9 @@ public final class PipeModelPipelineLog {
     private static final AtomicLong NEXT_TRACE = new AtomicLong();
     private static final Set<String> LOGGED_ONCE = ConcurrentHashMap.newKeySet();
     private static final ThreadLocal<Long> CURRENT_TRACE = new ThreadLocal<>();
+    private static final Object FILE_LOCK = new Object();
+
+    private static Path logFile;
 
     private PipeModelPipelineLog() {
     }
@@ -50,8 +60,33 @@ public final class PipeModelPipelineLog {
                 && !LOGGED_ONCE.add("unscoped:" + stage + ":" + details)) {
             return;
         }
-        LOGGER.info("[PIPE-MODEL][{}][{}] {}", trace == 0L ? "UNSCOPED" : trace,
-                stage, details);
+
+        String line = "[" + Instant.now() + "][PIPE-MODEL]["
+                + (trace == 0L ? "UNSCOPED" : trace) + "]["
+                + stage + "] " + details;
+        writeToFile(line);
+    }
+
+    private static void writeToFile(String line) {
+        synchronized (FILE_LOCK) {
+            try {
+                if (logFile == null) {
+                    Path logsDirectory = Minecraft.getInstance().gameDirectory.toPath()
+                            .resolve("logs");
+                    Files.createDirectories(logsDirectory);
+                    logFile = logsDirectory.resolve("pipe-model-debug.log");
+                }
+
+                Files.writeString(logFile, line + System.lineSeparator(),
+                        StandardCharsets.UTF_8,
+                        StandardOpenOption.CREATE,
+                        StandardOpenOption.WRITE,
+                        StandardOpenOption.APPEND);
+            } catch (IOException | RuntimeException exception) {
+                LOGGER.error("Could not write pipe model diagnostics to logs/pipe-model-debug.log",
+                        exception);
+            }
+        }
     }
 
     public static void end(long trace, String stage, String details) {
