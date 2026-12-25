@@ -39,52 +39,72 @@ public enum ModelPipeItem implements BakedModel {
     private static final MutableQuad[][] QUADS_DIFFERENT;
     private static final MutableQuad[] QUADS_COLOUR;
 
-    private static final ItemOverrides PIPE_OVERRIDE = new ItemOverrides() {
-        @Override
-        public BakedModel resolve(
-                BakedModel originalModel,
-                ItemStack stack,
-                ClientLevel level,
-                LivingEntity entity,
-                int seed
-        ) {
-            PipeFaceTex center = PipeFaceTex.NO_SPRITE;
-            PipeFaceTex top = center;
-            PipeFaceTex bottom = center;
+    /**
+     * Creates a model tied to one pipe definition. The base quads are present
+     * even before item overrides are resolved, which keeps inventory rendering
+     * from depending on ItemOverrides being invoked for BlockItems.
+     *
+     * Overrides are still used for the stack's dye value.
+     */
+    public static BakedModel create(PipeDefinition definition) {
+        return new DefinitionModel(definition);
+    }
 
-            TextureAtlasSprite[] sprites = { SpriteUtil.missingSprite() };
+    private static ModelItemSimple createItemModel(
+            PipeDefinition definition,
+            int colour
+    ) {
+        TextureAtlasSprite[] sprites =
+                PipeModelCacheBase.generator.getItemSprites(definition);
 
-            EnumPipeColourType type;
+        List<BakedQuad> quads = getQuads(
+                definition.itemModelCenter,
+                definition.itemModelTop,
+                definition.itemModelBottom,
+                sprites,
+                colour,
+                definition.getColourType()
+        );
 
-            if (stack.getItem() instanceof IItemPipe pipeItem) {
-                PipeDefinition definition = pipeItem.getDefinition();
+        return new ModelItemSimple(
+                quads,
+                ModelItemSimple.TRANSFORM_BLOCK,
+                true
+        );
+    }
 
-                top = definition.itemModelTop;
-                center = definition.itemModelCenter;
-                bottom = definition.itemModelBottom;
+    private static final class DefinitionModel extends ModelItemSimple {
+        private final ItemOverrides overrides;
 
-                type = definition.getColourType();
-                sprites = PipeModelCacheBase.generator.getItemSprites(definition);
-            } else {
-                type = EnumPipeColourType.TRANSLUCENT;
-            }
-
-            List<BakedQuad> quads = getQuads(
-                    center,
-                    top,
-                    bottom,
-                    sprites,
-                    stack.getDamageValue(),
-                    type
-            );
-
-            return new ModelItemSimple(
-                    quads,
+        private DefinitionModel(PipeDefinition definition) {
+            super(
+                    createItemModel(definition, 0).getQuads(
+                            null, null, RandomSource.create()
+                    ),
                     ModelItemSimple.TRANSFORM_BLOCK,
                     true
             );
+
+            this.overrides = new ItemOverrides() {
+                @Override
+                public BakedModel resolve(
+                        BakedModel originalModel,
+                        ItemStack stack,
+                        ClientLevel level,
+                        LivingEntity entity,
+                        int seed
+                ) {
+                    return createItemModel(definition, stack.getDamageValue());
+                }
+            };
         }
-    };
+
+        @Override
+        public ItemOverrides getOverrides() {
+            return overrides;
+        }
+    }
+
 
     static {
         QUADS_SAME = new MutableQuad[6];
@@ -420,7 +440,7 @@ public enum ModelPipeItem implements BakedModel {
 
     @Override
     public ItemOverrides getOverrides() {
-        return PIPE_OVERRIDE;
+        return ItemOverrides.EMPTY;
     }
 
     private static final class UvFace {
