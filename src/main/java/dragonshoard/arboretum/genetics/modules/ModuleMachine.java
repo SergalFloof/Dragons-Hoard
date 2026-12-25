@@ -20,7 +20,6 @@ import dragonshoard.arboretum.genetics.machine.incubator.Incubator;
 import dragonshoard.arboretum.modules.BlankForestryModule;
 import dragonshoard.arboretum.modules.ForestryModuleUids;
 import dragonshoard.arboretum.registration.ItemRegistration;
-import dragonshoard.arboretum.registration.MachineRegistrationDebug;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -302,11 +301,7 @@ public class ModuleMachine extends BlankForestryModule {
     
     @Override
     public void registerItemsAndBlocks() {
-        MachineRegistrationDebug.log(
-                "Genetics ModuleMachine registration reached"
-        );
 
-        MachineRegistrationDebug.log("Creating arboretum:genetics_machine");
         packageGenetic = new MachineGroup(
         		Constants.ASSETS,
                 Genetics.instance.getProxy(),
@@ -315,7 +310,6 @@ public class ModuleMachine extends BlankForestryModule {
                 GeneticMachine.values()
         );
 
-        MachineRegistrationDebug.log("Creating arboretum:genetics_lab_machine");
         packageLabMachine = new MachineGroup(
         		Constants.ASSETS,
                 Genetics.instance.getProxy(),
@@ -324,7 +318,6 @@ public class ModuleMachine extends BlankForestryModule {
                 LaboratoryMachine.values()
         );
 
-        MachineRegistrationDebug.log("Creating arboretum:genetics_adv_machine");
         packageAdvGenetic = new MachineGroup(
         		Constants.ASSETS,
                 Genetics.instance.getProxy(),
