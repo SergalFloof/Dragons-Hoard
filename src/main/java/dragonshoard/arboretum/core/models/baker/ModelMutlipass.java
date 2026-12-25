@@ -46,14 +46,7 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
             IModelBaker baker,
             boolean inventory
     ) {
-        boolean ceramicDiagnostic = block.toString().contains("ceramic_pattern");
-
-        if (ceramicDiagnostic) {
-        }
-
         if (key == null) {
-            if (ceramicDiagnostic) {
-            }
             return;
         }
 
@@ -65,17 +58,10 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
                         block.getSprite(key, facing, pass);
                 sprites[facing.ordinal()] = sprite;
 
-                if (ceramicDiagnostic) {
-                    String spriteName = sprite == null
-                            ? "<null>"
-                            : sprite.contents().name().toString();
-                }
             }
 
             baker.addBlockModel(null, sprites, pass);
 
-            if (ceramicDiagnostic) {
-            }
         }
 
         // Set the particle sprite.
@@ -83,10 +69,5 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
         TextureAtlasSprite particleSprite = block.getSprite(key, null, -1);
         baker.setParticleSprite(particleSprite);
 
-        if (ceramicDiagnostic) {
-            String particleName = particleSprite == null
-                    ? "<null>"
-                    : particleSprite.contents().name().toString();
-        }
     }
 }
