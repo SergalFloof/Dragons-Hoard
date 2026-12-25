@@ -51,23 +51,43 @@ public enum ModelPipe implements BakedModel {
 
         boolean translucent = renderType == RenderType.translucent();
 
+        List<BakedQuad> quads;
+
         if (tile == null || tile.getPipe() == null) {
             if (translucent) {
-                return ImmutableList.of();
+                quads = ImmutableList.of();
+            } else {
+                quads = PipeModelCacheBase.cacheCutout.bake(
+                        new PipeModelCacheBase.PipeBaseCutoutKey(
+                                PipeModelKey.DEFAULT_KEY
+                        )
+                );
             }
 
-            return PipeModelCacheBase.cacheCutout.bake(
-                    new PipeModelCacheBase.PipeBaseCutoutKey(
-                            PipeModelKey.DEFAULT_KEY
-                    )
-            );
+            PipeModelPipelineLog.logOnce(
+                    "block-model-empty:" + renderType,
+                    "BLOCK_MODEL_REQUEST",
+                    "tileOrPipeMissing=true; renderType=" + renderType
+                            + "; translucent=" + translucent
+                            + "; returnedQuadCount=" + quads.size());
+            return quads;
         }
 
         if (translucent) {
-            return PipeModelCacheAll.getTranslucentModel(tile);
+            quads = PipeModelCacheAll.getTranslucentModel(tile);
+        } else {
+            quads = PipeModelCacheAll.getCutoutModel(tile);
         }
 
-        return PipeModelCacheAll.getCutoutModel(tile);
+        PipeModelPipelineLog.logOnce(
+                "block-model:" + tile.getBlockPos() + ":" + renderType,
+                "BLOCK_MODEL_REQUEST",
+                "position=" + tile.getBlockPos()
+                        + "; pipeClass=" + tile.getPipe().getClass().getName()
+                        + "; renderType=" + renderType
+                        + "; translucent=" + translucent
+                        + "; returnedQuadCount=" + quads.size());
+        return quads;
     }
 
     @Override
