@@ -1,136 +1,53 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
-import java.util.List;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipe.ConnectedType;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeEventFluid;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeFaceTex;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.fluids.FluidStack;
-
-import dragonshoard.api.mj.IMjConnector;
-import dragonshoard.api.mj.IMjRedstoneReceiver;
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.mj.MjCapabilityHelper;
-import dragonshoard.api.tiles.IDebuggable;
-import dragonshoard.api.transport.pipe.IFlowFluid;
-import dragonshoard.api.transport.pipe.IFlowItems;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipe.ConnectedType;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeEventFluid;
-import dragonshoard.api.transport.pipe.PipeEventHandler;
-import dragonshoard.api.transport.pipe.PipeFaceTex;
-
-import buildcraft.lib.inventory.filter.StackFilter;
-
-import buildcraft.transport.BCTransportConfig;
-
-public class PipeBehaviourWood extends PipeBehaviourDirectional implements IMjRedstoneReceiver, IDebuggable {
+public class PipeBehaviourWood extends PipeBehaviourDirectional {
 
     private static final PipeFaceTex TEX_CLEAR = PipeFaceTex.get(0);
     private static final PipeFaceTex TEX_FILLED = PipeFaceTex.get(1);
-
-    private final MjCapabilityHelper mjCaps = new MjCapabilityHelper(this);
 
     public PipeBehaviourWood(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourWood(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourWood(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
     }
 
     @Override
-    public PipeFaceTex getTextureData(EnumFacing face) {
-        return (face != null && face == getCurrentDir()) ? TEX_FILLED : TEX_CLEAR;
+    public PipeFaceTex getTextureData(Direction face) {
+        return face != null && face == getCurrentDir()
+                ? TEX_FILLED
+                : TEX_CLEAR;
     }
 
     @Override
-    public boolean canConnect(EnumFacing face, PipeBehaviour other) {
+    public boolean canConnect(Direction face, PipeBehaviour other) {
         return !(other instanceof PipeBehaviourWood);
     }
 
     @Override
-    protected boolean canFaceDirection(EnumFacing dir) {
-        return dir != null && pipe.getConnectedType(dir) == ConnectedType.TILE;
+    protected boolean canFaceDirection(Direction direction) {
+        return direction != null
+                && pipe.getConnectedType(direction) == ConnectedType.TILE;
     }
 
     @PipeEventHandler
     public void fluidSideCheck(PipeEventFluid.SideCheck sideCheck) {
-        if (currentDir.face != null) {
-            sideCheck.disallow(currentDir.face);
+        Direction direction = getCurrentDir();
+
+        if (direction != null) {
+            sideCheck.disallow(direction);
         }
-    }
-
-    protected long extract(long power, boolean simulate) {
-        if (power > 0) {
-            if (pipe.getFlow() instanceof IFlowItems) {
-                IFlowItems flow = (IFlowItems) pipe.getFlow();
-                int maxItems = (int) (power / BCTransportConfig.mjPerItem);
-                if (maxItems > 0) {
-                    int extracted = extractItems(flow, getCurrentDir(), maxItems, simulate);
-                    if (extracted > 0) {
-                        return power - extracted * BCTransportConfig.mjPerItem;
-                    }
-                }
-            } else if (pipe.getFlow() instanceof IFlowFluid) {
-                IFlowFluid flow = (IFlowFluid) pipe.getFlow();
-                int maxMillibuckets = (int) (power / BCTransportConfig.mjPerMillibucket);
-                if (maxMillibuckets > 0) {
-                    FluidStack extracted = extractFluid(flow, getCurrentDir(), maxMillibuckets, simulate);
-                    if (extracted != null && extracted.amount > 0) {
-                        return power - extracted.amount * BCTransportConfig.mjPerMillibucket;
-                    }
-                }
-            }
-        }
-        return power;
-    }
-
-    protected int extractItems(IFlowItems flow, EnumFacing dir, int count, boolean simulate) {
-        return flow.tryExtractItems(count, dir, null, StackFilter.ALL, simulate);
-    }
-
-    @Nullable
-    protected FluidStack extractFluid(IFlowFluid flow, EnumFacing dir, int millibuckets, boolean simulate) {
-        return flow.tryExtractFluid(millibuckets, dir, null, simulate);
-    }
-
-    // IMjRedstoneReceiver
-
-    @Override
-    public boolean canConnect(@Nonnull IMjConnector other) {
-        return true;
-    }
-
-    @Override
-    public long getPowerRequested() {
-        final long power = 512 * MjAPI.MJ;
-        return power - extract(power, true);
-    }
-
-    @Override
-    public long receivePower(long microJoules, boolean simulate) {
-        return extract(microJoules, simulate);
-    }
-
-    @Override
-    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
-        return mjCaps.getCapability(capability, facing);
-    }
-
-    @Override
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-        left.add("Facing = " + currentDir);
     }
 }

@@ -1,107 +1,97 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.io.IOException;
-import java.util.Collections;
-
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.RayTraceResult;
-
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
 
 import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import dragonshoard.api.transport.pipe.PipeEventActionActivate;
-import dragonshoard.api.transport.pipe.PipeEventHandler;
-import dragonshoard.api.transport.pipe.PipeEventItem;
-import dragonshoard.api.transport.pipe.PipeEventStatement;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
 
-import buildcraft.lib.misc.EntityUtil;
-import buildcraft.lib.misc.NBTUtilBC;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.HitResult;
 
-import buildcraft.transport.BCTransportStatements;
-import buildcraft.transport.statements.ActionPipeColor;
+import net.minecraftforge.fml.LogicalSide;
 
 public class PipeBehaviourDaizuli extends PipeBehaviourDirectional {
-    private EnumDyeColor colour = EnumDyeColor.WHITE;
+
+    private DyeColor colour = DyeColor.WHITE;
 
     public PipeBehaviourDaizuli(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourDaizuli(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourDaizuli(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
-        colour = NBTUtilBC.readEnum(nbt.getTag("colour"), EnumDyeColor.class);
-        if (colour == null) {
-            colour = EnumDyeColor.WHITE;
+
+        if (nbt.contains("colour")) {
+            colour = DyeColor.byId(nbt.getInt("colour"));
         }
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        nbt.setTag("colour", NBTUtilBC.writeEnum(colour));
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = super.writeToNbt();
+        nbt.putInt("colour", colour.getId());
         return nbt;
     }
 
     @Override
-    public void writePayload(PacketBuffer buffer, Side side) {
+    public void writePayload(FriendlyByteBuf buffer, LogicalSide side) {
         super.writePayload(buffer, side);
-        if (side == Side.SERVER) {
-            buffer.writeByte(colour.getMetadata());
+
+        if (side == LogicalSide.SERVER) {
+            buffer.writeByte(colour.getId());
         }
     }
 
     @Override
-    public void readPayload(PacketBuffer buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            colour = EnumDyeColor.byMetadata(buffer.readUnsignedByte());
+    public void readPayload(FriendlyByteBuf buffer, LogicalSide side) throws IOException {
+        super.readPayload(buffer, side);
+
+        if (side == LogicalSide.CLIENT) {
+            colour = DyeColor.byId(buffer.readUnsignedByte());
         }
     }
 
     @Override
-    public int getTextureIndex(EnumFacing face) {
-        if (face != currentDir.face && face != null) {
+    public int getTextureIndex(net.minecraft.core.Direction face) {
+        if (face != null && face != currentDir.face) {
             return 16;
         }
-        return colour.getMetadata();
+
+        return colour.getId();
     }
 
     @Override
-    protected boolean canFaceDirection(EnumFacing dir) {
+    protected boolean canFaceDirection(net.minecraft.core.Direction direction) {
         return true;
     }
 
     @Override
-    public boolean onPipeActivate(EntityPlayer player, RayTraceResult trace, float hitX, float hitY, float hitZ, EnumPipePart part) {
+    public boolean onPipeActivate(
+            Player player,
+            HitResult trace,
+            float hitX,
+            float hitY,
+            float hitZ,
+            EnumPipePart part
+    ) {
         if (part != EnumPipePart.CENTER && part != currentDir) {
-            // Activating the centre of a pipe always falls back to changing the colour
-            // And so does clicking on the current facing side
             return super.onPipeActivate(player, trace, hitX, hitY, hitZ, part);
         }
-        if (player.world.isRemote) {
-            return EntityUtil.getWrenchHand(player) != null;
-        }
-        if (EntityUtil.getWrenchHand(player) != null) {
-            EntityUtil.activateWrench(player, trace);
-            int n = colour.getMetadata() + (player.isSneaking() ? 15 : 1);
-            colour = EnumDyeColor.byMetadata(n & 15);
+
+        if (!player.level().isClientSide) {
+            int offset = player.isShiftKeyDown() ? -1 : 1;
+            colour = DyeColor.byId(Math.floorMod(colour.getId() + offset, 16));
             pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
-            return true;
         }
-        return false;
+
+        return true;
     }
 
     @PipeEventHandler
@@ -110,24 +100,6 @@ public class PipeBehaviourDaizuli extends PipeBehaviourDirectional {
             sideCheck.disallowAllExcept(currentDir.face);
         } else {
             sideCheck.disallow(currentDir.face);
-        }
-    }
-
-    @Override
-    public void addActions(PipeEventStatement.AddActionInternal event) {
-        super.addActions(event);
-        Collections.addAll(event.actions, BCTransportStatements.ACTION_PIPE_COLOUR);
-    }
-
-    @Override
-    public void onActionActivate(PipeEventActionActivate event) {
-        super.onActionActivate(event);
-        if (event.action instanceof ActionPipeColor) {
-            ActionPipeColor action = ((ActionPipeColor) event.action);
-            if (this.colour != action.color) {
-                this.colour = action.color;
-                pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
-            }
         }
     }
 }

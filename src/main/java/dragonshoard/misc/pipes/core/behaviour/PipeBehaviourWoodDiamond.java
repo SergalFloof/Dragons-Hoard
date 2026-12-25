@@ -1,46 +1,19 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.io.IOException;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.RayTraceResult;
-
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.items.IItemHandlerModifiable;
-
 import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.core.IStackFilter;
-import dragonshoard.api.transport.IItemPluggable;
-import dragonshoard.api.transport.pipe.IFlowFluid;
-import dragonshoard.api.transport.pipe.IFlowItems;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
 
-import buildcraft.lib.inventory.filter.ArrayFluidFilter;
-import buildcraft.lib.inventory.filter.DelegatingItemHandlerFilter;
-import buildcraft.lib.inventory.filter.InvertedFluidFilter;
-import buildcraft.lib.inventory.filter.InvertedStackFilter;
-import buildcraft.lib.inventory.filter.StackFilter;
-import buildcraft.lib.misc.EntityUtil;
-import buildcraft.lib.misc.StackUtil;
-import buildcraft.lib.tile.item.ItemHandlerSimple;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.HitResult;
 
-import buildcraft.transport.BCTransportGuis;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.items.ItemStackHandler;
 
 public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
 
@@ -50,19 +23,20 @@ public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
         ROUND_ROBIN;
 
         public static FilterMode get(int index) {
-            switch (index) {
-                default:
-                case 0:
-                    return WHITE_LIST;
-                case 1:
-                    return BLACK_LIST;
-                case 2:
-                    return ROUND_ROBIN;
+            if (index < 0 || index >= values().length) {
+                return WHITE_LIST;
             }
+            return values()[index];
         }
     }
 
-    public final ItemHandlerSimple filters = new ItemHandlerSimple(9, this::onSlotChanged);
+    public final ItemStackHandler filters = new ItemStackHandler(9) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            PipeBehaviourWoodDiamond.this.onSlotChanged(slot);
+        }
+    };
+
     public FilterMode filterMode = FilterMode.WHITE_LIST;
     public int currentFilter = 0;
     public boolean filterValid = false;
@@ -71,37 +45,32 @@ public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
         super(pipe);
     }
 
-    public PipeBehaviourWoodDiamond(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourWoodDiamond(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
-        filters.deserializeNBT(nbt.getCompoundTag("filters"));
+
+        if (nbt.contains("filters")) {
+            filters.deserializeNBT(nbt.getCompound("filters"));
+        }
+
         filterMode = FilterMode.get(nbt.getByte("mode"));
-        currentFilter = nbt.getByte("currentFilter") % filters.getSlots();
-        filterValid = !filters.extract(StackFilter.ALL, 1, 1, true).isEmpty();
+        currentFilter = Math.floorMod(nbt.getByte("currentFilter"), filters.getSlots());
+        updateFilterValid();
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        nbt.setTag("filters", filters.serializeNBT());
-        nbt.setByte("mode", (byte) filterMode.ordinal());
-        nbt.setByte("currentFilter", (byte) currentFilter);
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = super.writeToNbt();
+        nbt.put("filters", filters.serializeNBT());
+        nbt.putByte("mode", (byte) filterMode.ordinal());
+        nbt.putByte("currentFilter", (byte) currentFilter);
         return nbt;
     }
 
     @Override
-    public void readPayload(PacketBuffer buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            filterMode = FilterMode.get(buffer.readUnsignedByte());
-            currentFilter = buffer.readUnsignedByte() % filters.getSlots();
-            filterValid = buffer.readBoolean();
-        }
-    }
-
-    @Override
-    public void writePayload(PacketBuffer buffer, Side side) {
+    public void writePayload(FriendlyByteBuf buffer, LogicalSide side) {
         super.writePayload(buffer, side);
-        if (side == Side.SERVER) {
+
+        if (side == LogicalSide.SERVER) {
             buffer.writeByte(filterMode.ordinal());
             buffer.writeByte(currentFilter);
             buffer.writeBoolean(filterValid);
@@ -109,25 +78,30 @@ public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
     }
 
     @Override
-    public boolean onPipeActivate(EntityPlayer player, RayTraceResult trace, float hitX, float hitY, float hitZ,
-        EnumPipePart part) {
-        if (EntityUtil.getWrenchHand(player) != null) {
-            return super.onPipeActivate(player, trace, hitX, hitY, hitZ, part);
+    public void readPayload(FriendlyByteBuf buffer, LogicalSide side) throws IOException {
+        super.readPayload(buffer, side);
+
+        if (side == LogicalSide.CLIENT) {
+            filterMode = FilterMode.get(buffer.readUnsignedByte());
+            currentFilter = buffer.readUnsignedByte() % filters.getSlots();
+            filterValid = buffer.readBoolean();
         }
-        ItemStack held = player.getHeldItemMainhand();
-        if (!held.isEmpty()) {
-            if (held.getItem() instanceof IItemPluggable) {
-                return false;
-            }
-        }
-        if (!player.world.isRemote) {
-            BCTransportGuis.PIPE_DIAMOND_WOOD.openGui(player, pipe.getHolder().getPipePos());
-        }
-        return true;
     }
 
-    private void onSlotChanged(IItemHandlerModifiable itemHandler, int slot, ItemStack before, ItemStack after) {
-        if (!after.isEmpty()) {
+    @Override
+    public boolean onPipeActivate(
+            Player player,
+            HitResult trace,
+            float hitX,
+            float hitY,
+            float hitZ,
+            EnumPipePart part
+    ) {
+        return super.onPipeActivate(player, trace, hitX, hitY, hitZ, part);
+    }
+
+    private void onSlotChanged(int slot) {
+        if (!filters.getStackInSlot(slot).isEmpty()) {
             if (!filterValid) {
                 currentFilter = slot;
                 filterValid = true;
@@ -135,99 +109,36 @@ public class PipeBehaviourWoodDiamond extends PipeBehaviourWood {
         } else if (slot == currentFilter) {
             advanceFilter();
         }
+
+        pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
     }
 
-    private IStackFilter getStackFilter() {
-        switch (filterMode) {
-            default:
-            case WHITE_LIST:
-                if (filters.extract(s -> true, 1, 1, true).isEmpty()) {
-                    return s -> true;
-                }
-                return new DelegatingItemHandlerFilter(StackUtil::isMatchingItemOrList, filters);
-            case BLACK_LIST:
-                return new InvertedStackFilter(
-                    new DelegatingItemHandlerFilter(StackUtil::isMatchingItemOrList, filters));
-            case ROUND_ROBIN:
-                return (comparison) -> {
-                    ItemStack filter = filters.getStackInSlot(currentFilter);
-                    return StackUtil.isMatchingItemOrList(filter, comparison);
-                };
-        }
-    }
+    private void updateFilterValid() {
+        filterValid = false;
 
-    @Override
-    protected int extractItems(IFlowItems flow, EnumFacing dir, int count, boolean simulate) {
-        if (filters.getStackInSlot(currentFilter).isEmpty()) {
-            advanceFilter();
-        }
-        int extracted = flow.tryExtractItems(1, getCurrentDir(), null, getStackFilter(), simulate);
-        if (extracted > 0 & filterMode == FilterMode.ROUND_ROBIN && !simulate) {
-            advanceFilter();
-        }
-        return extracted;
-    }
-
-    @Override
-    protected FluidStack extractFluid(IFlowFluid flow, EnumFacing dir, int millibuckets, boolean simulate) {
-        if (filters.getStackInSlot(currentFilter).isEmpty()) {
-            advanceFilter();
-        }
-
-        switch (filterMode) {
-            default:
-            case WHITE_LIST:
-                if (filters.extract(s -> true, 1, 1, true).isEmpty()) {
-                    return flow.tryExtractFluid(millibuckets, dir, null, simulate);
-                }
-                // Firstly try the advanced version - if that fails we will need to try the basic version
-                ActionResult<FluidStack> result = flow.tryExtractFluidAdv(millibuckets, dir, new ArrayFluidFilter(filters.stacks), simulate);
-                FluidStack extracted = result.getResult();
-                if (result.getType() != EnumActionResult.PASS) {
-                    return extracted;
-                }
-
-                if (extracted == null || extracted.amount <= 0) {
-                    for (int i = 0; i < filters.getSlots(); i++) {
-                        ItemStack stack = filters.getStackInSlot(i);
-                        if (stack.isEmpty()) {
-                            continue;
-                        }
-                        extracted = flow.tryExtractFluid(millibuckets, dir, FluidUtil.getFluidContained(stack), simulate);
-                        if (extracted != null && extracted.amount > 0) {
-                            return extracted;
-                        }
-                    }
-                }
-                return null;
-            case BLACK_LIST:
-                // We cannot fallback to the basic version - only use the advanced version
-                InvertedFluidFilter filter = new InvertedFluidFilter(new ArrayFluidFilter(filters.stacks));
-                return flow.tryExtractFluidAdv(millibuckets, dir, filter, simulate).getResult();
-            case ROUND_ROBIN:
-                // We can't do this -- amounts might differ and its just ugly
-                return null;
+        for (int i = 0; i < filters.getSlots(); i++) {
+            if (!filters.getStackInSlot(i).isEmpty()) {
+                filterValid = true;
+                break;
+            }
         }
     }
 
     private void advanceFilter() {
         int lastFilter = currentFilter;
         filterValid = false;
-        while (true) {
-            currentFilter++;
-            if (currentFilter >= filters.getSlots()) {
-                currentFilter = 0;
-            }
+
+        for (int i = 0; i < filters.getSlots(); i++) {
+            currentFilter = (currentFilter + 1) % filters.getSlots();
+
             if (!filters.getStackInSlot(currentFilter).isEmpty()) {
                 filterValid = true;
                 break;
             }
-            if (currentFilter == lastFilter) {
-                break;
-            }
         }
+
         if (lastFilter != currentFilter) {
-            pipe.getHolder().scheduleNetworkGuiUpdate(PipeMessageReceiver.BEHAVIOUR);
+            pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
         }
     }
 }
