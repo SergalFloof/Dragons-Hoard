@@ -1,9 +1,9 @@
 {
     "parent": "block/block",
     "textures": {
-        "particle": "computercraft:block/cable_core",
-        "side": "computercraft:block/cable_side",
-        "end": "computercraft:block/cable_core"
+        "particle": "dragons_computers:block/cable_core",
+        "side": "dragons_computers:block/cable_side",
+        "end": "dragons_computers:block/cable_core"
     },
     "elements": [
         {   
