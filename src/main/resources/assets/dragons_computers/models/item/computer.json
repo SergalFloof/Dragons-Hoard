@@ -1,11 +1,11 @@
 {
-    "parent": "computercraft:block/computer_blinking",
+    "parent": "dragons_computers:block/computer_blinking",
     "overrides": [
         {
             "predicate": {
                 "custom_model_data": 1
             },
-            "model": "computercraft:block/advanced_computer_blinking"
+            "model": "dragons_computers:block/advanced_computer_blinking"
         }
     ]
 }
